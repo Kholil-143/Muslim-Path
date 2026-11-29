@@ -1,4 +1,9 @@
-(b){ (byMonth[b.m] = byMonth[b.m] || []).push(b); });
+আফসোস না করে আজকের একটি তাওবা ও একটি নেক আমল দিয়েই নতুন যাত্রা শুরু হোক।\nউপসংহার ও দোয়া — বছরের শেষ এই দিনগুলো হোক আত্মসমালোচনা, তাওবা ও নতুন সংকল্পের দিন। আমরা যেন অতীতের গুনাহের জন্য কাঁদি এবং ভবিষ্যতের জন্য আল্লাহর কাছে সাহায্য চাই। হে আল্লাহ, বিগত বছরের আমাদের সকল গুনাহ মাফ করে দিন, আমাদের নেক আমলগুলো কবুল করুন, যারা আমাদের ছেড়ে কবরে চলে গেছেন তাদেরকে ক্ষমা করুন এবং নতুন বছরকে আমাদের জন্য ঈমান, আমল ও বরকতের বছর বানিয়ে দিন। আমিন।" }
+];
+(function renderWrittenBoyans(){
+  function bnD(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
+  var byMonth = {};
+  WRITTEN_BOYANS.forEach(function(b){ (byMonth[b.m] = byMonth[b.m] || []).push(b); });
   $('bayanWritten').innerHTML = HIJRI_MONTHS_B.map(function(mn, mi){
     var items = (byMonth[mi] || []).map(function(b){
       var paras = b.b.split('\n').map(function(p){ return '<p>' + p + '</p>'; }).join('');
@@ -562,118 +567,4 @@ $('refreshBtn').addEventListener('click', function(){
       var t = $('jsDndText');
       if (t) t.textContent = g
         ? '✅ Do Not Disturb অনুমতি দেওয়া আছে — অটো সাইলেন্ট ঠিকমতো কাজ করবে।'
-        : '⚠️ ফোন সাইলেন্ট করতে একবার Do Not Disturb অনুমতি দিতে হবে। অনুমতি না দিলে এই ফিচার কাজ করবে না।';
-      var btn = $('jsDndBtn');
-      if (btn) btn.style.display = g ? 'none' : '';
-    }).catch(function(){ box.style.display = 'none'; });
-  }
-  var mb = $('jsMasterBtn');
-  if (mb) mb.addEventListener('click', function(){
-    S.master = !S.master;
-    save(); syncUi(); syncSilent(true);
-    toast('জামাতের অটো সাইলেন্ট ' + (S.master ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-    if (S.master){ refreshDnd(); refreshExact(); refreshFsi(); }
-  });
-  var dndBtn = $('jsDndBtn');
-  if (dndBtn) dndBtn.addEventListener('click', function(){
-    native('openDndSettings', {}).catch(function(){});
-    setTimeout(refreshDnd, 1500);
-  });
-  /* v2.3: exact-alarm access. Without it Android only lets the app set
-     inexact alarms, which the system may defer past a whole jamaat/class
-     window while the phone is idle — the auto-silent then never happens.
-     With this one-time permission the alarms fire at the exact minute. */
-  function refreshExact(){
-    var box = $('jsExactBox');
-    if (!box) return;
-    native('checkExactAlarm', {}).then(function(r){
-      var g = !!(r && r.granted);
-      var t = $('jsExactText');
-      if (t) t.textContent = g
-        ? '✅ সঠিক সময়ের অ্যালার্মের অনুমতি দেওয়া আছে — সাইলেন্ট ঠিক সময়ে হবে।'
-        : '⚠️ ঠিক সময়ে সাইলেন্ট হতে একবার "সঠিক সময়ের অ্যালার্ম" অনুমতি দিতে হবে। এই অনুমতি না দিলে ফোনের সিস্টেম অ্যালার্ম দেরি করে দিতে পারে — তখন সাইলেন্ট নাও হতে পারে।';
-      var btn = $('jsExactBtn');
-      if (btn) btn.style.display = g ? 'none' : '';
-    }).catch(function(){ box.style.display = 'none'; });
-  }
-  var exactBtn = $('jsExactBtn');
-  if (exactBtn) exactBtn.addEventListener('click', function(){
-    native('openExactAlarmSettings', {}).catch(function(){});
-    setTimeout(refreshExact, 1500);
-  });
-  /* v2.3: full-screen intent access. The jamaat reminder page opens
-     through a notification's full-screen intent; on Android 14+ the
-     user must grant it once, otherwise only the notification appears
-     (the auto-silent itself still works exactly the same). */
-  function refreshFsi(){
-    var box = $('jsFsiBox');
-    if (!box) return;
-    native('checkFullScreenIntent', {}).then(function(r){
-      var g = !!(r && r.granted);
-      var t = $('jsFsiText');
-      if (t) t.textContent = g
-        ? '✅ পূর্ণ-স্ক্রিন রিমাইন্ডারের অনুমতি দেওয়া আছে — জামাতের ৫ মিনিট আগে রিমাইন্ডার পেজটি সামনে আসবে।'
-        : '⚠️ জামাতের ৫ মিনিট আগে পুরো স্ক্রিনে রিমাইন্ডার পেজ দেখাতে একবার "পূর্ণ-স্ক্রিন নোটিফিকেশন" অনুমতি দিতে হবে। অনুমতি না দিলে শুধু নোটিফিকেশন আসবে — সাইলেন্ট ঠিকমতোই হবে।';
-      var btn = $('jsFsiBtn');
-      if (btn) btn.style.display = g ? 'none' : '';
-    }).catch(function(){ box.style.display = 'none'; });
-  }
-  var fsiBtn = $('jsFsiBtn');
-  if (fsiBtn) fsiBtn.addEventListener('click', function(){
-    native('openFullScreenIntentSettings', {}).catch(function(){});
-    setTimeout(refreshFsi, 1500);
-  });
-  var modeSel = $('jsMode');
-  if (modeSel) modeSel.addEventListener('change', function(){
-    S.mode = modeSel.value === 'vibrate' ? 'vibrate' : 'silent';
-    save(); syncSilent(true);
-  });
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-js-tog]');
-    if (b){
-      var w = b.getAttribute('data-js-tog');
-      S.waqts[w].on = !S.waqts[w].on;
-      save(); renderRows(); syncSilent(true);
-      toast(wname(w) + 'র অটো সাইলেন্ট ' + (S.waqts[w].on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-      return;
-    }
-    if (e.target.closest('[data-js-ctog]')){
-      S.cls.on = !S.cls.on;
-      save(); renderClass(); syncSilent(true);
-      toast('মাদ্রাসার ক্লাসের অটো সাইলেন্ট ' + (S.cls.on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-      return;
-    }
-    var cd = e.target.closest('[data-js-cday]');
-    if (cd){
-      var d = +cd.getAttribute('data-js-cday');
-      S.cls.days[d] = !S.cls.days[d];
-      save(); renderClass(); syncSilent(true);
-      return;
-    }
-    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); }, 400);
-  });
-  document.addEventListener('change', function(e){
-    var t = e.target;
-    if (!t || !t.getAttribute) return;
-    var w = t.getAttribute('data-js-time');
-    if (w){
-      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.waqts[w].time = t.value; save(); syncSilent(true); }
-      return;
-    }
-    w = t.getAttribute('data-js-dur');
-    if (w){
-      var d = parseInt(t.value, 10);
-      if (d >= 5 && d <= 180){ S.waqts[w].dur = d; save(); syncSilent(true); }
-      else t.value = S.waqts[w].dur;
-      return;
-    }
-    if (t.getAttribute('data-js-cstart')){
-      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.start = t.value; save(); syncSilent(true); }
-      return;
-    }
-    if (t.getAttribute('data-js-cend')){
-      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.end = t.value; save(); syncSilent(true); }
-    }
-  });
-  document.addEventListener('visibilitychange', function(){
-    if (!document.hidden){ syncSilen
+        : '⚠️ ফোন সাইলেন্ট করতে একবার Do Not Disturb অনুমতি দিতে হব

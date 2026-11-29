@@ -1,4 +1,24 @@
-y" data-play="' + g + '">▶ শুনুন</button></span></div>' +
+lk') openReader('surah', 66);
+  else if (k === 'dukhan') openReader('surah', 43);
+  else if (k === 'sajdah') openReader('surah', 31);
+  else if (k === 'kursi'){
+    openReader('surah', 1);
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      var el = document.getElementById('ayah-' + globalAyah(1, 254));
+      if (el){ clearInterval(iv); el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--gold)'; el.style.borderRadius = '12px'; setTimeout(function(){ el.style.outline = ''; }, 4000); }
+      else if (tries > 40) clearInterval(iv);
+    }, 150);
+  }
+}); });
+function ayahHTML(si, ai){
+  var s = QURAN.surahs[si], a = s.a[ai];
+  var g = globalAyah(si, ai);
+  var tf = (typeof TAFSIR_AYAH !== 'undefined') ? TAFSIR_AYAH[(si + 1) + ':' + (ai + 1)] : null;
+  var tHtml = tf ? '<button class="play" data-tafsir="' + g + '">তাফসির দেখুন</button><div class="tfs hidden" id="tfs-' + g + '"><b>সংক্ষিপ্ত তাফসির:</b> ' + tf + '</div>' : '';
+  return '<div class="ayah" id="ayah-' + g + '"><div class="top"><span class="ano">' + bn(ai + 1) + '</span>' +
+    '<span><button class="play" data-lr="' + si + ':' + ai + '">থামার চিহ্ন</button> <button class="play" data-card-ayah="' + si + ':' + ai + '">ছবি কার্ড</button> <button class="play" data-play="' + g + '">▶ শুনুন</button></span></div>' +
     '<p class="arabic">' + esc(a[0]) + ' ۝</p><p class="bangla">' + esc(a[1]) + '</p>' + tHtml + '</div>';
 }
 function openReader(mode, idx){
@@ -469,6 +489,4 @@ var QUIZ = [
  { q:'ফেরেশতাদের মধ্যে ওহি বহনকারী প্রধান ফেরেশতা কে?', o:['মিকাইল (আ.)','ইসরাফিল (আ.)','জিবরাইল (আ.)','আজরাইল (আ.)'], a:2, e:'জিবরাইল (আ.) আল্লাহর ওহি নবী-রাসূলদের কাছে পৌঁছে দিতেন।', s:'সূরা আল-বাকারা: ৯৭' },
  { q:'হযরত মুহাম্মদ ﷺ-এর জন্মস্থান কোথায়?', o:['মদিনা','তায়েফ','মক্কা','জেরুজালেম'], a:2, e:'রাসূলুল্লাহ ﷺ ৫৭০ খ্রিস্টাব্দে (হাতির বছর) মক্কা নগরীতে জন্মগ্রহণ করেন।', s:'সীরাতে ইবনে হিশাম' },
  { q:'হিজরতের সময় রাসূলুল্লাহ ﷺ-এর সঙ্গী কে ছিলেন?', o:['হযরত উমর (রা.)','হযরত আলী (রা.)','হযরত আবু বকর (রা.)','হযরত উসমান (রা.)'], a:2, e:'মক্কা থেকে মদিনায় হিজরতের সময় হযরত আবু বকর সিদ্দিক (রা.) রাসূলুল্লাহ ﷺ-এর সঙ্গী ছিলেন; সাওর গুহায় তাঁরা তিন দিন অবস্থান করেন।', s:'সূরা আত-তাওবা: ৪০; সহিহ বুখারি: ৩৬৫৩' },
- { q:'সর্বপ্রথম ইসলাম গ্রহণকারী নারী কে?', o:['হযরত আয়েশা (রা.)','হযরত খাদিজা (রা.)','হযরত ফাতিমা (রা.)','হযরত হাফসা (রা.)'], a:1, e:'রাসূলুল্লাহ ﷺ-এর স্ত্রী হযরত খাদিজা (রা.) সর্বপ্রথম ইসলাম গ্রহণ করেন এবং ওহির খবর শুনে তিনিই প্রথম সান্ত্বনা দেন।', s:'সহিহ বুখারি: ৩' },
- { q:'বদরের যুদ্ধে মুসলিম সৈন্য সংখ্যা কত ছিল?', o:['৩১৩ জন','৫০০ জন','১০০০ জন','৩০০০ জন'], a:0, e:'২ হিজরির ১৭ রমজান বদরের যুদ্ধে মুসলিম বাহিনীতে ৩১৩ জন সাহাবি ছিলেন, বিপরীতে কুরাইশরা ছিল প্রায় ১০০০।', s:'সহিহ মুসলিম: ১৭৬৩; সীরাত' },
- { q:'কুরআনে নাম উল্লেখ আছে এমন একমাত্র নারী কে?', o:['আসিয়া (আ.)','মারইয়াম (আ.)','হাওয়া (আ.)','সারা (আ.)'], a:1, e:'কুরআনে সরাসরি নাম উল্লেখ আছে একমাত্র হযরত মারইয়াম (আ.)-এর; তাঁর নামে একটি সূরাও (সূরা মার
+ { q:'সর্বপ্রথম ইসলাম গ্রহণকারী নারী কে?', o:['হযরত আয়েশা (রা.)','হযরত খাদিজা (রা.)','হযরত ফাতিমা (রা.)','হযরত হাফসা (রা.)'], a:1, e:'রা
