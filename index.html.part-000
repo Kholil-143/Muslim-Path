@@ -909,17 +909,16 @@
     </div>
     <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
       <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
-      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সেহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম বাজে অ্যাপটি খোলা থাকলে; তবে আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন।</p>
+      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সেহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম বাজে অ্যাপটি খোলা থাকলে; তবে আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
       <div id="alarmRows"></div>
       <div class="zform" style="margin-top:14px">
-        <label>রিমাইন্ডারের শব্দ
+        <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
           <select id="alarmSound">
             <option value="azan:makkah">আজান — মক্কা (হারাম শরীফ)</option>
             <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
             <option value="azan:alafasy">আজান — মিশারি রাশিদ আল-আফাসি</option>
             <option value="azan:alafasyfajr">আজান — ফজরের আজান (আল-আফাসি)</option>
             <option value="azan:fakhry">আজান — সাবাহ ফাখরি (সিরীয় সুর)</option>
-            <option value="azan:aaqib">আজান — আকিব আজিজ</option>
           </select>
         </label>
         <label>ভলিউম
@@ -953,6 +952,4 @@
         <button type="button" data-qchip="dukhan">সূরা আদ-দুখান</button>
         <button type="button" data-qchip="sajdah">সূরা আস-সাজদাহ</button>
       </div>
-      <div class="seg" role="group" aria-label="তালিকার ধরন">
-        <button id="segSurah" aria-pressed="true">সূরা অনুযায়ী</button>
-        <button id="segJuz" aria-pressed="false" title="কুরআনের ভিতরেই ৩০ পারার তালিকা">পার
+      <div class="seg" role="group" aria-label="তালিকার ধর
