@@ -444,6 +444,23 @@ $('refreshBtn').addEventListener('click', function(){
     if (w === 'dhuhr' && nowFrame().getDay() === 5) return 'জুমা';
     return NAMES[w];
   }
+  /* Reminder-page label pieces, e.g. "ফজরের জামাত — সকাল ৫:৫০". */
+  var POSS = { 'ফজর': 'ফজরের', 'যোহর': 'যোহরের', 'জুমা': 'জুমার', 'আসর': 'আসরের', 'মাগরিব': 'মাগরিবের', 'এশা': 'এশার' };
+  function possName(n){ return POSS[n] || n; }
+  function bnD(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
+  function bnTime(fr){
+    var h = fr.getHours(), m = fr.getMinutes();
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return bnD(h12) + ':' + bnD((m < 10 ? '0' : '') + m);
+  }
+  function dayPart(fr){
+    var h = fr.getHours();
+    if (h >= 5 && h < 12) return 'সকাল';
+    if (h >= 12 && h < 15) return 'দুপুর';
+    if (h >= 15 && h < 18) return 'বিকাল';
+    if (h >= 18 && h < 19) return 'সন্ধ্যা';
+    return 'রাত';
+  }
   /* A Date built in the app's location-time frame -> real epoch ms. */
   function frameEpoch(fr){
     var tz = curLoc().tz;
@@ -463,10 +480,13 @@ $('refreshBtn').addEventListener('click', function(){
         var start = frameEpoch(fr) - 5 * 60000;
         var end = start + s.dur * 60000;
         if (end <= now) return;
-        items.push({ id: (dayNum % 100000) * 10 + wi, startMs: start, endMs: end, mode: S.mode === 'vibrate' ? 1 : 0 });
+        var wn = (w === 'dhuhr' && day.getDay() === 5) ? 'জুমা' : NAMES[w];
+        items.push({ id: (dayNum % 100000) * 10 + wi, startMs: start, endMs: end, mode: S.mode === 'vibrate' ? 1 : 0,
+          kind: 'jamaat', waqt: wn, jamaatMs: frameEpoch(fr),
+          label: possName(wn) + ' জামাত — ' + dayPart(fr) + ' ' + bnTime(fr) });
       });
-      /* Madrasa class window (slot 5): silent from 5 minutes before
-         the class starts (departure time) until the class ends. */
+      /* Madrasa class window (slot 5): silent from the class start
+         until the class ends (no early lead — Khalilur, 2026-11-29). */
       var c = S.cls;
       if (c.on && c.days[day.getDay()]
           && /^\d{1,2}:\d{2}$/.test(c.start) && /^\d{1,2}:\d{2}$/.test(c.end)){
@@ -474,7 +494,7 @@ $('refreshBtn').addEventListener('click', function(){
         var cs = frameEpoch(new Date(day.getFullYear(), day.getMonth(), day.getDate(), +sp[0], +sp[1], 0, 0));
         var ce = frameEpoch(new Date(day.getFullYear(), day.getMonth(), day.getDate(), +ep[0], +ep[1], 0, 0));
         if (ce <= cs) ce += 86400000;
-        if (ce > now) items.push({ id: (dayNum % 100000) * 10 + 5, startMs: cs - 5 * 60000, endMs: ce, mode: S.mode === 'vibrate' ? 1 : 0 });
+        if (ce > now) items.push({ id: (dayNum % 100000) * 10 + 5, startMs: cs, endMs: ce, mode: S.mode === 'vibrate' ? 1 : 0, kind: 'class' });
       }
     }
     return items;
@@ -521,7 +541,7 @@ $('refreshBtn').addEventListener('click', function(){
       '<label style="flex:1; font-size:14px">ক্লাস শেষ<input type="time" data-js-cend="1" value="' + c.end + '" style="width:100%; margin-top:4px" /></label></div>' +
       '<p class="sub" style="margin:0 0 6px">কোন কোন দিন ক্লাস হয়:</p>' +
       '<div style="display:flex; gap:6px; flex-wrap:wrap; padding-bottom:8px">' + chips + '</div>' +
-      '<p class="sub" style="margin:0">ক্লাস শুরুর ৫ মিনিট আগে থেকে ফোন সাইলেন্ট থাকবে, ক্লাস শেষ হলে আগের মোডে ফিরে আসবে।</p>';
+      '<p class="sub" style="margin:0">ক্লাস চলাকালীন পুরো সময় ফোন সাইলেন্ট থাকবে, শেষ হলে আগের মোডে ফিরে আসবে।</p>';
   }
   function syncUi(){
     var b = $('jsMasterBtn');
@@ -552,7 +572,7 @@ $('refreshBtn').addEventListener('click', function(){
     S.master = !S.master;
     save(); syncUi(); syncSilent(true);
     toast('জামাতের অটো সাইলেন্ট ' + (S.master ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-    if (S.master){ refreshDnd(); refreshExact(); }
+    if (S.master){ refreshDnd(); refreshExact(); refreshFsi(); }
   });
   var dndBtn = $('jsDndBtn');
   if (dndBtn) dndBtn.addEventListener('click', function(){
@@ -581,6 +601,28 @@ $('refreshBtn').addEventListener('click', function(){
     native('openExactAlarmSettings', {}).catch(function(){});
     setTimeout(refreshExact, 1500);
   });
+  /* v2.3: full-screen intent access. The jamaat reminder page opens
+     through a notification's full-screen intent; on Android 14+ the
+     user must grant it once, otherwise only the notification appears
+     (the auto-silent itself still works exactly the same). */
+  function refreshFsi(){
+    var box = $('jsFsiBox');
+    if (!box) return;
+    native('checkFullScreenIntent', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsFsiText');
+      if (t) t.textContent = g
+        ? '✅ পূর্ণ-স্ক্রিন রিমাইন্ডারের অনুমতি দেওয়া আছে — জামাতের ৫ মিনিট আগে রিমাইন্ডার পেজটি সামনে আসবে।'
+        : '⚠️ জামাতের ৫ মিনিট আগে পুরো স্ক্রিনে রিমাইন্ডার পেজ দেখাতে একবার "পূর্ণ-স্ক্রিন নোটিফিকেশন" অনুমতি দিতে হবে। অনুমতি না দিলে শুধু নোটিফিকেশন আসবে — সাইলেন্ট ঠিকমতোই হবে।';
+      var btn = $('jsFsiBtn');
+      if (btn) btn.style.display = g ? 'none' : '';
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var fsiBtn = $('jsFsiBtn');
+  if (fsiBtn) fsiBtn.addEventListener('click', function(){
+    native('openFullScreenIntentSettings', {}).catch(function(){});
+    setTimeout(refreshFsi, 1500);
+  });
   var modeSel = $('jsMode');
   if (modeSel) modeSel.addEventListener('change', function(){
     S.mode = modeSel.value === 'vibrate' ? 'vibrate' : 'silent';
@@ -608,7 +650,7 @@ $('refreshBtn').addEventListener('click', function(){
       save(); renderClass(); syncSilent(true);
       return;
     }
-    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); }, 400);
+    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); }, 400);
   });
   document.addEventListener('change', function(e){
     var t = e.target;

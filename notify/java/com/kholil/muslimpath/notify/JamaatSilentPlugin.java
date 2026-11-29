@@ -1,6 +1,7 @@
 package com.kholil.muslimpath.notify;
 
 import android.app.AlarmManager;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -32,6 +33,11 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *     which the system may defer past a whole silent window while the
  *     phone is idle — the window then silently never happens.
  *   openExactAlarmSettings() — opens the "Alarms & reminders" page.
+ *   checkFullScreenIntent() — whether the app may use full-screen
+ *     intents (v2.3), which is how the jamaat reminder page pops up
+ *     when a silent window starts. On Android 14+ this is a separate
+ *     per-app permission the user grants once.
+ *   openFullScreenIntentSettings() — opens that permission page.
  */
 @CapacitorPlugin(name = "JamaatSilent")
 public class JamaatSilentPlugin extends Plugin {
@@ -81,6 +87,38 @@ public class JamaatSilentPlugin extends Plugin {
             Intent i;
             if (Build.VERSION.SDK_INT >= 31) {
                 i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                        Uri.parse("package:" + getContext().getPackageName()));
+            } else {
+                i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getContext().getPackageName()));
+            }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("settings unavailable");
+        }
+    }
+
+    @PluginMethod
+    public void checkFullScreenIntent(PluginCall call) {
+        boolean granted = true;
+        if (Build.VERSION.SDK_INT >= 34) {
+            NotificationManager nm = (NotificationManager) getContext()
+                    .getSystemService(Context.NOTIFICATION_SERVICE);
+            granted = nm != null && nm.canUseFullScreenIntent();
+        }
+        JSObject ret = new JSObject();
+        ret.put("granted", granted);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openFullScreenIntentSettings(PluginCall call) {
+        try {
+            Intent i;
+            if (Build.VERSION.SDK_INT >= 34) {
+                i = new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
                         Uri.parse("package:" + getContext().getPackageName()));
             } else {
                 i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,

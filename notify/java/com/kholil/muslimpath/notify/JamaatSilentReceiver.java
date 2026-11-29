@@ -17,6 +17,16 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
             int mode = intent.getIntExtra("mode", AudioManager.RINGER_MODE_SILENT);
             long endMs = intent.getLongExtra("endMs", 0);
             JamaatSilentScheduler.applyStart(context, mode, endMs);
+            // Jamaat reminder page (v2.3): jamaat windows only — never the
+            // madrasa class window — and only when the start alarm was not
+            // delivered long after the window ended (the same late-delivery
+            // guard applyStart uses). The ringer change above has already
+            // happened; showing the page must never affect it.
+            if ("jamaat".equals(intent.getStringExtra("kind"))
+                    && (endMs <= 0
+                        || System.currentTimeMillis() <= endMs + 60000)) {
+                JamaatReminder.show(context, intent.getStringExtra("label"));
+            }
         } else if (ACTION_END.equals(action)) {
             JamaatSilentScheduler.applyEnd(context);
         }

@@ -204,6 +204,10 @@
           <p class="sub" id="jsExactText" style="margin:0 0 8px"></p>
           <button class="btn" id="jsExactBtn" type="button" style="width:100%">সঠিক সময়ের অ্যালার্মের অনুমতি দিন</button>
         </div>
+        <div id="jsFsiBox" style="margin-top:10px">
+          <p class="sub" id="jsFsiText" style="margin:0 0 8px"></p>
+          <button class="btn" id="jsFsiBtn" type="button" style="width:100%">পূর্ণ-স্ক্রিন রিমাইন্ডারের অনুমতি দিন</button>
+        </div>
         <label style="display:block; margin-top:12px; font-weight:600">সাইলেন্টের ধরন
           <select id="jsMode" style="width:100%; margin-top:6px">
             <option value="silent">সম্পূর্ণ সাইলেন্ট</option>

@@ -31,6 +31,7 @@ if 'DailyNotifyReceiver' not in xml:
     perms = ('    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
              '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
              '    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />\n'
+             '    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />\n'
              '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n')
     anchor = '<application'
     if anchor not in xml:
@@ -54,6 +55,16 @@ if 'DailyNotifyReceiver' not in xml:
         <receiver
             android:name=".notify.JamaatSilentReceiver"
             android:exported="false" />
+
+        <!-- Jamaat reminder full-screen page (v2.3) -->
+        <activity
+            android:name=".notify.JamaatReminderActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
 """
     if '</application>' not in xml:
         sys.exit('ERROR: </application> not found in ' + path)
@@ -98,4 +109,6 @@ grep -q "DailyNotifyReceiver" "$MANIFEST"
 grep -q "DailyNotifyPlugin" "$MAINACT"
 grep -q "JamaatSilentReceiver" "$MANIFEST"
 grep -q "JamaatSilentPlugin" "$MAINACT"
+grep -q "JamaatReminderActivity" "$MANIFEST"
+grep -q "USE_FULL_SCREEN_INTENT" "$MANIFEST"
 echo "DailyNotify installation complete."

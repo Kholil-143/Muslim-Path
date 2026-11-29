@@ -74,7 +74,9 @@ public class JamaatSilentScheduler {
                         JamaatSilentReceiver.ACTION_END, mode, end);
                 if (start > now) {
                     setAlarm(ctx, am, CODE_BASE + id * 2 + 1, start,
-                            JamaatSilentReceiver.ACTION_START, mode, end);
+                            JamaatSilentReceiver.ACTION_START, mode, end,
+                            o.optString("kind", ""), o.optString("waqt", ""),
+                            o.optString("label", ""), o.optLong("jamaatMs", 0));
                 }
             }
         } catch (Exception ignored) {
@@ -106,10 +108,29 @@ public class JamaatSilentScheduler {
 
     private static void setAlarm(Context ctx, AlarmManager am, int code, long t,
                                  String action, int mode, long endMs) {
+        setAlarm(ctx, am, code, t, action, mode, endMs, "", "", "", 0);
+    }
+
+    /**
+     * Start alarms for jamaat windows also carry the reminder-page data
+     * (kind/waqt/label/jamaatMs) so the receiver can pop the full-screen
+     * "5 minutes to jamaat" page for the right waqt. Extras do not take
+     * part in PendingIntent equality, so cancellation is unaffected.
+     */
+    private static void setAlarm(Context ctx, AlarmManager am, int code, long t,
+                                 String action, int mode, long endMs,
+                                 String kind, String waqt, String label,
+                                 long jamaatMs) {
         Intent intent = new Intent(ctx, JamaatSilentReceiver.class);
         intent.setAction(action);
         intent.putExtra("mode", mode);
         intent.putExtra("endMs", endMs);
+        if (JamaatSilentReceiver.ACTION_START.equals(action)) {
+            intent.putExtra("kind", kind);
+            intent.putExtra("waqt", waqt);
+            intent.putExtra("label", label);
+            intent.putExtra("jamaatMs", jamaatMs);
+        }
         PendingIntent pi = PendingIntent.getBroadcast(ctx, code, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         try {
