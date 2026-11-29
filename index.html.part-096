@@ -1,4 +1,4 @@
-ফ না করা পর্যন্ত। নতুন বছরের জন্য বড় বড় প্রতিশ্রুতির বদলে ছোট ও পরিমাপযোগ্য লক্ষ্য ঠিক করা ভালো। অতীতের ব্যর্থতা নিয়ে শুধু আফসোস না করে আজকের একটি তাওবা ও একটি নেক আমল দিয়েই নতুন যাত্রা শুরু হোক।\nউপসংহার ও দোয়া — বছরের শেষ এই দিনগুলো হোক আত্মসমালোচনা, তাওবা ও নতুন সংকল্পের দিন। আমরা যেন অতীতের গুনাহের জন্য কাঁদি এবং ভবিষ্যতের জন্য আল্লাহর কাছে সাহায্য চাই। হে আল্লাহ, বিগত বছরের আমাদের সকল গুনাহ মাফ করে দিন, আমাদের নেক আমলগুলো কবুল করুন, যারা আমাদের ছেড়ে কবরে চলে গেছেন তাদেরকে ক্ষমা করুন এবং নতুন বছরকে আমাদের জন্য ঈমান, আমল ও বরকতের বছর বানিয়ে দিন। আমিন।" }
+েই তা আদায় বা মাফ চাওয়ার উদ্যোগ নেওয়া উচিত, কারণ মানুষের হক আল্লাহ নিজে মাফ করেন না, হকদার মাফ না করা পর্যন্ত। নতুন বছরের জন্য বড় বড় প্রতিশ্রুতির বদলে ছোট ও পরিমাপযোগ্য লক্ষ্য ঠিক করা ভালো। অতীতের ব্যর্থতা নিয়ে শুধু আফসোস না করে আজকের একটি তাওবা ও একটি নেক আমল দিয়েই নতুন যাত্রা শুরু হোক।\nউপসংহার ও দোয়া — বছরের শেষ এই দিনগুলো হোক আত্মসমালোচনা, তাওবা ও নতুন সংকল্পের দিন। আমরা যেন অতীতের গুনাহের জন্য কাঁদি এবং ভবিষ্যতের জন্য আল্লাহর কাছে সাহায্য চাই। হে আল্লাহ, বিগত বছরের আমাদের সকল গুনাহ মাফ করে দিন, আমাদের নেক আমলগুলো কবুল করুন, যারা আমাদের ছেড়ে কবরে চলে গেছেন তাদেরকে ক্ষমা করুন এবং নতুন বছরকে আমাদের জন্য ঈমান, আমল ও বরকতের বছর বানিয়ে দিন। আমিন।" }
 ];
 (function renderWrittenBoyans(){
   function bnD(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
@@ -24,7 +24,7 @@
 </script>
 <script>
 /* ================= Prayer alarms & reminders ================= */
-var ALARMS = { fajr:{on:false,before:0}, dhuhr:{on:false,before:0}, asr:{on:false,before:0}, maghrib:{on:false,before:0}, isha:{on:false,before:0}, sehri:{on:false,before:0}, iftar:{on:false,before:0} };
+var ALARMS = { fajr:{on:false,before:0,sound:''}, dhuhr:{on:false,before:0,sound:''}, asr:{on:false,before:0,sound:''}, maghrib:{on:false,before:0,sound:''}, isha:{on:false,before:0,sound:''}, sehri:{on:false,before:0,sound:''}, iftar:{on:false,before:0,sound:''} };
 var ALARM_NAMES = { fajr:'ফজর', dhuhr:'যোহর', asr:'আসর', maghrib:'মাগরিব', isha:'এশা', sehri:'সেহরি', iftar:'ইফতার' };
 function alarmName(k){ return (k === 'dhuhr' && nowFrame().getDay() === 5) ? 'জুমা' : ALARM_NAMES[k]; }
 var alarmFired = {};
@@ -51,15 +51,14 @@ var AZAN_URLS = {
   'azan:madinah': 'https://archive.org/download/full-madinah.mp3/full-madinah.mp3.mp3',
   'azan:alafasy': 'https://archive.org/download/Athan-AlafasyByDarifton/Athan-Alafasy1431.mp3',
   'azan:alafasyfajr': 'https://archive.org/download/adhan-call-to-prayer-mishary-rashid-alafasy-fajr-maqam-hijaz-hd-320-kbps-1/Adhan%20%28Call%20to%20prayer%29%20_%20Mishary%20Rashid%20Alafasy%20_%20Fajr%20_%20Maqam%20Hijaz%20%E1%B4%B4%E1%B4%B0%20%28320%20kbps%29%20%281%29.mp3',
-  'azan:fakhry': 'https://upload.wikimedia.org/wikipedia/commons/2/27/Call_to_prayer_by_Sabah_Fakhry.mp3',
-  'azan:aaqib': 'https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3'
+  'azan:fakhry': 'https://upload.wikimedia.org/wikipedia/commons/2/27/Call_to_prayer_by_Sabah_Fakhry.mp3'
 };
 var azanEl = null;
-/* ---- Bundled azan recordings (v2.18): the six recordings ship inside the
+/* ---- Bundled azan recordings (v2.18): the five recordings ship inside the
    app as base64 parts under assets/azan/ and are assembled on first use, so
    the azan sounds work fully offline. Any failure falls back to the remote
    URL in AZAN_URLS. ---- */
-var AZAN_PARTS = { 'azan:makkah': ['makkah', 2], 'azan:madinah': ['madinah', 3], 'azan:alafasy': ['alafasy', 2], 'azan:alafasyfajr': ['alafasyfajr', 2], 'azan:fakhry': ['fakhry', 2], 'azan:aaqib': ['aaqib', 1] };
+var AZAN_PARTS = { 'azan:makkah': ['makkah', 2], 'azan:madinah': ['madinah', 3], 'azan:alafasy': ['alafasy', 2], 'azan:alafasyfajr': ['alafasyfajr', 2], 'azan:fakhry': ['fakhry', 2] };
 var azanLocalUrls = {};
 function azanLocalUrl(kind){
   if (azanLocalUrls[kind]) return Promise.resolve(azanLocalUrls[kind]);
@@ -106,8 +105,10 @@ function playAzan(url){
     else { azanEl.src = url; go(); cacheAudio(url); }
   }).catch(function(){ azanEl.src = url; go(); });
 }
-function playAlarmSound(){
-  var kind = $('alarmSound').value;
+function playAlarmSound(key){
+  /* v2.6: each waqt may carry its own azan (ALARMS[key].sound); an empty
+     per-waqt choice means the global default in $('alarmSound'). */
+  var kind = (key && ALARMS[key] && ALARMS[key].sound) || $('alarmSound').value;
   /* v2.19: azan recordings only — the bell / melody / beep tones were
      removed from the picker. Any legacy or unknown value (e.g. a sound
      saved by an older version) falls back to the Makkah azan, so an
@@ -115,6 +116,9 @@ function playAlarmSound(){
   if (!AZAN_PARTS[kind]) kind = 'azan:makkah';
   playAzanKind(kind);
 }
+/* v2.6: the five azans offered by both the global picker and each
+   per-waqt picker (kept in step with #alarmSound's options). */
+var AZAN_PICK = [['azan:makkah','আজান — মক্কা (হারাম শরীফ)'],['azan:madinah','আজান — মদিনা (মসজিদে নববী)'],['azan:alafasy','আজান — মিশারি রাশিদ আল-আফাসি'],['azan:alafasyfajr','আজান — ফজরের আজান (আল-আফাসি)'],['azan:fakhry','আজান — সাবাহ ফাখরি (সিরীয় সুর)']];
 function renderAlarmRows(){
   var order = ['fajr','dhuhr','asr','maghrib','isha','sehri','iftar'];
   $('alarmRows').innerHTML = order.map(function(k){
@@ -122,14 +126,17 @@ function renderAlarmRows(){
     var opts = [0, 5, 10, 15].map(function(m){
       return '<option value="' + m + '"' + (a.before === m ? ' selected' : '') + '>' + (m === 0 ? 'ঠিক সময়ে' : bn(m) + ' মিনিট আগে') + '</option>';
     }).join('');
-    return '<div class="tk-row"><span class="nm">' + alarmName(k) + '</span><span style="display:flex; gap:8px; align-items:center; flex-wrap:wrap"><select data-alarm-before="' + k + '" aria-label="' + alarmName(k) + ' অ্যালার্ম কখন বাজবে">' + opts + '</select><button class="tk' + (a.on ? ' done' : '') + '" data-alarm="' + k + '">' + (a.on ? '✓ অ্যালার্ম অন' : 'অ্যালার্ম অফ') + '</button></span></div>';
+    var sopts = '<option value=""' + (!a.sound ? ' selected' : '') + '>সাধারণ আজান</option>' + AZAN_PICK.map(function(p){
+      return '<option value="' + p[0] + '"' + (a.sound === p[0] ? ' selected' : '') + '>' + p[1] + '</option>';
+    }).join('');
+    return '<div class="tk-row"><span class="nm">' + alarmName(k) + '</span><span style="display:flex; gap:8px; align-items:center; flex-wrap:wrap"><select data-alarm-before="' + k + '" aria-label="' + alarmName(k) + ' অ্যালার্ম কখন বাজবে">' + opts + '</select><select data-alarm-sound="' + k + '" aria-label="' + alarmName(k) + 'র আজান">' + sopts + '</select><button class="tk' + (a.on ? ' done' : '') + '" data-alarm="' + k + '">' + (a.on ? '✓ অ্যালার্ম অন' : 'অ্যালার্ম অফ') + '</button></span></div>';
   }).join('');
 }
 /* v2.16: restore saved alarm settings so they survive restarts. */
 try {
   var _sa = JSON.parse(localStorage.getItem('di_alarms') || 'null');
   if (_sa){
-    if (_sa.alarms) Object.keys(ALARMS).forEach(function(k){ if (_sa.alarms[k]){ ALARMS[k].on = !!_sa.alarms[k].on; ALARMS[k].before = +_sa.alarms[k].before || 0; } });
+    if (_sa.alarms) Object.keys(ALARMS).forEach(function(k){ if (_sa.alarms[k]){ ALARMS[k].on = !!_sa.alarms[k].on; ALARMS[k].before = +_sa.alarms[k].before || 0; ALARMS[k].sound = (_sa.alarms[k].sound && AZAN_PARTS[_sa.alarms[k].sound]) ? _sa.alarms[k].sound : ''; } });
     /* v2.19: a tone saved by an older version (bell/melody/beep) is no
        longer in the picker — fall back to the Makkah azan. */
     if (_sa.sound && $('alarmSound')) $('alarmSound').value = AZAN_PARTS[_sa.sound] ? _sa.sound : 'azan:makkah';
@@ -139,7 +146,7 @@ try {
 function saveAlarms(){
   try {
     var o = { alarms: {}, sound: $('alarmSound') ? $('alarmSound').value : 'azan:makkah', vol: $('alarmVol') ? $('alarmVol').value : 80 };
-    Object.keys(ALARMS).forEach(function(k){ o.alarms[k] = { on: ALARMS[k].on, before: ALARMS[k].before }; });
+    Object.keys(ALARMS).forEach(function(k){ o.alarms[k] = { on: ALARMS[k].on, before: ALARMS[k].before, sound: ALARMS[k].sound || '' }; });
     localStorage.setItem('di_alarms', JSON.stringify(o));
   } catch (e) {}
 }
@@ -157,6 +164,8 @@ document.addEventListener('click', function(e){
 document.addEventListener('change', function(e){
   var s = e.target.closest('[data-alarm-before]');
   if (s){ ALARMS[s.getAttribute('data-alarm-before')].before = +s.value; saveAlarms(); }
+  var ss = e.target.closest('[data-alarm-sound]');
+  if (ss){ var kk = ss.getAttribute('data-alarm-sound'); ALARMS[kk].sound = AZAN_PARTS[ss.value] ? ss.value : ''; saveAlarms(); }
 });
 $('alarmVol').addEventListener('input', function(){ if (masterGain) masterGain.gain.value = ((+this.value) || 0) / 100; if (azanEl) azanEl.volume = ((+this.value) || 0) / 100; saveAlarms(); });
 $('alarmTest').addEventListener('click', function(){ playAlarmSound(); $('alarmStop').disabled = false; toast('টেস্ট শব্দ বাজছে'); });
@@ -170,7 +179,7 @@ function fireAlarm(key, before){
   $('alarmBannerTxt').textContent = 'রিমাইন্ডার: ' + msg;
   $('alarmBanner').classList.remove('hidden');
   $('alarmStop').disabled = false;
-  playAlarmSound();
+  playAlarmSound(key);
   if (navigator.vibrate) navigator.vibrate([220, 110, 220]);
 }
 setInterval(function(){
@@ -543,24 +552,4 @@ $('refreshBtn').addEventListener('click', function(){
         '<button class="tk' + (s.on ? ' done' : '') + '" data-js-tog="' + w + '">' + (s.on ? '✓ চালু' : 'বন্ধ') + '</button></div>' +
         '<div style="display:flex; gap:10px; padding:2px 0 10px">' +
         '<label style="flex:1; font-size:14px">জামাতের সময়<input type="time" data-js-time="' + w + '" value="' + s.time + '" style="width:100%; margin-top:4px" /></label>' +
-        '<label style="flex:1; font-size:14px">সাইলেন্ট থাকবে (মিনিট)<input type="number" min="5" max="180" step="5" data-js-dur="' + w + '" value="' + s.dur + '" style="width:100%; margin-top:4px" /></label></div>';
-    }).join('');
-  }
-  function renderClass(){
-    var box = $('jsClassBox');
-    if (!box) return;
-    var c = S.cls;
-    var dayNames = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
-    var order = [6, 0, 1, 2, 3, 4, 5];
-    var chips = order.map(function(d){
-      return '<button class="tk' + (c.days[d] ? ' done' : '') + '" data-js-cday="' + d + '">' + dayNames[d] + '</button>';
-    }).join('');
-    box.innerHTML =
-      '<div class="tk-row" style="margin-top:6px"><span class="nm">মাদ্রাসার ক্লাসের সময়</span>' +
-      '<button class="tk' + (c.on ? ' done' : '') + '" data-js-ctog="1">' + (c.on ? '✓ চালু' : 'বন্ধ') + '</button></div>' +
-      '<div style="display:flex; gap:10px; padding:2px 0 8px">' +
-      '<label style="flex:1; font-size:14px">ক্লাস শুরু<input type="time" data-js-cstart="1" value="' + c.start + '" style="width:100%; margin-top:4px" /></label>' +
-      '<label style="flex:1; font-size:14px">ক্লাস শেষ<input type="time" data-js-cend="1" value="' + c.end + '" style="width:100%; margin-top:4px" /></label></div>' +
-      '<p class="sub" style="margin:0 0 6px">কোন কোন দিন ক্লাস হয়:</p>' +
-      '<div style="display:flex; gap:6px; flex-wrap:wrap; padding-bottom:8px">' + chips + '</div>' +
-   
+        '<label style="flex:1; font-size:14px">সাইলেন্ট থাকবে

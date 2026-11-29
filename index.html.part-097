@@ -1,4 +1,24 @@
-   '<p class="sub" style="margin:0">ক্লাস চলাকালীন পুরো সময় ফোন সাইলেন্ট থাকবে, শেষ হলে আগের মোডে ফিরে আসবে।</p>';
+ (মিনিট)<input type="number" min="5" max="180" step="5" data-js-dur="' + w + '" value="' + s.dur + '" style="width:100%; margin-top:4px" /></label></div>';
+    }).join('');
+  }
+  function renderClass(){
+    var box = $('jsClassBox');
+    if (!box) return;
+    var c = S.cls;
+    var dayNames = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+    var order = [6, 0, 1, 2, 3, 4, 5];
+    var chips = order.map(function(d){
+      return '<button class="tk' + (c.days[d] ? ' done' : '') + '" data-js-cday="' + d + '">' + dayNames[d] + '</button>';
+    }).join('');
+    box.innerHTML =
+      '<div class="tk-row" style="margin-top:6px"><span class="nm">মাদ্রাসার ক্লাসের সময়</span>' +
+      '<button class="tk' + (c.on ? ' done' : '') + '" data-js-ctog="1">' + (c.on ? '✓ চালু' : 'বন্ধ') + '</button></div>' +
+      '<div style="display:flex; gap:10px; padding:2px 0 8px">' +
+      '<label style="flex:1; font-size:14px">ক্লাস শুরু<input type="time" data-js-cstart="1" value="' + c.start + '" style="width:100%; margin-top:4px" /></label>' +
+      '<label style="flex:1; font-size:14px">ক্লাস শেষ<input type="time" data-js-cend="1" value="' + c.end + '" style="width:100%; margin-top:4px" /></label></div>' +
+      '<p class="sub" style="margin:0 0 6px">কোন কোন দিন ক্লাস হয়:</p>' +
+      '<div style="display:flex; gap:6px; flex-wrap:wrap; padding-bottom:8px">' + chips + '</div>' +
+      '<p class="sub" style="margin:0">ক্লাস চলাকালীন পুরো সময় ফোন সাইলেন্ট থাকবে, শেষ হলে আগের মোডে ফিরে আসবে।</p>';
   }
   function syncUi(){
     var b = $('jsMasterBtn');
