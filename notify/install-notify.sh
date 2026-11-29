@@ -32,6 +32,7 @@ if 'DailyNotifyReceiver' not in xml:
              '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
              '    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />\n'
              '    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />\n'
+             '    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />\n'
              '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n')
     anchor = '<application'
     if anchor not in xml:
@@ -48,6 +49,9 @@ if 'DailyNotifyReceiver' not in xml:
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
 
@@ -96,6 +100,12 @@ new_body = ('public class MainActivity extends BridgeActivity {\n'
             '        registerPlugin(DailyNotifyPlugin.class);\n'
             '        registerPlugin(JamaatSilentPlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
+            '        /* v2.5: re-register the auto-silent windows natively on\n'
+            '           every launch, independent of the WebView/JS. */\n'
+            '        try {\n'
+            '            com.kholil.muslimpath.notify.JamaatSilentScheduler.regenerate(this);\n'
+            '            com.kholil.muslimpath.notify.JamaatSilentScheduler.reconcile(this);\n'
+            '        } catch (Exception ignored) {}\n'
             '    }\n'
             '}')
 s2, n = re.subn(r'public class MainActivity extends BridgeActivity \{\s*\}', new_body, s, count=1)
@@ -111,4 +121,7 @@ grep -q "JamaatSilentReceiver" "$MANIFEST"
 grep -q "JamaatSilentPlugin" "$MAINACT"
 grep -q "JamaatReminderActivity" "$MANIFEST"
 grep -q "USE_FULL_SCREEN_INTENT" "$MANIFEST"
+grep -q "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" "$MANIFEST"
+grep -q "MY_PACKAGE_REPLACED" "$MANIFEST"
+grep -q "JamaatSilentScheduler.regenerate" "$MAINACT"
 echo "DailyNotify installation complete."

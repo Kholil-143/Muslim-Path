@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.PowerManager;
 import android.provider.Settings;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -38,6 +39,13 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *     when a silent window starts. On Android 14+ this is a separate
  *     per-app permission the user grants once.
  *   openFullScreenIntentSettings() — opens that permission page.
+ *   saveRules({rules}) — v2.5: mirrors the user's auto-silent settings
+ *     natively, so boot / app-update / watchdog receivers can rebuild
+ *     the windows without the WebView. schedule() also accepts the
+ *     rules alongside the items and stores them the same way.
+ *   checkBatteryOpt() — v2.5: whether the app is exempt from battery
+ *     optimisation, without which the system may kill the scheduler.
+ *   openBatteryOptSettings() — asks for that exemption.
  */
 @CapacitorPlugin(name = "JamaatSilent")
 public class JamaatSilentPlugin extends Plugin {
@@ -49,10 +57,65 @@ public class JamaatSilentPlugin extends Plugin {
             call.reject("items missing");
             return;
         }
+        JSObject rules = call.getObject("rules");
+        if (rules != null) {
+            JamaatSilentScheduler.saveRules(getContext(), rules.toString());
+        }
         JamaatSilentScheduler.saveAndSchedule(getContext(), items.toString());
         JSObject ret = new JSObject();
         ret.put("scheduled", JamaatSilentScheduler.countStored(getContext()));
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void saveRules(PluginCall call) {
+        JSObject rules = call.getObject("rules");
+        if (rules == null) {
+            call.reject("rules missing");
+            return;
+        }
+        JamaatSilentScheduler.saveRules(getContext(), rules.toString());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void checkBatteryOpt(PluginCall call) {
+        boolean granted = true;
+        if (Build.VERSION.SDK_INT >= 23) {
+            PowerManager pm = (PowerManager) getContext()
+                    .getSystemService(Context.POWER_SERVICE);
+            granted = pm != null && pm.isIgnoringBatteryOptimizations(
+                    getContext().getPackageName());
+        }
+        JSObject ret = new JSObject();
+        ret.put("granted", granted);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openBatteryOptSettings(PluginCall call) {
+        try {
+            Intent i;
+            if (Build.VERSION.SDK_INT >= 23) {
+                i = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                        Uri.parse("package:" + getContext().getPackageName()));
+            } else {
+                i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getContext().getPackageName()));
+            }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            try {
+                Intent i2 = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                i2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(i2);
+                call.resolve();
+            } catch (Exception e2) {
+                call.reject("settings unavailable");
+            }
+        }
     }
 
     @PluginMethod
