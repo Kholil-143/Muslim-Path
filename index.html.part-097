@@ -1,4 +1,25 @@
-ে। অনুমতি না দিলে এই ফিচার কাজ করবে না।';
+   '<p class="sub" style="margin:0">ক্লাস চলাকালীন পুরো সময় ফোন সাইলেন্ট থাকবে, শেষ হলে আগের মোডে ফিরে আসবে।</p>';
+  }
+  function syncUi(){
+    var b = $('jsMasterBtn');
+    if (b){
+      b.textContent = 'অটো সাইলেন্ট: ' + (S.master ? 'অন' : 'অফ');
+      b.className = S.master ? 'btn gold' : 'btn ghost';
+    }
+    var m = $('jsMode');
+    if (m) m.value = S.mode;
+    renderRows();
+    renderClass();
+  }
+  function refreshDnd(){
+    var box = $('jsDndBox');
+    if (!box) return;
+    native('checkDndAccess', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsDndText');
+      if (t) t.textContent = g
+        ? '✅ Do Not Disturb অনুমতি দেওয়া আছে — অটো সাইলেন্ট ঠিকমতো কাজ করবে।'
+        : '⚠️ ফোন সাইলেন্ট করতে একবার Do Not Disturb অনুমতি দিতে হবে। অনুমতি না দিলে এই ফিচার কাজ করবে না।';
       var btn = $('jsDndBtn');
       if (btn) btn.style.display = g ? 'none' : '';
     }).catch(function(){ box.style.display = 'none'; });
@@ -8,7 +29,7 @@
     S.master = !S.master;
     save(); syncUi(); syncSilent(true);
     toast('জামাতের অটো সাইলেন্ট ' + (S.master ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-    if (S.master){ refreshDnd(); refreshExact(); refreshFsi(); }
+    if (S.master){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); }
   });
   var dndBtn = $('jsDndBtn');
   if (dndBtn) dndBtn.addEventListener('click', function(){
@@ -59,6 +80,28 @@
     native('openFullScreenIntentSettings', {}).catch(function(){});
     setTimeout(refreshFsi, 1500);
   });
+  /* v2.5: battery-optimisation exemption. If the system battery saver
+     is allowed to restrict this app, it can kill the alarm scheduler —
+     with this one-time exemption the auto-silent chain cannot be
+     switched off by the system. */
+  function refreshBatt(){
+    var box = $('jsBattBox');
+    if (!box) return;
+    native('checkBatteryOpt', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsBattText');
+      if (t) t.textContent = g
+        ? '✅ ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দেওয়া আছে — সিস্টেম এই অ্যাপের অ্যালার্ম বন্ধ করতে পারবে না।'
+        : '⚠️ ফোনের ব্যাটারি অপ্টিমাইজেশন এই অ্যাপের অ্যালার্ম বন্ধ করে দিতে পারে। একবার ছাড় দিয়ে রাখলে অটো সাইলেন্ট নিজে থেকে কখনো বন্ধ হবে না।';
+      var btn = $('jsBattBtn');
+      if (btn) btn.style.display = g ? 'none' : '';
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var battBtn = $('jsBattBtn');
+  if (battBtn) battBtn.addEventListener('click', function(){
+    native('openBatteryOptSettings', {}).catch(function(){});
+    setTimeout(refreshBatt, 1500);
+  });
   var modeSel = $('jsMode');
   if (modeSel) modeSel.addEventListener('change', function(){
     S.mode = modeSel.value === 'vibrate' ? 'vibrate' : 'silent';
@@ -86,7 +129,7 @@
       save(); renderClass(); syncSilent(true);
       return;
     }
-    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); }, 400);
+    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); }, 400);
   });
   document.addEventListener('change', function(e){
     var t = e.target;
@@ -112,12 +155,18 @@
     }
   });
   document.addEventListener('visibilitychange', function(){
-    if (!document.hidden){ syncSilent(false); refreshDnd(); refreshExact(); refreshFsi(); }
+    /* v2.5: forced re-sync on every return to the app. If a permission
+       (exact alarm / DND) was granted in the system settings meanwhile,
+       the alarms are re-registered under the new grant right away —
+       previously an unchanged signature skipped this and the alarms
+       stayed inexact until some value happened to change. */
+    if (!document.hidden){ syncSilent(true); refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); }
   });
   syncUi();
   refreshDnd();
   refreshExact();
   refreshFsi();
+  refreshBatt();
   syncSilent(true);
   setInterval(function(){ syncSilent(false); }, 15 * 60000);
 })();

@@ -1,4 +1,4 @@
-আফসোস না করে আজকের একটি তাওবা ও একটি নেক আমল দিয়েই নতুন যাত্রা শুরু হোক।\nউপসংহার ও দোয়া — বছরের শেষ এই দিনগুলো হোক আত্মসমালোচনা, তাওবা ও নতুন সংকল্পের দিন। আমরা যেন অতীতের গুনাহের জন্য কাঁদি এবং ভবিষ্যতের জন্য আল্লাহর কাছে সাহায্য চাই। হে আল্লাহ, বিগত বছরের আমাদের সকল গুনাহ মাফ করে দিন, আমাদের নেক আমলগুলো কবুল করুন, যারা আমাদের ছেড়ে কবরে চলে গেছেন তাদেরকে ক্ষমা করুন এবং নতুন বছরকে আমাদের জন্য ঈমান, আমল ও বরকতের বছর বানিয়ে দিন। আমিন।" }
+ফ না করা পর্যন্ত। নতুন বছরের জন্য বড় বড় প্রতিশ্রুতির বদলে ছোট ও পরিমাপযোগ্য লক্ষ্য ঠিক করা ভালো। অতীতের ব্যর্থতা নিয়ে শুধু আফসোস না করে আজকের একটি তাওবা ও একটি নেক আমল দিয়েই নতুন যাত্রা শুরু হোক।\nউপসংহার ও দোয়া — বছরের শেষ এই দিনগুলো হোক আত্মসমালোচনা, তাওবা ও নতুন সংকল্পের দিন। আমরা যেন অতীতের গুনাহের জন্য কাঁদি এবং ভবিষ্যতের জন্য আল্লাহর কাছে সাহায্য চাই। হে আল্লাহ, বিগত বছরের আমাদের সকল গুনাহ মাফ করে দিন, আমাদের নেক আমলগুলো কবুল করুন, যারা আমাদের ছেড়ে কবরে চলে গেছেন তাদেরকে ক্ষমা করুন এবং নতুন বছরকে আমাদের জন্য ঈমান, আমল ও বরকতের বছর বানিয়ে দিন। আমিন।" }
 ];
 (function renderWrittenBoyans(){
   function bnD(n){ return String(n).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
@@ -505,8 +505,25 @@ $('refreshBtn').addEventListener('click', function(){
     return items;
   }
   var lastSig = null;
+  /* v2.5: the settings themselves are mirrored natively ("rules"), so
+     boot / app-update / watchdog receivers can rebuild the windows
+     without this page ever loading again. The mirror is written only
+     when the user himself changes a setting — nothing anywhere resets
+     or turns off the states he chose. */
+  var lastRulesSig = null;
+  function currentRules(){
+    return { master: S.master, mode: S.mode, waqts: S.waqts, cls: S.cls };
+  }
+  function pushRules(){
+    var rules = currentRules();
+    var rsig = JSON.stringify(rules);
+    if (rsig === lastRulesSig) return;
+    lastRulesSig = rsig;
+    native('saveRules', { rules: rules }).catch(function(){ lastRulesSig = null; });
+  }
   function syncSilent(force){
     if (!window.Capacitor || !Capacitor.nativePromise) return;
+    pushRules();
     if (!S.master){
       if (lastSig !== 'off'){ lastSig = 'off'; native('cancelAll', {}).catch(function(){}); }
       return;
@@ -515,7 +532,7 @@ $('refreshBtn').addEventListener('click', function(){
     var sig = JSON.stringify(items);
     if (!force && sig === lastSig) return;
     lastSig = sig;
-    native('schedule', { items: items }).catch(function(){ lastSig = null; });
+    native('schedule', { items: items, rules: currentRules() }).catch(function(){ lastSig = null; });
   }
   function renderRows(){
     var box = $('jsRows');
@@ -546,25 +563,4 @@ $('refreshBtn').addEventListener('click', function(){
       '<label style="flex:1; font-size:14px">ক্লাস শেষ<input type="time" data-js-cend="1" value="' + c.end + '" style="width:100%; margin-top:4px" /></label></div>' +
       '<p class="sub" style="margin:0 0 6px">কোন কোন দিন ক্লাস হয়:</p>' +
       '<div style="display:flex; gap:6px; flex-wrap:wrap; padding-bottom:8px">' + chips + '</div>' +
-      '<p class="sub" style="margin:0">ক্লাস চলাকালীন পুরো সময় ফোন সাইলেন্ট থাকবে, শেষ হলে আগের মোডে ফিরে আসবে।</p>';
-  }
-  function syncUi(){
-    var b = $('jsMasterBtn');
-    if (b){
-      b.textContent = 'অটো সাইলেন্ট: ' + (S.master ? 'অন' : 'অফ');
-      b.className = S.master ? 'btn gold' : 'btn ghost';
-    }
-    var m = $('jsMode');
-    if (m) m.value = S.mode;
-    renderRows();
-    renderClass();
-  }
-  function refreshDnd(){
-    var box = $('jsDndBox');
-    if (!box) return;
-    native('checkDndAccess', {}).then(function(r){
-      var g = !!(r && r.granted);
-      var t = $('jsDndText');
-      if (t) t.textContent = g
-        ? '✅ Do Not Disturb অনুমতি দেওয়া আছে — অটো সাইলেন্ট ঠিকমতো কাজ করবে।'
-        : '⚠️ ফোন সাইলেন্ট করতে একবার Do Not Disturb অনুমতি দিতে হব
+   
