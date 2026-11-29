@@ -1,6 +1,10 @@
 package com.kholil.muslimpath.notify;
 
+import android.app.AlarmManager;
+import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
 import android.provider.Settings;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -23,6 +27,11 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *     (notification policy) access, without which Android will not let
  *     the app change the ringer mode.
  *   openDndSettings() — opens the system Do Not Disturb access page.
+ *   checkExactAlarm() — whether the app may schedule exact alarms
+ *     (v2.3). Without this, Android 12+ only allows inexact alarms,
+ *     which the system may defer past a whole silent window while the
+ *     phone is idle — the window then silently never happens.
+ *   openExactAlarmSettings() — opens the "Alarms & reminders" page.
  */
 @CapacitorPlugin(name = "JamaatSilent")
 public class JamaatSilentPlugin extends Plugin {
@@ -51,6 +60,38 @@ public class JamaatSilentPlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("granted", JamaatSilentScheduler.hasDndAccess(getContext()));
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void checkExactAlarm(PluginCall call) {
+        boolean granted = true;
+        if (Build.VERSION.SDK_INT >= 31) {
+            AlarmManager am = (AlarmManager) getContext()
+                    .getSystemService(Context.ALARM_SERVICE);
+            granted = am != null && am.canScheduleExactAlarms();
+        }
+        JSObject ret = new JSObject();
+        ret.put("granted", granted);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openExactAlarmSettings(PluginCall call) {
+        try {
+            Intent i;
+            if (Build.VERSION.SDK_INT >= 31) {
+                i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                        Uri.parse("package:" + getContext().getPackageName()));
+            } else {
+                i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getContext().getPackageName()));
+            }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("settings unavailable");
+        }
     }
 
     @PluginMethod

@@ -1,7 +1,8 @@
-t(false); refreshDnd(); }
+t(false); refreshDnd(); refreshExact(); }
   });
   syncUi();
   refreshDnd();
+  refreshExact();
   syncSilent(true);
   setInterval(function(){ syncSilent(false); }, 15 * 60000);
 })();

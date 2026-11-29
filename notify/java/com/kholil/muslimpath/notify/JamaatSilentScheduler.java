@@ -71,10 +71,10 @@ public class JamaatSilentScheduler {
                 int mode = o.optInt("mode", AudioManager.RINGER_MODE_SILENT);
                 if (end <= now) continue;
                 setAlarm(ctx, am, CODE_BASE + id * 2, end,
-                        JamaatSilentReceiver.ACTION_END, mode);
+                        JamaatSilentReceiver.ACTION_END, mode, end);
                 if (start > now) {
                     setAlarm(ctx, am, CODE_BASE + id * 2 + 1, start,
-                            JamaatSilentReceiver.ACTION_START, mode);
+                            JamaatSilentReceiver.ACTION_START, mode, end);
                 }
             }
         } catch (Exception ignored) {
@@ -105,10 +105,11 @@ public class JamaatSilentScheduler {
     }
 
     private static void setAlarm(Context ctx, AlarmManager am, int code, long t,
-                                 String action, int mode) {
+                                 String action, int mode, long endMs) {
         Intent intent = new Intent(ctx, JamaatSilentReceiver.class);
         intent.setAction(action);
         intent.putExtra("mode", mode);
+        intent.putExtra("endMs", endMs);
         PendingIntent pi = PendingIntent.getBroadcast(ctx, code, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         try {
@@ -131,6 +132,18 @@ public class JamaatSilentScheduler {
             if (am != null) am.cancel(pi);
             pi.cancel();
         }
+    }
+
+    /**
+     * Start-of-window entry point used by the alarm receiver (v2.3).
+     * Late-delivery guard: if the system delivered this start alarm long
+     * after the window already ended (inexact alarms can be deferred
+     * while the phone is idle), do NOT silence the phone now — the
+     * moment has passed. A one-minute grace covers trivial delays.
+     */
+    public static void applyStart(Context ctx, int mode, long endMs) {
+        if (endMs > 0 && System.currentTimeMillis() > endMs + 60000) return;
+        applyStart(ctx, mode);
     }
 
     /** Puts the phone into the given ringer mode, remembering the old one. */

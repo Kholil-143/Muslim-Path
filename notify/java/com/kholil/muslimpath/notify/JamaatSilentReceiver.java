@@ -15,7 +15,8 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         if (ACTION_START.equals(action)) {
             int mode = intent.getIntExtra("mode", AudioManager.RINGER_MODE_SILENT);
-            JamaatSilentScheduler.applyStart(context, mode);
+            long endMs = intent.getLongExtra("endMs", 0);
+            JamaatSilentScheduler.applyStart(context, mode, endMs);
         } else if (ACTION_END.equals(action)) {
             JamaatSilentScheduler.applyEnd(context);
         }

@@ -343,16 +343,18 @@ $('refreshBtn').addEventListener('click', function(){
     }
     return items;
   }
-  var done = false, permAsked = false;
+  var done = false;
   function schedule(){
     if (done || !enabled()) return;
     var items = buildItems();
     if (!items) return;
     done = true;
-    if (!permAsked){
-      permAsked = true;
-      try { if (!localStorage.getItem('di_notif_perm_asked')){ localStorage.setItem('di_notif_perm_asked', '1'); native('requestPermission', {}).catch(function(){}); } } catch(e){}
-    }
+    /* v2.3: check on every schedule run and ask until granted. The old
+       one-shot localStorage flag meant a single dismissed dialog disabled
+       the daily notification forever, with no way to ask again. */
+    native('checkPermission', {}).then(function(r){
+      if (!r || !r.granted) native('requestPermission', {}).catch(function(){});
+    }).catch(function(){});
     native('schedule', { items: items }).catch(function(){ done = false; });
   }
   function syncBtn(){
@@ -383,11 +385,14 @@ $('refreshBtn').addEventListener('click', function(){
     if (done || tries > 40){ clearInterval(iv); return; }
     schedule();
   }, 1500);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden){ done = false; schedule(); }
+  });
 })();
 </script>
 
 <script>
-/* ============ Jamaat auto-silent (v2.21) ============ */
+/* ============ Jamaat auto-silent (v2.3) ============ */
 (function(){
   var KEY = 'di_jamaat_silent';
   var WAQTS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
@@ -460,7 +465,8 @@ $('refreshBtn').addEventListener('click', function(){
         if (end <= now) return;
         items.push({ id: (dayNum % 100000) * 10 + wi, startMs: start, endMs: end, mode: S.mode === 'vibrate' ? 1 : 0 });
       });
-      /* Madrasa class window (slot 5): silent for the whole class. */
+      /* Madrasa class window (slot 5): silent from 5 minutes before
+         the class starts (departure time) until the class ends. */
       var c = S.cls;
       if (c.on && c.days[day.getDay()]
           && /^\d{1,2}:\d{2}$/.test(c.start) && /^\d{1,2}:\d{2}$/.test(c.end)){
@@ -468,7 +474,7 @@ $('refreshBtn').addEventListener('click', function(){
         var cs = frameEpoch(new Date(day.getFullYear(), day.getMonth(), day.getDate(), +sp[0], +sp[1], 0, 0));
         var ce = frameEpoch(new Date(day.getFullYear(), day.getMonth(), day.getDate(), +ep[0], +ep[1], 0, 0));
         if (ce <= cs) ce += 86400000;
-        if (ce > now) items.push({ id: (dayNum % 100000) * 10 + 5, startMs: cs, endMs: ce, mode: S.mode === 'vibrate' ? 1 : 0 });
+        if (ce > now) items.push({ id: (dayNum % 100000) * 10 + 5, startMs: cs - 5 * 60000, endMs: ce, mode: S.mode === 'vibrate' ? 1 : 0 });
       }
     }
     return items;
@@ -515,7 +521,7 @@ $('refreshBtn').addEventListener('click', function(){
       '<label style="flex:1; font-size:14px">ক্লাস শেষ<input type="time" data-js-cend="1" value="' + c.end + '" style="width:100%; margin-top:4px" /></label></div>' +
       '<p class="sub" style="margin:0 0 6px">কোন কোন দিন ক্লাস হয়:</p>' +
       '<div style="display:flex; gap:6px; flex-wrap:wrap; padding-bottom:8px">' + chips + '</div>' +
-      '<p class="sub" style="margin:0">ক্লাস চলাকালীন পুরো সময় ফোন সাইলেন্ট থাকবে, শেষ হলে আগের মোডে ফিরে আসবে।</p>';
+      '<p class="sub" style="margin:0">ক্লাস শুরুর ৫ মিনিট আগে থেকে ফোন সাইলেন্ট থাকবে, ক্লাস শেষ হলে আগের মোডে ফিরে আসবে।</p>';
   }
   function syncUi(){
     var b = $('jsMasterBtn');
@@ -546,12 +552,34 @@ $('refreshBtn').addEventListener('click', function(){
     S.master = !S.master;
     save(); syncUi(); syncSilent(true);
     toast('জামাতের অটো সাইলেন্ট ' + (S.master ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-    if (S.master) refreshDnd();
+    if (S.master){ refreshDnd(); refreshExact(); }
   });
   var dndBtn = $('jsDndBtn');
   if (dndBtn) dndBtn.addEventListener('click', function(){
     native('openDndSettings', {}).catch(function(){});
     setTimeout(refreshDnd, 1500);
+  });
+  /* v2.3: exact-alarm access. Without it Android only lets the app set
+     inexact alarms, which the system may defer past a whole jamaat/class
+     window while the phone is idle — the auto-silent then never happens.
+     With this one-time permission the alarms fire at the exact minute. */
+  function refreshExact(){
+    var box = $('jsExactBox');
+    if (!box) return;
+    native('checkExactAlarm', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsExactText');
+      if (t) t.textContent = g
+        ? '✅ সঠিক সময়ের অ্যালার্মের অনুমতি দেওয়া আছে — সাইলেন্ট ঠিক সময়ে হবে।'
+        : '⚠️ ঠিক সময়ে সাইলেন্ট হতে একবার "সঠিক সময়ের অ্যালার্ম" অনুমতি দিতে হবে। এই অনুমতি না দিলে ফোনের সিস্টেম অ্যালার্ম দেরি করে দিতে পারে — তখন সাইলেন্ট নাও হতে পারে।';
+      var btn = $('jsExactBtn');
+      if (btn) btn.style.display = g ? 'none' : '';
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var exactBtn = $('jsExactBtn');
+  if (exactBtn) exactBtn.addEventListener('click', function(){
+    native('openExactAlarmSettings', {}).catch(function(){});
+    setTimeout(refreshExact, 1500);
   });
   var modeSel = $('jsMode');
   if (modeSel) modeSel.addEventListener('change', function(){
@@ -580,7 +608,7 @@ $('refreshBtn').addEventListener('click', function(){
       save(); renderClass(); syncSilent(true);
       return;
     }
-    if (e.target.closest('[data-sub="settings"]')) setTimeout(refreshDnd, 400);
+    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); }, 400);
   });
   document.addEventListener('change', function(e){
     var t = e.target;
