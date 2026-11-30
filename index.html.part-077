@@ -1,3 +1,30 @@
+'';
+  JUZ_SEGS.forEach(function(seg, j){
+    var first = seg[0], fs = QURAN.surahs[first.s];
+    var cnt = 0; seg.forEach(function(x){ cnt += x.to - x.from + 1; });
+    html += '<button class="sitem" data-juzopen="' + j + '"><span class="no"><i>' + bn(j + 1) + '</i></span>' +
+      '<span class="tt"><b>পারা ' + bn(j + 1) + ' — ' + JUZ_NAMES[j] + '</b><span>শুরু: সূরা ' + SURA_BN[first.s] + ', আয়াত ' + bn(first.from + 1) + ' • মোট ' + bn(cnt) + ' আয়াত</span></span></button>';
+  });
+  $('juzList').innerHTML = html;
+}
+function switchQuranTab(tab){
+  quranTab = tab;
+  $('segSurah').setAttribute('aria-pressed', tab === 'surah' ? 'true' : 'false');
+  $('segJuz').setAttribute('aria-pressed', tab === 'juz' ? 'true' : 'false');
+  $('surahList').classList.toggle('hidden', tab !== 'surah');
+  $('juzList').classList.toggle('hidden', tab !== 'juz');
+  $('surahSearch').style.display = tab === 'surah' ? '' : 'none';
+  if (!QURAN) loadQuran();
+}
+$('segSurah').addEventListener('click', function(){ switchQuranTab('surah'); });
+$('segJuz').addEventListener('click', function(){ switchQuranTab('juz'); });
+$('surahSearch').addEventListener('input', function(){
+  var q = this.value.trim();
+  document.querySelectorAll('#surahList .sitem').forEach(function(el){
+    el.style.display = (!q || el.textContent.indexOf(q) > -1) ? '' : 'none';
+  });
+});
+$('surahList').addEventListener('click', function(e){
   var b = e.target.closest('[data-surah]'); if (b) openReader('surah', +b.getAttribute('data-surah'));
 });
 $('juzList').addEventListener('click', function(e){
@@ -513,7 +540,4 @@ var QUIZ = [
  { q:'পবিত্র কুরআনের সর্বপ্রথম অবতীর্ণ সূরা কোনটি?', o:['সূরা আল-ফাতিহা','সূরা আল-আলাক','সূরা আল-মুদ্দাসসির','সূরা আল-বাকারা'], a:1, e:'হেরা গুহায় সর্বপ্রথম সূরা আল-আলাকের প্রথম পাঁচটি আয়াত ("ইকরা বিসমি রাব্বিক...") অবতীর্ণ হয়।', s:'সহিহ বুখারি: ৩; সূরা আল-আলাক: ১–৫' },
  { q:'কুরআনের সবচেয়ে বড় (দীর্ঘতম) সূরা কোনটি?', o:['সূরা আলে-ইমরান','সূরা আন-নিসা','সূরা আল-বাকারা','সূরা আল-মায়িদা'], a:2, e:'সূরা আল-বাকারা কুরআনের দীর্ঘতম সূরা — এতে ২৮৬টি আয়াত রয়েছে এবং এটি মাদানী সূরা।', s:'সূরা আল-বাকারা (২৮৬ আয়াত)' },
  { q:'কুরআনে মোট কয়টি সূরা আছে?', o:['১১০টি','১১৪টি','১১৬টি','১২০টি'], a:1, e:'পবিত্র কুরআনে মোট ১১৪টি সূরা ও ৬২৩৬টি আয়াত রয়েছে (আয়াত গণনায় সামান্য মতভেদ আছে)।', s:'মুসহাফে উসমানি অনুযায়ী' },
- { q:'কোন সূরাকে "কুরআনের হৃদয়" বলা হয়?', o:['সূরা আর-রাহমান','সূরা আল-মুলক','সূরা ইয়াসিন','সূরা আল-কাহফ'], a:2, e:'রাসূলুল্লাহ ﷺ বলেছেন: "প্রতিটি জিনিসের একটি হৃদয় আছে, আর কুরআনের হৃদয় হলো সূরা ইয়াসিন।"', s:'সুনানে তিরমিযি: ২৮৮৭' },
- { q:'সর্বপ্রথম ওহি অবতীর্ণ হয় কোন গুহায়?', o:['সাওর গুহা','হেরা গুহা','কাহফ গুহা','উহুদ গুহা'], a:1, e:'মক্কার জাবালে নূর পাহাড়ের হেরা গুহায় রমজান মাসে প্রথম ওহি অবতীর্ণ হয়।', s:'সহিহ বুখারি: ৩' },
- { q:'ইসলামের স্তম্ভ মোট কয়টি?', o:['৪টি','৫টি','৬টি','৭টি'], a:1, e:'ইসলামের স্তম্ভ পাঁচটি: কালিমা শাহাদাত, নামাজ, যাকাত, রোজা ও হজ।', s:'সহিহ বুখারি: ৮; সহিহ মুসলিম: ১৬' },
- { q:'ফেরেশতাদের মধ্যে ওহি বহনকারী প্রধান ফেরেশতা কে?', o:['মিকাই
+ { q:'কোন সূরাকে "কুরআনের হৃদয়" বলা হয়?', o:['সূরা আর-র
