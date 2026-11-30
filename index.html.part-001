@@ -158,89 +158,6 @@
       <button class="tile" data-sub="settings"><span class="ic" data-ic="settings"></span>সেটিংস<small>থিম, লোকেশন, অ্যালার্ম ও অ্যাপের তথ্য</small></button>
     </div>
 
-    <div id="sub-settings" class="subview hidden">
-      <h2 class="sec">সেটিংস</h2>
-      <div class="card">
-        <h3 style="margin-top:0">থিম</h3>
-        <p class="sub" style="margin:0 0 10px">অ্যাপের রঙের ধরন বেছে নিন — সাদা, কালো বা রয়েল ব্লু।</p>
-        <div class="themepick">
-          <button type="button" data-settheme="light" aria-pressed="false">সাদা</button>
-          <button type="button" data-settheme="dark" aria-pressed="false">কালো</button>
-          <button type="button" data-settheme="blue" aria-pressed="false">রয়েল ব্লু</button>
-        </div>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">লোকেশন ও নামাজের সময়</h3>
-        <p class="sub" style="margin:0 0 10px">আপনার জেলা বেছে নিন — নামাজের সময়, সেহরি-ইফতার সব এই জায়গা অনুযায়ী দেখাবে।</p>
-        <select id="setCitySel" style="width:100%"></select>
-        <p class="sub" style="margin:10px 0 0">সময়ের হিসাব: ইসলামিক ফাউন্ডেশন বাংলাদেশ পদ্ধতি (ফজর ও এশা ১৮°, হানাফি আসর), স্থানীয় ক্যালেন্ডারের মতো সতর্কতামূলক সমন্বয়সহ (ফজর +১, যোহর +৩, মাগরিব +৩, এশা +১ মিনিট)।</p>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">কুরআনের আরবি হরফের আকার</h3>
-        <p class="sub" style="margin:0 0 10px">কুরআন পড়ার সময় আরবি লেখার আকার বেছে নিন — পছন্দটি সংরক্ষিত থাকবে।</p>
-        <div class="themepick" id="afontPick">
-          <button type="button" data-afont="s" aria-pressed="false">ছোট</button>
-          <button type="button" data-afont="m" aria-pressed="false">মাঝারি</button>
-          <button type="button" data-afont="l" aria-pressed="false">বড়</button>
-        </div>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">ডাউনলোড করা ডেটা</h3>
-        <p class="sub" style="margin:0 0 10px">ডাউনলোড করা অডিও (তিলাওয়াত/আজান) ও কিতাবের পৃষ্ঠা মুছে জায়গা খালি করুন। বুকমার্ক, সেটিংস ও পড়ার হিসাব মুছবে না।</p>
-        <button class="btn" id="clearDlBtn" type="button" style="width:100%">ডাউনলোড করা ডেটা মুছুন</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">নামাজের অ্যালার্ম ও আজান</h3>
-        <p class="sub" style="margin:0 0 10px">প্রতি ওয়াক্তের অ্যালার্ম, আজানের শব্দ ও সেহরি-ইফতারের রিমাইন্ডার ঠিক করুন।</p>
-        <button class="btn ghost" id="setAlarmBtn" style="width:100%">অ্যালার্ম সেটিংসে যান</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">জামাতের সময় অটো সাইলেন্ট</h3>
-        <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের জামাতের সময় নিজে বসিয়ে দিন — জামাতের ৫ মিনিট আগে ফোন নিজে নিজে সাইলেন্ট হয়ে যাবে এবং নির্দিষ্ট সময় পর আবার আগের মোডে ফিরে আসবে। শুক্রবার যোহরের সেটিংই জুমার জন্য প্রযোজ্য হবে।</p>
-        <button class="btn gold" id="jsMasterBtn" style="width:100%">অটো সাইলেন্ট: অন</button>
-        <div id="jsDndBox" style="margin-top:10px">
-          <p class="sub" id="jsDndText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsDndBtn" type="button" style="width:100%">Do Not Disturb অনুমতি দিন</button>
-        </div>
-        <div id="jsExactBox" style="margin-top:10px">
-          <p class="sub" id="jsExactText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsExactBtn" type="button" style="width:100%">সঠিক সময়ের অ্যালার্মের অনুমতি দিন</button>
-        </div>
-        <div id="jsFsiBox" style="margin-top:10px">
-          <p class="sub" id="jsFsiText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsFsiBtn" type="button" style="width:100%">পূর্ণ-স্ক্রিন রিমাইন্ডারের অনুমতি দিন</button>
-        </div>
-        <div id="jsBattBox" style="margin-top:10px">
-          <p class="sub" id="jsBattText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsBattBtn" type="button" style="width:100%">ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দিন</button>
-        </div>
-        <label style="display:block; margin-top:12px; font-weight:600">সাইলেন্টের ধরন
-          <select id="jsMode" style="width:100%; margin-top:6px">
-            <option value="silent">সম্পূর্ণ সাইলেন্ট</option>
-            <option value="vibrate">শুধু ভাইব্রেশন</option>
-          </select>
-        </label>
-        <div id="jsRows" style="margin-top:6px"></div>
-        <div id="jsClassBox"></div>
-        <p class="sub" style="margin:10px 0 0">সময়গুলো আপনার মসজিদের জামাত অনুযায়ী বদলে নিন — সেটিংস সংরক্ষিত থাকবে।</p>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">প্রতিদিনের আয়াত ও হাদিস</h3>
-        <p class="sub" style="margin:0 0 10px">প্রতিদিন সকাল ৬টায় আজকের আয়াত ও আজকের হাদিসের নোটিফিকেশন পান।</p>
-        <button class="btn gold" id="dailyNotifBtn" style="width:100%">নোটিফিকেশন: অন</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">অ্যাকাউন্ট</h3>
-        <p class="sub" style="margin:0 0 10px">Google দিয়ে সাইন ইন করলে আপনার হিসাব প্রোফাইলের সঙ্গে থাকে।</p>
-        <button class="btn ghost" id="setAccountBtn" style="width:100%">প্রোফাইল ও সাইন ইন</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v2.6<br><a href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" style="color:var(--linkc); font-weight:700">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a><br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
-        <p class="owner-btns" style="justify-content:flex-start; margin:10px 0 0"><a class="btn gold" href="tel:+8801910664497" style="text-decoration:none">📞 কল করুন</a><a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a><a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a><a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a></p>
-      </div>
-    </div>
-
     <div id="sub-names" class="subview hidden">
       <h2 class="sec">আল্লাহর ৯৯ নাম — আসমাউল হুসনা</h2>
       <p class="sub">রাসূলুল্লাহ ﷺ বলেছেন: "আল্লাহর নিরানব্বইটি নাম রয়েছে; যে তা মুখস্থ ও ধারণ করবে, সে জান্নাতে প্রবেশ করবে।" (সহিহ বুখারি: ২৭৩৬; সহিহ মুসলিম: ২৬৭৭)</p>
@@ -349,6 +266,92 @@
   </section>
 
   <!-- ================= PROFILE ================= -->
+  <section class="view" id="view-settings">
+      <h2 class="sec">সেটিংস</h2>
+      <div class="card">
+        <h3 style="margin-top:0">থিম</h3>
+        <p class="sub" style="margin:0 0 10px">অ্যাপের রঙের ধরন বেছে নিন — সাদা, কালো বা রয়েল ব্লু।</p>
+        <div class="themepick">
+          <button type="button" data-settheme="light" aria-pressed="false">সাদা</button>
+          <button type="button" data-settheme="dark" aria-pressed="false">কালো</button>
+          <button type="button" data-settheme="blue" aria-pressed="false">রয়েল ব্লু</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">লোকেশন ও নামাজের সময়</h3>
+        <p class="sub" style="margin:0 0 10px">আপনার জেলা বেছে নিন — নামাজের সময়, সেহরি-ইফতার সব এই জায়গা অনুযায়ী দেখাবে।</p>
+        <select id="setCitySel" style="width:100%"></select>
+        <p class="sub" style="margin:10px 0 0">সময়ের হিসাব: ইসলামিক ফাউন্ডেশন বাংলাদেশ পদ্ধতি (ফজর ও এশা ১৮°, হানাফি আসর), স্থানীয় ক্যালেন্ডারের মতো সতর্কতামূলক সমন্বয়সহ (ফজর +১, যোহর +৩, মাগরিব +৩, এশা +১ মিনিট)।</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">কুরআনের আরবি হরফের আকার</h3>
+        <p class="sub" style="margin:0 0 10px">কুরআন পড়ার সময় আরবি লেখার আকার বেছে নিন — পছন্দটি সংরক্ষিত থাকবে।</p>
+        <div class="themepick" id="afontPick">
+          <button type="button" data-afont="s" aria-pressed="false">ছোট</button>
+          <button type="button" data-afont="m" aria-pressed="false">মাঝারি</button>
+          <button type="button" data-afont="l" aria-pressed="false">বড়</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">ডাউনলোড করা ডেটা</h3>
+        <p class="sub" style="margin:0 0 10px">ডাউনলোড করা অডিও (তিলাওয়াত/আজান) ও কিতাবের পৃষ্ঠা মুছে জায়গা খালি করুন। বুকমার্ক, সেটিংস ও পড়ার হিসাব মুছবে না।</p>
+        <button class="btn" id="clearDlBtn" type="button" style="width:100%">ডাউনলোড করা ডেটা মুছুন</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">নামাজের অ্যালার্ম ও আজান</h3>
+        <p class="sub" style="margin:0 0 10px">প্রতি ওয়াক্তের অ্যালার্ম, আজানের শব্দ ও সেহরি-ইফতারের রিমাইন্ডার ঠিক করুন।</p>
+        <button class="btn ghost" id="setAlarmBtn" style="width:100%">অ্যালার্ম সেটিংসে যান</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">জামাতের সময় অটো সাইলেন্ট</h3>
+        <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের জামাতের সময় নিজে বসিয়ে দিন — জামাতের ৫ মিনিট আগে ফোন নিজে নিজে সাইলেন্ট হয়ে যাবে এবং নির্দিষ্ট সময় পর আবার আগের মোডে ফিরে আসবে। শুক্রবার যোহরের সেটিংই জুমার জন্য প্রযোজ্য হবে।</p>
+        <button class="btn gold" id="jsMasterBtn" style="width:100%">অটো সাইলেন্ট: অন</button>
+        <div id="jsDndBox" style="margin-top:10px">
+          <p class="sub" id="jsDndText" style="margin:0 0 8px"></p>
+          <button class="btn" id="jsDndBtn" type="button" style="width:100%">Do Not Disturb অনুমতি দিন</button>
+        </div>
+        <div id="jsExactBox" style="margin-top:10px">
+          <p class="sub" id="jsExactText" style="margin:0 0 8px"></p>
+          <button class="btn" id="jsExactBtn" type="button" style="width:100%">সঠিক সময়ের অ্যালার্মের অনুমতি দিন</button>
+        </div>
+        <div id="jsFsiBox" style="margin-top:10px">
+          <p class="sub" id="jsFsiText" style="margin:0 0 8px"></p>
+          <button class="btn" id="jsFsiBtn" type="button" style="width:100%">পূর্ণ-স্ক্রিন রিমাইন্ডারের অনুমতি দিন</button>
+        </div>
+        <div id="jsBattBox" style="margin-top:10px">
+          <p class="sub" id="jsBattText" style="margin:0 0 8px"></p>
+          <button class="btn" id="jsBattBtn" type="button" style="width:100%">ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দিন</button>
+        </div>
+        <div id="jsDiagBox" style="margin-top:10px">
+          <p class="sub" id="jsDiagText" style="margin:0"></p>
+        </div>
+        <label style="display:block; margin-top:12px; font-weight:600">সাইলেন্টের ধরন
+          <select id="jsMode" style="width:100%; margin-top:6px">
+            <option value="silent">সম্পূর্ণ সাইলেন্ট</option>
+            <option value="vibrate">শুধু ভাইব্রেশন</option>
+          </select>
+        </label>
+        <div id="jsRows" style="margin-top:6px"></div>
+        <div id="jsClassBox"></div>
+        <p class="sub" style="margin:10px 0 0">সময়গুলো আপনার মসজিদের জামাত অনুযায়ী বদলে নিন — সেটিংস সংরক্ষিত থাকবে।</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">প্রতিদিনের আয়াত ও হাদিস</h3>
+        <p class="sub" style="margin:0 0 10px">প্রতিদিন সকাল ৬টায় আজকের আয়াত ও আজকের হাদিসের নোটিফিকেশন পান।</p>
+        <button class="btn gold" id="dailyNotifBtn" style="width:100%">নোটিফিকেশন: অন</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">অ্যাকাউন্ট</h3>
+        <p class="sub" style="margin:0 0 10px">Google দিয়ে সাইন ইন করলে আপনার হিসাব প্রোফাইলের সঙ্গে থাকে।</p>
+        <button class="btn ghost" id="setAccountBtn" style="width:100%">প্রোফাইল ও সাইন ইন</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v2.7<br><a href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" style="color:var(--linkc); font-weight:700">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a><br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
+        <p class="owner-btns" style="justify-content:flex-start; margin:10px 0 0"><a class="btn gold" href="tel:+8801910664497" style="text-decoration:none">📞 কল করুন</a><a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a><a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a><a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a></p>
+      </div>
+    </section>
+
   <section class="view" id="view-profile">
     <h2 class="sec">আমার প্রোফাইল</h2>
     <div id="lastReadBox"></div>
@@ -589,4 +592,4 @@
   <section class="view" id="view-support">
     <h2 class="sec">সাপোর্ট — সাহায্য ও যোগাযোগ</h2>
     <div class="card" style="text-align:center; padding:24px 20px">
-      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAIAAgADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKTNLQAUUZpM0ALRRmjNABRRRmgAoopMigBaKbu56GnZoAKKTIozQAtFN3f7JpQc9qAFoopMigBaKMikyKAFooooAKKTIpc0AFFJkUuRQAUUZooAKKKMigAooyKMigAopCcdjRu9jQAtFJn2NLmgAopMijd7GgBaKTNLQAUUZozQAUUUZFABRSZozQAtFGRRkUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRSHpQAtFJmloAKKKKACiikzQAtFJml4oATFAxR2oFAC4FFFFABRRRQAUUUhoAWjikzxSUALxRxQKSgB1FIKWgAooooAKKM0h6UAGaOKTFFAC5o4NJSigA70cUGgUALRSGkHWgB1FFFACY5pcUd6KACiiigAooooAKKKKACiiigAowKKaetADqKQdKWgAooooAKKKKACiiigAooooAKKKKACiiigApD0paDQA2nDpSGjOKADvQaM0lAC9qSlzSUAFFFFABRRRQAueKSlBpD1oAM0oNJS4oAM0lFFABRRRQAUUUUAFLmkxWZrXiDSvD9skuo3BDytshgjUvLM391EHLH6VFSpClFzm7JdWVGLk7RV2atFeVeIfH/iYQxvZWC6VbTEKjuouJ3z90AD5Qx6BRuOQemDV/Q/BGsaldR6v4u1nVZAGEkWnG7OEwcgyFMDP+yowPU148c59vW9jhabk1u37qX36/hr0Ox4Lkhz1ZJfi/wCvmeiUopKK9s4Rc0lFFABRRRQAvNHSkpetABkUUYo6UAGaAaDSUALQelGeKM0AJRS44pKAFBpabTh0oAKQmlpD1oADQKSigBx6U2lJpKAFFLSDpS0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFB6UUh6UAJmjrRRQAuKSlzSUAFFFFABRRRQAUUUUAFBoooAKXNJRQAUUUUAFFFFABSikqrqOoWuk6Rc6leyeXb28Zkkb2A7e9TOahFyk7JDSbdkZfifxKmhW0dvaxpc6ncBjBA77UVVGWlkb+GNRyT+A5NeD6prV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
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAIAAgADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKTNLQAUUZpM0ALRRmjNABRRRmgAoopMigBaKbu56GnZoAKKTIozQAtFN3f7JpQc9qAFoopMigBaKMikyKAFooooAKKTIpc0AFFJkUuRQAUUZooAKKKMigAooyKMigAopCcdjRu9jQAtFJn2NLmgAopMijd7GgBaKTNLQAUUZozQAUUUZFABRSZozQAtFGRRkUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRSHpQAtFJmloAKKKKACiikzQAtFJml4oATFAxR2oFAC4FFFFABRRRQAUUUhoAWjikzxSUALxRxQKSgB1FIKWgAooooAKKM0h6UAGaOKTFFAC5o4NJSigA70cUGgUALRSGkHWgB1FFFACY5pcUd6KACiiigAooooAKKKKACiiigAowKKaetADqKQdKWgAooooAKKKKACiiigAooooAKKKKACiiigApD0paDQA2nDpSGjOKADvQaM0lAC9qSlzSUAFFFFABRRRQAueKSlBpD1oAM0oNJS4oAM0lFFABRRRQAUUUUAFLmkxWZrXiDSvD9skuo3BDytshgjUvLM391EHLH6VFSpClFzm7JdWVGLk7RV2atFeVeIfH/iYQxvZWC6VbTEKjuouJ3z90AD5Qx6BRuOQemDV/Q/BGsaldR6v4u1nVZAGEkWnG7OEwcgyFMDP+yowPU148c59vW9jhabk1u37qX36/hr0Ox4Lkhz1ZJfi/wCvmeiUopKK9s4Rc0lFFABRRRQAvNHSkpetABkUUYo6UAGaAaDSUALQelGeKM0AJRS44pKAFBpabTh0oAKQmlpD1oADQKSigBx6U2lJpKAFFLSDpS0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFB6UUh6UAJmjrRRQAuKSlzSUAFFFFABRRRQAUUUUAFBoooAKXNJRQAUUUUAFFFFABSikqrqOoWuk6Rc6leyeXb28Zkkb2A7e9TOahFyk7JDSbdkZfifxKmhW0dvaxpc6ncBjBA77UVVGWlkb+GNRyT+A5NeD6prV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
