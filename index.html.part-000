@@ -142,6 +142,7 @@
 
   main section.view{ display:none; padding-top:20px; }
   main section.view.on{ display:block; }
+  .subview{ padding-top:20px; }
   h2.sec{
     font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:24px; margin:6px 0 4px; color:var(--green-800);
     display:flex; align-items:center; gap:10px;
@@ -952,4 +953,4 @@
         <button type="button" data-qchip="dukhan">সূরা আদ-দুখান</button>
         <button type="button" data-qchip="sajdah">সূরা আস-সাজদাহ</button>
       </div>
-      <div class="seg" role="group" aria-label="তালিকার ধর
+      <div class="seg" role="group" aria-lab
