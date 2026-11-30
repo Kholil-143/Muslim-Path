@@ -1,3 +1,33 @@
+ the class start
+         until the class ends (no early lead — Khalilur, 2026-11-29). */
+      var c = S.cls;
+      if (c.on && c.days[day.getDay()]
+          && /^\d{1,2}:\d{2}$/.test(c.start) && /^\d{1,2}:\d{2}$/.test(c.end)){
+        var sp = c.start.split(':'), ep = c.end.split(':');
+        var cs = frameEpoch(new Date(day.getFullYear(), day.getMonth(), day.getDate(), +sp[0], +sp[1], 0, 0));
+        var ce = frameEpoch(new Date(day.getFullYear(), day.getMonth(), day.getDate(), +ep[0], +ep[1], 0, 0));
+        if (ce <= cs) ce += 86400000;
+        if (ce > now) items.push({ id: (dayNum % 100000) * 10 + 5, startMs: cs, endMs: ce, mode: S.mode === 'vibrate' ? 1 : 0, kind: 'class' });
+      }
+    }
+    return items;
+  }
+  var lastSig = null;
+  /* v2.5: the settings themselves are mirrored natively ("rules"), so
+     boot / app-update / watchdog receivers can rebuild the windows
+     without this page ever loading again. The mirror is written only
+     when the user himself changes a setting — nothing anywhere resets
+     or turns off the states he chose. */
+  var lastRulesSig = null;
+  function currentRules(){
+    return { master: S.master, mode: S.mode, waqts: S.waqts, cls: S.cls };
+  }
+  function pushRules(){
+    var rules = currentRules();
+    var rsig = JSON.stringify(rules);
+    if (rsig === lastRulesSig) return;
+    lastRulesSig = rsig;
+    native('saveRules', { rules: rules }).catch(function(){ lastRulesSig = null; });
   }
   function syncSilent(force){
     if (!window.Capacitor || !Capacitor.nativePromise) return;
