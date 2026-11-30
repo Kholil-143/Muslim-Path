@@ -1,4 +1,33 @@
- (মিনিট)<input type="number" min="5" max="180" step="5" data-js-dur="' + w + '" value="' + s.dur + '" style="width:100%; margin-top:4px" /></label></div>';
+  }
+  function syncSilent(force){
+    if (!window.Capacitor || !Capacitor.nativePromise) return;
+    pushRules();
+    if (!S.master){
+      if (lastSig !== 'off'){ lastSig = 'off'; native('cancelAll', {}).catch(function(){}); }
+      return;
+    }
+    var items = buildItems();
+    var sig = JSON.stringify(items);
+    if (!force && sig === lastSig) return;
+    lastSig = sig;
+    native('schedule', { items: items, rules: currentRules() }).then(function(r){
+      /* v2.7: positive sync confirmation — the plugin reports how many
+         windows it actually stored natively; the count is shown in the
+         diagnose line below, so a sync that never lands is visible. */
+      if (r && typeof r.scheduled === 'number') lastSyncCount = r.scheduled;
+      refreshDiag();
+    }, function(){ lastSig = null; });
+  }
+  function renderRows(){
+    var box = $('jsRows');
+    if (!box) return;
+    box.innerHTML = WAQTS.map(function(w){
+      var s = S.waqts[w];
+      return '<div class="tk-row"><span class="nm">' + wname(w) + '</span>' +
+        '<button class="tk' + (s.on ? ' done' : '') + '" data-js-tog="' + w + '">' + (s.on ? '✓ চালু' : 'বন্ধ') + '</button></div>' +
+        '<div style="display:flex; gap:10px; padding:2px 0 10px">' +
+        '<label style="flex:1; font-size:14px">জামাতের সময়<input type="time" data-js-time="' + w + '" value="' + s.time + '" style="width:100%; margin-top:4px" /></label>' +
+        '<label style="flex:1; font-size:14px">সাইলেন্ট থাকবে (মিনিট)<input type="number" min="5" max="180" step="5" data-js-dur="' + w + '" value="' + s.dur + '" style="width:100%; margin-top:4px" /></label></div>';
     }).join('');
   }
   function renderClass(){
@@ -49,7 +78,7 @@
     S.master = !S.master;
     save(); syncUi(); syncSilent(true);
     toast('জামাতের অটো সাইলেন্ট ' + (S.master ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-    if (S.master){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); }
+    if (S.master){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }
   });
   var dndBtn = $('jsDndBtn');
   if (dndBtn) dndBtn.addEventListener('click', function(){
@@ -122,6 +151,69 @@
     native('openBatteryOptSettings', {}).catch(function(){});
     setTimeout(refreshBatt, 1500);
   });
+  /* v2.7: native diagnostics line in the Settings card. The native
+     side records every alarm firing, every applied or skipped window
+     and every rebuild of the schedule; this renders that record, so
+     if auto-silent ever fails again the reason is on screen in
+     Bengali — never another silent no-op. */
+  var lastSyncCount = null;
+  var RESULT_BN = {
+    APPLIED: 'সফলভাবে সাইলেন্ট হয়েছে',
+    NO_DND: 'Do Not Disturb অনুমতি নেই',
+    LATE_DISCARDED: 'অ্যালার্ম দেরিতে পৌঁছেছিল, তাই সাইলেন্ট হয়নি',
+    EXCEPTION: 'কারিগরি ত্রুটি ঘটেছে',
+    NO_RULES: 'সেটিংস ফোনে সংরক্ষিত হয়নি',
+    ZERO_WINDOWS: 'কোনো উইন্ডো তৈরি হয়নি',
+    NO_WINDOWS: 'কোনো উইন্ডো তৈরি হয়নি',
+    PARSE_FAIL: 'সংরক্ষিত সেটিংস পড়া যায়নি',
+    RESTORED: 'আগের মোডে ফিরে এসেছে',
+    KEPT_BY_OVERLAP: 'অন্য উইন্ডো চলায় সাইলেন্ট রাখা হয়েছে'
+  };
+  function fmtMs(ms){
+    if (!ms) return '';
+    var d = new Date(ms);
+    return bnD(d.getDate()) + '/' + bnD(d.getMonth() + 1) + ', ' + dayPart(d) + ' ' + bnTime(d);
+  }
+  function refreshDiag(){
+    var box = $('jsDiagBox');
+    if (!box) return;
+    native('diagnose', {}).then(function(r){
+      var t = $('jsDiagText');
+      if (!t || !r) return;
+      var lines = [];
+      var nw = (typeof r.storedWindows === 'number') ? r.storedWindows : 0;
+      var line1 = 'সংরক্ষিত উইন্ডো: ' + bnD(nw) + 'টি';
+      if (lastSyncCount !== null) line1 += ' · সর্বশেষ সিঙ্ক: ' + bnD(lastSyncCount) + 'টি';
+      lines.push(line1);
+      if (r.lastRegenAt){
+        var rl = 'সর্বশেষ হিসাব: ' + fmtMs(r.lastRegenAt);
+        if (typeof r.lastRegenWindows === 'number' && r.lastRegenWindows >= 0) rl += ' — ' + bnD(r.lastRegenWindows) + 'টি উইন্ডো তৈরি হয়েছে';
+        lines.push(rl);
+      }
+      if (r.nextStartMs) lines.push('পরের উইন্ডো: ' + fmtMs(r.nextStartMs));
+      if (r.lastStartAt){
+        lines.push('সর্বশেষ সাইলেন্ট: ' + fmtMs(r.lastStartAt) + ' — ' + (RESULT_BN[r.lastStartResult] || r.lastStartResult || ''));
+      } else {
+        lines.push('সর্বশেষ সাইলেন্ট: এখনো হয়নি');
+      }
+      if (r.lastEndAt){
+        lines.push('সর্বশেষ মোড ফেরত: ' + fmtMs(r.lastEndAt) + ' — ' + (RESULT_BN[r.lastEndResult] || r.lastEndResult || ''));
+      }
+      if (r.lastSkipReason){
+        lines.push('শেষ ব্যর্থতা: ' + (RESULT_BN[r.lastSkipReason] || r.lastSkipReason) + (r.lastSkipAt ? ' (' + fmtMs(r.lastSkipAt) + ')' : ''));
+      }
+      if (r.lastRecoveryAt){
+        lines.push('পুনরুদ্ধার: ব্যাকআপ সেটিংস থেকে (' + fmtMs(r.lastRecoveryAt) + ')');
+      }
+      if (r.lastFiringAt){
+        lines.push('সর্বশেষ অ্যালার্ম পৌঁছেছে: ' + fmtMs(r.lastFiringAt));
+      }
+      if (r.rulesPresent === false){
+        lines.push('⚠️ সেটিংস এখনো ফোনে সংরক্ষিত হয়নি');
+      }
+      t.innerHTML = lines.join('<br>');
+    }).catch(function(){ box.style.display = 'none'; });
+  }
   var modeSel = $('jsMode');
   if (modeSel) modeSel.addEventListener('change', function(){
     S.mode = modeSel.value === 'vibrate' ? 'vibrate' : 'silent';
@@ -149,7 +241,7 @@
       save(); renderClass(); syncSilent(true);
       return;
     }
-    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); }, 400);
+    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }, 400);
   });
   document.addEventListener('change', function(e){
     var t = e.target;
@@ -180,13 +272,14 @@
        the alarms are re-registered under the new grant right away —
        previously an unchanged signature skipped this and the alarms
        stayed inexact until some value happened to change. */
-    if (!document.hidden){ syncSilent(true); refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); }
+    if (!document.hidden){ syncSilent(true); refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }
   });
   syncUi();
   refreshDnd();
   refreshExact();
   refreshFsi();
   refreshBatt();
+  refreshDiag();
   syncSilent(true);
   setInterval(function(){ syncSilent(false); }, 15 * 60000);
 })();
