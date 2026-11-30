@@ -118,6 +118,44 @@ public class JamaatSilentPlugin extends Plugin {
         }
     }
 
+    /**
+     * v2.7: one-call diagnostics for the auto-silent Settings card —
+     * the permission states plus everything the native side recorded
+     * about itself (stored windows, next window, last alarm firing,
+     * last start/end outcomes, last skip reason, regeneration stats).
+     * Until v2.6 every native failure was invisible from the app.
+     */
+    @PluginMethod
+    public void diagnose(PluginCall call) {
+        JSObject ret = new JSObject();
+        try {
+            org.json.JSONObject d = JamaatSilentScheduler.diagnoseData(getContext());
+            java.util.Iterator<String> keys = d.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                ret.put(k, d.get(k));
+            }
+        } catch (Exception ignored) {
+        }
+        ret.put("dndGranted", JamaatSilentScheduler.hasDndAccess(getContext()));
+        boolean exact = true;
+        if (Build.VERSION.SDK_INT >= 31) {
+            AlarmManager am = (AlarmManager) getContext()
+                    .getSystemService(Context.ALARM_SERVICE);
+            exact = am != null && am.canScheduleExactAlarms();
+        }
+        ret.put("exactGranted", exact);
+        boolean batt = true;
+        if (Build.VERSION.SDK_INT >= 23) {
+            PowerManager pm = (PowerManager) getContext()
+                    .getSystemService(Context.POWER_SERVICE);
+            batt = pm != null && pm.isIgnoringBatteryOptimizations(
+                    getContext().getPackageName());
+        }
+        ret.put("batteryExempt", batt);
+        call.resolve(ret);
+    }
+
     @PluginMethod
     public void cancelAll(PluginCall call) {
         JamaatSilentScheduler.cancelAll(getContext());

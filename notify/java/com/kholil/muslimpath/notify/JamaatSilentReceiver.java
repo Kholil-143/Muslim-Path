@@ -16,6 +16,10 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         String action = intent.getAction();
+        /* v2.7: stamp every delivery before anything else runs, so the
+           Settings diagnose line can prove whether alarms reach this
+           receiver at all (and when one last did). */
+        JamaatSilentScheduler.recordFiring(context, action);
         if (ACTION_WATCHDOG.equals(action)) {
             JamaatSilentScheduler.regenerate(context);
             JamaatSilentScheduler.reconcile(context);

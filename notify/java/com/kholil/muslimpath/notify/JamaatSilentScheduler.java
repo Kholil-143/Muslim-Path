@@ -1,6 +1,8 @@
 package com.kholil.muslimpath.notify;
 
 import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -43,6 +45,214 @@ public class JamaatSilentScheduler {
     private static final int CODE_BASE = 710000;
     private static final int WATCHDOG_CODE = 719999;
 
+    /* v2.7 — diagnostics: every alarm firing, every applied/skipped
+       window and every regeneration leaves a trace in the same prefs,
+       readable through the plugin's diagnose() and shown in the app's
+       auto-silent Settings card. Until v2.6 every failure path in this
+       class returned silently, so a broken chain was invisible: the
+       settings screen showed everything green while nothing ever
+       fired. These keys are the fix for that blindness — they never
+       influence scheduling, they only record what actually happened. */
+    private static final String KEY_LAST_FIRING_AT = "last_firing_at";
+    private static final String KEY_LAST_FIRING_ACTION = "last_firing_action";
+    private static final String KEY_LAST_START_AT = "last_start_at";
+    private static final String KEY_LAST_START_RESULT = "last_start_result";
+    private static final String KEY_LAST_END_AT = "last_end_at";
+    private static final String KEY_LAST_END_RESULT = "last_end_result";
+    private static final String KEY_LAST_SKIP_REASON = "last_skip_reason";
+    private static final String KEY_LAST_SKIP_AT = "last_skip_at";
+    private static final String KEY_LAST_REGEN_AT = "last_regen_at";
+    private static final String KEY_LAST_REGEN_WINDOWS = "last_regen_windows";
+    private static final String KEY_RULES_PRESENT = "rules_present";
+    /* v2.7 Prong A: a redundant second copy of the rules, written on
+       every validated saveRules(). If the primary copy is ever
+       unreadable (partial write, storage corruption, format drift),
+       regenerate() falls back to this copy — and heals the primary
+       from it — instead of silently scheduling zero windows. */
+    private static final String KEY_RULES_BACKUP = "rules_backup";
+    private static final String KEY_LAST_RECOVERY_AT = "last_recovery_at";
+    private static final String KEY_LAST_RECOVERY_SOURCE = "last_recovery_source";
+    private static final String KEY_LAST_ALERT_AT = "last_alert_at";
+    private static final String KEY_LAST_ALERT_REASON = "last_alert_reason";
+    private static final String ALERT_CHANNEL = "auto_silent_alerts";
+    private static final int ALERT_ID = 720002;
+    private static final long ALERT_THROTTLE_MS = 6L * 3600L * 1000L;
+
+    public static final String RESULT_APPLIED = "APPLIED";
+    public static final String RESULT_NO_DND = "NO_DND";
+    public static final String RESULT_LATE = "LATE_DISCARDED";
+    public static final String RESULT_EXCEPTION = "EXCEPTION";
+    public static final String RESULT_NO_RULES = "NO_RULES";
+    public static final String RESULT_ZERO_WINDOWS = "ZERO_WINDOWS";
+    public static final String RESULT_PARSE_FAIL = "PARSE_FAIL";
+    public static final String RESULT_RESTORED = "RESTORED";
+    public static final String RESULT_KEPT_OVERLAP = "KEPT_BY_OVERLAP";
+
+    private static SharedPreferences prefs(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    /** v2.7: the receiver stamps every delivery it actually gets. */
+    public static void recordFiring(Context ctx, String action) {
+        try {
+            prefs(ctx).edit()
+                    .putLong(KEY_LAST_FIRING_AT, System.currentTimeMillis())
+                    .putString(KEY_LAST_FIRING_ACTION,
+                            action == null ? "" : action)
+                    .apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void recordStart(Context ctx, String result) {
+        try {
+            SharedPreferences.Editor e = prefs(ctx).edit()
+                    .putLong(KEY_LAST_START_AT, System.currentTimeMillis())
+                    .putString(KEY_LAST_START_RESULT, result);
+            if (!RESULT_APPLIED.equals(result)) {
+                e.putLong(KEY_LAST_SKIP_AT, System.currentTimeMillis())
+                        .putString(KEY_LAST_SKIP_REASON, result);
+            }
+            e.apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void recordEnd(Context ctx, String result) {
+        try {
+            prefs(ctx).edit()
+                    .putLong(KEY_LAST_END_AT, System.currentTimeMillis())
+                    .putString(KEY_LAST_END_RESULT, result)
+                    .apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void recordSkip(Context ctx, String reason) {
+        try {
+            prefs(ctx).edit()
+                    .putLong(KEY_LAST_SKIP_AT, System.currentTimeMillis())
+                    .putString(KEY_LAST_SKIP_REASON, reason)
+                    .apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** v2.7 Prong A: stamps a fallback recovery so the Settings card
+     *  can show that the backup copy saved the schedule. */
+    private static void recordRecovery(Context ctx, String source) {
+        try {
+            prefs(ctx).edit()
+                    .putLong(KEY_LAST_RECOVERY_AT, System.currentTimeMillis())
+                    .putString(KEY_LAST_RECOVERY_SOURCE, source)
+                    .apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * v2.7: a failure the user can SEE. Posted when a firing finds Do
+     * Not Disturb access missing, when the native side holds no rules
+     * and no windows at all, or when the saved rules cannot be parsed.
+     * Throttled to one alert per reason per 6 hours so a broken state
+     * informs without spamming. If the app lacks notification
+     * permission the system drops this quietly — the in-app diagnose
+     * line in Settings remains the primary surface.
+     */
+    public static void postAlert(Context ctx, String reason, String text) {
+        try {
+            SharedPreferences sp = prefs(ctx);
+            long now = System.currentTimeMillis();
+            if (reason.equals(sp.getString(KEY_LAST_ALERT_REASON, ""))
+                    && now - sp.getLong(KEY_LAST_ALERT_AT, 0) < ALERT_THROTTLE_MS) {
+                return;
+            }
+            sp.edit().putLong(KEY_LAST_ALERT_AT, now)
+                    .putString(KEY_LAST_ALERT_REASON, reason).apply();
+            NotificationManager nm = (NotificationManager)
+                    ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel(ALERT_CHANNEL,
+                        "অটো সাইলেন্ট সতর্কবার্তা",
+                        NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription("অটো সাইলেন্ট কাজ করতে না পারলে জানানো হয়");
+                nm.createNotificationChannel(ch);
+            }
+            Intent open = ctx.getPackageManager()
+                    .getLaunchIntentForPackage(ctx.getPackageName());
+            PendingIntent pi = null;
+            if (open != null) {
+                open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                pi = PendingIntent.getActivity(ctx, ALERT_ID, open,
+                        PendingIntent.FLAG_UPDATE_CURRENT
+                                | PendingIntent.FLAG_IMMUTABLE);
+            }
+            Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(ctx, ALERT_CHANNEL)
+                    : new Notification.Builder(ctx);
+            b.setSmallIcon(ctx.getApplicationInfo().icon)
+                    .setContentTitle("অটো সাইলেন্ট কাজ করতে পারেনি")
+                    .setContentText(text)
+                    .setStyle(new Notification.BigTextStyle().bigText(text))
+                    .setAutoCancel(true);
+            if (pi != null) b.setContentIntent(pi);
+            if (Build.VERSION.SDK_INT < 26) {
+                b.setPriority(Notification.PRIORITY_HIGH);
+            }
+            nm.notify(ALERT_ID, b.build());
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * v2.7: everything the Settings card needs to show what the native
+     * side actually holds and what it last did — stored window count,
+     * next window, last alarm firing, last start/end outcomes, last
+     * skip reason and last regeneration stats.
+     */
+    public static JSONObject diagnoseData(Context ctx) {
+        JSONObject d = new JSONObject();
+        SharedPreferences sp = prefs(ctx);
+        try {
+            d.put("storedWindows", countStored(ctx));
+            d.put("rulesPresent", sp.getBoolean(KEY_RULES_PRESENT, false)
+                    || sp.getString(KEY_RULES, null) != null);
+            d.put("lastFiringAt", sp.getLong(KEY_LAST_FIRING_AT, 0));
+            d.put("lastFiringAction", sp.getString(KEY_LAST_FIRING_ACTION, ""));
+            d.put("lastStartAt", sp.getLong(KEY_LAST_START_AT, 0));
+            d.put("lastStartResult", sp.getString(KEY_LAST_START_RESULT, ""));
+            d.put("lastEndAt", sp.getLong(KEY_LAST_END_AT, 0));
+            d.put("lastEndResult", sp.getString(KEY_LAST_END_RESULT, ""));
+            d.put("lastSkipReason", sp.getString(KEY_LAST_SKIP_REASON, ""));
+            d.put("lastSkipAt", sp.getLong(KEY_LAST_SKIP_AT, 0));
+            d.put("lastRegenAt", sp.getLong(KEY_LAST_REGEN_AT, 0));
+            d.put("lastRegenWindows", sp.getInt(KEY_LAST_REGEN_WINDOWS, -1));
+            d.put("lastRecoveryAt", sp.getLong(KEY_LAST_RECOVERY_AT, 0));
+            d.put("lastRecoverySource", sp.getString(KEY_LAST_RECOVERY_SOURCE, ""));
+            long nextStart = 0, nextEnd = 0;
+            String json = sp.getString(KEY_ITEMS, null);
+            if (json != null) {
+                long now = System.currentTimeMillis();
+                JSONArray arr = new JSONArray(json);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.getJSONObject(i);
+                    long s = o.optLong("startMs", 0);
+                    long e = o.optLong("endMs", 0);
+                    if (e > now && (nextStart == 0 || s < nextStart)) {
+                        nextStart = s;
+                        nextEnd = e;
+                    }
+                }
+            }
+            d.put("nextStartMs", nextStart);
+            d.put("nextEndMs", nextEnd);
+        } catch (Exception ignored) {
+        }
+        return d;
+    }
+
     private static final String[] WAQT_KEYS = {"fajr", "dhuhr", "asr", "maghrib", "isha"};
     private static final String[] WAQT_NAMES = {"ফজর", "যোহর", "আসর", "মাগরিব", "এশা"};
 
@@ -68,25 +278,85 @@ public class JamaatSilentScheduler {
      * windows without the WebView. Never modified by any other path.
      */
     public static void saveRules(Context ctx, String rulesJson) {
+        /* v2.7 Prong A: validate BEFORE storing, and keep a redundant
+           backup copy. A payload that does not parse is refused (and
+           the refusal recorded) so one bad write can never destroy
+           the last good settings; regenerate() falls back to the
+           backup copy if the primary copy is ever unreadable. */
+        try {
+            new JSONObject(rulesJson);
+        } catch (Exception e) {
+            recordSkip(ctx, RESULT_PARSE_FAIL);
+            return;
+        }
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putString(KEY_RULES, rulesJson).apply();
+                .edit().putString(KEY_RULES, rulesJson)
+                .putString(KEY_RULES_BACKUP, rulesJson)
+                .putBoolean(KEY_RULES_PRESENT, true).apply();
     }
 
     /**
      * Rebuilds the stored windows from the saved rules and (re)registers
-     * every alarm. Falls back to re-registering the previously stored
-     * windows when no rules have been saved yet (e.g. first boot after
-     * updating from an older version, before the app is opened once).
+     * every alarm. v2.7 Prong A — defensive by design, because the exact
+     * culprit behind the silent failures could not be pinned to one
+     * line: the rules are re-read and re-parsed on every call; a
+     * primary copy that fails to parse falls back to the redundant
+     * backup copy (and is healed from it); if both copies are
+     * unreadable the last stored windows are re-registered rather than
+     * dropped; and a rebuild yielding zero windows while at least one
+     * waqt or the class is enabled is treated as a failure
+     * (ZERO_WINDOWS) — the previous windows are kept — instead of
+     * silently replacing a working schedule with nothing. Falls back
+     * to re-registering the previously stored windows when no rules
+     * have been saved yet (e.g. first boot after updating from an
+     * older version, before the app is opened once).
      */
     public static void regenerate(Context ctx) {
         SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String rulesJson = sp.getString(KEY_RULES, null);
-        if (rulesJson == null) {
+        JSONObject rules = null;
+        if (rulesJson != null) {
+            try {
+                rules = new JSONObject(rulesJson);
+            } catch (Exception e) {
+                /* The primary copy is unreadable: record and alert,
+                   then try the backup copy instead of giving up. */
+                recordSkip(ctx, RESULT_PARSE_FAIL);
+                postAlert(ctx, RESULT_PARSE_FAIL,
+                        "অটো সাইলেন্টের সংরক্ষিত সেটিংস পড়া যায়নি। Muslim Path "
+                                + "অ্যাপটি একবার খুলুন — সেটিংস আবার সংরক্ষিত হবে।");
+                String backup = sp.getString(KEY_RULES_BACKUP, null);
+                if (backup != null) {
+                    try {
+                        rules = new JSONObject(backup);
+                        /* Heal the primary copy from the backup. */
+                        sp.edit().putString(KEY_RULES, backup).apply();
+                        recordRecovery(ctx, "backup");
+                    } catch (Exception ignored) {
+                    }
+                }
+            }
+        }
+        if (rules == null) {
+            if (rulesJson == null) {
+                /* v2.7: no rules mirrored yet. If there are also no stored
+                   windows, the native side holds nothing at all — record it
+                   (and, throttled, alert) instead of staying silent. */
+                if (countStored(ctx) == 0) {
+                    recordSkip(ctx, RESULT_NO_RULES);
+                    postAlert(ctx, RESULT_NO_RULES,
+                            "অটো সাইলেন্টের সেটিংস ফোনে সংরক্ষিত হয়নি। Muslim Path "
+                                    + "অ্যাপটি একবার খুলুন — সেটিংস সংরক্ষিত হলেই "
+                                    + "অটো সাইলেন্ট কাজ শুরু করবে।");
+                }
+            }
+            /* No usable rules (none saved, or both copies unreadable):
+               re-register whatever windows are already stored rather
+               than dropping to zero. */
             scheduleStored(ctx);
             return;
         }
         try {
-            JSONObject rules = new JSONObject(rulesJson);
             if (!rules.optBoolean("master", true)) {
                 /* The user himself turned the master switch off: clear
                    the windows and alarms and restore the ringer, but
@@ -99,13 +369,64 @@ public class JamaatSilentScheduler {
                 return;
             }
             JSONArray items = buildItems(rules);
+            /* v2.7 Prong A: validate the window count before trusting
+               it. Zero windows while a waqt or the class is enabled
+               means the rules did not yield what they describe — keep
+               the previously stored windows, record ZERO_WINDOWS and
+               alert, instead of replacing the schedule with nothing. */
+            if (items.length() == 0 && anyEnabled(rules)) {
+                sp.edit()
+                        .putLong(KEY_LAST_REGEN_AT, System.currentTimeMillis())
+                        .putInt(KEY_LAST_REGEN_WINDOWS, 0)
+                        .apply();
+                recordSkip(ctx, RESULT_ZERO_WINDOWS);
+                postAlert(ctx, RESULT_ZERO_WINDOWS,
+                        "অটো সাইলেন্টের সেটিংস থেকে কোনো সময়সূচি তৈরি হয়নি। Muslim Path "
+                                + "অ্যাপটি একবার খুলুন — সেটিংস আবার সংরক্ষিত হবে।");
+                scheduleStored(ctx);
+                return;
+            }
             cancelAlarms(ctx);
             sp.edit().putString(KEY_ITEMS, items.toString()).apply();
+            /* v2.7: regeneration leaves a trace — when it ran and how
+               many windows it produced. */
+            sp.edit()
+                    .putLong(KEY_LAST_REGEN_AT, System.currentTimeMillis())
+                    .putInt(KEY_LAST_REGEN_WINDOWS, items.length())
+                    .apply();
+            if (items.length() == 0) {
+                recordSkip(ctx, RESULT_ZERO_WINDOWS);
+            }
             scheduleStored(ctx);
             reconcile(ctx);
         } catch (Exception e) {
+            /* v2.7: a failure while rebuilding used to vanish into
+               this catch — now it is recorded and alerted, and the
+               previously stored windows are re-registered. */
+            recordSkip(ctx, RESULT_PARSE_FAIL);
+            postAlert(ctx, RESULT_PARSE_FAIL,
+                    "অটো সাইলেন্টের সংরক্ষিত সেটিংস পড়া যায়নি। Muslim Path "
+                            + "অ্যাপটি একবার খুলুন — সেটিংস আবার সংরক্ষিত হবে।");
             scheduleStored(ctx);
         }
+    }
+
+    /** v2.7 Prong A: does the rules JSON enable at least one window
+     *  source (any waqt, or the madrasa class)? */
+    private static boolean anyEnabled(JSONObject rules) {
+        try {
+            JSONObject waqts = rules.optJSONObject("waqts");
+            if (waqts != null) {
+                for (int i = 0; i < WAQT_KEYS.length; i++) {
+                    JSONObject w = waqts.optJSONObject(WAQT_KEYS[i]);
+                    if (w != null && w.optBoolean("on", false)) return true;
+                }
+            }
+            JSONObject cls = rules.optJSONObject("cls");
+            if (cls != null && cls.optBoolean("on", false)) return true;
+        } catch (Exception ignored) {
+        }
+        return false;
     }
 
     /**
@@ -331,7 +652,10 @@ public class JamaatSilentScheduler {
                                     o.optString("label", ""), o.optLong("jamaatMs", 0));
                         }
                     }
-                } catch (Exception ignored) {
+                } catch (Exception e) {
+                    /* v2.7: stored windows that cannot be parsed are a
+                       finding, not a shrug — record the skip. */
+                    recordSkip(ctx, RESULT_PARSE_FAIL);
                 }
             }
         }
@@ -388,6 +712,32 @@ public class JamaatSilentScheduler {
         }
         PendingIntent pi = PendingIntent.getBroadcast(ctx, code, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        /* v2.7: window START alarms also go through setAlarmClock —
+           the most deferral-resistant delivery Android offers (it is
+           the API alarm-clock apps use; it fires through Doze and is
+           not subject to the allow-while-idle rate limits that can
+           push an inexact start past a short jamaat window). The
+           show intent opens the app, like an alarm clock's. END alarms
+           and the watchdog keep the exact path below. Any failure of
+           the alarm-clock call falls through to that same path. */
+        if (JamaatSilentReceiver.ACTION_START.equals(action)) {
+            try {
+                Intent show = ctx.getPackageManager()
+                        .getLaunchIntentForPackage(ctx.getPackageName());
+                PendingIntent showPi = null;
+                if (show != null) {
+                    show.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    showPi = PendingIntent.getActivity(ctx, code, show,
+                            PendingIntent.FLAG_UPDATE_CURRENT
+                                    | PendingIntent.FLAG_IMMUTABLE);
+                }
+                am.setAlarmClock(new AlarmManager.AlarmClockInfo(t, showPi), pi);
+                return;
+            } catch (Exception ignored) {
+                // fall through to the exact / inexact path
+            }
+        }
         try {
             if (Build.VERSION.SDK_INT >= 31 && am.canScheduleExactAlarms()) {
                 am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi);
@@ -418,15 +768,32 @@ public class JamaatSilentScheduler {
      * moment has passed. A one-minute grace covers trivial delays.
      */
     public static void applyStart(Context ctx, int mode, long endMs) {
-        if (endMs > 0 && System.currentTimeMillis() > endMs + 60000) return;
+        if (endMs > 0 && System.currentTimeMillis() > endMs + 60000) {
+            /* v2.7: the late-delivery discard used to be invisible —
+               now it is the recorded skip reason. */
+            recordStart(ctx, RESULT_LATE);
+            return;
+        }
         applyStart(ctx, mode);
     }
 
     /** Puts the phone into the given ringer mode, remembering the old one. */
     public static void applyStart(Context ctx, int mode) {
-        if (!hasDndAccess(ctx)) return;
+        if (!hasDndAccess(ctx)) {
+            /* v2.7: THE silent no-op of the old code — Android forbids
+               ringer changes without Do Not Disturb access, and until
+               now that produced no trace and no message anywhere. */
+            recordStart(ctx, RESULT_NO_DND);
+            postAlert(ctx, RESULT_NO_DND,
+                    "Do Not Disturb অনুমতি না থাকায় ফোন সাইলেন্ট করা যায়নি। "
+                            + "Muslim Path অ্যাপের সেটিংস থেকে অনুমতিটি দিয়ে দিন।");
+            return;
+        }
         AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am == null) return;
+        if (am == null) {
+            recordStart(ctx, RESULT_EXCEPTION);
+            return;
+        }
         SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         if (!sp.getBoolean(KEY_ACTIVE, false)) {
             // First window to start: remember the pre-silent mode. Later,
@@ -440,7 +807,11 @@ public class JamaatSilentScheduler {
         sp.edit().putInt(KEY_SET_MODE, mode).apply();
         try {
             am.setRingerMode(mode);
-        } catch (SecurityException ignored) {
+            recordStart(ctx, RESULT_APPLIED);
+        } catch (Exception e) {
+            /* v2.7: was SecurityException-only and swallowed; any
+               failure to change the ringer is now recorded. */
+            recordStart(ctx, RESULT_EXCEPTION);
         }
     }
 
@@ -452,11 +823,17 @@ public class JamaatSilentScheduler {
         // still covers this moment, stay silent — the later window's end
         // restores. The small tolerance keeps a window whose end alarm is
         // firing right now from counting as "still covering".
-        if (coveringMode(ctx, System.currentTimeMillis() + 3000) >= 0) return;
+        if (coveringMode(ctx, System.currentTimeMillis() + 3000) >= 0) {
+            recordEnd(ctx, RESULT_KEPT_OVERLAP);
+            return;
+        }
         int saved = sp.getInt(KEY_SAVED_MODE, AudioManager.RINGER_MODE_NORMAL);
         int set = sp.getInt(KEY_SET_MODE, AudioManager.RINGER_MODE_SILENT);
         sp.edit().putBoolean(KEY_ACTIVE, false).apply();
-        if (!hasDndAccess(ctx)) return;
+        if (!hasDndAccess(ctx)) {
+            recordEnd(ctx, RESULT_NO_DND);
+            return;
+        }
         AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
         if (am == null) return;
         try {
@@ -464,8 +841,12 @@ public class JamaatSilentScheduler {
             // user changed it by hand meanwhile, leave their choice alone.
             if (am.getRingerMode() == set) {
                 am.setRingerMode(saved);
+                recordEnd(ctx, RESULT_RESTORED);
             }
-        } catch (SecurityException ignored) {
+        } catch (Exception ignored) {
+            // v2.7: was SecurityException-only; the restore outcome is
+            // recorded above on success, failures stay silent here
+            // because the end path must never crash the receiver.
         }
     }
 
