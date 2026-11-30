@@ -1,4 +1,23 @@
-b, #view-profile p');
+  var b = e.target.closest('[data-surah]'); if (b) openReader('surah', +b.getAttribute('data-surah'));
+});
+$('juzList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-juzopen]'); if (b) openReader('juz', +b.getAttribute('data-juzopen'));
+});
+/* v2.16: Quran landing shortcuts + quick links */
+document.querySelectorAll('[data-qsc]').forEach(function(b){ b.addEventListener('click', function(){
+  var k = b.getAttribute('data-qsc');
+  if (k === 'tilawat') showView('tilawat');
+  else if (k === 'search'){ switchQuranTab('surah'); var s = $('surahSearch'); if (s){ s.focus(); s.scrollIntoView({ block: 'center' }); } }
+  else if (k === 'tafsir'){
+    var ti = 0;
+    if (typeof TAFSIR !== 'undefined' && TAFSIR){ var ks = Object.keys(TAFSIR); if (ks.length && +ks[0] >= 0 && +ks[0] < 114) ti = +ks[0]; }
+    openReader('surah', ti);
+    toast('যেসব আয়াতের তাফসির আছে, অর্থের নিচে "তাফসির দেখুন" বোতাম পাবেন');
+  }
+  else if (k === 'bookmark'){
+    showView('profile');
+    setTimeout(function(){
+      var els = document.querySelectorAll('#view-profile h3, #view-profile h4, #view-profile b, #view-profile p');
       for (var i = 0; i < els.length; i++){ if (els[i].textContent.indexOf('বুকমার্ক') > -1){ els[i].scrollIntoView({ block: 'start' }); break; } }
     }, 150);
   }
@@ -497,6 +516,4 @@ var QUIZ = [
  { q:'কোন সূরাকে "কুরআনের হৃদয়" বলা হয়?', o:['সূরা আর-রাহমান','সূরা আল-মুলক','সূরা ইয়াসিন','সূরা আল-কাহফ'], a:2, e:'রাসূলুল্লাহ ﷺ বলেছেন: "প্রতিটি জিনিসের একটি হৃদয় আছে, আর কুরআনের হৃদয় হলো সূরা ইয়াসিন।"', s:'সুনানে তিরমিযি: ২৮৮৭' },
  { q:'সর্বপ্রথম ওহি অবতীর্ণ হয় কোন গুহায়?', o:['সাওর গুহা','হেরা গুহা','কাহফ গুহা','উহুদ গুহা'], a:1, e:'মক্কার জাবালে নূর পাহাড়ের হেরা গুহায় রমজান মাসে প্রথম ওহি অবতীর্ণ হয়।', s:'সহিহ বুখারি: ৩' },
  { q:'ইসলামের স্তম্ভ মোট কয়টি?', o:['৪টি','৫টি','৬টি','৭টি'], a:1, e:'ইসলামের স্তম্ভ পাঁচটি: কালিমা শাহাদাত, নামাজ, যাকাত, রোজা ও হজ।', s:'সহিহ বুখারি: ৮; সহিহ মুসলিম: ১৬' },
- { q:'ফেরেশতাদের মধ্যে ওহি বহনকারী প্রধান ফেরেশতা কে?', o:['মিকাইল (আ.)','ইসরাফিল (আ.)','জিবরাইল (আ.)','আজরাইল (আ.)'], a:2, e:'জিবরাইল (আ.) আল্লাহর ওহি নবী-রাসূলদের কাছে পৌঁছে দিতেন।', s:'সূরা আল-বাকারা: ৯৭' },
- { q:'হযরত মুহাম্মদ ﷺ-এর জন্মস্থান কোথায়?', o:['মদিনা','তায়েফ','মক্কা','জেরুজালেম'], a:2, e:'রাসূলুল্লাহ ﷺ ৫৭০ খ্রিস্টাব্দে (হাতির বছর) মক্কা নগরীতে জন্মগ্রহণ করেন।', s:'সীরাতে ইবনে হিশাম' },
- { q:'হিজরতের সময় রাসূলুল্লাহ ﷺ-এর সঙ্গী কে ছিলেন?', o:['হযরত উমর (রা.)','হযরত আলী (রা.)','হযরত আবু বকর (রা.)','হযরত উসমান (রা.)'], a:2, e:'মক্কা থেকে মদিনায় হিজরতের সময় হযরত আবু বকর সিদ্দিক (রা.) র
+ { q:'ফেরেশতাদের মধ্যে ওহি বহনকারী প্রধান ফেরেশতা কে?', o:['মিকাই
