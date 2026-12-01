@@ -21,10 +21,11 @@
 
     <!-- Near-black main text (prayer times) on white -->
     <color name="widget_compact_text_primary">#1B1B1B</color>
-    <!-- Deep green for the small labels (prayer names, sunrise/sunset) -->
+    <!-- Deep green for the small labels (prayer names) -->
     <color name="widget_compact_text_secondary">#3E6B58</color>
-    <!-- Grey-green for the dates / weather lines -->
-    <color name="widget_compact_text_dates">#44554D</color>
+    <!-- Pure black for the dates / weather / sunrise / sunset lines
+         (v3.4: Khalilur asked for darker black so they read clearly on white) -->
+    <color name="widget_compact_text_dates">#000000</color>
     <!-- Deep gold accent (app name + next-prayer line), dark enough for white -->
     <color name="widget_compact_accent">#8C6D00</color>
 </resources>

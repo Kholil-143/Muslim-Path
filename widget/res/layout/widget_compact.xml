@@ -38,7 +38,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="start"
                 android:textColor="@color/widget_compact_text_dates"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_next_c"
@@ -56,6 +57,7 @@
                 android:layout_marginTop="2dp"
                 android:textColor="@color/widget_compact_text_dates"
                 android:textSize="13sp"
+                android:textStyle="bold"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -99,7 +101,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="start"
-            android:textColor="@color/widget_compact_text_secondary"
+            android:textColor="@color/widget_compact_text_dates"
+            android:textStyle="bold"
             android:textSize="12sp" />
 
         <TextView
@@ -108,7 +111,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="end"
-            android:textColor="@color/widget_compact_text_secondary"
+            android:textColor="@color/widget_compact_text_dates"
+            android:textStyle="bold"
             android:textSize="12sp" />
     </LinearLayout>
 
