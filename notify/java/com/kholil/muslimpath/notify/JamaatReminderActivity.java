@@ -59,6 +59,16 @@ public class JamaatReminderActivity extends Activity {
         try {
             String asset = JamaatReminder.announceAssetFor(waqt);
             if (asset == null) return;
+            /* v3.1: JamaatAnnounceService already speaks the
+               announcement at alarm time; this page's playback is now
+               only the fallback for when the service could not start.
+               If the service announced this jamaat moments ago, stay
+               quiet — never speak it twice. Otherwise stamp the
+               marker so a reopened page does not replay it either. */
+            long jamaatMs = getIntent() == null ? 0
+                    : getIntent().getLongExtra("jamaatMs", 0);
+            if (JamaatReminder.announceAlreadyStarted(jamaatMs)) return;
+            JamaatReminder.markAnnounceStarted(jamaatMs);
             audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
             if (audioManager != null) {
                 int max = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM);
