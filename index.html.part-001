@@ -1,4 +1,28 @@
-ন (ডিফল্ট)
+ন ব্যবহার করুন</button>
+      </div>
+      <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
+    </details>
+    <div class="card" style="padding:6px 0; overflow:hidden">
+      <table class="ptable">
+        <thead><tr><th>নামাজ</th><th>শুরু</th><th>শেষ</th><th>অ্যালার্ম</th></tr></thead>
+        <tbody id="prayerBody"></tbody>
+      </table>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:14px">
+      <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
+      <table class="ptable"><tbody id="nafalBody"></tbody></table>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:12px; border-color:var(--danger)">
+      <h3 style="margin:0 0 6px; color:var(--danger)">⚠ নামাজের নিষিদ্ধ সময়</h3>
+      <p class="sub" style="margin:0 0 8px">এই সময়গুলোতে নামাজ পড়া নিষিদ্ধ/মাকরুহে তাহরিমি — সূর্যোদয়ের সময়, সূর্য ঠিক মাথার ওপরে থাকার সময় (জাওয়াল) এবং সূর্যাস্তের সময়। (সহিহ মুসলিম: ৮৩১)</p>
+      <table class="ptable"><tbody id="forbidBody"></tbody></table>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
+      <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
+      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সেহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম বাজে অ্যাপটি খোলা থাকলে; তবে আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
+      <div id="alarmRows"></div>
+      <div class="zform" style="margin-top:14px">
+        <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
           <select id="alarmSound">
             <option value="azan:makkah">আজান — মক্কা (হারাম শরীফ)</option>
             <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
@@ -389,7 +413,7 @@
       </div>
       <div class="card" style="margin-top:12px">
         <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v3.0<br><a href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" style="color:var(--linkc); font-weight:700">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a><br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v3.1<br><a href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" style="color:var(--linkc); font-weight:700">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a><br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
         <p class="owner-btns" style="justify-content:flex-start; margin:10px 0 0"><a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a><a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a><a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a><a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a></p>
       </div>
     </section>
@@ -620,18 +644,4 @@
 
   <!-- ================= BAYAN ================= -->
   <section class="view" id="view-bayan">
-    <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডিও বয়ান</h2>
-    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুমার বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "ভিডিও ও অডিও বয়ান" অংশে আগের অডিও-ভিডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
-    <div class="seg" role="group" aria-label="বয়ানের ধরন">
-      <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
-      <button type="button" id="btabMedia" aria-pressed="false">ভিডিও ও অডিও বয়ান</button>
-    </div>
-    <div id="bayanWritten"></div>
-    <div id="bayanMedia" class="hidden"><div id="bayanList"></div></div>
-  </section>
-
-  <!-- ================= SUPPORT ================= -->
-  <section class="view" id="view-support">
-    <h2 class="sec">সাপোর্ট — সাহায্য ও যোগাযোগ</h2>
-    <div class="card" style="text-align:center; padding:24px 20px">
-      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAIAAgADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKTNLQAUUZpM0ALRRmjNABRRRmgAoopMigBaKbu56GnZoAKKTIozQAtFN3f7JpQc9qAFoopMigBaKMikyKAFooooAKKTIpc0AFFJkUuRQAUUZooAKKKMigAooyKMigAopCcdjRu9jQAtFJn2NLmgAopMijd7GgBaKTNLQAUUZozQAUUUZFABRSZozQAtFGRRkUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRSHpQAtFJmloAKKKKACiikzQAtFJml4oATFAxR2oFAC4FFFFABRRRQAUUUhoAWjikzxSUALxRxQKSgB1FIKWgAooooAKKM0h6UAGaOKTFFAC5o4NJSigA70cUGgUALRSGkHWgB1FFFACY5pcUd6KACiiigAooooAKKKKACiiigAowKKaetADqKQdKWgAooooAKKKKACiiigAooooAK
+    <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডি
