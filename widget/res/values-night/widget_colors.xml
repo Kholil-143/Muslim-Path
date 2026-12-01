@@ -14,8 +14,8 @@
     <color name="widget_text_secondary">#9FC9B8</color>
     <!-- Pale mint-white for the dates line -->
     <color name="widget_text_dates">#D8EDE4</color>
-    <!-- Gold accent (title + next-prayer line) -->
-    <color name="widget_accent">#F5C86B</color>
+    <!-- Title + next-prayer line: WHITE (owner order v3.1; was gold #F5C86B) -->
+    <color name="widget_accent">#FFFFFF</color>
     <!-- Earthquake notice red, readable on black -->
     <color name="widget_quake">#F28B82</color>
 </resources>

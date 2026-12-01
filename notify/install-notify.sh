@@ -48,6 +48,9 @@ xml = open(path, encoding='utf-8').read()
 if 'DailyNotifyReceiver' not in xml:
     perms = ('    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
              '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
+             '    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n'
+             '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n'
+             '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />\n'
              '    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />\n'
              '    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />\n'
              '    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />\n'
@@ -100,6 +103,12 @@ if 'DailyNotifyReceiver' not in xml:
             android:name=".notify.KitabPdfActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <!-- Spoken jamaat announcement at window start (v3.1) -->
+        <service
+            android:name=".notify.JamaatAnnounceService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- In-app update installer file sharing (v2.9) -->
         <provider
@@ -201,6 +210,9 @@ grep -q "REQUEST_INSTALL_PACKAGES" "$MANIFEST"
 grep -q "com.kholil.muslimpath.fileprovider" "$MANIFEST"
 grep -q "AppUpdatePlugin" "$MAINACT"
 grep -q "KitabPdfActivity" "$MANIFEST"
+grep -q "USE_EXACT_ALARM" "$MANIFEST"
+grep -q "JamaatAnnounceService" "$MANIFEST"
+grep -q "FOREGROUND_SERVICE_MEDIA_PLAYBACK" "$MANIFEST"
 test -s "$APP_MAIN/res/xml/mp_file_paths.xml"
 test -s "$APP_MAIN/assets/announce/fajr.mp3"
 test -s "$APP_MAIN/assets/announce/dhuhr.mp3"

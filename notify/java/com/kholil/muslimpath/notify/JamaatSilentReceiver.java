@@ -76,8 +76,25 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
             if ("jamaat".equals(intent.getStringExtra("kind"))
                     && (endMs <= 0
                         || System.currentTimeMillis() <= endMs + 60000)) {
+                long jamaatMs = intent.getLongExtra("jamaatMs", 0);
+                /* v3.1: the spoken announcement starts HERE, at alarm
+                   time, via JamaatAnnounceService — not inside the
+                   reminder page. The page opens through a full-screen
+                   intent, which Android only honours immediately when
+                   the screen is off/locked; with the screen on (or the
+                   Android 14 full-screen permission missing) the voice
+                   used to wait for a notification tap — Khalilur's
+                   "announcement plays late" report. The service speaks
+                   at jamaat −5:00 sharp in every screen state; the
+                   card below is unchanged. A failure to start the
+                   service leaves the old page playback as fallback. */
+                try {
+                    JamaatAnnounceService.start(context,
+                            intent.getStringExtra("waqt"), jamaatMs);
+                } catch (Exception ignored) {
+                }
                 JamaatReminder.show(context, intent.getStringExtra("label"),
-                        intent.getStringExtra("waqt"));
+                        intent.getStringExtra("waqt"), jamaatMs);
             }
         } else if (ACTION_END.equals(action)) {
             JamaatSilentScheduler.applyEnd(context);

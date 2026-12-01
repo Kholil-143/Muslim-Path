@@ -22,6 +22,26 @@ public class JamaatReminder {
     public static final int NOTIFICATION_ID = 720001;
     private static final int REQUEST_CODE = 720001;
 
+    /* v3.1: double-announcement guard. The spoken announcement is now
+       started by JamaatAnnounceService at alarm time; the reminder
+       page keeps its own playback only as a fallback. Both sides run
+       in the same process, so these markers coordinate them: whoever
+       starts speaking for a jamaat stamps it, and the other side
+       stays quiet for that jamaat. */
+    public static volatile long lastAnnounceJamaatMs = 0;
+    public static volatile long lastAnnounceAtMs = 0;
+
+    public static void markAnnounceStarted(long jamaatMs) {
+        lastAnnounceJamaatMs = jamaatMs;
+        lastAnnounceAtMs = System.currentTimeMillis();
+    }
+
+    public static boolean announceAlreadyStarted(long jamaatMs) {
+        return jamaatMs > 0
+                && lastAnnounceJamaatMs == jamaatMs
+                && System.currentTimeMillis() - lastAnnounceAtMs < 90000;
+    }
+
     /**
      * v2.9: maps a window's waqt name (as stored in the rules —
      * ফজর / যোহর / জুমা / আসর / মাগরিব / এশা) to its spoken
@@ -41,6 +61,10 @@ public class JamaatReminder {
     }
 
     public static void show(Context ctx, String label, String waqt) {
+        show(ctx, label, waqt, 0);
+    }
+
+    public static void show(Context ctx, String label, String waqt, long jamaatMs) {
         try {
             NotificationManager nm = (NotificationManager)
                     ctx.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -54,6 +78,7 @@ public class JamaatReminder {
             Intent page = new Intent(ctx, JamaatReminderActivity.class);
             page.putExtra("label", label == null ? "" : label);
             page.putExtra("waqt", waqt == null ? "" : waqt);
+            page.putExtra("jamaatMs", jamaatMs);
             page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                     | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent pi = PendingIntent.getActivity(ctx, REQUEST_CODE, page,
