@@ -1,4 +1,156 @@
-    return count;
+6%AC%E0%A7%8D%E0%A6%A6%E0%A7%81%E0%A6%B0_%E0%A6%B0%E0%A6%B9%E0%A6%BF%E0%A6%AE_.pdf' },
+ { t:'তাফসিরে বায়যাবী', a:'কাজি নাসিরুদ্দিন আল-বায়যাবি (রহ.)', d:'"আনওয়ারুত তানজিল ওয়া আসরারুত তাওয়িল" — সবচেয়ে প্রসিদ্ধ ধ্রুপদি তাফসিরগুলোর একটি (আরবি, ৫ খণ্ড)।', pdfs:['https://archive.org/download/tafseer-baizawi-anwar-al-tanzil-wa-asrar-al-tawil-abd-allah-ibn-umar-baydawi/Tafseer-Baizawi%20-%20Anwar%20al-Tanzil%20wa-Asrar%20al-Tawil%20-%20Volume%2001%20-%20Abd%20Allah%20Ibn%20Umar%20Baydawi.pdf', 'https://archive.org/download/tafseer-baizawi-anwar-al-tanzil-wa-asrar-al-tawil-abd-allah-ibn-umar-baydawi/Tafseer-Baizawi%20-%20Anwar%20al-Tanzil%20wa-Asrar%20al-Tawil%20-%20Volume%2002%20-%20Abd%20Allah%20Ibn%20Umar%20Baydawi.pdf', 'https://archive.org/download/tafseer-baizawi-anwar-al-tanzil-wa-asrar-al-tawil-abd-allah-ibn-umar-baydawi/Tafseer-Baizawi%20-%20Anwar%20al-Tanzil%20wa-Asrar%20al-Tawil%20-%20Volume%2003%20-%20Abd%20Allah%20Ibn%20Umar%20Baydawi.pdf', 'https://archive.org/download/tafseer-baizawi-anwar-al-tanzil-wa-asrar-al-tawil-abd-allah-ibn-umar-baydawi/Tafseer-Baizawi%20-%20Anwar%20al-Tanzil%20wa-Asrar%20al-Tawil%20-%20Volume%2004%20-%20Abd%20Allah%20Ibn%20Umar%20Baydawi.pdf', 'https://archive.org/download/tafseer-baizawi-anwar-al-tanzil-wa-asrar-al-tawil-abd-allah-ibn-umar-baydawi/Tafseer-Baizawi%20-%20Anwar%20al-Tanzil%20wa-Asrar%20al-Tawil%20-%20Volume%2005%20-%20Abd%20Allah%20Ibn%20Umar%20Baydawi.pdf'] },
+ { t:'শরহুল আকায়েদ', a:'সাদুদ্দিন তাফতাজানি (রহ.)', d:'আকায়েদে নসফির প্রসিদ্ধ শরহ — হাশিয়াসহ আরবি সংস্করণ।', pdf:'https://archive.org/download/sharh-al-aqayid-taftazani-kustali-khayali-ramadan/sharh%20al-aqayid%2C%20taftazani-kustali-khayali-ramadan.pdf' },
+ { t:'নুখবাতুল ফিকার', a:'হাফিজ ইবনে হাজার আসকালানি (রহ.)', d:'উসুলে হাদিসের সবচেয়ে প্রসিদ্ধ প্রাথমিক কিতাব — আরবি মূলপাঠ।', pdf:'https://archive.org/download/in.ernet.dli.2015.431982/2015.431982.Nukhbatul-Fikar.pdf' },
+ { t:'শরহু মা\'আনিল আছার', a:'ইমাম আবু জাফর আত-তাহাবি (রহ.)', d:'হাদিসের ব্যাখ্যা ও ফিকহি দলিলের বিশাল গ্রন্থ (আরবি, ৬ খণ্ড)।', pdfs:['https://archive.org/download/2_20200629_202006/%D8%B4%D8%B1%D8%AD%20%D9%85%D8%B9%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1%201.pdf', 'https://archive.org/download/2_20200629_202006/%D8%B4%D8%B1%D8%AD%20%D9%85%D8%B9%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1%202.pdf', 'https://archive.org/download/2_20200629_202006/%D8%B4%D8%B1%D8%AD%20%D9%85%D8%B9%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1%203.pdf', 'https://archive.org/download/2_20200629_202006/%D8%B4%D8%B1%D8%AD%20%D9%85%D8%B9%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1%204.pdf', 'https://archive.org/download/2_20200629_202006/%D8%B4%D8%B1%D8%AD%20%D9%85%D8%B9%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1%205.pdf', 'https://archive.org/download/2_20200629_202006/%D8%B4%D8%B1%D8%AD%20%D9%85%D8%B9%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1%206.pdf'] },
+ { t:'মুয়াত্তা ইমাম মুহাম্মদ', a:'ইমাম মুহাম্মদ ইবনে হাসান আশ-শায়বানি (রহ.)', d:'ইমাম মালিকের মুয়াত্তার ইমাম মুহাম্মদের বর্ণনা — আরবি (৩ খণ্ড)।', pdfs:['https://archive.org/download/190HijriMuwattaAlImamMuhammadArabicJild1ByFactofislamsms.wordpress.comOfShakil917698679976.pdf/%5B190%20Hijri%5D%20Muwatta%20Al%20Imam%20Muhammad%20%28Arabic%29%20Jild%201%20By%20Factofislamsms.wordpress.com%20Of%20Shakil%20%40%2B%2091%207698679976.pdf.pdf', 'https://archive.org/download/190HijriMuwattaAlImamMuhammadArabicJild1ByFactofislamsms.wordpress.comOfShakil917698679976.pdf/%5B190%20Hijri%5D%20Muwatta%20Al%20Imam%20Muhammad%20%28Arabic%29%20Jild%202%20By%20Factofislamsms.wordpress.com%20Of%20Shakil%20%40%2B%2091%207698679976.pdf.pdf', 'https://archive.org/download/190HijriMuwattaAlImamMuhammadArabicJild1ByFactofislamsms.wordpress.comOfShakil917698679976.pdf/%5B190%20Hijri%5D%20Muwatta%20Al%20Imam%20Muhammad%20%28Arabic%29%20Jild%203%20By%20Factofislamsms.wordpress.com%20Of%20Shakil%20%40%2B%2091%207698679976.pdf.pdf'] },
+ { t:'শামায়েলে তিরমিযী', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'রাসূলুল্লাহ ﷺ-এর আকৃতি, স্বভাব ও জীবনাচরণের বর্ণনা — আরবি মূলপাঠ।', pdf:'https://archive.org/download/shamail-tirmazee/Shamail-Tirmazee-.pdf' },
+ { t:'মিশকাতুল মাসাবিহ', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdfs:['https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-1%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-2%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-3%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-4%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-5%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-6%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-7%29.pdf'] },
+ { t:'আল-হিদায়া', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'হানাফি ফিকহের সবচেয়ে প্রসিদ্ধ ও নির্ভরযোগ্য কিতাব — দাওরায়ে হাদিসের আগের জামাতগুলোতে পঠিত।', pdfs:['https://archive.org/download/HedayaBangla/Hedaya%2001.pdf', 'https://archive.org/download/HedayaBangla/Hedaya%2002.pdf', 'https://archive.org/download/HedayaBangla/Hedaya%2003.pdf', 'https://archive.org/download/HedayaBangla/Hedaya%2004.pdf'] },
+ { t:'নুরুল ইজাহ', a:'হাসান ইবনে আম্মার আশ-শুরুনবুলালি (রহ.)', d:'ইবাদতের মাসআলার সহজ ও সংক্ষিপ্ত কিতাব — ফিকহ শেখার শুরুতে পঠিত।', pdf:'https://archive.org/download/NurulIzahBangla/Nurul%20Izah%20Bangla.pdf' },
+ { t:'আকিদাতুত তাহাবিয়া', a:'ইমাম আবু জাফর আত-তাহাবি (রহ.)', d:'আহলে সুন্নাতের আকিদার মৌলিক ও সর্বাধিক গৃহীত গ্রন্থের বাংলা ব্যাখ্যা।', pdf:'https://archive.org/download/sharhul-aqidah-al-tahawiyyah-islamic-book-bangla-islamic-book/%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A6%B9%E0%A7%81%E0%A6%B2%20%E0%A6%86%E0%A6%95%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%A6%E0%A6%BE%20%E0%A6%86%E0%A6%A4-%E0%A6%A4%E0%A7%8D%E0%A6%AC%E0%A6%B9%E0%A6%BE%E0%A6%AC%E0%A7%80%E0%A7%9F%E0%A6%BE%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%2C%20sharhul%20aqidah%20al%20tahawiyyah%20%E0%A7%A7%2C%20islamic%20book%2C%20bangla%20islamic%20book%2C%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%80%20%E0%A6%AC%E0%A6%87%2C.pdf' },
+ { t:'তাফসিরে জালালাইন', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdfs:['https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-1%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-2%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-3%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-4%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-5%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-6%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-7%29.pdf'] },
+ { t:'হেদায়েতুন নাহু', a:'সরফ-নাহুর প্রসিদ্ধ কিতাব', d:'আরবি ব্যাকরণ (নাহু) শেখার প্রসিদ্ধ কিতাব — বাংলা ব্যাখ্যাসহ।', pdf:'https://archive.org/download/HedayatunNahuBangla/Hedayatun%20Nahu%20Bangla.pdf' },
+ { t:'কাফিয়া', a:'ইবনে হাজিব (রহ.)', d:'ইবনে হাজিবের নাহুর বিখ্যাত মতন — ব্যাকরণের গভীর অধ্যয়নের ভিত্তি।', pdf:'https://archive.org/download/msa-al-kafiya-ibn-al-hajib/Kafiya.pdf' },
+ { t:'মিযানুস সরফ', a:'সরফের প্রাথমিক কিতাব', d:'আরবি সরফ (শব্দরূপ) শেখার প্রাথমিক কিতাব — প্রশ্নোত্তরে সাজানো।', pdf:'https://archive.org/download/proshnottore-mizanus-sorof-eleyas-salman/proshnottore-mizanus-sorof-eleyas-salman%20.pdf' },
+ { t:'তালিমুল ইসলাম', a:'মুফতি কিফায়াতুল্লাহ (রহ.)', d:'ঈমান, ইবাদত ও আখলাকের প্রাথমিক শিক্ষার প্রসিদ্ধ বই — প্রশ্নোত্তর আকারে।', pdf:'https://archive.org/download/TalimulIslam/Talimul%20Islam.pdf' },
+ { t:'ফাজায়েলে সাদাকাত', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdfs:['https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part1.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part2.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part3.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part4.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part5.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part6.pdf'] },
+ { t:'হায়াতুস সাহাবা', a:'মাওলানা মুহাম্মদ ইউসুফ কান্ধলভি (রহ.)', d:'সাহাবায়ে কেরামের জীবন ও ত্যাগের বিশাল সংকলন — ঈমানি জীবন গড়ার অনন্য উপকরণ।', pdfs:['https://archive.org/download/HaytusSahaba0305part/1.HayatusSahabah1stPartWithInteractiveLinkWww.eelm.weebly.com.pdf', 'https://archive.org/download/HaytusSahaba0305part/HayatusSahabah02.pdf', 'https://archive.org/download/HaytusSahaba0305part/Hayatus%20Sahabah%2003.pdf', 'https://archive.org/download/HaytusSahaba0305part/HayatusSahabah04.pdf', 'https://archive.org/download/HaytusSahaba0305part/Hayatus%20Sahabah%2005.pdf'] },
+ { t:'মুনতাখাব হাদিস', a:'মাওলানা মুহাম্মদ ইউসুফ কান্ধলভি (রহ.)', d:'ঈমান, নামাজ, ইলম, যিকির, ইকরাম ও দাওয়াত — ছয় গুণের ওপর বাছাইকৃত হাদিসের সংকলন।', pdf:'https://archive.org/download/azharmea-www.eelm.weebly.com-skype-id-azharmea/Muntakhab%20Hadith.pdf' },
+ { t:'নুরুল আনওয়ার', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — মোল্লা জীবনের রচনা।', pdfs:['https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Alim%20Bnagla%20(Part-1).pdf', 'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Fazil%20Bnagla%20(Part-2).pdf'] },
+ { t:'সহিহ হাদিসে কুদসি', a:'হাদিসে কুদসির সংকলন', d:'হাদিসে কুদসির বাংলা সংকলন — যেসব হাদিসে আল্লাহ নিজে বাণী দিয়েছেন।', pdf:'https://archive.org/download/0968-pdf-islam-translation-bengali-language-sahih-hadise-qudsi/0968%20pdf%20%20islam%20translation%20bengali%20language%20%20%20%20%20sahih_hadise_qudsi.pdf' },
+];
+var KITAB_ALL = KITAB.concat(KITAB_EXTRA);
+
+/* v3.0: Kitab organised by madrasa class (জামাত). A book is filed under
+   a class ONLY when its own name/data places it there (owner's rule:
+   never guess); every other book stays under "আরো কিতাব" below the
+   class list. Classes with no books are not shown. */
+var KITAB_CLASSES = ['তাইসির', 'মিজান', 'নাহবে মির', 'হেদায়াতুন নাহু', 'কাফিয়া', 'শরহে বেকায়া', 'জালালাইন', 'মিশকাত', 'দাওরায়ে হাদিস (তাকমিল)'];
+var KITAB_CLASS_OF = {
+  'তালিমুল ইসলাম': ['তাইসির'],
+  'বেহেশতি জেওর': ['তাইসির'],
+  'মিযানুস সরফ': ['মিজান'],
+  'হেদায়েতুন নাহু': ['হেদায়াতুন নাহু'],
+  'নুরুল ইজাহ': ['হেদায়াতুন নাহু'],
+  'কাফিয়া': ['কাফিয়া'],
+  'নুরুল আনওয়ার': ['শরহে বেকায়া', 'জালালাইন'],
+  'তাফসিরে জালালাইন': ['জালালাইন'],
+  'আল-হিদায়া': ['জালালাইন', 'মিশকাত'],
+  'মিশকাতুল মাসাবিহ': ['মিশকাত'],
+  'সহিহ বুখারি': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'সহিহ মুসলিম': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'সুনানে আবু দাউদ': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'সুনানে তিরমিযি': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'সুনানে নাসায়ি': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'সুনানে ইবনে মাজাহ': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'মুয়াত্তা ইমাম মালিক': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'ফার্সি কি পেহলি কিতাব': ['তাইসির'],
+  'উর্দু কি পেহলি কিতাব': ['তাইসির'],
+  'উর্দু কি দোসরি কিতাব': ['তাইসির'],
+  'সহজ নুজহাতুল কারী': ['তাইসির'],
+  'এসো আরবি শিখি': ['তাইসির'],
+  'আত তামরীনুল কিতাবী': ['মিজান'],
+  'পানদেনামা': ['মিজান'],
+  'তারিখুল ইসলাম': ['মিজান'],
+  'শরহে মিয়াতে আমেল': ['নাহবে মির'],
+  'রাওজাতুল আদব': ['নাহবে মির'],
+  'গুলিস্তান': ['নাহবে মির'],
+  'ইলমুস সিগা': ['হেদায়াতুন নাহু'],
+  'কায়লুবি': ['হেদায়াতুন নাহু'],
+  'মান্তিক (তাইসিরুল মান্তিক)': ['হেদায়াতুন নাহু'],
+  'শরহে জামি': ['কাফিয়া'],
+  'কানযুদ দাকায়েক': ['কাফিয়া'],
+  'উসুলুশ শাশি': ['কাফিয়া'],
+  'শরহে তাহযিব': ['কাফিয়া'],
+  'দুরুসুল বালাগাত': ['কাফিয়া'],
+  'মুখতাসারুল মা\'আনি': ['কাফিয়া'],
+  'শরহে বেকায়া': ['শরহে বেকায়া'],
+  'মাকামাতে হারিরী': ['শরহে বেকায়া'],
+  'তরজমাতুল কোরআন': ['শরহে বেকায়া'],
+  'ইসলামের অর্থনীতি': ['জালালাইন'],
+  'তাফসিরে বায়যাবী': ['মিশকাত'],
+  'শরহুল আকায়েদ': ['মিশকাত'],
+  'নুখবাতুল ফিকার': ['মিশকাত'],
+  'শরহু মা\'আনিল আছার': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'মুয়াত্তা ইমাম মুহাম্মদ': ['দাওরায়ে হাদিস (তাকমিল)'],
+  'শামায়েলে তিরমিযী': ['দাওরায়ে হাদিস (তাকমিল)'],
+};
+var kitabClass = null;
+var kitabOpenIdx = -1;
+window.kitabClassOpen = false;
+function kitabClassesOf(k){ var c = KITAB_CLASS_OF[k.t]; return c ? c.slice() : []; }
+function kitabClassOf(k){ var c = kitabClassesOf(k); return c.length ? c[0] : null; }
+window.kitabCloseClass = function(){ kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); };
+kitabRefreshLocal(false);
+/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
+   archive.org does NOT send CORS headers for its PDF files, so the PDFs
+   themselves cannot be fetched into the app. The reader therefore uses
+   archive.org's BookReader page images (the same scans the PDFs were
+   made from): page images load as plain <img> (no CORS needed) and, for
+   offline use, are stored in Cache Storage ('di-kitab-v2') through
+   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
+   whose page images archive.org does not provide. */
+var KITAB_CACHE = 'di-kitab-v2';
+var kitabTab = 'all', kitabAuthor = '';
+var kitabDl = {}, kitabProg = {}, kitabBmk = {};
+try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk_v2') || '{}'); } catch (e) { kitabBmk = {}; }
+try { kitabDl = JSON.parse(localStorage.getItem('di_kitab_dl_v2') || '{}'); } catch (e) { kitabDl = {}; }
+function kitabSaveDl(){ try { localStorage.setItem('di_kitab_dl_v2', JSON.stringify(kitabDl)); } catch (e) {} }
+function kitabSaveBmk(){ try { localStorage.setItem('di_kitab_bmk_v2', JSON.stringify(kitabBmk)); } catch (e) {} }
+function kitabSrc(k){
+  if (k.pdfs) return k.pdfs.slice();
+  if (k.pdf) return [k.pdf];
+  var p = KITAB_PDF[k.t];
+  if (!p) return null;
+  return p.pdfs ? p.pdfs.slice() : [p.pdf];
+}
+function kitabItemOf(url){ var m = /archive\.org\/download\/([^\/]+)\//.exec(url || ''); return m ? m[1] : null; }
+function kitabStemOf(url){ var f = (url || '').split('/').pop(); try { f = decodeURIComponent(f); } catch (e) {} return f.replace(/\.pdf$/i, ''); }
+function kitabMarker(idx){ return 'https://muslimpath.kitab/book-' + idx; }
+var kitabMeta = {};
+try { kitabMeta = JSON.parse(localStorage.getItem('di_kitab_meta') || '{}'); } catch (e) { kitabMeta = {}; }
+function kitabGetMeta(item){
+  if (kitabMeta[item] && kitabMeta[item].server) return Promise.resolve(kitabMeta[item]);
+  return fetch('https://archive.org/metadata/' + item).then(function(r){ return r.json(); }).then(function(d){
+    var m = { server: d.server, dir: d.dir };
+    kitabMeta[item] = m;
+    try { localStorage.setItem('di_kitab_meta', JSON.stringify(kitabMeta)); } catch (e) {}
+    return m;
+  });
+}
+function kitabPageUrl(meta, item, stem, leaf){
+  var p = ('0000' + leaf).slice(-4);
+  return 'https://' + meta.server + '/BookReader/BookReaderImages.php?zip=' + meta.dir + '/' + encodeURIComponent(stem) + '_jp2.zip&file=' + encodeURIComponent(stem) + '_jp2/' + encodeURIComponent(stem) + '_' + p + '.jp2&id=' + item + '&scale=4&rotate=0';
+}
+var kitabPages = {};
+try { kitabPages = JSON.parse(localStorage.getItem('di_kitab_pages') || '{}'); } catch (e) { kitabPages = {}; }
+function kitabLeafOk(url){ return fetch(url).then(function(r){ return r.ok; }).catch(function(){ return false; }); }
+function kitabPageCount(item, stem){
+  var key = item + '/' + stem;
+  if (kitabPages[key]) return Promise.resolve(kitabPages[key]);
+  return kitabGetMeta(item).then(function(meta){
+    function url(l){ return kitabPageUrl(meta, item, stem, l); }
+    return kitabLeafOk(url(0)).then(function(ok0){
+      if (!ok0) { kitabPages[key] = 0; return 0; }
+      var lo = 0, hi = 1;
+      function grow(){
+        return kitabLeafOk(url(hi)).then(function(ok){
+          if (ok){ lo = hi; hi *= 2; if (hi > 8192) return lo + 1; return grow(); }
+          return null;
+        });
+      }
+      return grow().then(function(){
+        function bs(){
+          if (hi - lo <= 1) return lo + 1;
+          var mid = Math.floor((lo + hi) / 2);
+          return kitabLeafOk(url(mid)).then(function(ok){ if (ok) lo = mid; else hi = mid; return bs(); });
+        }
+        return bs();
+      }).then(function(count){
+        kitabPages[key] = count;
+        try { localStorage.setItem('di_kitab_pages', JSON.stringify(kitabPages)); } catch (e) {}
+        return count;
       });
     });
   });
@@ -35,20 +187,20 @@ function renderKitab(){
   if (browsing && kitabClass === null){
     var html = '';
     KITAB_CLASSES.forEach(function(cn){
-      var members = all.filter(function(x){ return kitabClassOf(x.k) === cn; });
+      var members = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(cn) > -1; });
       if (!members.length) return;
       html += '<div class="krow" data-kclass="' + cn + '" role="button" tabindex="0">' +
         '<span class="kcov">' + ICONS.book + '</span>' +
         '<span class="kname">' + cn + '<small>' + bn(members.length) + 'টি কিতাব</small></span>' +
         '<span class="kchev">›</span></div>';
     });
-    var rest = all.filter(function(x){ return !kitabClassOf(x.k); });
+    var rest = all.filter(function(x){ return !kitabClassesOf(x.k).length; });
     if (rest.length) html += '<h3 class="ksec-head">আরো কিতাব</h3>' + rest.map(kitabRowHtml).join('');
     box.innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
     return;
   }
   if (browsing && kitabClass){
-    var members2 = all.filter(function(x){ return kitabClassOf(x.k) === kitabClass; });
+    var members2 = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(kitabClass) > -1; });
     box.innerHTML = '<div class="krow" data-kback="1" role="button" tabindex="0"><span class="kname">← সব জামাত</span></div>' +
       '<h3 class="ksec-head">' + kitabClass + '</h3>' +
       (members2.length ? members2.map(kitabRowHtml).join('') : '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>');
@@ -351,44 +503,4 @@ var ARTICLES = [
  { t:"সবর ও শুকরিয়া: মুমিনের দুই ডানা", b:"মুমিনের জীবন দুই অবস্থার মধ্যে ঘোরে — কখনো নেয়ামত, কখনো পরীক্ষা। নেয়ামতের সময় শুকরিয়া আর বিপদের সময় সবর — এই দুই গুণই তাকে আল্লাহর প্রিয় বান্দায় পরিণত করে। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, মুমিনের অবস্থা সত্যিই বিস্ময়কর; তার সব অবস্থাই কল্যাণকর। সুখ এলে সে শুকরিয়া আদায় করে, তা তার জন্য কল্যাণ হয়; কষ্ট এলে সে সবর করে, তাও তার জন্য কল্যাণ হয় (সহিহ মুসলিম: ২৯৯৯)।\nআল্লাহ তাআলা ধৈর্যশীলদের বিশেষ মর্যাদা দিয়েছেন। তিনি বলেন, হে মুমিনগণ, তোমরা সবর ও নামাজের মাধ্যমে সাহায্য চাও; নিশ্চয় আল্লাহ সবরকারীদের সঙ্গে আছেন (সূরা আল-বাকারা: ১৫৩)। অপরদিকে শুকরিয়া নেয়ামত বাড়িয়ে দেয়। আল্লাহর ঘোষণা, তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব (সূরা ইবরাহিম: ৭)। অকৃতজ্ঞতা নেয়ামত ছিনিয়ে নেয়, আর কৃতজ্ঞতা সাধারণ জীবনকেও বরকতময় করে তোলে।\nবাস্তব জীবনে সবর মানে শুধু চুপ থাকা নয়, বরং গুনাহ থেকে বেঁচে থাকা, ইবাদতে অটল থাকা এবং বিপদে অভিযোগ না করে আল্লাহর ফয়সালায় সন্তুষ্ট থাকা। আর শুকরিয়া শুধু মুখের কথা নয়, নেয়ামতকে আল্লাহর পথে ব্যবহার করাই প্রকৃত কৃতজ্ঞতা। এই দুই ডানায় ভর করে মুমিন দুনিয়ার আকাশে শান্তিতে উড়তে পারে এবং আখিরাতে পায় মহা পুরস্কার।" },
  { t:"প্রতিবেশীর হক ও সদাচার", b:"ইসলাম শুধু মসজিদের ইবাদতের ধর্ম নয়, এটি মানুষের সঙ্গে সুন্দর আচরণেরও ধর্ম। প্রতিবেশীর হক তার বড় প্রমাণ। আল্লাহ তাআলা বলেন, তোমরা আল্লাহর ইবাদত করো, তাঁর সঙ্গে কাউকে শরিক করো না এবং পিতামাতা, আত্মীয়, এতিম, মিসকিন, নিকট প্রতিবেশী ও দূর প্রতিবেশীর সঙ্গে সদাচরণ করো (সূরা আন-নিসা: ৩৬)। ধর্ম, বর্ণ বা ধনী-গরিব নির্বিশেষে সব প্রতিবেশীই এই হকের অন্তর্ভুক্ত।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম প্রতিবেশীর বিষয়ে এত গুরুত্ব দিয়েছেন যে সাহাবিগণ মনে করেছিলেন, হয়তো তাকে ওয়ারিশ বানিয়ে দেওয়া হবে (সহিহ বুখারি)। তিনি আরও বলেছেন, যে ব্যক্তি আল্লাহ ও শেষ দিবসের প্রতি ঈমান রাখে, সে যেন প্রতিবেশীকে কষ্ট না দেয় (সহিহ বুখারি: ৬০১৮)। প্রতিবেশীকে কষ্ট দেওয়া, তার অনুপস্থিতিতে গীবত করা, জোরে শব্দে বিরক্ত করা কিংবা বিপদে পাশে না দাঁড়ানো ঈমানের দুর্বলতার লক্ষণ।\nভালো প্রতিবেশী হওয়ার সহজ উপায় হলো সালাম দেওয়া, খাবার রান্না হলে সামান্য পাঠিয়ে দেওয়া, অসুস্থ হলে খোঁজ নেওয়া এবং আনন্দ-বেদনায় শরিক হওয়া। আমাদের সমাজে আজ প্রতিবেশীর সঙ্গে দূরত্ব বাড়ছে; পাশের বাসার মানুষের খবরই অনেকে রাখে না। আসুন, নবীজির শিক্ষা অনুযায়ী প্রতিবেশীর হক আদায় করি, তাহলে পরিবার ও সমাজে শান্তি, ভালোবাসা ও নিরাপত্তা ফিরে আসবে ইনশাআল্লাহ।" },
  { t:"সময়ের মূল্য: জীবনের আসল পুঁজি", b:"মানুষের আসল পুঁজি টাকা-পয়সা নয়, তার সময়। টাকা হারালে আবার উপার্জন করা যায়, কিন্তু চলে যাওয়া একটি মুহূর্তও আর ফিরে আসে না। এজন্যই আল্লাহ তাআলা সময়ের শপথ করে বলেছেন, সময়ের শপথ! নিশ্চয় মানুষ ক্ষতির মধ্যে রয়েছে; তারা ছাড়া যারা ঈমান এনেছে, সৎকাজ করেছে, পরস্পরকে হকের উপদেশ দিয়েছে ও সবরের উপদেশ দিয়েছে (সূরা আল-আসর: ১-৩)। এই ছোট সূরাটি সময় কাজে লাগানোর পূর্ণাঙ্গ দিকনির্দেশনা।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম সতর্ক করে বলেছেন, দুটি নেয়ামতের ব্যাপারে অনেক মানুষ ধোঁকায় পড়ে আছে — সুস্থতা ও অবসর সময় (সহিহ বুখারি: ৬৪১২)। কিয়ামতের দিন বান্দাকে তার জীবন ও যৌবন কীভাবে কাটিয়েছে, সে সম্পর্কেও প্রশ্ন করা হবে (তিরমিজি)। অর্থাৎ প্রতিটি ঘণ্টার হিসাব দিতে হবে। অথচ আমরা ঘণ্টার পর ঘণ্টা মোবাইল, আড্ডা আর অনর্থক কাজে সময় নষ্ট করি, পরে আফসোস করি।\nসময়ের মূল্য বুঝতে হলে প্রতিদিনের একটি রুটিন করা জরুরি। ফজর থেকে দিন শুরু করা, ইবাদত, পড়াশোনা, কাজ ও পরিবারের জন্য নির্দিষ্ট সময় রাখা এবং ঘুমানোর আগে সারাদিনের হিসাব নেওয়া উপকারী অভ্যাস। মৃত্যুর সময় মানুষ আরেকটু সময় চাইবে, কিন্তু তখন সুযোগ থাকবে না। তাই আজকের এই মুহূর্তটাই আমাদের সম্পদ; একে নেক আমলে কাজে লাগাই।" },
- { t:"যুবকদের প্রতি নসিহত", b:"যৌবন আল্লাহর দেওয়া সবচেয়ে মূল্যবান সময়। এই সময়ে শক্তি, মেধা ও উদ্যম সবই থাকে পূর্ণমাত্রায়। যে যুবক এই বয়সে আল্লাহর পথে চলে, তার মর্যাদা অনেক উঁচু। কিয়ামতের দিন আল্লাহর আরশের ছায়া পাবে এমন সাত শ্রেণির এক শ্রেণি হলো সেই যুবক, যে যৌবনকাল আল্লাহর ইবাদতে কাটিয়েছে (সহিহ বুখারি: ৬৬০)। আসহাবে কাহফের যুবকদের প্রশংসা করে আল্লাহ বলেন, তারা ছিল কয়েকজন যুবক, তারা তাদের রবের প্রতি ঈমান এনেছিল (সূরা আল-কাহফ: ১৩)।\nআজ যুবসমাজের সামনে ফিতনা অনেক। মোবাইল, ইন্টারনেট, মাদক, খারাপ বন্ধু ও হতাশা অনেককে ধ্বংসের দিকে টেনে নিচ্ছে। এসব থেকে বাঁচার উপায় হলো পাঁচ ওয়াক্ত নামাজে যত্নবান হওয়া, কুরআনের সঙ্গে সম্পর্ক রাখা, নেককার বন্ধু বেছে নেওয়া এবং বাবা-মায়ের দোয়া নেওয়া। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, পাঁচটি জিনিসকে পাঁচটির আগে গনিমত মনে করো, তার একটি হলো বার্ধক্যের আগে যৌবনকে (তিরমিজি)।\nপ্রিয় যুবক ভাই, তোমার সময় ও শক্তিকে পড়াশোনা, হালাল উপার্জনের প্রস্তুতি, দ্বীন শেখা ও মানুষের সেবায় কাজে লাগাও। গুনাহের আনন্দ ক্ষণিকের, কিন্তু তার অনুশোচনা দীর্ঘদিনের। আর নেক আমলের কষ্টও ক্ষণিকের, কিন্তু তার সুখ চিরস্থায়ী। আজ থেকে একটি ভালো অভ্যাস শুরু করো, একটি খারাপ অভ্যাস ছেড়ে দাও — এভাবেই বদলে যাবে তোমার জীবন।" },
- { t:"রিজিক ও তাওয়াক্কুল", b:"রিজিক নিয়ে দুশ্চিন্তা মানুষের স্বভাব, অথচ রিজিকের মালিক আল্লাহ নিজেই। তিনি বলেন, ভূপৃষ্ঠে বিচরণকারী এমন কোনো প্রাণী নেই, যার রিজিকের দায়িত্ব আল্লাহর ওপর নয় (সূরা হুদ: ৬)। পাখি সকালে খালি পেটে বের হয়, সন্ধ্যায় ভরা পেটে ফেরে; গাছের ফল, মায়ের বুকের দুধ — সবই তাঁর নিখুঁত ব্যবস্থাপনার প্রমাণ। বান্দার কাজ হলো হালাল পথে চেষ্টা করা, ফলাফল আল্লাহর হাতে ছেড়ে দেওয়া।\nএই বিশ্বাসের নাম তাওয়াক্কুল। আল্লাহ তাআলা বলেন, যে ব্যক্তি আল্লাহর ওপর ভরসা করে, আল্লাহই তার জন্য যথেষ্ট (সূরা আত-তালাক: ৩)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, তোমরা যদি আল্লাহর ওপর যথাযথ ভরসা করতে, তাহলে তিনি তোমাদের সেভাবেই রিজিক দিতেন, যেভাবে পাখিকে দেন (তিরমিজি: ২৩৪৪)। তাওয়াক্কুল মানে হাত গুটিয়ে বসে থাকা নয়; উট বেঁধে তারপর ভরসা করাই সুন্নত।\nহারাম উপার্জনে সাময়িক স্বস্তি এলেও বরকত থাকে না, মনে শান্তিও মেলে না। আর হালাল অল্প আয়েও আল্লাহ এমন বরকত দেন, যা হিসাবের বাইরে। তাই রিজিকের জন্য হাহাকার না করে সৎভাবে পরিশ্রম করি, হারাম থেকে বাঁচি, দান-সদকা করি এবং সব অবস্থায় আল্লাহর ওপর ভরসা রাখি। যিনি মরুভূমিতে পিঁপড়ার রিজিক পৌঁছে দেন, তিনি আমাদেরও ভুলবেন না।" },
- { t:"মৃত্যুর স্মরণ: হৃদয় জাগানোর ওষুধ", b:"মৃত্যু এমন এক সত্য, যা থেকে কেউ পালাতে পারে না। ধনী-গরিব, রাজা-প্রজা সবাইকে এই স্বাদ গ্রহণ করতে হবে। আল্লাহ তাআলা বলেন, প্রতিটি প্রাণী মৃত্যুর স্বাদ গ্রহণ করবে, অতঃপর তোমাদের প্রতিদান কিয়ামতের দিন পূর্ণভাবে দেওয়া হবে (সূরা আলে ইমরান: ১৮৫)। অথচ আমরা এমনভাবে দুনিয়ায় মগ্ন থাকি, যেন এখানেই চিরকাল থাকব। বাড়ি, গাড়ি আর পদের প্রতিযোগিতায় আখিরাতের প্রস্তুতি পেছনে পড়ে যায়।\nমৃত্যুর স্মরণ এই গাফিলতি দূর করার সবচেয়ে কার্যকর ওষুধ। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, স্বাদ ধ্বংসকারী মৃত্যুকে তোমরা বেশি বেশি স্মরণ করো (তিরমিজি: ২৩০৭)। যে ব্যক্তি মৃত্যুকে স্মরণ করে, তার অন্তর নরম হয়, গুনাহের আকর্ষণ কমে যায়, অল্পে তুষ্ট থাকার অভ্যাস গড়ে ওঠে এবং নেক আমলে আগ্রহ বাড়ে। কবর জিয়ারতও এই স্মরণকে তাজা রাখে।\nমৃত্যুর স্মরণ মানে ভয়ে জীবন উপভোগ না করা নয়, বরং জীবনকে সঠিক পথে সাজানো। আজই নিজের হিসাব নেওয়া, মানুষের হক আদায় করা, ঋণ পরিশোধের ব্যবস্থা করা এবং পরিবারের জন্য অসিয়ত করে রাখা বুদ্ধিমানের কাজ। যে মৃত্যুকে বন্ধুভাবে প্রস্তুতি নেয়, কবর তার জন্য ভয়ের জায়গা নয়, বরং জান্নাতের বাগানের শুরু হয় ইনশাআল্লাহ।" },
- { t:"কুরআনের সঙ্গে সম্পর্ক", b:"কুরআন আল্লাহর কালাম, মানুষের জন্য হেদায়াতের আলো। এর সঙ্গে যার সম্পর্ক যত গভীর, তার জীবন তত আলোকিত। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে কুরআন শেখে এবং শেখায় (সহিহ বুখারি: ৫০২৭)। তিনি আরও বলেছেন, তোমরা কুরআন পাঠ করো; কারণ কিয়ামতের দিন তা পাঠকারীর জন্য সুপারিশকারী হয়ে আসবে (সহিহ মুসলিম: ৮০৪)। এত বড় মর্যাদা থাকা সত্ত্বেও অনেকের ঘরে কুরআন শুধু তাকে সাজানো থাকে।\nকুরআনের সঙ্গে সম্পর্ক গড়তে হলে প্রথমে সহিহভাবে তিলাওয়াত শিখতে হবে। প্রতিদিন অল্প হলেও নিয়মিত পড়া, অর্থ বোঝার চেষ্টা করা এবং একটি আয়াত হলেও জীবনে আমল করা — এটাই প্রকৃত সম্পর্ক। আল্লাহ তাআলা বলেন, যারা আল্লাহর কিতাব তিলাওয়াত করে, নামাজ কায়েম করে এবং গোপনে ও প্রকাশ্যে দান করে, তারা এমন ব্যবসার আশা করে, যা কখনো ধ্বংস হবে না (সূরা ফাতির: ২৯)।\nপরিবারে কুরআনের পরিবেশ গড়া প্রতিটি অভিভাবকের দায়িত্ব। সন্তানদের ছোটবেলা থেকে হিফজ বা নাজেরা পড়ায় উৎসাহ দেওয়া, নিজে তাদের সামনে তিলাওয়াত করা এবং সাপ্তাহিক পারিবারিক তালিম রাখা সুফল বয়ে আনে। মোবাইলের অ্যাপ দিয়েও আজ তিলাওয়াত ও অর্থ শেখা সহজ হয়েছে। আসুন, প্রতিদিন কুরআনের জন্য নির্দিষ্ট সময় রাখি; এই কিতাবই আমাদের দুনিয়া ও আখিরাতের সঙ্গী হবে।" },
- { t:"সত্যবাদিতা: মুমিনের চরিত্র", b:"সত্যবাদিতা মুমিনের সবচেয়ে উজ্জ্বল চরিত্র। আল্লাহ তাআলা বলেন, হে মুমিনগণ, তোমরা আল্লাহকে ভয় করো এবং সত্যবাদীদের সঙ্গে থাকো (সূরা আত-তাওবা: ১১৯)। তিনি আরও নির্দেশ দিয়েছেন, তোমরা ন্যায়সংগত ও সঠিক কথা বলো (সূরা আল-আহযাব: ৭০)। মিথ্যা সাময়িক সুবিধা দিলেও শেষ পর্যন্ত অপমান ও ধ্বংস ডেকে আনে; আর সত্য কখনো কখনো কঠিন হলেও তার পরিণাম সবসময় সম্মানজনক।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম সত্যের ফলাফল সুন্দরভাবে বর্ণনা করেছেন। তিনি বলেন, সত্যবাদিতা সৎকর্মের দিকে পথ দেখায়, আর সৎকর্ম জান্নাতের দিকে নিয়ে যায়। মানুষ সত্য বলতে বলতে আল্লাহর কাছে সত্যবাদী হিসেবে লিখিত হয়। পক্ষান্তরে মিথ্যা পাপের দিকে নিয়ে যায়, আর পাপ জাহান্নামের দিকে টেনে নেয় (সহিহ বুখারি: ৬০৯৪)। এজন্যই নবীজি মজা করেও মিথ্যা বলতেন না।\nব্যবসা, চাকরি, পরিবার ও সামাজিক মাধ্যমে — সব জায়গায় সত্যের চর্চা দরকার। গুজব যাচাই না করে ছড়িয়ে দেওয়াও এক ধরনের মিথ্যা। সন্তানদের সামনে সত্য বলা, ওয়াদা রক্ষা করা এবং ভুল হলে স্বীকার করে নেওয়া সত্যবাদী সমাজ গড়ার ভিত্তি। মনে রাখতে হবে, মানুষ ভুলে গেলেও আল্লাহ সব দেখেন ও শোনেন। সত্যকে আঁকড়ে ধরলে দুনিয়ায় মিলবে আস্থা, আখিরাতে মিলবে জান্নাত।" },
- { t:"জিকির: অন্তরের প্রশান্তি", b:"আধুনিক জীবনে মানুষের সব আছে, তবু অনেকের মনে শান্তি নেই। দুশ্চিন্তা, হতাশা আর অস্থিরতা যেন নিত্যসঙ্গী। অথচ আল্লাহ তাআলা শান্তির ঠিকানা স্পষ্ট করে দিয়েছেন, জেনে রাখো, আল্লাহর জিকিরেই অন্তরসমূহ প্রশান্ত হয় (সূরা আর-রাদ: ২৮)। জিকির মানে শুধু তসবিহ গোনা নয়, প্রতিটি কাজে আল্লাহকে স্মরণে রাখা, তাঁর নেয়ামতের কথা ভাবা এবং জিহ্বাকে তাঁর প্রশংসায় ব্যস্ত রাখা।\nআল্লাহ তাআলা বলেন, তোমরা আমাকে স্মরণ করো, আমি তোমাদের স্মরণ করব; আমার প্রতি কৃতজ্ঞ হও, অকৃতজ্ঞ হয়ো না (সূরা আল-বাকারা: ১৫২)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, দুটি বাক্য জিহ্বায় হালকা, মিজানে ভারী এবং দয়াময়ের কাছে অতি প্রিয় — সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজিম (সহিহ বুখারি: ৬৪০৭)। ফজর ও মাগরিবের পরের মাসনুন জিকির, ঘুমানোর আগের দোয়া ও চলতে-ফিরতে ইস্তিগফার অন্তরে নূর আনে।\nজিকিরের অভ্যাস গড়তে বড় আয়োজনের দরকার নেই। কাজের ফাঁকে, গাড়িতে, হাঁটতে হাঁটতেই জিহ্বা সিক্ত রাখা যায়। যে ঘরে নিয়মিত জিকির হয়, সেখানে শয়তান দূরে থাকে এবং রহমত নাজিল হয়। দুশ্চিন্তার মুহূর্তে ওষুধের আগে একবার মন থেকে আল্লাহকে ডেকে দেখুন — হৃদয়ে এমন প্রশান্তি নামবে, যা দুনিয়ার কোনো সম্পদে কেনা যায় না।" }
-];
-$('articleList').innerHTML = ARTICLES.map(function(a){
-  var paras = a.b.split('\n').map(function(p){ return '<p>' + p + '</p>'; }).join('');
-  return '<details class="acc"><summary>' + a.t + '</summary><div class="body">' + paras + '</div></details>';
-}).join('');
-
-/* ---------- Quran shikkha: letters ---------- */
-var LETTERS = [['ا','আলিফ'],['ب','বা'],['ت','তা'],['ث','সা'],['ج','জিম'],['ح','হা'],['خ','খা'],['د','দাল'],['ذ','যাল'],['ر','রা'],['ز','যা'],['س','সিন'],['ش','শিন'],['ص','সাদ'],['ض','দাদ'],['ط','ত্বা'],['ظ','যোয়া'],['ع','আইন'],['غ','গাইন'],['ف','ফা'],['ق','ক্বাফ'],['ك','কাফ'],['ل','লাম'],['م','মিম'],['ن','নুন'],['ه','হা'],['و','ওয়াও'],['ي','ইয়া'],['ء','হামজা']];
-$('letterGrid').innerHTML = LETTERS.map(function(L){
-  return '<div style="border:1px solid var(--line); border-radius:12px; padding:10px 4px; text-align:center; background:var(--card)"><div class="qs-letter">' + L[0] + '</div><div style="font-size:14px; font-weight:600">' + L[1] + '</div></div>';
-}).join('');
-
-/* ---------- Taleem ---------- */
-var TALEEM = [
- { t:'আজকের তালিম: নিয়তের গুরুত্ব', b:'সব আমলের ভিত্তি হলো নিয়ত। কোনো কাজ বাইরে থেকে যত বড়ই হোক, নিয়ত বিশুদ্ধ না হলে আল্লাহর কাছে তার মূল্য নেই। আবার ছোট্ট একটি কাজও খাঁটি নিয়তের কারণে পাহাড়সম সওয়াবের হয়। তাই প্রতিটি কাজের আগে নিজেকে প্রশ্ন করুন: আমি এটি কার জন্য করছি?', s:'সহিহ বুখারি: ১; সহিহ মুসলিম: ১৯০৭' },
- { t:'আজকের তালিম: সত্যবাদিতা', b:'সত্য মানুষকে পুণ্যের দিকে নিয়ে যায়, আর পুণ্য জান্নাতের দিকে। যে ব্যক্তি সত্য বলতে থাকে, আল্লাহর কাছে সে "সিদ্দিক" (পরম সত্যবাদী) হিসেবে লিখিত হয়। আর মিথ্যা পাপের দিকে নিয়ে যায়, পাপ জাহান্নামের দিকে।', s:'সহিহ বুখারি: ৬০৯৪; সহিহ মুসলিম: ২৬০৭' },
- { t:'আজকের তালিম: রাগ নিয়ন্ত্রণ', b:'প্রকৃত শক্তিশালী সে নয় যে কুস্তিতে হারাতে পারে; প্রকৃত শক্তিশালী সে, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে। রাগ এলে ওযু করুন, দাঁড়িয়ে থাকলে বসুন, বসে থাকলে শুয়ে পড়ুন — শয়তান আগুন থেকে সৃষ্টি, আর আগুন পানিতে নেভে।', s:'সহিহ বুখারি: ৬১১৪; সুনানে আবু দাউদ: ৪৭৮২' },
- { t:'আজকের তালিম: প্রতিবেশীর হক', b:'জিবরাইল (আ.) রাসূলুল্লাহ ﷺ-কে প্রতিবেশী সম্পর্কে এত বেশি উপদেশ দিতেন যে তিনি ভেবেছিলেন প্রতিবেশীকে উত্তরাধিকারী বানানো হবে। প্রতিবেশী ক্ষুধার্ত থাকতে নিজে পেট ভরে খাওয়া পূর্ণ ঈমানের পরিচয় নয়।', s:'সহিহ বুখারি: ৬০১৪; সহিহ মুসলিম: ৪৭' },
- { t:'আজকের তালিম: সময়ের মূল্য', b:'দুটি নেয়ামতের ব্যাপারে অধিকাংশ মানুষ প্রতারিত: সুস্থতা ও অবসর সময়। সময় একবার গেলে আর ফিরে আসে না। প্রতিদিন অন্তত কিছু সময় কুরআন, যিকির ও দ্বীন শেখার জন্য নির্দিষ্ট করুন — ছোট কিন্তু নিয়মিত আমলই আল্লাহর প্রিয়।', s:'সহিহ বুখারি: ৬৪১২, ৬৪৬৪' },
- { t:'আজকের তালিম: গীবত থেকে বাঁচা', b:'গীবত হলো ভাইয়ের এমন দোষ তার অনুপস্থিতিতে বলা, যা শুনলে সে কষ্ট পায় — তা সত্য হলেও গীবত; মিথ্যা হলে তা বুহতান (অপবাদ), আরও বড় গুনাহ। কুরআনে গীবতকে মৃত ভাইয়ের মাংস খাওয়ার সঙ্গে তুলনা করা হয়েছে।', s:'সহিহ মুসলিম: ২৫৮৯; সূরা আল-হুজুরাত: ১২' },
- { t:'আজকের তালিম: কৃতজ্ঞতা', b:'যে মানুষের প্রতি কৃতজ্ঞতা প্রকাশ করে না, সে আল্লাহর প্রতিও কৃতজ্ঞ হয় না। আল্লাহ প্রতিশ্রুতি দিয়েছেন: "তোমরা কৃতজ্ঞতা প্রকাশ করলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব।" প্রতিদিন ঘুমানোর আগে দিনের তিনটি নেয়ামতের কথা মনে করে শুকরিয়া আদায় করুন।', s:'সুনানে তিরমিযি: ১৯৫৪; সূরা ইবরাহিম: ৭' },
- { t:'আজকের তালিম: সদকা ও হাসিমুখ', b:'প্রতিটি ভালো কাজই সদকা। ভাইয়ের সঙ্গে হাসিমুখে সাক্ষাৎ করাও সদকা। পথ থেকে কষ্টদায়ক জিনিস সরিয়ে দেওয়াও সদকা। অর্থ না থাকলেও সদকার দরজা বন্ধ নয় — প্রতিদিন অন্তত একটি ভালো কাজ সদকার নিয়তে করুন।', s:'সহিহ মুসলিম: ১০০৯' }
-];
-(function renderTaleem(){
-  var today = TALEEM[dayIndex() % TALEEM.length];
-  $('taleemToday').innerHTML = '<article class="hcard" style="border-color:var(--gold)"><span class="cat">আজকের তালিম</span><h3>' + today.t.replace('আজকের তালিম: ', '') + '</h3><p>' + today.b + '</p><p class="src">সূত্র: ' + today.s + '</p></article>';
-  $('taleemList').innerHTML = TALEEM.map(function(l){
-    return '<article class="hcard"><h3>' + l.t.replace('আজকের তালিম: ', '') + '</h3><p>' + l.b + '</p><p class="src">সূত্র: ' + l.s + '</p></article>';
-  }).join('');
-})();
-
-/* ---------- Sunnah ---------- */
-var SUNNAH = [
- { t:'মিসওয়াক করা', d:'প্রতি নামাজের ওযুর সময় ও ঘুম থেকে উঠে মিসওয়াক করা সুন্নাত। রাসূলুল্লাহ ﷺ বলেছেন, উম্মতের ওপর কষ্টকর না হলে তিনি প্রতি নামাজের সময় মিসওয়াকের নির্দেশ দিতেন।', s:'সহিহ বুখারি: ৮৮৭; সহিহ মুসলিম: ২৫২', h:'لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي لَأَمَرْتُهُمْ بِالسِّوَاكِ عِنْدَ كُلِّ صَلَاةٍ', hm:'আমার উম্মতের জন্য কষ্টকর না হলে আমি অবশ্যই তাদের প্রত্যেক নামাজের সময় মিসওয়াক করার নির্দেশ দিতাম।' },
- { t:'ডান দিক থেকে শুরু করা', d:'জুতা পরা, চুল আঁচড়ানো, পবিত্রতা অর্জন ও সব ভালো কাজ ডান দিক থেকে শুরু করা সুন্নাত; আর বাম হাতে খাওয়া-পান 
+ { t:"যুবকদের প্রতি নসিহত", b:"যৌবন আল্লাহর দেওয়া সবচেয়ে মূল্যবান সময়। এই সময়ে শক্তি, মেধা ও উদ্যম সবই থাকে পূর্ণমাত্রায়। যে যুবক এই বয়সে আল্লাহর পথে চলে, তার মর্যাদা অনেক উঁচু। কিয়ামতের দিন আল্লাহর আরশের ছায়া পাবে এমন সাত শ্রেণির এক শ্রেণি হলো সেই যুবক, যে যৌবনকাল আল্লাহর ইবাদতে কাটিয়েছে (সহিহ বুখারি: ৬৬০)। আসহাবে কাহফের যুবকদের প্রশংসা করে আল্লাহ বলেন, তারা ছিল কয়েকজন যুবক, তারা তাদের রবের প্রতি ঈমান এনেছিল (সূরা আল-কাহফ: ১৩)।\nআজ যুবসমাজের সামনে ফিতনা অনেক। মোবাইল, ইন্টারনেট, মাদক, খারাপ বন্ধু ও হতাশা অনেককে ধ্বংসের দিকে টেনে নিচ্ছে। এসব থেকে বাঁচার উপায় হলো পাঁচ ওয়াক্ত নামাজে যত্নবান হওয়া, কুরআনের সঙ্গে সম্পর্ক রাখা, নেককার বন্ধু বেছে নেওয়া এবং বাবা-মায়ের দোয়া নেওয়া। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, পাঁচটি জিনিসকে পাঁচটির আগে গনিমত মনে করো, তার একটি হলো বার্ধক্যের আগে যৌবনকে (তিরমিজি)।\nপ্রিয় যুবক ভাই, তোমার সময় ও শক্তিকে পড়াশোনা, হালাল উপার্জনের প্রস্তুতি, দ্
