@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Compact widget (উইজেট #2, ছোট উইজেট) FIXED colours — v3.3 (FIX 18).
+  Khalilur's standing order: widget #2 stays WHITE with BLACK writing,
+  ALWAYS — whatever the phone's day/night mode. In v3.2 only the picker
+  preview was white; the live widget still followed the phone theme
+  through values/ + values-night/widget_colors.xml, so on his
+  dark-mode phone it rendered black.
+
+  These names are used ONLY by widget_compact.xml (text colours) and
+  drawable/widget_bg_compact.xml (background). They deliberately live
+  ONLY in values/ — there is NO values-night/widget_colors_compact.xml
+  — so Android can never swap them for a dark set. The values mirror
+  the light set of widget_colors.xml, which is the white design
+  Khalilur approved. Widgets #1 (black) and #3 (colourful) do not use
+  these names and are untouched.
+-->
+<resources>
+    <!-- Always white background -->
+    <color name="widget_compact_background">#FFFFFF</color>
+
+    <!-- Near-black main text (prayer times) on white -->
+    <color name="widget_compact_text_primary">#1B1B1B</color>
+    <!-- Deep green for the small labels (prayer names, sunrise/sunset) -->
+    <color name="widget_compact_text_secondary">#3E6B58</color>
+    <!-- Grey-green for the dates / weather lines -->
+    <color name="widget_compact_text_dates">#44554D</color>
+    <!-- Deep gold accent (app name + next-prayer line), dark enough for white -->
+    <color name="widget_compact_accent">#8C6D00</color>
+</resources>

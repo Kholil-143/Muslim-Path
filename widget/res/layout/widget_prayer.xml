@@ -321,11 +321,16 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- v3.3 (FIX 17): the district line sits CENTRED at the very
+         bottom (Khalilur's phone test on v3.2 found it hugging the
+         left edge). gravity="center" centres the text inside this
+         full-width TextView; nothing else about the line changes. -->
     <TextView
         android:id="@+id/tv_district"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:gravity="center"
         android:textColor="@color/widget_text_secondary"
         android:textSize="10sp" />
 </LinearLayout>

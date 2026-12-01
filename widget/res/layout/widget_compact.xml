@@ -4,12 +4,18 @@
      rain line; sunrise LEFT / sunset RIGHT just above the bottom line;
      the five waqt times in a single line at the very bottom.
      v2.4 (Khalilur): the empty space on the RIGHT of the top lines now
-     carries the app logo + app name, like the first widget's header. -->
+     carries the app logo + app name, like the first widget's header.
+     v3.3 (FIX 18): this widget is ALWAYS white with black writing,
+     whatever the phone's day/night mode (Khalilur's standing order).
+     It therefore uses ONLY the fixed colour set in
+     values/widget_colors_compact.xml (no night variant exists) and
+     @drawable/widget_bg_compact — never the theme-switching
+     @color/widget_* resources or @drawable/widget_bg. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root_c"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
+    android:background="@drawable/widget_bg_compact"
     android:orientation="vertical"
     android:padding="8dp">
 
@@ -30,7 +36,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="start"
-                android:textColor="@color/widget_text_dates"
+                android:textColor="@color/widget_compact_text_dates"
                 android:textSize="12sp" />
 
             <TextView
@@ -38,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:textColor="@color/widget_accent"
+                android:textColor="@color/widget_compact_accent"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -47,7 +53,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/widget_text_dates"
+                android:textColor="@color/widget_compact_text_dates"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -74,7 +80,7 @@
                 android:layout_marginTop="2dp"
                 android:singleLine="true"
                 android:text="Muslim Path"
-                android:textColor="@color/widget_accent"
+                android:textColor="@color/widget_compact_accent"
                 android:textSize="10sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -92,7 +98,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="start"
-            android:textColor="@color/widget_text_secondary"
+            android:textColor="@color/widget_compact_text_secondary"
             android:textSize="11sp" />
 
         <TextView
@@ -101,7 +107,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="end"
-            android:textColor="@color/widget_text_secondary"
+            android:textColor="@color/widget_compact_text_secondary"
             android:textSize="11sp" />
     </LinearLayout>
 
@@ -129,7 +135,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="ফজর"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="@color/widget_compact_text_secondary"
                 android:textSize="10sp" />
 
             <TextView
@@ -138,7 +144,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
+                android:textColor="@color/widget_compact_text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -162,7 +168,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="যোহর"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="@color/widget_compact_text_secondary"
                 android:textSize="10sp" />
 
             <TextView
@@ -171,7 +177,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
+                android:textColor="@color/widget_compact_text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -194,7 +200,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="আসর"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="@color/widget_compact_text_secondary"
                 android:textSize="10sp" />
 
             <TextView
@@ -203,7 +209,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
+                android:textColor="@color/widget_compact_text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -226,7 +232,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="মাগরিব"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="@color/widget_compact_text_secondary"
                 android:textSize="10sp" />
 
             <TextView
@@ -235,7 +241,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
+                android:textColor="@color/widget_compact_text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -258,7 +264,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="এশা"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="@color/widget_compact_text_secondary"
                 android:textSize="10sp" />
 
             <TextView
@@ -267,7 +273,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
+                android:textColor="@color/widget_compact_text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>

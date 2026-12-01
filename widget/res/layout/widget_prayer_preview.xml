@@ -243,10 +243,13 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- v3.3 (FIX 17): district line centred, mirroring the live
+         widget (it sat at the left edge in v3.2). -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
+        android:gravity="center"
         android:text="জেলা: ঢাকা — বদলাতে এখানে ট্যাপ করুন"
         android:textColor="#9FC9B8"
         android:textSize="10sp" />
