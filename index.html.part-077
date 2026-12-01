@@ -1,4 +1,29 @@
-'';
+মূহ','ক্বাফ','বিক্ষিপ্তকারী বায়ু','পর্বত','নক্ষত্র','চন্দ্র','পরম করুণাময়','অবশ্যম্ভাবী ঘটনা','লোহা','বিতর্ককারিণী','সমাবেশ','পরীক্ষিতা নারী','সারি','সমাবেশ (জুমা)','মুনাফিকগণ','পারস্পরিক ক্ষতি','তালাক','নিষিদ্ধকরণ','সার্বভৌমত্ব','কলম','অবশ্যম্ভাবী সত্য','সিঁড়িসমূহ','নূহ','জিন','বস্ত্রাচ্ছাদিত','চাদরাবৃত','পুনরুত্থান','মানুষ','প্রেরিত বায়ু','মহান সংবাদ','যারা টেনে বের করে','তিনি ভ্রুকুটি করলেন','গুটিয়ে নেওয়া','বিদীর্ণ হওয়া','ওজনে কম দেওয়া','খণ্ডিত হওয়া','বুরুজসমূহ','রাতের আগন্তুক','সর্বোচ্চ','আচ্ছাদনকারী','ঊষা','নগর','সূর্য','রাত','পূর্বাহ্ণ','প্রশস্ত করা','ডুমুর','জমাট রক্ত','মর্যাদার রাত','সুস্পষ্ট প্রমাণ','ভূমিকম্প','দ্রুতগামী অশ্ব','মহাপ্রলয়','প্রাচুর্যের প্রতিযোগিতা','সময়','নিন্দাকারী','হাতি','কুরাইশ','সাহায্য-সামগ্রী','প্রাচুর্য','অবিশ্বাসীগণ','সাহায্য','খেজুর পাতার দড়ি','একনিষ্ঠতা','ঊষা','মানুষ'];
+function buildSurahList(){
+  var html = '';
+  QURAN.surahs.forEach(function(s, i){
+    html += '<button class="sitem" data-surah="' + i + '"><span class="no"><i>' + bn(s.n) + '</i></span>' +
+      '<span class="tt"><b>সূরা ' + SURA_BN[i] + '</b><span>' + (SURA_MEAN[i] || '') + ' • ' + (s.rev === 'Makki' ? 'মাক্কী' : 'মাদানী') + ' • ' + bn(s.cnt) + ' আয়াত</span></span>' +
+      '<span class="arn">' + esc(s.ar) + '</span></button>';
+  });
+  $('surahList').innerHTML = html;
+}
+function juzSegments(){
+  var segs = [];
+  for (var j = 1; j <= 30; j++) segs.push([]);
+  QURAN.surahs.forEach(function(s, si){
+    for (var b = 0; b < s.juz.length; b++){
+      var start = s.juz[b][0], juz = s.juz[b][1];
+      var end = (b + 1 < s.juz.length) ? s.juz[b + 1][0] - 1 : s.cnt - 1;
+      segs[juz - 1].push({ s: si, from: start, to: end });
+    }
+  });
+  return segs;
+}
+var JUZ_SEGS = null;
+function buildJuzList(){
+  JUZ_SEGS = juzSegments();
+  var html = '';
   JUZ_SEGS.forEach(function(seg, j){
     var first = seg[0], fs = QURAN.surahs[first.s];
     var cnt = 0; seg.forEach(function(x){ cnt += x.to - x.from + 1; });
@@ -58,6 +83,8 @@ document.querySelectorAll('[data-qchip]').forEach(function(b){ b.addEventListene
   else if (k === 'mulk') openReader('surah', 66);
   else if (k === 'dukhan') openReader('surah', 43);
   else if (k === 'sajdah') openReader('surah', 31);
+  else if (k === 'fath') openReader('surah', 47);
+  else if (k === 'naba') openReader('surah', 77);
   else if (k === 'kursi'){
     openReader('surah', 1);
     var tries = 0;
@@ -512,32 +539,4 @@ function renderTasbih(){
     if (tasbih.count >= allDhikrs()[tasbih.di].target){
       tasbih.cycle++;
       if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
-      toast('আলহামদুলিল্লাহ! ' + bn(allDhikrs()[tasbih.di].target) + ' বার পূর্ণ হয়েছে');
-      tasbih.count = 0;
-    }
-    renderTasbih();
-  });
-  $('tasbihUndo').addEventListener('click', function(){ if (tasbih.count > 0){ tasbih.count--; tasbih.total--; } renderTasbih(); });
-  $('tasbihReset').addEventListener('click', function(){ tasbih.count = 0; tasbih.total = 0; tasbih.cycle = 0; renderTasbih(); toast('তাসবিহ শূন্য করা হয়েছে'); });
-  $('cdAdd').addEventListener('click', function(){
-    var name = ($('cdBn').value || '').trim();
-    if (!name){ toast('আগে যিকিরটি লিখুন'); return; }
-    var target = parseInt($('cdTarget').value, 10);
-    if (!(target > 0)) target = 100;
-    CUSTOM_DHIKRS.push({ ar: ($('cdAr').value || '').trim(), bn: name, mean: ($('cdMean').value || '').trim(), target: target });
-    saveCustomDhikrs();
-    $('cdBn').value = ''; $('cdAr').value = ''; $('cdMean').value = ''; $('cdTarget').value = '';
-    renderDhikrChips();
-    tasbih.di = DHIKRS.length + CUSTOM_DHIKRS.length - 1; tasbih.count = 0;
-    renderTasbih();
-    toast('নতুন যিকির যোগ হয়েছে');
-  });
-  renderTasbih();
-})();
-
-/* ================= Quiz ================= */
-var QUIZ = [
- { q:'পবিত্র কুরআনের সর্বপ্রথম অবতীর্ণ সূরা কোনটি?', o:['সূরা আল-ফাতিহা','সূরা আল-আলাক','সূরা আল-মুদ্দাসসির','সূরা আল-বাকারা'], a:1, e:'হেরা গুহায় সর্বপ্রথম সূরা আল-আলাকের প্রথম পাঁচটি আয়াত ("ইকরা বিসমি রাব্বিক...") অবতীর্ণ হয়।', s:'সহিহ বুখারি: ৩; সূরা আল-আলাক: ১–৫' },
- { q:'কুরআনের সবচেয়ে বড় (দীর্ঘতম) সূরা কোনটি?', o:['সূরা আলে-ইমরান','সূরা আন-নিসা','সূরা আল-বাকারা','সূরা আল-মায়িদা'], a:2, e:'সূরা আল-বাকারা কুরআনের দীর্ঘতম সূরা — এতে ২৮৬টি আয়াত রয়েছে এবং এটি মাদানী সূরা।', s:'সূরা আল-বাকারা (২৮৬ আয়াত)' },
- { q:'কুরআনে মোট কয়টি সূরা আছে?', o:['১১০টি','১১৪টি','১১৬টি','১২০টি'], a:1, e:'পবিত্র কুরআনে মোট ১১৪টি সূরা ও ৬২৩৬টি আয়াত রয়েছে (আয়াত গণনায় সামান্য মতভেদ আছে)।', s:'মুসহাফে উসমানি অনুযায়ী' },
- { q:'কোন সূরাকে "কুরআনের হৃদয়" বলা হয়?', o:['সূরা আর-র
+      toast('আলহামদুলি
