@@ -190,6 +190,7 @@ $('fCalc').addEventListener('click', function(){
 
 /* ---------- My mosque ---------- */
 var MYMOSQUE = null;
+var MM_KEY = 'di_my_mosque';
 function fmtClockVal(v){
   if (!v) return '—';
   var p = v.split(':'); var h = +p[0]; var h12 = h % 12; if (h12 === 0) h12 = 12;
@@ -199,14 +200,56 @@ function renderMyMosque(){
   var box = $('mmDisplay'); if (!box) return;
   if (!MYMOSQUE){ box.innerHTML = ''; return; }
   var rows = '';
-  for (var k in MYMOSQUE.times) rows += '<div class="tk-row"><span class="nm">' + k + ' জামাত</span><span class="tm">' + fmtClockVal(MYMOSQUE.times[k]) + '</span></div>';
+  for (var k in MYMOSQUE.times){ if (!MYMOSQUE.times[k]) continue; rows += '<div class="tk-row"><span class="nm">' + k + ' জামাত</span><span class="tm">' + fmtClockVal(MYMOSQUE.times[k]) + '</span></div>'; }
   box.innerHTML = '<div class="card"><h3 style="margin-top:0">' + esc(MYMOSQUE.name) + '</h3>' + (MYMOSQUE.area ? '<p class="sub" style="margin-top:0">' + esc(MYMOSQUE.area) + '</p>' : '') + rows + '</div>';
 }
+/* v3.6: the times saved here drive the native jamaat reminder — the
+   plugin writes them into the reminder rules and rebuilds the
+   schedule, so the announcement + full-screen card come 5 minutes
+   before each of these jamaat times. An empty field turns that
+   waqt's reminder off. Only this explicit save touches the rules;
+   rules saved by the old settings UI keep working untouched until
+   the user saves here. */
+function syncMosqueReminder(){
+  try {
+    var C = window.Capacitor;
+    if (!C || !C.nativePromise) return;
+    var t = (MYMOSQUE && MYMOSQUE.times) || {};
+    C.nativePromise('DailyNotify', 'setMosqueJamaat', {
+      fajr: t['ফজর'] || '', dhuhr: t['যোহর'] || '', asr: t['আসর'] || '',
+      maghrib: t['মাগরিব'] || '', isha: t['এশা'] || '', jumuah: t['জুমা'] || ''
+    }).catch(function(){});
+  } catch (e) {}
+}
+function fillMyMosqueForm(){
+  if (!MYMOSQUE) return;
+  var t = MYMOSQUE.times || {};
+  try {
+    $('mmName').value = MYMOSQUE.name || '';
+    $('mmArea').value = MYMOSQUE.area || '';
+    $('mmFajr').value = t['ফজর'] || '';
+    $('mmDhuhr').value = t['যোহর'] || '';
+    $('mmAsr').value = t['আসর'] || '';
+    $('mmMaghrib').value = t['মাগরিব'] || '';
+    $('mmIsha').value = t['এশা'] || '';
+    $('mmJumuah').value = t['জুমা'] || '';
+  } catch (e) {}
+}
+/* v3.6: My Mosque data persists (localStorage) — reload it on start,
+   pre-fill the form and render the saved card. */
+try {
+  var mmSaved = JSON.parse(localStorage.getItem(MM_KEY) || 'null');
+  if (mmSaved && mmSaved.name) MYMOSQUE = mmSaved;
+} catch (e) {}
+fillMyMosqueForm();
+renderMyMosque();
 $('mmSave').addEventListener('click', function(){
   var name = $('mmName').value.trim();
   if (!name){ toast('আগে মসজিদের নাম লিখুন'); $('mmName').focus(); return; }
   MYMOSQUE = { name: name, area: $('mmArea').value.trim(), times: { 'ফজর': $('mmFajr').value, 'যোহর': $('mmDhuhr').value, 'আসর': $('mmAsr').value, 'মাগরিব': $('mmMaghrib').value, 'এশা': $('mmIsha').value, 'জুমা': $('mmJumuah').value } };
+  try { localStorage.setItem(MM_KEY, JSON.stringify(MYMOSQUE)); } catch (e) {}
   renderMyMosque();
+  syncMosqueReminder();
   toast('মসজিদের তথ্য সংরক্ষণ করা হয়েছে');
 });
 

@@ -13,6 +13,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import org.json.JSONObject;
 
 /**
  * Daily ayah & hadith notifications (v2.9).
@@ -21,6 +22,10 @@ import com.getcapacitor.annotation.PermissionCallback;
  *     items and (re)schedules one AlarmManager alarm per item.
  *   cancelAll() — cancels every stored alarm.
  *   checkPermission() / requestPermission() — POST_NOTIFICATIONS (API 33+).
+ *   setMosqueJamaat({fajr, dhuhr, asr, maghrib, isha, jumuah}) —
+ *     v3.6: the "আমার মসজিদ" (My Mosque) save. The six jamaat times
+ *     from that form ("HH:MM", empty = not set) become the jamaat
+ *     reminder rules and the schedule is rebuilt natively.
  *   consumePendingView() — returns (and clears) a pending "open this
  *     view" request stashed by MainActivity from a notification launch
  *     intent (e.g. "amal" from the 21:30 Amal Tracker reminder).
@@ -57,6 +62,76 @@ public class DailyNotifyPlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("view", v == null ? "" : v);
         call.resolve(ret);
+    }
+
+    /**
+     * v3.6: writes the My Mosque jamaat times into the reminder
+     * rules (primary + backup copies in the "jamaat_silent" prefs)
+     * and regenerates the schedule. A waqt with a valid time is on,
+     * an empty/invalid one is off; master is on. Durations are the
+     * old settings UI's per-waqt defaults (fajr 25, dhuhr 20,
+     * asr 15, maghrib 15, isha 20, jumuah 20 minutes) — in the
+     * reminder-only world the duration is just the receiver's
+     * late-delivery guard window. Friday's window uses the জুমা
+     * time when one is set (see JamaatReminderScheduler).
+     *
+     * This is the only writer of the rules since the old settings
+     * UI was removed, and it runs ONLY on an explicit My Mosque
+     * save — never on upgrade or app start — so rules saved by the
+     * old UI keep working untouched until the user saves here.
+     */
+    @PluginMethod
+    public void setMosqueJamaat(PluginCall call) {
+        try {
+            JSONObject waqts = new JSONObject();
+            waqts.put("fajr", waqtRule(call, "fajr", 25));
+            waqts.put("dhuhr", waqtRule(call, "dhuhr", 20));
+            waqts.put("asr", waqtRule(call, "asr", 15));
+            waqts.put("maghrib", waqtRule(call, "maghrib", 15));
+            waqts.put("isha", waqtRule(call, "isha", 20));
+            JSONObject rules = new JSONObject();
+            rules.put("master", true);
+            rules.put("waqts", waqts);
+            rules.put("jumuah", waqtRule(call, "jumuah", 20));
+            String json = rules.toString();
+            SharedPreferences sp = getContext().getSharedPreferences(
+                    "jamaat_silent", Context.MODE_PRIVATE);
+            sp.edit().putString("rules", json)
+                    .putString("rules_backup", json).apply();
+            JamaatReminderScheduler.regenerate(getContext());
+            JSObject ret = new JSObject();
+            ret.put("ok", true);
+            call.resolve(ret);
+        } catch (Exception e) {
+            call.reject("setMosqueJamaat failed: " + e.getMessage());
+        }
+    }
+
+    /** One waqt's rule entry from a "HH:MM" plugin argument. */
+    private static JSONObject waqtRule(PluginCall call, String key, int dur)
+            throws Exception {
+        String t = call.getString(key, "");
+        boolean ok = isHm(t);
+        JSONObject w = new JSONObject();
+        w.put("on", ok);
+        w.put("time", ok ? t.trim() : "");
+        w.put("dur", dur);
+        return w;
+    }
+
+    /** Strict "H:MM"/"HH:MM" 24-hour check (mirrors the scheduler's
+        parseHm acceptance). */
+    private static boolean isHm(String t) {
+        if (t == null) return false;
+        String[] p = t.trim().split(":");
+        if (p.length < 2) return false;
+        try {
+            int h = Integer.parseInt(p[0].trim());
+            int m = Integer.parseInt(p[1].trim());
+            return h >= 0 && h <= 23 && m >= 0 && m <= 59;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @PluginMethod

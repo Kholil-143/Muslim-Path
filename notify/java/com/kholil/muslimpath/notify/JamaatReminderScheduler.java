@@ -37,6 +37,14 @@ import org.json.JSONObject;
  * regenerate(), so the reminder schedule restores itself without
  * the WebView.
  *
+ * v3.6: the rules are now written by the "আমার মসজিদ" (My Mosque)
+ * save via DailyNotifyPlugin.setMosqueJamaat, and may carry an
+ * optional top-level "jumuah" entry ({on, time, dur}): on Fridays
+ * the dhuhr slot runs at the জুমা time when one is set. Rules
+ * written before v3.6 have no "jumuah" entry and behave exactly
+ * as they always did; nothing rewrites them until the user saves
+ * in My Mosque.
+ *
  * The first regenerate() after the update also runs a one-time
  * legacy sweep of the removed auto-silent: every alarm the pre-fix
  * builds registered at the old receiver component (window starts,
@@ -242,6 +250,9 @@ public class JamaatReminderScheduler {
                     if (w != null && w.optBoolean("on", false)) return true;
                 }
             }
+            /* v3.6: a জুমা-only setup (যোহর off, জুমা set) counts too. */
+            JSONObject ju = rules.optJSONObject("jumuah");
+            if (ju != null && ju.optBoolean("on", false)) return true;
         } catch (Exception ignored) {
         }
         return false;
@@ -253,7 +264,8 @@ public class JamaatReminderScheduler {
      * jamaat time (the reminder moment) and its endMs is start +
      * duration — kept only as the receiver's late-delivery guard;
      * nothing is silenced and no end alarm is registered. Friday's
-     * Dhuhr window is labelled জুমা, exactly as before.
+     * Dhuhr window is labelled জুমা, exactly as before — and since
+     * v3.6 it runs at the rules' separate জুমা time when one is set.
      */
     private static JSONArray buildItems(JSONObject rules) throws Exception {
         JSONArray items = new JSONArray();
@@ -267,6 +279,20 @@ public class JamaatReminderScheduler {
             if (waqts != null) {
                 for (int wi = 0; wi < WAQT_KEYS.length; wi++) {
                     JSONObject s = waqts.optJSONObject(WAQT_KEYS[wi]);
+                    boolean friday = day.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY;
+                    /* v3.6: on Friday the যোহর slot runs at the জুমা
+                       time when the rules carry one (the My Mosque
+                       form has a separate জুমা field); it replaces
+                       the যোহর entry for that day — even when যোহর
+                       itself is off — and is labelled জুমা below.
+                       Rules without a "jumuah" entry are unaffected. */
+                    if (wi == 1 && friday) {
+                        JSONObject ju = rules.optJSONObject("jumuah");
+                        if (ju != null && ju.optBoolean("on", false)
+                                && parseHm(ju.optString("time", "")) != null) {
+                            s = ju;
+                        }
+                    }
                     if (s == null || !s.optBoolean("on", false)) continue;
                     int[] hm = parseHm(s.optString("time", ""));
                     if (hm == null) continue;
@@ -281,7 +307,6 @@ public class JamaatReminderScheduler {
                     long start = jamaat - 5 * 60000L;
                     long end = start + dur * 60000L;
                     if (end <= now) continue;
-                    boolean friday = day.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY;
                     String wn = (wi == 1 && friday) ? "জুমা" : WAQT_NAMES[wi];
                     JSONObject it = new JSONObject();
                     it.put("id", (int) ((dayNum % 100000) * 10 + wi));
