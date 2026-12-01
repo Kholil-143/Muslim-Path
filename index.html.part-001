@@ -511,6 +511,13 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
         <h3 style="margin-top:0">জামাতের সময় অটো সাইলেন্ট</h3>
         <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের জামাতের সময় নিজে বসিয়ে দিন — জামাতের ৫ মিনিট আগে ফোন নিজে নিজে সাইলেন্ট হয়ে যাবে এবং নির্দিষ্ট সময় পর আবার আগের মোডে ফিরে আসবে। শুক্রবার যোহরের সেটিংই জুমার জন্য প্রযোজ্য হবে।</p>
         <button class="btn gold" id="jsMasterBtn" style="width:100%">অটো সাইলেন্ট: অন</button>
+        <div id="jsWarnBox" style="display:none; margin-top:10px; background:#fdecea; border:2px solid #c62828; border-radius:12px; padding:12px">
+          <p id="jsWarnText" style="margin:0 0 4px; font-size:16px; font-weight:700; color:#7f1010; line-height:1.5"></p>
+          <button class="btn" id="jsWarnDndBtn" type="button" style="width:100%; display:none; margin-top:6px">Do Not Disturb অনুমতি দিন</button>
+          <button class="btn" id="jsWarnExactBtn" type="button" style="width:100%; display:none; margin-top:6px">সঠিক সময়ের অ্যালার্মের অনুমতি দিন</button>
+          <button class="btn" id="jsWarnBattBtn" type="button" style="width:100%; display:none; margin-top:6px">ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দিন</button>
+          <button class="btn" id="jsWarnSyncBtn" type="button" style="width:100%; display:none; margin-top:6px">সময়সূচি এখনই আবার সেট করুন</button>
+        </div>
         <div id="jsDndBox" style="margin-top:10px">
           <p class="sub" id="jsDndText" style="margin:0 0 8px"></p>
           <button class="btn" id="jsDndBtn" type="button" style="width:100%">Do Not Disturb অনুমতি দিন</button>
@@ -529,6 +536,15 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
         </div>
         <div id="jsDiagBox" style="margin-top:10px">
           <p class="sub" id="jsDiagText" style="margin:0"></p>
+        </div>
+        <div id="jsTestBox" style="margin-top:12px; border:1px solid var(--line); border-radius:12px; padding:12px">
+          <p class="sub" style="margin:0 0 8px">অটো সাইলেন্ট আসলেই কাজ করছে কিনা এখনই যাচাই করুন: নিচের বাটনে চাপ দিলে ১ মিনিট পর ফোন আপনার বেছে নেওয়া মোডে (সাইলেন্ট/ভাইব্রেশন) যাবে, তার ১ মিনিট পর নিজে নিজে আগের মোডে ফিরে আসবে। ফলাফল উপরের রিপোর্ট লাইনে দেখা যাবে।</p>
+          <button class="btn" id="jsTestBtn" type="button" style="width:100%">এখনই পরীক্ষা করুন (১ মিনিটের টেস্ট)</button>
+          <p class="sub" id="jsTestText" style="margin:8px 0 0"></p>
+        </div>
+        <div id="jsOemBox" style="margin-top:12px">
+          <p class="sub" style="margin:0 0 8px">ফোনের সিস্টেম যেন অ্যাপটি বন্ধ করে না দেয়: (১) সাম্প্রতিক অ্যাপের তালিকায় Muslim Path-এর কার্ডে লক আইকন চাপ দিয়ে অ্যাপটি লক করে রাখুন; (২) ফোনের সেটিংসে এই অ্যাপের Autostart চালু রাখুন (Vivo/Xiaomi ফোনে এই অপশন থাকে); (৩) ব্যাটারি ব্যবহার Unrestricted (সীমাহীন) করে দিন। নিচের বাটনে এই অ্যাপের সিস্টেম সেটিংস পেজটি খুলবে।</p>
+          <button class="btn ghost" id="jsAppDetailsBtn" type="button" style="width:100%">অ্যাপের সিস্টেম সেটিংস খুলুন</button>
         </div>
         <label style="display:block; margin-top:12px; font-weight:600">সাইলেন্টের ধরন
           <select id="jsMode" style="width:100%; margin-top:6px">
@@ -552,7 +568,7 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
       </div>
       <div class="card" style="margin-top:12px">
         <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v3.2<br><a href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" style="color:var(--linkc); font-weight:700">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a><br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v3.3<br><a href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" style="color:var(--linkc); font-weight:700">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a><br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
         <p class="owner-btns" style="justify-content:flex-start; margin:10px 0 0"><a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a><a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a><a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a><a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a></p>
       </div>
     </section>
@@ -653,30 +669,4 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
       <p style="display:flex; gap:8px; align-items:center; margin-top:10px">
         <input class="search" type="number" id="kitabJump" placeholder="পৃষ্ঠা নম্বর লিখুন" style="flex:1" aria-label="পৃষ্ঠা নম্বর" />
         <button class="btn ghost" id="kitabJumpBtn" type="button">যান</button>
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= PROBONDHO ================= -->
-  <section class="view" id="view-probondho">
-    <h2 class="sec">প্রবন্ধ — ইসলামিক রচনাবলি</h2>
-    <p class="sub">ঈমান, আমল ও চরিত্র নিয়ে সংক্ষিপ্ত প্রবন্ধ। যেকোনো শিরোনামে চাপ দিলে পুরো লেখা খুলবে।</p>
-    <div id="articleList"></div>
-  </section>
-
-  <!-- ================= QURAN SHIKKHA ================= -->
-  <section class="view" id="view-qshikkha">
-    <h2 class="sec">কুরআন শিক্ষা — হরফ ও তাজউইদ</h2>
-    <p class="sub">শূন্য থেকে কুরআন পড়া শেখার প্রথম ধাপ: আরবি হরফ চেনা, মাখরাজ ও তাজউইদের মূল নিয়ম। এরপর একজন শিক্ষকের কাছে সহিহ তিলাওয়াত শেখা সবচেয়ে উত্তম।</p>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">আরবি হরফ — ২৯টি</h3>
-    <div class="names" id="letterGrid" style="grid-template-columns:repeat(3,1fr)"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif; margin-top:22px">তাজউইদের মূল নিয়ম</h3>
-    <div id="tajwidBody">
-      <details class="acc"><summary>নূন সাকিনা ও তানভিনের বিধান (৪টি)</summary><div class="body">
-        <p><b>১. ইজহার (স্পষ্ট করা):</b> নূন সাকিনা/তানভিনের পর حلقي হরফ (ء ه ع ح غ خ) এলে নূন স্পষ্ট উচ্চারণ হয়। উদাহরণ: مِنْ هَادٍ</p>
-        <p><b>২. ইদগাম (মিলিয়ে দেওয়া):</b> পরের হরফ (ي ر م ل و ن) হলে নূন মিলে যায়; ي م و ن-এর সঙ্গে গুন্নাহসহ, ل ر-এর সঙ্গে গুন্নাহ ছাড়া। উদাহরণ: مَنْ يَعْمَلُ</p>
-        <p><b>৩. ইকলাব (বদলে দেওয়া):</b> পরের হরফ ب হলে নূন م-এ বদলে গুন্নাহসহ পড়া হয়। উদাহরণ: مِنْ بَعْدِ</p>
-        <p><b>৪. ইখফা (গোপন করা):</b> বাকি ১৫ হরফের আগে নূন হালকা গুন্নাহসহ গোপন করে পড়া হয়। উদাহরণ: مِنْ قَبْلُ</p>
-      </div></details>
-      <details class="acc"><summary>মদ্দ (টেনে পড়া)</summary><div class="body">
-        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয
+      
