@@ -327,4 +327,36 @@ public class AppUpdatePlugin extends Plugin {
             call.reject("open failed: " + e.getMessage());
         }
     }
+
+    /**
+     * v3.1: open a downloaded Kitab PDF INSIDE the app (KitabPdfActivity,
+     * PdfRenderer) — the owner's rule is that a downloaded book never
+     * opens in an external viewer app or a browser. The file is the one
+     * downloadFile() saved into the public Downloads folder under the
+     * same sanitized name kitabStatus() checks.
+     */
+    @PluginMethod
+    public void kitabOpenInApp(PluginCall call) {
+        String name = call.getString("name");
+        if (name == null || name.trim().isEmpty()) {
+            call.reject("name required");
+            return;
+        }
+        String title = call.getString("title", name);
+        String safe = kitabSafeName(name);
+        try {
+            File f = new File(Environment
+                    .getExternalStoragePublicDirectory(
+                            Environment.DIRECTORY_DOWNLOADS), safe);
+            if (!f.exists()) { call.reject("not_found"); return; }
+            Intent it = new Intent(getContext(), KitabPdfActivity.class);
+            it.putExtra("path", f.getAbsolutePath());
+            it.putExtra("title", title);
+            it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(it);
+            call.resolve(new JSObject());
+        } catch (Exception e) {
+            call.reject("open failed: " + e.getMessage());
+        }
+    }
 }

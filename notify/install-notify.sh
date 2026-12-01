@@ -95,6 +95,12 @@ if 'DailyNotifyReceiver' not in xml:
             android:turnScreenOn="true"
             android:theme="@android:style/Theme.Material.NoActionBar" />
 
+        <!-- In-app PDF reader for downloaded Kitab books (v3.1) -->
+        <activity
+            android:name=".notify.KitabPdfActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
         <!-- In-app update installer file sharing (v2.9) -->
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -194,6 +200,7 @@ grep -q "AmalReminderScheduler.ensure" "$MAINACT"
 grep -q "REQUEST_INSTALL_PACKAGES" "$MANIFEST"
 grep -q "com.kholil.muslimpath.fileprovider" "$MANIFEST"
 grep -q "AppUpdatePlugin" "$MAINACT"
+grep -q "KitabPdfActivity" "$MANIFEST"
 test -s "$APP_MAIN/res/xml/mp_file_paths.xml"
 test -s "$APP_MAIN/assets/announce/fajr.mp3"
 test -s "$APP_MAIN/assets/announce/dhuhr.mp3"
