@@ -59,7 +59,7 @@ lLJkvfxk7vsv1f8AXqew+P8A4t6j4itPJ1i5tdO04OJEs4+SxHQkn5mP0wPavIbrxneahcrp+gWMrzSt
     toast('আপনি গেস্ট হিসেবে আছেন');
   });
 }
-$('profileChip').addEventListener('click', function(){ showView('profile'); renderProfile(); });
+var _pcb = $('profileChip'); if (_pcb) { _pcb.addEventListener('click', function(){ showView('profile'); renderProfile(); }); }
 (function profileTile(){
   var grid = $('featureGridSeba');
   var b = document.createElement('button');
