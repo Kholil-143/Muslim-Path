@@ -203,17 +203,44 @@
       }, 1200);
     }).catch(function(){ fallback(); });
   }
+  /* v3.3 (FIX 20): the check no longer depends on the unauthenticated
+     GitHub API alone — that API is rate-limited to 60 requests/hour/IP,
+     and when the limit is hit r.ok is false and the old check failed
+     SILENTLY, so the update popup never appeared. Now: API failure
+     falls back to the /releases/latest web page (its redirect lands on
+     /tag/vX.Y and response.url carries the tag), a failed round is
+     retried up to 3 times with pauses, and the check runs again when
+     the app returns to the foreground (throttled to once per 5 min). */
+  var LATEST_PAGE = 'https://github.com/Kholil-143/Muslim-Path/releases/latest';
+  var tries = 0, lastRun = 0;
+  function found(tag){ if (tag && isNewer(tag, CURRENT)) show(tag); }
+  function checkViaPage(){
+    return fetch(LATEST_PAGE, { credentials: 'omit' }).then(function(r){
+      var m = /\/tag\/(v[0-9][^/?#]*)/.exec(r.url || '');
+      if (m) return decodeURIComponent(m[1]);
+      throw new Error('notag');
+    });
+  }
+  function scheduleRetry(){
+    if (shown || tries >= 3) return;
+    setTimeout(check, tries === 1 ? 20000 : 60000);
+  }
   function check(){
+    if (shown) return;
+    lastRun = Date.now(); tries++;
     try {
       if (!window.fetch) return;
       var ctl = ('AbortController' in window) ? new AbortController() : null;
       var to = ctl ? setTimeout(function(){ try { ctl.abort(); } catch(e){} }, 10000) : null;
       fetch('https://api.github.com/repos/Kholil-143/Muslim-Path/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
         .then(function(r){ if (to) clearTimeout(to); if (!r.ok) throw new Error('bad'); return r.json(); })
-        .then(function(j){ var tag = j && j.tag_name; if (tag && isNewer(tag, CURRENT)) show(tag); })
-        .catch(function(){});
-    } catch(e){}
+        .then(function(j){ var tag = j && j.tag_name; if (tag) found(tag); else throw new Error('notag'); })
+        .catch(function(){ checkViaPage().then(found).catch(function(){ scheduleRetry(); }); });
+    } catch(e){ scheduleRetry(); }
   }
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !shown && Date.now() - lastRun > 5 * 60000){ tries = 0; check(); }
+  });
   if (document.readyState === 'complete') setTimeout(check, 2500);
   else window.addEventListener('load', function(){ setTimeout(check, 2500); });
 })();
