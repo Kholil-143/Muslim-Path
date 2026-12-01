@@ -1,102 +1,65 @@
-ের সংকলন।' },
- { t:'তাফসিরে উসমানি', a:'আল্লামা শাব্বির আহমদ উসমানি (রহ.)', d:'আল্লামা শাব্বির আহমদ উসমানি (রহ.)-এর তাফসির — শায়খুল হিন্দের অনুবাদের টীকা।' },
- { t:'ফতোয়ায়ে আলমগিরি', a:'বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত', d:'হানাফি ফিকহের বিশাল ফতোয়া-সংকলন (ফতোয়ায়ে হিন্দিয়া)।' },
-];
-var KITAB_ALL = KITAB.concat(KITAB_EXTRA);
-/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
-   archive.org does NOT send CORS headers for its PDF files, so the PDFs
-   themselves cannot be fetched into the app. The reader therefore uses
-   archive.org's BookReader page images (the same scans the PDFs were
-   made from): page images load as plain <img> (no CORS needed) and, for
-   offline use, are stored in Cache Storage ('di-kitab-v1') through
-   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
-   whose page images archive.org does not provide. */
-var KITAB_CACHE = 'di-kitab-v1';
-var kitabTab = 'all', kitabAuthor = '';
-var kitabDl = {}, kitabProg = {}, kitabBmk = {};
-try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk') || '{}'); } catch (e) { kitabBmk = {}; }
-try { kitabDl = JSON.parse(localStorage.getItem('di_kitab_dl') || '{}'); } catch (e) { kitabDl = {}; }
-function kitabSaveDl(){ try { localStorage.setItem('di_kitab_dl', JSON.stringify(kitabDl)); } catch (e) {} }
-function kitabSaveBmk(){ try { localStorage.setItem('di_kitab_bmk', JSON.stringify(kitabBmk)); } catch (e) {} }
-function kitabSrc(k){
-  if (k.pdfs) return k.pdfs.slice();
-  if (k.pdf) return [k.pdf];
-  var p = KITAB_PDF[k.t];
-  if (!p) return null;
-  return p.pdfs ? p.pdfs.slice() : [p.pdf];
-}
-function kitabItemOf(url){ var m = /archive\.org\/download\/([^\/]+)\//.exec(url || ''); return m ? m[1] : null; }
-function kitabStemOf(url){ var f = (url || '').split('/').pop(); try { f = decodeURIComponent(f); } catch (e) {} return f.replace(/\.pdf$/i, ''); }
-function kitabMarker(idx){ return 'https://muslimpath.kitab/book-' + idx; }
-var kitabMeta = {};
-try { kitabMeta = JSON.parse(localStorage.getItem('di_kitab_meta') || '{}'); } catch (e) { kitabMeta = {}; }
-function kitabGetMeta(item){
-  if (kitabMeta[item] && kitabMeta[item].server) return Promise.resolve(kitabMeta[item]);
-  return fetch('https://archive.org/metadata/' + item).then(function(r){ return r.json(); }).then(function(d){
-    var m = { server: d.server, dir: d.dir };
-    kitabMeta[item] = m;
-    try { localStorage.setItem('di_kitab_meta', JSON.stringify(kitabMeta)); } catch (e) {}
-    return m;
-  });
-}
-function kitabPageUrl(meta, item, stem, leaf){
-  var p = ('0000' + leaf).slice(-4);
-  return 'https://' + meta.server + '/BookReader/BookReaderImages.php?zip=' + meta.dir + '/' + encodeURIComponent(stem) + '_jp2.zip&file=' + encodeURIComponent(stem) + '_jp2/' + encodeURIComponent(stem) + '_' + p + '.jp2&id=' + item + '&scale=4&rotate=0';
-}
-var kitabPages = {};
-try { kitabPages = JSON.parse(localStorage.getItem('di_kitab_pages') || '{}'); } catch (e) { kitabPages = {}; }
-function kitabLeafOk(url){ return fetch(url).then(function(r){ return r.ok; }).catch(function(){ return false; }); }
-function kitabPageCount(item, stem){
-  var key = item + '/' + stem;
-  if (kitabPages[key]) return Promise.resolve(kitabPages[key]);
-  return kitabGetMeta(item).then(function(meta){
-    function url(l){ return kitabPageUrl(meta, item, stem, l); }
-    return kitabLeafOk(url(0)).then(function(ok0){
-      if (!ok0) { kitabPages[key] = 0; return 0; }
-      var lo = 0, hi = 1;
-      function grow(){
-        return kitabLeafOk(url(hi)).then(function(ok){
-          if (ok){ lo = hi; hi *= 2; if (hi > 8192) return lo + 1; return grow(); }
-          return null;
-        });
-      }
-      return grow().then(function(){
-        function bs(){
-          if (hi - lo <= 1) return lo + 1;
-          var mid = Math.floor((lo + hi) / 2);
-          return kitabLeafOk(url(mid)).then(function(ok){ if (ok) lo = mid; else hi = mid; return bs(); });
-        }
-        return bs();
-      }).then(function(count){
-        kitabPages[key] = count;
-        try { localStorage.setItem('di_kitab_pages', JSON.stringify(kitabPages)); } catch (e) {}
-        return count;
+    return count;
       });
     });
   });
 }
+function kitabRowHtml(x){
+  var k = x.k, i = x.i, srcs = kitabSrc(k);
+  var item = srcs ? kitabItemOf(srcs[0]) : null;
+  var got = kitabLocalReady && kitabAllLocal(k);
+  var dlSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4.5 20h15"/></svg>';
+  var openSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.3 4.7 7.9 4.1 4.5 4.3v13.4c3.4-.2 5.8.4 7.5 1.9 1.7-1.5 4.1-2.1 7.5-1.9V4.3c-3.4-.2-5.8.4-7.5 1.9z"/><path d="M12 6.2v13.4"/></svg>';
+  var html = '<div class="krow' + (got ? ' gotdl' : '') + '" data-krow="' + i + '" role="button" tabindex="0">' +
+    '<span class="kcov">' + ICONS.book + (item ? '<img src="https://archive.org/services/img/' + item + '" alt="" loading="lazy" onerror="this.style.display=\'none\'" />' : '') + '</span>' +
+    '<span class="kname">' + k.t + '</span>' +
+    (srcs ? '<button type="button" class="kdl' + (got ? ' got' : '') + '" data-kdl="' + i + '" aria-label="' + (got ? 'ডাউনলোড করা আছে — খুলুন' : 'ডাউনলোড') + '">' + (got ? openSvg : dlSvg) + '</button>' : '') +
+    '</div>';
+  if (got && srcs && srcs.length > 1 && kitabOpenIdx === i){
+    html += '<div class="kvols">' + srcs.map(function(u, vi){
+      return '<button type="button" class="btn gold" style="padding:7px 13px; font-size:13.5px" data-kvol="' + i + ':' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>';
+    }).join('') + '</div>';
+  }
+  return html;
+}
 function renderKitab(){
   var q = (($('kitabSearch') || {}).value || '').trim();
-  var list = KITAB_ALL.map(function(k, i){ return { k: k, i: i }; }).filter(function(x){
+  var all = KITAB_ALL.map(function(k, i){ return { k: k, i: i }; });
+  var list = all.filter(function(x){
     if (kitabTab === 'offline' && !kitabDl[x.i]) return false;
     if (kitabTab === 'bmk' && !kitabBmk[x.i]) return false;
     if (kitabAuthor && x.k.a !== kitabAuthor) return false;
     return !q || (x.k.t + ' ' + x.k.a).indexOf(q) > -1;
   });
-  $('kitabList').innerHTML = list.length ? list.map(function(x){
-    var k = x.k, i = x.i, srcs = kitabSrc(k);
-    var item = srcs ? kitabItemOf(srcs[0]) : null;
-    var dlSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4.5 20h15"/></svg>';
-    return '<div class="krow" data-krow="' + i + '" role="button" tabindex="0">' +
-      '<span class="kcov">' + ICONS.book + (item ? '<img src="https://archive.org/services/img/' + item + '" alt="" loading="lazy" onerror="this.style.display=\'none\'" />' : '') + '</span>' +
-      '<span class="kname">' + k.t + '</span>' +
-      (srcs ? '<button type="button" class="kdl" data-kdl="' + i + '" aria-label="ডাউনলোড">' + dlSvg + '</button>' : '') +
-      '</div>';
-  }).join('') : '<p class="loadmsg">' + (kitabTab === 'offline' ? 'এখনো কোনো বই ডাউনলোড করা হয়নি — "সকল" তালিকা থেকে ডাউনলোড করুন।' : (kitabTab === 'bmk' ? 'এখনো কোনো বই বুকমার্ক করা হয়নি।' : 'কিছু পাওয়া যায়নি।')) + '</p>';
+  var box = $('kitabList');
+  var browsing = (kitabTab === 'all' && !kitabAuthor && !q);
+  if (browsing && kitabClass === null){
+    var html = '';
+    KITAB_CLASSES.forEach(function(cn){
+      var members = all.filter(function(x){ return kitabClassOf(x.k) === cn; });
+      if (!members.length) return;
+      html += '<div class="krow" data-kclass="' + cn + '" role="button" tabindex="0">' +
+        '<span class="kcov">' + ICONS.book + '</span>' +
+        '<span class="kname">' + cn + '<small>' + bn(members.length) + 'টি কিতাব</small></span>' +
+        '<span class="kchev">›</span></div>';
+    });
+    var rest = all.filter(function(x){ return !kitabClassOf(x.k); });
+    if (rest.length) html += '<h3 class="ksec-head">আরো কিতাব</h3>' + rest.map(kitabRowHtml).join('');
+    box.innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
+    return;
+  }
+  if (browsing && kitabClass){
+    var members2 = all.filter(function(x){ return kitabClassOf(x.k) === kitabClass; });
+    box.innerHTML = '<div class="krow" data-kback="1" role="button" tabindex="0"><span class="kname">← সব জামাত</span></div>' +
+      '<h3 class="ksec-head">' + kitabClass + '</h3>' +
+      (members2.length ? members2.map(kitabRowHtml).join('') : '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>');
+    return;
+  }
+  box.innerHTML = list.length ? list.map(kitabRowHtml).join('') : '<p class="loadmsg">' + (kitabTab === 'offline' ? 'এখনো কোনো বই ডাউনলোড করা হয়নি — "সকল" তালিকা থেকে ডাউনলোড করুন।' : (kitabTab === 'bmk' ? 'এখনো কোনো বই বুকমার্ক করা হয়নি।' : 'কিছু পাওয়া যায়নি।')) + '</p>';
 }
 $('kitabSearch').addEventListener('input', renderKitab);
 document.querySelectorAll('[data-ktab]').forEach(function(b){ b.addEventListener('click', function(){
   kitabTab = b.getAttribute('data-ktab');
+  kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1;
   document.querySelectorAll('[data-ktab]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
   renderKitab();
 }); });
@@ -105,22 +68,101 @@ document.querySelectorAll('[data-ktab]').forEach(function(b){ b.addEventListener
   var seen = {}, opts = '<option value="">সকল লেখক</option>';
   KITAB_ALL.forEach(function(k){ if (!seen[k.a]){ seen[k.a] = 1; opts += '<option value="' + esc(k.a) + '">' + esc(k.a) + '</option>'; } });
   sel.innerHTML = opts;
-  sel.addEventListener('change', function(){ kitabAuthor = sel.value; renderKitab(); });
+  sel.addEventListener('change', function(){ kitabAuthor = sel.value; kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); });
 })();
 $('kitabList').addEventListener('click', function(e){
+  var volBtn = e.target.closest('[data-kvol]');
+  if (volBtn){
+    var vp = volBtn.getAttribute('data-kvol').split(':');
+    kitabOpenFile(+vp[0], +vp[1]);
+    return;
+  }
+  var crow = e.target.closest('[data-kclass]');
+  if (crow){
+    kitabClass = crow.getAttribute('data-kclass');
+    window.kitabClassOpen = true;
+    kitabOpenIdx = -1;
+    renderKitab();
+    window.scrollTo({ top: 0 });
+    return;
+  }
+  if (e.target.closest('[data-kback]')){ window.kitabCloseClass(); return; }
   var row = e.target.closest('[data-krow]');
   if (!row) return;
-  kitabNativeDownload(+row.getAttribute('data-krow'));
+  var idx = +row.getAttribute('data-krow');
+  var k = KITAB_ALL[idx]; if (!k) return;
+  if (kitabLocalReady && kitabAllLocal(k)){ kitabOpenLocal(idx); return; }
+  kitabNativeDownload(idx);
 });
+/* v3.0: downloaded-PDF state. The local filename rule is exactly the
+   one v2.9 already saved under (book title + " - খণ্ড N" for
+   multi-volume books, then the native sanitize step), so a book
+   downloaded once can be found again after any restart. The state
+   itself lives in the system DownloadManager / Downloads folder
+   (checked natively), never in localStorage, so it cannot go stale. */
+var kitabLocalState = {};
+var kitabLocalReady = false;
+function kitabFileName(k, vi, n){
+  var raw = k.t + (n > 1 ? ' - খণ্ড ' + bn(vi + 1) : '') + '.pdf';
+  return raw.replace(/[\/:*?"<>|]/g, '_');
+}
+function kitabAllLocal(k){
+  var s2 = kitabSrc(k); if (!s2 || !s2.length) return false;
+  for (var i = 0; i < s2.length; i++){ if (!kitabLocalState[kitabFileName(k, i, s2.length)]) return false; }
+  return true;
+}
+function kitabRefreshLocal(rerender){
+  if (!(window.Capacitor && Capacitor.nativePromise)){ kitabLocalReady = true; return Promise.resolve(); }
+  var names = [];
+  KITAB_ALL.forEach(function(k){ var sx = kitabSrc(k); if (sx) sx.forEach(function(u, i){ names.push(kitabFileName(k, i, sx.length)); }); });
+  return Capacitor.nativePromise('AppUpdate', 'kitabStatus', { names: names }).then(function(r){
+    kitabLocalState = (r && r.results) || {};
+    kitabLocalReady = true;
+    if (rerender) renderKitab();
+  }).catch(function(){ kitabLocalReady = true; });
+}
+function kitabWatchDl(idx){
+  var k = KITAB_ALL[idx]; if (!k) return;
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    kitabRefreshLocal(false).then(function(){
+      if (kitabAllLocal(k)){
+        clearInterval(iv);
+        renderKitab();
+        toast('✓ ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
+      } else if (tries >= 45){ clearInterval(iv); }
+    });
+  }, 4000);
+}
+function kitabOpenLocal(idx){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
+  if (srcs.length > 1){
+    kitabOpenIdx = (kitabOpenIdx === idx) ? -1 : idx;
+    renderKitab();
+    if (kitabOpenIdx === idx) toast('যে খণ্ডটি পড়তে চান সেটিতে চাপ দিন');
+    return;
+  }
+  kitabOpenFile(idx, 0);
+}
+function kitabOpenFile(idx, vi){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs || !srcs[vi]) return;
+  try {
+    Capacitor.nativePromise('AppUpdate', 'kitabOpen', { name: kitabFileName(k, vi, srcs.length) }).catch(function(){
+      toast('পিডিএফ খোলা যায়নি — ডাউনলোডস ফোল্ডার থেকে খুলে দেখুন');
+    });
+  } catch (err){ toast('পিডিএফ খোলা যায়নি — ডাউনলোডস ফোল্ডার থেকে খুলে দেখুন'); }
+}
+window.kitabOnShow = function(){ kitabRefreshLocal(true); };
 function kitabNativeDownload(idx){
   var k = KITAB_ALL[idx]; var srcs = kitabSrc(k);
   if (!srcs || !srcs.length){ toast('এই বইয়ের পিডিএফ পাওয়া যায়নি'); return; }
   var started = false;
   srcs.forEach(function(u, vi){
-    var fname = k.t + (srcs.length > 1 ? ' - খণ্ড ' + bn(vi + 1) : '') + '.pdf';
+    var fname = kitabFileName(k, vi, srcs.length);
     try {
       Capacitor.nativePromise('AppUpdate', 'downloadFile', { url: u, fileName: fname, title: k.t }).then(function(){
-        if (!started){ started = true; toast('ডাউনলোড শুরু হয়েছে — নোটিফিকেশনে অগ্রগতি দেখুন'); }
+        if (!started){ started = true; toast('ডাউনলোড শুরু হয়েছে — নোটিফিকেশনে অগ্রগতি দেখুন'); kitabWatchDl(idx); }
       }).catch(function(){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); });
     } catch (err){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); }
   });
@@ -195,7 +237,7 @@ function openKitabReader(idx, vol){
     if (!kitabReader) return;
     kitabReader.meta = meta;
     if (!kitabReader.count){ showKitabReaderFallback(); return; }
-    try { var lp = JSON.parse(localStorage.getItem('di_kitab_last') || '{}'); if (lp.idx === idx && lp.vol === vol && lp.page > 0 && lp.page < kitabReader.count) kitabReader.page = lp.page; } catch (e) {}
+    try { var lp = JSON.parse(localStorage.getItem('di_kitab_last_v2') || '{}'); if (lp.idx === idx && lp.vol === vol && lp.page > 0 && lp.page < kitabReader.count) kitabReader.page = lp.page; } catch (e) {}
     showKitabPage();
   }).catch(function(){ showKitabReaderFallback(); });
 }
@@ -214,7 +256,7 @@ function showKitabPage(){
   $('kitabFallback').classList.add('hidden');
   var img = $('kitabPageImg'), msg = $('kitabPageMsg');
   msg.classList.remove('hidden'); img.style.opacity = '.35';
-  try { localStorage.setItem('di_kitab_last', JSON.stringify({ idx: R.idx, vol: R.vol, page: R.page })); } catch (e) {}
+  try { localStorage.setItem('di_kitab_last_v2', JSON.stringify({ idx: R.idx, vol: R.vol, page: R.page })); } catch (e) {}
   img.onload = function(){ msg.classList.add('hidden'); img.style.opacity = ''; };
   img.onerror = function(){ msg.classList.add('hidden'); img.style.opacity = ''; showKitabReaderFallback(); };
   if (kitabDl[R.idx] && 'caches' in window){

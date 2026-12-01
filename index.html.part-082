@@ -4,7 +4,7 @@ lLJkvfxk7vsv1f8AXqew+P8A4t6j4itPJ1i5tdO04OJEs4+SxHQkn5mP0wPavIbrxneahcrp+gWMrzSt
       '<div style="max-width:400px; margin:0 auto">' +
       '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
       '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
-      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: v2.9</p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: v3.0</p>' +
       '<p style="margin:10px 0 0"><a class="btn" href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a></p>' +
       '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
       '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
@@ -43,7 +43,7 @@ lLJkvfxk7vsv1f8AXqew+P8A4t6j4itPJ1i5tdO04OJEs4+SxHQkn5mP0wPavIbrxneahcrp+gWMrzSt
     '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
     '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
     '</div>' +
-    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: v2.9</p>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: v3.0</p>' +
       '<p style="margin:10px 0 0"><a class="btn" href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a></p>' +
     '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">প্রোফাইল থেকে বের হয়ে যান</button></p>' +
     '</div>' +
@@ -255,13 +255,8 @@ var KITAB_EXTRA = [
  { t:'সুনানে ইবনে মাজাহ', a:'ইমাম ইবনে মাজাহ (রহ.)', d:'সিহাহ সিত্তার ষষ্ঠ কিতাব — ফিতনা, যুহদ ও ব্যবসা-বাণিজ্যের অধ্যায়ে সমৃদ্ধ।', pdf:'https://archive.org/download/SunanIbnMajah-1/SunanIbnMajah-1.pdf' },
  { t:'মুয়াত্তা ইমাম মালিক', a:'ইমাম মালিক ইবনে আনাস (রহ.)', d:'সবচেয়ে প্রাচীন হাদিস ও ফিকহের কিতাবগুলোর একটি — মদিনার আমল ও ফতোয়ার দলিল।', pdfs:['https://archive.org/download/MuwattaImamMalikBanglaDownloadPart01/Muwatta%20Imam%20Malik%20Bangla%20Download%20%20%28Part%2001%29.pdf', 'https://archive.org/download/MuwattaImamMalikBanglaDownloadPart01/MuwattaImamMalikBanglaDownloadpart02.pdf'] },
  { t:'মিশকাতুল মাসাবিহ', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdfs:['https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-1%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-2%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-3%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-4%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-5%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-6%29.pdf', 'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-7%29.pdf'] },
- { t:'বুলুগুল মারাম', a:'হাফিজ ইবনে হাজার আসকালানি (রহ.)', d:'আহকামের হাদিসের সংক্ষিপ্ত ও প্রসিদ্ধ সংকলন।' },
- { t:'শামায়েলে তিরমিযি', a:'ইমাম তিরমিযি (রহ.)', d:'রাসূলুল্লাহ ﷺ-এর আকৃতি, পোশাক, খাদ্য, আচরণ ও দৈনন্দিন জীবনের মনোমুগ্ধকর বর্ণনা।', pdf:'https://archive.org/download/zubdah-tu-shamael-eng-moulana-mohammad/Zubdah%20tu%20Shamael%20eng%20Moulana%20Mohammad%20%28www.alqurantranslation.com%29.pdf' },
  { t:'আল-হিদায়া', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'হানাফি ফিকহের সবচেয়ে প্রসিদ্ধ ও নির্ভরযোগ্য কিতাব — দাওরায়ে হাদিসের আগের জামাতগুলোতে পঠিত।', pdfs:['https://archive.org/download/HedayaBangla/Hedaya%2001.pdf', 'https://archive.org/download/HedayaBangla/Hedaya%2002.pdf', 'https://archive.org/download/HedayaBangla/Hedaya%2003.pdf', 'https://archive.org/download/HedayaBangla/Hedaya%2004.pdf'] },
- { t:'মুখতাসারুল কুদুরি', a:'ইমাম আবুল হুসাইন আল-কুদুরি (রহ.)', d:'হানাফি ফিকহের প্রাথমিক ও মৌলিক কিতাব — ইবাদত থেকে লেনদেন পর্যন্ত সব অধ্যায়।' },
  { t:'নুরুল ইজাহ', a:'হাসান ইবনে আম্মার আশ-শুরুনবুলালি (রহ.)', d:'ইবাদতের মাসআলার সহজ ও সংক্ষিপ্ত কিতাব — ফিকহ শেখার শুরুতে পঠিত।', pdf:'https://archive.org/download/NurulIzahBangla/Nurul%20Izah%20Bangla.pdf' },
- { t:'কানযুদ দাকায়েক', a:'হাফিজুদ্দিন আন-নাসাফি (রহ.)', d:'হানাফি ফিকহের সংক্ষিপ্ত মৌলিক মতন।' },
- { t:'শরহুল আকাইদ', a:'সাদুদ্দিন তাফতাযানি (রহ.)', d:'আকিদার প্রসিদ্ধ কিতাব — ইমাম নাসাফির আকাইদের ওপর তাফতাযানির ব্যাখ্যা।' },
  { t:'আকিদাতুত তাহাবিয়া', a:'ইমাম আবু জাফর আত-তাহাবি (রহ.)', d:'আহলে সুন্নাতের আকিদার মৌলিক ও সর্বাধিক গৃহীত গ্রন্থের বাংলা ব্যাখ্যা।', pdf:'https://archive.org/download/sharhul-aqidah-al-tahawiyyah-islamic-book-bangla-islamic-book/%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A6%B9%E0%A7%81%E0%A6%B2%20%E0%A6%86%E0%A6%95%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%A6%E0%A6%BE%20%E0%A6%86%E0%A6%A4-%E0%A6%A4%E0%A7%8D%E0%A6%AC%E0%A6%B9%E0%A6%BE%E0%A6%AC%E0%A7%80%E0%A7%9F%E0%A6%BE%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%2C%20sharhul%20aqidah%20al%20tahawiyyah%20%E0%A7%A7%2C%20islamic%20book%2C%20bangla%20islamic%20book%2C%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%80%20%E0%A6%AC%E0%A6%87%2C.pdf' },
  { t:'তাফসিরে জালালাইন', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdfs:['https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-1%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-2%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-3%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-4%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-5%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-6%29.pdf', 'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-7%29.pdf'] },
  { t:'হেদায়েতুন নাহু', a:'সরফ-নাহুর প্রসিদ্ধ কিতাব', d:'আরবি ব্যাকরণ (নাহু) শেখার প্রসিদ্ধ কিতাব — বাংলা ব্যাখ্যাসহ।', pdf:'https://archive.org/download/HedayatunNahuBangla/Hedayatun%20Nahu%20Bangla.pdf' },
@@ -271,17 +266,101 @@ var KITAB_EXTRA = [
  { t:'ফাজায়েলে সাদাকাত', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdfs:['https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part1.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part2.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part3.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part4.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part5.pdf', 'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part6.pdf'] },
  { t:'হায়াতুস সাহাবা', a:'মাওলানা মুহাম্মদ ইউসুফ কান্ধলভি (রহ.)', d:'সাহাবায়ে কেরামের জীবন ও ত্যাগের বিশাল সংকলন — ঈমানি জীবন গড়ার অনন্য উপকরণ।', pdfs:['https://archive.org/download/HaytusSahaba0305part/1.HayatusSahabah1stPartWithInteractiveLinkWww.eelm.weebly.com.pdf', 'https://archive.org/download/HaytusSahaba0305part/HayatusSahabah02.pdf', 'https://archive.org/download/HaytusSahaba0305part/Hayatus%20Sahabah%2003.pdf', 'https://archive.org/download/HaytusSahaba0305part/HayatusSahabah04.pdf', 'https://archive.org/download/HaytusSahaba0305part/Hayatus%20Sahabah%2005.pdf'] },
  { t:'মুনতাখাব হাদিস', a:'মাওলানা মুহাম্মদ ইউসুফ কান্ধলভি (রহ.)', d:'ঈমান, নামাজ, ইলম, যিকির, ইকরাম ও দাওয়াত — ছয় গুণের ওপর বাছাইকৃত হাদিসের সংকলন।', pdf:'https://archive.org/download/azharmea-www.eelm.weebly.com-skype-id-azharmea/Muntakhab%20Hadith.pdf' },
- { t:'কাসাসুন নাবিয়্যিন', a:'সাইয়েদ আবুল হাসান আলী নদভি (রহ.)', d:'নবীদের কাহিনি দিয়ে আরবি শেখার বিশ্ববিখ্যাত বই — শিশু ও শিক্ষার্থীদের জন্য।' },
- { t:'উসুলুশ শাশি', a:'নিযামুদ্দিন আশ-শাশি (রহ.)', d:'উসুলে ফিকহের প্রাথমিক ও প্রসিদ্ধ কিতাব।' },
  { t:'নুরুল আনওয়ার', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — মোল্লা জীবনের রচনা।', pdfs:['https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Alim%20Bnagla%20(Part-1).pdf', 'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Fazil%20Bnagla%20(Part-2).pdf'] },
- { t:'শরহে বেকায়া', a:'ওবায়দুল্লাহ ইবনে মাসউদ (রহ.)', d:'হানাফি ফিকহের বিকায়া মতনের ব্যাখ্যাগ্রন্থ।' },
- { t:'ফিকহুল আকবার', a:'ইমাম আবু হানিফা (রহ.)', d:'ইমাম আবু হানিফা (রহ.)-এর প্রতি আরোপিত আকিদার মৌলিক রচনা।' },
- { t:'রওজাতুল আদব', a:'আরবি সাহিত্যের কিতাব', d:'আরবি সাহিত্য (আদব) শেখার প্রসিদ্ধ কিতাব — ব্যাখ্যাসহ।', pdf:'https://archive.org/download/Misbahilibrary_gmail_20180902/%D8%B1%D9%88%D8%B6%DB%83%20%D8%A7%D9%84%D8%A7%D8%AF%D8%A8%20%D8%A7%D9%88%D9%84%20%D8%B4%D8%B1%D8%AD%20%D9%81%DB%8C%D8%B6%20%D8%A7%D9%84%D8%A7%D8%AF%D8%A8%20%D8%A7%D9%88%D9%84.pdf' },
- { t:'সীরাতে খাতামুল আম্বিয়া', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'মুফতি মুহাম্মদ শাফি (রহ.)-এর রচিত সংক্ষিপ্ত ও নির্ভরযোগ্য সীরাতগ্রন্থ।' },
- { t:'মাবাদিউল আরাবিয়া', a:'রশিদ আশ-শারতুনি', d:'আরবি ভাষা ও ব্যাকরণ শেখার ধারাবাহিক পাঠ্যবই।' },
- { t:'ইলমুস সরফ', a:'সরফের কিতাব', d:'সরফের বিস্তারিত কিতাব — শব্দরূপ ও ধাতু বিশ্লেষণ।', pdf:'https://archive.org/download/ilm_us_sarf_aakherain_al_bushra/ILM_US_SARF_AAKHERAIN_AL_BUSHRA.pdf' },
- { t:'তাইসিরুল মান্তিক', a:'যুক্তিবিদ্যার প্রাথমিক কিতাব', d:'যুক্তিবিদ্যা (মান্তিক) শেখার সহজ প্রাথমিক কিতাব।' },
- { t:'দেওয়ানে মুতানাব্বি', a:'আবুত তাইয়েব আল-মুতানাব্বি', d:'আরবি সাহিত্যের শ্রেষ্ঠ কবি মুতানাব্বির কাব্যসংকলন — আদবের পাঠ্যক্রমে পঠিত।', pdf:'https://archive.org/download/510241252-the-diwan-of-abu-tayyib-ahmad-ibn-al-husain-ibn-al-hasan-al-kindi-al-j/510241252-The-diwan-of-Abu-Tayyib-Ahmad-ibn-al-Husain-ibn-al-Hasan-al-Kindi-al-Ju-fi-al-Mutanabbi-translated-with-comments-by-Arthur-Wormhoudt.pdf' },
- { t:'মুখতারাত', a:'আরবি আদবের সংকলন', d:'আরবি গদ্য-সাহিত্যের বাছাইকৃত পাঠের সংকলন (মুখতারাত মিন আদাবিল আরব)।', pdf:'https://archive.org/download/mukhtarat_min_adab_il_arab_nashriat_e_islam/MUKHTARAT_MIN_ADAB_IL_ARAB_NASHRIAT_E_ISLAM.pdf' },
  { t:'সহিহ হাদিসে কুদসি', a:'হাদিসে কুদসির সংকলন', d:'হাদিসে কুদসির বাংলা সংকলন — যেসব হাদিসে আল্লাহ নিজে বাণী দিয়েছেন।', pdf:'https://archive.org/download/0968-pdf-islam-translation-bengali-language-sahih-hadise-qudsi/0968%20pdf%20%20islam%20translation%20bengali%20language%20%20%20%20%20sahih_hadise_qudsi.pdf' },
- { t:'চল্লিশ হাদিস (আরবাইন)', a:'ইমাম নববি (রহ.)', d:'ইমাম নববি (রহ.)-এর বিখ্যাত চল্লিশ হাদিস
+];
+var KITAB_ALL = KITAB.concat(KITAB_EXTRA);
+
+/* v3.0: Kitab organised by madrasa class (জামাত). A book is filed under
+   a class ONLY when its own name/data places it there (owner's rule:
+   never guess); every other book stays under "আরো কিতাব" below the
+   class list. Classes with no books are not shown. */
+var KITAB_CLASSES = ['তাইসির', 'মিজান', 'নাহবে মির', 'হেদায়াতুন নাহু', 'কাফিয়া', 'শরহে বেকায়া', 'জালালাইন', 'মিশকাত', 'দাওরা'];
+var KITAB_CLASS_OF = {
+  'মিযানুস সরফ': 'মিজান',
+  'হেদায়েতুন নাহু': 'হেদায়াতুন নাহু',
+  'কাফিয়া': 'কাফিয়া',
+  'তাফসিরে জালালাইন': 'জালালাইন',
+  'মিশকাতুল মাসাবিহ': 'মিশকাত',
+  'সহিহ বুখারি': 'দাওরা',
+  'সহিহ মুসলিম': 'দাওরা',
+  'সুনানে আবু দাউদ': 'দাওরা',
+  'সুনানে তিরমিযি': 'দাওরা',
+  'সুনানে নাসায়ি': 'দাওরা',
+  'সুনানে ইবনে মাজাহ': 'দাওরা',
+  'মুয়াত্তা ইমাম মালিক': 'দাওরা'
+};
+var kitabClass = null;
+var kitabOpenIdx = -1;
+window.kitabClassOpen = false;
+function kitabClassOf(k){ return KITAB_CLASS_OF[k.t] || null; }
+window.kitabCloseClass = function(){ kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); };
+kitabRefreshLocal(false);
+/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
+   archive.org does NOT send CORS headers for its PDF files, so the PDFs
+   themselves cannot be fetched into the app. The reader therefore uses
+   archive.org's BookReader page images (the same scans the PDFs were
+   made from): page images load as plain <img> (no CORS needed) and, for
+   offline use, are stored in Cache Storage ('di-kitab-v2') through
+   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
+   whose page images archive.org does not provide. */
+var KITAB_CACHE = 'di-kitab-v2';
+var kitabTab = 'all', kitabAuthor = '';
+var kitabDl = {}, kitabProg = {}, kitabBmk = {};
+try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk_v2') || '{}'); } catch (e) { kitabBmk = {}; }
+try { kitabDl = JSON.parse(localStorage.getItem('di_kitab_dl_v2') || '{}'); } catch (e) { kitabDl = {}; }
+function kitabSaveDl(){ try { localStorage.setItem('di_kitab_dl_v2', JSON.stringify(kitabDl)); } catch (e) {} }
+function kitabSaveBmk(){ try { localStorage.setItem('di_kitab_bmk_v2', JSON.stringify(kitabBmk)); } catch (e) {} }
+function kitabSrc(k){
+  if (k.pdfs) return k.pdfs.slice();
+  if (k.pdf) return [k.pdf];
+  var p = KITAB_PDF[k.t];
+  if (!p) return null;
+  return p.pdfs ? p.pdfs.slice() : [p.pdf];
+}
+function kitabItemOf(url){ var m = /archive\.org\/download\/([^\/]+)\//.exec(url || ''); return m ? m[1] : null; }
+function kitabStemOf(url){ var f = (url || '').split('/').pop(); try { f = decodeURIComponent(f); } catch (e) {} return f.replace(/\.pdf$/i, ''); }
+function kitabMarker(idx){ return 'https://muslimpath.kitab/book-' + idx; }
+var kitabMeta = {};
+try { kitabMeta = JSON.parse(localStorage.getItem('di_kitab_meta') || '{}'); } catch (e) { kitabMeta = {}; }
+function kitabGetMeta(item){
+  if (kitabMeta[item] && kitabMeta[item].server) return Promise.resolve(kitabMeta[item]);
+  return fetch('https://archive.org/metadata/' + item).then(function(r){ return r.json(); }).then(function(d){
+    var m = { server: d.server, dir: d.dir };
+    kitabMeta[item] = m;
+    try { localStorage.setItem('di_kitab_meta', JSON.stringify(kitabMeta)); } catch (e) {}
+    return m;
+  });
+}
+function kitabPageUrl(meta, item, stem, leaf){
+  var p = ('0000' + leaf).slice(-4);
+  return 'https://' + meta.server + '/BookReader/BookReaderImages.php?zip=' + meta.dir + '/' + encodeURIComponent(stem) + '_jp2.zip&file=' + encodeURIComponent(stem) + '_jp2/' + encodeURIComponent(stem) + '_' + p + '.jp2&id=' + item + '&scale=4&rotate=0';
+}
+var kitabPages = {};
+try { kitabPages = JSON.parse(localStorage.getItem('di_kitab_pages') || '{}'); } catch (e) { kitabPages = {}; }
+function kitabLeafOk(url){ return fetch(url).then(function(r){ return r.ok; }).catch(function(){ return false; }); }
+function kitabPageCount(item, stem){
+  var key = item + '/' + stem;
+  if (kitabPages[key]) return Promise.resolve(kitabPages[key]);
+  return kitabGetMeta(item).then(function(meta){
+    function url(l){ return kitabPageUrl(meta, item, stem, l); }
+    return kitabLeafOk(url(0)).then(function(ok0){
+      if (!ok0) { kitabPages[key] = 0; return 0; }
+      var lo = 0, hi = 1;
+      function grow(){
+        return kitabLeafOk(url(hi)).then(function(ok){
+          if (ok){ lo = hi; hi *= 2; if (hi > 8192) return lo + 1; return grow(); }
+          return null;
+        });
+      }
+      return grow().then(function(){
+        function bs(){
+          if (hi - lo <= 1) return lo + 1;
+          var mid = Math.floor((lo + hi) / 2);
+          return kitabLeafOk(url(mid)).then(function(ok){ if (ok) lo = mid; else hi = mid; return bs(); });
+        }
+        return bs();
+      }).then(function(count){
+        kitabPages[key] = count;
+        try { localStorage.setItem('di_kitab_pages', JSON.stringify(kitabPages)); } catch (e) {}
+    

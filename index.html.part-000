@@ -608,8 +608,8 @@
   @media (prefers-color-scheme: dark){ .hb-main{ color:#ffffff; text-shadow:0 2px 14px rgba(0,0,0,.55); } .hb-sub{ color:var(--gold-2); text-shadow:0 1px 8px rgba(0,0,0,.6); } }
   :root[data-theme="dark"] .hb-main, :root[data-theme="blue"] .hb-main{ color:#ffffff; text-shadow:0 2px 14px rgba(0,0,0,.55); }
   :root[data-theme="dark"] .hb-sub, :root[data-theme="blue"] .hb-sub{ color:var(--gold-2); text-shadow:0 1px 8px rgba(0,0,0,.6); }
-  :root[data-theme="light"] .hb-main{ color:#ffffff; text-shadow:none; }
-  :root[data-theme="light"] .hb-sub{ color:#ffffff; text-shadow:none; }
+  :root[data-theme="light"] .hb-main{ color:#14532d; text-shadow:none; }
+  :root[data-theme="light"] .hb-sub{ color:#14532d; text-shadow:none; }
   .hijri-banner .profile-chip{ margin-top:10px; }
 
   /* ---------- Waqt card ---------- */
@@ -803,6 +803,40 @@
 .qs-letter{ font-family:Amiri,serif; font-size:38px; line-height:1.3; font-weight:700; color:#14532d; opacity:1; }
 :root[data-theme="dark"] .qs-letter, :root[data-theme="blue"] .qs-letter{ color:#ffffff; }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]):not([data-theme="blue"]) .qs-letter{ color:#ffffff; } }
+</style>
+<style>
+/* v3.0: light-theme audit — elements sitting directly on the white page
+   background whose frame/text came out white in the v2.9 gold-to-white
+   conversion (Hijri banner frame, hero divider, section-heading
+   ornaments, compass ring/pin/needle). Dark/blue themes unchanged. */
+:root[data-theme="light"] .hijri-banner{ border-color:#14532d; }
+:root[data-theme="light"] .hero{ border-bottom-color:#14532d; }
+:root[data-theme="light"] h2.sec::before, :root[data-theme="light"] .hsec::before{ background:linear-gradient(135deg,#14532d,#2e7d46); border-color:rgba(20,83,45,.45); }
+:root[data-theme="light"] h2.sec::after, :root[data-theme="light"] .hsec::after{ background:linear-gradient(90deg,#14532d,transparent); }
+:root[data-theme="light"] .compass .ring{ border-color:#14532d; }
+:root[data-theme="light"] .compass .pin{ border-color:#14532d; }
+:root[data-theme="light"] .compass .needle{ background:linear-gradient(180deg,#14532d,var(--green-700)); }
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .hb-main{ color:#14532d; }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .hb-sub{ color:#14532d; }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .hijri-banner{ border-color:#14532d; }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .hero{ border-bottom-color:#14532d; }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) h2.sec::before, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hsec::before{ background:linear-gradient(135deg,#14532d,#2e7d46); border-color:rgba(20,83,45,.45); }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) h2.sec::after, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hsec::after{ background:linear-gradient(90deg,#14532d,transparent); }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .compass .ring{ border-color:#14532d; }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .compass .pin{ border-color:#14532d; }
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .compass .needle{ background:linear-gradient(180deg,#14532d,var(--green-700)); }
+}
+/* v3.0: Kitab class rows, section heading, downloaded state, volume chips */
+.krow .kname small{ display:block; font-size:12px; font-weight:500; color:var(--ink-2); margin-top:1px; }
+.krow .kchev{ flex:0 0 auto; width:42px; height:42px; display:flex; align-items:center; justify-content:center; color:var(--green-800); font-size:22px; font-weight:700; }
+:root[data-theme="dark"] .krow .kchev, :root[data-theme="blue"] .krow .kchev{ color:#ffffff; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]):not([data-theme="blue"]) .krow .kchev{ color:#ffffff; } }
+.krow .kdl.got{ background:rgba(46,125,70,.13); }
+:root[data-theme="dark"] .krow .kdl.got, :root[data-theme="blue"] .krow .kdl.got{ background:rgba(255,255,255,.16); }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]):not([data-theme="blue"]) .krow .kdl.got{ background:rgba(255,255,255,.16); } }
+.ksec-head{ margin:18px 2px 10px; font-size:17px; font-weight:800; color:var(--ink); }
+.kvols{ display:flex; flex-wrap:wrap; gap:8px; padding:2px 4px 12px; }
 </style>
 <style>
 /* v2.9: Ramadan 30-day calendar rows a bit more compact (Change 13) */

@@ -1,6 +1,7 @@
 package com.kholil.muslimpath.notify;
 
 import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -10,12 +11,17 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.Settings;
 import androidx.core.content.FileProvider;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * In-app update downloads (v2.9). JS calls via
@@ -199,6 +205,126 @@ public class AppUpdatePlugin extends Plugin {
             call.resolve(ret);
         } catch (Exception e) {
             call.reject("install failed: " + e.getMessage());
+        }
+    }
+
+    /* ----- v3.0: Kitab downloaded-PDF state + offline open -----
+       Kitab downloads made through downloadFile() land in the public
+       Downloads folder via DownloadManager. DownloadManager only ever
+       reports THIS app's own downloads, so scanning its successful
+       downloads reliably answers "is this book's file here?" — it
+       covers books downloaded by older app versions too, and it
+       survives app restarts because it reads the live system state,
+       not app-local flags. */
+
+    private static String kitabSafeName(String name) {
+        String safe = name.replace('\\', '_').replace('/', '_').replace(':', '_')
+                .replace('*', '_').replace('?', '_').replace('"', '_')
+                .replace('<', '_').replace('>', '_').replace('|', '_').trim();
+        return safe.isEmpty() ? "book.pdf" : safe;
+    }
+
+    private Map<String, Long> successfulDownloads() {
+        Map<String, Long> map = new HashMap<>();
+        try {
+            DownloadManager dm = (DownloadManager)
+                    getContext().getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm == null) return map;
+            Cursor c = dm.query(new DownloadManager.Query());
+            if (c == null) return map;
+            try {
+                int idI = c.getColumnIndex(DownloadManager.COLUMN_ID);
+                int stI = c.getColumnIndex(DownloadManager.COLUMN_STATUS);
+                int fnI = c.getColumnIndex(DownloadManager.COLUMN_LOCAL_FILENAME);
+                int uriI = c.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI);
+                while (c.moveToNext()) {
+                    if (stI < 0 || c.getInt(stI) != DownloadManager.STATUS_SUCCESSFUL) continue;
+                    String base = null;
+                    if (fnI >= 0) {
+                        String path = c.getString(fnI);
+                        if (path != null && !path.isEmpty()) base = new File(path).getName();
+                    }
+                    if (base == null && uriI >= 0) {
+                        String u = c.getString(uriI);
+                        if (u != null) {
+                            String seg = Uri.parse(u).getLastPathSegment();
+                            if (seg != null && !seg.isEmpty()) base = new File(seg).getName();
+                        }
+                    }
+                    if (base != null && !base.isEmpty() && idI >= 0) {
+                        map.put(base, c.getLong(idI));
+                    }
+                }
+            } finally {
+                c.close();
+            }
+        } catch (Exception ignored) {
+        }
+        return map;
+    }
+
+    @PluginMethod
+    public void kitabStatus(PluginCall call) {
+        JSArray names = call.getArray("names");
+        if (names == null) { call.reject("names required"); return; }
+        List<String> want = new ArrayList<>();
+        for (int i = 0; i < names.length(); i++) {
+            String n = names.optString(i, "");
+            if (n != null && !n.isEmpty()) want.add(kitabSafeName(n));
+        }
+        Map<String, Long> done = successfulDownloads();
+        File dlDir = Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DOWNLOADS);
+        JSObject results = new JSObject();
+        for (String n : want) {
+            boolean ok = done.containsKey(n);
+            if (!ok && dlDir != null) ok = new File(dlDir, n).exists();
+            results.put(n, ok);
+        }
+        JSObject ret = new JSObject();
+        ret.put("results", results);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void kitabOpen(PluginCall call) {
+        String name = call.getString("name");
+        if (name == null || name.trim().isEmpty()) {
+            call.reject("name required");
+            return;
+        }
+        String safe = kitabSafeName(name);
+        try {
+            Uri uri = null;
+            DownloadManager dm = (DownloadManager)
+                    getContext().getSystemService(Context.DOWNLOAD_SERVICE);
+            Long id = successfulDownloads().get(safe);
+            if (id != null && dm != null) {
+                try { uri = dm.getUriForDownloadedFile(id); }
+                catch (Exception ignored) { uri = null; }
+            }
+            if (uri == null) {
+                File f = new File(Environment
+                        .getExternalStoragePublicDirectory(
+                                Environment.DIRECTORY_DOWNLOADS), safe);
+                if (f.exists()) {
+                    try {
+                        uri = FileProvider.getUriForFile(getContext(),
+                                getContext().getPackageName() + ".fileprovider", f);
+                    } catch (Exception ignored) { uri = null; }
+                }
+            }
+            if (uri == null) { call.reject("not_found"); return; }
+            Intent view = new Intent(Intent.ACTION_VIEW);
+            view.setDataAndType(uri, "application/pdf");
+            view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(view);
+            call.resolve(new JSObject());
+        } catch (ActivityNotFoundException e) {
+            call.reject("no_viewer");
+        } catch (Exception e) {
+            call.reject("open failed: " + e.getMessage());
         }
     }
 }

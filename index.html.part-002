@@ -210,6 +210,7 @@ function applyView(v){
   var heroEl = document.querySelector('header.hero');
   if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
   if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
+  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
   /* v2.19: arriving via Back restores the view's saved scroll position;
      forward navigation still opens the view at the top. The restore is
      repeated after layout settles so late-rendered content cannot push
@@ -228,6 +229,8 @@ function showView(v){
 function goBackOne(){
   /* Kitab reader open? Back first returns to the book list. */
   if (window.kitabReaderOpen){ window.closeKitabReader(); return true; }
+  /* v3.0: inside a Kitab class list? Back returns to the class list. */
+  if (window.kitabClassOpen && currentView === 'kitab' && typeof window.kitabCloseClass === 'function'){ window.kitabCloseClass(); return true; }
   /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
      own (#view-settings) — Back from Settings returns DIRECTLY to
      Home. The "আরও জানুন" (More) page never appears in the Settings
