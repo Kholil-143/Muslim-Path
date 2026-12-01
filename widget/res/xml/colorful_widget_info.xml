@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Third (colourful) widget: NO android:configure attribute, so it
      places immediately with the default district — the v2.13 lesson.
-     previewLayout shows the colourful hero design in the picker. -->
+     previewLayout shows the colourful hero design in the picker.
+     v3.3 (FIX 19): size footprint aligned with the compact widget
+     (Khalilur: the colourful one had grown too wide) — minHeight 90dp
+     and minResizeHeight 70dp; minWidth/minResizeWidth/targetCell were
+     already identical across all three widgets. The layout itself was
+     scaled down to fit this footprint (see widget_colorful.xml). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_description_colorful"
     android:initialLayout="@layout/widget_colorful"
     android:previewLayout="@layout/widget_colorful_preview"
-    android:minHeight="110dp"
+    android:minHeight="90dp"
     android:minWidth="250dp"
-    android:minResizeHeight="90dp"
+    android:minResizeHeight="70dp"
     android:minResizeWidth="170dp"
     android:resizeMode="horizontal|vertical"
     android:targetCellHeight="2"

@@ -10,7 +10,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg_colorful"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="7dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,8 +19,8 @@
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:src="@mipmap/ic_launcher" />
 
         <TextView
@@ -30,24 +30,25 @@
             android:singleLine="true"
             android:text="Muslim Path"
             android:textColor="#283593"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:gravity="end"
             android:text="১০ জমাদিউস সানি ১৪৪৭ হিজরি&#10;১৭ অগ্রহায়ণ ১৪৩২"
-            android:textColor="#37474F"
-            android:textSize="11sp" />
+            android:textColor="#000000"
+            android:textSize="10sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal">
 
         <LinearLayout
@@ -57,10 +58,10 @@
             android:background="@drawable/widget_hero_bg"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingLeft="8dp"
-            android:paddingTop="10dp"
-            android:paddingRight="8dp"
-            android:paddingBottom="10dp">
+            android:paddingLeft="6dp"
+            android:paddingTop="7dp"
+            android:paddingRight="6dp"
+            android:paddingBottom="7dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -68,7 +69,7 @@
                 android:gravity="center"
                 android:text="পরের ওয়াক্ত"
                 android:textColor="#FFECB3"
-                android:textSize="11sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -78,7 +79,7 @@
                 android:singleLine="true"
                 android:text="মাগরিব"
                 android:textColor="#FFFFFF"
-                android:textSize="22sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -88,7 +89,7 @@
                 android:singleLine="true"
                 android:text="৫:৩৮ PM"
                 android:textColor="#FFFFFF"
-                android:textSize="30sp"
+                android:textSize="23sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -99,13 +100,13 @@
                 android:singleLine="true"
                 android:text="বাকি ১ ঘণ্টা ১২ মিনিট"
                 android:textColor="#FFE082"
-                android:textSize="12sp" />
+                android:textSize="10sp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -115,10 +116,10 @@
                 android:background="@drawable/widget_row_fajr"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingLeft="8dp"
-                android:paddingTop="5dp"
-                android:paddingRight="8dp"
-                android:paddingBottom="5dp">
+                android:paddingLeft="6dp"
+                android:paddingTop="3dp"
+                android:paddingRight="6dp"
+                android:paddingBottom="3dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -126,7 +127,7 @@
                     android:layout_weight="1"
                     android:text="ফজর"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -135,21 +136,21 @@
                     android:singleLine="true"
                     android:text="৫:০৫ AM"
                     android:textColor="#FFFFFF"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_row_dhuhr"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingLeft="8dp"
-                android:paddingTop="5dp"
-                android:paddingRight="8dp"
-                android:paddingBottom="5dp">
+                android:paddingLeft="6dp"
+                android:paddingTop="3dp"
+                android:paddingRight="6dp"
+                android:paddingBottom="3dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -157,7 +158,7 @@
                     android:layout_weight="1"
                     android:text="যোহর"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -166,21 +167,21 @@
                     android:singleLine="true"
                     android:text="১১:৫৫ AM"
                     android:textColor="#FFFFFF"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_row_asr"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingLeft="8dp"
-                android:paddingTop="5dp"
-                android:paddingRight="8dp"
-                android:paddingBottom="5dp">
+                android:paddingLeft="6dp"
+                android:paddingTop="3dp"
+                android:paddingRight="6dp"
+                android:paddingBottom="3dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -188,7 +189,7 @@
                     android:layout_weight="1"
                     android:text="আসর"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -197,21 +198,21 @@
                     android:singleLine="true"
                     android:text="৩:৩৫ PM"
                     android:textColor="#FFFFFF"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_row_maghrib"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingLeft="8dp"
-                android:paddingTop="5dp"
-                android:paddingRight="8dp"
-                android:paddingBottom="5dp">
+                android:paddingLeft="6dp"
+                android:paddingTop="3dp"
+                android:paddingRight="6dp"
+                android:paddingBottom="3dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -219,7 +220,7 @@
                     android:layout_weight="1"
                     android:text="মাগরিব"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -228,21 +229,21 @@
                     android:singleLine="true"
                     android:text="৫:৩৮ PM"
                     android:textColor="#FFFFFF"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_row_isha"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingLeft="8dp"
-                android:paddingTop="5dp"
-                android:paddingRight="8dp"
-                android:paddingBottom="5dp">
+                android:paddingLeft="6dp"
+                android:paddingTop="3dp"
+                android:paddingRight="6dp"
+                android:paddingBottom="3dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -250,7 +251,7 @@
                     android:layout_weight="1"
                     android:text="এশা"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -259,7 +260,7 @@
                     android:singleLine="true"
                     android:text="৭:০০ PM"
                     android:textColor="#FFFFFF"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
@@ -268,7 +269,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal">
 
         <TextView
@@ -277,27 +278,27 @@
             android:layout_weight="1"
             android:background="@drawable/widget_chip_sunrise"
             android:gravity="center"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:singleLine="true"
             android:text="সূর্যোদয় ৬:২৫ AM"
             android:textColor="#4E342E"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="5dp"
             android:layout_weight="1"
             android:background="@drawable/widget_chip_sunset"
             android:gravity="center"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:singleLine="true"
             android:text="সূর্যাস্ত ৫:৩৬ PM"
             android:textColor="#4E342E"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
