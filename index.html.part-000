@@ -13,16 +13,16 @@
     color-scheme: light dark;
     --green-950:#100e0b; --green-900:#171410; --green-800:#221e18; --green-700:#2e2921;
     --green-600:#3d372c; --green-500:#554d3d;
-    --gold:#c9a24b; --gold-2:#e3c878; --gold-soft:#f3e7c3;
+    --gold:#ffffff; --gold-2:#ffffff; --gold-soft:#ffffff;
     --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff;
-    --ink:#1c2a22; --ink-2:#33463a; --line:#ddd3b8; --linkc:#8a6d1f;
+    --ink:#1c2a22; --ink-2:#33463a; --line:#ffffff; --linkc:#1c2a22;
     --card-shadow:0 2px 10px rgba(20,17,12,.08), 0 10px 30px rgba(20,17,12,.06);
     --danger:#b3372f; --ok:#12714e;
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#000000; --surface:#000000; --surface-2:#000000;
-      --ink:#eef3ec; --ink-2:#b7c8ba; --line:#2f2f2f; --linkc:#e3c878;
+      --ink:#eef3ec; --ink-2:#b7c8ba; --line:#2f2f2f; --linkc:#ffffff;
       --card-shadow:0 2px 10px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.25);
       --danger:#e08079; --ok:#5fc493;
     }
@@ -50,11 +50,11 @@
   .hero-in{ position:relative; max-width:1060px; margin:0 auto; padding:26px 16px 20px; text-align:center; }
   .applogo{
     width:92px; height:92px; border-radius:22px; object-fit:cover; display:block; margin:0 auto 10px;
-    border:2px solid var(--gold); box-shadow:0 12px 30px rgba(0,0,0,.5), 0 0 0 5px rgba(201,162,75,.18);
+    border:2px solid var(--gold); box-shadow:0 12px 30px rgba(0,0,0,.5), 0 0 0 5px rgba(255,255,255,.18);
   }
   .hero h1{
     margin:0; font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-weight:700;
-    font-size:clamp(34px,7vw,52px); letter-spacing:.5px; color:#fdf6da;
+    font-size:clamp(34px,7vw,52px); letter-spacing:.5px; color:#ffffff;
     text-shadow:0 2px 14px rgba(0,0,0,.55);
   }
   .hero .tag{ margin:2px 0 0; color:var(--gold-2); font-size:15px; text-shadow:0 1px 8px rgba(0,0,0,.6); }
@@ -64,7 +64,7 @@
   }
   .clock small{ font-size:.42em; font-weight:600; color:var(--gold-2); }
   .dates{ margin-top:6px; display:flex; flex-wrap:wrap; gap:6px 10px; justify-content:center; font-size:15px; }
-  .dates span{ background:rgba(20,17,12,.55); border:1px solid rgba(201,162,75,.55); border-radius:999px; padding:3px 12px; backdrop-filter:blur(2px); }
+  .dates span{ background:rgba(20,17,12,.55); border:1px solid rgba(255,255,255,.55); border-radius:999px; padding:3px 12px; backdrop-filter:blur(2px); }
   .nextp{
     margin:16px auto 4px; max-width:520px; background:rgba(20,17,12,.62);
     border:1px solid var(--gold); border-radius:14px; padding:10px 16px;
@@ -79,7 +79,7 @@
     position:relative;
     max-width:520px; margin:8px auto 0; text-align:left;
     background:rgba(10,9,7,.68); border:1px solid var(--gold); border-radius:16px;
-    padding:13px 15px 9px; backdrop-filter:blur(3px);
+    padding:9px 12px 6px; backdrop-filter:blur(3px);
   }
   .refresh-btn{
     position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%;
@@ -88,27 +88,27 @@
   }
   .refresh-btn svg{ width:19px; height:19px; transition:transform .6s ease; }
   .refresh-btn.spin svg{ transform:rotate(360deg); }
-  .refresh-btn:hover{ background:rgba(201,162,75,.22); }
+  .refresh-btn:hover{ background:rgba(255,255,255,.22); }
   .hero-prayer .hp-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:4px; }
   .hero-prayer .hp-city{ font-size:14px; color:var(--gold-2); }
   .hero-prayer .hp-cur{ font-size:19px; font-weight:700; color:#fff; }
   .hero-prayer .hp-cur b{ color:var(--gold-2); }
   .hero-prayer .ptable{ border-radius:0; }
-  .hero-prayer .ptable td{ padding:8px 6px; }
-  .hero-prayer .ptable tbody tr{ background:transparent; border-top:1px solid rgba(201,162,75,.28); color:#fdf6da; }
+  .hero-prayer .ptable td{ padding:6px 6px; }
+  .hero-prayer .ptable tbody tr{ background:transparent; border-top:1px solid rgba(255,255,255,.28); color:#ffffff; }
   .hero-prayer .ptable tbody tr:first-child{ border-top:0; }
-  .hero-prayer .ptable tbody tr.now{ background:rgba(201,162,75,.20); font-weight:700; }
+  .hero-prayer .ptable tbody tr.now{ background:rgba(255,255,255,.20); font-weight:700; }
   .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 var(--gold); padding-left:12px; }
   .hero-prayer .ptable td:first-child{ font-size:17.5px; }
   .hero-prayer .ptable td.time{ font-size:19px; color:#fff; }
-  .hero-prayer .hp-foot{ text-align:center; margin:9px 0 3px; }
+  .hero-prayer .hp-foot{ text-align:center; margin:6px 0 2px; }
   .hero-prayer .hp-foot button{
     background:transparent; border:1px solid var(--gold); color:var(--gold-2);
     border-radius:999px; padding:6px 18px; font-weight:600; font-size:14.5px;
   }
   .hero-prayer .hp-loc{
     display:flex; flex-wrap:wrap; gap:8px; align-items:end;
-    border-top:1px solid rgba(201,162,75,.28); margin-top:9px; padding-top:10px;
+    border-top:1px solid rgba(255,255,255,.28); margin-top:6px; padding-top:7px;
   }
   .hero-prayer .hp-loc label{
     flex:1 1 170px; display:flex; flex-direction:column; gap:4px;
@@ -120,10 +120,10 @@
     background:var(--surface); color:var(--ink);
   }
   .hero-prayer .hp-loc button{
-    border:1px solid var(--gold); background:rgba(201,162,75,.16); color:var(--gold-2);
+    border:1px solid var(--gold); background:rgba(255,255,255,.16); color:var(--gold-2);
     border-radius:10px; padding:8px 13px; font-weight:600; font-size:14.5px; white-space:nowrap;
   }
-  .hero-prayer .hp-loc button:hover{ background:rgba(201,162,75,.3); }
+  .hero-prayer .hp-loc button:hover{ background:rgba(255,255,255,.3); }
 
   /* ---------- Nav ---------- */
   nav.tabs{
@@ -134,7 +134,7 @@
   nav.tabs .row{ max-width:1060px; margin:0 auto; display:flex; gap:2px; padding:6px 8px; overflow-x:auto; scrollbar-width:none; }
   nav.tabs .row::-webkit-scrollbar{ display:none; }
   nav.tabs button{
-    flex:1 0 auto; border:1px solid transparent; background:transparent; color:#e9e2c8;
+    flex:1 0 auto; border:1px solid transparent; background:transparent; color:#ffffff;
     font-size:15.5px; font-weight:600; padding:8px 13px; border-radius:10px; white-space:nowrap;
   }
   nav.tabs button[aria-selected="true"]{ background:var(--gold); color:#231a04; }
@@ -183,7 +183,7 @@
   .ptable th,.ptable td{ padding:11px 14px; text-align:left; }
   .ptable thead th{ background:var(--green-800); color:#f7efcd; font-weight:600; }
   .ptable tbody tr{ border-top:1px solid var(--line); background:var(--surface); }
-  .ptable tbody tr.now{ background:linear-gradient(90deg, rgba(201,162,75,.22), transparent); font-weight:700; }
+  .ptable tbody tr.now{ background:linear-gradient(90deg, rgba(255,255,255,.22), transparent); font-weight:700; }
   .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 var(--gold); }
   .ptable td.time{ font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
   .ptable .badge{ font-size:12px; background:var(--gold); color:#231a04; border-radius:999px; padding:1px 9px; font-weight:700; }
@@ -194,7 +194,7 @@
     background:var(--surface); color:var(--ink); min-height:2.5rem;
   }
   .btn{
-    border:1px solid var(--green-800); background:var(--green-800); color:#fdf6da;
+    border:1px solid var(--green-800); background:var(--green-800); color:#ffffff;
     border-radius:10px; padding:9px 18px; font-size:15.5px; font-weight:600;
   }
   .btn.gold{ background:var(--gold); border-color:var(--gold); color:#231a04; }
@@ -205,7 +205,7 @@
   /* ---------- Lists (surah / para / hadith / dua) ---------- */
   .seg{ display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px; }
   .seg button{ border:0; background:transparent; padding:7px 18px; border-radius:9px; font-weight:600; color:var(--ink-2); font-size:15.5px; }
-  .seg button[aria-pressed="true"]{ background:var(--green-800); color:#fdf6da; }
+  .seg button[aria-pressed="true"]{ background:var(--green-800); color:#ffffff; }
   .search{ width:100%; margin:12px 0; }
   .slist{ display:grid; gap:9px; }
   @media (min-width:760px){ .slist{ grid-template-columns:1fr 1fr; } }
@@ -248,7 +248,7 @@
   .ayah .play.playing{ background:var(--gold); color:#231a04; }
   .ayah .arabic{ font-family:"Amiri",serif; direction:rtl; text-align:right; font-size:27px; line-height:2.15; margin:8px 0 6px; }
   .ayah .bangla{ font-size:16.5px; }
-  .tfs{ margin-top:9px; border:1px dashed var(--gold); background:rgba(201,162,75,.09); border-radius:11px; padding:11px 14px; font-size:15.5px; line-height:1.75; }
+  .tfs{ margin-top:9px; border:1px dashed var(--gold); background:rgba(255,255,255,.09); border-radius:11px; padding:11px 14px; font-size:15.5px; line-height:1.75; }
   .tfs b{ color:var(--green-800); }
   @media (prefers-color-scheme: dark){ .tfs b{ color:var(--gold-2); } }
   :root[data-theme="dark"] .tfs b{ color:var(--gold-2); }
@@ -296,20 +296,20 @@
   .tapbtn{
     width:min(230px,64vw); aspect-ratio:1; border-radius:50%; margin:18px auto; display:block;
     background:radial-gradient(circle at 34% 28%, var(--green-500), var(--green-900));
-    border:4px solid var(--gold); color:#fdf6da; font-size:21px; font-weight:700;
-    box-shadow:0 12px 30px rgba(20,17,12,.35), inset 0 0 0 6px rgba(201,162,75,.25);
+    border:4px solid var(--gold); color:#ffffff; font-size:21px; font-weight:700;
+    box-shadow:0 12px 30px rgba(20,17,12,.35), inset 0 0 0 6px rgba(255,255,255,.25);
   }
   .tapbtn:active{ transform:scale(.975); }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
   .chips button{ border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:6px 12px; font-weight:600; font-size:13.5px; }
-  .chips button[aria-pressed="true"]{ background:var(--green-800); color:#fdf6da; border-color:var(--green-800); }
+  .chips button[aria-pressed="true"]{ background:var(--green-800); color:#ffffff; border-color:var(--green-800); }
 
   /* ---------- Quiz ---------- */
   .quiz-opt{ display:block; width:100%; text-align:left; margin:8px 0; padding:12px 15px; border-radius:12px;
     border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font-size:16.5px; font-weight:500; }
-  .quiz-opt.right{ border-color:var(--gold); background:rgba(201,162,75,.16); font-weight:700; }
+  .quiz-opt.right{ border-color:var(--gold); background:rgba(255,255,255,.16); font-weight:700; }
   .quiz-opt.wrong{ border-color:var(--danger); background:rgba(179,55,47,.10); }
-  .quiz-exp{ border:1px dashed var(--gold); background:rgba(201,162,75,.10); border-radius:12px; padding:12px 15px; margin-top:12px; }
+  .quiz-exp{ border:1px dashed var(--gold); background:rgba(255,255,255,.10); border-radius:12px; padding:12px 15px; margin-top:12px; }
   .qmeta{ display:flex; justify-content:space-between; color:var(--ink-2); font-size:14px; margin-bottom:6px; }
 
   /* ---------- Names ---------- */
@@ -328,7 +328,7 @@
   @media (min-width:640px){ .zform{ grid-template-columns:1fr 1fr; } }
   .zform label{ display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:15px; }
   .zform label small{ font-weight:400; color:var(--ink-2); }
-  .zresult{ margin-top:16px; border:1.5px solid var(--gold); border-radius:14px; padding:16px; background:rgba(201,162,75,.09); font-size:16.5px; }
+  .zresult{ margin-top:16px; border:1.5px solid var(--gold); border-radius:14px; padding:16px; background:rgba(255,255,255,.09); font-size:16.5px; }
   .zresult .amt{ font-size:30px; font-weight:700; color:var(--green-800); }
   @media (prefers-color-scheme: dark){ .zresult .amt{ color:var(--gold-2); } }
 
@@ -352,13 +352,13 @@
   details.acc .body{ padding:0 16px 15px; }
   details.acc .ar{ font-size:21px; line-height:2.05; text-align:right; }
 
-  footer{ border-top:2px solid var(--gold); background:var(--green-950); color:#e9e2c8; margin-top:34px; }
+  footer{ border-top:2px solid var(--gold); background:var(--green-950); color:#ffffff; margin-top:34px; }
   footer .in{ max-width:1060px; margin:0 auto; padding:22px 16px 30px; text-align:center; }
   footer .ar{ font-size:22px; color:var(--gold-2); }
-  footer p{ margin:6px 0; font-size:14.5px; color:#cdbf97; }
+  footer p{ margin:6px 0; font-size:14.5px; color:#ffffff; }
   .toast{
     position:fixed; left:50%; bottom:22px; transform:translate(-50%,80px); z-index:60;
-    background:var(--green-900); color:#fdf6da; border:1px solid var(--gold); border-radius:999px;
+    background:var(--green-900); color:#ffffff; border:1px solid var(--gold); border-radius:999px;
     padding:9px 20px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .25s ease; max-width:92vw; text-align:center;
   }
   .toast.show{ transform:translate(-50%,0); }
@@ -367,16 +367,16 @@
   /* ---------- Premium polish ---------- */
   body{
     background:
-      radial-gradient(1100px 480px at 85% -60px, rgba(201,162,75,.10), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, rgba(201,162,75,.05), transparent 55%),
+      radial-gradient(1100px 480px at 85% -60px, rgba(255,255,255,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(255,255,255,.05), transparent 55%),
       var(--bg);
   }
   
   .hero h1{ letter-spacing:1px; }
   .hero .tag{ letter-spacing:.4px; }
   .clock{ letter-spacing:1px; }
-  .dates span{ box-shadow:inset 0 1px 0 rgba(227,200,120,.35); }
-  .nextp, .hero-prayer{ box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(227,200,120,.28); }
+  .dates span{ box-shadow:inset 0 1px 0 rgba(255,255,255,.35); }
+  .nextp, .hero-prayer{ box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28); }
   nav.tabs{ background:linear-gradient(180deg, var(--green-800), var(--green-900)); }
   nav.tabs button{ transition:background .18s ease, color .18s ease; }
   nav.tabs button[aria-selected="true"]{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow:0 3px 10px rgba(0,0,0,.28); }
@@ -384,8 +384,8 @@
   h2.sec::before{
     content:""; width:11px; height:11px; flex:0 0 auto; transform:rotate(45deg);
     background:linear-gradient(135deg, var(--gold-2), var(--gold));
-    border:1px solid rgba(120,90,20,.45); border-radius:2.5px;
-    box-shadow:0 2px 6px rgba(160,120,30,.35);
+    border:1px solid rgba(255,255,255,.45); border-radius:2.5px;
+    box-shadow:0 2px 6px rgba(255,255,255,.35);
   }
   .card, .hcard, .sitem, .name-card, details.acc, .steps li{
     border-color:color-mix(in srgb, var(--gold) 34%, var(--line));
@@ -397,22 +397,22 @@
   }
   .tile:hover{ transform:translateY(-3px); box-shadow:0 10px 26px rgba(20,17,12,.16); }
   .tile:hover::after{ opacity:1; }
-  .tile .ic{ box-shadow:0 6px 16px rgba(20,17,12,.28), inset 0 1px 0 rgba(227,200,120,.4); }
+  .tile .ic{ box-shadow:0 6px 16px rgba(20,17,12,.28), inset 0 1px 0 rgba(255,255,255,.4); }
   .sitem{ transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
   .sitem:hover{ transform:translateY(-2px); box-shadow:0 8px 22px rgba(20,17,12,.14); }
   .sitem .no{ background:linear-gradient(145deg, #f7ecc9, var(--gold-soft)); box-shadow:inset 0 1px 0 #fff8; }
   .btn{ background:linear-gradient(180deg, var(--green-700), var(--green-800)); box-shadow:0 4px 12px rgba(20,17,12,.22); transition:transform .15s ease, box-shadow .15s ease; }
   .btn:active{ transform:translateY(1px); }
-  .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow:0 4px 12px rgba(140,105,25,.3); }
+  .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow:0 4px 12px rgba(255,255,255,.3); }
   .btn.ghost{ background:transparent; box-shadow:none; }
   .seg button[aria-pressed="true"]{ background:linear-gradient(180deg, var(--green-700), var(--green-800)); }
   .chips button[aria-pressed="true"]{ background:linear-gradient(180deg, var(--green-700), var(--green-800)); }
-  .tapbtn{ transition:transform .1s ease; box-shadow:0 16px 36px rgba(20,17,12,.38), inset 0 2px 0 rgba(227,200,120,.45), inset 0 0 0 6px rgba(201,162,75,.25); }
+  .tapbtn{ transition:transform .1s ease; box-shadow:0 16px 36px rgba(20,17,12,.38), inset 0 2px 0 rgba(255,255,255,.45), inset 0 0 0 6px rgba(255,255,255,.25); }
   .hcard .cat{ background:linear-gradient(180deg, var(--green-700), var(--green-800)); letter-spacing:.3px; }
   .ptable thead th, .rakat thead th{ background:linear-gradient(180deg, var(--green-700), var(--green-800)); }
   .steps li::before{ background:linear-gradient(180deg, var(--green-600), var(--green-800)); box-shadow:0 3px 8px rgba(20,17,12,.25); }
   details.acc summary{ transition:background .15s ease; border-radius:13px; }
-  details.acc summary:hover{ background:rgba(201,162,75,.08); }
+  details.acc summary:hover{ background:rgba(255,255,255,.08); }
   input:focus-visible, select:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .quiz-opt{ transition:border-color .15s ease, background .15s ease; }
   .quiz-opt:hover{ border-color:var(--gold); }
@@ -426,14 +426,14 @@
   :root[data-theme="dark"]{
     color-scheme:dark;
     --bg:#000000; --surface:#000000; --surface-2:#000000;
-    --ink:#eef3ec; --ink-2:#b7c8ba; --line:#2f2f2f; --linkc:#e3c878;
+    --ink:#eef3ec; --ink-2:#b7c8ba; --line:#2f2f2f; --linkc:#ffffff;
     --card-shadow:0 2px 10px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.25);
     --danger:#e08079; --ok:#5fc493;
   }
   :root[data-theme="light"]{
     color-scheme:light;
     --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff;
-    --ink:#1c2a22; --ink-2:#33463a; --line:#ddd3b8; --linkc:#8a6d1f;
+    --ink:#1c2a22; --ink-2:#33463a; --line:#ffffff; --linkc:#1c2a22;
     --card-shadow:0 2px 10px rgba(20,17,12,.08), 0 10px 30px rgba(20,17,12,.06);
     --danger:#b3372f; --ok:#12714e;
   }
@@ -462,9 +462,9 @@
   :root[data-theme="dark"] .name-card .a,
   :root[data-theme="dark"] .btn.ghost{ color:var(--gold-2); }
   :root[data-theme="dark"] #ramadanCd{ color:var(--gold-2) !important; }
-  :root[data-theme="dark"] .quiz-opt.right{ background:rgba(201,162,75,.24); }
-  nav.tabs button#themeBtn{ color:var(--gold-2); border:1px solid rgba(201,162,75,.5); border-radius:10px; margin-left:4px; }
-  :root[data-theme="dark"] nav.tabs button#themeBtn{ background:rgba(201,162,75,.16); }
+  :root[data-theme="dark"] .quiz-opt.right{ background:rgba(255,255,255,.24); }
+  nav.tabs button#themeBtn{ color:var(--gold-2); border:1px solid rgba(255,255,255,.5); border-radius:10px; margin-left:4px; }
+  :root[data-theme="dark"] nav.tabs button#themeBtn{ background:rgba(255,255,255,.16); }
 
   
   /* ---------- Theme picker ---------- */
@@ -475,7 +475,7 @@
   :root[data-theme="blue"]{
     color-scheme:dark;
     --bg:#0a2450; --surface:#0d2b5c; --surface-2:#123f7f;
-    --ink:#ffffff; --ink-2:#c7d6f2; --line:#2c56a0; --linkc:#e3c878;
+    --ink:#ffffff; --ink-2:#c7d6f2; --line:#2c56a0; --linkc:#ffffff;
     --card-shadow:0 2px 10px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.25);
     --danger:#e08079; --ok:#5fc493;
   }
@@ -509,9 +509,9 @@
 
   :root[data-theme="blue"] #ramadanCd{ color:var(--gold-2) !important; }
 
-  :root[data-theme="blue"] .quiz-opt.right{ background:rgba(201,162,75,.24); }
+  :root[data-theme="blue"] .quiz-opt.right{ background:rgba(255,255,255,.24); }
 
-  :root[data-theme="blue"] nav.tabs button#themeBtn{ background:rgba(201,162,75,.16); }
+  :root[data-theme="blue"] nav.tabs button#themeBtn{ background:rgba(255,255,255,.16); }
 
   :root[data-theme="blue"] .dayrow .away{ color:var(--gold-2); }
 
@@ -529,7 +529,7 @@
     min-width:104px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface);
     color:var(--ink-2); font-weight:700; padding:8px 14px; font-size:14.5px;
   }
-  .tk.done{ background:linear-gradient(180deg, var(--green-600), var(--green-800)); color:#fdf6da; border-color:var(--green-800); }
+  .tk.done{ background:linear-gradient(180deg, var(--green-600), var(--green-800)); color:#ffffff; border-color:var(--green-800); }
   .tk-bar{ height:12px; border-radius:99px; background:var(--surface-2); overflow:hidden; border:1px solid var(--line); }
   .tk-bar i{ display:block; height:100%; background:linear-gradient(90deg, var(--gold), var(--green-500)); transition:width .3s ease; }
   .ptable td.end{ color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -546,7 +546,7 @@
 
   /* ---------- Profile ---------- */
   .profile-chip{
-    background:rgba(20,17,12,.55); border:1px solid rgba(201,162,75,.6); color:#fdf6da;
+    background:rgba(20,17,12,.55); border:1px solid rgba(255,255,255,.6); color:#ffffff;
     border-radius:999px; padding:7px 16px; font-weight:600; font-size:14.5px; backdrop-filter:blur(2px);
   }
   .gbtn{
@@ -558,7 +558,7 @@
   .avatar{
     width:84px; height:84px; border-radius:50%; margin:0 auto; display:grid; place-items:center;
     background:radial-gradient(circle at 32% 28%, var(--green-500), var(--green-900));
-    border:3px solid var(--gold); color:#fdf6da; font-size:36px; font-weight:700;
+    border:3px solid var(--gold); color:#ffffff; font-size:36px; font-weight:700;
     box-shadow:0 10px 24px rgba(20,17,12,.3); overflow:hidden;
   }
   .avatar img{ width:100%; height:100%; object-fit:cover; }
@@ -578,13 +578,13 @@
   /* ---------- New home layout (top bar / hijri banner / waqt card) ---------- */
   .topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; }
   .date-chip{
-    background:rgba(20,17,12,.55); border:1px solid rgba(201,162,75,.55); border-radius:999px;
-    padding:5px 14px; font-weight:600; font-size:14.5px; color:#fdf6da; white-space:nowrap;
+    background:rgba(20,17,12,.55); border:1px solid rgba(255,255,255,.55); border-radius:999px;
+    padding:5px 14px; font-weight:600; font-size:14.5px; color:#ffffff; white-space:nowrap;
   }
   .top-right{ display:flex; align-items:center; gap:8px; }
   .theme-mini{
     width:38px; height:38px; min-height:38px; border-radius:50%; flex:0 0 auto;
-    border:1px solid rgba(201,162,75,.6); background:rgba(20,17,12,.55); color:var(--gold-2);
+    border:1px solid rgba(255,255,255,.6); background:rgba(20,17,12,.55); color:var(--gold-2);
     display:grid; place-items:center; padding:0;
   }
   .theme-mini svg{ width:19px; height:19px; }
@@ -594,30 +594,30 @@
   }
   .loc-pill svg{ width:17px; height:17px; flex:0 0 auto; }
   .loc-pill select{
-    background:transparent; border:0; color:#fdf6da; font:inherit; font-weight:700; font-size:14.5px;
+    background:transparent; border:0; color:#ffffff; font:inherit; font-weight:700; font-size:14.5px;
     max-width:40vw; min-height:2rem; appearance:none; -webkit-appearance:none; cursor:pointer; padding:2px 0;
   }
   .loc-pill select option{ color:#1c2a22; background:#fffdf6; }
   .hijri-banner{ text-align:center; margin-top:18px; border:1.5px solid var(--gold); border-radius:16px; padding:14px 12px; }
   .hb-main{
     font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:clamp(25px,6.4vw,36px); font-weight:700;
-    color:#8a6d1f; text-shadow:none; line-height:1.35;
+    color:#ffffff; text-shadow:none; line-height:1.35;
   }
-  .hb-sub{ color:#8a6d1f; font-size:14.5px; margin-top:3px; text-shadow:none; }
+  .hb-sub{ color:#ffffff; font-size:14.5px; margin-top:3px; text-shadow:none; }
   /* Dark/blue themes keep the pale banner colours (light theme uses the deep gold above) */
-  @media (prefers-color-scheme: dark){ .hb-main{ color:#fdf6da; text-shadow:0 2px 14px rgba(0,0,0,.55); } .hb-sub{ color:var(--gold-2); text-shadow:0 1px 8px rgba(0,0,0,.6); } }
-  :root[data-theme="dark"] .hb-main, :root[data-theme="blue"] .hb-main{ color:#fdf6da; text-shadow:0 2px 14px rgba(0,0,0,.55); }
+  @media (prefers-color-scheme: dark){ .hb-main{ color:#ffffff; text-shadow:0 2px 14px rgba(0,0,0,.55); } .hb-sub{ color:var(--gold-2); text-shadow:0 1px 8px rgba(0,0,0,.6); } }
+  :root[data-theme="dark"] .hb-main, :root[data-theme="blue"] .hb-main{ color:#ffffff; text-shadow:0 2px 14px rgba(0,0,0,.55); }
   :root[data-theme="dark"] .hb-sub, :root[data-theme="blue"] .hb-sub{ color:var(--gold-2); text-shadow:0 1px 8px rgba(0,0,0,.6); }
-  :root[data-theme="light"] .hb-main{ color:#8a6d1f; text-shadow:none; }
-  :root[data-theme="light"] .hb-sub{ color:#8a6d1f; text-shadow:none; }
+  :root[data-theme="light"] .hb-main{ color:#ffffff; text-shadow:none; }
+  :root[data-theme="light"] .hb-sub{ color:#ffffff; text-shadow:none; }
   .hijri-banner .profile-chip{ margin-top:10px; }
 
   /* ---------- Waqt card ---------- */
   .waqt-card{
     max-width:520px; margin:8px auto 0; text-align:center;
     background:rgba(10,9,7,.68); border:1px solid var(--gold); border-radius:16px;
-    padding:6px 10px 7px; backdrop-filter:blur(3px);
-    box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(227,200,120,.28);
+    padding:4px 9px 5px; backdrop-filter:blur(3px);
+    box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28);
   }
   .wq-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
   .wq-live{
@@ -633,9 +633,9 @@
   .arcwrap svg{ width:100%; height:auto; display:block; }
   .wq-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:clamp(18px,4.6vw,21px); font-weight:700; color:#fff; line-height:1.2; margin-top:-4px; }
   .wq-end{ color:var(--gold-2); font-size:13.5px; }
-  .wq-bar{ height:6px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; margin:7px 0 6px; }
+  .wq-bar{ height:6px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; margin:5px 0 4px; }
   .wq-bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold), var(--green-500)); border-radius:99px; transition:width .5s linear; }
-  .wq-next{ color:#fdf6da; font-size:13.5px; }
+  .wq-next{ color:#ffffff; font-size:13.5px; }
   .wq-next b{ color:var(--gold-2); }
   .wq-cd{ color:var(--gold-2); font-weight:700; font-size:14px; font-variant-numeric:tabular-nums; margin-top:0; }
 
@@ -656,10 +656,10 @@
   @media (min-width:760px){ .hgrid{ gap:12px; } }
   .htile{
     background:linear-gradient(165deg, var(--green-800), var(--green-950));
-    border:1px solid rgba(201,162,75,.38); border-radius:16px;
+    border:1px solid rgba(255,255,255,.38); border-radius:16px;
     padding:13px 3px 11px; width:100%; min-height:0;
     display:flex; flex-direction:column; align-items:center; gap:8px;
-    color:#fdf6da; font-size:13px; font-weight:600; line-height:1.3; text-align:center;
+    color:#ffffff; font-size:13px; font-weight:600; line-height:1.3; text-align:center;
     box-shadow:0 4px 12px rgba(20,17,12,.20);
   }
   .htile:active{ transform:scale(.97); }
@@ -678,19 +678,19 @@
     padding-bottom:env(safe-area-inset-bottom);
   }
   .bottomnav button{
-    flex:1; background:transparent; border:0; color:#cfc49a; min-height:3.6rem;
+    flex:1; background:transparent; border:0; color:#ffffff; min-height:3.6rem;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
     padding:7px 4px 6px; font-size:13px; font-weight:600;
   }
   .bottomnav button svg{ width:23px; height:23px; }
-  .bottomnav button[aria-selected="true"]{ color:var(--gold-2); background:rgba(201,162,75,.15); }
+  .bottomnav button[aria-selected="true"]{ color:var(--gold-2); background:rgba(255,255,255,.15); }
   footer{ padding-bottom:70px; }
   .bottomnav .bn-pic{ width:26px; height:26px; border-radius:50%; display:grid; place-items:center; }
   .bottomnav .bn-pic svg{ width:23px; height:23px; }
   .bottomnav .bn-pic .bn-ini{
     width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
     background:radial-gradient(circle at 32% 28%, var(--green-500), var(--green-800));
-    border:1.5px solid var(--gold); color:#fdf6da; font-size:14px; font-weight:700; line-height:1;
+    border:1.5px solid var(--gold); color:#ffffff; font-size:14px; font-weight:700; line-height:1;
   }
 /* v4: prayer-time / waqt interface belongs to Home only */
   body.not-home .waqt-card, body.not-home .hero-prayer{ display:none !important; }
@@ -708,14 +708,14 @@
   :root[data-theme="dark"] .owner-name, :root[data-theme="blue"] .owner-name{ background:linear-gradient(92deg,#e3c878,#fdf6da 45%,#e3c878 75%,#c9a24b); -webkit-background-clip:text; background-clip:text }
   @supports not (-webkit-background-clip:text){ .owner-name{ color:#c9a24b; -webkit-text-fill-color:currentColor } }
   .owner-btns{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap }
-  .wq-ends{ display:flex; justify-content:space-between; font-size:12.5px; color:#e9e2c8; margin-top:2px }
-  .wq-ends b{ color:#e3c878 }
-  .wq-nafl{ margin-top:8px; font-size:13px; color:#e3c878; text-align:center }
+  .wq-ends{ display:flex; justify-content:space-between; font-size:12.5px; color:#ffffff; margin-top:2px }
+  .wq-ends b{ color:#ffffff }
+  .wq-nafl{ margin-top:5px; font-size:13px; color:#ffffff; text-align:center }
   .qshort{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0 4px }
   .qshort button{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 4px; font:inherit; font-weight:700; color:var(--ink); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px }
   .qshort button span{ font-size:20px }
   .qchips{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px }
-  .qchips button{ border:1px solid var(--gold); background:rgba(201,162,75,.1); color:var(--ink); border-radius:999px; padding:7px 14px; font:inherit; font-weight:700; cursor:pointer }
+  .qchips button{ border:1px solid var(--gold); background:rgba(255,255,255,.1); color:var(--ink); border-radius:999px; padding:7px 14px; font:inherit; font-weight:700; cursor:pointer }
   .kcard{ display:flex; gap:12px; align-items:flex-start }
   .kcover{ width:64px; height:88px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:var(--card); flex-shrink:0 }
   .kinfo{ flex:1; min-width:0 }
@@ -726,7 +726,7 @@
   .ramtable td, .ramtable th{ white-space:nowrap }
   .rtog{ border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:5px 10px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer }
   .rtog.on{ background:var(--gold); color:#241a05; border-color:var(--gold) }
-  tr.ramtoday td{ background:rgba(201,162,75,.14) }
+  tr.ramtoday td{ background:rgba(255,255,255,.14) }
 
   /* ---------- v2.19: Home polish ----------
      Presentation only, scoped to the hero + #view-home so no other view
@@ -737,18 +737,18 @@
      markup, content, order or behaviour changes. */
   .hero-in{ padding:30px 16px 24px; }
   .hero .nextp{ border-radius:16px; margin-top:14px; }
-  .hero .waqt-card{ margin-top:12px; }
-  .hero .hero-prayer{ margin-top:12px; }
+  .hero .waqt-card{ margin-top:9px; }
+  .hero .hero-prayer{ margin-top:9px; }
   .hero .hijri-banner{ margin-top:14px; }
   #view-home{ padding-top:22px; }
   #view-home .hsec{ margin:22px 0 12px; }
   #view-home .hgrid{ gap:11px; }
   @media (min-width:760px){ #view-home .hgrid{ gap:12px; } }
   #view-home .htile{
-    box-shadow:0 4px 12px rgba(20,17,12,.20), inset 0 1px 0 rgba(227,200,120,.16);
+    box-shadow:0 4px 12px rgba(20,17,12,.20), inset 0 1px 0 rgba(255,255,255,.16);
     transition:transform .16s ease, box-shadow .16s ease;
   }
-  #view-home .htile:hover{ transform:translateY(-2px); box-shadow:0 9px 20px rgba(20,17,12,.24), inset 0 1px 0 rgba(227,200,120,.16); }
+  #view-home .htile:hover{ transform:translateY(-2px); box-shadow:0 9px 20px rgba(20,17,12,.24), inset 0 1px 0 rgba(255,255,255,.16); }
   #view-home .htile:active{ transform:scale(.97); }
   @media (prefers-reduced-motion: reduce){
     #view-home .htile{ transition:none; }
@@ -758,6 +758,55 @@
   #view-home .daily{ margin-top:20px; }
   #view-home .daily .card{ border-top:3px solid var(--gold); }
   #view-home .daily .card h3{ font-size:17px; letter-spacing:.2px; }
+</style>
+<style>
+/* v2.9: gold-to-white conversion — keep converted text readable on light surfaces */
+:root[data-theme="light"] h2.sec, :root[data-theme="light"] .daily .card h3,
+:root[data-theme="light"] .sitem .arn, :root[data-theme="light"] .bismillah,
+:root[data-theme="light"] .ayah .play, :root[data-theme="light"] .tfs b,
+:root[data-theme="light"] .tasbih .big, :root[data-theme="light"] .name-card .a,
+:root[data-theme="light"] .zresult .amt, :root[data-theme="light"] .btn.ghost,
+:root[data-theme="light"] .hsec, :root[data-theme="light"] .dayrow .away,
+:root[data-theme="light"] .pstats .st b, :root[data-theme="light"] .hcard .bmkbtn,
+:root[data-theme="light"] details.acc summary::after, :root[data-theme="light"] nav.tabs button#themeBtn{ color:#14532d; }
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]):not([data-theme="blue"]) h2.sec,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .daily .card h3,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .sitem .arn,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .bismillah,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .ayah .play,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .tfs b,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .tasbih .big,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .name-card .a,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .zresult .amt,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .btn.ghost,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .hsec,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .dayrow .away,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .pstats .st b,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) .hcard .bmkbtn,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) details.acc summary::after,
+:root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs button#themeBtn{ color:#14532d; }
+}
+</style>
+<style>
+/* v2.9: Kitab compact rows (Change 11) */
+.krow{ display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:10px 12px; margin-bottom:10px; cursor:pointer; }
+.krow .kcov{ position:relative; flex:0 0 auto; width:52px; height:72px; border-radius:8px; overflow:hidden; background:linear-gradient(160deg, var(--green-700), var(--green-800)); display:flex; align-items:center; justify-content:center; color:#ffffff; }
+.krow .kcov svg{ width:30px; height:30px; }
+.krow .kcov img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.krow .kname{ flex:1; font-weight:700; font-size:16.5px; line-height:1.35; color:var(--ink); }
+.krow .kdl{ flex:0 0 auto; width:42px; height:42px; border-radius:50%; border:none; background:transparent; color:var(--green-800); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.krow .kdl svg{ width:26px; height:26px; }
+:root[data-theme="dark"] .krow .kdl, :root[data-theme="blue"] .krow .kdl{ color:#ffffff; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]):not([data-theme="blue"]) .krow .kdl{ color:#ffffff; } }
+/* v2.9: Quran-shikkha letters — bold, larger, high contrast in every theme (Change 12) */
+.qs-letter{ font-family:Amiri,serif; font-size:38px; line-height:1.3; font-weight:700; color:#14532d; opacity:1; }
+:root[data-theme="dark"] .qs-letter, :root[data-theme="blue"] .qs-letter{ color:#ffffff; }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]):not([data-theme="blue"]) .qs-letter{ color:#ffffff; } }
+</style>
+<style>
+/* v2.9: Ramadan 30-day calendar rows a bit more compact (Change 13) */
+.ramtable th, .ramtable td{ padding:7px 9px; }
 </style>
 </head>
 <body>
@@ -777,7 +826,7 @@
     <div class="hijri-banner">
       <div class="hb-main" id="hijriBig">…</div>
       <div class="hb-sub" id="hijriSub">…</div>
-      <p style="margin:0"><button id="profileChip" class="profile-chip">গেস্ট হিসেবে আছেন — প্রোফাইল দেখুন</button></p>
+      
     </div>
     <div class="waqt-card">
       <div class="wq-top">
@@ -786,16 +835,16 @@
       </div>
       <div class="arcwrap" aria-hidden="true">
         <svg viewBox="0 0 300 132">
-          <path d="M25 122 A 125 125 0 0 1 275 122" fill="none" stroke="rgba(201,162,75,.35)" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
-          <line x1="8" y1="122" x2="292" y2="122" stroke="rgba(201,162,75,.5)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M25 122 A 125 125 0 0 1 275 122" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+          <line x1="8" y1="122" x2="292" y2="122" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/>
           <g id="arcSun">
-            <circle id="arcSunC" cx="45" cy="122" r="13" fill="#e3c878" stroke="#c9a24b" stroke-width="2"/>
-            <g id="arcSunRays" stroke="#e3c878" stroke-width="2.4" stroke-linecap="round">
+            <circle id="arcSunC" cx="45" cy="122" r="13" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+            <g id="arcSunRays" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
               <line x1="45" y1="100" x2="45" y2="93"/><line x1="45" y1="151" x2="45" y2="144" transform="rotate(180 45 122)"/>
             </g>
           </g>
           <g id="arcMoon" style="display:none">
-            <path id="arcMoonP" d="M52 108 a15 15 0 1 0 10 22 a11.5 11.5 0 1 1 -10 -22z" fill="#fdf6da" stroke="#c9a24b" stroke-width="1.6"/>
+            <path id="arcMoonP" d="M52 108 a15 15 0 1 0 10 22 a11.5 11.5 0 1 1 -10 -22z" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
           </g>
         </svg>
       </div>
@@ -913,44 +962,4 @@
       <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সেহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম বাজে অ্যাপটি খোলা থাকলে; তবে আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
       <div id="alarmRows"></div>
       <div class="zform" style="margin-top:14px">
-        <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
-          <select id="alarmSound">
-            <option value="azan:makkah">আজান — মক্কা (হারাম শরীফ)</option>
-            <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
-            <option value="azan:alafasy">আজান — মিশারি রাশিদ আল-আফাসি</option>
-            <option value="azan:alafasyfajr">আজান — ফজরের আজান (আল-আফাসি)</option>
-            <option value="azan:fakhry">আজান — সাবাহ ফাখরি (সিরীয় সুর)</option>
-          </select>
-        </label>
-        <label>ভলিউম
-          <input type="range" id="alarmVol" min="0" max="100" value="80" />
-        </label>
-      </div>
-      <p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="alarmTest">টেস্ট শুনুন</button><button class="btn" id="alarmStop" disabled>বন্ধ করুন</button></p>
-    </div>
-    <p class="sub" style="margin-top:12px" id="prayerNote"></p>
-  </section>
-
-  <!-- ================= QURAN ================= -->
-  <section class="view" id="view-quran">
-    <div id="quranListWrap">
-      <h2 class="sec">পবিত্র কুরআন</h2>
-      <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
-      <div class="qshort" role="group" aria-label="শর্টকাট">
-        <button type="button" data-qsc="tilawat"><span>🔊</span>তিলাওয়াত</button>
-        <button type="button" data-qsc="tafsir"><span>📖</span>তাফসীর</button>
-        <button type="button" data-qsc="search"><span>🔍</span>অনুসন্ধান</button>
-        <button type="button" data-qsc="bookmark"><span>🔖</span>বুকমার্ক</button>
-      </div>
-      <p style="margin:10px 0 4px; font-weight:700; color:var(--gold)">কুইক লিংক</p>
-      <div class="qchips">
-        <button type="button" data-qchip="kursi">আয়াতুল কুরসী</button>
-        <button type="button" data-qchip="yasin">সূরা ইয়াসীন</button>
-        <button type="button" data-qchip="kahf">সূরা আল-কাহফ</button>
-        <button type="button" data-qchip="rahman">সূরা আর-রাহমান</button>
-        <button type="button" data-qchip="waqiah">সূরা আল-ওয়াকিয়া</button>
-        <button type="button" data-qchip="mulk">সূরা আল-মুলক</button>
-        <button type="button" data-qchip="dukhan">সূরা আদ-দুখান</button>
-        <button type="button" data-qchip="sajdah">সূরা আস-সাজদাহ</button>
-      </div>
-      <div class="seg" role="group" aria-lab
+        <label>সব ওয়াক্তের সাধারণ আজা
