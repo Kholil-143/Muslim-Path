@@ -643,6 +643,10 @@ public class JamaatSilentScheduler {
                         long end = o.optLong("endMs", 0);
                         int mode = o.optInt("mode", AudioManager.RINGER_MODE_SILENT);
                         if (end <= now) continue;
+                        /* v2.9: the restore (END) alarm is registered
+                           in this same pass, together with the START
+                           alarm below — never chained to be set later
+                           when the window starts. */
                         setAlarm(ctx, am, CODE_BASE + id * 2, end,
                                 JamaatSilentReceiver.ACTION_END, mode, end);
                         if (start > now) {
@@ -660,6 +664,41 @@ public class JamaatSilentScheduler {
             }
         }
         scheduleWatchdog(ctx);
+    }
+
+    /**
+     * v2.9: called by the receiver when a window's START alarm fires —
+     * re-registers that same window's restore (END) alarm on the spot,
+     * so the restore is guaranteed to be in place for the whole silent
+     * period even if an earlier registration was lost. The END alarm
+     * is always first scheduled together with its START alarm in
+     * scheduleStored(); this is a belt-and-braces confirmation, using
+     * the identical PendingIntent identity (CODE_BASE + id * 2), so it
+     * can only ever refresh the same alarm, never duplicate it.
+     */
+    public static void ensureRestoreAlarm(Context ctx, long endMs) {
+        if (endMs <= 0) return;
+        try {
+            String json = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .getString(KEY_ITEMS, null);
+            if (json == null) return;
+            AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            JSONArray arr = new JSONArray(json);
+            long now = System.currentTimeMillis();
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                long end = o.optLong("endMs", 0);
+                if (end == endMs && end > now) {
+                    int id = o.optInt("id", i);
+                    int mode = o.optInt("mode", AudioManager.RINGER_MODE_SILENT);
+                    setAlarm(ctx, am, CODE_BASE + id * 2, end,
+                            JamaatSilentReceiver.ACTION_END, mode, end);
+                    return;
+                }
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     public static void cancelAll(Context ctx) {
@@ -717,10 +756,16 @@ public class JamaatSilentScheduler {
            the API alarm-clock apps use; it fires through Doze and is
            not subject to the allow-while-idle rate limits that can
            push an inexact start past a short jamaat window). The
-           show intent opens the app, like an alarm clock's. END alarms
-           and the watchdog keep the exact path below. Any failure of
-           the alarm-clock call falls through to that same path. */
-        if (JamaatSilentReceiver.ACTION_START.equals(action)) {
+           show intent opens the app, like an alarm clock's.
+           v2.9: END (restore) alarms now take the SAME alarm-clock
+           path. On Khalilur's phone the v2.8 diagnostics showed the
+           chain firing but restores/starts sometimes landing late
+           (Doze / OEM throttling of the exact path), so both edges
+           of every window get the highest-priority delivery. The
+           watchdog keeps the exact path below. Any failure of the
+           alarm-clock call falls through to that same path. */
+        if (JamaatSilentReceiver.ACTION_START.equals(action)
+                || JamaatSilentReceiver.ACTION_END.equals(action)) {
             try {
                 Intent show = ctx.getPackageManager()
                         .getLaunchIntentForPackage(ctx.getPackageName());

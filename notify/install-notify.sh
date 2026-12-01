@@ -22,6 +22,24 @@ mkdir -p "$APP_MAIN/java/com/kholil/muslimpath/notify"
 cp "$ROOT"/notify/java/com/kholil/muslimpath/notify/*.java \
    "$APP_MAIN/java/com/kholil/muslimpath/notify/"
 
+echo "Installing jamaat announcement audio (v2.9)..."
+# The five spoken waqt announcements ship as base64 chunks (the repo
+# stores binaries split, like the azan files); decode them into the
+# app assets so JamaatReminderActivity can play them fully offline.
+# Replacing a chunk set later swaps the announcement — no code change.
+mkdir -p "$APP_MAIN/assets/announce"
+for chunk in "$ROOT"/notify/assets/announce/*.mp3.b64.part-000; do
+  [ -e "$chunk" ] || continue
+  name="$(basename "$chunk" .b64.part-000)"
+  cat "$ROOT/notify/assets/announce/$name".b64.part-* | base64 --decode \
+      > "$APP_MAIN/assets/announce/$name"
+  echo "  assets/announce/$name"
+done
+
+echo "Installing FileProvider paths (v2.9)..."
+mkdir -p "$APP_MAIN/res/xml"
+cp "$ROOT/notify/res/mp_file_paths.xml" "$APP_MAIN/res/xml/mp_file_paths.xml"
+
 echo "Patching AndroidManifest.xml (permissions + receivers)..."
 python3 - "$MANIFEST" <<'PYEOF'
 import sys
@@ -33,7 +51,9 @@ if 'DailyNotifyReceiver' not in xml:
              '    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />\n'
              '    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />\n'
              '    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />\n'
-             '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n')
+             '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n'
+             '    <uses-permission android:name="android.permission.WAKE_LOCK" />\n'
+             '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n')
     anchor = '<application'
     if anchor not in xml:
         sys.exit('ERROR: <application not found in ' + path)
@@ -60,6 +80,11 @@ if 'DailyNotifyReceiver' not in xml:
             android:name=".notify.JamaatSilentReceiver"
             android:exported="false" />
 
+        <!-- Daily 21:30 Amal Tracker reminder (v2.9) -->
+        <receiver
+            android:name=".notify.AmalReminderReceiver"
+            android:exported="false" />
+
         <!-- Jamaat reminder full-screen page (v2.3) -->
         <activity
             android:name=".notify.JamaatReminderActivity"
@@ -69,6 +94,17 @@ if 'DailyNotifyReceiver' not in xml:
             android:showOnLockScreen="true"
             android:turnScreenOn="true"
             android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <!-- In-app update installer file sharing (v2.9) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.kholil.muslimpath.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/mp_file_paths" />
+        </provider>
 """
     if '</application>' not in xml:
         sys.exit('ERROR: </application> not found in ' + path)
@@ -92,6 +128,7 @@ if 'import com.getcapacitor.BridgeActivity;' not in s:
 s = s.replace('import com.getcapacitor.BridgeActivity;',
               'import android.os.Bundle;\n'
               'import com.getcapacitor.BridgeActivity;\n'
+              'import com.kholil.muslimpath.notify.AppUpdatePlugin;\n'
               'import com.kholil.muslimpath.notify.DailyNotifyPlugin;\n'
               'import com.kholil.muslimpath.notify.JamaatSilentPlugin;', 1)
 new_body = ('public class MainActivity extends BridgeActivity {\n'
@@ -99,12 +136,39 @@ new_body = ('public class MainActivity extends BridgeActivity {\n'
             '    public void onCreate(Bundle savedInstanceState) {\n'
             '        registerPlugin(DailyNotifyPlugin.class);\n'
             '        registerPlugin(JamaatSilentPlugin.class);\n'
+            '        registerPlugin(AppUpdatePlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        /* v2.5: re-register the auto-silent windows natively on\n'
             '           every launch, independent of the WebView/JS. */\n'
             '        try {\n'
             '            com.kholil.muslimpath.notify.JamaatSilentScheduler.regenerate(this);\n'
             '            com.kholil.muslimpath.notify.JamaatSilentScheduler.reconcile(this);\n'
+            '        } catch (Exception ignored) {}\n'
+            '        /* v2.9: keep the daily 21:30 Amal Tracker reminder armed. */\n'
+            '        try {\n'
+            '            com.kholil.muslimpath.notify.AmalReminderScheduler.ensure(this);\n'
+            '        } catch (Exception ignored) {}\n'
+            '        stashOpenView(getIntent());\n'
+            '    }\n'
+            '    @Override\n'
+            '    protected void onNewIntent(android.content.Intent intent) {\n'
+            '        super.onNewIntent(intent);\n'
+            '        setIntent(intent);\n'
+            '        stashOpenView(intent);\n'
+            '        try {\n'
+            '            if (getBridge() != null && getBridge().getWebView() != null) {\n'
+            '                getBridge().getWebView().evaluateJavascript(\n'
+            '                    "window.__mpOpenView&&window.__mpOpenView()", null);\n'
+            '            }\n'
+            '        } catch (Exception ignored) {}\n'
+            '    }\n'
+            '    private void stashOpenView(android.content.Intent intent) {\n'
+            '        try {\n'
+            '            if (intent != null && intent.hasExtra("mp_open_view")) {\n'
+            '                getSharedPreferences("mp_nav", MODE_PRIVATE).edit()\n'
+            '                    .putString("pending_view", intent.getStringExtra("mp_open_view"))\n'
+            '                    .apply();\n'
+            '            }\n'
             '        } catch (Exception ignored) {}\n'
             '    }\n'
             '}')
@@ -124,4 +188,16 @@ grep -q "USE_FULL_SCREEN_INTENT" "$MANIFEST"
 grep -q "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" "$MANIFEST"
 grep -q "MY_PACKAGE_REPLACED" "$MANIFEST"
 grep -q "JamaatSilentScheduler.regenerate" "$MAINACT"
+grep -q "WAKE_LOCK" "$MANIFEST"
+grep -q "AmalReminderReceiver" "$MANIFEST"
+grep -q "AmalReminderScheduler.ensure" "$MAINACT"
+grep -q "REQUEST_INSTALL_PACKAGES" "$MANIFEST"
+grep -q "com.kholil.muslimpath.fileprovider" "$MANIFEST"
+grep -q "AppUpdatePlugin" "$MAINACT"
+test -s "$APP_MAIN/res/xml/mp_file_paths.xml"
+test -s "$APP_MAIN/assets/announce/fajr.mp3"
+test -s "$APP_MAIN/assets/announce/dhuhr.mp3"
+test -s "$APP_MAIN/assets/announce/asr.mp3"
+test -s "$APP_MAIN/assets/announce/maghrib.mp3"
+test -s "$APP_MAIN/assets/announce/isha.mp3"
 echo "DailyNotify installation complete."

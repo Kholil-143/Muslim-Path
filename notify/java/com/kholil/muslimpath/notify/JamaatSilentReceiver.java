@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.media.AudioManager;
+import android.os.PowerManager;
 
 /** Fires at a jamaat silent window's start (silence) and end (restore). */
 public class JamaatSilentReceiver extends BroadcastReceiver {
@@ -15,6 +16,39 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        /* v2.9: hold a brief partial wake lock for the whole handling.
+           The alarm wakes the device, but on some OEM builds the CPU
+           can drop back to sleep before the ringer change and the
+           follow-up re-registration have run, which showed up on
+           Khalilur's phone as a silent that landed "much later". The
+           lock is timeout-capped (15 s) so it can never drain the
+           battery even if something below hangs. */
+        PowerManager.WakeLock lock = null;
+        try {
+            PowerManager pm = (PowerManager)
+                    context.getSystemService(Context.POWER_SERVICE);
+            if (pm != null) {
+                lock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,
+                        "muslimpath:jamaat-silent");
+                lock.setReferenceCounted(false);
+                lock.acquire(15000);
+            }
+        } catch (Exception ignored) {
+            lock = null;
+        }
+        try {
+            handle(context, intent);
+        } finally {
+            if (lock != null) {
+                try {
+                    if (lock.isHeld()) lock.release();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
+
+    private void handle(Context context, Intent intent) {
         String action = intent.getAction();
         /* v2.7: stamp every delivery before anything else runs, so the
            Settings diagnose line can prove whether alarms reach this
@@ -30,6 +64,10 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
             int mode = intent.getIntExtra("mode", AudioManager.RINGER_MODE_SILENT);
             long endMs = intent.getLongExtra("endMs", 0);
             JamaatSilentScheduler.applyStart(context, mode, endMs);
+            /* v2.9: the window is now silent — confirm on the spot
+               that its paired restore alarm is registered, so the
+               phone can never be left silent by a lost END alarm. */
+            JamaatSilentScheduler.ensureRestoreAlarm(context, endMs);
             // Jamaat reminder page (v2.3): jamaat windows only — never the
             // madrasa class window — and only when the start alarm was not
             // delivered long after the window ended (the same late-delivery
@@ -38,7 +76,8 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
             if ("jamaat".equals(intent.getStringExtra("kind"))
                     && (endMs <= 0
                         || System.currentTimeMillis() <= endMs + 60000)) {
-                JamaatReminder.show(context, intent.getStringExtra("label"));
+                JamaatReminder.show(context, intent.getStringExtra("label"),
+                        intent.getStringExtra("waqt"));
             }
         } else if (ACTION_END.equals(action)) {
             JamaatSilentScheduler.applyEnd(context);

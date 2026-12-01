@@ -22,7 +22,25 @@ public class JamaatReminder {
     public static final int NOTIFICATION_ID = 720001;
     private static final int REQUEST_CODE = 720001;
 
-    public static void show(Context ctx, String label) {
+    /**
+     * v2.9: maps a window's waqt name (as stored in the rules —
+     * ফজর / যোহর / জুমা / আসর / মাগরিব / এশা) to its spoken
+     * announcement asset. The five files live in assets/announce/
+     * and are interchangeable: replacing a file (same name) changes
+     * the announcement with no code change. Returns null when the
+     * waqt is unknown, in which case the page simply stays silent.
+     */
+    public static String announceAssetFor(String waqt) {
+        if (waqt == null) return null;
+        if (waqt.contains("ফজর")) return "announce/fajr.mp3";
+        if (waqt.contains("যোহর") || waqt.contains("জুমা")) return "announce/dhuhr.mp3";
+        if (waqt.contains("আসর")) return "announce/asr.mp3";
+        if (waqt.contains("মাগরিব")) return "announce/maghrib.mp3";
+        if (waqt.contains("এশা") || waqt.contains("ইশা")) return "announce/isha.mp3";
+        return null;
+    }
+
+    public static void show(Context ctx, String label, String waqt) {
         try {
             NotificationManager nm = (NotificationManager)
                     ctx.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -35,6 +53,7 @@ public class JamaatReminder {
             }
             Intent page = new Intent(ctx, JamaatReminderActivity.class);
             page.putExtra("label", label == null ? "" : label);
+            page.putExtra("waqt", waqt == null ? "" : waqt);
             page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                     | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent pi = PendingIntent.getActivity(ctx, REQUEST_CODE, page,

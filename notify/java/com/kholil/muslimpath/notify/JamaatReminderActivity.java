@@ -1,10 +1,14 @@
 package com.kholil.muslimpath.notify;
 
 import android.app.Activity;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
@@ -33,9 +37,96 @@ public class JamaatReminderActivity extends Activity {
     private static final int MUTED = Color.rgb(189, 180, 154);
     private static final int DARK_TEXT = Color.rgb(29, 26, 8);
 
+    /* v2.9: the spoken waqt announcement (assets/announce/*.mp3). */
+    private MediaPlayer announcePlayer;
+    private AudioManager audioManager;
+    private int savedAlarmVolume = -1;
+
     private int dp(float v) {
         return Math.round(TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()));
+    }
+
+    /**
+     * v2.9: plays this waqt's spoken announcement on the ALARM stream,
+     * which stays audible even though the ringer has just been put
+     * into silent/vibrate by the auto-silent window. If the alarm
+     * volume is set very low it is raised for the announcement and
+     * restored afterwards. Any failure is swallowed — the card itself
+     * must always appear exactly as before.
+     */
+    private void playAnnouncement(String waqt) {
+        try {
+            String asset = JamaatReminder.announceAssetFor(waqt);
+            if (asset == null) return;
+            audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
+            if (audioManager != null) {
+                int max = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM);
+                int cur = audioManager.getStreamVolume(AudioManager.STREAM_ALARM);
+                if (max > 0 && cur < Math.round(max * 0.3f)) {
+                    savedAlarmVolume = cur;
+                    audioManager.setStreamVolume(AudioManager.STREAM_ALARM,
+                            Math.round(max * 0.7f), 0);
+                }
+            }
+            AssetFileDescriptor afd = getAssets().openFd(asset);
+            MediaPlayer mp = new MediaPlayer();
+            announcePlayer = mp;
+            if (Build.VERSION.SDK_INT >= 21) {
+                mp.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build());
+            } else {
+                mp.setAudioStreamType(AudioManager.STREAM_ALARM);
+            }
+            mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(),
+                    afd.getLength());
+            afd.close();
+            mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override
+                public void onCompletion(MediaPlayer p) {
+                    stopAnnouncement();
+                }
+            });
+            mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+                @Override
+                public boolean onError(MediaPlayer p, int what, int extra) {
+                    stopAnnouncement();
+                    return true;
+                }
+            });
+            mp.prepare();
+            mp.start();
+        } catch (Exception ignored) {
+            stopAnnouncement();
+        }
+    }
+
+    /** Stops the announcement (ঠিক আছে tap, completion or page close). */
+    private void stopAnnouncement() {
+        try {
+            if (announcePlayer != null) {
+                if (announcePlayer.isPlaying()) announcePlayer.stop();
+                announcePlayer.release();
+                announcePlayer = null;
+            }
+        } catch (Exception ignored) {
+        }
+        if (audioManager != null && savedAlarmVolume >= 0) {
+            try {
+                audioManager.setStreamVolume(AudioManager.STREAM_ALARM,
+                        savedAlarmVolume, 0);
+            } catch (Exception ignored) {
+            }
+            savedAlarmVolume = -1;
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        stopAnnouncement();
+        super.onDestroy();
     }
 
     @Override
@@ -122,6 +213,8 @@ public class JamaatReminderActivity extends Activity {
         ok.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                /* v2.9: "ঠিক আছে" also stops the spoken announcement. */
+                stopAnnouncement();
                 JamaatReminder.dismiss(JamaatReminderActivity.this);
                 finish();
             }
@@ -133,6 +226,10 @@ public class JamaatReminderActivity extends Activity {
         card.addView(ok, okLp);
 
         setContentView(root);
+
+        /* v2.9: speak this waqt's announcement as the card appears. */
+        playAnnouncement(getIntent() == null ? null
+                : getIntent().getStringExtra("waqt"));
     }
 
     private LinearLayout.LayoutParams lp(int topMarginDp) {

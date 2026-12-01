@@ -162,6 +162,24 @@ public class JamaatSilentPlugin extends Plugin {
         call.resolve();
     }
 
+    /**
+     * v2.9 (Change 16): returns (and clears) a pending "open this view"
+     * request stashed by MainActivity from a notification launch intent —
+     * e.g. "amal" from the 21:30 Amal Tracker reminder.
+     */
+    @PluginMethod
+    public void consumePendingView(PluginCall call) {
+        android.content.SharedPreferences sp =
+                getContext().getSharedPreferences("mp_nav", android.content.Context.MODE_PRIVATE);
+        String v = sp.getString("pending_view", "");
+        if (v != null && !v.isEmpty()) {
+            sp.edit().remove("pending_view").apply();
+        }
+        JSObject ret = new JSObject();
+        ret.put("view", v == null ? "" : v);
+        call.resolve(ret);
+    }
+
     @PluginMethod
     public void checkDndAccess(PluginCall call) {
         JSObject ret = new JSObject();

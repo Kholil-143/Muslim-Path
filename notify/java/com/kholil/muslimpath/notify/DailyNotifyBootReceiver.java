@@ -14,6 +14,8 @@ public class DailyNotifyBootReceiver extends BroadcastReceiver {
                 || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             DailyNotifyScheduler.scheduleStored(context);
+            /* v2.9: also re-register the daily 21:30 Amal Tracker reminder. */
+            AmalReminderScheduler.ensure(context);
             /* v2.21: also restore the jamaat auto-silent schedule, and fix
                the ringer mode if the reboot happened mid-window.
                v2.5: after an app update (MY_PACKAGE_REPLACED) or a clock /
