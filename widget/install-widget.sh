@@ -187,17 +187,17 @@ fi
 # The Capacitor template defaults to versionCode 1 / versionName "1.0", which
 # is what Settings > App info showed for every release so far. Set the real
 # release version here (this script runs after `cap sync`, before the build).
-echo "Setting app version (versionName 3.4, versionCode 53)..."
+echo "Setting app version (versionName 3.5, versionCode 54)..."
 python3 - "$ROOT/android/app/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 53', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "3.4"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 54', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "3.5"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 53, versionName "3.4"')
+print('app/build.gradle: versionCode 54, versionName "3.5"')
 PYEOF
 
 # --- Firebase / Google Sign-In -------------------------------------------

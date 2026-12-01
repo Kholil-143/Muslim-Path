@@ -6,7 +6,10 @@
      panel on the left (vivid indigo → purple → magenta gradient)
      showing the next waqt's name and time large with its countdown;
      the five waqt times on the right as five differently coloured
-     pills; sunrise / sunset as two coloured chips along the bottom. -->
+     pills; sunrise / sunset as two coloured chips along the bottom.
+     v3.5: waqt pill texts +1sp (name 11, time 12) with pill vertical
+     padding trimmed 2dp->1dp so the compact fit is unchanged;
+     sunrise/sunset chip texts -1sp (11->10). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root_x"
     android:layout_width="match_parent"
@@ -132,9 +135,9 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingLeft="6dp"
-                android:paddingTop="2dp"
+                android:paddingTop="1dp"
                 android:paddingRight="6dp"
-                android:paddingBottom="2dp">
+                android:paddingBottom="1dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -142,7 +145,7 @@
                     android:layout_weight="1"
                     android:text="ফজর"
                     android:textColor="#FFFFFF"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -151,7 +154,7 @@
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:textColor="#FFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -163,9 +166,9 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingLeft="6dp"
-                android:paddingTop="2dp"
+                android:paddingTop="1dp"
                 android:paddingRight="6dp"
-                android:paddingBottom="2dp">
+                android:paddingBottom="1dp">
 
                 <TextView
                     android:id="@+id/tv_dhuhr_lbl_x"
@@ -174,7 +177,7 @@
                     android:layout_weight="1"
                     android:text="যোহর"
                     android:textColor="#FFFFFF"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -183,7 +186,7 @@
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:textColor="#FFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -195,9 +198,9 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingLeft="6dp"
-                android:paddingTop="2dp"
+                android:paddingTop="1dp"
                 android:paddingRight="6dp"
-                android:paddingBottom="2dp">
+                android:paddingBottom="1dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -205,7 +208,7 @@
                     android:layout_weight="1"
                     android:text="আসর"
                     android:textColor="#FFFFFF"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -214,7 +217,7 @@
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:textColor="#FFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -226,9 +229,9 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingLeft="6dp"
-                android:paddingTop="2dp"
+                android:paddingTop="1dp"
                 android:paddingRight="6dp"
-                android:paddingBottom="2dp">
+                android:paddingBottom="1dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -236,7 +239,7 @@
                     android:layout_weight="1"
                     android:text="মাগরিব"
                     android:textColor="#FFFFFF"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -245,7 +248,7 @@
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:textColor="#FFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -257,9 +260,9 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingLeft="6dp"
-                android:paddingTop="2dp"
+                android:paddingTop="1dp"
                 android:paddingRight="6dp"
-                android:paddingBottom="2dp">
+                android:paddingBottom="1dp">
 
                 <TextView
                     android:layout_width="0dp"
@@ -267,7 +270,7 @@
                     android:layout_weight="1"
                     android:text="এশা"
                     android:textColor="#FFFFFF"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -276,7 +279,7 @@
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:textColor="#FFFFFF"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
@@ -300,7 +303,7 @@
             android:paddingBottom="4dp"
             android:singleLine="true"
             android:textColor="#4E342E"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold" />
 
         <TextView
@@ -315,7 +318,7 @@
             android:paddingBottom="4dp"
             android:singleLine="true"
             android:textColor="#4E342E"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
