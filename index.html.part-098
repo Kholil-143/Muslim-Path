@@ -1,0 +1,397 @@
+ction currentRules(){
+    return { master: S.master, mode: S.mode, waqts: S.waqts, cls: S.cls };
+  }
+  function pushRules(){
+    var rules = currentRules();
+    var rsig = JSON.stringify(rules);
+    if (rsig === lastRulesSig) return;
+    lastRulesSig = rsig;
+    native('saveRules', { rules: rules }).catch(function(){ lastRulesSig = null; });
+  }
+  function syncSilent(force){
+    if (!window.Capacitor || !Capacitor.nativePromise) return;
+    pushRules();
+    if (!S.master){
+      if (lastSig !== 'off'){ lastSig = 'off'; native('cancelAll', {}).catch(function(){}); }
+      return;
+    }
+    var items = buildItems();
+    var sig = JSON.stringify(items);
+    if (!force && sig === lastSig) return;
+    lastSig = sig;
+    native('schedule', { items: items, rules: currentRules() }).then(function(r){
+      /* v2.7: positive sync confirmation — the plugin reports how many
+         windows it actually stored natively; the count is shown in the
+         diagnose line below, so a sync that never lands is visible. */
+      if (r && typeof r.scheduled === 'number') lastSyncCount = r.scheduled;
+      refreshDiag();
+    }, function(){ lastSig = null; });
+  }
+  function renderRows(){
+    var box = $('jsRows');
+    if (!box) return;
+    box.innerHTML = WAQTS.map(function(w){
+      var s = S.waqts[w];
+      return '<div class="tk-row"><span class="nm">' + wname(w) + '</span>' +
+        '<button class="tk' + (s.on ? ' done' : '') + '" data-js-tog="' + w + '">' + (s.on ? '✓ চালু' : 'বন্ধ') + '</button></div>' +
+        '<div style="display:flex; gap:10px; padding:2px 0 10px">' +
+        '<label style="flex:1; font-size:14px">জামাতের সময়<input type="time" data-js-time="' + w + '" value="' + s.time + '" style="width:100%; margin-top:4px" /></label>' +
+        '<label style="flex:1; font-size:14px">সাইলেন্ট থাকবে (মিনিট)<input type="number" min="5" max="180" step="5" data-js-dur="' + w + '" value="' + s.dur + '" style="width:100%; margin-top:4px" /></label></div>';
+    }).join('');
+  }
+  function renderClass(){
+    var box = $('jsClassBox');
+    if (!box) return;
+    var c = S.cls;
+    var dayNames = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+    var order = [6, 0, 1, 2, 3, 4, 5];
+    var chips = order.map(function(d){
+      return '<button class="tk' + (c.days[d] ? ' done' : '') + '" data-js-cday="' + d + '">' + dayNames[d] + '</button>';
+    }).join('');
+    box.innerHTML =
+      '<div class="tk-row" style="margin-top:6px"><span class="nm">মাদ্রাসার ক্লাসের সময়</span>' +
+      '<button class="tk' + (c.on ? ' done' : '') + '" data-js-ctog="1">' + (c.on ? '✓ চালু' : 'বন্ধ') + '</button></div>' +
+      '<div style="display:flex; gap:10px; padding:2px 0 8px">' +
+      '<label style="flex:1; font-size:14px">ক্লাস শুরু<input type="time" data-js-cstart="1" value="' + c.start + '" style="width:100%; margin-top:4px" /></label>' +
+      '<label style="flex:1; font-size:14px">ক্লাস শেষ<input type="time" data-js-cend="1" value="' + c.end + '" style="width:100%; margin-top:4px" /></label></div>' +
+      '<p class="sub" style="margin:0 0 6px">কোন কোন দিন ক্লাস হয়:</p>' +
+      '<div style="display:flex; gap:6px; flex-wrap:wrap; padding-bottom:8px">' + chips + '</div>' +
+      '<p class="sub" style="margin:0">ক্লাস চলাকালীন পুরো সময় ফোন সাইলেন্ট থাকবে, শেষ হলে আগের মোডে ফিরে আসবে।</p>';
+  }
+  function syncUi(){
+    var b = $('jsMasterBtn');
+    if (b){
+      b.textContent = 'অটো সাইলেন্ট: ' + (S.master ? 'অন' : 'অফ');
+      b.className = S.master ? 'btn gold' : 'btn ghost';
+    }
+    var m = $('jsMode');
+    if (m) m.value = S.mode;
+    renderRows();
+    renderClass();
+  }
+  function refreshDnd(){
+    var box = $('jsDndBox');
+    if (!box) return;
+    native('checkDndAccess', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsDndText');
+      if (t) t.textContent = g
+        ? '✅ Do Not Disturb অনুমতি দেওয়া আছে — অটো সাইলেন্ট ঠিকমতো কাজ করবে।'
+        : '⚠️ ফোন সাইলেন্ট করতে একবার Do Not Disturb অনুমতি দিতে হবে। অনুমতি না দিলে এই ফিচার কাজ করবে না।';
+      var btn = $('jsDndBtn');
+      if (btn) btn.style.display = g ? 'none' : '';
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var mb = $('jsMasterBtn');
+  if (mb) mb.addEventListener('click', function(){
+    S.master = !S.master;
+    save(); syncUi(); syncSilent(true);
+    toast('জামাতের অটো সাইলেন্ট ' + (S.master ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
+    if (S.master){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }
+  });
+  var dndBtn = $('jsDndBtn');
+  if (dndBtn) dndBtn.addEventListener('click', function(){
+    native('openDndSettings', {}).catch(function(){});
+    setTimeout(refreshDnd, 1500);
+  });
+  /* v2.3: exact-alarm access. Without it Android only lets the app set
+     inexact alarms, which the system may defer past a whole jamaat/class
+     window while the phone is idle — the auto-silent then never happens.
+     With this one-time permission the alarms fire at the exact minute. */
+  function refreshExact(){
+    var box = $('jsExactBox');
+    if (!box) return;
+    native('checkExactAlarm', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsExactText');
+      if (t) t.textContent = g
+        ? '✅ সঠিক সময়ের অ্যালার্মের অনুমতি দেওয়া আছে — সাইলেন্ট ঠিক সময়ে হবে।'
+        : '⚠️ ঠিক সময়ে সাইলেন্ট হতে একবার "সঠিক সময়ের অ্যালার্ম" অনুমতি দিতে হবে। এই অনুমতি না দিলে ফোনের সিস্টেম অ্যালার্ম দেরি করে দিতে পারে — তখন সাইলেন্ট নাও হতে পারে।';
+      var btn = $('jsExactBtn');
+      if (btn) btn.style.display = g ? 'none' : '';
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var exactBtn = $('jsExactBtn');
+  if (exactBtn) exactBtn.addEventListener('click', function(){
+    native('openExactAlarmSettings', {}).catch(function(){});
+    setTimeout(refreshExact, 1500);
+  });
+  /* v2.3: full-screen intent access. The jamaat reminder page opens
+     through a notification's full-screen intent; on Android 14+ the
+     user must grant it once, otherwise only the notification appears
+     (the auto-silent itself still works exactly the same). */
+  function refreshFsi(){
+    var box = $('jsFsiBox');
+    if (!box) return;
+    native('checkFullScreenIntent', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsFsiText');
+      if (t) t.textContent = g
+        ? '✅ পূর্ণ-স্ক্রিন রিমাইন্ডারের অনুমতি দেওয়া আছে — জামাতের ৫ মিনিট আগে রিমাইন্ডার পেজটি সামনে আসবে।'
+        : '⚠️ জামাতের ৫ মিনিট আগে পুরো স্ক্রিনে রিমাইন্ডার পেজ দেখাতে একবার "পূর্ণ-স্ক্রিন নোটিফিকেশন" অনুমতি দিতে হবে। অনুমতি না দিলে শুধু নোটিফিকেশন আসবে — সাইলেন্ট ঠিকমতোই হবে।';
+      var btn = $('jsFsiBtn');
+      if (btn) btn.style.display = g ? 'none' : '';
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var fsiBtn = $('jsFsiBtn');
+  if (fsiBtn) fsiBtn.addEventListener('click', function(){
+    native('openFullScreenIntentSettings', {}).catch(function(){});
+    setTimeout(refreshFsi, 1500);
+  });
+  /* v2.5: battery-optimisation exemption. If the system battery saver
+     is allowed to restrict this app, it can kill the alarm scheduler —
+     with this one-time exemption the auto-silent chain cannot be
+     switched off by the system. */
+  function refreshBatt(){
+    var box = $('jsBattBox');
+    if (!box) return;
+    native('checkBatteryOpt', {}).then(function(r){
+      var g = !!(r && r.granted);
+      var t = $('jsBattText');
+      if (t) t.textContent = g
+        ? '✅ ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দেওয়া আছে — সিস্টেম এই অ্যাপের অ্যালার্ম বন্ধ করতে পারবে না।'
+        : '⚠️ ফোনের ব্যাটারি অপ্টিমাইজেশন এই অ্যাপের অ্যালার্ম বন্ধ করে দিতে পারে। একবার ছাড় দিয়ে রাখলে অটো সাইলেন্ট নিজে থেকে কখনো বন্ধ হবে না।';
+      var btn = $('jsBattBtn');
+      if (btn) btn.style.display = g ? 'none' : '';
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var battBtn = $('jsBattBtn');
+  if (battBtn) battBtn.addEventListener('click', function(){
+    native('openBatteryOptSettings', {}).catch(function(){});
+    setTimeout(refreshBatt, 1500);
+  });
+  /* v2.7: native diagnostics line in the Settings card. The native
+     side records every alarm firing, every applied or skipped window
+     and every rebuild of the schedule; this renders that record, so
+     if auto-silent ever fails again the reason is on screen in
+     Bengali — never another silent no-op. */
+  var lastSyncCount = null;
+  var RESULT_BN = {
+    APPLIED: 'সফলভাবে সাইলেন্ট হয়েছে',
+    NO_DND: 'Do Not Disturb অনুমতি নেই',
+    LATE_DISCARDED: 'অ্যালার্ম দেরিতে পৌঁছেছিল, তাই সাইলেন্ট হয়নি',
+    EXCEPTION: 'কারিগরি ত্রুটি ঘটেছে',
+    NO_RULES: 'সেটিংস ফোনে সংরক্ষিত হয়নি',
+    ZERO_WINDOWS: 'কোনো উইন্ডো তৈরি হয়নি',
+    NO_WINDOWS: 'কোনো উইন্ডো তৈরি হয়নি',
+    PARSE_FAIL: 'সংরক্ষিত সেটিংস পড়া যায়নি',
+    RESTORED: 'আগের মোডে ফিরে এসেছে',
+    KEPT_BY_OVERLAP: 'অন্য উইন্ডো চলায় সাইলেন্ট রাখা হয়েছে'
+  };
+  function fmtMs(ms){
+    if (!ms) return '';
+    var d = new Date(ms);
+    return bnD(d.getDate()) + '/' + bnD(d.getMonth() + 1) + ', ' + dayPart(d) + ' ' + bnTime(d);
+  }
+  function refreshDiag(){
+    var box = $('jsDiagBox');
+    if (!box) return;
+    native('diagnose', {}).then(function(r){
+      var t = $('jsDiagText');
+      if (!t || !r) return;
+      var lines = [];
+      var nw = (typeof r.storedWindows === 'number') ? r.storedWindows : 0;
+      var line1 = 'সংরক্ষিত উইন্ডো: ' + bnD(nw) + 'টি';
+      if (lastSyncCount !== null) line1 += ' · সর্বশেষ সিঙ্ক: ' + bnD(lastSyncCount) + 'টি';
+      lines.push(line1);
+      if (r.lastRegenAt){
+        var rl = 'সর্বশেষ হিসাব: ' + fmtMs(r.lastRegenAt);
+        if (typeof r.lastRegenWindows === 'number' && r.lastRegenWindows >= 0) rl += ' — ' + bnD(r.lastRegenWindows) + 'টি উইন্ডো তৈরি হয়েছে';
+        lines.push(rl);
+      }
+      if (r.nextStartMs) lines.push('পরের উইন্ডো: ' + fmtMs(r.nextStartMs));
+      if (r.lastStartAt){
+        lines.push('সর্বশেষ সাইলেন্ট: ' + fmtMs(r.lastStartAt) + ' — ' + (RESULT_BN[r.lastStartResult] || r.lastStartResult || ''));
+      } else {
+        lines.push('সর্বশেষ সাইলেন্ট: এখনো হয়নি');
+      }
+      if (r.lastEndAt){
+        lines.push('সর্বশেষ মোড ফেরত: ' + fmtMs(r.lastEndAt) + ' — ' + (RESULT_BN[r.lastEndResult] || r.lastEndResult || ''));
+      }
+      if (r.lastSkipReason){
+        lines.push('শেষ ব্যর্থতা: ' + (RESULT_BN[r.lastSkipReason] || r.lastSkipReason) + (r.lastSkipAt ? ' (' + fmtMs(r.lastSkipAt) + ')' : ''));
+      }
+      if (r.lastRecoveryAt){
+        lines.push('পুনরুদ্ধার: ব্যাকআপ সেটিংস থেকে (' + fmtMs(r.lastRecoveryAt) + ')');
+      }
+      if (r.lastFiringAt){
+        lines.push('সর্বশেষ অ্যালার্ম পৌঁছেছে: ' + fmtMs(r.lastFiringAt));
+      }
+      if (r.rulesPresent === false){
+        lines.push('⚠️ সেটিংস এখনো ফোনে সংরক্ষিত হয়নি');
+      }
+      t.innerHTML = lines.join('<br>');
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  var modeSel = $('jsMode');
+  if (modeSel) modeSel.addEventListener('change', function(){
+    S.mode = modeSel.value === 'vibrate' ? 'vibrate' : 'silent';
+    save(); syncSilent(true);
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-js-tog]');
+    if (b){
+      var w = b.getAttribute('data-js-tog');
+      S.waqts[w].on = !S.waqts[w].on;
+      save(); renderRows(); syncSilent(true);
+      toast(wname(w) + 'র অটো সাইলেন্ট ' + (S.waqts[w].on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
+      return;
+    }
+    if (e.target.closest('[data-js-ctog]')){
+      S.cls.on = !S.cls.on;
+      save(); renderClass(); syncSilent(true);
+      toast('মাদ্রাসার ক্লাসের অটো সাইলেন্ট ' + (S.cls.on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
+      return;
+    }
+    var cd = e.target.closest('[data-js-cday]');
+    if (cd){
+      var d = +cd.getAttribute('data-js-cday');
+      S.cls.days[d] = !S.cls.days[d];
+      save(); renderClass(); syncSilent(true);
+      return;
+    }
+    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }, 400);
+  });
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var w = t.getAttribute('data-js-time');
+    if (w){
+      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.waqts[w].time = t.value; save(); syncSilent(true); }
+      return;
+    }
+    w = t.getAttribute('data-js-dur');
+    if (w){
+      var d = parseInt(t.value, 10);
+      if (d >= 5 && d <= 180){ S.waqts[w].dur = d; save(); syncSilent(true); }
+      else t.value = S.waqts[w].dur;
+      return;
+    }
+    if (t.getAttribute('data-js-cstart')){
+      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.start = t.value; save(); syncSilent(true); }
+      return;
+    }
+    if (t.getAttribute('data-js-cend')){
+      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.end = t.value; save(); syncSilent(true); }
+    }
+  });
+  document.addEventListener('visibilitychange', function(){
+    /* v2.5: forced re-sync on every return to the app. If a permission
+       (exact alarm / DND) was granted in the system settings meanwhile,
+       the alarms are re-registered under the new grant right away —
+       previously an unchanged signature skipped this and the alarms
+       stayed inexact until some value happened to change. */
+    if (!document.hidden){ syncSilent(true); refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }
+  });
+  syncUi();
+  refreshDnd();
+  refreshExact();
+  refreshFsi();
+  refreshBatt();
+  refreshDiag();
+  syncSilent(true);
+  setInterval(function(){ syncSilent(false); }, 15 * 60000);
+})();
+</script>
+
+<div id="updModal" style="display:none; position:fixed; inset:0; z-index:1200; background:rgba(6,10,8,.62); align-items:center; justify-content:center; padding:20px">
+  <div style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:18px; max-width:420px; width:100%; padding:22px 20px 16px; box-shadow:0 18px 50px rgba(0,0,0,.45)">
+    <h3 style="margin:0 0 8px; font-size:20px">নতুন আপডেট এসেছে</h3>
+    <p id="updMsg" style="margin:0 0 6px; font-size:15.5px; line-height:1.55"></p>
+    <p id="updProg" style="margin:0; font-size:14px; min-height:20px"></p>
+    <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px">
+      <button id="updLater" style="background:transparent; border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Later</button>
+      <button id="updDl" style="background:#ffffff; border:1.5px solid var(--ink); color:#14231b; border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Download Now</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var CURRENT = '3.1';
+  var APK_URL = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
+  var shown = false, timer = null;
+  function $(id){ return document.getElementById(id); }
+  function parseV(t){ return String(t || '').replace(/^v/i, '').split('.').map(function(x){ return parseInt(x, 10) || 0; }); }
+  function isNewer(a, b){ var x = parseV(a), y = parseV(b); for (var i = 0; i < Math.max(x.length, y.length); i++){ var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } }
+  function hide(){ var m = $('updModal'); if (m) m.style.display = 'none'; stopPoll(); }
+  function show(tag){
+    if (shown) return; shown = true;
+    var m = $('updModal'); if (!m) return;
+    $('updMsg').textContent = 'Muslim Path-এর নতুন সংস্করণ ' + tag + ' এসেছে। নতুন সুবিধা ও উন্নতি পেতে এখনই আপডেট করুন।';
+    m.style.display = 'flex';
+    $('updLater').onclick = hide;
+    $('updDl').onclick = startDownload;
+  }
+  function startDownload(){
+    var btn = $('updDl'), prog = $('updProg');
+    btn.disabled = true; btn.textContent = 'Downloading\u2026';
+    prog.textContent = 'ডাউনলোড শুরু হচ্ছে\u2026';
+    function fallback(){
+      try { window.open(APK_URL, '_system'); } catch(e){}
+      btn.disabled = false; btn.textContent = 'Download Now'; prog.textContent = '';
+    }
+    var p;
+    try { p = Capacitor.nativePromise('AppUpdate', 'downloadUpdate', {}); }
+    catch(e){ fallback(); return; }
+    Promise.resolve(p).then(function(){
+      timer = setInterval(function(){
+        Capacitor.nativePromise('AppUpdate', 'downloadStatus', {}).then(function(s){
+          if (!s) return;
+          if (s.state === 'downloading'){
+            var pct = s.total > 0 ? Math.floor(s.bytes * 100 / s.total) : 0;
+            prog.textContent = 'ডাউনলোড হচ্ছে\u2026 ' + pct + '%';
+          } else if (s.state === 'successful'){
+            stopPoll();
+            prog.textContent = 'ডাউনলোড সম্পূর্ণ হয়েছে।';
+            btn.disabled = false; btn.textContent = 'Install Now';
+            btn.onclick = function(){
+              Capacitor.nativePromise('AppUpdate', 'installUpdate', {}).then(function(r){
+                if (r && r.needsPermission) prog.textContent = 'ইনস্টলের অনুমতি দিন, তারপর আবার Install Now চাপুন।';
+              }).catch(function(){});
+            };
+          } else if (s.state === 'failed'){
+            stopPoll();
+            prog.textContent = 'ডাউনলোড ব্যর্থ হয়েছে। আবার চেষ্টা করুন।';
+            btn.disabled = false; btn.textContent = 'Download Now';
+          }
+        }).catch(function(){});
+      }, 1200);
+    }).catch(function(){ fallback(); });
+  }
+  function check(){
+    try {
+      if (!window.fetch) return;
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var to = ctl ? setTimeout(function(){ try { ctl.abort(); } catch(e){} }, 10000) : null;
+      fetch('https://api.github.com/repos/Kholil-143/Muslim-Path/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ if (to) clearTimeout(to); if (!r.ok) throw new Error('bad'); return r.json(); })
+        .then(function(j){ var tag = j && j.tag_name; if (tag && isNewer(tag, CURRENT)) show(tag); })
+        .catch(function(){});
+    } catch(e){}
+  }
+  if (document.readyState === 'complete') setTimeout(check, 2500);
+  else window.addEventListener('load', function(){ setTimeout(check, 2500); });
+})();
+</script>
+
+<script>
+/* v2.9: notification tap-through (e.g. the 21:30 Amal Tracker reminder) */
+(function(){
+  function go(){
+    try {
+      Capacitor.nativePromise('JamaatSilent', 'consumePendingView', {}).then(function(r){
+        if (r && r.view === 'amal'){
+          if (typeof showView === 'function') showView('amal');
+          else { var t = document.querySelector('[data-goto="amal"]'); if (t) t.click(); }
+        }
+      }).catch(function(){});
+    } catch(e){}
+  }
+  window.__mpOpenView = go;
+  if (document.readyState === 'complete') setTimeout(go, 1200);
+  else window.addEventListener('load', function(){ setTimeout(go, 1200); });
+})();
+</script>
+</body>
+</html>
