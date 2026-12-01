@@ -119,6 +119,45 @@ public class JamaatSilentPlugin extends Plugin {
     }
 
     /**
+     * v3.2 (FIX 13): the Settings card's one-minute self-test. Schedules
+     * a real silent window (start in 60 s, restore 60 s later) through
+     * the identical alarm path as a jamaat window, so Khalilur can
+     * prove the whole chain on the spot; the outcome lands in the
+     * diagnose data (test stamps + the usual firing/start/end records).
+     */
+    @PluginMethod
+    public void scheduleTest(PluginCall call) {
+        org.json.JSONObject r =
+                JamaatSilentScheduler.scheduleTestWindow(getContext());
+        JSObject ret = new JSObject();
+        try {
+            ret.put("startMs", r.optLong("startMs", 0));
+            ret.put("endMs", r.optLong("endMs", 0));
+        } catch (Exception ignored) {
+        }
+        call.resolve(ret);
+    }
+
+    /**
+     * v3.2 (FIX 13): opens this app's system details page — the place
+     * where the OEM controls that have no Android API live (Samsung /
+     * Vivo / Xiaomi battery mode, Autostart, "never sleeping apps").
+     * The Settings card's guidance block points here.
+     */
+    @PluginMethod
+    public void openAppDetails(PluginCall call) {
+        try {
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + getContext().getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("settings unavailable");
+        }
+    }
+
+    /**
      * v2.7: one-call diagnostics for the auto-silent Settings card —
      * the permission states plus everything the native side recorded
      * about itself (stored windows, next window, last alarm firing,

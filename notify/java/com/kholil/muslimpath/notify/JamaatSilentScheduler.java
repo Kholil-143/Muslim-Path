@@ -87,6 +87,27 @@ public class JamaatSilentScheduler {
     public static final String RESULT_PARSE_FAIL = "PARSE_FAIL";
     public static final String RESULT_RESTORED = "RESTORED";
     public static final String RESULT_KEPT_OVERLAP = "KEPT_BY_OVERLAP";
+    /* v3.2 (FIX 13): the restore was skipped because the user changed
+       the ringer mode by hand during the window. Until now this path
+       recorded nothing, so the diagnose line kept showing an older,
+       misleading end result. */
+    public static final String RESULT_SKIPPED_MANUAL = "SKIPPED_MANUAL";
+
+    /* v3.2 (FIX 13): one-minute self-test window stamps. The Settings
+       card's test button schedules a REAL window through the identical
+       alarm-clock path (dedicated request codes below, kind="test"),
+       so the whole chain — alarm delivery, receiver, ringer change,
+       restore — can be proven in two minutes instead of waiting for
+       the next jamaat. These stamps let diagnose() report whether
+       the test alarm actually arrived and what the start did. The
+       codes sit far outside the window-code range (CODE_BASE +
+       id * 2 with day-derived ids) and can never collide with a
+       real window's PendingIntent. */
+    private static final String KEY_TEST_SCHEDULED_AT = "test_scheduled_at";
+    private static final String KEY_TEST_START_MS = "test_start_ms";
+    private static final String KEY_TEST_END_MS = "test_end_ms";
+    private static final int TEST_START_CODE = 880001;
+    private static final int TEST_END_CODE = 880002;
 
     private static SharedPreferences prefs(Context ctx) {
         return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -231,6 +252,9 @@ public class JamaatSilentScheduler {
             d.put("lastRegenWindows", sp.getInt(KEY_LAST_REGEN_WINDOWS, -1));
             d.put("lastRecoveryAt", sp.getLong(KEY_LAST_RECOVERY_AT, 0));
             d.put("lastRecoverySource", sp.getString(KEY_LAST_RECOVERY_SOURCE, ""));
+            d.put("testScheduledAt", sp.getLong(KEY_TEST_SCHEDULED_AT, 0));
+            d.put("testStartMs", sp.getLong(KEY_TEST_START_MS, 0));
+            d.put("testEndMs", sp.getLong(KEY_TEST_END_MS, 0));
             long nextStart = 0, nextEnd = 0;
             String json = sp.getString(KEY_ITEMS, null);
             if (json != null) {
@@ -667,6 +691,55 @@ public class JamaatSilentScheduler {
     }
 
     /**
+     * v3.2 (FIX 13): schedules the one-minute self-test window —
+     * START one minute from now, END one minute after that — through
+     * the very same setAlarm() path real windows use (alarm-clock
+     * delivery included), in the user's chosen ringer mode. The test
+     * window is NOT added to the stored items: its END alarm is
+     * registered directly here, and the receiver's reminder-page
+     * branch ignores it because its kind is "test", not "jamaat".
+     * Every firing stamps the usual diagnostics (recordFiring /
+     * recordStart / recordEnd), so the Settings diagnose line can
+     * afterwards state exactly how far the chain got.
+     */
+    public static JSONObject scheduleTestWindow(Context ctx) {
+        JSONObject out = new JSONObject();
+        try {
+            int mode = AudioManager.RINGER_MODE_SILENT;
+            String rulesJson = prefs(ctx).getString(KEY_RULES, null);
+            if (rulesJson != null) {
+                try {
+                    if ("vibrate".equals(
+                            new JSONObject(rulesJson).optString("mode"))) {
+                        mode = AudioManager.RINGER_MODE_VIBRATE;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+            long start = System.currentTimeMillis() + 60000L;
+            long end = start + 60000L;
+            prefs(ctx).edit()
+                    .putLong(KEY_TEST_SCHEDULED_AT, System.currentTimeMillis())
+                    .putLong(KEY_TEST_START_MS, start)
+                    .putLong(KEY_TEST_END_MS, end)
+                    .apply();
+            AlarmManager am = (AlarmManager)
+                    ctx.getSystemService(Context.ALARM_SERVICE);
+            if (am != null) {
+                setAlarm(ctx, am, TEST_END_CODE, end,
+                        JamaatSilentReceiver.ACTION_END, mode, end);
+                setAlarm(ctx, am, TEST_START_CODE, start,
+                        JamaatSilentReceiver.ACTION_START, mode, end,
+                        "test", "", "", 0);
+            }
+            out.put("startMs", start);
+            out.put("endMs", end);
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    /**
      * v2.9: called by the receiver when a window's START alarm fires —
      * re-registers that same window's restore (END) alarm on the spot,
      * so the restore is guaranteed to be in place for the whole silent
@@ -880,13 +953,23 @@ public class JamaatSilentScheduler {
             return;
         }
         AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-        if (am == null) return;
+        if (am == null) {
+            /* v3.2: was an unrecorded return — the end outcome is now
+               always on the record. */
+            recordEnd(ctx, RESULT_EXCEPTION);
+            return;
+        }
         try {
             // Only restore if the phone is still in the mode we set — if the
             // user changed it by hand meanwhile, leave their choice alone.
             if (am.getRingerMode() == set) {
                 am.setRingerMode(saved);
                 recordEnd(ctx, RESULT_RESTORED);
+            } else {
+                /* v3.2 (FIX 13): this branch used to record NOTHING,
+                   leaving the diagnose line showing a stale earlier
+                   result — now the manual change is the named reason. */
+                recordEnd(ctx, RESULT_SKIPPED_MANUAL);
             }
         } catch (Exception ignored) {
             // v2.7: was SecurityException-only; the restore outcome is

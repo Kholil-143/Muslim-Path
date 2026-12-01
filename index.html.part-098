@@ -1,4 +1,44 @@
-data-gs]'); if (!g) return;
+er').classList.remove('hidden');
+  $('alarmStop').disabled = false;
+  playAlarmSound(key);
+  if (navigator.vibrate) navigator.vibrate([220, 110, 220]);
+}
+setInterval(function(){
+  var now = nowFrame();
+  var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  var targets = { fajr: t.fajr, dhuhr: t.dhuhr, asr: t.asr, maghrib: t.maghrib, isha: t.isha, sehri: t.fajr - 10/60, iftar: t.maghrib };
+  for (var k in targets){
+    var a = ALARMS[k]; if (!a || !a.on) continue;
+    var target = new Date(timeToDate(now, targets[k]).getTime() - (a.before || 0) * 60000);
+    var id = target.getFullYear() + '-' + target.getMonth() + '-' + target.getDate() + ':' + k + ':' + (a.before || 0);
+    if (alarmFired[id]) continue;
+    var diff = target - now;
+    if (diff <= 0 && diff > -90000){ alarmFired[id] = true; fireAlarm(k, a.before || 0); }
+  }
+}, 1000);
+
+/* ================= Global search ================= */
+function gsNorm(s){ return String(s).replace(/রাহ/g, 'রহ').replace(/ী/g, 'ি').replace(/ূ/g, 'ু').replace(/[‌‍]/g, ''); }
+function gsResults(q){
+  q = gsNorm((q || '').trim());
+  var box = $('globalResults');
+  if (q.length < 2){ box.innerHTML = ''; return; }
+  var out = [];
+  SURA_BN.forEach(function(n, i){ if (gsNorm(n).indexOf(q) > -1 || String(i + 1) === q || bn(i + 1) === q) out.push({ t:'সূরা', l:'সূরা ' + n + ' (নম্বর ' + bn(i + 1) + ')', a:'surah', i:i }); });
+  HADITHS.forEach(function(h, i){ if (gsNorm(h.t + h.bn + h.c).indexOf(q) > -1) out.push({ t:'হাদিস', l:h.t, a:'hadith', i:i }); });
+  DUAS.forEach(function(d, i){ if (gsNorm(d.t + d.bn).indexOf(q) > -1) out.push({ t:'দোয়া', l:d.t, a:'dua', i:i }); });
+  NAMES99.forEach(function(n, i){ if (gsNorm(n[1] + n[2] + n[0]).indexOf(q) > -1) out.push({ t:'আসমাউল হুসনা', l:n[1] + ' — ' + n[2], a:'names', i:i }); });
+  BOY_NAMES.forEach(function(n, i){ if (gsNorm(n[0] + n[1]).indexOf(q) > -1) out.push({ t:'ছেলেদের নাম', l:n[0] + ' — ' + n[1], a:'boy', i:i }); });
+  GIRL_NAMES.forEach(function(n, i){ if (gsNorm(n[0] + n[1]).indexOf(q) > -1) out.push({ t:'মেয়েদের নাম', l:n[0] + ' — ' + n[1], a:'girl', i:i }); });
+  if (!out.length){ box.innerHTML = '<p class="sub" style="margin:10px 0 0">কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজুন।</p>'; return; }
+  box.innerHTML = '<div style="display:flex; flex-direction:column; gap:6px; margin-top:10px">' + out.slice(0, 16).map(function(r){
+    return '<button class="bmk" data-gs="' + r.a + ':' + r.i + '"><span class="cat" style="margin:0">' + r.t + '</span><span>' + esc(r.l) + '</span></button>';
+  }).join('') + (out.length > 16 ? '<p class="sub" style="margin:2px 0 0">আরও ' + bn(out.length - 16) + 'টি ফলাফল আছে — খোঁজ আরও নির্দিষ্ট করুন।</p>' : '') + '</div>';
+}
+$('globalSearch').addEventListener('input', function(){ gsResults(this.value); });
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-gs]'); if (!g) return;
   var p = g.getAttribute('data-gs').split(':'); var act = p[0], idx = +p[1];
   if (act === 'surah'){ showView('quran'); openReader('surah', idx); }
   else if (act === 'hadith'){ showView('hadith'); $('hadithSearch').value = HADITHS[idx].t; renderHadiths(HADITHS[idx].t); }
@@ -481,7 +521,8 @@ $('refreshBtn').addEventListener('click', function(){
     NO_WINDOWS: 'কোনো উইন্ডো তৈরি হয়নি',
     PARSE_FAIL: 'সংরক্ষিত সেটিংস পড়া যায়নি',
     RESTORED: 'আগের মোডে ফিরে এসেছে',
-    KEPT_BY_OVERLAP: 'অন্য উইন্ডো চলায় সাইলেন্ট রাখা হয়েছে'
+    KEPT_BY_OVERLAP: 'অন্য উইন্ডো চলায় সাইলেন্ট রাখা হয়েছে',
+    SKIPPED_MANUAL: 'আপনি নিজে মোড বদলে দিয়েছিলেন — তাই আগের মোড ফেরত আনা হয়নি'
   };
   function fmtMs(ms){
     if (!ms) return '';
@@ -499,6 +540,19 @@ $('refreshBtn').addEventListener('click', function(){
       var line1 = 'সংরক্ষিত উইন্ডো: ' + bnD(nw) + 'টি';
       if (lastSyncCount !== null) line1 += ' · সর্বশেষ সিঙ্ক: ' + bnD(lastSyncCount) + 'টি';
       lines.push(line1);
+      /* v3.2 (FIX 13): self-test verdict. The one-minute test window
+         goes through the same alarm path as a real window; whether
+         its alarm arrived is provable from the firing stamp, and the
+         সর্বশেষ সাইলেন্ট line below names what the start then did. */
+      if (r.testStartMs){
+        if (r.lastFiringAt && r.testScheduledAt && r.lastFiringAt >= r.testScheduledAt){
+          lines.push('পরীক্ষা: অ্যালার্ম ঠিক সময়ে পৌঁছেছে ✅ (' + fmtMs(r.testStartMs) + ')');
+        } else if (Date.now() > r.testStartMs + 30000){
+          lines.push('⚠️ পরীক্ষা: অ্যালার্ম পৌঁছায়নি — ফোনের ব্যাটারি/অটোস্টার্ট সেটিংসে অ্যাপটি বন্ধ হয়ে থাকতে পারে');
+        } else {
+          lines.push('পরীক্ষা চলছে: ' + fmtMs(r.testStartMs) + '-এ সাইলেন্ট হওয়ার কথা');
+        }
+      }
       if (r.lastRegenAt){
         var rl = 'সর্বশেষ হিসাব: ' + fmtMs(r.lastRegenAt);
         if (typeof r.lastRegenWindows === 'number' && r.lastRegenWindows >= 0) rl += ' — ' + bnD(r.lastRegenWindows) + 'টি উইন্ডো তৈরি হয়েছে';
@@ -525,96 +579,5 @@ $('refreshBtn').addEventListener('click', function(){
       if (r.rulesPresent === false){
         lines.push('⚠️ সেটিংস এখনো ফোনে সংরক্ষিত হয়নি');
       }
-      t.innerHTML = lines.join('<br>');
-    }).catch(function(){ box.style.display = 'none'; });
-  }
-  var modeSel = $('jsMode');
-  if (modeSel) modeSel.addEventListener('change', function(){
-    S.mode = modeSel.value === 'vibrate' ? 'vibrate' : 'silent';
-    save(); syncSilent(true);
-  });
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-js-tog]');
-    if (b){
-      var w = b.getAttribute('data-js-tog');
-      S.waqts[w].on = !S.waqts[w].on;
-      save(); renderRows(); syncSilent(true);
-      toast(wname(w) + 'র অটো সাইলেন্ট ' + (S.waqts[w].on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-      return;
-    }
-    if (e.target.closest('[data-js-ctog]')){
-      S.cls.on = !S.cls.on;
-      save(); renderClass(); syncSilent(true);
-      toast('মাদ্রাসার ক্লাসের অটো সাইলেন্ট ' + (S.cls.on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
-      return;
-    }
-    var cd = e.target.closest('[data-js-cday]');
-    if (cd){
-      var d = +cd.getAttribute('data-js-cday');
-      S.cls.days[d] = !S.cls.days[d];
-      save(); renderClass(); syncSilent(true);
-      return;
-    }
-    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }, 400);
-  });
-  document.addEventListener('change', function(e){
-    var t = e.target;
-    if (!t || !t.getAttribute) return;
-    var w = t.getAttribute('data-js-time');
-    if (w){
-      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.waqts[w].time = t.value; save(); syncSilent(true); }
-      return;
-    }
-    w = t.getAttribute('data-js-dur');
-    if (w){
-      var d = parseInt(t.value, 10);
-      if (d >= 5 && d <= 180){ S.waqts[w].dur = d; save(); syncSilent(true); }
-      else t.value = S.waqts[w].dur;
-      return;
-    }
-    if (t.getAttribute('data-js-cstart')){
-      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.start = t.value; save(); syncSilent(true); }
-      return;
-    }
-    if (t.getAttribute('data-js-cend')){
-      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.end = t.value; save(); syncSilent(true); }
-    }
-  });
-  document.addEventListener('visibilitychange', function(){
-    /* v2.5: forced re-sync on every return to the app. If a permission
-       (exact alarm / DND) was granted in the system settings meanwhile,
-       the alarms are re-registered under the new grant right away —
-       previously an unchanged signature skipped this and the alarms
-       stayed inexact until some value happened to change. */
-    if (!document.hidden){ syncSilent(true); refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }
-  });
-  syncUi();
-  refreshDnd();
-  refreshExact();
-  refreshFsi();
-  refreshBatt();
-  refreshDiag();
-  syncSilent(true);
-  setInterval(function(){ syncSilent(false); }, 15 * 60000);
-})();
-</script>
-
-<div id="updModal" style="display:none; position:fixed; inset:0; z-index:1200; background:rgba(6,10,8,.62); align-items:center; justify-content:center; padding:20px">
-  <div style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:18px; max-width:420px; width:100%; padding:22px 20px 16px; box-shadow:0 18px 50px rgba(0,0,0,.45)">
-    <h3 style="margin:0 0 8px; font-size:20px">নতুন আপডেট এসেছে</h3>
-    <p id="updMsg" style="margin:0 0 6px; font-size:15.5px; line-height:1.55"></p>
-    <p id="updProg" style="margin:0; font-size:14px; min-height:20px"></p>
-    <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px">
-      <button id="updLater" style="background:transparent; border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Later</button>
-      <button id="updDl" style="background:#ffffff; border:1.5px solid var(--ink); color:#14231b; border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Download Now</button>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var CURRENT = '3.2';
-  var APK_URL = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
-  var shown = false, timer = null;
-  function $(id){ return document.getElementById(id); }
-  function parseV(t){ return String(t || '').replace(/^v/i, '').split('.').map(function(x){ return parseInt(x, 10) || 0; }); }
-  fun
+      refreshWarn(r);
+      t.innerHTML = lines.join('

@@ -1,4 +1,160 @@
-ction isNewer(a, b){ var x = parseV(a), y = parseV(b); for (var i = 0; i < Math.max(x.length, y.length); i++){ var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; }
+<br>');
+    }).catch(function(){ box.style.display = 'none'; });
+  }
+  /* v3.2 (FIX 13): one unmissable warning block at the top of the
+     auto-silent card. The individual permission boxes below carry
+     the detailed explanations but are easy to overlook; this block
+     aggregates everything missing from the same diagnose data —
+     DND access, exact-alarm permission, battery exemption, and
+     "master on but no window stored" — each with its own button
+     straight to the right system page. Hidden when all is well. */
+  function refreshWarn(r){
+    var box = $('jsWarnBox');
+    if (!box || !r) return;
+    var missing = [];
+    var showDnd = r.dndGranted === false;
+    var showExact = r.exactGranted === false;
+    var showBatt = r.batteryExempt === false;
+    var showSync = S.master && (typeof r.storedWindows === 'number') && r.storedWindows === 0;
+    if (showDnd) missing.push('Do Not Disturb অনুমতি');
+    if (showExact) missing.push('সঠিক সময়ের অ্যালার্মের অনুমতি');
+    if (showBatt) missing.push('ব্যাটারি ছাড়');
+    if (showSync) missing.push('সংরক্ষিত সময়সূচি (কোনো উইন্ডো নেই)');
+    var bd = $('jsWarnDndBtn'); if (bd) bd.style.display = showDnd ? '' : 'none';
+    var be = $('jsWarnExactBtn'); if (be) be.style.display = showExact ? '' : 'none';
+    var bb = $('jsWarnBattBtn'); if (bb) bb.style.display = showBatt ? '' : 'none';
+    var bs = $('jsWarnSyncBtn'); if (bs) bs.style.display = showSync ? '' : 'none';
+    if (!missing.length){ box.style.display = 'none'; return; }
+    var wt = $('jsWarnText');
+    if (wt) wt.textContent = '⚠️ অটো সাইলেন্ট কাজ করতে পারছে না — বাকি আছে: ' + missing.join(', ') + '। নিচের বাটন থেকে দিয়ে দিন।';
+    box.style.display = '';
+  }
+  var warnDnd = $('jsWarnDndBtn');
+  if (warnDnd) warnDnd.addEventListener('click', function(){
+    native('openDndSettings', {}).catch(function(){});
+    setTimeout(function(){ refreshDnd(); refreshDiag(); }, 1500);
+  });
+  var warnExact = $('jsWarnExactBtn');
+  if (warnExact) warnExact.addEventListener('click', function(){
+    native('openExactAlarmSettings', {}).catch(function(){});
+    setTimeout(function(){ refreshExact(); refreshDiag(); }, 1500);
+  });
+  var warnBatt = $('jsWarnBattBtn');
+  if (warnBatt) warnBatt.addEventListener('click', function(){
+    native('openBatteryOptSettings', {}).catch(function(){});
+    setTimeout(function(){ refreshBatt(); refreshDiag(); }, 1500);
+  });
+  var warnSync = $('jsWarnSyncBtn');
+  if (warnSync) warnSync.addEventListener('click', function(){
+    lastSig = null; syncSilent(true); setTimeout(refreshDiag, 1200);
+  });
+  /* v3.2 (FIX 13): one-minute self-test wiring — the verdict lands
+     in the diagnose lines above (alarm arrived? start applied?). */
+  var testBtn = $('jsTestBtn');
+  if (testBtn) testBtn.addEventListener('click', function(){
+    var tt = $('jsTestText');
+    native('scheduleTest', {}).then(function(){
+      if (tt) tt.textContent = 'পরীক্ষা শুরু হয়েছে — ১ মিনিট পর ফোন সাইলেন্ট/ভাইব্রেশন হবে, তার ১ মিনিট পর আগের মোডে ফিরে আসবে।';
+      toast('পরীক্ষা শুরু: ১ মিনিট পর সাইলেন্ট হবে');
+      setTimeout(refreshDiag, 5000);
+      setTimeout(refreshDiag, 70000);
+      setTimeout(refreshDiag, 135000);
+    }).catch(function(){ if (tt) tt.textContent = 'পরীক্ষা শুরু করা যায়নি — আবার চেষ্টা করুন।'; });
+  });
+  var appDetBtn = $('jsAppDetailsBtn');
+  if (appDetBtn) appDetBtn.addEventListener('click', function(){
+    native('openAppDetails', {}).catch(function(){});
+  });
+  var modeSel = $('jsMode');
+  if (modeSel) modeSel.addEventListener('change', function(){
+    S.mode = modeSel.value === 'vibrate' ? 'vibrate' : 'silent';
+    save(); syncSilent(true);
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-js-tog]');
+    if (b){
+      var w = b.getAttribute('data-js-tog');
+      S.waqts[w].on = !S.waqts[w].on;
+      save(); renderRows(); syncSilent(true);
+      toast(wname(w) + 'র অটো সাইলেন্ট ' + (S.waqts[w].on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
+      return;
+    }
+    if (e.target.closest('[data-js-ctog]')){
+      S.cls.on = !S.cls.on;
+      save(); renderClass(); syncSilent(true);
+      toast('মাদ্রাসার ক্লাসের অটো সাইলেন্ট ' + (S.cls.on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
+      return;
+    }
+    var cd = e.target.closest('[data-js-cday]');
+    if (cd){
+      var d = +cd.getAttribute('data-js-cday');
+      S.cls.days[d] = !S.cls.days[d];
+      save(); renderClass(); syncSilent(true);
+      return;
+    }
+    if (e.target.closest('[data-sub="settings"]')) setTimeout(function(){ refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }, 400);
+  });
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var w = t.getAttribute('data-js-time');
+    if (w){
+      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.waqts[w].time = t.value; save(); syncSilent(true); }
+      return;
+    }
+    w = t.getAttribute('data-js-dur');
+    if (w){
+      var d = parseInt(t.value, 10);
+      if (d >= 5 && d <= 180){ S.waqts[w].dur = d; save(); syncSilent(true); }
+      else t.value = S.waqts[w].dur;
+      return;
+    }
+    if (t.getAttribute('data-js-cstart')){
+      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.start = t.value; save(); syncSilent(true); }
+      return;
+    }
+    if (t.getAttribute('data-js-cend')){
+      if (/^\d{1,2}:\d{2}$/.test(t.value)){ S.cls.end = t.value; save(); syncSilent(true); }
+    }
+  });
+  document.addEventListener('visibilitychange', function(){
+    /* v2.5: forced re-sync on every return to the app. If a permission
+       (exact alarm / DND) was granted in the system settings meanwhile,
+       the alarms are re-registered under the new grant right away —
+       previously an unchanged signature skipped this and the alarms
+       stayed inexact until some value happened to change. */
+    if (!document.hidden){ syncSilent(true); refreshDnd(); refreshExact(); refreshFsi(); refreshBatt(); refreshDiag(); }
+  });
+  syncUi();
+  refreshDnd();
+  refreshExact();
+  refreshFsi();
+  refreshBatt();
+  refreshDiag();
+  syncSilent(true);
+  setInterval(function(){ syncSilent(false); }, 15 * 60000);
+})();
+</script>
+
+<div id="updModal" style="display:none; position:fixed; inset:0; z-index:1200; background:rgba(6,10,8,.62); align-items:center; justify-content:center; padding:20px">
+  <div style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:18px; max-width:420px; width:100%; padding:22px 20px 16px; box-shadow:0 18px 50px rgba(0,0,0,.45)">
+    <h3 style="margin:0 0 8px; font-size:20px">নতুন আপডেট এসেছে</h3>
+    <p id="updMsg" style="margin:0 0 6px; font-size:15.5px; line-height:1.55"></p>
+    <p id="updProg" style="margin:0; font-size:14px; min-height:20px"></p>
+    <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px">
+      <button id="updLater" style="background:transparent; border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Later</button>
+      <button id="updDl" style="background:#ffffff; border:1.5px solid var(--ink); color:#14231b; border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Download Now</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var CURRENT = '3.2';
+  var APK_URL = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
+  var shown = false, timer = null;
+  function $(id){ return document.getElementById(id); }
+  function parseV(t){ return String(t || '').replace(/^v/i, '').split('.').map(function(x){ return parseInt(x, 10) || 0; }); }
+  function isNewer(a, b){ var x = parseV(a), y = parseV(b); for (var i = 0; i < Math.max(x.length, y.length); i++){ var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; }
   function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } }
   function hide(){ var m = $('updModal'); if (m) m.style.display = 'none'; stopPoll(); }
   function show(tag){

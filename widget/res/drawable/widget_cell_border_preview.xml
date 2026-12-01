@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cell border for the COMPACT widget's picker preview (FIX 14, v3.2):
+  the real widget_cell_border is a translucent gold that belongs to
+  the live widget; on the preview's hardcoded white background a soft
+  grey outline keeps the five waqt cells clearly separated.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#00000000" />
+    <stroke
+        android:width="1dp"
+        android:color="#40000000" />
+    <corners android:radius="6dp" />
+</shape>
