@@ -35,7 +35,7 @@
                 android:gravity="start"
                 android:text="১০ জমাদিউস সানি ১৪৪৭ হিজরি&#10;১৭ অগ্রহায়ণ ১৪৩২"
                 android:textColor="#000000"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -43,7 +43,7 @@
                 android:layout_marginTop="3dp"
                 android:text="পরের ওয়াক্ত: মাগরিব ৫:৩৮ PM • বাকি ১ ঘণ্টা ১২ মিনিট"
                 android:textColor="#000000"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -85,7 +85,7 @@
             android:gravity="start"
             android:text="সূর্যোদয় ৬:২৫ AM"
             android:textColor="#000000"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
 
         <TextView
             android:layout_width="0dp"
@@ -94,13 +94,13 @@
             android:gravity="end"
             android:text="সূর্যাস্ত ৫:৩৬ PM"
             android:textColor="#000000"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="15dp"
         android:orientation="horizontal">
 
         <LinearLayout

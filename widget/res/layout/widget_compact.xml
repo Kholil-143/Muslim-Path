@@ -9,6 +9,7 @@
      whatever the phone's day/night mode (Khalilur's standing order).
      It therefore uses ONLY the fixed colour set in
      values/widget_colors_compact.xml (no night variant exists) and
+     v3.4 (FIX 21): top feature texts +1-2sp, waqt row pushed down.
      @drawable/widget_bg_compact — never the theme-switching
      @color/widget_* resources or @drawable/widget_bg. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -37,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="start"
                 android:textColor="@color/widget_compact_text_dates"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tv_next_c"
@@ -45,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:textColor="@color/widget_compact_accent"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -54,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="@color/widget_compact_text_dates"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -99,7 +100,7 @@
             android:layout_weight="1"
             android:gravity="start"
             android:textColor="@color/widget_compact_text_secondary"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/tv_sunset_c"
@@ -108,13 +109,13 @@
             android:layout_weight="1"
             android:gravity="end"
             android:textColor="@color/widget_compact_text_secondary"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="15dp"
         android:orientation="horizontal">
 
         <LinearLayout

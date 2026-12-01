@@ -6,14 +6,17 @@
      (Khalilur: the colourful one had grown too wide) — minHeight 90dp
      and minResizeHeight 70dp; minWidth/minResizeWidth/targetCell were
      already identical across all three widgets. The layout itself was
-     scaled down to fit this footprint (see widget_colorful.xml). -->
+     scaled down to fit this footprint (see widget_colorful.xml).
+     v3.4 (FIX 22): footprint slightly smaller again (minHeight 84dp,
+     minResizeHeight 64dp) and the layout texts/paddings shrunk so the
+     sunrise/sunset chips fit fully inside the height. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_description_colorful"
     android:initialLayout="@layout/widget_colorful"
     android:previewLayout="@layout/widget_colorful_preview"
-    android:minHeight="90dp"
+    android:minHeight="84dp"
     android:minWidth="250dp"
-    android:minResizeHeight="70dp"
+    android:minResizeHeight="64dp"
     android:minResizeWidth="170dp"
     android:resizeMode="horizontal|vertical"
     android:targetCellHeight="2"
