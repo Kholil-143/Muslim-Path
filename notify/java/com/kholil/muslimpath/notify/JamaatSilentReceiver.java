@@ -3,10 +3,15 @@ package com.kholil.muslimpath.notify;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.media.AudioManager;
 import android.os.PowerManager;
 
-/** Fires at a jamaat silent window's start (silence) and end (restore). */
+/**
+ * Fires at a jamaat window's start (jamaat time − 5 minutes) and,
+ * historically, at its end. Since v3.5 the end firing is a no-op:
+ * auto-silent was removed at Khalilur's order, so a window start
+ * now ONLY brings up the jamaat reminder (announcement + card) and
+ * never touches the ringer.
+ */
 public class JamaatSilentReceiver extends BroadcastReceiver {
     public static final String ACTION_START = "com.kholil.muslimpath.JAMAAT_SILENT_START";
     public static final String ACTION_END = "com.kholil.muslimpath.JAMAAT_SILENT_END";
@@ -53,10 +58,6 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
 
     private void handle(Context context, Intent intent) {
         String action = intent.getAction();
-        /* v2.7: stamp every delivery before anything else runs, so the
-           Settings diagnose line can prove whether alarms reach this
-           receiver at all (and when one last did). */
-        JamaatSilentScheduler.recordFiring(context, action);
         if (ACTION_REMINDER_EXPIRE.equals(action)) {
             /* v3.5: the jamaat time has arrived — from this moment
                the "৫ মিনিট বাকি" reminder is stale; remove it. */
@@ -65,23 +66,17 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
         }
         if (ACTION_WATCHDOG.equals(action)) {
             JamaatSilentScheduler.regenerate(context);
-            JamaatSilentScheduler.reconcile(context);
             JamaatSilentScheduler.scheduleWatchdog(context);
             return;
         }
         if (ACTION_START.equals(action)) {
-            int mode = intent.getIntExtra("mode", AudioManager.RINGER_MODE_SILENT);
             long endMs = intent.getLongExtra("endMs", 0);
-            JamaatSilentScheduler.applyStart(context, mode, endMs);
-            /* v2.9: the window is now silent — confirm on the spot
-               that its paired restore alarm is registered, so the
-               phone can never be left silent by a lost END alarm. */
-            JamaatSilentScheduler.ensureRestoreAlarm(context, endMs);
+            /* v3.5: auto-silent is REMOVED — a window start no longer
+               changes the ringer mode. Only the reminder below
+               remains at this moment. */
             // Jamaat reminder page (v2.3): jamaat windows only — never the
             // madrasa class window — and only when the start alarm was not
-            // delivered long after the window ended (the same late-delivery
-            // guard applyStart uses). The ringer change above has already
-            // happened; showing the page must never affect it.
+            // delivered long after the window ended (late-delivery guard).
             if ("jamaat".equals(intent.getStringExtra("kind"))
                     && (endMs <= 0
                         || System.currentTimeMillis() <= endMs + 60000)) {
@@ -106,7 +101,10 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
                         intent.getStringExtra("waqt"), jamaatMs);
             }
         } else if (ACTION_END.equals(action)) {
-            JamaatSilentScheduler.applyEnd(context);
+            /* v3.5: legacy restore alarms of the removed auto-silent.
+               Nothing to restore — the ringer is never changed now.
+               Pending legacy END alarms are cancelled by the
+               scheduler's regeneration; any that still fire end here. */
         }
         // v2.5: every firing also re-registers the stored future windows
         // (and re-arms the watchdog), so a single delivered alarm pulls

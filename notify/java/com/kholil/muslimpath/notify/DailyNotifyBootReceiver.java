@@ -16,14 +16,15 @@ public class DailyNotifyBootReceiver extends BroadcastReceiver {
             DailyNotifyScheduler.scheduleStored(context);
             /* v2.9: also re-register the daily 21:30 Amal Tracker reminder. */
             AmalReminderScheduler.ensure(context);
-            /* v2.21: also restore the jamaat auto-silent schedule, and fix
-               the ringer mode if the reboot happened mid-window.
+            /* v2.21: also restore the jamaat reminder schedule.
                v2.5: after an app update (MY_PACKAGE_REPLACED) or a clock /
                timezone change, rebuild the windows from the saved rules —
                an update can drop every registered alarm, and the schedule
-               must restore itself without the app being opened. */
+               must restore itself without the app being opened.
+               v3.5: regeneration also neutralises the removed
+               auto-silent (restores the ringer once if the old version
+               left the phone silenced, cancels legacy alarms). */
             JamaatSilentScheduler.regenerate(context);
-            JamaatSilentScheduler.reconcile(context);
         }
     }
 }

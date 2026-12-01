@@ -34,7 +34,6 @@ public class JamaatReminderActivity extends Activity {
     private static final int GOLD = Color.rgb(201, 162, 39);
     private static final int CREAM = Color.rgb(245, 238, 218);
     private static final int PALE_GOLD = Color.rgb(232, 207, 122);
-    private static final int MUTED = Color.rgb(189, 180, 154);
     private static final int DARK_TEXT = Color.rgb(29, 26, 8);
 
     /* v2.9: the spoken waqt announcement (assets/announce/*.mp3). */
@@ -223,8 +222,9 @@ public class JamaatReminderActivity extends Activity {
 
         card.addView(text("এখনই অজু করে নামাজের জন্য\nমসজিদের দিকে রওনা হোন",
                 16, CREAM, false), lp(14));
-        card.addView(text("ফোন এখন সাইলেন্ট মোডে আছে,\nনামাজ শেষে আগের মোডে ফিরে যাবে",
-                13.5f, MUTED, false), lp(14));
+        /* v3.5: the old "ফোন এখন সাইলেন্ট মোডে আছে…" line is gone —
+           auto-silent was removed at Khalilur's order, so the card
+           no longer promises any silencing. */
 
         TextView ok = text("ঠিক আছে", 16, DARK_TEXT, true);
         GradientDrawable btnBg = new GradientDrawable();

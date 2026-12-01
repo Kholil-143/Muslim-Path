@@ -508,55 +508,6 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
         <button class="btn ghost" id="setAlarmBtn" style="width:100%">অ্যালার্ম সেটিংসে যান</button>
       </div>
       <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">জামাতের সময় অটো সাইলেন্ট</h3>
-        <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের জামাতের সময় নিজে বসিয়ে দিন — জামাতের ৫ মিনিট আগে ফোন নিজে নিজে সাইলেন্ট হয়ে যাবে এবং নির্দিষ্ট সময় পর আবার আগের মোডে ফিরে আসবে। শুক্রবার যোহরের সেটিংই জুমার জন্য প্রযোজ্য হবে।</p>
-        <button class="btn gold" id="jsMasterBtn" style="width:100%">অটো সাইলেন্ট: অন</button>
-        <div id="jsWarnBox" style="display:none; margin-top:10px; background:#fdecea; border:2px solid #c62828; border-radius:12px; padding:12px">
-          <p id="jsWarnText" style="margin:0 0 4px; font-size:16px; font-weight:700; color:#7f1010; line-height:1.5"></p>
-          <button class="btn" id="jsWarnDndBtn" type="button" style="width:100%; display:none; margin-top:6px">Do Not Disturb অনুমতি দিন</button>
-          <button class="btn" id="jsWarnExactBtn" type="button" style="width:100%; display:none; margin-top:6px">সঠিক সময়ের অ্যালার্মের অনুমতি দিন</button>
-          <button class="btn" id="jsWarnBattBtn" type="button" style="width:100%; display:none; margin-top:6px">ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দিন</button>
-          <button class="btn" id="jsWarnSyncBtn" type="button" style="width:100%; display:none; margin-top:6px">সময়সূচি এখনই আবার সেট করুন</button>
-        </div>
-        <div id="jsDndBox" style="margin-top:10px">
-          <p class="sub" id="jsDndText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsDndBtn" type="button" style="width:100%">Do Not Disturb অনুমতি দিন</button>
-        </div>
-        <div id="jsExactBox" style="margin-top:10px">
-          <p class="sub" id="jsExactText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsExactBtn" type="button" style="width:100%">সঠিক সময়ের অ্যালার্মের অনুমতি দিন</button>
-        </div>
-        <div id="jsFsiBox" style="margin-top:10px">
-          <p class="sub" id="jsFsiText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsFsiBtn" type="button" style="width:100%">পূর্ণ-স্ক্রিন রিমাইন্ডারের অনুমতি দিন</button>
-        </div>
-        <div id="jsBattBox" style="margin-top:10px">
-          <p class="sub" id="jsBattText" style="margin:0 0 8px"></p>
-          <button class="btn" id="jsBattBtn" type="button" style="width:100%">ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দিন</button>
-        </div>
-        <div id="jsDiagBox" style="margin-top:10px">
-          <p class="sub" id="jsDiagText" style="margin:0"></p>
-        </div>
-        <div id="jsTestBox" style="margin-top:12px; border:1px solid var(--line); border-radius:12px; padding:12px">
-          <p class="sub" style="margin:0 0 8px">অটো সাইলেন্ট আসলেই কাজ করছে কিনা এখনই যাচাই করুন: নিচের বাটনে চাপ দিলে ১ মিনিট পর ফোন আপনার বেছে নেওয়া মোডে (সাইলেন্ট/ভাইব্রেশন) যাবে, তার ১ মিনিট পর নিজে নিজে আগের মোডে ফিরে আসবে। ফলাফল উপরের রিপোর্ট লাইনে দেখা যাবে।</p>
-          <button class="btn" id="jsTestBtn" type="button" style="width:100%">এখনই পরীক্ষা করুন (১ মিনিটের টেস্ট)</button>
-          <p class="sub" id="jsTestText" style="margin:8px 0 0"></p>
-        </div>
-        <div id="jsOemBox" style="margin-top:12px">
-          <p class="sub" style="margin:0 0 8px">ফোনের সিস্টেম যেন অ্যাপটি বন্ধ করে না দেয়: (১) সাম্প্রতিক অ্যাপের তালিকায় Muslim Path-এর কার্ডে লক আইকন চাপ দিয়ে অ্যাপটি লক করে রাখুন; (২) ফোনের সেটিংসে এই অ্যাপের Autostart চালু রাখুন (Vivo/Xiaomi ফোনে এই অপশন থাকে); (৩) ব্যাটারি ব্যবহার Unrestricted (সীমাহীন) করে দিন। নিচের বাটনে এই অ্যাপের সিস্টেম সেটিংস পেজটি খুলবে।</p>
-          <button class="btn ghost" id="jsAppDetailsBtn" type="button" style="width:100%">অ্যাপের সিস্টেম সেটিংস খুলুন</button>
-        </div>
-        <label style="display:block; margin-top:12px; font-weight:600">সাইলেন্টের ধরন
-          <select id="jsMode" style="width:100%; margin-top:6px">
-            <option value="silent">সম্পূর্ণ সাইলেন্ট</option>
-            <option value="vibrate">শুধু ভাইব্রেশন</option>
-          </select>
-        </label>
-        <div id="jsRows" style="margin-top:6px"></div>
-        <div id="jsClassBox"></div>
-        <p class="sub" style="margin:10px 0 0">সময়গুলো আপনার মসজিদের জামাত অনুযায়ী বদলে নিন — সেটিংস সংরক্ষিত থাকবে।</p>
-      </div>
-      <div class="card" style="margin-top:12px">
         <h3 style="margin-top:0">প্রতিদিনের আয়াত ও হাদিস</h3>
         <p class="sub" style="margin:0 0 10px">প্রতিদিন সকাল ৬টায় আজকের আয়াত ও সন্ধ্যা ৬টায় আজকের হাদিসের নোটিফিকেশন পান।</p>
         <button class="btn gold" id="dailyNotifBtn" style="width:100%">নোটিফিকেশন: অন</button>
