@@ -1,4 +1,141 @@
-     <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
+ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs button#themeBtn{ color:#000000; border-color:#000000; }
+:root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav{ background:#ffffff; border-top:1px solid #000000; }
+:root[data-theme="light"] .bottomnav button, :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav button{ color:#000000; }
+:root[data-theme="light"] .bottomnav button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav button[aria-selected="true"]{ color:#000000; background:rgba(0,0,0,.08); }
+:root[data-theme="light"] footer, :root:not([data-theme="dark"]):not([data-theme="blue"]) footer{ background:#ffffff; color:#000000; border-top:1px solid #000000; }
+:root[data-theme="light"] footer p, :root:not([data-theme="dark"]):not([data-theme="blue"]) footer p, :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="blue"]) footer .ar{ color:#000000; }
+:root[data-theme="light"] .owner-block, :root:not([data-theme="dark"]):not([data-theme="blue"]) .owner-block{ background:#ffffff !important; }
+:root[data-theme="light"] .owner-btns a.btn:not(.gold), :root:not([data-theme="dark"]):not([data-theme="blue"]) .owner-btns a.btn:not(.gold){ background:#e9e9e9 !important; color:#000000 !important; border:1px solid #000000 !important; box-shadow:none !important; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="topbar">
+      <span class="date-chip" id="topDateChip">…</span>
+      <span class="top-right">
+        <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / রয়েল ব্লু"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
+        <span class="loc-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
+          <select id="homeCitySel" aria-label="লোকেশন বেছে নিন — জায়গা বদলালে সময়সূচি বদলে যাবে"></select>
+        </span>
+      </span>
+    </div>
+    <div class="hijri-banner">
+      <div class="hb-main" id="hijriBig">…</div>
+      <div class="hb-sub" id="hijriSub">…</div>
+      
+    </div>
+    <div class="waqt-card">
+      <div class="wq-top">
+        <span class="wq-live"><span class="dot"></span>চলমান</span>
+        <span class="wq-clock" id="clock">--:--:--</span>
+      </div>
+      <div class="arcwrap" aria-hidden="true">
+        <svg viewBox="0 0 300 132">
+          <path d="M25 122 A 125 125 0 0 1 275 122" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+          <line x1="8" y1="122" x2="292" y2="122" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/>
+          <g id="arcSun">
+            <circle id="arcSunC" cx="45" cy="122" r="13" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+            <g id="arcSunRays" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+              <line x1="45" y1="100" x2="45" y2="93"/><line x1="45" y1="151" x2="45" y2="144" transform="rotate(180 45 122)"/>
+            </g>
+          </g>
+          <g id="arcMoon" style="display:none">
+            <path id="arcMoonP" d="M52 108 a15 15 0 1 0 10 22 a11.5 11.5 0 1 1 -10 -22z" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wq-ends"><span>সূর্যোদয় <b id="arcSunrise">—</b></span><span>সূর্যাস্ত <b id="arcSunset">—</b></span></div>
+      <div class="wq-name" id="wqName">—</div>
+      <div class="wq-end" id="wqEnd"></div>
+      <div class="wq-bar"><i id="wqProg"></i></div>
+      <div class="wq-next" id="wqNext"></div>
+      <div class="wq-nafl" id="wqNafl"></div>
+      <div class="wq-cd" id="wqCd">--:--:--</div>
+      <span id="nextPrayerName" hidden></span><span id="nextPrayerCd" hidden></span>
+    </div>
+    <div class="hero-prayer">
+      <button class="refresh-btn" id="refreshBtn" aria-label="সময় ও তারিখ রিফ্রেশ করুন" title="রিফ্রেশ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      <div class="hp-head" style="padding-right:44px">
+        <span class="hp-city" id="homePrayerCity"></span>
+      </div>
+      <div id="homePrayerList"></div>
+      <div class="hp-loc">
+        <button type="button" id="homeGpsBtn">GPS দিয়ে আমার লোকেশন নিন</button>
+        <button type="button" id="homeSearchBtn">অন্য জায়গা খুঁজুন</button>
+      </div>
+      <p class="hp-foot"><button data-goto="prayer">তারিখ অনুযায়ী পূর্ণ সময়সূচি →</button></p>
+    </div>
+  </div>
+</header>
+
+
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="view-home">
+    <div class="card" style="padding:14px 16px; margin-bottom:14px">
+      <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
+      <div id="globalResults"></div>
+    </div>
+    <h2 class="hsec" style="margin-top:2px">ইলম ও আমল</h2>
+    <div class="hgrid" id="featureGridIlm"></div>
+    <h2 class="hsec">সেবা</h2>
+    <div class="hgrid" id="featureGridSeba"></div>
+
+    <div class="daily">
+      <div class="card">
+        <h3>আজকের আয়াত</h3>
+        <p class="ar" id="dailyAyahAr">…</p>
+        <p id="dailyAyahBn"></p>
+        <p class="src" id="dailyAyahSrc"></p>
+      </div>
+      <div class="card">
+        <h3>আজকের হাদিস</h3>
+        <p class="ar" id="dailyHadithAr">…</p>
+        <p id="dailyHadithBn"></p>
+        <p class="src" id="dailyHadithSrc"></p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= PRAYER ================= -->
+  <section class="view" id="view-prayer">
+    <h2 class="sec">নামাজের সময়সূচি</h2>
+    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সেহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
+    <div class="controls">
+      <label>জেলা / শহর
+        <select id="citySel"></select>
+      </label>
+      <label>তারিখ
+        <input type="date" id="prayerDate" />
+      </label>
+      <button class="btn" id="todayBtn">আজকের তারিখ</button>
+      <button class="btn gold" id="gpsBtn" type="button">আমার লোকেশন (GPS)</button>
+      <span id="locStatus" style="font-weight:600; align-self:center"></span>
+    </div>
+    <div class="controls" style="margin-top:2px">
+      <label style="flex:1 1 240px">যেকোনো জায়গা খুঁজুন — শুধু নাম লিখলেই ওই জায়গার সময়
+        <input type="text" id="placeSearch" placeholder="যেমন: ভাঙা, নগরকান্দা, কুমিল্লা, Makkah, Dubai…" aria-label="যেকোনো জায়গার নাম লিখে খুঁজুন" />
+      </label>
+      <button class="btn gold" id="placeSearchBtn" type="button">এই জায়গার সময় দেখুন</button>
+      <span id="placeStatus" style="font-weight:600; align-self:center"></span>
+    </div>
+    <details style="margin:0 0 14px">
+      <summary style="font-weight:600; cursor:pointer">জায়গা খুঁজে না পেলে — অক্ষাংশ / দ্রাঘিমাংশ দিয়ে সেট করুন</summary>
+      <div class="controls" style="margin-top:10px">
+        <label>জায়গার নাম
+          <input type="text" id="customName" placeholder="যেমন: আমার গ্রাম" />
+        </label>
+        <label>অক্ষাংশ (Latitude)
+          <input type="number" step="any" id="customLat" placeholder="যেমন: 23.3736" />
+        </label>
+        <label>দ্রাঘিমাংশ (Longitude)
+          <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
         </label>
         <button class="btn" id="customApply" type="button">এই লোকেশন ব্যবহার করুন</button>
       </div>
@@ -486,11 +623,11 @@
   <section class="view" id="view-kitab">
     <div id="kitabListWrap">
       <h2 class="sec">কিতাব — ইসলামিক বইয়ের ভান্ডার</h2>
-      <p class="sub">কওমি মাদরাসার পাঠ্য ও প্রসিদ্ধ ইসলামিক কিতাব — যেকোনো সারিতে চাপ দিলে বইটির PDF ফোনের Downloads ফোল্ডারে ডাউনলোড হবে।</p>
+      <p class="sub">কওমি মাদরাসার পাঠ্য ও প্রসিদ্ধ ইসলামিক কিতাব — পাশের ডাউনলোড বোতামে চাপ দিলে বইটির PDF ফোনের Downloads ফোল্ডারে ডাউনলোড হবে।</p>
       <div class="seg" role="group" aria-label="কিতাবের তালিকা">
         <button type="button" data-ktab="all" aria-pressed="true">সকল</button>
         <button type="button" data-ktab="offline" aria-pressed="false">অফলাইন</button>
-        <button type="button" data-ktab="bmk" aria-pressed="false">বুকমার্ক</button>
+        
       </div>
       <select id="kitabAuthor" class="search" style="margin-top:10px" aria-label="লেখক অনুযায়ী ছাঁকুন"></select>
       <input class="search" type="text" id="kitabSearch" placeholder="কিতাব খুঁজুন…" aria-label="কিতাব খুঁজুন" />
@@ -509,9 +646,9 @@
         </div>
       </div>
       <div style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap">
-        <button class="btn" id="kitabPrevBtn" type="button">← আগের পৃষ্ঠা</button>
+        
         <span id="kitabPageInfo" style="font-weight:700"></span>
-        <button class="btn" id="kitabNextBtn" type="button">পরের পৃষ্ঠা →</button>
+        
       </div>
       <p style="display:flex; gap:8px; align-items:center; margin-top:10px">
         <input class="search" type="number" id="kitabJump" placeholder="পৃষ্ঠা নম্বর লিখুন" style="flex:1" aria-label="পৃষ্ঠা নম্বর" />
@@ -542,104 +679,4 @@
         <p><b>৪. ইখফা (গোপন করা):</b> বাকি ১৫ হরফের আগে নূন হালকা গুন্নাহসহ গোপন করে পড়া হয়। উদাহরণ: مِنْ قَبْلُ</p>
       </div></details>
       <details class="acc"><summary>মদ্দ (টেনে পড়া)</summary><div class="body">
-        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয়। <b>মদ্দে তাবিয়ি:</b> স্বাভাবিক ১ আলিফ (প্রায় ২ হরকত) টানা। <b>মদ্দে মুত্তাসিল:</b> একই শব্দে মদ্দের পর হামজা এলে ৪–৫ হরকত। <b>মদ্দে মুনফাসিল:</b> আলাদা শব্দে হামজা এলে ২–৫ হরকত। <b>মদ্দে লাজিম:</b> ৬ হরকত টানা ওয়াজিব।</p>
-      </div></details>
-      <details class="acc"><summary>ওয়াকফ (থামা) ও গুন্নাহ</summary><div class="body">
-        <p><b>গুন্নাহ:</b> নূন ও মিমের নাকের আওয়াজ — শদ্দা থাকলে (نّ مّ) এবং ইখফা-ইদগামে গুন্নাহ করতে হয়, পরিমাণ প্রায় ২ হরকত।</p>
-        <p><b>ওয়াকফের চিহ্ন:</b> مـ (থামা উত্তম/লাজিম), ط (থামা যায়), ج (থামা বা চালিয়ে যাওয়া দুটোই যায়), لا (থামবে না), صلى/قلى (চালিয়ে যাওয়া/থামা উত্তম)। আয়াতের শেষে থামাই নিয়ম।</p>
-        <p><b>মাখরাজ:</b> প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ। শিক্ষকের কাছে মুখে মুখে শেখাই এর সঠিক উপায়।</p>
-      </div></details>
-      <details class="acc"><summary>কিভাবে শুরু করবেন</summary><div class="body">
-        <ol class="steps">
-          <li>প্রথমে ২৯টি হরফ চিনুন ও প্রতিটির উচ্চারণ শিখুন (নূরানি কায়দা দিয়ে শুরু করা সবচেয়ে সহজ)।</li>
-          <li>হরকত (জবর, জের, পেশ) ও তানভিন শিখে ছোট ছোট শব্দ পড়া অনুশীলন করুন।</li>
-          <li>হরফ জোড়া দিয়ে শব্দ ও বাক্য পড়া শিখুন; প্রতিদিন অন্তত ১৫–২০ মিনিট অনুশীলন করুন।</li>
-          <li>এরপর তাজউইদের নিয়মসহ ধীরে ধীরে কুরআন পড়া শুরু করুন — প্রথমে ছোট সূরাগুলো (জুয আম্মা)।</li>
-          <li>সম্ভব হলে একজন কারি/শিক্ষকের কাছে তিলাওয়াত শুনিয়ে শুদ্ধ করুন — এটাই সহিহ শেখার পথ।</li>
-        </ol>
-      </div></details>
-    </div>
-  </section>
-
-  <!-- ================= TALEEM ================= -->
-  <section class="view" id="view-taleem">
-    <h2 class="sec">তালিম — দৈনন্দিন দ্বীনি পাঠ</h2>
-    <p class="sub">প্রতিদিনের ছোট্ট একটি তালিম — কুরআনের আয়াত বা হাদিসের আলোকে জীবনঘনিষ্ঠ শিক্ষা। পরিবারের সবাই মিলে পড়ার অভ্যাস করুন।</p>
-    <div id="taleemToday"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">সব তালিমের তালিকা</h3>
-    <div id="taleemList"></div>
-  </section>
-
-  <!-- ================= AMAL TRACKER ================= -->
-  <section class="view" id="view-amal">
-    <h2 class="sec">আমল ট্র্যাকার</h2>
-    <p class="sub">প্রতিদিনের আমলের হিসাব রাখুন — নামাজ, রোজা, কুরআন তিলাওয়াত, যিকির, সদকা ও তাহাজ্জুদ। (হিসাব এই সেশনে থাকে।)</p>
-    <div class="card" id="amalBody"></div>
-  </section>
-
-  <!-- ================= ROZA ================= -->
-  <section class="view" id="view-roza">
-    <h2 class="sec">রোজা — রমজান ও নফল রোজা</h2>
-    <p class="sub">আজকের সেহরি-ইফতারের সময় (সক্রিয় লোকেশন অনুযায়ী), রোজার নিয়ত ও দোয়া, নফল রোজার তালিকা এবং রমজানের পূর্ণ সময়সূচি।</p>
-    <div class="card" style="text-align:center; padding:20px 18px">
-      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center">
-        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
-          <div style="color:var(--ink-2); font-size:14px">সেহরির শেষ সময়</div>
-          <div style="font-size:28px; font-weight:700" id="rozaSehri">—</div>
-        </div>
-        <div style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
-          <div style="color:var(--ink-2); font-size:14px">ইফতারের সময়</div>
-          <div style="font-size:28px; font-weight:700" id="rozaIftar">—</div>
-        </div>
-      </div>
-      <p class="sub" style="margin:12px 0 0" id="rozaNote"></p>
-      <p style="margin:12px 0 0"><button class="btn gold" id="ramadanTableBtn">রমজানের ৩০ দিনের সময়সূচি দেখুন</button></p>
-      <div id="ramadanTable" style="text-align:left; margin-top:14px"></div>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
-    <div id="rozaDuas"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">নফল রোজা</h3>
-    <div id="rozaViewList"></div>
-  </section>
-
-  <!-- ================= SUNNAH ================= -->
-  <section class="view" id="view-sunnah">
-    <h2 class="sec">সুন্নাহ — দৈনন্দিন সুন্নাহ আমল</h2>
-    <p class="sub">রাসূলুল্লাহ ﷺ-এর দৈনন্দিন জীবনের সুন্নাহগুলো — ছোট ছোট আমল, অথচ সওয়াব অসীম।</p>
-    <div id="sunnahList"></div>
-  </section>
-
-  <!-- ================= MY MOSQUE ================= -->
-  <section class="view" id="view-mymosque">
-    <h2 class="sec">আমার মসজিদ</h2>
-    <p class="sub">নিজের মহল্লার মসজিদের নাম ও জামাতের সময় লিখে রাখুন — জামাত ধরতে সুবিধা হবে। (তথ্য এই সেশনে সংরক্ষিত থাকবে।)</p>
-    <div class="card">
-      <div class="zform">
-        <label>মসজিদের নাম<input type="text" id="mmName" placeholder="যেমন: বায়তুল আমান জামে মসজিদ" /></label>
-        <label>এলাকা / ঠিকানা<input type="text" id="mmArea" placeholder="যেমন: মিরপুর ১০, ঢাকা" /></label>
-        <label>ফজর জামাত<input type="time" id="mmFajr" /></label>
-        <label>যোহর জামাত<input type="time" id="mmDhuhr" /></label>
-        <label>আসর জামাত<input type="time" id="mmAsr" /></label>
-        <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
-        <label>এশা জামাত<input type="time" id="mmIsha" /></label>
-        <label>জুমা জামাত<input type="time" id="mmJumuah" /></label>
-      </div>
-      <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
-    </div>
-    <div id="mmDisplay" style="margin-top:12px"></div>
-  </section>
-
-  <!-- ================= FIND MOSQUE ================= -->
-  <section class="view" id="view-findmosque">
-    <h2 class="sec">মসজিদ খুঁজি</h2>
-    <p class="sub">আপনার অবস্থানের কাছাকাছি মসজিদ মানচিত্রে দেখুন — নামাজের সময় বাইরে থাকলেও জামাত খুঁজে পাবেন।</p>
-    <div class="card" style="text-align:center; padding:22px 18px">
-      <p style="margin-top:0">নিচের বোতামে চাপ দিলে মানচিত্রে আপনার এলাকার মসজিদগুলো দেখা যাবে।</p>
-      <p style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:0">
-        <button class="btn gold" id="fmGpsBtn">GPS দিয়ে কাছাকাছি মসজিদ</button>
-        <button class="btn" id="fmCityBtn">বর্তমান জেলায় মসজিদ দেখুন</button>
-      </p>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
-    <div id="famousMosques"></div>
-  </
+        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয
