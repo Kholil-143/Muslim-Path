@@ -797,6 +797,8 @@
 .krow .kname{ flex:1; font-weight:700; font-size:16.5px; line-height:1.35; color:var(--ink); }
 .krow .kdl{ flex:0 0 auto; width:42px; height:42px; border-radius:50%; border:none; background:transparent; color:var(--green-800); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
 .krow .kdl svg{ width:26px; height:26px; }
+.krow .kdl.got{ width:auto; height:38px; padding:0 13px; border-radius:999px; font-family:inherit; font-weight:700; font-size:14px; gap:5px; }
+.krow .kdl.got svg{ width:19px; height:19px; }
 :root[data-theme="dark"] .krow .kdl, :root[data-theme="blue"] .krow .kdl{ color:#ffffff; }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]):not([data-theme="blue"]) .krow .kdl{ color:#ffffff; } }
 /* v2.9: Quran-shikkha letters — bold, larger, high contrast in every theme (Change 12) */
@@ -970,6 +972,4 @@
           <input type="number" step="any" id="customLat" placeholder="যেমন: 23.3736" />
         </label>
         <label>দ্রাঘিমাংশ (Longitude)
-          <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
-        </label>
-        <button class="btn" id="customApply" type="button">এই লোকেশ
+     

@@ -1,4 +1,8 @@
-ও বয়ান</h2>
+section>
+
+  <!-- ================= BAYAN ================= -->
+  <section class="view" id="view-bayan">
+    <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডিও বয়ান</h2>
     <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুমার বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "ভিডিও ও অডিও বয়ান" অংশে আগের অডিও-ভিডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
     <div class="seg" role="group" aria-label="বয়ানের ধরন">
       <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
@@ -423,9 +427,4 @@ var FEATURES = [
   { sec:'seba', sub:'shikkha', ic:'book', t:'নামাজ শিক্ষা', col:3 },
   { sec:'seba', sub:'adhkar', ic:'tasbih', t:'যিকির ও আমল', col:4 },
   { sec:'seba', sub:'roza', ic:'dua', t:'নফল রোজা', col:5 },
-  { sec:'seba', view:'support', ic:'help', t:'সাপোর্ট', col:6 },
-  { sec:'seba', sub:'settings', ic:'settings', t:'সেটিংস', col:7 }
-];
-(function buildGrid(){
-  var ilm = '', seba = '';
-  FEATURES.for
+  { sec:'seba', view:'support', ic:'

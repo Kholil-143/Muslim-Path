@@ -1,4 +1,6 @@
-ন ব্যবহার করুন</button>
+     <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
+        </label>
+        <button class="btn" id="customApply" type="button">এই লোকেশন ব্যবহার করুন</button>
       </div>
       <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
     </details>
@@ -640,8 +642,4 @@
     </div>
     <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
     <div id="famousMosques"></div>
-  </section>
-
-  <!-- ================= BAYAN ================= -->
-  <section class="view" id="view-bayan">
-    <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডি
+  </
