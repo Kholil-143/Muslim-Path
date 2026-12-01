@@ -118,17 +118,17 @@ public class JamaatReminder {
     /**
      * v3.5: schedules automatic removal of the reminder notification
      * at the jamaat time itself. Delivered as an explicit broadcast
-     * to JamaatSilentReceiver, which is already registered in the
-     * manifest — no manifest change needed. Uses the same
-     * exact-alarm fallback pattern as the other schedulers.
+     * to JamaatReminderReceiver, which is registered in the
+     * manifest. Uses the same exact-alarm fallback pattern as the
+     * other schedulers.
      */
     private static void scheduleExpiry(Context ctx, long jamaatMs) {
         try {
             AlarmManager am = (AlarmManager)
                     ctx.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return;
-            Intent i = new Intent(ctx, JamaatSilentReceiver.class);
-            i.setAction(JamaatSilentReceiver.ACTION_REMINDER_EXPIRE);
+            Intent i = new Intent(ctx, JamaatReminderReceiver.class);
+            i.setAction(JamaatReminderReceiver.ACTION_REMINDER_EXPIRE);
             PendingIntent pi = PendingIntent.getBroadcast(ctx,
                     EXPIRY_REQUEST_CODE, i,
                     PendingIntent.FLAG_UPDATE_CURRENT

@@ -1,4 +1,30 @@
-়। <b>মদ্দে তাবিয়ি:</b> স্বাভাবিক ১ আলিফ (প্রায় ২ হরকত) টানা। <b>মদ্দে মুত্তাসিল:</b> একই শব্দে মদ্দের পর হামজা এলে ৪–৫ হরকত। <b>মদ্দে মুনফাসিল:</b> আলাদা শব্দে হামজা এলে ২–৫ হরকত। <b>মদ্দে লাজিম:</b> ৬ হরকত টানা ওয়াজিব।</p>
+</p>
+    </div>
+  </section>
+
+  <!-- ================= PROBONDHO ================= -->
+  <section class="view" id="view-probondho">
+    <h2 class="sec">প্রবন্ধ — ইসলামিক রচনাবলি</h2>
+    <p class="sub">ঈমান, আমল ও চরিত্র নিয়ে সংক্ষিপ্ত প্রবন্ধ। যেকোনো শিরোনামে চাপ দিলে পুরো লেখা খুলবে।</p>
+    <div id="articleList"></div>
+  </section>
+
+  <!-- ================= QURAN SHIKKHA ================= -->
+  <section class="view" id="view-qshikkha">
+    <h2 class="sec">কুরআন শিক্ষা — হরফ ও তাজউইদ</h2>
+    <p class="sub">শূন্য থেকে কুরআন পড়া শেখার প্রথম ধাপ: আরবি হরফ চেনা, মাখরাজ ও তাজউইদের মূল নিয়ম। এরপর একজন শিক্ষকের কাছে সহিহ তিলাওয়াত শেখা সবচেয়ে উত্তম।</p>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">আরবি হরফ — ২৯টি</h3>
+    <div class="names" id="letterGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif; margin-top:22px">তাজউইদের মূল নিয়ম</h3>
+    <div id="tajwidBody">
+      <details class="acc"><summary>নূন সাকিনা ও তানভিনের বিধান (৪টি)</summary><div class="body">
+        <p><b>১. ইজহার (স্পষ্ট করা):</b> নূন সাকিনা/তানভিনের পর حلقي হরফ (ء ه ع ح غ خ) এলে নূন স্পষ্ট উচ্চারণ হয়। উদাহরণ: مِنْ هَادٍ</p>
+        <p><b>২. ইদগাম (মিলিয়ে দেওয়া):</b> পরের হরফ (ي ر م ل و ن) হলে নূন মিলে যায়; ي م و ن-এর সঙ্গে গুন্নাহসহ, ل ر-এর সঙ্গে গুন্নাহ ছাড়া। উদাহরণ: مَنْ يَعْمَلُ</p>
+        <p><b>৩. ইকলাব (বদলে দেওয়া):</b> পরের হরফ ب হলে নূন م-এ বদলে গুন্নাহসহ পড়া হয়। উদাহরণ: مِنْ بَعْدِ</p>
+        <p><b>৪. ইখফা (গোপন করা):</b> বাকি ১৫ হরফের আগে নূন হালকা গুন্নাহসহ গোপন করে পড়া হয়। উদাহরণ: مِنْ قَبْلُ</p>
+      </div></details>
+      <details class="acc"><summary>মদ্দ (টেনে পড়া)</summary><div class="body">
+        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয়। <b>মদ্দে তাবিয়ি:</b> স্বাভাবিক ১ আলিফ (প্রায় ২ হরকত) টানা। <b>মদ্দে মুত্তাসিল:</b> একই শব্দে মদ্দের পর হামজা এলে ৪–৫ হরকত। <b>মদ্দে মুনফাসিল:</b> আলাদা শব্দে হামজা এলে ২–৫ হরকত। <b>মদ্দে লাজিম:</b> ৬ হরকত টানা ওয়াজিব।</p>
       </div></details>
       <details class="acc"><summary>ওয়াকফ (থামা) ও গুন্নাহ</summary><div class="body">
         <p><b>গুন্নাহ:</b> নূন ও মিমের নাকের আওয়াজ — শদ্দা থাকলে (نّ مّ) এবং ইখফা-ইদগামে গুন্নাহ করতে হয়, পরিমাণ প্রায় ২ হরকত।</p>
@@ -322,66 +348,4 @@ function applyView(v){
   for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-view') === v ? 'true' : 'false');
   if (v !== 'quran'){ stopAudio(); $('readerWrap').classList.add('hidden'); $('quranListWrap').classList.remove('hidden'); }
   /* v4: waqt / prayer-time hero interface is Home-only */
-  if (document.body) document.body.classList.toggle('not-home', v !== 'home');
-  /* v2.16: every section opens like its own page — the home header stack
-     (hero) is shown ONLY on Home. */
-  var heroEl = document.querySelector('header.hero');
-  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
-  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
-  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
-  /* v2.19: arriving via Back restores the view's saved scroll position;
-     forward navigation still opens the view at the top. The restore is
-     repeated after layout settles so late-rendered content cannot push
-     the restored position away. */
-  var restoreY = (navFromBack && viewScrollPos[v]) ? viewScrollPos[v] : 0;
-  window.scrollTo({ top: restoreY });
-  if (restoreY > 0){
-    requestAnimationFrame(function(){ window.scrollTo({ top: restoreY }); });
-    setTimeout(function(){ window.scrollTo({ top: restoreY }); }, 60);
-  }
-}
-function showView(v){
-  applyView(v);
-  navPush(v);
-}
-function goBackOne(){
-  /* Kitab reader open? Back first returns to the book list. */
-  if (window.kitabReaderOpen){ window.closeKitabReader(); return true; }
-  /* v3.0: inside a Kitab class list? Back returns to the class list. */
-  if (window.kitabClassOpen && currentView === 'kitab' && typeof window.kitabCloseClass === 'function'){ window.kitabCloseClass(); return true; }
-  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
-     own (#view-settings) — Back from Settings returns DIRECTLY to
-     Home. The "আরও জানুন" (More) page never appears in the Settings
-     back path, no matter which screen Settings was opened from. */
-  if (currentView === 'settings'){
-    navStack = ['home'];
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    return true;
-  }
-  /* v2.8 (Khalilur, 2026-11-30): a feature block is open (currentView is
-     its 'sub-<name>' id — the blocks are top-level since v2.8). Back
-     returns DIRECTLY to Home, the same rule as Settings above: the
-     "আরও জানুন" (More) page never appears in a feature's back path, and
-     applyView('home') hides the block again and restores Home's saved
-     scroll position via navFromBack. */
-  if (currentView && currentView.indexOf('sub-') === 0){
-    navStack = ['home'];
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    return true;
-  }
-  /* v2.7 (Khalilur, 2026-11-30): a feature subview inside More open?
-     Back returns DIRECTLY to Home — the "আরও জানুন" (More) menu never
-     appears in the back path of ANY feature, the same rule as Settings
-     above. The subviews are hidden again and the More block restored,
-     so the More menu stays intact when the user opens it deliberately
-     from its own entry point. */
-  if (currentView === 'more'){
-    var subs = document.querySelectorAll('.subview');
-    var anyOpen = false;
-    for (var si = 0; si < subs.length; si++){
-      if (!subs[si].classList.contains('hidden')) anyOpen = true;
-    }
+  if

@@ -115,7 +115,7 @@
 (function(){
   function go(){
     try {
-      Capacitor.nativePromise('JamaatSilent', 'consumePendingView', {}).then(function(r){
+      Capacitor.nativePromise('DailyNotify', 'consumePendingView', {}).then(function(r){
         if (r && r.view === 'amal'){
           if (typeof showView === 'function') showView('amal');
           else { var t = document.querySelector('[data-goto="amal"]'); if (t) t.click(); }

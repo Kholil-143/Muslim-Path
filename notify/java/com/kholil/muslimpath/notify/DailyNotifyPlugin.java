@@ -2,6 +2,7 @@ package com.kholil.muslimpath.notify;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import com.getcapacitor.JSArray;
@@ -20,6 +21,11 @@ import com.getcapacitor.annotation.PermissionCallback;
  *     items and (re)schedules one AlarmManager alarm per item.
  *   cancelAll() — cancels every stored alarm.
  *   checkPermission() / requestPermission() — POST_NOTIFICATIONS (API 33+).
+ *   consumePendingView() — returns (and clears) a pending "open this
+ *     view" request stashed by MainActivity from a notification launch
+ *     intent (e.g. "amal" from the 21:30 Amal Tracker reminder).
+ *     Moved here in the v3.5 repair: it used to live on the deleted
+ *     auto-silent plugin, but was never part of that feature.
  */
 @CapacitorPlugin(name = "DailyNotify", permissions = {
         @Permission(alias = DailyNotifyPlugin.PERM_ALIAS, strings = { Manifest.permission.POST_NOTIFICATIONS })
@@ -37,6 +43,19 @@ public class DailyNotifyPlugin extends Plugin {
         DailyNotifyScheduler.saveAndSchedule(getContext(), items.toString());
         JSObject ret = new JSObject();
         ret.put("scheduled", DailyNotifyScheduler.countStored(getContext()));
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void consumePendingView(PluginCall call) {
+        SharedPreferences sp =
+                getContext().getSharedPreferences("mp_nav", Context.MODE_PRIVATE);
+        String v = sp.getString("pending_view", "");
+        if (v != null && !v.isEmpty()) {
+            sp.edit().remove("pending_view").apply();
+        }
+        JSObject ret = new JSObject();
+        ret.put("view", v == null ? "" : v);
         call.resolve(ret);
     }
 

@@ -78,9 +78,9 @@ if 'DailyNotifyReceiver' not in xml:
             </intent-filter>
         </receiver>
 
-        <!-- Jamaat auto-silent windows (v2.21) -->
+        <!-- Jamaat reminder alarms (v2.3; receiver renamed in the v3.5 repair) -->
         <receiver
-            android:name=".notify.JamaatSilentReceiver"
+            android:name=".notify.JamaatReminderReceiver"
             android:exported="false" />
 
         <!-- Daily 21:30 Amal Tracker reminder (v2.9) -->
@@ -144,19 +144,17 @@ s = s.replace('import com.getcapacitor.BridgeActivity;',
               'import android.os.Bundle;\n'
               'import com.getcapacitor.BridgeActivity;\n'
               'import com.kholil.muslimpath.notify.AppUpdatePlugin;\n'
-              'import com.kholil.muslimpath.notify.DailyNotifyPlugin;\n'
-              'import com.kholil.muslimpath.notify.JamaatSilentPlugin;', 1)
+              'import com.kholil.muslimpath.notify.DailyNotifyPlugin;', 1)
 new_body = ('public class MainActivity extends BridgeActivity {\n'
             '    @Override\n'
             '    public void onCreate(Bundle savedInstanceState) {\n'
             '        registerPlugin(DailyNotifyPlugin.class);\n'
-            '        registerPlugin(JamaatSilentPlugin.class);\n'
             '        registerPlugin(AppUpdatePlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        /* v3.5: rebuild the jamaat reminder schedule natively on\n'
             '           every launch, independent of the WebView/JS. */\n'
             '        try {\n'
-            '            com.kholil.muslimpath.notify.JamaatSilentScheduler.regenerate(this);\n'
+            '            com.kholil.muslimpath.notify.JamaatReminderScheduler.regenerate(this);\n'
             '        } catch (Exception ignored) {}\n'
             '        /* v2.9: keep the daily 21:30 Amal Tracker reminder armed. */\n'
             '        try {\n'
@@ -195,13 +193,14 @@ PYEOF
 
 grep -q "DailyNotifyReceiver" "$MANIFEST"
 grep -q "DailyNotifyPlugin" "$MAINACT"
-grep -q "JamaatSilentReceiver" "$MANIFEST"
-grep -q "JamaatSilentPlugin" "$MAINACT"
+grep -q "JamaatReminderReceiver" "$MANIFEST"
+! grep -q "JamaatSilent" "$MANIFEST"
+! grep -q "JamaatSilent" "$MAINACT"
 grep -q "JamaatReminderActivity" "$MANIFEST"
 grep -q "USE_FULL_SCREEN_INTENT" "$MANIFEST"
 grep -q "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" "$MANIFEST"
 grep -q "MY_PACKAGE_REPLACED" "$MANIFEST"
-grep -q "JamaatSilentScheduler.regenerate" "$MAINACT"
+grep -q "JamaatReminderScheduler.regenerate" "$MAINACT"
 grep -q "WAKE_LOCK" "$MANIFEST"
 grep -q "AmalReminderReceiver" "$MANIFEST"
 grep -q "AmalReminderScheduler.ensure" "$MAINACT"
