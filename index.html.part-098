@@ -1,5 +1,4 @@
-;
-    if (!b) return;
+f (!b) return;
     var on = enabled();
     b.textContent = 'নোটিফিকেশন: ' + (on ? 'অন' : 'অফ');
     b.className = on ? 'btn gold' : 'btn ghost';
@@ -455,7 +454,7 @@
 </div>
 <script>
 (function(){
-  var CURRENT = '3.1';
+  var CURRENT = '3.2';
   var APK_URL = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
   var shown = false, timer = null;
   function $(id){ return document.getElementById(id); }
