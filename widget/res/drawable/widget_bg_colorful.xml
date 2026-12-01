@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Third (colourful) widget canvas (v3.2, FIX 15): a soft pastel
+     multi-colour gradient — cream → pink → lavender — so the vivid
+     hero panel and waqt pills stand out. Fixed colours (no values /
+     values-night split): the widget is colourful in both phone modes. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="16dp" />
+    <gradient
+        android:angle="45"
+        android:startColor="#FFF8E1"
+        android:centerColor="#FCE4EC"
+        android:endColor="#E8EAF6"
+        android:type="linear" />
+</shape>

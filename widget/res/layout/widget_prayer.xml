@@ -28,6 +28,10 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
+        <!-- v3.2 (FIX 16): the refresh button is gone (the widget
+             refreshes itself every minute), so the live clock now
+             sits at the right-hand end of the header, slightly
+             further right than before. -->
         <TextClock
             android:id="@+id/tv_clock"
             android:layout_width="wrap_content"
@@ -37,17 +41,6 @@
             android:textColor="@color/widget_text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btn_refresh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:minWidth="0dp"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp"
-            android:text="রিফ্রেশ"
-            android:textSize="10sp" />
     </LinearLayout>
 
     <TextView

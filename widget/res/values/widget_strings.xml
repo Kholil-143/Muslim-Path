@@ -5,4 +5,6 @@
     <string name="widget_config_title">উইজেটের জন্য জেলা বাছুন</string>
     <string name="widget_name_compact">Muslim Path — ছোট উইজেট</string>
     <string name="widget_description_compact">এক নজরে নামাজের সময়: হিজরি ও বাংলা তারিখ, পরের ওয়াক্ত, সূর্যোদয়-সূর্যাস্ত আর আগামীকালের বৃষ্টির খবর</string>
+    <string name="widget_name_colorful">Muslim Path — রঙিন উইজেট</string>
+    <string name="widget_description_colorful">রঙিন নতুন ডিজাইনে নামাজের সময়: বড় হিরো প্যানেলে পরের ওয়াক্ত, পাঁচ ওয়াক্তের রঙিন সারি, হিজরি ও বাংলা তারিখ, সূর্যোদয়-সূর্যাস্ত</string>
 </resources>

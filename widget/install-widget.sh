@@ -89,6 +89,21 @@ snippet = """
                 android:name="android.appwidget.provider"
                 android:resource="@xml/compact_widget_info" />
         </receiver>
+
+        <!-- Third, colourful hero widget design (v3.2, FIX 15): no
+             configure activity either, so it also places immediately
+             with the default district. -->
+        <receiver
+            android:name=".widget.ColorfulPrayerWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_name_colorful">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/colorful_widget_info" />
+        </receiver>
 """
 
 anchor = "</application>"
@@ -103,6 +118,7 @@ PYEOF
 
 grep -q "PrayerWidgetProvider" "$MANIFEST"
 grep -q "CompactPrayerWidgetProvider" "$MANIFEST"
+grep -q "ColorfulPrayerWidgetProvider" "$MANIFEST"
 
 echo "Ensuring INTERNET permission (the widgets fetch the rain forecast)..."
 python3 - "$MANIFEST" <<'PYEOF'

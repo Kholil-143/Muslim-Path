@@ -39,6 +39,9 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
+        <!-- v3.2 (FIX 16): no refresh chip here either — the live
+             widget's button was removed, and its clock moved to the
+             right-hand end of the header, as this preview mirrors. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -46,16 +49,6 @@
             android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp"
-            android:text="রিফ্রেশ"
-            android:textColor="#D8EDE4"
-            android:textSize="10sp" />
     </LinearLayout>
 
     <TextView

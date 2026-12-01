@@ -29,8 +29,10 @@ import java.util.TimeZone;
  * Daily Islam home-screen widget.
  *
  * Shows a live clock (TextClock), the Gregorian + Bengali + Hijri dates,
- * the chosen district's prayer times for today, the next prayer with the
- * remaining time (calculated at update time), and a refresh button.
+ * the chosen district's prayer times for today, and the next prayer with the
+ * remaining time (calculated at update time). (v3.2, FIX 16: the old
+ * manual refresh button was removed at Khalilur's order — the widget
+ * already refreshes itself every minute via the tick chain.)
  * The district is chosen in {@link WidgetConfigActivity} and stored in
  * SharedPreferences; Bhanga, Faridpur (the owner's home area) is the
  * default. Tapping the district line on the widget reopens the picker,
@@ -43,7 +45,6 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     public static final String KEY_LATITUDE = "latitude";
     public static final String KEY_LONGITUDE = "longitude";
 
-    private static final String ACTION_REFRESH = "com.kholil.muslimpath.widget.ACTION_REFRESH";
     private static final String ACTION_TICK = "com.kholil.muslimpath.widget.ACTION_MINUTE_TICK";
     private static final int TICK_REQUEST_CODE = 4242;
 
@@ -96,14 +97,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     @Override
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
-        if (intent != null && (ACTION_REFRESH.equals(intent.getAction())
-                || ACTION_TICK.equals(intent.getAction()))) {
-            if (ACTION_REFRESH.equals(intent.getAction())) {
-                // A manual refresh also asks for a fresh rain forecast.
-                WeatherInfo.forceFetch(context);
-                // ... and a fresh earthquake check.
-                QuakeInfo.forceFetch(context);
-            }
+        if (intent != null && ACTION_TICK.equals(intent.getAction())) {
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             int[] ids = manager.getAppWidgetIds(new ComponentName(context, PrayerWidgetProvider.class));
             onUpdate(context, manager, ids);
@@ -132,8 +126,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
                 alarmManager.set(AlarmManager.RTC, nextMinuteMs, minuteTickIntent(context));
             }
         } catch (Exception e) {
-            // If the alarm cannot be set, the 30-minute system updates and
-            // the manual refresh button still keep the widget current.
+            // If the alarm cannot be set, the 30-minute system updates
+            // still keep the widget current.
         }
     }
 
@@ -234,12 +228,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         views.setViewVisibility(R.id.row_weatherline,
                 (weather != null || quake != null) ? View.VISIBLE : View.GONE);
 
-        // Refresh button
-        Intent refreshIntent = new Intent(context, PrayerWidgetProvider.class);
-        refreshIntent.setAction(ACTION_REFRESH);
-        PendingIntent refreshPending = PendingIntent.getBroadcast(context, 0, refreshIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.btn_refresh, refreshPending);
+        // (v3.2, FIX 16: no refresh button — the per-minute tick chain
+        // above keeps the widget current on its own.)
 
         // Tapping the district line reopens the district picker, so the
         // location can be changed at any time (not only when the widget

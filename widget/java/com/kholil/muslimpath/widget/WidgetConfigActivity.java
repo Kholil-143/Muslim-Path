@@ -49,11 +49,12 @@ public class WidgetConfigActivity extends Activity {
                 editor.putFloat(PrayerWidgetProvider.KEY_LONGITUDE, (float) district.longitude);
                 editor.apply();
 
-                // Refresh BOTH widget designs: the widget this picker was
-                // opened from may belong to either provider, and both
+                // Refresh ALL THREE widget designs: the widget this picker was
+                // opened from may belong to any provider, and all three
                 // share this one district choice.
                 PrayerWidgetProvider.refreshAll(WidgetConfigActivity.this);
                 CompactPrayerWidgetProvider.refreshAll(WidgetConfigActivity.this);
+                ColorfulPrayerWidgetProvider.refreshAll(WidgetConfigActivity.this);
 
                 Intent result = new Intent();
                 result.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);

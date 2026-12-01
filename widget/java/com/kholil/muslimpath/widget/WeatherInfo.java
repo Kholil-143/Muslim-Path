@@ -110,6 +110,7 @@ public final class WeatherInfo {
                                 .apply();
                         PrayerWidgetProvider.refreshAll(appContext);
                         CompactPrayerWidgetProvider.refreshAll(appContext);
+                        ColorfulPrayerWidgetProvider.refreshAll(appContext);
                     }
                 } catch (Exception ignored) {
                     // Keep the cached line; the next stale window retries.
