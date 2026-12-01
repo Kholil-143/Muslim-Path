@@ -12,6 +12,8 @@
      v3.4 (FIX 21): top feature texts +1-2sp, waqt row pushed down.
      v3.5: top feature texts eased back -1sp (a touch too big on his
      phone); pure-black bold colour and the lowered waqt row kept.
+     v3.7: top feature texts -1sp once more (dates 12, next 13,
+     rain 11, sunrise/sunset 10); waqt row unchanged.
      @drawable/widget_bg_compact — never the theme-switching
      @color/widget_* resources or @drawable/widget_bg. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -40,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="start"
                 android:textColor="@color/widget_compact_text_dates"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -49,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:textColor="@color/widget_compact_accent"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -58,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="@color/widget_compact_text_dates"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
         </LinearLayout>
@@ -105,7 +107,7 @@
             android:gravity="start"
             android:textColor="@color/widget_compact_text_dates"
             android:textStyle="bold"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
 
         <TextView
             android:id="@+id/tv_sunset_c"
@@ -115,7 +117,7 @@
             android:gravity="end"
             android:textColor="@color/widget_compact_text_dates"
             android:textStyle="bold"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
     </LinearLayout>
 
     <LinearLayout
