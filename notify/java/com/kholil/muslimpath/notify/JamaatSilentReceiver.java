@@ -13,6 +13,9 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
     /* v2.5: daily 03:00 watchdog — regenerates every window from the
        saved rules so a broken alarm chain heals itself within a day. */
     public static final String ACTION_WATCHDOG = "com.kholil.muslimpath.JAMAAT_WATCHDOG";
+    /* v3.5: fires at the jamaat time itself — removes the reminder
+       notification so it never lingers in the shade afterwards. */
+    public static final String ACTION_REMINDER_EXPIRE = "com.kholil.muslimpath.JAMAAT_REMINDER_EXPIRE";
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -54,6 +57,12 @@ public class JamaatSilentReceiver extends BroadcastReceiver {
            Settings diagnose line can prove whether alarms reach this
            receiver at all (and when one last did). */
         JamaatSilentScheduler.recordFiring(context, action);
+        if (ACTION_REMINDER_EXPIRE.equals(action)) {
+            /* v3.5: the jamaat time has arrived — from this moment
+               the "৫ মিনিট বাকি" reminder is stale; remove it. */
+            JamaatReminder.dismiss(context);
+            return;
+        }
         if (ACTION_WATCHDOG.equals(action)) {
             JamaatSilentScheduler.regenerate(context);
             JamaatSilentScheduler.reconcile(context);

@@ -1,5 +1,6 @@
 package com.kholil.muslimpath.notify;
 
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -21,6 +22,8 @@ public class JamaatReminder {
     public static final String CHANNEL_ID = "jamaat_reminder";
     public static final int NOTIFICATION_ID = 720001;
     private static final int REQUEST_CODE = 720001;
+    /* v3.5: request code of the reminder-expiry alarm. */
+    private static final int EXPIRY_REQUEST_CODE = 720002;
 
     /* v3.1: double-announcement guard. The spoken announcement is now
        started by JamaatAnnounceService at alarm time; the reminder
@@ -95,7 +98,54 @@ public class JamaatReminder {
             if (Build.VERSION.SDK_INT < 26) {
                 b.setPriority(Notification.PRIORITY_HIGH);
             }
+            /* v3.5: the reminder must not linger in the shade past
+               the jamaat time (Khalilur's stale-notification
+               report). Two mechanisms: the system timeout removes
+               it at the jamaat time on API 26+, and an exact alarm
+               at the same moment dismisses it on every level. */
+            long remainMs = jamaatMs - System.currentTimeMillis();
+            if (Build.VERSION.SDK_INT >= 26 && remainMs > 0) {
+                b.setTimeoutAfter(remainMs);
+            }
             nm.notify(NOTIFICATION_ID, b.build());
+            if (remainMs > 0) {
+                scheduleExpiry(ctx, jamaatMs);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * v3.5: schedules automatic removal of the reminder notification
+     * at the jamaat time itself. Delivered as an explicit broadcast
+     * to JamaatSilentReceiver, which is already registered in the
+     * manifest — no manifest change needed. Uses the same
+     * exact-alarm fallback pattern as the other schedulers.
+     */
+    private static void scheduleExpiry(Context ctx, long jamaatMs) {
+        try {
+            AlarmManager am = (AlarmManager)
+                    ctx.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            Intent i = new Intent(ctx, JamaatSilentReceiver.class);
+            i.setAction(JamaatSilentReceiver.ACTION_REMINDER_EXPIRE);
+            PendingIntent pi = PendingIntent.getBroadcast(ctx,
+                    EXPIRY_REQUEST_CODE, i,
+                    PendingIntent.FLAG_UPDATE_CURRENT
+                            | PendingIntent.FLAG_IMMUTABLE);
+            if (Build.VERSION.SDK_INT >= 23) {
+                try {
+                    am.setExactAndAllowWhileIdle(
+                            AlarmManager.RTC_WAKEUP, jamaatMs, pi);
+                } catch (Exception e) {
+                    am.setAndAllowWhileIdle(
+                            AlarmManager.RTC_WAKEUP, jamaatMs, pi);
+                }
+            } else if (Build.VERSION.SDK_INT >= 19) {
+                am.setExact(AlarmManager.RTC_WAKEUP, jamaatMs, pi);
+            } else {
+                am.set(AlarmManager.RTC_WAKEUP, jamaatMs, pi);
+            }
         } catch (Exception ignored) {
         }
     }

@@ -67,6 +67,8 @@ public class JamaatReminderActivity extends Activity {
                marker so a reopened page does not replay it either. */
             long jamaatMs = getIntent() == null ? 0
                     : getIntent().getLongExtra("jamaatMs", 0);
+            /* v3.5: never speak for a jamaat whose time has passed. */
+            if (jamaatMs > 0 && System.currentTimeMillis() >= jamaatMs) return;
             if (JamaatReminder.announceAlreadyStarted(jamaatMs)) return;
             JamaatReminder.markAnnounceStarted(jamaatMs);
             audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
@@ -142,6 +144,17 @@ public class JamaatReminderActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        /* v3.5: a stale open — the notification tapped after the
+           jamaat time has passed — must never show the "৫ মিনিট
+           বাকি" card or speak the announcement (Khalilur's
+           report). Remove the notification and close at once. */
+        long jamaatMs0 = getIntent() == null ? 0
+                : getIntent().getLongExtra("jamaatMs", 0);
+        if (jamaatMs0 > 0 && System.currentTimeMillis() >= jamaatMs0) {
+            JamaatReminder.dismiss(this);
+            finish();
+            return;
+        }
         String label = getIntent() == null ? null : getIntent().getStringExtra("label");
         if (label == null || label.isEmpty()) {
             // Never show a broken page without its waqt line.

@@ -72,6 +72,12 @@ public class JamaatAnnounceService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
+        /* v3.5: never announce a jamaat whose time has already
+           passed (e.g. a heavily delayed service start). */
+        if (jamaatMs > 0 && System.currentTimeMillis() >= jamaatMs) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         goForeground();
         /* Mark BEFORE playback so the reminder page, opening through
            its full-screen intent at the same moment, does not speak
