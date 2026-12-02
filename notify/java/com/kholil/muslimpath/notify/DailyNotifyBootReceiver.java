@@ -14,6 +14,10 @@ public class DailyNotifyBootReceiver extends BroadcastReceiver {
                 || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             DailyNotifyScheduler.scheduleStored(context);
+            /* v3.8: also re-register the native azan alarms from
+               their stored instants (the web layer refreshes the
+               7-day window on the next app start). */
+            AzanAlarmScheduler.scheduleStored(context);
             /* v2.9: also re-register the daily 21:30 Amal Tracker reminder. */
             AmalReminderScheduler.ensure(context);
             /* Also rebuild the jamaat reminder schedule: after an

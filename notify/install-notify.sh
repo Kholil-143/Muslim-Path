@@ -36,6 +36,18 @@ for chunk in "$ROOT"/notify/assets/announce/*.mp3.b64.part-000; do
   echo "  assets/announce/$name"
 done
 
+echo "Installing azan audio for native alarms (v3.8)..."
+# The five bundled azans ship in the repo root as base64 chunks for
+# the web layer (assets/azan/<kind>.b64.part-*); decode the same
+# chunks into the app assets so AzanPlayService can play the chosen
+# azan natively, fully offline, with the app closed.
+mkdir -p "$APP_MAIN/assets/azan"
+for kind in makkah madinah alafasy alafasyfajr fakhry; do
+  cat "$ROOT/assets/azan/$kind".b64.part-* | base64 --decode \
+      > "$APP_MAIN/assets/azan/$kind.mp3"
+  echo "  assets/azan/$kind.mp3"
+done
+
 echo "Installing FileProvider paths (v2.9)..."
 mkdir -p "$APP_MAIN/res/xml"
 cp "$ROOT/notify/res/mp_file_paths.xml" "$APP_MAIN/res/xml/mp_file_paths.xml"
@@ -56,6 +68,7 @@ if 'DailyNotifyReceiver' not in xml:
              '    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />\n'
              '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n'
              '    <uses-permission android:name="android.permission.WAKE_LOCK" />\n'
+             '    <uses-permission android:name="android.permission.VIBRATE" />\n'
              '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n')
     anchor = '<application'
     if anchor not in xml:
@@ -110,6 +123,16 @@ if 'DailyNotifyReceiver' not in xml:
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- Native waqt azan alarms (v3.8) -->
+        <receiver
+            android:name=".notify.AzanAlarmReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".notify.AzanPlayService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <!-- In-app update installer file sharing (v2.9) -->
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -160,6 +183,12 @@ new_body = ('public class MainActivity extends BridgeActivity {\n'
             '        try {\n'
             '            com.kholil.muslimpath.notify.AmalReminderScheduler.ensure(this);\n'
             '        } catch (Exception ignored) {}\n'
+            '        /* v3.8: opening the app silences a native azan that\n'
+            '           is playing (it was started by an exact alarm\n'
+            '           while the app was closed). */\n'
+            '        try {\n'
+            '            com.kholil.muslimpath.notify.AzanPlayService.stop(this);\n'
+            '        } catch (Exception ignored) {}\n'
             '        stashOpenView(getIntent());\n'
             '    }\n'
             '    @Override\n'
@@ -167,6 +196,11 @@ new_body = ('public class MainActivity extends BridgeActivity {\n'
             '        super.onNewIntent(intent);\n'
             '        setIntent(intent);\n'
             '        stashOpenView(intent);\n'
+            '        /* v3.8: bringing the app forward (e.g. tapping the\n'
+            '           azan notification) silences a playing azan. */\n'
+            '        try {\n'
+            '            com.kholil.muslimpath.notify.AzanPlayService.stop(this);\n'
+            '        } catch (Exception ignored) {}\n'
             '        try {\n'
             '            if (getBridge() != null && getBridge().getWebView() != null) {\n'
             '                getBridge().getWebView().evaluateJavascript(\n'
@@ -211,6 +245,15 @@ grep -q "KitabPdfActivity" "$MANIFEST"
 grep -q "USE_EXACT_ALARM" "$MANIFEST"
 grep -q "JamaatAnnounceService" "$MANIFEST"
 grep -q "FOREGROUND_SERVICE_MEDIA_PLAYBACK" "$MANIFEST"
+grep -q "AzanAlarmReceiver" "$MANIFEST"
+grep -q "AzanPlayService" "$MANIFEST"
+grep -q "AzanPlayService.stop" "$MAINACT"
+grep -q "VIBRATE" "$MANIFEST"
+test -s "$APP_MAIN/assets/azan/makkah.mp3"
+test -s "$APP_MAIN/assets/azan/madinah.mp3"
+test -s "$APP_MAIN/assets/azan/alafasy.mp3"
+test -s "$APP_MAIN/assets/azan/alafasyfajr.mp3"
+test -s "$APP_MAIN/assets/azan/fakhry.mp3"
 test -s "$APP_MAIN/res/xml/mp_file_paths.xml"
 test -s "$APP_MAIN/assets/announce/fajr.mp3"
 test -s "$APP_MAIN/assets/announce/dhuhr.mp3"

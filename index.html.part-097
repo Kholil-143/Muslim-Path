@@ -152,6 +152,7 @@ function saveAlarms(){
     Object.keys(ALARMS).forEach(function(k){ o.alarms[k] = { on: ALARMS[k].on, before: ALARMS[k].before, sound: ALARMS[k].sound || '' }; });
     localStorage.setItem('di_alarms', JSON.stringify(o));
   } catch (e) {}
+  syncAzanAlarmsNative();
 }
 var _asl = $('alarmSound'); if (_asl) _asl.addEventListener('change', saveAlarms);
 renderAlarmRows();
@@ -172,9 +173,67 @@ document.addEventListener('change', function(e){
 });
 $('alarmVol').addEventListener('input', function(){ if (masterGain) masterGain.gain.value = ((+this.value) || 0) / 100; if (azanEl) azanEl.volume = ((+this.value) || 0) / 100; saveAlarms(); });
 $('alarmTest').addEventListener('click', function(){ playAlarmSound(); $('alarmStop').disabled = false; toast('টেস্ট শব্দ বাজছে'); });
-function hideAlarmBanner(){ stopAzan(); $('alarmBanner').classList.add('hidden'); $('alarmStop').disabled = true; }
+function hideAlarmBanner(){ stopAzan(); if (azanNativeOwned) azanDn('stopAzan').catch(function(){}); $('alarmBanner').classList.add('hidden'); $('alarmStop').disabled = true; }
 $('alarmStop').addEventListener('click', hideAlarmBanner);
 $('alarmBannerStop').addEventListener('click', hideAlarmBanner);
+/* ================= v3.8: native azan alarms =================
+   The setInterval below only runs while the app is open, so an
+   enabled alarm stayed silent whenever the app was closed and the
+   phone asleep (the Fajr case). The enabled alarms are therefore
+   ALSO handed to the DailyNotify plugin: it registers exact
+   AlarmManager alarms for the next 7 days and the native side owns
+   the SOUND (AzanPlayService, alarm stream). This timer then keeps
+   only the in-app banner + vibration — the azan never plays twice.
+   If the plugin is unavailable (plain web), azanNativeOwned stays
+   false and the timer keeps playing the sound exactly as before.
+   Resynced on app start (below), on every settings save
+   (saveAlarms) and on every location change (refreshLocation). */
+var azanNativeOwned = false;
+var azanExactPrompted = false;
+function azanDn(method, opts){
+  if (window.Capacitor && Capacitor.nativePromise) return Capacitor.nativePromise('DailyNotify', method, opts || {});
+  return Promise.reject(new Error('no bridge'));
+}
+function azanKindFor(k){
+  var kind = (ALARMS[k] && ALARMS[k].sound) || ($('alarmSound') ? $('alarmSound').value : '');
+  if (!AZAN_PARTS[kind]) kind = 'azan:makkah';
+  return kind;
+}
+function syncAzanAlarmsNative(){
+  if (!window.Capacitor) return;
+  var c = curLoc();
+  var base = new Date();
+  var idx = { fajr:0, dhuhr:1, asr:2, maghrib:3, isha:4, sehri:5, iftar:6 };
+  var items = [];
+  for (var d = 0; d < 7; d++){
+    var day = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d);
+    var t = prayerTimes(day, c.lat, c.lng, c.tz);
+    var targets = { fajr: t.fajr, dhuhr: t.dhuhr, asr: t.asr, maghrib: t.maghrib, isha: t.isha, sehri: t.fajr - 10/60, iftar: t.maghrib };
+    for (var k in targets){
+      var a = ALARMS[k]; if (!a || !a.on) continue;
+      var trigger = new Date(timeToDate(day, targets[k]).getTime() - (a.before || 0) * 60000);
+      if (trigger.getTime() <= Date.now()) continue;
+      var kind = azanKindFor(k);
+      items.push({ id: 810000 + d * 16 + idx[k], epochMs: trigger.getTime(), waqt: k, sound: AZAN_PARTS[kind][0], label: (k === 'dhuhr' && day.getDay() === 5) ? 'জুমা' : ALARM_NAMES[k] });
+    }
+  }
+  azanDn('scheduleAzanAlarms', { items: items }).then(function(res){
+    azanNativeOwned = true;
+    /* Exact-alarm permission missing (rare — USE_EXACT_ALARM is in
+       the manifest): route the user to the system setting once per
+       session instead of letting the alarms silently go inexact. */
+    if (res && res.exact === false && items.length && !azanExactPrompted){
+      azanExactPrompted = true;
+      azanDn('requestExactAlarm').catch(function(){});
+    }
+  }).catch(function(){ /* keep the previous ownership state */ });
+}
+/* Returning to the app silences a native azan that is playing
+   (MainActivity does the same natively on open). */
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden && azanNativeOwned) azanDn('stopAzan').catch(function(){});
+});
+syncAzanAlarmsNative();
 function fireAlarm(key, before){
   var msg;
   if (before > 0) msg = bn(before) + ' মিনিট পর ' + alarmName(key) + (key === 'sehri' ? 'র সময় শেষ হবে' : (key === 'iftar' ? 'র সময় হবে' : 'র ওয়াক্ত শুরু হবে'));

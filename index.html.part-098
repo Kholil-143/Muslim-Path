@@ -1,6 +1,9 @@
 er').classList.remove('hidden');
   $('alarmStop').disabled = false;
-  playAlarmSound(key);
+  /* v3.8: when the native scheduler owns the alarms it plays the
+     azan itself at the exact instant — the in-app timer keeps only
+     the banner + vibration, so the azan never sounds twice. */
+  if (!azanNativeOwned) playAlarmSound(key);
   if (navigator.vibrate) navigator.vibrate([220, 110, 220]);
 }
 setInterval(function(){

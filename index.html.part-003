@@ -558,7 +558,7 @@ function updateWaqtCard(){
   }
 }
 function refreshLocation(){
-  renderPrayer(); updateQiblaInfo(); if (typeof renderTracker === 'function') renderTracker(); if (typeof renderAmal === 'function') renderAmal(); tickRamadan(); if (typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
+  renderPrayer(); updateQiblaInfo(); if (typeof renderTracker === 'function') renderTracker(); if (typeof renderAmal === 'function') renderAmal(); tickRamadan(); if (typeof renderRamadanDashboard === 'function') renderRamadanDashboard(); if (typeof syncAzanAlarmsNative === 'function') syncAzanAlarmsNative();
 }
 function requestGps(){
   if (!navigator.geolocation){ toast('এই ডিভাইসে লোকেশন (GPS) সুবিধা নেই'); syncLocSelects(); return; }

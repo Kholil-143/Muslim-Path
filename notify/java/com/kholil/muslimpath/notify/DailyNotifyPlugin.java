@@ -2,9 +2,12 @@ package com.kholil.muslimpath.notify;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -31,6 +34,19 @@ import org.json.JSONObject;
  *     intent (e.g. "amal" from the 21:30 Amal Tracker reminder).
  *     Moved here in the v3.5 repair: it used to live on the deleted
  *     auto-silent plugin, but was never part of that feature.
+ *   scheduleAzanAlarms({items:[{id, epochMs, waqt, sound, label}]}) —
+ *     v3.8: native waqt azan alarms. Stores the items and registers
+ *     one exact AlarmManager alarm per item (AzanAlarmScheduler);
+ *     resolves {scheduled, exact} — exact=false means the platform
+ *     withheld exact-alarm permission and inexact alarms were used
+ *     instead (the azan still fires; JS may then ask for the
+ *     permission via requestExactAlarm).
+ *   cancelAzanAlarms() — cancels every native azan alarm.
+ *   stopAzan() — stops a currently playing native azan.
+ *   checkExactAlarm() / requestExactAlarm() — the exact-alarm
+ *     permission state / the system settings screen for it
+ *     (API 31+; USE_EXACT_ALARM in the manifest normally makes this
+ *     unnecessary on API 33+).
  */
 @CapacitorPlugin(name = "DailyNotify", permissions = {
         @Permission(alias = DailyNotifyPlugin.PERM_ALIAS, strings = { Manifest.permission.POST_NOTIFICATIONS })
@@ -138,6 +154,58 @@ public class DailyNotifyPlugin extends Plugin {
     public void cancelAll(PluginCall call) {
         DailyNotifyScheduler.cancelAll(getContext());
         call.resolve();
+    }
+
+    /* ---------------- v3.8: native azan alarms ---------------- */
+
+    @PluginMethod
+    public void scheduleAzanAlarms(PluginCall call) {
+        JSArray items = call.getArray("items");
+        if (items == null) {
+            call.reject("items missing");
+            return;
+        }
+        AzanAlarmScheduler.saveAndSchedule(getContext(), items.toString());
+        JSObject ret = new JSObject();
+        ret.put("scheduled", AzanAlarmScheduler.countStored(getContext()));
+        ret.put("exact", AzanAlarmScheduler.canScheduleExact(getContext()));
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void cancelAzanAlarms(PluginCall call) {
+        AzanAlarmScheduler.cancelAll(getContext());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void stopAzan(PluginCall call) {
+        AzanPlayService.stop(getContext());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void checkExactAlarm(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("granted", AzanAlarmScheduler.canScheduleExact(getContext()));
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void requestExactAlarm(PluginCall call) {
+        boolean can = AzanAlarmScheduler.canScheduleExact(getContext());
+        if (!can && Build.VERSION.SDK_INT >= 31) {
+            try {
+                Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                i.setData(Uri.parse("package:" + getContext().getPackageName()));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(i);
+            } catch (Exception ignored) {
+            }
+        }
+        JSObject ret = new JSObject();
+        ret.put("granted", can);
+        call.resolve(ret);
     }
 
     @PluginMethod
