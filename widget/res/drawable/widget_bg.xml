@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Widget background — plain, no border frame (Khalilur asked for the
-  gold edge to be removed). The fill colour comes from widget_colors.xml,
+  Widget background. The fill colour comes from widget_colors.xml,
   which has a light (white) set in values/ and a dark (black) set in
   values-night/ — so this one drawable renders plain white by day and
-  plain black in the phone's dark mode. Rounded corners only.
+  plain black in the phone's dark mode. Rounded corners.
+  v3.8: Khalilur asked for the gold edge back (order 2026-12-02,
+  approved sample) — a 2dp gold stroke in the app accent #C9A24B
+  frames the OUTER edge, following the rounded corners. No borders
+  around the individual waqt cells (he rejected that sample).
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <corners android:radius="16dp" />
     <solid android:color="@color/widget_background" />
+    <stroke
+        android:width="2dp"
+        android:color="#C9A24B" />
 </shape>

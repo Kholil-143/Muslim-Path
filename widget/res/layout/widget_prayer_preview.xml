@@ -21,6 +21,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -36,7 +37,7 @@
             android:layout_weight="1"
             android:text="Muslim Path"
             android:textColor="#FFFFFF"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <!-- v3.2 (FIX 16): no refresh chip here either — the live
@@ -54,18 +55,20 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
         android:layout_marginTop="2dp"
         android:text="সোমবার • 01 December 2025&#10;১৭ অগ্রহায়ণ ১৪৩২ • ১০ জমাদিউস সানি ১৪৪৭ হিজরি"
         android:textColor="#D8EDE4"
-        android:textSize="10sp" />
+        android:textSize="9sp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
         android:layout_marginTop="3dp"
         android:text="পরের ওয়াক্ত: মাগরিব ৫:৩৮ PM • বাকি ১ ঘণ্টা ১২ মিনিট"
         android:textColor="#FFFFFF"
-        android:textSize="12sp"
+        android:textSize="11sp"
         android:textStyle="bold" />
 
     <LinearLayout

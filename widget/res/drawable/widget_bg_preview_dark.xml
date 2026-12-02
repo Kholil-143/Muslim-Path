@@ -10,4 +10,8 @@
     android:shape="rectangle">
     <corners android:radius="16dp" />
     <solid android:color="#000000" />
+    <!-- v3.8: same 2dp gold outer frame as the live widget_bg. -->
+    <stroke
+        android:width="2dp"
+        android:color="#C9A24B" />
 </shape>
