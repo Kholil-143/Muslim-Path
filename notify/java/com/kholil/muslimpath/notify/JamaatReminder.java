@@ -27,22 +27,48 @@ public class JamaatReminder {
 
     /* v3.1: double-announcement guard. The spoken announcement is now
        started by JamaatAnnounceService at alarm time; the reminder
-       page keeps its own playback only as a fallback. Both sides run
-       in the same process, so these markers coordinate them: whoever
-       starts speaking for a jamaat stamps it, and the other side
-       stays quiet for that jamaat. */
+       page keeps its own playback only as a fallback. Whoever starts
+       speaking for a jamaat stamps it, and the other side stays
+       quiet for that jamaat.
+       v4.1 (Khalilur's replay report): the stamp is now PERSISTENT
+       (SharedPreferences) and has no expiry window. The old static
+       in-memory marker with its 90-second window failed exactly the
+       way he described: tap the notification later — after the app
+       process was recreated, or simply more than 90 s after firing —
+       and the page spoke the announcement again. A jamaatMs uniquely
+       identifies one jamaat, so "already announced for this jamaat"
+       is a permanent fact once stamped. */
     public static volatile long lastAnnounceJamaatMs = 0;
     public static volatile long lastAnnounceAtMs = 0;
+    private static final String ANNOUNCE_PREFS = "jamaat_announce";
+    private static final String KEY_LAST_JAMAAT = "last_jamaat_ms";
+    /* v4.1: request code of the notification's content intent. */
+    private static final int CONTENT_REQUEST_CODE = 720004;
 
-    public static void markAnnounceStarted(long jamaatMs) {
+    public static void markAnnounceStarted(Context ctx, long jamaatMs) {
         lastAnnounceJamaatMs = jamaatMs;
         lastAnnounceAtMs = System.currentTimeMillis();
+        if (ctx != null && jamaatMs > 0) {
+            try {
+                ctx.getSharedPreferences(ANNOUNCE_PREFS, Context.MODE_PRIVATE)
+                        .edit().putLong(KEY_LAST_JAMAAT, jamaatMs).apply();
+            } catch (Exception ignored) {
+            }
+        }
     }
 
-    public static boolean announceAlreadyStarted(long jamaatMs) {
-        return jamaatMs > 0
-                && lastAnnounceJamaatMs == jamaatMs
-                && System.currentTimeMillis() - lastAnnounceAtMs < 90000;
+    public static boolean announceAlreadyStarted(Context ctx, long jamaatMs) {
+        if (jamaatMs <= 0) return false;
+        if (lastAnnounceJamaatMs == jamaatMs) return true;
+        if (ctx != null) {
+            try {
+                return ctx.getSharedPreferences(ANNOUNCE_PREFS,
+                        Context.MODE_PRIVATE)
+                        .getLong(KEY_LAST_JAMAAT, 0) == jamaatMs;
+            } catch (Exception ignored) {
+            }
+        }
+        return false;
     }
 
     /**
@@ -95,6 +121,27 @@ public class JamaatReminder {
                     .setFullScreenIntent(pi, true)
                     .setCategory(Notification.CATEGORY_ALARM)
                     .setAutoCancel(true);
+            /* v4.1 (Khalilur's replay report): give the notification
+               its own CONTENT intent to the main app. Until now it
+               had only the full-screen intent, so tapping the shade
+               notification re-opened the reminder page — and the
+               page spoke the announcement again. A tap now just
+               opens the app (and autoCancel clears the shade entry);
+               the full-screen intent remains for the fire-time card
+               only. */
+            try {
+                Intent launch = ctx.getPackageManager()
+                        .getLaunchIntentForPackage(ctx.getPackageName());
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    b.setContentIntent(PendingIntent.getActivity(ctx,
+                            CONTENT_REQUEST_CODE, launch,
+                            PendingIntent.FLAG_UPDATE_CURRENT
+                                    | PendingIntent.FLAG_IMMUTABLE));
+                }
+            } catch (Exception ignored) {
+            }
             if (Build.VERSION.SDK_INT < 26) {
                 b.setPriority(Notification.PRIORITY_HIGH);
             }

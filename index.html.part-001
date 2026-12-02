@@ -24,6 +24,10 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
 :root[data-theme="blue"] .waqt-card, :root[data-theme="blue"] .hero-prayer{ background:linear-gradient(165deg, #123f7f, #0a2450); }
 :root[data-theme="blue"] .nextp{ background:linear-gradient(180deg, #123f7f, #0d2b5c); }
 :root[data-theme="blue"] .loc-pill, :root[data-theme="blue"] .date-chip, :root[data-theme="blue"] .dates span{ background:linear-gradient(180deg, #123f7f, #0d2b5c); }
+/* v4.1: email icon chip — in the light theme the ✉ glyph is white-on-white;
+   give it a black border + white chip so it stands out (owner's order). */
+.mail-ico{ display:inline-block; line-height:1.25; padding:0 5px; border-radius:7px; border:1.5px solid transparent; }
+:root[data-theme="light"] .mail-ico, :root:not([data-theme="dark"]):not([data-theme="blue"]) .mail-ico{ border-color:#000000; background:#ffffff; }
 </style>
 </head>
 <body>
@@ -165,6 +169,10 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
         <tbody id="prayerBody"></tbody>
       </table>
     </div>
+    <div class="card" style="padding:12px 14px; margin-top:14px; text-align:center">
+      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজের সময়সূচি</button>
+      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময় — বেছে নেওয়া জেলা অনুযায়ী।</p>
+    </div>
     <div class="card" style="padding:14px 16px; margin-top:14px">
       <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
       <table class="ptable"><tbody id="nafalBody"></tbody></table>
@@ -195,6 +203,21 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
       <p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="alarmTest">টেস্ট শুনুন</button><button class="btn" id="alarmStop" disabled>বন্ধ করুন</button></p>
     </div>
     <p class="sub" style="margin-top:12px" id="prayerNote"></p>
+  </section>
+
+  <!-- ================= PERMANENT CALENDAR (v4.1) ================= -->
+  <section class="view" id="view-calendar">
+    <h2 class="sec">স্থায়ী ক্যালেন্ডার</h2>
+    <p class="sub" id="calLocNote"></p>
+    <div class="cal-head">
+      <button type="button" class="cal-arrow" id="calPrev" aria-label="আগের মাস">‹</button>
+      <span class="cal-title" id="calTitle">—</span>
+      <button type="button" class="cal-arrow" id="calNext" aria-label="পরের মাস">›</button>
+    </div>
+    <div class="card" style="padding:6px 0; overflow-x:auto">
+      <div id="calBody"></div>
+    </div>
+    <p class="sub">সময়গুলো বেছে নেওয়া জেলা ও অ্যাপের দৈনন্দিন হিসাব (সতর্কতামূলক ইহতিয়াতসহ) অনুযায়ী — তাই প্রতিদিনের সময়সূচির সঙ্গে মিলে যায়। জেলা বদলাতে নামাজের সময়সূচি পেজে যান।</p>
   </section>
 
   <!-- ================= QURAN ================= -->
@@ -537,7 +560,7 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
       </div>
       <div class="card" style="margin-top:12px">
         <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v4.1<br><a href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk" style="color:var(--linkc); font-weight:700">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a><br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v4.1<br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
         <p class="owner-btns" style="justify-content:flex-start; margin:10px 0 0"><a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a><a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a><a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a><a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a></p>
       </div>
     </section>

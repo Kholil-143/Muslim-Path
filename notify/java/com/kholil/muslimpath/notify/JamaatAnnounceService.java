@@ -78,11 +78,18 @@ public class JamaatAnnounceService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
+        /* v4.1: if the reminder page's fallback already announced
+           this jamaat (it can win the race to open first), stay
+           silent — the announcement is spoken exactly once. */
+        if (JamaatReminder.announceAlreadyStarted(this, jamaatMs)) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         goForeground();
         /* Mark BEFORE playback so the reminder page, opening through
            its full-screen intent at the same moment, does not speak
            the same announcement a second time. */
-        JamaatReminder.markAnnounceStarted(jamaatMs);
+        JamaatReminder.markAnnounceStarted(this, jamaatMs);
         play(asset);
         return START_NOT_STICKY;
     }

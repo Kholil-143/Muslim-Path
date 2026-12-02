@@ -201,7 +201,7 @@ print('app/build.gradle: versionCode 60, versionName "4.1"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
-# The 130 per-book Kitab covers ship as assets/kitab-cover-<i>.jpg.b64.
+# The 169 per-book Kitab covers ship as assets/kitab-cover-<i>.jpg.b64.
 # The workflow's web-asset step only decodes *.png.b64 (and its cleanup
 # deletes the other top-level .b64 files from www/), which is why the
 # first v3.8 build (run #464) shipped ZERO covers. Decode them here,
@@ -217,8 +217,8 @@ for f in "$ROOT"/assets/kitab-cover-*.jpg.b64; do
   cover_n=$((cover_n + 1))
 done
 echo "  $cover_n Kitab covers decoded."
-if [ "$cover_n" -ne 130 ]; then
-  echo "ERROR: expected 130 Kitab covers, decoded $cover_n" >&2
+if [ "$cover_n" -ne 169 ]; then
+  echo "ERROR: expected 169 Kitab covers, decoded $cover_n" >&2
   exit 1
 fi
 

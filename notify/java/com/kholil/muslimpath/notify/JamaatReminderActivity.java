@@ -68,8 +68,8 @@ public class JamaatReminderActivity extends Activity {
                     : getIntent().getLongExtra("jamaatMs", 0);
             /* v3.5: never speak for a jamaat whose time has passed. */
             if (jamaatMs > 0 && System.currentTimeMillis() >= jamaatMs) return;
-            if (JamaatReminder.announceAlreadyStarted(jamaatMs)) return;
-            JamaatReminder.markAnnounceStarted(jamaatMs);
+            if (JamaatReminder.announceAlreadyStarted(this, jamaatMs)) return;
+            JamaatReminder.markAnnounceStarted(this, jamaatMs);
             audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
             if (audioManager != null) {
                 int max = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM);

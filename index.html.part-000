@@ -90,17 +90,17 @@
   .refresh-btn.spin svg{ transform:rotate(360deg); }
   .refresh-btn:hover{ background:rgba(255,255,255,.22); }
   .hero-prayer .hp-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:3px; }
-  .hero-prayer .hp-city{ font-size:13px; color:var(--gold-2); }
-  .hero-prayer .hp-cur{ font-size:17px; font-weight:700; color:#fff; }
+  .hero-prayer .hp-city{ font-size:11.5px; color:var(--gold-2); }
+  .hero-prayer .hp-cur{ font-size:14px; font-weight:700; color:#fff; }
   .hero-prayer .hp-cur b{ color:var(--gold-2); }
   .hero-prayer .ptable{ border-radius:0; }
-  .hero-prayer .ptable td{ padding:4px 6px; }
+  .hero-prayer .ptable td{ padding:2.5px 5px; }
   .hero-prayer .ptable tbody tr{ background:transparent; border-top:1px solid rgba(255,255,255,.28); color:#ffffff; }
   .hero-prayer .ptable tbody tr:first-child{ border-top:0; }
   .hero-prayer .ptable tbody tr.now{ background:rgba(255,255,255,.20); font-weight:700; }
   .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 var(--gold); padding-left:12px; }
-  .hero-prayer .ptable td:first-child{ font-size:16px; }
-  .hero-prayer .ptable td.time{ font-size:17px; color:#fff; }
+  .hero-prayer .ptable td:first-child{ font-size:13.5px; }
+  .hero-prayer .ptable td.time{ font-size:14.5px; color:#fff; }
   .hero-prayer .hp-foot{ text-align:center; margin:4px 0 1px; }
   .hero-prayer .hp-foot button{
     background:transparent; border:1px solid var(--gold); color:var(--gold-2);
@@ -607,12 +607,12 @@
     max-width:40vw; min-height:2rem; appearance:none; -webkit-appearance:none; cursor:pointer; padding:2px 0;
   }
   .loc-pill select option{ color:#1c2a22; background:#fffdf6; }
-  .hijri-banner{ text-align:center; margin-top:18px; border:1.5px solid var(--gold); border-radius:16px; padding:14px 12px; }
+  .hijri-banner{ text-align:center; margin-top:12px; border:1.5px solid var(--gold); border-radius:16px; padding:9px 10px; }
   .hb-main{
-    font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:clamp(25px,6.4vw,36px); font-weight:700;
+    font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:clamp(20px,5.2vw,29px); font-weight:700;
     color:#ffffff; text-shadow:none; line-height:1.35;
   }
-  .hb-sub{ color:#ffffff; font-size:14.5px; margin-top:3px; text-shadow:none; }
+  .hb-sub{ color:#ffffff; font-size:12.5px; margin-top:2px; text-shadow:none; }
   /* Dark/blue themes keep the pale banner colours (light theme uses the deep gold above) */
   @media (prefers-color-scheme: dark){ .hb-main{ color:#ffffff; text-shadow:0 2px 14px rgba(0,0,0,.55); } .hb-sub{ color:var(--gold-2); text-shadow:0 1px 8px rgba(0,0,0,.6); } }
   :root[data-theme="dark"] .hb-main, :root[data-theme="blue"] .hb-main{ color:#ffffff; text-shadow:0 2px 14px rgba(0,0,0,.55); }
@@ -636,7 +636,7 @@
   .wq-live .dot{ width:8px; height:8px; border-radius:50%; background:#0b4630; animation:wqpulse 1.6s ease-in-out infinite; }
   @keyframes wqpulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
   @media (prefers-reduced-motion: reduce){ .wq-live .dot{ animation:none; } }
-  .wq-clock{ font-variant-numeric:tabular-nums; font-weight:700; color:#fff; font-size:20px; line-height:1.15; letter-spacing:.5px; white-space:nowrap; }
+  .wq-clock{ font-variant-numeric:tabular-nums; font-weight:700; color:#fff; font-size:16.5px; line-height:1.15; letter-spacing:.5px; white-space:nowrap; }
   .wq-clock small{ color:var(--gold-2); font-size:.66em; font-weight:600; }
   .arcwrap{ max-width:168px; margin:0 auto; }
   .arcwrap svg{ width:100%; height:auto; display:block; }
@@ -732,8 +732,28 @@
   .kdesc{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
   .kaction{ flex-shrink:0 }
   .kbmk{ background:none; border:none; font-size:17px; cursor:pointer; padding:2px 4px }
-  .ramtable td, .ramtable th{ white-space:nowrap }
-  .rtog{ border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:5px 10px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer }
+  .ramtable td, .ramtable th{ white-space:nowrap; font-size:13.5px }
+.cal-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 0 10px; }
+.cal-title{ font-size:19px; font-weight:700; }
+.cal-arrow{ width:44px; height:40px; font-size:24px; line-height:1; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+.caltable{ width:100%; border-collapse:collapse; }
+.caltable th, .caltable td{ padding:3px 4px; font-size:12.5px; text-align:center; white-space:nowrap; }
+.caltable thead th{ background:linear-gradient(180deg, var(--green-700), var(--green-800)); color:#f7efcd; font-weight:600; }
+.caltable tbody tr{ border-top:1px solid var(--line); }
+.caltable tbody tr.today{ background:rgba(201,162,75,.22); font-weight:700; }
+.caltable td.day{ font-weight:700; }
+.qs-step-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin:22px 0 8px; }
+.qs-step-head h3{ margin:0; }
+.qs-done{ display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; white-space:nowrap; cursor:pointer; }
+.qs-done input{ width:19px; height:19px; accent-color:#1c5c46; }
+.qs-ar{ font-family:'Amiri','Noto Naskh Arabic',serif; font-size:24px; line-height:1.9; }
+.qs-table{ width:100%; border-collapse:collapse; margin:8px 0; }
+.qs-table th, .qs-table td{ border:1px solid var(--line); padding:5px 6px; text-align:center; font-size:14px; }
+.qs-table thead th{ background:linear-gradient(180deg, var(--green-700), var(--green-800)); color:#f7efcd; }
+.qs-drills{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.qs-chip{ border:1px solid var(--line); border-radius:10px; padding:6px 12px; background:var(--card); text-align:center; }
+.qs-chip .qs-ar{ display:block; }
+  .rtog{ border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:3px 8px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer }
   .rtog.on{ background:var(--gold); color:#241a05; border-color:var(--gold) }
   tr.ramtoday td{ background:rgba(255,255,255,.14) }
 
@@ -851,7 +871,7 @@
 </style>
 <style>
 /* v2.9: Ramadan 30-day calendar rows a bit more compact (Change 13) */
-.ramtable th, .ramtable td{ padding:7px 9px; }
+.ramtable th, .ramtable td{ padding:4px 6px; }
 </style>
 <style>
 /* ==== v3.2 Fix 12: LIGHT (সাদা) theme — every dark surface turns white,

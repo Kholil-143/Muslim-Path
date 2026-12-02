@@ -470,6 +470,56 @@ function renderHomePrayer(){
   });
   $('homePrayerList').innerHTML = html + '</tbody></table>';
 }
+/* ---------- Permanent calendar (v4.1) ----------
+   Compact month table for the current year, computed with the same
+   prayerTimes() engine, selected location and built-in ihtiyat as
+   the daily lists — so it always matches the day-to-day times.
+   Left arrow = previous month, right arrow = next month (wrapping). */
+var CAL_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var calMonth = null;
+function calFmt(hoursFloat){
+  var mins = Math.round(hoursFloat * 60);
+  var h = Math.floor(mins / 60) % 24, m = mins % 60;
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return bn(h12) + ':' + bn(pad2(m));
+}
+function renderPermCal(){
+  var body = $('calBody'); if (!body) return;
+  var c = curLoc();
+  var now = new Date();
+  if (calMonth === null) calMonth = now.getMonth();
+  var y = now.getFullYear(), m = calMonth;
+  var title = $('calTitle');
+  if (title) title.textContent = CAL_MONTHS[m] + ' ' + bn(y);
+  var note = $('calLocNote');
+  if (note) note.textContent = 'জেলা: ' + c.name + ' — দুই পাশের তীর চিহ্ন দিয়ে মাস বদলান।';
+  var days = new Date(y, m + 1, 0).getDate();
+  var html = '<table class="caltable"><thead><tr><th>তারিখ</th>';
+  PRAYER_ROWS.forEach(function(p){ html += '<th>' + p[1] + '</th>'; });
+  html += '</tr></thead><tbody>';
+  for (var d = 1; d <= days; d++){
+    var dt = new Date(y, m, d);
+    var t = prayerTimes(dt, c.lat, c.lng, c.tz);
+    var isToday = d === now.getDate() && m === now.getMonth() && y === now.getFullYear();
+    html += '<tr' + (isToday ? ' class="today"' : '') + '><td class="day">' + bn(d) + '</td>';
+    PRAYER_ROWS.forEach(function(p){ html += '<td>' + calFmt(t[p[0]]) + '</td>'; });
+    html += '</tr>';
+  }
+  body.innerHTML = html + '</tbody></table>';
+}
+(function(){
+  var prev = $('calPrev'), next = $('calNext'), open = $('permCalBtn');
+  if (prev) prev.addEventListener('click', function(){
+    if (calMonth === null) calMonth = new Date().getMonth();
+    calMonth = (calMonth + 11) % 12; renderPermCal();
+  });
+  if (next) next.addEventListener('click', function(){
+    if (calMonth === null) calMonth = new Date().getMonth();
+    calMonth = (calMonth + 1) % 12; renderPermCal();
+  });
+  if (open) open.addEventListener('click', function(){ renderPermCal(); showView('calendar'); });
+})();
+
 /* ---------- Waqt card (current period, arc, progress, countdown) ---------- */
 function currentSegment(now){
   var c = curLoc();

@@ -13,9 +13,65 @@
   <section class="view" id="view-qshikkha">
     <h2 class="sec">কুরআন শিক্ষা — হরফ ও তাজউইদ</h2>
     <p class="sub">শূন্য থেকে কুরআন পড়া শেখার প্রথম ধাপ: আরবি হরফ চেনা, মাখরাজ ও তাজউইদের মূল নিয়ম। এরপর একজন শিক্ষকের কাছে সহিহ তিলাওয়াত শেখা সবচেয়ে উত্তম।</p>
+    <div class="card" style="padding:12px 14px; margin-bottom:6px">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+        <b>📈 আমার অগ্রগতি</b><span class="sub" id="qsProgressText" style="margin:0"></span>
+      </div>
+      <div style="height:8px; border-radius:99px; background:var(--line); margin-top:8px; overflow:hidden"><div id="qsProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #2e7d5f, #c9a24b); border-radius:99px"></div></div>
+      <p class="sub" style="margin:8px 0 0">নিচের ৯টি ধাপ একে একে শেষ করুন। প্রতিটি ধাপ শেখা হয়ে গেলে ধাপের পাশের "শেখা শেষ" ঘরে টিক দিন — অগ্রগতি এই ফোনেই সংরক্ষিত থাকবে।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ১: হরফ পরিচিতি ও মাখরাজ</h3><label class="qs-done"><input type="checkbox" data-qs-step="1"> শেখা শেষ</label></div>
     <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">আরবি হরফ — ২৯টি</h3>
     <div class="names" id="letterGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+    <p class="sub" style="margin-top:14px"><b>হরফের জোড়া আকার:</b> শব্দে অবস্থান অনুযায়ী বেশিরভাগ হরফের আকার বদলায়। নিচে প্রতিটি হরফের আলাদা, শব্দের শুরুতে, মাঝখানে ও শেষের আকার দেওয়া হলো। মনে রাখুন: ا د ذ ر ز و — এই হরফগুলো পরের হরফের সঙ্গে মিলে না, শুধু আগের হরফের সঙ্গে যুক্ত হয়।</p>
+    <div id="letterForms"></div>
+    <div class="card" style="padding:12px 14px">
+      <b>মাখরাজ (উচ্চারণের স্থান)</b>
+      <p style="margin:6px 0 0">প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ, প্রধান পাঁচটি অঞ্চলে ভাগ করা: <b>হলক (গলা)</b>, <b>লিসান (জিহ্বা)</b>, <b>শাফাতান (দুই ঠোঁট)</b>, <b>খাইশুম (নাকের ভেতর)</b> ও <b>জাওফ (মুখের খালি জায়গা)</b>। উদাহরণ: <span class="qs-ar">ع</span> ও <span class="qs-ar">ح</span> গলার মাঝখান থেকে, <span class="qs-ar">ق</span> জিহ্বার গোড়া থেকে, <span class="qs-ar">ك</span> জিহ্বার গোড়ার সামনের অংশ থেকে, <span class="qs-ar">ب</span> <span class="qs-ar">م</span> <span class="qs-ar">و</span> ঠোঁট থেকে উচ্চারিত হয়। মাখরাজ নির্ভুল করা মুখে মুখে শিক্ষকের কাছে শেখাই সবচেয়ে ভালো উপায়।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ২: হরকত (জবর, জের, পেশ)</h3><label class="qs-done"><input type="checkbox" data-qs-step="2"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">হরফের ওপর-নিচের ছোট চিহ্নগুলোই হরকত। <b>জবর (ফাতহা)</b> — হরফের ওপরে তির্যক দাগ, উচ্চারণ "আ"-কার; <b>জের (কাসরা)</b> — হরফের নিচে তির্যক দাগ, উচ্চারণ "ই"-কার; <b>পেশ (দাম্মা)</b> — হরফের ওপরে ছোট ওয়াও-আকৃতির চিহ্ন, উচ্চারণ "উ"-কার।</p>
+      <table class="qs-table"><thead><tr><th>হরফ</th><th>জবর দিয়ে</th><th>জের দিয়ে</th><th>পেশ দিয়ে</th></tr></thead><tbody>
+        <tr><td>বা</td><td><span class="qs-ar">بَ</span> (বা)</td><td><span class="qs-ar">بِ</span> (বি)</td><td><span class="qs-ar">بُ</span> (বু)</td></tr>
+        <tr><td>তা</td><td><span class="qs-ar">تَ</span> (তা)</td><td><span class="qs-ar">تِ</span> (তি)</td><td><span class="qs-ar">تُ</span> (তু)</td></tr>
+        <tr><td>নুন</td><td><span class="qs-ar">نَ</span> (না)</td><td><span class="qs-ar">نِ</span> (নি)</td><td><span class="qs-ar">نُ</span> (নু)</td></tr>
+        <tr><td>মিম</td><td><span class="qs-ar">مَ</span> (মা)</td><td><span class="qs-ar">مِ</span> (মি)</td><td><span class="qs-ar">مُ</span> (মু)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">মিলিত উদাহরণ: <span class="qs-ar">كَتَبَ</span> (কাতাবা — সে লিখল), <span class="qs-ar">قَرَأَ</span> (ক্বারাআ — সে পড়ল), <span class="qs-ar">عَلِمَ</span> (আলিমা — সে জানল)। প্রতিটি হরফে তিনটি হরকত দিয়ে জোরে জোরে পড়ে অনুশীলন করুন।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৩: হরফ মিলিয়ে পড়া</h3><label class="qs-done"><input type="checkbox" data-qs-step="3"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>স্তর ১ — দুই হরফের মিলন:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">بَا</span><small>বা</small></span>
+        <span class="qs-chip"><span class="qs-ar">تُو</span><small>তূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">نِي</span><small>নী</small></span>
+        <span class="qs-chip"><span class="qs-ar">يَا</span><small>ইয়া</small></span>
+        <span class="qs-chip"><span class="qs-ar">مُو</span><small>মূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">سِي</span><small>সী</small></span>
+      </div>
+      <p><b>স্তর ২ — সহজ শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">كِتَاب</span><small>কিতাব — বই</small></span>
+        <span class="qs-chip"><span class="qs-ar">قَلَم</span><small>ক্বলাম — কলম</small></span>
+        <span class="qs-chip"><span class="qs-ar">بَيْت</span><small>বাইত — ঘর</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+        <span class="qs-chip"><span class="qs-ar">مَاء</span><small>মা — পানি</small></span>
+        <span class="qs-chip"><span class="qs-ar">نَار</span><small>নার — আগুন</small></span>
+        <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
+        <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
+      </div>
+      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="qs-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৪: তানউইন, সুকুন ও তাশদিদ</h3><label class="qs-done"><input type="checkbox" data-qs-step="4"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>তানউইন (দ্বৈত হরকত):</b> হরকত দ্বিগুণ হলে শেষে "ন"-এর আওয়াজ যুক্ত হয়। দুই জবর <span class="qs-ar">كِتَابًا</span> (কিতাবান), দুই জের <span class="qs-ar">كِتَابٍ</span> (কিতাবিন), দুই পেশ <span class="qs-ar">كِتَابٌ</span> (কিতাবুন)।</p>
+      <p><b>সুকুন (জযম):</b> হরফের ওপরে ছোট চিহ্ন ( ْ ) থাকলে সেই হরফ হরকত ছাড়া, আগের হরফের সঙ্গে মিলিয়ে পড়া হয়। উদাহরণ: <span class="qs-ar">مِنْ</span> (মিন — থেকে), <span class="qs-ar">عَنْ</span> (আন — সম্পর্কে), <span class="qs-ar">قُلْ</span> (কুল — বলুন), <span class="qs-ar">لَمْ يَلِدْ</span> (লাম ইয়ালিদ — তিনি জন্ম দেননি)।</p>
+      <p style="margin-bottom:0"><b>তাশদিদ (শাদ্দা):</b> হরফের ওপরে ( ّ ) চিহ্ন থাকলে হরফটি দ্বিগুণ করে জোর দিয়ে পড়া হয় — প্রথমটি সাকিন, দ্বিতীয়টি হরকতযুক্ত। উদাহরণ: <span class="qs-ar">رَبّ</span> (রব্ব), <span class="qs-ar">إِنَّ</span> (ইন্না), <span class="qs-ar">مُحَمَّد</span> (মুহাম্মাদ)। নুন ও মিমে শাদ্দা থাকলে গুন্নাহ (নাকের আওয়াজ) করতে হয়।</p>
+    </div>
     <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif; margin-top:22px">তাজউইদের মূল নিয়ম</h3>
+    <p class="sub">(এই সারসংক্ষেপটি ধাপ ৫, ৬ ও ৭-এর বিষয়বস্তু — বিস্তারিত ব্যাখ্যা ও আরও উদাহরণ ঠিক এর পরের ধাপগুলোতে দেওয়া আছে।)</p>
     <div id="tajwidBody">
       <details class="acc"><summary>নূন সাকিনা ও তানভিনের বিধান (৪টি)</summary><div class="body">
         <p><b>১. ইজহার (স্পষ্ট করা):</b> নূন সাকিনা/তানভিনের পর حلقي হরফ (ء ه ع ح غ خ) এলে নূন স্পষ্ট উচ্চারণ হয়। উদাহরণ: مِنْ هَادٍ</p>
@@ -40,6 +96,86 @@
           <li>সম্ভব হলে একজন কারি/শিক্ষকের কাছে তিলাওয়াত শুনিয়ে শুদ্ধ করুন — এটাই সহিহ শেখার পথ।</li>
         </ol>
       </div></details>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৫: মাদ্দের নিয়ম (বিস্তারিত)</h3><label class="qs-done"><input type="checkbox" data-qs-step="5"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">মাদ্দ মানে টেনে পড়া। মাদ্দের হরফ তিনটি: জবরের পর আলিফ, পেশের পর ওয়াও সাকিন, জেরের পর ইয়া সাকিন।</p>
+      <table class="qs-table"><thead><tr><th>মাদ্দের নাম</th><th>পরিমাণ</th><th>উদাহরণ</th></tr></thead><tbody>
+        <tr><td>মাদ্দে তাবেয়ি (আসলি)</td><td>২ হরকত (১ আলিফ)</td><td><span class="qs-ar">قَالَ</span> (ক্বা-লা), <span class="qs-ar">يَقُولُ</span> (ইয়াকূ-লু)</td></tr>
+        <tr><td>মাদ্দে মুনফাসিল</td><td>২–৫ হরকত</td><td><span class="qs-ar">يَا أَيُّهَا</span> (ইয়া— আইয়ুহা) — মাদ্দের পরের শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে মুত্তাসিল</td><td>৪–৫ হরকত</td><td><span class="qs-ar">جَاءَ</span> (জা—আ), <span class="qs-ar">سَمَاء</span> (সামা—) — একই শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে লাযিম</td><td>৬ হরকত (ওয়াজিব)</td><td><span class="qs-ar">الضَّالِّينَ</span> (আদ-দোয়া—ল্লীন) — মাদ্দের পর শাদ্দা/সুকুন</td></tr>
+        <tr><td>মাদ্দে লিন</td><td>থামলে ২–৬ হরকত</td><td><span class="qs-ar">خَوْف</span> (খাওফ), <span class="qs-ar">قُرَيْش</span> (কুরাইশ) — জবরের পর ওয়াও/ইয়া সাকিন</td></tr>
+        <tr><td>মাদ্দে আরিজ লিস-সুকুন</td><td>থামলে ২/৪/৬ হরকত</td><td><span class="qs-ar">الْعَالَمِينَ</span> — থামলে শেষ হরফ সাকিন হয়ে মাদ্দ হয়</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">অনুশীলন: প্রতিটি উদাহরণ ধীরে ধীরে টেনে পড়ুন — টানার পরিমাণ আঙুল গুনে মাপতে পারেন (এক হরকত ≈ একটি আঙুল ভাঁজ করার সময়)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৬: নুন সাকিন, তানউইন ও মিম সাকিনের বিধান</h3><label class="qs-done"><input type="checkbox" data-qs-step="6"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>নুন সাকিন ও তানউইনের ৪ বিধান</b> (পরের হরফ অনুযায়ী):</p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইজহার (স্পষ্ট)</td><td>গলার হরফ ء ه ع ح غ خ-এর আগে</td><td><span class="qs-ar">مِنْ هَادٍ</span> (মিন হাদিন)</td></tr>
+        <tr><td>ইদগাম (মিলিয়ে)</td><td>ي ر م ل و ن-এর আগে — ي م و ن-এ গুন্নাহসহ, ل ر-এ গুন্নাহ ছাড়া</td><td><span class="qs-ar">مَنْ يَعْمَلُ</span> (মাই ইয়া'মালু), <span class="qs-ar">مِن رَّبِّهِمْ</span> (মির রব্বিহিম)</td></tr>
+        <tr><td>ইকলাব (বদলে)</td><td>ب-এর আগে — নুন মিম হয়ে গুন্নাহসহ</td><td><span class="qs-ar">مِنْ بَعْدِ</span> (মিম বাদি)</td></tr>
+        <tr><td>ইখফা (গোপন)</td><td>বাকি ১৫ হরফের আগে — হালকা গুন্নাহসহ</td><td><span class="qs-ar">مِنْ قَبْلُ</span> (মিন ক্ববলু)</td></tr>
+      </tbody></table>
+      <p><b>মিম সাকিনের ৩ বিধান:</b></p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইখফা শাফাবি</td><td>পরের হরফ ب হলে — গুন্নাহসহ গোপন</td><td><span class="qs-ar">تَرْمِيهِم بِحِجَارَةٍ</span> (তারমিহিম বিহিজারাহ)</td></tr>
+        <tr><td>ইদগাম শাফাবি</td><td>পরের হরফ م হলে — মিলিয়ে গুন্নাহসহ</td><td><span class="qs-ar">لَكُم مَّا كَسَبْتُمْ</span> (লাকুম মা কাসাবতুম)</td></tr>
+        <tr><td>ইজহার শাফাবি</td><td>বাকি সব হরফের আগে স্পষ্ট — و ও ف-এর আগে বিশেষ সতর্কতা</td><td><span class="qs-ar">عَلَيْهِمْ وَلَا</span> (আলাইহিম ওয়ালা)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">গুন্নাহর পরিমাণ প্রায় ২ হরকত — নাকের ভেতর আওয়াজ ধরে রাখা।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৭: ওয়াকফ (থামার নিয়ম ও চিহ্ন)</h3><label class="qs-done"><input type="checkbox" data-qs-step="7"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">তিলাওয়াতের সময় সঠিক জায়গায় থামা অর্থ ঠিক রাখার জন্য জরুরি। মুসহাফে ছোট ছোট চিহ্ন দিয়ে থামার নির্দেশনা দেওয়া থাকে:</p>
+      <table class="qs-table"><thead><tr><th>চিহ্ন</th><th>অর্থ</th></tr></thead><tbody>
+        <tr><td><span class="qs-ar">م</span></td><td>ওয়াকফে লাযিম — অবশ্যই থামতে হবে, না থামলে অর্থ বদলে যেতে পারে</td></tr>
+        <tr><td><span class="qs-ar">ط</span></td><td>থামা উত্তম</td></tr>
+        <tr><td><span class="qs-ar">ج</span></td><td>থামা ও চালিয়ে যাওয়া — দুটোই জায়েজ</td></tr>
+        <tr><td><span class="qs-ar">قلى</span></td><td>থামা উত্তম (চালানোর চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">صلى</span></td><td>চালিয়ে যাওয়া উত্তম (থামার চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">لا</span></td><td>থামা যাবে না — এখানে থামলে অর্থ বিকৃত হয়</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>মূল নিয়ম:</b> আয়াতের শেষে (۝ চিহ্নে) থামাই সুন্নাত। থামার সময় শেষ হরফটি সাধারণত সাকিন করে পড়া হয়। অর্থ অসম্পূর্ণ থাকে এমন জায়গায় থামা (ওয়াকফে কাবিহ) থেকে বিরত থাকুন। শ্বাস ফুরিয়ে গেলে এমন জায়গায় থামুন যেখানে অর্থ মোটামুটি পূর্ণ, তারপর একটু পেছন থেকে আবার শুরু করুন।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৮: অনুশীলন পাঠ — শব্দ থেকে সূরা</h3><label class="qs-done"><input type="checkbox" data-qs-step="8"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>ক) কুরআনের ছোট শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">ٱقْرَأْ</span><small>ইকরা — পড়ুন!</small></span>
+        <span class="qs-chip"><span class="qs-ar">خَلَقَ</span><small>খলাক্বা — সৃষ্টি করেছেন</small></span>
+        <span class="qs-chip"><span class="qs-ar">رَبّ</span><small>রব্ব — প্রতিপালক</small></span>
+        <span class="qs-chip"><span class="qs-ar">هُدًى</span><small>হুদা — হেদায়েত</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+      </div>
+      <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
+      <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
+      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px">
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 112)">সূরা আল-ফালাক</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 113)">সূরা আন-নাস</button>
+      </div>
+      <p class="sub" style="margin-bottom:0">প্রতিটি সূরা প্রথমে ধীরে ধীরে নিজে পড়ুন, তারপর রিডারের অডিও চালিয়ে শুনে শুনে নিজের পড়া মিলিয়ে নিন।</p>
+    </div>
+    <div class="card" style="padding:12px 14px; border-color:var(--gold)">
+      <b>🎓 এবার পূর্ণ কুরআন শরীফ</b>
+      <p style="margin:6px 0 10px">ছোট সূরাগুলো সাবলীল হলে আপনি পূর্ণ কুরআন পড়ার জন্য তৈরি। অ্যাপের কুরআন রিডারে হাফেজি পৃষ্ঠা অনুযায়ী পুরো কুরআন শরীফ পড়তে পারবেন — প্রতিদিন নির্দিষ্ট কয়েক পৃষ্ঠা করে পড়ে এগিয়ে যান।</p>
+      <button class="btn gold" type="button" onclick="showView('quran')">📖 কুরআন (হাফেজি পৃষ্ঠা) রিডারে যান</button>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৯: অগ্রগতি যাচাই</h3><label class="qs-done"><input type="checkbox" data-qs-step="9"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">প্রতিটি ধাপ শেষ করে উপরের "শেখা শেষ" ঘরে টিক দিয়েছেন তো? এই পেজের একদম ওপরে আপনার মোট অগ্রগতি দেখা যাবে। সব ধাপ সম্পন্ন হলে নিজেকে পরীক্ষা করুন: জুজ আম্মার যেকোনো ছোট সূরা না দেখে-শুনে নিজে পড়তে পারছেন কিনা।</p>
+      <p>সবচেয়ে গুরুত্বপূর্ণ কথা: এই পাঠ শুধু শুরু। সহিহ তিলাওয়াতের জন্য একজন যোগ্য কারি/শিক্ষকের কাছে নিয়মিত তিলাওয়াত শুনিয়ে যাচাই করানো অপরিহার্য — মাখরাজ ও তাজউইদের সূক্ষ্ম ভুল নিজে ধরা কঠিন।</p>
+      <button class="btn" type="button" id="qsReset">↺ অগ্রগতি মুছে আবার শুরু করুন</button>
     </div>
   </section>
 
@@ -155,7 +291,7 @@
         <p style="margin:2px 0 0; font-size:14px; color:var(--ink-2)">Hafez Khalilur Rahman</p>
         <p class="owner-btns" style="margin:12px 0 0">
           <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a>
-          <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a>
+          <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none"><span class="mail-ico" aria-hidden="true">✉️</span> ইমেইল করুন</a>
           <a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
           <a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a>
         </p>
@@ -208,7 +344,7 @@
       </p>
       <p class="owner-btns" style="margin:10px 0 0">
         <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a>
-        <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a>
+        <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none"><span class="mail-ico" aria-hidden="true">✉️</span> ইমেইল করুন</a>
         <a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
         <a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a>
       </p>
