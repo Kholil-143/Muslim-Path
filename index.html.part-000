@@ -79,7 +79,7 @@
     position:relative;
     max-width:520px; margin:8px auto 0; text-align:left;
     background:rgba(10,9,7,.68); border:1px solid var(--gold); border-radius:16px;
-    padding:9px 12px 6px; backdrop-filter:blur(3px);
+    padding:7px 10px 5px; backdrop-filter:blur(3px);
   }
   .refresh-btn{
     position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%;
@@ -89,19 +89,19 @@
   .refresh-btn svg{ width:19px; height:19px; transition:transform .6s ease; }
   .refresh-btn.spin svg{ transform:rotate(360deg); }
   .refresh-btn:hover{ background:rgba(255,255,255,.22); }
-  .hero-prayer .hp-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:4px; }
-  .hero-prayer .hp-city{ font-size:14px; color:var(--gold-2); }
-  .hero-prayer .hp-cur{ font-size:19px; font-weight:700; color:#fff; }
+  .hero-prayer .hp-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:3px; }
+  .hero-prayer .hp-city{ font-size:13px; color:var(--gold-2); }
+  .hero-prayer .hp-cur{ font-size:17px; font-weight:700; color:#fff; }
   .hero-prayer .hp-cur b{ color:var(--gold-2); }
   .hero-prayer .ptable{ border-radius:0; }
-  .hero-prayer .ptable td{ padding:6px 6px; }
+  .hero-prayer .ptable td{ padding:4px 6px; }
   .hero-prayer .ptable tbody tr{ background:transparent; border-top:1px solid rgba(255,255,255,.28); color:#ffffff; }
   .hero-prayer .ptable tbody tr:first-child{ border-top:0; }
   .hero-prayer .ptable tbody tr.now{ background:rgba(255,255,255,.20); font-weight:700; }
   .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 var(--gold); padding-left:12px; }
-  .hero-prayer .ptable td:first-child{ font-size:17.5px; }
-  .hero-prayer .ptable td.time{ font-size:19px; color:#fff; }
-  .hero-prayer .hp-foot{ text-align:center; margin:6px 0 2px; }
+  .hero-prayer .ptable td:first-child{ font-size:16px; }
+  .hero-prayer .ptable td.time{ font-size:17px; color:#fff; }
+  .hero-prayer .hp-foot{ text-align:center; margin:4px 0 1px; }
   .hero-prayer .hp-foot button{
     background:transparent; border:1px solid var(--gold); color:var(--gold-2);
     border-radius:999px; padding:6px 18px; font-weight:600; font-size:14.5px;
@@ -561,6 +561,15 @@
     border:3px solid var(--gold); color:#ffffff; font-size:36px; font-weight:700;
     box-shadow:0 10px 24px rgba(20,17,12,.3); overflow:hidden;
   }
+  /* v3.8 (item 6): multicolour ring around the Google profile photo —
+     a conic-gradient disc slowly rotating behind the round avatar;
+     the avatar itself (photo / initial) stays still on top. */
+  .pf-ring{ position:relative; width:92px; height:92px; margin:0 auto; border-radius:50%; }
+  .pf-ring::before{ content:""; position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from 0deg, #ff5f6d, #ffc371, #f9f871, #6bf178, #35a7ff, #b388ff, #ff5f6d);
+    animation:pfspin 16s linear infinite; }
+  @keyframes pfspin{ to{ transform:rotate(1turn); } }
+  .pf-ring .avatar{ position:absolute; inset:4px; width:auto; height:auto; margin:0; }
   .avatar img{ width:100%; height:100%; object-fit:cover; }
   .pstats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
   .pstats .st{ border:1px solid var(--line); border-radius:13px; padding:11px 6px; text-align:center; background:var(--surface-2); }
@@ -616,28 +625,28 @@
   .waqt-card{
     max-width:520px; margin:8px auto 0; text-align:center;
     background:rgba(10,9,7,.68); border:1px solid var(--gold); border-radius:16px;
-    padding:4px 9px 5px; backdrop-filter:blur(3px);
+    padding:3px 8px 4px; backdrop-filter:blur(3px);
     box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28);
   }
   .wq-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
   .wq-live{
-    display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:#231a04;
+    display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:#231a04;
     background:linear-gradient(180deg, var(--gold-2), var(--gold)); border-radius:999px; padding:3px 12px;
   }
   .wq-live .dot{ width:8px; height:8px; border-radius:50%; background:#0b4630; animation:wqpulse 1.6s ease-in-out infinite; }
   @keyframes wqpulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
   @media (prefers-reduced-motion: reduce){ .wq-live .dot{ animation:none; } }
-  .wq-clock{ font-variant-numeric:tabular-nums; font-weight:700; color:#fff; font-size:22px; line-height:1.15; letter-spacing:.5px; white-space:nowrap; }
+  .wq-clock{ font-variant-numeric:tabular-nums; font-weight:700; color:#fff; font-size:20px; line-height:1.15; letter-spacing:.5px; white-space:nowrap; }
   .wq-clock small{ color:var(--gold-2); font-size:.66em; font-weight:600; }
-  .arcwrap{ max-width:200px; margin:0 auto; }
+  .arcwrap{ max-width:168px; margin:0 auto; }
   .arcwrap svg{ width:100%; height:auto; display:block; }
-  .wq-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:clamp(18px,4.6vw,21px); font-weight:700; color:#fff; line-height:1.2; margin-top:-4px; }
-  .wq-end{ color:var(--gold-2); font-size:13.5px; }
-  .wq-bar{ height:6px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; margin:5px 0 4px; }
+  .wq-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:clamp(16px,4.2vw,19px); font-weight:700; color:#fff; line-height:1.2; margin-top:-4px; }
+  .wq-end{ color:var(--gold-2); font-size:12.5px; }
+  .wq-bar{ height:6px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; margin:4px 0 3px; }
   .wq-bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold), var(--green-500)); border-radius:99px; transition:width .5s linear; }
-  .wq-next{ color:#ffffff; font-size:13.5px; }
+  .wq-next{ color:#ffffff; font-size:12.5px; }
   .wq-next b{ color:var(--gold-2); }
-  .wq-cd{ color:var(--gold-2); font-weight:700; font-size:14px; font-variant-numeric:tabular-nums; margin-top:0; }
+  .wq-cd{ color:var(--gold-2); font-weight:700; font-size:13px; font-variant-numeric:tabular-nums; margin-top:0; }
 
   /* ---------- Home tile grids (vertical wrap, 4 per row) ---------- */
   .hsec{
@@ -708,9 +717,9 @@
   :root[data-theme="dark"] .owner-name, :root[data-theme="blue"] .owner-name{ background:linear-gradient(92deg,#e3c878,#fdf6da 45%,#e3c878 75%,#c9a24b); -webkit-background-clip:text; background-clip:text }
   @supports not (-webkit-background-clip:text){ .owner-name{ color:#c9a24b; -webkit-text-fill-color:currentColor } }
   .owner-btns{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap }
-  .wq-ends{ display:flex; justify-content:space-between; font-size:12.5px; color:#ffffff; margin-top:2px }
+  .wq-ends{ display:flex; justify-content:space-between; font-size:11.5px; color:#ffffff; margin-top:2px }
   .wq-ends b{ color:#ffffff }
-  .wq-nafl{ margin-top:5px; font-size:13px; color:#ffffff; text-align:center }
+  .wq-nafl{ margin-top:4px; font-size:12px; color:#ffffff; text-align:center }
   .qshort{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0 4px }
   .qshort button{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 4px; font:inherit; font-weight:700; color:var(--ink); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px }
   .qshort button span{ font-size:20px }

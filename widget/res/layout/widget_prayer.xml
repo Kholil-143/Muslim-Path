@@ -105,13 +105,18 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/widget_cell_bg"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="ফজর"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#14B8A6"
                 android:textSize="10sp" />
 
             <TextView
@@ -128,13 +133,18 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/widget_cell_bg"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="সূর্যোদয়"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#14B8A6"
                 android:textSize="10sp" />
 
             <TextView
@@ -151,14 +161,19 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/widget_cell_bg"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
                 android:id="@+id/tv_dhuhr_lbl"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="যোহর"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#14B8A6"
                 android:textSize="10sp" />
 
             <TextView
@@ -182,13 +197,18 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/widget_cell_bg"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="আসর"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#14B8A6"
                 android:textSize="10sp" />
 
             <TextView
@@ -205,13 +225,18 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/widget_cell_bg"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="সূর্যাস্ত"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#14B8A6"
                 android:textSize="10sp" />
 
             <TextView
@@ -228,13 +253,18 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/widget_cell_bg"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="মাগরিব"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#14B8A6"
                 android:textSize="10sp" />
 
             <TextView
@@ -251,13 +281,18 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/widget_cell_bg"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="এশা"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#14B8A6"
                 android:textSize="10sp" />
 
             <TextView
@@ -335,6 +370,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:gravity="center"
-        android:textColor="@color/widget_text_secondary"
+        android:textColor="#14B8A6"
         android:textSize="10sp" />
 </LinearLayout>

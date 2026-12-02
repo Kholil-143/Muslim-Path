@@ -200,6 +200,28 @@ open(path, 'w').write(s)
 print('app/build.gradle: versionCode 57, versionName "3.8"')
 PYEOF
 
+# --- Kitab covers (v3.8) -----------------------------------------------------
+# The 127 per-book Kitab covers ship as assets/kitab-cover-<i>.jpg.b64.
+# The workflow's web-asset step only decodes *.png.b64 (and its cleanup
+# deletes the other top-level .b64 files from www/), which is why the
+# first v3.8 build (run #464) shipped ZERO covers. Decode them here,
+# straight into the synced web assets, so the APK carries real
+# assets/public/assets/kitab-cover-<i>.jpg files for kitabRowHtml.
+echo "Decoding bundled Kitab covers into the app assets..."
+COVER_OUT="$APP_MAIN/assets/public/assets"
+mkdir -p "$COVER_OUT"
+cover_n=0
+for f in "$ROOT"/assets/kitab-cover-*.jpg.b64; do
+  [ -e "$f" ] || continue
+  base64 --decode "$f" > "$COVER_OUT/$(basename "${f%.b64}")"
+  cover_n=$((cover_n + 1))
+done
+echo "  $cover_n Kitab covers decoded."
+if [ "$cover_n" -ne 127 ]; then
+  echo "ERROR: expected 127 Kitab covers, decoded $cover_n" >&2
+  exit 1
+fi
+
 # --- Firebase / Google Sign-In -------------------------------------------
 bash "$ROOT/firebase/install-firebase.sh"
 

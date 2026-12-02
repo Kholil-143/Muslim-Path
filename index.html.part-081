@@ -345,7 +345,9 @@ try { var _sp = localStorage.getItem('di_profile'); if (_sp) PROFILE = JSON.pars
 function faCall(method, opts){
   if (window.Capacitor && Capacitor.nativePromise) return Capacitor.nativePromise('FirebaseAuthentication', method, opts || {});
   return Promise.reject(new Error('Firebase plugin unavailable on this device'));
-} /* { name } — এই সেশনের প্রোফাইল */
+}
+  /* Google প্রোফাইল ছবির বড় সংস্করণ (=s256-c) — ডিফল্ট s96 ছবি বড় অ্যাভাটারে ঝাপসা দেখায় */
+  function gpUrl(u){ if (!u) return ''; try { return String(u).replace(/=s\d+(?:-c)?(?:-k-no)?$/, '=s256-c'); } catch(e){ return u; } } /* { name } — এই সেশনের প্রোফাইল */
 var BOOKMARKS = []; /* { key, type, idx, label, sub } */
 function isBookmarked(key){ return BOOKMARKS.some(function(b){ return b.key === key; }); }
 function toggleBookmark(item){
@@ -401,8 +403,17 @@ function renderProfileChip(){
   if (pic){
     if (PROFILE){
       var ini = esc(PROFILE.name.trim().charAt(0) || 'ম');
-      pic.innerHTML = '<span class="bn-ini">' + ini + '</span>';
+      if (PROFILE.google && PROFILE.photo){
+        /* v3.8 (items 4+6): আসল Google ছবি, চারপাশে হরেক-রঙের রিং */
+        pic.style.position = 'relative'; pic.style.overflow = 'hidden';
+        pic.style.background = 'conic-gradient(from 0deg, #ff5f6d, #ffc371, #f9f871, #6bf178, #35a7ff, #b388ff, #ff5f6d)';
+        pic.innerHTML = '<span class="bn-ini">' + ini + '</span>' + '<img src="' + esc(gpUrl(PROFILE.photo)) + '" alt="" referrerpolicy="no-referrer" style="position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); border-radius:50%; object-fit:cover" onerror="this.remove()" />';
+      } else {
+        pic.style.background = ''; pic.style.overflow = ''; pic.style.position = '';
+        pic.innerHTML = '<span class="bn-ini">' + ini + '</span>';
+      }
     } else {
+      pic.style.background = ''; pic.style.overflow = ''; pic.style.position = '';
       pic.innerHTML = BN_PROFILE_ICON;
     }
   }

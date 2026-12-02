@@ -4,16 +4,16 @@
   which has a light (white) set in values/ and a dark (black) set in
   values-night/ — so this one drawable renders plain white by day and
   plain black in the phone's dark mode. Rounded corners.
-  v3.8: Khalilur asked for the gold edge back (order 2026-12-02,
-  approved sample) — a 2dp gold stroke in the app accent #C9A24B
-  frames the OUTER edge, following the rounded corners. No borders
-  around the individual waqt cells (he rejected that sample).
+  v3.8 FINAL (owner's approved sample 20, 2026-12-02): a single
+  1.5dp EMERALD stroke #10B981 frames the OUTER edge, following the
+  rounded corners. Each waqt cell carries its own thin white border
+  (widget_cell_bg.xml) — see widget_prayer.xml.
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <corners android:radius="16dp" />
     <solid android:color="@color/widget_background" />
     <stroke
-        android:width="2dp"
-        android:color="#C9A24B" />
+        android:width="1.5dp"
+        android:color="#10B981" />
 </shape>

@@ -33,8 +33,13 @@
   var bmkHtml = BOOKMARKS.length ? BOOKMARKS.map(function(b, i){
     return '<button class="bmk" data-open-bmk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
   }).join('') : '<p class="sub" style="margin:0">এখনো কোনো বুকমার্ক নেই। কুরআন পড়ার সময় "বুকমার্ক করুন" বা হাদিস কার্ডের "বুকমার্ক" বোতামে চাপ দিলে এখানে জমা হবে।</p>';
+  var avatarHtml = '<div class="avatar">' + esc(initial) + '</div>';
+  if (PROFILE.google && PROFILE.photo){
+    /* v3.8 (items 4+6): আসল Google প্রোফাইল ছবি (বড় =s256-c সংস্করণ), চারপাশে ধীরে ঘূর্ণায়মান হরেক-রঙের রিং; ছবি লোড না হলে নামের অক্ষরটাই থাকে */
+    avatarHtml = '<div class="pf-ring"><div class="avatar" style="border-color:transparent">' + esc(initial) + '<img src="' + esc(gpUrl(PROFILE.photo)) + '" alt="" referrerpolicy="no-referrer" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover" onerror="this.remove()" /></div></div>';
+  }
   box.innerHTML = '<div class="card" style="text-align:center; padding:24px 20px">' +
-    '<div class="avatar">' + esc(initial) + '</div>' +
+    avatarHtml +
     '<h3 style="margin:10px 0 2px; font-size:22px">' + esc(PROFILE.name) + '</h3>' +
     '<p class="sub" style="margin:0">' + (PROFILE.google ? ('Google অ্যাকাউন্ট' + (PROFILE.email ? ' • ' + esc(PROFILE.email) : '')) : 'সেশন প্রোফাইল • গেস্ট অ্যাকাউন্ট') + '</p>' +
     (PROFILE.google ? '' : '<div style="max-width:400px; margin:14px auto 0"><button class="gbtn" id="googleBtn2">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button><p id="googleNote2" class="sub" style="margin:10px 0 0; display:none"></p></div>') +
@@ -45,7 +50,7 @@
     '</div>' +
     '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: v3.8</p>' +
       '<p style="margin:10px 0 0"><a class="btn" href="https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk">⬇ সর্বশেষ আপডেট ডাউনলোড / ইনস্টল করুন</a></p>' +
-    '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">প্রোফাইল থেকে বের হয়ে যান</button></p>' +
+    '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
     '</div>' +
     '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">আমার বুকমার্ক</h3>' + bmkHtml + '</div>';
   var gb2 = $('googleBtn2'); if (gb2) gb2.addEventListener('click', googleSignInFn);
