@@ -8,12 +8,28 @@
   1.5dp EMERALD stroke #10B981 frames the OUTER edge, following the
   rounded corners. Each waqt cell carries its own thin white border
   (widget_cell_bg.xml) — see widget_prayer.xml.
+  v3.9 FIX (2026-12-02): on the owner's phone the four corners of the
+  border were CUT OFF — a shape stroke is centred on the shape's edge
+  path, so half of it fell outside the widget bounds and the
+  launcher's rounded-corner clipping chopped the corners. The shape
+  is now wrapped in a layer-list with a uniform 2dp inset on every
+  side, so the WHOLE stroke renders inside the bounds; the corner
+  radius drops 16dp -> 14dp so the inset frame still follows the
+  widget's rounded corners. Fill, emerald colour and 1.5dp width
+  unchanged.
 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <corners android:radius="16dp" />
-    <solid android:color="@color/widget_background" />
-    <stroke
-        android:width="1.5dp"
-        android:color="#10B981" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <solid android:color="@color/widget_background" />
+            <stroke
+                android:width="1.5dp"
+                android:color="#10B981" />
+        </shape>
+    </item>
+</layer-list>
