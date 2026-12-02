@@ -194,7 +194,7 @@
     <p><b style="color:#ffffff">Muslim Path</b> — কুরআন, হাদিস, দোয়া ও নামাজের সময়ের বিশ্বস্ত সঙ্গী।</p>
     <p>কুরআনের বাংলা অনুবাদ: মুহিউদ্দীন খান • তিলাওয়াত: মিশারি রাশিদ আল-আফাসি • নামাজের সময়: আপনার বেছে নেওয়া লোকেশনের স্থানাঙ্ক অনুযায়ী জ্যোতির্বিজ্ঞানের হিসাব (ডিফল্ট: ভাঙা, ফরিদপুর; ইসলামিক ফাউন্ডেশন বাংলাদেশের সময়ের কাছাকাছি; স্থানীয় মসজিদের ঘোষণা অনুসরণ করুন)।</p>
     <p>আল্লাহ আমাদের সবাইকে কুরআন-সুন্নাহ অনুযায়ী জীবন গড়ার তাওফিক দিন। আমিন।</p>
-    <div style="margin:18px auto 2px; max-width:520px; border:1px solid rgba(201,162,75,.55); border-radius:14px; padding:14px 18px; background:rgba(201,162,75,.07)">
+    <div style="margin:18px auto 2px; max-width:520px; border:1px solid rgba(201,162,75,.55); border-radius:14px; padding:14px 18px; background:rgba(201,162,75,.07)" class="owner-block">
       <p style="margin:0 0 4px; font-size:13px; color:#c9a24b">— অ্যাপের মালিক —</p>
       <p class="owner-name" style="margin:0">হাফেজ খলিলুর রহমান</p>
       <p style="margin:2px 0 0; font-size:14px; color:#e9e2c8">Hafez Khalilur Rahman</p>
