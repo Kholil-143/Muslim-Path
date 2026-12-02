@@ -187,21 +187,21 @@ fi
 # The Capacitor template defaults to versionCode 1 / versionName "1.0", which
 # is what Settings > App info showed for every release so far. Set the real
 # release version here (this script runs after `cap sync`, before the build).
-echo "Setting app version (versionName 4.0, versionCode 59)..."
+echo "Setting app version (versionName 4.1, versionCode 60)..."
 python3 - "$ROOT/android/app/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 59', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "4.0"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 60', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "4.1"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 59, versionName "4.0"')
+print('app/build.gradle: versionCode 60, versionName "4.1"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
-# The 127 per-book Kitab covers ship as assets/kitab-cover-<i>.jpg.b64.
+# The 130 per-book Kitab covers ship as assets/kitab-cover-<i>.jpg.b64.
 # The workflow's web-asset step only decodes *.png.b64 (and its cleanup
 # deletes the other top-level .b64 files from www/), which is why the
 # first v3.8 build (run #464) shipped ZERO covers. Decode them here,
@@ -217,8 +217,8 @@ for f in "$ROOT"/assets/kitab-cover-*.jpg.b64; do
   cover_n=$((cover_n + 1))
 done
 echo "  $cover_n Kitab covers decoded."
-if [ "$cover_n" -ne 127 ]; then
-  echo "ERROR: expected 127 Kitab covers, decoded $cover_n" >&2
+if [ "$cover_n" -ne 130 ]; then
+  echo "ERROR: expected 130 Kitab covers, decoded $cover_n" >&2
   exit 1
 fi
 

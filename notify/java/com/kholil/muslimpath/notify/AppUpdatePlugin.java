@@ -1,6 +1,10 @@
 package com.kholil.muslimpath.notify;
 
 import android.app.DownloadManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -18,6 +22,10 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -138,37 +146,181 @@ public class AppUpdatePlugin extends Plugin {
     }
 
     /**
-     * v2.9 (Change 10): generic file download for the Kitab section — enqueues
-     * a PDF in the public Downloads folder with the system's progress +
-     * completion notification. The WebView cannot download files, so book
-     * downloads go through here.
+     * v4.1: Kitab PDF download — APP-PRIVATE storage only (owner's order:
+     * a downloaded book must not appear in the public Downloads folder,
+     * Files or gallery apps). The file streams on a background thread
+     * (HttpURLConnection, manual redirect following — the book URLs
+     * redirect) into getFilesDir()/kitab/<sanitized name>, which is
+     * fully private to this app. Progress + completion/failure are
+     * posted as this app's own notifications on the kitab_downloads
+     * channel (the system DownloadManager notification is gone with
+     * DownloadManager). The call resolves as soon as the download
+     * thread starts; JS polls kitabStatus(), which reports completion
+     * by the finished file's existence. A partial file is deleted on
+     * failure so kitabStatus() stays false.
      */
+    private static final String KITAB_DL_CHANNEL = "kitab_downloads";
+
+    private File kitabDir() {
+        File dir = new File(getContext().getFilesDir(), "kitab");
+        if (!dir.exists()) dir.mkdirs();
+        return dir;
+    }
+
     @PluginMethod
     public void downloadFile(PluginCall call) {
-        String url = call.getString("url");
+        final String url = call.getString("url");
         String fileName = call.getString("fileName", "book.pdf");
-        String title = call.getString("title", fileName);
+        final String title = call.getString("title", fileName);
         if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
             call.reject("bad url");
             return;
         }
-        String safe = fileName.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
-        if (safe.isEmpty()) safe = "book.pdf";
+        final String safe = kitabSafeName(fileName);
+        final Context appCtx = getContext().getApplicationContext();
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                File dir = new File(appCtx.getFilesDir(), "kitab");
+                if (!dir.exists()) dir.mkdirs();
+                File part = new File(dir, safe + ".part");
+                File dest = new File(dir, safe);
+                boolean ok = false;
+                try {
+                    kitabNotifyOn(appCtx, safe, title, "ডাউনলোড শুরু হয়েছে…", -1, false);
+                    String current = url;
+                    HttpURLConnection conn = null;
+                    for (int hop = 0; hop <= 5; hop++) {
+                        conn = (HttpURLConnection) new URL(current).openConnection();
+                        conn.setInstanceFollowRedirects(false);
+                        conn.setConnectTimeout(30000);
+                        conn.setReadTimeout(60000);
+                        conn.setRequestProperty("User-Agent",
+                                "Mozilla/5.0 (Linux; Android) MuslimPath");
+                        int code = conn.getResponseCode();
+                        if (code >= 300 && code < 400) {
+                            String loc = conn.getHeaderField("Location");
+                            conn.disconnect();
+                            if (loc == null || loc.isEmpty()) {
+                                throw new Exception("redirect without location");
+                            }
+                            current = new URL(new URL(current), loc).toString();
+                            conn = null;
+                            continue;
+                        }
+                        if (code != HttpURLConnection.HTTP_OK) {
+                            throw new Exception("http " + code);
+                        }
+                        break;
+                    }
+                    if (conn == null) throw new Exception("too many redirects");
+                    long total = conn.getContentLength();
+                    InputStream in = conn.getInputStream();
+                    FileOutputStream out = new FileOutputStream(part);
+                    byte[] buf = new byte[65536];
+                    byte[] head = new byte[1024];
+                    int headLen = 0;
+                    long doneBytes = 0;
+                    long lastNotify = 0;
+                    int n;
+                    while ((n = in.read(buf)) != -1) {
+                        if (headLen < head.length) {
+                            int take = Math.min(n, head.length - headLen);
+                            System.arraycopy(buf, 0, head, headLen, take);
+                            headLen += take;
+                        }
+                        out.write(buf, 0, n);
+                        doneBytes += n;
+                        long now = System.currentTimeMillis();
+                        if (now - lastNotify > 700) {
+                            lastNotify = now;
+                            int pct = total > 0
+                                    ? (int) (doneBytes * 100 / total) : -1;
+                            kitabNotifyOn(appCtx, safe, title,
+                                    pct >= 0 ? "ডাউনলোড হচ্ছে… " + pct + "%"
+                                            : "ডাউনলোড হচ্ছে…", pct, false);
+                        }
+                    }
+                    out.flush();
+                    out.close();
+                    in.close();
+                    conn.disconnect();
+                    // Real PDFs carry %PDF within the first 1024 bytes;
+                    // an HTML error page (e.g. a Drive interstitial) fails.
+                    boolean isPdf = false;
+                    for (int i = 0; i + 4 <= headLen; i++) {
+                        if (head[i] == '%' && head[i + 1] == 'P'
+                                && head[i + 2] == 'D' && head[i + 3] == 'F') {
+                            isPdf = true;
+                            break;
+                        }
+                    }
+                    if (!isPdf || part.length() == 0) {
+                        throw new Exception("not a pdf");
+                    }
+                    if (dest.exists()) dest.delete();
+                    if (!part.renameTo(dest)) {
+                        throw new Exception("rename failed");
+                    }
+                    ok = true;
+                } catch (Exception e) {
+                    ok = false;
+                } finally {
+                    if (part.exists()) part.delete();
+                    if (ok) {
+                        kitabNotifyOn(appCtx, safe, title,
+                                "ডাউনলোড সম্পন্ন হয়েছে", 100, true);
+                    } else {
+                        kitabNotifyOn(appCtx, safe, title,
+                                "ডাউনলোড ব্যর্থ হয়েছে — আবার চেষ্টা করুন", -1, true);
+                    }
+                }
+            }
+        });
+        t.start();
+        JSObject ret = new JSObject();
+        ret.put("started", true);
+        call.resolve(ret);
+    }
+
+    /** Static twin of kitabNotify usable from the download thread. */
+    private static void kitabNotifyOn(Context ctx, String safe, String title,
+                                      String text, int percent, boolean done) {
         try {
-            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
-            req.setTitle(title);
-            req.setDescription(safe);
-            req.setMimeType("application/pdf");
-            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, safe);
-            DownloadManager dm = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-            if (dm == null) { call.reject("no download manager"); return; }
-            long id = dm.enqueue(req);
-            JSObject ret = new JSObject();
-            ret.put("id", id);
-            call.resolve(ret);
-        } catch (Exception e) {
-            call.reject("enqueue failed: " + e.getMessage());
+            NotificationManager nm = (NotificationManager)
+                    ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel(
+                        KITAB_DL_CHANNEL, "কিতাব ডাউনলোড",
+                        NotificationManager.IMPORTANCE_DEFAULT);
+                ch.setDescription("কিতাবের PDF ডাউনলোডের অগ্রগতি ও সম্পন্ন হওয়ার খবর");
+                nm.createNotificationChannel(ch);
+            }
+            Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(ctx, KITAB_DL_CHANNEL)
+                    : new Notification.Builder(ctx);
+            b.setSmallIcon(ctx.getApplicationInfo().icon)
+                    .setContentTitle(title)
+                    .setContentText(text)
+                    .setAutoCancel(true)
+                    .setOnlyAlertOnce(true);
+            if (!done) {
+                if (percent >= 0) b.setProgress(100, percent, false);
+                else b.setProgress(0, 0, true);
+            }
+            Intent launch = ctx.getPackageManager()
+                    .getLaunchIntentForPackage(ctx.getPackageName());
+            if (launch != null) {
+                launch.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                b.setContentIntent(PendingIntent.getActivity(ctx, 0, launch,
+                        PendingIntent.FLAG_UPDATE_CURRENT
+                                | PendingIntent.FLAG_IMMUTABLE));
+            }
+            int id = 400000 + (Math.abs(safe.hashCode()) % 100000);
+            nm.notify(id, b.build());
+        } catch (Exception ignored) {
         }
     }
 
@@ -208,14 +360,14 @@ public class AppUpdatePlugin extends Plugin {
         }
     }
 
-    /* ----- v3.0: Kitab downloaded-PDF state + offline open -----
-       Kitab downloads made through downloadFile() land in the public
-       Downloads folder via DownloadManager. DownloadManager only ever
-       reports THIS app's own downloads, so scanning its successful
-       downloads reliably answers "is this book's file here?" — it
-       covers books downloaded by older app versions too, and it
-       survives app restarts because it reads the live system state,
-       not app-local flags. */
+    /* ----- Kitab downloaded-PDF state + offline open -----
+       v4.1: downloadFile() saves into the app-private kitab dir
+       (getFilesDir()/kitab), so kitabStatus() checks there FIRST.
+       Books downloaded by older versions sit in the public Downloads
+       folder; those are still recognised (DownloadManager's successful
+       downloads for this app + a direct folder check) so an existing
+       library keeps working, and kitabOpenInApp() falls back to the
+       public copy when no private copy exists. */
 
     private static String kitabSafeName(String name) {
         String safe = name.replace('\\', '_').replace('/', '_').replace(':', '_')
@@ -275,9 +427,12 @@ public class AppUpdatePlugin extends Plugin {
         Map<String, Long> done = successfulDownloads();
         File dlDir = Environment.getExternalStoragePublicDirectory(
                 Environment.DIRECTORY_DOWNLOADS);
+        File privDir = kitabDir();
         JSObject results = new JSObject();
         for (String n : want) {
-            boolean ok = done.containsKey(n);
+            File pf = new File(privDir, n);
+            boolean ok = pf.exists() && pf.length() > 0;
+            if (!ok) ok = done.containsKey(n);
             if (!ok && dlDir != null) ok = new File(dlDir, n).exists();
             results.put(n, ok);
         }
@@ -331,9 +486,11 @@ public class AppUpdatePlugin extends Plugin {
     /**
      * v3.1: open a downloaded Kitab PDF INSIDE the app (KitabPdfActivity,
      * PdfRenderer) — the owner's rule is that a downloaded book never
-     * opens in an external viewer app or a browser. The file is the one
-     * downloadFile() saved into the public Downloads folder under the
-     * same sanitized name kitabStatus() checks.
+     * opens in an external viewer app or a browser. v4.1: the file is
+     * resolved from the app-private kitab dir first (where downloadFile()
+     * now saves), falling back to the public Downloads copy left by an
+     * older app version, under the same sanitized name kitabStatus()
+     * checks.
      */
     @PluginMethod
     public void kitabOpenInApp(PluginCall call) {
@@ -345,9 +502,12 @@ public class AppUpdatePlugin extends Plugin {
         String title = call.getString("title", name);
         String safe = kitabSafeName(name);
         try {
-            File f = new File(Environment
-                    .getExternalStoragePublicDirectory(
-                            Environment.DIRECTORY_DOWNLOADS), safe);
+            File f = new File(kitabDir(), safe);
+            if (!f.exists() || f.length() == 0) {
+                f = new File(Environment
+                        .getExternalStoragePublicDirectory(
+                                Environment.DIRECTORY_DOWNLOADS), safe);
+            }
             if (!f.exists()) { call.reject("not_found"); return; }
             Intent it = new Intent(getContext(), KitabPdfActivity.class);
             it.putExtra("path", f.getAbsolutePath());

@@ -21,6 +21,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg_compact"
+    android:gravity="center_vertical"
     android:orientation="vertical"
     android:padding="8dp">
 
@@ -42,7 +43,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="start"
                 android:textColor="@color/widget_compact_text_dates"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -51,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:textColor="@color/widget_compact_accent"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -60,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="@color/widget_compact_text_dates"
-                android:textSize="11sp"
+                android:textSize="10sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
         </LinearLayout>
@@ -88,7 +89,7 @@
                 android:singleLine="true"
                 android:text="Muslim Path"
                 android:textColor="@color/widget_compact_accent"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
@@ -107,7 +108,7 @@
             android:gravity="start"
             android:textColor="@color/widget_compact_text_dates"
             android:textStyle="bold"
-            android:textSize="10sp" />
+            android:textSize="9sp" />
 
         <TextView
             android:id="@+id/tv_sunset_c"
@@ -117,13 +118,13 @@
             android:gravity="end"
             android:textColor="@color/widget_compact_text_dates"
             android:textStyle="bold"
-            android:textSize="10sp" />
+            android:textSize="9sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="19dp"
         android:orientation="horizontal">
 
         <LinearLayout
