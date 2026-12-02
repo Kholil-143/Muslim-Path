@@ -54,12 +54,27 @@ import org.json.JSONObject;
  * silence window its saved ringer mode is restored — once. The old
  * component is addressed by its class-name string only, because the
  * class itself no longer exists in the app.
+ *
+ * v4.0: a master switch in the "আমার মসজিদ" section gates the
+ * whole reminder. The state lives in KEY_ENABLED in the same prefs
+ * and DEFAULTS TO OFF — including for upgraders whose saved rules
+ * predate the switch — so after the update nobody gets the
+ * card/announcement until they turn the switch on. regenerate()
+ * checks the flag before anything else: off means every reminder
+ * alarm is cancelled and no windows are stored, while the saved
+ * rules are kept untouched so turning the switch on rebuilds the
+ * schedule from them exactly as before. The azan alarms run on a
+ * separate scheduler and are NOT gated by this flag.
  */
 public class JamaatReminderScheduler {
     private static final String PREFS = "jamaat_silent";
     private static final String KEY_ITEMS = "items";
     private static final String KEY_RULES = "rules";
     private static final String KEY_RULES_BACKUP = "rules_backup";
+    /* v4.0: the "আমার মসজিদ" master switch for this reminder.
+       Absent = OFF (the default for everyone, upgraders included);
+       written only via DailyNotifyPlugin (the in-app switch). */
+    private static final String KEY_ENABLED = "reminder_enabled";
     /* Legacy auto-silent state keys — read only by the one-time
        neutralisation in regenerate(); never written anymore. */
     private static final String KEY_ACTIVE = "active";
@@ -109,6 +124,19 @@ public class JamaatReminderScheduler {
      */
     public static void regenerate(Context ctx) {
         neutralizeLegacySilence(ctx);
+        if (!isEnabled(ctx)) {
+            /* v4.0: the master switch is OFF (the default for
+               everyone): cancel every reminder alarm and store no
+               windows. The saved rules are NOT touched, so turning
+               the switch on later rebuilds the schedule from them
+               exactly as before. The daily watchdog stays armed so
+               this gate re-applies itself every day and the chain
+               still self-heals. */
+            cancelAlarms(ctx);
+            prefs(ctx).edit().remove(KEY_ITEMS).apply();
+            scheduleWatchdog(ctx);
+            return;
+        }
         SharedPreferences sp = prefs(ctx);
         String rulesJson = sp.getString(KEY_RULES, null);
         JSONObject rules = null;
@@ -237,6 +265,37 @@ public class JamaatReminderScheduler {
         if (pi != null) {
             if (am != null) am.cancel(pi);
             pi.cancel();
+        }
+    }
+
+    /** v4.0: is the "আমার মসজিদ" master switch for this reminder
+        on? Defaults to OFF when the key is absent — the state every
+        upgrader is in until they turn the switch on in the app. */
+    public static boolean isEnabled(Context ctx) {
+        return prefs(ctx).getBoolean(KEY_ENABLED, false);
+    }
+
+    /**
+     * v4.0: records the master switch state and keeps the stored
+     * rules' "master" field in step with it (both copies), so the
+     * pre-v4.0 master check inside regenerate() can never disagree
+     * with the switch. The rest of the rules — the waqt times and
+     * durations and the জুমা entry — is rewritten unchanged. The
+     * caller runs regenerate() afterwards to apply the new state.
+     */
+    public static void setEnabled(Context ctx, boolean on) {
+        SharedPreferences sp = prefs(ctx);
+        sp.edit().putBoolean(KEY_ENABLED, on).apply();
+        String[] keys = {KEY_RULES, KEY_RULES_BACKUP};
+        for (int i = 0; i < keys.length; i++) {
+            String json = sp.getString(keys[i], null);
+            if (json == null) continue;
+            try {
+                JSONObject r = new JSONObject(json);
+                r.put("master", on);
+                sp.edit().putString(keys[i], r.toString()).apply();
+            } catch (Exception ignored) {
+            }
         }
     }
 

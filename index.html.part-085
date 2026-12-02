@@ -203,6 +203,33 @@ function renderMyMosque(){
   for (var k in MYMOSQUE.times){ if (!MYMOSQUE.times[k]) continue; rows += '<div class="tk-row"><span class="nm">' + k + ' জামাত</span><span class="tm">' + fmtClockVal(MYMOSQUE.times[k]) + '</span></div>'; }
   box.innerHTML = '<div class="card"><h3 style="margin-top:0">' + esc(MYMOSQUE.name) + '</h3>' + (MYMOSQUE.area ? '<p class="sub" style="margin-top:0">' + esc(MYMOSQUE.area) + '</p>' : '') + rows + '</div>';
 }
+/* v4.0: master switch for the jamaat reminder (the button at the
+   top of this section). DEFAULT OFF for everyone: the localStorage
+   key is absent until the user turns the switch on, and the native
+   side defaults off as well, so after this update nobody gets the
+   reminder card/announcement until they opt in here. Toggling
+   reaches the native scheduler immediately — no form save needed —
+   and the form save below also carries the current switch state. */
+var JR_KEY = 'di_jamaat_reminder_on';
+function jamaatReminderOn(){
+  try { return localStorage.getItem(JR_KEY) === '1'; } catch (e) { return false; }
+}
+function renderMmReminderBtn(){
+  var b = $('mmReminderBtn'); if (!b) return;
+  var on = jamaatReminderOn();
+  b.className = 'tk' + (on ? ' done' : '');
+  b.textContent = on ? '✓ রিমাইন্ডার অন' : 'রিমাইন্ডার অফ';
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function syncJamaatReminderEnabled(){
+  try {
+    var C = window.Capacitor;
+    if (!C || !C.nativePromise) return;
+    C.nativePromise('DailyNotify', 'setJamaatReminderEnabled', {
+      enabled: jamaatReminderOn()
+    }).catch(function(){});
+  } catch (e) {}
+}
 /* v3.6: the times saved here drive the native jamaat reminder — the
    plugin writes them into the reminder rules and rebuilds the
    schedule, so the announcement + full-screen card come 5 minutes
@@ -217,7 +244,8 @@ function syncMosqueReminder(){
     var t = (MYMOSQUE && MYMOSQUE.times) || {};
     C.nativePromise('DailyNotify', 'setMosqueJamaat', {
       fajr: t['ফজর'] || '', dhuhr: t['যোহর'] || '', asr: t['আসর'] || '',
-      maghrib: t['মাগরিব'] || '', isha: t['এশা'] || '', jumuah: t['জুমা'] || ''
+      maghrib: t['মাগরিব'] || '', isha: t['এশা'] || '', jumuah: t['জুমা'] || '',
+      enabled: jamaatReminderOn()
     }).catch(function(){});
   } catch (e) {}
 }
@@ -243,6 +271,16 @@ try {
 } catch (e) {}
 fillMyMosqueForm();
 renderMyMosque();
+/* v4.0: reflect the stored switch state and wire the toggle. */
+renderMmReminderBtn();
+var _mmReminderBtn = $('mmReminderBtn');
+if (_mmReminderBtn) _mmReminderBtn.addEventListener('click', function(){
+  var on = !jamaatReminderOn();
+  try { localStorage.setItem(JR_KEY, on ? '1' : '0'); } catch (e) {}
+  renderMmReminderBtn();
+  syncJamaatReminderEnabled();
+  toast(on ? 'জামাতের রিমাইন্ডার চালু করা হয়েছে' : 'জামাতের রিমাইন্ডার বন্ধ করা হয়েছে');
+});
 $('mmSave').addEventListener('click', function(){
   var name = $('mmName').value.trim();
   if (!name){ toast('আগে মসজিদের নাম লিখুন'); $('mmName').focus(); return; }

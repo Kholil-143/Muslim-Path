@@ -25,10 +25,19 @@ import org.json.JSONObject;
  *     items and (re)schedules one AlarmManager alarm per item.
  *   cancelAll() — cancels every stored alarm.
  *   checkPermission() / requestPermission() — POST_NOTIFICATIONS (API 33+).
- *   setMosqueJamaat({fajr, dhuhr, asr, maghrib, isha, jumuah}) —
+ *   setMosqueJamaat({fajr, dhuhr, asr, maghrib, isha, jumuah,
+ *     enabled}) —
  *     v3.6: the "আমার মসজিদ" (My Mosque) save. The six jamaat times
  *     from that form ("HH:MM", empty = not set) become the jamaat
- *     reminder rules and the schedule is rebuilt natively.
+ *     reminder rules and the schedule is rebuilt natively. v4.0:
+ *     the save also carries the reminder's master switch state
+ *     ("enabled"; absent = keep the stored switch state).
+ *   setJamaatReminderEnabled({enabled}) —
+ *     v4.0: the master ON/OFF switch for the jamaat reminder in the
+ *     "আমার মসজিদ" section (default OFF for everyone). Flips the
+ *     native enabled flag and regenerates at once: OFF cancels
+ *     every scheduled reminder alarm; ON rebuilds the schedule
+ *     from the currently saved rules.
  *   consumePendingView() — returns (and clears) a pending "open this
  *     view" request stashed by MainActivity from a notification launch
  *     intent (e.g. "amal" from the 21:30 Amal Tracker reminder).
@@ -84,7 +93,9 @@ public class DailyNotifyPlugin extends Plugin {
      * v3.6: writes the My Mosque jamaat times into the reminder
      * rules (primary + backup copies in the "jamaat_silent" prefs)
      * and regenerates the schedule. A waqt with a valid time is on,
-     * an empty/invalid one is off; master is on. Durations are the
+     * an empty/invalid one is off; master follows the v4.0 switch
+     * (the "enabled" argument, or the stored switch state when the
+     * argument is absent). Durations are the
      * old settings UI's per-waqt defaults (fajr 25, dhuhr 20,
      * asr 15, maghrib 15, isha 20, jumuah 20 minutes) — in the
      * reminder-only world the duration is just the receiver's
@@ -106,7 +117,10 @@ public class DailyNotifyPlugin extends Plugin {
             waqts.put("maghrib", waqtRule(call, "maghrib", 15));
             waqts.put("isha", waqtRule(call, "isha", 20));
             JSONObject rules = new JSONObject();
-            rules.put("master", true);
+            Boolean enabledArg = call.getBoolean("enabled");
+            boolean enabled = enabledArg != null ? enabledArg
+                    : JamaatReminderScheduler.isEnabled(getContext());
+            rules.put("master", enabled);
             rules.put("waqts", waqts);
             rules.put("jumuah", waqtRule(call, "jumuah", 20));
             String json = rules.toString();
@@ -114,6 +128,7 @@ public class DailyNotifyPlugin extends Plugin {
                     "jamaat_silent", Context.MODE_PRIVATE);
             sp.edit().putString("rules", json)
                     .putString("rules_backup", json).apply();
+            JamaatReminderScheduler.setEnabled(getContext(), enabled);
             JamaatReminderScheduler.regenerate(getContext());
             JSObject ret = new JSObject();
             ret.put("ok", true);
@@ -121,6 +136,29 @@ public class DailyNotifyPlugin extends Plugin {
         } catch (Exception e) {
             call.reject("setMosqueJamaat failed: " + e.getMessage());
         }
+    }
+
+    /**
+     * v4.0: the master switch for the jamaat reminder. Records the
+     * new state natively (which also keeps the stored rules' master
+     * field in step) and regenerates immediately, so toggling takes
+     * effect at once without a My Mosque form re-save: OFF cancels
+     * every scheduled reminder alarm, ON rebuilds the schedule from
+     * the currently saved rules exactly as a save would.
+     */
+    @PluginMethod
+    public void setJamaatReminderEnabled(PluginCall call) {
+        Boolean enabled = call.getBoolean("enabled");
+        if (enabled == null) {
+            call.reject("enabled missing");
+            return;
+        }
+        JamaatReminderScheduler.setEnabled(getContext(), enabled);
+        JamaatReminderScheduler.regenerate(getContext());
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        ret.put("enabled", enabled);
+        call.resolve(ret);
     }
 
     /** One waqt's rule entry from a "HH:MM" plugin argument. */
