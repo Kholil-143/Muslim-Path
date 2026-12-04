@@ -2,55 +2,40 @@
 <!--
   Compact widget (উইজেট #2, ছোট উইজেট) FIXED colours — v3.3 (FIX 18).
   Khalilur's standing order: widget #2 stays WHITE with BLACK writing,
-  ALWAYS — whatever the phone's day/night mode. In v3.2 only the picker
-  preview was white; the live widget still followed the phone theme
-  through values/ + values-night/widget_colors.xml, so on his
-  dark-mode phone it rendered black.
+  ALWAYS — whatever the phone's day/night mode. These names live ONLY
+  in values/ (no values-night variant), so Android can never swap
+  them for a dark set. Widgets #1 and #3 do not use these names.
 
-  These names are used ONLY by widget_compact.xml (text colours) and
-  drawable/widget_bg_compact.xml (background). They deliberately live
-  ONLY in values/ — there is NO values-night/widget_colors_compact.xml
-  — so Android can never swap them for a dark set. The values mirror
-  the light set of widget_colors.xml, which is the white design
-  Khalilur approved. Widgets #1 (black) and #3 (colourful) do not use
-  these names and are untouched.
-
-  v4.2 (Khalilur, 2026-12-04): BRIGHTER colouring in line with the new
-  "Bright Vivid Light" app design — the accent turns vivid emerald
-  (was deep gold), each waqt label gets its own vivid colour from the
-  same palette as the app's home tiles, and the sunrise/sunset lines
-  get emerald tints. The white background and the black /
-  near-black main text are UNCHANGED (his standing identity for #2).
-  REVISION (same day, his order): NO orange/amber anywhere in this
-  widget — the যোহর/আসর labels and sunrise/sunset lines use teal,
-  royal blue and emerald tones instead.
+  v4.2 FINAL (Khalilur, 2026-12-04): the widget was rebuilt to the
+  approved final sample (widget2-sample2.html) — header (নামাজের সময়
+  + district, brand at the right), ONE date line, the next-waqt band,
+  and SIX centred cells (ফজর, সূর্যোদয়, যোহর, আসর, মাগরিব, ইশা).
+  Texts are EXACTLY the sample's — the rain line is GONE.
+  The band + the next-waqt cell highlight ROTATE colour every hour:
+  emerald -> blue -> orange -> violet -> rose -> teal (drawables
+  widget_c2_band_0..5 / widget_c2_cell_0..5, chosen by hour % 6 in
+  the provider). The বাকি pill and the পরবর্তী chip stay WHITE with
+  dark text on every colour. Cell labels follow the sample: soft
+  grey-green, the সূর্যোদয় label deep emerald.
 -->
 <resources>
     <!-- Always white background -->
     <color name="widget_compact_background">#FFFFFF</color>
 
-    <!-- Near-black main text (prayer times) on white -->
-    <color name="widget_compact_text_primary">#1B1B1B</color>
-    <!-- Shared label green — kept for any label without its own colour -->
-    <color name="widget_compact_text_secondary">#0D9488</color>
-    <!-- Pure black for the dates / weather lines
-         (v3.4: Khalilur asked for darker black so they read clearly on white) -->
-    <color name="widget_compact_text_dates">#000000</color>
-    <!-- Vivid emerald accent (app name + next-prayer line), v4.2;
-         replaces the deep gold #8C6D00 of v3.3–v4.1 -->
-    <color name="widget_compact_accent">#059669</color>
+    <!-- Sample ink: near-black green for times and the title -->
+    <color name="widget_compact_text_primary">#12291F</color>
+    <!-- Secondary ink: district line + the non-Hijri part of the date line -->
+    <color name="widget_compact_text_secondary">#4C6A5A</color>
+    <!-- Deep emerald: Hijri date, সূর্যোদয় label, brand name -->
+    <color name="widget_compact_accent">#065F46</color>
 
-    <!-- v4.2: one vivid colour per waqt label, matching the app's
-         Bright Vivid Light home-tile palette (darkened one step where
-         needed so 10sp text stays readable on white) -->
-    <color name="widget_compact_label_fajr">#0284C7</color>
-    <color name="widget_compact_label_dhuhr">#0D9488</color>
-    <color name="widget_compact_label_asr">#2563EB</color>
-    <color name="widget_compact_label_maghrib">#E11D48</color>
-    <color name="widget_compact_label_isha">#7C3AED</color>
+    <!-- Cell labels (sample): soft grey-green; sunrise deep emerald -->
+    <color name="widget_compact_label">#71857A</color>
+    <color name="widget_compact_label_sunrise">#065F46</color>
 
-    <!-- v4.2: emerald tints for the sunrise / sunset lines
-         (no orange/amber in this widget — Khalilur's order) -->
-    <color name="widget_compact_sunrise">#059669</color>
-    <color name="widget_compact_sunset">#047857</color>
+    <!-- On the highlighted (next) cell: label turns pale mint, time white -->
+    <color name="widget_compact_highlight_label">#D9F5E6</color>
+    <color name="widget_compact_highlight_text">#FFFFFF</color>
+    <!-- Pill / chip text: dark on the always-white pill -->
+    <color name="widget_compact_pill_text">#12291F</color>
 </resources>

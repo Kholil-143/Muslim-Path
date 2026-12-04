@@ -1,28 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Second, smaller and plainer widget layout (Khalilur's spec):
-     top-left Hijri then Bengali date; next waqt + countdown; tomorrow's
-     rain line; sunrise LEFT / sunset RIGHT just above the bottom line;
-     the five waqt times in a single line at the very bottom.
-     v2.4 (Khalilur): the empty space on the RIGHT of the top lines now
-     carries the app logo + app name, like the first widget's header.
-     v3.3 (FIX 18): this widget is ALWAYS white with black writing,
-     whatever the phone's day/night mode (Khalilur's standing order).
-     It therefore uses ONLY the fixed colour set in
-     values/widget_colors_compact.xml (no night variant exists) and
-     v3.4 (FIX 21): top feature texts +1-2sp, waqt row pushed down.
-     v3.5: top feature texts eased back -1sp (a touch too big on his
-     phone); pure-black bold colour and the lowered waqt row kept.
-     v3.7: top feature texts -1sp once more (dates 12, next 13,
-     rain 11, sunrise/sunset 10); waqt row unchanged.
-     v4.2 (Khalilur, 2026-12-04): top texts -1sp again (dates 10,
-     next 11, rain 9, sunrise/sunset 8.5); waqt cell borders thicker
-     + vivid emerald (see drawable/widget_cell_border.xml); brighter
-     colours — emerald accent, one vivid colour per waqt label and
-     emerald sunrise/sunset tints (values/widget_colors_compact.xml).
-     NO orange/amber anywhere in this widget (his revision order).
-     White background + black main text kept, as always.
-     @drawable/widget_bg_compact — never the theme-switching
-     @color/widget_* resources or @drawable/widget_bg. -->
+<!-- Compact widget (উইজেট #2) — v4.2 FINAL rebuild (Khalilur,
+     2026-12-04) to the approved final sample widget2-sample2.html.
+     Structure, top to bottom:
+       1. header — left: title "নামাজের সময়" + district line;
+          right: app icon + "Muslim Path" (brand);
+       2. ONE date line — Hijri (bold, deep emerald) + " • " +
+          Bengali date + " • " + weekday, centred;
+       3. next-waqt band — "পরবর্তী: <name> <time>" in white on the
+          hourly-rotating colour, and the "বাকি ..." countdown in a
+          WHITE pill with dark text at the right;
+       4. SIX cells — ফজর, সূর্যোদয়, যোহর, আসর, মাগরিব, ইশা — every
+          text perfectly centred in its cell; the NEXT waqt's cell
+          takes the same rotating colour and shows a white "পরবর্তী"
+          chip.
+     TEXTS ARE EXACTLY THE SAMPLE'S — the old rain line and the
+     sunrise/sunset row are GONE (his order). The highlight colour
+     rotates EVERY HOUR: emerald -> blue -> orange -> violet ->
+     rose -> teal (provider picks by hour % 6). ALWAYS white
+     background + black-based text (standing order, FIX 18). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root_c"
     android:layout_width="match_parent"
@@ -30,63 +25,52 @@
     android:background="@drawable/widget_bg_compact"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:paddingLeft="10dp"
+    android:paddingTop="8dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/tv_dates_c"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="start"
-                android:textColor="@color/widget_compact_text_dates"
-                android:textSize="10sp"
+                android:text="নামাজের সময়"
+                android:textColor="@color/widget_compact_text_primary"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tv_next_c"
+                android:id="@+id/tv_district_c"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:textColor="@color/widget_compact_accent"
-                android:textSize="11sp"
+                android:layout_marginTop="1dp"
+                android:singleLine="true"
+                android:textColor="@color/widget_compact_text_secondary"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_weather_c"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/widget_compact_text_dates"
-                android:textSize="9sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
         </LinearLayout>
 
-        <!-- App brand in the previously empty right-side space:
-             the real launcher icon above the app name, in the same
-             gold accent the first widget uses for its header name. -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="top"
             android:layout_marginStart="6dp"
             android:gravity="center"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="23dp"
+                android:layout_height="23dp"
                 android:src="@mipmap/ic_launcher" />
 
             <TextView
@@ -96,7 +80,7 @@
                 android:singleLine="true"
                 android:text="Muslim Path"
                 android:textColor="@color/widget_compact_accent"
-                android:textSize="9sp"
+                android:textSize="8.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
@@ -104,37 +88,75 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/tv_sunrise_c"
-            android:layout_width="0dp"
+            android:id="@+id/tv_hijri_c"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="start"
-            android:textColor="@color/widget_compact_sunrise"
-            android:textStyle="bold"
-            android:textSize="8.5sp" />
+            android:singleLine="true"
+            android:textColor="@color/widget_compact_accent"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/tv_sunset_c"
+            android:id="@+id/tv_dates_c"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textColor="@color/widget_compact_text_secondary"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/band_c"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:background="@drawable/widget_c2_band_0"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="11dp"
+        android:paddingTop="5dp"
+        android:paddingRight="11dp"
+        android:paddingBottom="5dp">
+
+        <TextView
+            android:id="@+id/tv_band_next_c"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:gravity="end"
-            android:textColor="@color/widget_compact_sunset"
-            android:textStyle="bold"
-            android:textSize="8.5sp" />
+            android:textColor="#FFFFFF"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_band_left_c"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_c2_pill"
+            android:gravity="center"
+            android:paddingLeft="9dp"
+            android:paddingTop="2dp"
+            android:paddingRight="9dp"
+            android:paddingBottom="2dp"
+            android:singleLine="true"
+            android:textColor="@color/widget_compact_pill_text"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="19dp"
+        android:layout_marginTop="8dp"
         android:orientation="horizontal">
 
         <LinearLayout
+            android:id="@+id/cell_fajr_c"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
@@ -143,17 +165,20 @@
             android:background="@drawable/widget_cell_border"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingLeft="2dp"
-            android:paddingTop="4dp"
-            android:paddingRight="2dp"
+            android:paddingLeft="1dp"
+            android:paddingTop="5dp"
+            android:paddingRight="1dp"
             android:paddingBottom="4dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_fajr_lbl_c"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:text="ফজর"
-                android:textColor="@color/widget_compact_label_fajr"
-                android:textSize="10sp" />
+                android:textColor="@color/widget_compact_label"
+                android:textSize="9.5sp" />
 
             <TextView
                 android:id="@+id/tv_fajr_c"
@@ -162,11 +187,27 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/widget_compact_text_primary"
-                android:textSize="12sp"
+                android:textSize="12.5sp"
                 android:textStyle="bold" />
-        </LinearLayout>
 
+            <TextView
+                android:id="@+id/tv_fajr_chip_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_c2_pill"
+                android:gravity="center"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:text="পরবর্তী"
+                android:textColor="@color/widget_compact_pill_text"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
         <LinearLayout
+            android:id="@+id/cell_sunrise_c"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
@@ -175,18 +216,71 @@
             android:background="@drawable/widget_cell_border"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingLeft="2dp"
-            android:paddingTop="4dp"
-            android:paddingRight="2dp"
+            android:paddingLeft="1dp"
+            android:paddingTop="5dp"
+            android:paddingRight="1dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/tv_sunrise_lbl_c"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="সূর্যোদয়"
+                android:textColor="@color/widget_compact_label_sunrise"
+                android:textSize="9.5sp" />
+
+            <TextView
+                android:id="@+id/tv_sunrise_c"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="@color/widget_compact_text_primary"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_sunrise_chip_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_c2_pill"
+                android:gravity="center"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:text="পরবর্তী"
+                android:textColor="@color/widget_compact_pill_text"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/cell_dhuhr_c"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_cell_border"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingLeft="1dp"
+            android:paddingTop="5dp"
+            android:paddingRight="1dp"
             android:paddingBottom="4dp">
 
             <TextView
                 android:id="@+id/tv_dhuhr_lbl_c"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:text="যোহর"
-                android:textColor="@color/widget_compact_label_dhuhr"
-                android:textSize="10sp" />
+                android:textColor="@color/widget_compact_label"
+                android:textSize="9.5sp" />
 
             <TextView
                 android:id="@+id/tv_dhuhr_c"
@@ -195,11 +289,27 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/widget_compact_text_primary"
-                android:textSize="12sp"
+                android:textSize="12.5sp"
                 android:textStyle="bold" />
-        </LinearLayout>
 
+            <TextView
+                android:id="@+id/tv_dhuhr_chip_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_c2_pill"
+                android:gravity="center"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:text="পরবর্তী"
+                android:textColor="@color/widget_compact_pill_text"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
         <LinearLayout
+            android:id="@+id/cell_asr_c"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
@@ -208,17 +318,20 @@
             android:background="@drawable/widget_cell_border"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingLeft="2dp"
-            android:paddingTop="4dp"
-            android:paddingRight="2dp"
+            android:paddingLeft="1dp"
+            android:paddingTop="5dp"
+            android:paddingRight="1dp"
             android:paddingBottom="4dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_asr_lbl_c"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:text="আসর"
-                android:textColor="@color/widget_compact_label_asr"
-                android:textSize="10sp" />
+                android:textColor="@color/widget_compact_label"
+                android:textSize="9.5sp" />
 
             <TextView
                 android:id="@+id/tv_asr_c"
@@ -227,11 +340,27 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/widget_compact_text_primary"
-                android:textSize="12sp"
+                android:textSize="12.5sp"
                 android:textStyle="bold" />
-        </LinearLayout>
 
+            <TextView
+                android:id="@+id/tv_asr_chip_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_c2_pill"
+                android:gravity="center"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:text="পরবর্তী"
+                android:textColor="@color/widget_compact_pill_text"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
         <LinearLayout
+            android:id="@+id/cell_maghrib_c"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
@@ -240,17 +369,20 @@
             android:background="@drawable/widget_cell_border"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingLeft="2dp"
-            android:paddingTop="4dp"
-            android:paddingRight="2dp"
+            android:paddingLeft="1dp"
+            android:paddingTop="5dp"
+            android:paddingRight="1dp"
             android:paddingBottom="4dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_maghrib_lbl_c"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:text="মাগরিব"
-                android:textColor="@color/widget_compact_label_maghrib"
-                android:textSize="10sp" />
+                android:textColor="@color/widget_compact_label"
+                android:textSize="9.5sp" />
 
             <TextView
                 android:id="@+id/tv_maghrib_c"
@@ -259,11 +391,27 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/widget_compact_text_primary"
-                android:textSize="12sp"
+                android:textSize="12.5sp"
                 android:textStyle="bold" />
-        </LinearLayout>
 
+            <TextView
+                android:id="@+id/tv_maghrib_chip_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_c2_pill"
+                android:gravity="center"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:text="পরবর্তী"
+                android:textColor="@color/widget_compact_pill_text"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
         <LinearLayout
+            android:id="@+id/cell_isha_c"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
@@ -272,17 +420,20 @@
             android:background="@drawable/widget_cell_border"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingLeft="2dp"
-            android:paddingTop="4dp"
-            android:paddingRight="2dp"
+            android:paddingLeft="1dp"
+            android:paddingTop="5dp"
+            android:paddingRight="1dp"
             android:paddingBottom="4dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_isha_lbl_c"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="এশা"
-                android:textColor="@color/widget_compact_label_isha"
-                android:textSize="10sp" />
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="ইশা"
+                android:textColor="@color/widget_compact_label"
+                android:textSize="9.5sp" />
 
             <TextView
                 android:id="@+id/tv_isha_c"
@@ -291,8 +442,24 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:textColor="@color/widget_compact_text_primary"
-                android:textSize="12sp"
+                android:textSize="12.5sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_isha_chip_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_c2_pill"
+                android:gravity="center"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:text="পরবর্তী"
+                android:textColor="@color/widget_compact_pill_text"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

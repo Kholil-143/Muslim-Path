@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget #2 next-waqt CELL highlight, rotation colour 4 (rose).
+     Same hourly rotation as widget_c2_band_4; 2dp deeper stroke
+     keeps the cell outline visible on the coloured fill. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#F43F5E"
+        android:endColor="#E11D48"
+        android:type="linear" />
+    <stroke
+        android:width="2dp"
+        android:color="#9F1239" />
+    <corners android:radius="11dp" />
+</shape>

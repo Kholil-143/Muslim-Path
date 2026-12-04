@@ -9,7 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -19,17 +18,27 @@ import java.util.Calendar;
 import java.util.TimeZone;
 
 /**
- * Second, smaller and plainer prayer widget — Khalilur's own layout:
- * at the very top left the Hijri date followed by the Bengali date,
- * then the next waqt with its countdown and tomorrow's rain line; just
- * above the bottom line সূর্যোদয় on the left and সূর্যাস্ত on the
- * right; and the five waqt times in a single line at the very bottom.
+ * Second, smaller and plainer prayer widget — v4.2 FINAL layout,
+ * rebuilt to Khalilur's approved sample (widget2-sample2.html):
+ * header (নামাজের সময় + district at the left, app icon + name at
+ * the right), ONE centred date line (Hijri • Bengali date • weekday),
+ * the next-waqt band, and SIX centred cells (ফজর, সূর্যোদয়, যোহর,
+ * আসর, মাগরিব, ইশা). The texts are EXACTLY the sample's — the old
+ * rain line and the সূর্যাস্ত text are GONE (his order, 2026-12-04).
+ *
+ * The band background and the next waqt's cell highlight ROTATE
+ * colour every hour, in his order: emerald -> blue -> orange ->
+ * violet -> rose -> teal (index = hour of day % 6, drawables
+ * widget_c2_band_0..5 / widget_c2_cell_0..5). The বাকি pill and the
+ * পরবর্তী chip stay white with dark text on every colour. The
+ * per-minute refresh chain makes the colour flip on the hour by
+ * itself.
  *
  * It shares the district preference and the per-minute refresh chain
  * pattern with the main widget, and — like the main widget since
- * v2.13 — has NO configure activity, so it places immediately with the
- * default district (ভাঙ্গা, ফরিদপুর). Tapping the dates opens the
- * district picker, so the district can still be changed afterwards.
+ * v2.13 — has NO configure activity, so it places immediately with
+ * the default district (ভাঙ্গা, ফরিদপুর). Tapping the district or
+ * the dates opens the district picker.
  */
 public class CompactPrayerWidgetProvider extends AppWidgetProvider {
 
@@ -113,9 +122,39 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
         }
     }
 
+    /** Compact-widget waqt names — the sample's spellings (ইশা). */
+    private static final String[] NAMES_C = {"ফজর", "সূর্যোদয়", "যোহর", "আসর", "মাগরিব", "ইশা"};
+    private static final String[] WEEKDAYS_C = {
+            "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"};
+
+    /** Hourly rotation drawables: emerald, blue, orange, violet, rose, teal. */
+    private static final int[] BAND_RES = {
+            R.drawable.widget_c2_band_0, R.drawable.widget_c2_band_1,
+            R.drawable.widget_c2_band_2, R.drawable.widget_c2_band_3,
+            R.drawable.widget_c2_band_4, R.drawable.widget_c2_band_5};
+    private static final int[] CELL_RES = {
+            R.drawable.widget_c2_cell_0, R.drawable.widget_c2_cell_1,
+            R.drawable.widget_c2_cell_2, R.drawable.widget_c2_cell_3,
+            R.drawable.widget_c2_cell_4, R.drawable.widget_c2_cell_5};
+
+    private static final int COL_LABEL = 0xFF71857A;
+    private static final int COL_LABEL_SUNRISE = 0xFF065F46;
+    private static final int COL_INK = 0xFF12291F;
+    private static final int COL_HI_LABEL = 0xFFD9F5E6;
+    private static final int COL_HI_TEXT = 0xFFFFFFFF;
+
+    private static String nameC(int i, Calendar now) {
+        if (i == 2) {
+            return PrayerWidgetProvider.prayerName(2, now); // জুমা on Fridays
+        }
+        return NAMES_C[i];
+    }
+
     static void updateWidget(Context context, AppWidgetManager manager, int appWidgetId) {
         SharedPreferences prefs = context.getSharedPreferences(
                 PrayerWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
+        String district = prefs.getString(PrayerWidgetProvider.KEY_DISTRICT,
+                PrayerWidgetProvider.DEFAULT_DISTRICT);
         double latitude = prefs.getFloat(PrayerWidgetProvider.KEY_LATITUDE,
                 (float) PrayerWidgetProvider.DEFAULT_LATITUDE);
         double longitude = prefs.getFloat(PrayerWidgetProvider.KEY_LONGITUDE,
@@ -130,50 +169,89 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_compact);
 
-        // Top left: Hijri date (with the Maghrib rollover rule), then Bengali date.
-        CharSequence hijri = PrayerWidgetProvider.hijriDisplay(now, times.maghrib);
-        SpannableStringBuilder dates = new SpannableStringBuilder();
-        if (hijri.length() > 0) {
-            dates.append(hijri).append('\n');
+        // Header: district under the title (the sample's second line).
+        views.setTextViewText(R.id.tv_district_c, district);
+
+        // One centred date line: Hijri (Maghrib rollover rule) in its
+        // own bold emerald view, then " • Bengali date • weekday".
+        views.setTextViewText(R.id.tv_hijri_c,
+                PrayerWidgetProvider.hijriDisplay(now, times.maghrib));
+        String weekday = WEEKDAYS_C[now.get(Calendar.DAY_OF_WEEK) - 1];
+        views.setTextViewText(R.id.tv_dates_c,
+                " • " + BengaliDate.formatBengaliDate(now) + " • " + weekday);
+
+        // Next waqt: same search as the main widget's nextPrayerText,
+        // but split into the band's two texts, in the sample's wording.
+        double[] all = {times.fajr, times.sunrise, times.dhuhr, times.asr, times.maghrib, times.isha};
+        double nowHours = now.get(Calendar.HOUR_OF_DAY)
+                + now.get(Calendar.MINUTE) / 60.0
+                + now.get(Calendar.SECOND) / 3600.0;
+        int next = -1;
+        double nextTime = 0, remain = 0;
+        for (int i = 0; i < all.length; i++) {
+            if (all[i] > nowHours) {
+                next = i;
+                nextTime = all[i];
+                remain = all[i] - nowHours;
+                break;
+            }
         }
-        dates.append(BengaliDate.formatBengaliDate(now));
-        views.setTextViewText(R.id.tv_dates_c, dates);
-
-        // Next waqt + countdown, same wording as the main widget.
-        views.setTextViewText(R.id.tv_next_c,
-                PrayerWidgetProvider.nextPrayerText(now, times, latitude, longitude, timeZone));
-
-        // Tomorrow's rain line (cached; background fetch at most every 3h).
-        String weather = WeatherInfo.cachedLine(context, latitude, longitude);
-        if (weather != null) {
-            views.setViewVisibility(R.id.tv_weather_c, View.VISIBLE);
-            views.setTextViewText(R.id.tv_weather_c, weather);
-        } else {
-            views.setViewVisibility(R.id.tv_weather_c, View.GONE);
+        if (next < 0) { // after Isha: tomorrow's Fajr
+            Calendar tomorrow = (Calendar) now.clone();
+            tomorrow.add(Calendar.DAY_OF_MONTH, 1);
+            PrayerTimes.Result t = PrayerTimes.compute(
+                    tomorrow.get(Calendar.YEAR), tomorrow.get(Calendar.MONTH) + 1,
+                    tomorrow.get(Calendar.DAY_OF_MONTH), latitude, longitude, timeZone);
+            next = 0;
+            nextTime = t.fajr;
+            remain = (24.0 - nowHours) + t.fajr;
         }
-        WeatherInfo.maybeFetch(context, latitude, longitude);
+        views.setTextViewText(R.id.tv_band_next_c,
+                "পরবর্তী: " + nameC(next, now) + " " + BengaliDate.formatTime(nextTime));
+        views.setTextViewText(R.id.tv_band_left_c,
+                "বাকি " + PrayerWidgetProvider.remainingText(remain));
 
-        // Just above the bottom line: sunrise left, sunset right
-        // (sunset = Maghrib - 3 minutes, the main widget's convention).
-        views.setTextViewText(R.id.tv_sunrise_c,
-                "সূর্যোদয় " + BengaliDate.formatTime(times.sunrise));
-        views.setTextViewText(R.id.tv_sunset_c,
-                "সূর্যাস্ত " + BengaliDate.formatTime(times.maghrib - 3.0 / 60.0));
+        // Hourly highlight rotation (his order): the colour comes
+        // from the current hour and flips on the hour by itself,
+        // because the widget refreshes every minute.
+        int rot = now.get(Calendar.HOUR_OF_DAY) % BAND_RES.length;
+        views.setInt(R.id.band_c, "setBackgroundResource", BAND_RES[rot]);
 
-        // The five waqt times in a single line at the very bottom.
-        views.setTextViewText(R.id.tv_fajr_c, BengaliDate.formatTime(times.fajr));
-        views.setTextViewText(R.id.tv_dhuhr_c, BengaliDate.formatTime(times.dhuhr));
+        // Six cells: times, and the next waqt's cell highlighted with
+        // the same rotating colour + its white পরবর্তী chip; every
+        // other cell resets to the plain border and ink colours.
+        int[] cellIds = {R.id.cell_fajr_c, R.id.cell_sunrise_c, R.id.cell_dhuhr_c,
+                R.id.cell_asr_c, R.id.cell_maghrib_c, R.id.cell_isha_c};
+        int[] lblIds = {R.id.tv_fajr_lbl_c, R.id.tv_sunrise_lbl_c, R.id.tv_dhuhr_lbl_c,
+                R.id.tv_asr_lbl_c, R.id.tv_maghrib_lbl_c, R.id.tv_isha_lbl_c};
+        int[] timeIds = {R.id.tv_fajr_c, R.id.tv_sunrise_c, R.id.tv_dhuhr_c,
+                R.id.tv_asr_c, R.id.tv_maghrib_c, R.id.tv_isha_c};
+        int[] chipIds = {R.id.tv_fajr_chip_c, R.id.tv_sunrise_chip_c, R.id.tv_dhuhr_chip_c,
+                R.id.tv_asr_chip_c, R.id.tv_maghrib_chip_c, R.id.tv_isha_chip_c};
+        for (int i = 0; i < all.length; i++) {
+            views.setTextViewText(timeIds[i], BengaliDate.formatTime(all[i]));
+            if (i == next) {
+                views.setInt(cellIds[i], "setBackgroundResource", CELL_RES[rot]);
+                views.setTextColor(lblIds[i], COL_HI_LABEL);
+                views.setTextColor(timeIds[i], COL_HI_TEXT);
+                views.setViewVisibility(chipIds[i], View.VISIBLE);
+            } else {
+                views.setInt(cellIds[i], "setBackgroundResource", R.drawable.widget_cell_border);
+                views.setTextColor(lblIds[i], i == 1 ? COL_LABEL_SUNRISE : COL_LABEL);
+                views.setTextColor(timeIds[i], COL_INK);
+                views.setViewVisibility(chipIds[i], View.GONE);
+            }
+        }
         views.setTextViewText(R.id.tv_dhuhr_lbl_c, PrayerWidgetProvider.prayerName(2, now));
-        views.setTextViewText(R.id.tv_asr_c, BengaliDate.formatTime(times.asr));
-        views.setTextViewText(R.id.tv_maghrib_c, BengaliDate.formatTime(times.maghrib));
-        views.setTextViewText(R.id.tv_isha_c, BengaliDate.formatTime(times.isha));
 
-        // Tapping the dates reopens the district picker (as on the main widget).
+        // Tapping the district or the dates reopens the district picker.
         Intent configIntent = new Intent(context, WidgetConfigActivity.class);
         configIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
         configIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent configPending = PendingIntent.getActivity(context, appWidgetId + 2000,
                 configIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.tv_district_c, configPending);
+        views.setOnClickPendingIntent(R.id.tv_hijri_c, configPending);
         views.setOnClickPendingIntent(R.id.tv_dates_c, configPending);
 
         // Tapping the widget body opens the app.

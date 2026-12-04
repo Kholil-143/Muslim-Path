@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget #2: white pill behind the "বাকি ..." countdown in the band
+     and the "পরবর্তী" chip in the highlighted cell. ALWAYS white with
+     dark text (Khalilur's order) so it stays readable on every hourly
+     rotation colour. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="20dp" />
+</shape>

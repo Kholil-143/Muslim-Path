@@ -2,14 +2,14 @@
 <!--
   Cell border for the COMPACT widget's picker preview (FIX 14, v3.2):
   mirrors the live widget_cell_border so the picker shows the real
-  design. v4.2: thickened to 2dp and recoloured to the same vivid
-  emerald as the live border (was a 1dp soft grey outline).
+  design. v4.2 FINAL: same 2dp soft green-grey #BCD8C6 and 11dp
+  corners as the live border (the approved final sample).
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="#00000000" />
     <stroke
         android:width="2dp"
-        android:color="#059669" />
-    <corners android:radius="6dp" />
+        android:color="#BCD8C6" />
+    <corners android:radius="11dp" />
 </shape>
