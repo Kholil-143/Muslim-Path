@@ -16,6 +16,9 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import com.kholil.muslimpath.widget.ColorfulPrayerWidgetProvider;
+import com.kholil.muslimpath.widget.CompactPrayerWidgetProvider;
+import com.kholil.muslimpath.widget.PrayerWidgetProvider;
 import org.json.JSONObject;
 
 /**
@@ -56,6 +59,16 @@ import org.json.JSONObject;
  *     permission state / the system settings screen for it
  *     (API 31+; USE_EXACT_ALARM in the manifest normally makes this
  *     unnecessary on API 33+).
+ *   setWidgetLocation({name, lat, lng}) —
+ *     v4.5: the home-screen widgets keep their OWN location in the
+ *     "daily_islam_widget" prefs (written until now only by the
+ *     widget district picker), so they ignored the app's location —
+ *     GPS included. JS now pushes the app's CURRENT location here on
+ *     every location change (and once at start); this writes the
+ *     same three prefs and refreshes every placed widget of all
+ *     three providers, making the app the single source of truth.
+ *     A manual pick in WidgetConfigActivity still works until the
+ *     next app-location change overwrites it.
  */
 @CapacitorPlugin(name = "DailyNotify", permissions = {
         @Permission(alias = DailyNotifyPlugin.PERM_ALIAS, strings = { Manifest.permission.POST_NOTIFICATIONS })
@@ -186,6 +199,33 @@ public class DailyNotifyPlugin extends Plugin {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /* ---------------- v4.5: widgets follow the app location ---------------- */
+
+    @PluginMethod
+    public void setWidgetLocation(PluginCall call) {
+        String name = call.getString("name", "");
+        Double lat = call.getDouble("lat");
+        Double lng = call.getDouble("lng");
+        if (lat == null || lng == null) {
+            call.reject("lat/lng missing");
+            return;
+        }
+        Context ctx = getContext();
+        SharedPreferences sp = ctx.getSharedPreferences(
+                PrayerWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
+        sp.edit()
+                .putString(PrayerWidgetProvider.KEY_DISTRICT, name == null ? "" : name)
+                .putFloat(PrayerWidgetProvider.KEY_LATITUDE, lat.floatValue())
+                .putFloat(PrayerWidgetProvider.KEY_LONGITUDE, lng.floatValue())
+                .apply();
+        PrayerWidgetProvider.refreshAll(ctx);
+        CompactPrayerWidgetProvider.refreshAll(ctx);
+        ColorfulPrayerWidgetProvider.refreshAll(ctx);
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        call.resolve(ret);
     }
 
     @PluginMethod

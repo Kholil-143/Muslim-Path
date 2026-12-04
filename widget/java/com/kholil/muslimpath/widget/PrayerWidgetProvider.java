@@ -173,7 +173,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
             dates.append(" • ").append(hijri);
         }
         views.setTextViewText(R.id.tv_dates, dates);
-        views.setTextViewText(R.id.tv_district, "জেলা: " + district + " — বদলাতে এখানে ট্যাপ করুন");
+        views.setTextViewText(R.id.tv_district, district + " — বদলাতে এখানে ট্যাপ করুন");
 
         // Prayer times
         views.setTextViewText(R.id.tv_fajr, BengaliDate.formatTime(times.fajr));

@@ -1,4 +1,14 @@
-!== null && hasPerHead ? '<th style="border:1px solid #ccc;padding:6px;">জনপ্রতি পরিমাণ (টাকা)</th>' : '') +
+s:6px;">রদ্দ প্রয়োগ করা হয়েছে: আসাবা (অবশিষ্টভোগী) না থাকায় বাকি অংশ স্বামী/স্ত্রী ছাড়া নির্ধারিত অংশের ওয়ারিশদের মধ্যে আনুপাতিক হারে ফেরত দেওয়া হয়েছে (হানাফি মত)।</p>';
+  }
+
+  html += '<table style="border-collapse:collapse;width:100%;margin:8px 0;">' +
+    '<tr>' +
+    '<th style="border:1px solid #ccc;padding:6px;text-align:right;">ওয়ারিশ</th>' +
+    '<th style="border:1px solid #ccc;padding:6px;">অংশ</th>' +
+    '<th style="border:1px solid #ccc;padding:6px;">শতকরা</th>' +
+    (hasPerHead ? '<th style="border:1px solid #ccc;padding:6px;">জনপ্রতি অংশ</th>' : '') +
+    (estate !== null ? '<th style="border:1px solid #ccc;padding:6px;">পরিমাণ (টাকা)</th>' : '') +
+    (estate !== null && hasPerHead ? '<th style="border:1px solid #ccc;padding:6px;">জনপ্রতি পরিমাণ (টাকা)</th>' : '') +
     '</tr>';
 
   var totalFrac = mirasFrac(0, 1);
