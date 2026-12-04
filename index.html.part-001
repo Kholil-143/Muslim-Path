@@ -1,4 +1,14 @@
-ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs button#themeBtn{ color:#000000; border-color:#000000; }
+blue"]) .krow .kdl{ border-color:#000000; }
+:root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="blue"]) .btn{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) .seg button[aria-pressed="true"], :root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) .chips button[aria-pressed="true"], :root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tk.done{ background:#ffffff; color:#000000; border-color:#000000; }
+:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hcard .cat{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="blue"]) .steps li::before{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="blue"]) .toast{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="blue"]) .date-chip, :root[data-theme="light"] .dates span, :root:not([data-theme="dark"]):not([data-theme="blue"]) .dates span, :root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="blue"]) .profile-chip, :root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="blue"]) .loc-pill, :root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="blue"]) .theme-mini, :root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="blue"]) .refresh-btn{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="blue"]) .loc-pill select{ color:#000000; }
+:root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs button{ color:#000000; }
+:root[data-theme="light"] nav.tabs button#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs button#themeBtn{ color:#000000; border-color:#000000; }
 :root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav{ background:#ffffff; border-top:1px solid #000000; }
 :root[data-theme="light"] .bottomnav button, :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav button{ color:#000000; }
 :root[data-theme="light"] .bottomnav button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav button[aria-selected="true"]{ color:#000000; background:rgba(0,0,0,.08); }
@@ -28,6 +38,225 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
    give it a black border + white chip so it stands out (owner's order). */
 .mail-ico{ display:inline-block; line-height:1.25; padding:0 5px; border-radius:7px; border:1.5px solid transparent; }
 :root[data-theme="light"] .mail-ico, :root:not([data-theme="dark"]):not([data-theme="blue"]) .mail-ico{ border-color:#000000; background:#ffffff; }
+</style>
+<style>
+/* ================= v4.2 — Bright Vivid Light (Khalilur-approved design) =================
+   Part A (all themes): compact চলমান waqt card + compact hero prayer
+   rows, exactly the proportions of the approved prayer-sample2 /
+   home-sample3b. Part B (light theme + default): the new design
+   system — mint page, white cards, vivid emerald hero, vivid tile
+   colours. Dark and blue themes keep their colours and only pick up
+   the Part A layout. The dual selector mirrors the v3.2 fix block:
+   [data-theme="light"] plus the no-manual-theme default. */
+.waqt-card{ padding:11px 16px 12px; border-radius:18px; }
+.wq-live{ font-size:11.5px; padding:2.5px 10px; }
+.wq-clock{ font-size:20px; }
+.wq-clock .wq-sec{ font-size:.68em; font-weight:600; opacity:.78; }
+.arcwrap{ max-width:180px; }
+.wq-ends{ font-size:11.5px; margin-top:2px; }
+.wq-name{ font-size:21px; margin-top:1px; }
+.wq-end{ font-size:12.5px; }
+.wq-bar{ height:5px; margin:8px 0 6px; }
+.wq-next{ font-size:13.5px; }
+.wq-nafl{ font-size:11.3px; line-height:1.55; margin-top:5px; }
+.wq-cd{ font-size:19.5px; margin-top:3px; }
+.hero-prayer{ padding:10px 14px 9px; border-radius:18px; }
+.hero-prayer .ptable td{ padding:5.5px 6px; font-size:13.5px; }
+.hero-prayer .ptable td:first-child{ font-size:13.5px; }
+.hero-prayer .ptable td.time{ font-size:13.5px; }
+.hero-prayer .hp-city{ font-size:12.5px; }
+.hchip{ background:#059669; color:#ffffff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; line-height:1.5; }
+:root[data-theme="dark"] .hchip, :root[data-theme="blue"] .hchip{ background:var(--gold); color:#231a04; }
+.ramcd{ background:linear-gradient(135deg, #0ba36a, #059669 45%, #065f46); color:#ffffff; border:0; text-align:center; padding:20px 18px; margin-bottom:14px; }
+.ramcd .ramcd-lbl{ margin:0; font-size:15px; font-weight:600; color:#e7f6ee; }
+.ramcd .ramcd-big{ font-size:clamp(30px,7.5vw,40px); font-weight:800; line-height:1.25; margin-top:4px; font-variant-numeric:tabular-nums; }
+.ramcd .ramcd-sub{ margin:4px 0 0; font-size:14.5px; color:#e7f6ee; font-variant-numeric:tabular-nums; }
+.qurbani-body h4{ margin:20px 0 6px; font-size:17.5px; color:var(--green-800); }
+.qurbani-body h4:first-of-type{ margin-top:4px; }
+.qurbani-body p{ margin:0 0 10px; }
+.qurbani-body ul{ margin:0 0 10px; padding-left:22px; }
+.qurbani-body li{ margin-bottom:4px; }
+
+/* ---- Part B: light theme design system ---- */
+:root[data-theme="light"], :root:not([data-theme="dark"]):not([data-theme="blue"]){
+  --bg:#f6faf7; --surface:#ffffff; --surface-2:#eef6f0;
+  --ink:#12291f; --ink-2:#47604f; --line:#d9e7db; --linkc:#065f46;
+  --gold:#059669; --gold-2:#0ba36a; --gold-soft:#e7f6ee;
+  --green-950:#052e22; --green-900:#064e3b; --green-800:#065f46;
+  --green-700:#047857; --green-600:#059669; --green-500:#10b981;
+  --card-shadow:0 2px 8px rgba(6,60,40,.07), 0 10px 26px rgba(6,60,40,.07);
+  --danger:#b3372f; --ok:#047857;
+}
+:root[data-theme="light"] .hero, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero{
+  background:linear-gradient(165deg, #0ba36a 0%, #059669 45%, #065f46 100%);
+  border-bottom:0; color:#ffffff;
+}
+:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="blue"]) .date-chip,
+:root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="blue"]) .theme-mini,
+:root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="blue"]) .loc-pill,
+:root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="blue"]) .profile-chip{
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.45); color:#ffffff;
+  backdrop-filter:blur(2px); box-shadow:none;
+}
+:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="blue"]) .loc-pill select{ color:#ffffff; }
+:root[data-theme="light"] .hijri-banner, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hijri-banner{
+  border:1.5px solid rgba(255,255,255,.5); background:rgba(255,255,255,.10); border-radius:16px;
+}
+:root[data-theme="light"] .hb-main, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hb-main{ color:#ffffff; text-shadow:0 1px 8px rgba(0,40,25,.35); }
+:root[data-theme="light"] .hb-sub, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hb-sub{ color:#e7f6ee; }
+:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="blue"]) .waqt-card{
+  background:#ffffff; border:1px solid #d9e7db; color:#12291f;
+  box-shadow:0 12px 30px rgba(4,47,32,.20); backdrop-filter:none; overflow:hidden;
+}
+:root[data-theme="light"] .waqt-card::before, :root:not([data-theme="dark"]):not([data-theme="blue"]) .waqt-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, #059669, #f59e0b);
+}
+:root[data-theme="light"] .wq-live, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-live{ background:#059669; color:#ffffff; }
+:root[data-theme="light"] .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-live .dot{ background:#ffffff; }
+:root[data-theme="light"] .wq-clock, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-clock{ color:#12291f; }
+:root[data-theme="light"] .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-clock small{ color:#059669; }
+:root[data-theme="light"] .wq-name, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-name{ color:#12291f; }
+:root[data-theme="light"] .wq-end, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-end,
+:root[data-theme="light"] .wq-ends, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-ends,
+:root[data-theme="light"] .wq-ends b, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-ends b,
+:root[data-theme="light"] .wq-nafl, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-nafl{ color:#47604f; }
+:root[data-theme="light"] .wq-next, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-next{ color:#12291f; }
+:root[data-theme="light"] .wq-next b, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-next b{ color:#065f46; }
+:root[data-theme="light"] .wq-cd, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-cd{ color:#065f46; }
+:root[data-theme="light"] .wq-bar, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-bar{ background:#e2f0e7; }
+:root[data-theme="light"] .wq-bar i, :root:not([data-theme="dark"]):not([data-theme="blue"]) .wq-bar i{ background:linear-gradient(90deg, #059669, #f59e0b); }
+:root[data-theme="light"] #arcSunC, :root:not([data-theme="dark"]):not([data-theme="blue"]) #arcSunC{ fill:#f59e0b; stroke:#f59e0b; }
+:root[data-theme="light"] #arcSunRays, :root:not([data-theme="dark"]):not([data-theme="blue"]) #arcSunRays{ stroke:#f59e0b; }
+:root[data-theme="light"] #arcMoonP, :root:not([data-theme="dark"]):not([data-theme="blue"]) #arcMoonP{ fill:#065f46; stroke:#065f46; }
+:root[data-theme="light"] .arcwrap svg > path, :root:not([data-theme="dark"]):not([data-theme="blue"]) .arcwrap svg > path{ stroke:rgba(6,95,70,.35); }
+:root[data-theme="light"] .arcwrap svg > line, :root:not([data-theme="dark"]):not([data-theme="blue"]) .arcwrap svg > line{ stroke:rgba(6,95,70,.45); }
+:root[data-theme="light"] .hero-prayer, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer{
+  background:#ffffff; border:1px solid #d9e7db; color:#12291f;
+  box-shadow:0 12px 30px rgba(4,47,32,.18); backdrop-filter:none;
+}
+:root[data-theme="light"] .hero-prayer .hp-city, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-city{ color:#47604f; }
+:root[data-theme="light"] .hero-prayer .hp-cur, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-cur{ color:#12291f; }
+:root[data-theme="light"] .hero-prayer .hp-cur b, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-cur b{ color:#065f46; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable tbody tr{ color:#12291f; border-top:1px solid #e3efe5; background:transparent; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable tbody tr.now{
+  background:linear-gradient(90deg, #059669, #04875f); color:#ffffff; font-weight:700;
+}
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable tbody tr.now td,
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td.time, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable tbody tr.now td.time{ color:#ffffff; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:none; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now .badge, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable tbody tr.now .badge{ background:#ffffff; color:#065f46; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.next, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable tbody tr.next{ background:#e7f6ee; }
+:root[data-theme="light"] .hero-prayer .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable .badge{ background:#059669; color:#ffffff; }
+:root[data-theme="light"] .hero-prayer .ptable td.time, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .ptable td.time{ color:#12291f; }
+:root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="blue"]) .refresh-btn{ background:#ffffff; border:1px solid #d9e7db; color:#065f46; }
+:root[data-theme="light"] .hero-prayer .hp-foot button, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-foot button{ border-color:#059669; color:#065f46; background:#ffffff; }
+:root[data-theme="light"] .hero-prayer .hp-loc, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-loc{ border-top-color:#e3efe5; }
+:root[data-theme="light"] .hero-prayer .hp-loc label, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-loc label{ color:#47604f; }
+:root[data-theme="light"] .hero-prayer .hp-loc select, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-loc select{ border-color:#d9e7db; }
+:root[data-theme="light"] .hero-prayer .hp-loc button, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hero-prayer .hp-loc button{ background:#e7f6ee; color:#065f46; border-color:#059669; }
+:root[data-theme="light"] .nextp, :root:not([data-theme="dark"]):not([data-theme="blue"]) .nextp{ background:#ffffff; border-color:#d9e7db; box-shadow:0 10px 26px rgba(4,47,32,.14); backdrop-filter:none; }
+:root[data-theme="light"] .nextp .lbl, :root:not([data-theme="dark"]):not([data-theme="blue"]) .nextp .lbl{ color:#47604f; }
+:root[data-theme="light"] .nextp .nm, :root:not([data-theme="dark"]):not([data-theme="blue"]) .nextp .nm{ color:#12291f; }
+:root[data-theme="light"] .nextp .cd, :root:not([data-theme="dark"]):not([data-theme="blue"]) .nextp .cd{ color:#065f46; }
+:root[data-theme="light"] .htile, :root:not([data-theme="dark"]):not([data-theme="blue"]) .htile{
+  background:#ffffff; border:1px solid #d9e7db; color:#12291f;
+  box-shadow:0 3px 10px rgba(6,60,40,.08);
+}
+:root[data-theme="light"] .htile .hic, :root:not([data-theme="dark"]):not([data-theme="blue"]) .htile .hic{ border-radius:16px; box-shadow:0 4px 10px rgba(6,60,40,.18); }
+:root[data-theme="light"] .hic.c1, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c1{ background:#059669; }
+:root[data-theme="light"] .hic.c2, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c2{ background:#0d9488; }
+:root[data-theme="light"] .hic.c3, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c3{ background:#2563eb; }
+:root[data-theme="light"] .hic.c4, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c4{ background:#0284c7; }
+:root[data-theme="light"] .hic.c5, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c5{ background:#f59e0b; }
+:root[data-theme="light"] .hic.c6, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c6{ background:#ea580c; }
+:root[data-theme="light"] .hic.c7, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c7{ background:#e11d48; }
+:root[data-theme="light"] .hic.c8, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hic.c8{ background:#7c3aed; }
+:root[data-theme="light"] .hsec, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hsec{ color:#12291f; }
+:root[data-theme="light"] .hsec::before, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hsec::before{ background:#059669; border-color:transparent; }
+:root[data-theme="light"] .hsec::after, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hsec::after{ background:linear-gradient(90deg, #c3dccd, transparent); }
+:root[data-theme="light"] .hchip, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hchip{ background:#059669; color:#ffffff; }
+:root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="blue"]) .card,
+:root[data-theme="light"] .hcard, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hcard,
+:root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="blue"]) .sitem,
+:root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="blue"]) .name-card,
+:root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="blue"]) details.acc,
+:root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="blue"]) .steps li,
+:root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="blue"]) .krow,
+:root[data-theme="light"] .tile, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tile{
+  background:#ffffff; border-color:#d9e7db; box-shadow:0 3px 10px rgba(6,60,40,.07);
+}
+:root[data-theme="light"] .tile, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tile{ color:#12291f; }
+:root[data-theme="light"] .tile .ic, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tile .ic{ background:#e7f6ee; border:2px solid #059669; color:#059669; border-radius:16px; }
+:root[data-theme="light"] .tile:hover, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tile:hover,
+:root[data-theme="light"] .sitem:hover, :root:not([data-theme="dark"]):not([data-theme="blue"]) .sitem:hover{ border-color:#059669; }
+:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="blue"]) h2.sec{ color:#065f46; }
+:root[data-theme="light"] h2.sec::before, :root:not([data-theme="dark"]):not([data-theme="blue"]) h2.sec::before{ background:linear-gradient(135deg, #0ba36a, #059669); border-color:transparent; }
+:root[data-theme="light"] h2.sec::after, :root:not([data-theme="dark"]):not([data-theme="blue"]) h2.sec::after{ background:linear-gradient(90deg, #059669, transparent); }
+:root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="blue"]) .btn{
+  background:linear-gradient(180deg, #0ba36a, #059669); border-color:#059669; color:#ffffff;
+  box-shadow:0 4px 12px rgba(5,150,105,.25);
+}
+:root[data-theme="light"] .btn.gold, :root:not([data-theme="dark"]):not([data-theme="blue"]) .btn.gold{
+  background:linear-gradient(180deg, #fbbf24, #f59e0b); border-color:#f59e0b; color:#3a2503;
+  box-shadow:0 4px 12px rgba(245,158,11,.25);
+}
+:root[data-theme="light"] .btn.ghost, :root:not([data-theme="dark"]):not([data-theme="blue"]) .btn.ghost{ background:transparent; color:#065f46; border-color:#059669; box-shadow:none; }
+:root[data-theme="light"] .ptable thead th, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ptable thead th,
+:root[data-theme="light"] .rakat thead th, :root:not([data-theme="dark"]):not([data-theme="blue"]) .rakat thead th,
+:root[data-theme="light"] .caltable thead th, :root:not([data-theme="dark"]):not([data-theme="blue"]) .caltable thead th,
+:root[data-theme="light"] .qs-table thead th, :root:not([data-theme="dark"]):not([data-theme="blue"]) .qs-table thead th{
+  background:linear-gradient(180deg, #059669, #065f46); color:#ffffff; border-bottom:0;
+}
+:root[data-theme="light"] .ptable tbody tr.now, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ptable tbody tr.now{ background:#e7f6ee; }
+:root[data-theme="light"] .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 #059669; }
+:root[data-theme="light"] .ptable tbody tr.next, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ptable tbody tr.next{ background:#f2f9f3; }
+:root[data-theme="light"] .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ptable .badge{ background:#059669; color:#ffffff; }
+:root[data-theme="light"] .tk, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tk{ border:1px solid #d9e7db; background:#ffffff; color:#47604f; border-radius:999px; padding:3px 10px; font-weight:700; }
+:root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tk.done{ background:#059669; color:#ffffff; border-color:#059669; }
+:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) .seg button[aria-pressed="true"],
+:root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) .chips button[aria-pressed="true"]{ background:#059669; color:#ffffff; border-color:#059669; }
+:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hcard .cat{ background:#059669; color:#ffffff; border:0; }
+:root[data-theme="light"] .hcard .cnt, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hcard .cnt{ background:#e7f6ee; border-color:#059669; color:#065f46; }
+:root[data-theme="light"] .hcard .bmkbtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) .hcard .bmkbtn{ border-color:#059669; color:#065f46; }
+:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="blue"]) .steps li::before{ background:#059669; color:#ffffff; border:0; box-shadow:0 3px 8px rgba(5,150,105,.3); }
+:root[data-theme="light"] .sitem .no, :root:not([data-theme="dark"]):not([data-theme="blue"]) .sitem .no{ background:#e7f6ee; border-color:#059669; color:#065f46; }
+:root[data-theme="light"] .sitem .arn, :root:not([data-theme="dark"]):not([data-theme="blue"]) .sitem .arn{ color:#047857; }
+:root[data-theme="light"] .ayah .ano, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ayah .ano{ border-color:#059669; background:#e7f6ee; color:#065f46; }
+:root[data-theme="light"] .ayah .play, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ayah .play{ border-color:#059669; color:#065f46; }
+:root[data-theme="light"] .ayah .play.playing, :root:not([data-theme="dark"]):not([data-theme="blue"]) .ayah .play.playing{ background:#059669; color:#ffffff; }
+:root[data-theme="light"] .tfs, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tfs{ border-color:#059669; background:#f2f9f3; }
+:root[data-theme="light"] .tfs b, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tfs b,
+:root[data-theme="light"] .bismillah, :root:not([data-theme="dark"]):not([data-theme="blue"]) .bismillah,
+:root[data-theme="light"] .tasbih .big, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tasbih .big,
+:root[data-theme="light"] .name-card .a, :root:not([data-theme="dark"]):not([data-theme="blue"]) .name-card .a,
+:root[data-theme="light"] .zresult .amt, :root:not([data-theme="dark"]):not([data-theme="blue"]) .zresult .amt,
+:root[data-theme="light"] .daily .card h3, :root:not([data-theme="dark"]):not([data-theme="blue"]) .daily .card h3{ color:#047857; }
+:root[data-theme="light"] .zresult, :root:not([data-theme="dark"]):not([data-theme="blue"]) .zresult{ border-color:#059669; background:#e7f6ee; }
+:root[data-theme="light"] .quiz-opt.right, :root:not([data-theme="dark"]):not([data-theme="blue"]) .quiz-opt.right{ border-color:#059669; background:#e7f6ee; }
+:root[data-theme="light"] .quiz-exp, :root:not([data-theme="dark"]):not([data-theme="blue"]) .quiz-exp{ border-color:#059669; background:#f2f9f3; }
+:root[data-theme="light"] #view-home .daily .card, :root:not([data-theme="dark"]):not([data-theme="blue"]) #view-home .daily .card{ border-top:3px solid #059669; }
+:root[data-theme="light"] #view-home .daily .card:nth-child(2), :root:not([data-theme="dark"]):not([data-theme="blue"]) #view-home .daily .card:nth-child(2){ border-top-color:#f59e0b; }
+:root[data-theme="light"] .tapbtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) .tapbtn{ background:radial-gradient(circle at 34% 28%, #10b981, #065f46); border-color:#f59e0b; }
+:root[data-theme="light"] .compass .ring, :root:not([data-theme="dark"]):not([data-theme="blue"]) .compass .ring{ border-color:#059669; }
+:root[data-theme="light"] .compass .pin, :root:not([data-theme="dark"]):not([data-theme="blue"]) .compass .pin{ background:#065f46; border-color:#f59e0b; }
+:root[data-theme="light"] .compass .needle, :root:not([data-theme="dark"]):not([data-theme="blue"]) .compass .needle{ background:linear-gradient(#f59e0b, #059669); }
+:root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #d9e7db; box-shadow:0 2px 10px rgba(6,60,40,.06); }
+:root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs button{ color:#47604f; }
+:root[data-theme="light"] nav.tabs button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs button[aria-selected="true"]{ background:#059669; color:#ffffff; box-shadow:none; }
+:root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav{ background:#ffffff; border-top:1px solid #d9e7db; box-shadow:0 -4px 14px rgba(6,60,40,.08); }
+:root[data-theme="light"] .bottomnav button, :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav button{ color:#47604f; }
+:root[data-theme="light"] .bottomnav button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="blue"]) .bottomnav button[aria-selected="true"]{ color:#059669; background:#e7f6ee; }
+:root[data-theme="light"] footer, :root:not([data-theme="dark"]):not([data-theme="blue"]) footer{ background:linear-gradient(180deg, #065f46, #052e22); color:#ffffff; border-top:0; }
+:root[data-theme="light"] footer p, :root:not([data-theme="dark"]):not([data-theme="blue"]) footer p{ color:#e7f6ee; }
+:root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="blue"]) footer .ar{ color:#fbbf24; }
+:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="blue"]) .toast{ background:#064e3b; color:#ffffff; border-color:#059669; }
+:root[data-theme="light"] details.acc summary::after, :root:not([data-theme="dark"]):not([data-theme="blue"]) details.acc summary::after{ color:#059669; }
+:root[data-theme="light"] .dayrow .away, :root:not([data-theme="dark"]):not([data-theme="blue"]) .dayrow .away{ color:#047857; }
+:root[data-theme="light"] .qurbani-body h4, :root:not([data-theme="dark"]):not([data-theme="blue"]) .qurbani-body h4{ color:#065f46; }
+:root[data-theme="light"] input:focus-visible, :root:not([data-theme="dark"]):not([data-theme="blue"]) input:focus-visible,
+:root[data-theme="light"] select:focus-visible, :root:not([data-theme="dark"]):not([data-theme="blue"]) select:focus-visible,
+:root[data-theme="light"] button:focus-visible, :root:not([data-theme="dark"]):not([data-theme="blue"]) button:focus-visible{ outline-color:#059669; }
 </style>
 </head>
 <body>
@@ -103,10 +332,12 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
       <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
       <div id="globalResults"></div>
     </div>
-    <h2 class="hsec" style="margin-top:2px">ইলম ও আমল</h2>
+    <h2 class="hsec" style="margin-top:2px">এলেম ও আমল <span class="hchip">৮টি</span></h2>
     <div class="hgrid" id="featureGridIlm"></div>
-    <h2 class="hsec">সেবা</h2>
+    <h2 class="hsec">সেবা <span class="hchip">৮টি</span></h2>
     <div class="hgrid" id="featureGridSeba"></div>
+    <h2 class="hsec">বিবিধ <span class="hchip">১২টি</span></h2>
+    <div class="hgrid" id="featureGridBibidh"></div>
 
     <div class="daily">
       <div class="card">
@@ -419,246 +650,4 @@ ton#themeBtn, :root:not([data-theme="dark"]):not([data-theme="blue"]) nav.tabs b
           <label>নগদ টাকা ও ব্যাংক ব্যালেন্স (৳)<input type="number" min="0" id="zCash" placeholder="০" /></label>
           <label>সোনার মূল্য (৳)<small>আপনার কাছে থাকা সোনার বর্তমান বাজারমূল্য</small><input type="number" min="0" id="zGold" placeholder="০" /></label>
           <label>রূপার মূল্য (৳)<input type="number" min="0" id="zSilver" placeholder="০" /></label>
-          <label>ব্যবসার পণ্য ও অন্যান্য সম্পদ (৳)<input type="number" min="0" id="zBiz" placeholder="০" /></label>
-          <label>ঋণ / দেনা (৳)<small>যা এখনই পরিশোধ করতে হবে</small><input type="number" min="0" id="zDebt" placeholder="০" /></label>
-          <label>নিসাবের পরিমাণ (৳)<small>৬১২ গ্রাম রূপার বর্তমান দাম লিখুন</small><input type="number" min="0" id="zNisab" placeholder="যেমন: ৯০০০০" /></label>
-        </div>
-        <p style="margin:16px 0 0"><button class="btn gold" id="zCalc">যাকাত হিসাব করুন</button></p>
-        <div class="zresult hidden" id="zResult"></div>
-        <p class="sub" style="margin:12px 0 0">এটি একটি সাধারণ হিসাবের সহায়ক মাত্র। জটিল সম্পদ (শেয়ার, পেনশন, ভাড়া ইত্যাদি) থাকলে নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p>
-        <hr style="border:none; border-top:1px solid var(--line); margin:20px 0" />
-        <h3 style="margin:0 0 4px">সাদকাতুল ফিতর (ফিতরা)</h3>
-        <p class="sub" style="margin:0 0 12px">ঈদুল ফিতরের আগে প্রতিটি সদস্যের পক্ষ থেকে এক সা' (প্রায় ৩.২৭৫ কেজি) প্রধান খাদ্যশস্য (চাল/গম) বা তার বাজারমূল্য গরিবদের দেওয়া ওয়াজিব। পরিবারের সব সদস্যের (শিশুসহ) পক্ষ থেকে গৃহকর্তা ফিতরা আদায় করবেন।</p>
-        <div class="zform">
-          <label>একজনের ফিতরার পরিমাণ (৳)<small>৩.২৭৫ কেজি চালের বর্তমান বাজারদাম লিখুন</small><input type="number" min="0" id="fPer" placeholder="যেমন: ২৩০" /></label>
-          <label>পরিবারের সদস্য সংখ্যা<input type="number" min="1" id="fCount" placeholder="যেমন: ৫" /></label>
-        </div>
-        <p style="margin:14px 0 0"><button class="btn gold" id="fCalc">ফিতরা হিসাব করুন</button></p>
-        <div class="zresult hidden" id="fResult"></div>
-        <hr style="border:none; border-top:1px solid var(--line); margin:20px 0" />
-        <h3 style="margin:0 0 4px">সাদাকা (ঐচ্ছিক দান)</h3>
-        <p style="margin:0">সাদাকা হলো যেকোনো সময়, যেকোনো পরিমাণে আল্লাহর সন্তুষ্টির জন্য দান — এর কোনো নির্দিষ্ট হার বা নিসাব নেই। রাসূলুল্লাহ ﷺ বলেছেন: "সদকা করলে সম্পদ কমে না" (সহিহ মুসলিম: ২৫৮৮)। প্রতিদিন সকালে দুই ফেরেশতা দোয়া করেন দানকারীর জন্য (সহিহ বুখারি: ১৪৪২)। গোপনে দান করা উত্তম, আর আত্মীয়-স্বজন থেকে শুরু করাই সঠিক ক্রম।</p>
-      </div>
-    </div>
-
-    <div id="sub-kalima" class="subview hidden">
-      <h2 class="sec">ছয় কালিমা</h2>
-      <p class="sub">আরবি পাঠ ও বাংলা অর্থসহ ছয়টি কালিমা।</p>
-      <div id="kalimaList"></div>
-    </div>
-
-    <div id="sub-shikkha" class="subview hidden">
-      <h2 class="sec">নামাজ শিক্ষা</h2>
-      <p class="sub">ওযুর নিয়ম, পাঁচ ওয়াক্ত নামাজের রাকাত সংখ্যা ও নামাজ পড়ার ধারাবাহিক ধাপ।</p>
-      <div id="shikkhaBody"></div>
-    </div>
-
-    <div id="sub-adhkar" class="subview hidden">
-      <h2 class="sec">সকাল-সন্ধ্যার যিকির ও নামাজের পরের আমল</h2>
-      <p class="sub">প্রতিদিনের মাসনুন যিকির — সংখ্যা ও সূত্রসহ। নিয়মিত আমলে অন্তর প্রশান্ত থাকে।</p>
-      <div id="adhkarList"></div>
-    </div>
-
-    <div id="sub-tracker" class="subview hidden">
-      <h2 class="sec">নামাজ ট্র্যাকার</h2>
-      <p class="sub">আজ কোন কোন ওয়াক্তের নামাজ পড়লেন, টিক দিয়ে রাখুন। ওয়াক্তের বোতামে চাপ দিলেই হিসাব বদলে যাবে। (এই হিসাব শুধু এই সেশনের জন্য — পেজ বন্ধ করলে মুছে যাবে।)</p>
-      <div class="card" id="trackerCard"></div>
-    </div>
-
-    <div id="sub-hajj" class="subview hidden">
-      <h2 class="sec">হজ ও উমরাহ গাইড</h2>
-      <p class="sub">ধাপে ধাপে হজ ও উমরাহর নিয়ম এবং প্রধান দোয়াসমূহ। এটি একটি সাধারণ গাইড — সফরের আগে নির্ভরযোগ্য আলেম ও অভিজ্ঞ গাইডের পরামর্শ নিন।</p>
-      <div id="hajjBody"></div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">দিনভিত্তিক চেকলিস্ট (৮–১৩ জিলহজ)</h3>
-        <p class="sub" id="hajjCheckSummary" style="margin:0 0 8px"></p>
-        <div id="hajjCheckWrap"></div>
-        <p style="margin:10px 0 0"><button class="btn ghost" id="hajjCheckReset" type="button">চেকলিস্ট আবার শুরু করুন</button></p>
-      </div>
-    </div>
-
-    <div id="sub-baby" class="subview hidden">
-      <h2 class="sec">ইসলামিক নামের ভান্ডার</h2>
-      <p class="sub">ছেলে ও মেয়েদের সুন্দর ইসলামিক নাম — অর্থসহ। রাসূলুল্লাহ ﷺ বলেছেন, কিয়ামতের দিন তোমাদের নিজের নাম ও পিতার নামে ডাকা হবে, তাই সুন্দর নাম রাখো। (সুনানে আবু দাউদ: ৪৯৪৮)</p>
-      <div class="seg" role="group" aria-label="নামের ধরন">
-        <button id="segBoy" aria-pressed="true">ছেলেদের নাম</button>
-        <button id="segGirl" aria-pressed="false">মেয়েদের নাম</button>
-      </div>
-      <input class="search" type="text" id="babySearch" placeholder="নাম খুঁজুন…" aria-label="নাম খুঁজুন" />
-      <div class="names" id="babyList" style="grid-template-columns:repeat(2,1fr)"></div>
-    </div>
-
-    <div id="sub-masala" class="subview hidden">
-      <h2 class="sec">সাধারণ মাসআলা প্রশ্নোত্তর</h2>
-      <p class="sub">দৈনন্দিন জীবনের সাধারণ প্রশ্নের সংক্ষিপ্ত উত্তর (হানাফি ফিকহ অনুযায়ী)। জটিল বা ব্যক্তিগত বিষয়ে অবশ্যই নির্ভরযোগ্য আলেমের ফতোয়া নিন।</p>
-      <input class="search" type="text" id="masalaSearch" placeholder="প্রশ্ন খুঁজুন…" aria-label="মাসআলা খুঁজুন" />
-      <div id="masalaList"></div>
-    </div>
-
-    <div id="sub-roza" class="subview hidden">
-      <h2 class="sec">নফল রোজার তালিকা ও ফজিলত</h2>
-      <p class="sub">ফরজ রোজার বাইরে সারা বছর যেসব নফল রোজা রাখা সুন্নাত ও মোস্তাহাব।</p>
-      <div id="rozaList"></div>
-    </div>
-
-    <div id="sub-days" class="subview hidden">
-      <h2 class="sec">হিজরি ক্যালেন্ডার ও গুরুত্বপূর্ণ দিবস</h2>
-      <p class="sub">চলতি হিজরি মাসের ক্যালেন্ডার — প্রতিটি ঘরে হিজরি তারিখ ও ছোট করে ইংরেজি তারিখ দেওয়া আছে। নিচে হিজরি তারিখ অনুযায়ী বছরের গুরুত্বপূর্ণ দিবসসমূহ — আসন্ন তারিখটি হিজরি ক্যালেন্ডার অনুযায়ী হিসাব করে দেখানো হয়েছে (চাঁদ দেখার ওপর ভিত্তি করে এক-দুই দিন এদিক-সেদিক হতে পারে)।</p>
-      <div class="card" style="padding:16px; margin-bottom:14px">
-        <h3 style="margin:0 0 10px; text-align:center" id="hijriCalTitle"></h3>
-        <div id="hijriCal"></div>
-      </div>
-      <div id="daysList"></div>
-    </div>
-
-  <!-- ================= PROFILE ================= -->
-  <section class="view" id="view-settings">
-      <h2 class="sec">সেটিংস</h2>
-      <div class="card">
-        <h3 style="margin-top:0">থিম</h3>
-        <p class="sub" style="margin:0 0 10px">অ্যাপের রঙের ধরন বেছে নিন — সাদা, কালো বা রয়েল ব্লু।</p>
-        <div class="themepick">
-          <button type="button" data-settheme="light" aria-pressed="false">সাদা</button>
-          <button type="button" data-settheme="dark" aria-pressed="false">কালো</button>
-          <button type="button" data-settheme="blue" aria-pressed="false">রয়েল ব্লু</button>
-        </div>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">লোকেশন ও নামাজের সময়</h3>
-        <p class="sub" style="margin:0 0 10px">আপনার জেলা বেছে নিন — নামাজের সময়, সেহরি-ইফতার সব এই জায়গা অনুযায়ী দেখাবে।</p>
-        <select id="setCitySel" style="width:100%"></select>
-        <p class="sub" style="margin:10px 0 0">সময়ের হিসাব: ইসলামিক ফাউন্ডেশন বাংলাদেশ পদ্ধতি (ফজর ও এশা ১৮°, হানাফি আসর), স্থানীয় ক্যালেন্ডারের মতো সতর্কতামূলক সমন্বয়সহ (ফজর +১, যোহর +৩, মাগরিব +৩, এশা +১ মিনিট)।</p>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">কুরআনের আরবি হরফের আকার</h3>
-        <p class="sub" style="margin:0 0 10px">কুরআন পড়ার সময় আরবি লেখার আকার বেছে নিন — পছন্দটি সংরক্ষিত থাকবে।</p>
-        <div class="themepick" id="afontPick">
-          <button type="button" data-afont="s" aria-pressed="false">ছোট</button>
-          <button type="button" data-afont="m" aria-pressed="false">মাঝারি</button>
-          <button type="button" data-afont="l" aria-pressed="false">বড়</button>
-        </div>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">ডাউনলোড করা ডেটা</h3>
-        <p class="sub" style="margin:0 0 10px">ডাউনলোড করা অডিও (তিলাওয়াত/আজান) ও কিতাবের পৃষ্ঠা মুছে জায়গা খালি করুন। বুকমার্ক, সেটিংস ও পড়ার হিসাব মুছবে না।</p>
-        <button class="btn" id="clearDlBtn" type="button" style="width:100%">ডাউনলোড করা ডেটা মুছুন</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">নামাজের অ্যালার্ম ও আজান</h3>
-        <p class="sub" style="margin:0 0 10px">প্রতি ওয়াক্তের অ্যালার্ম, আজানের শব্দ ও সেহরি-ইফতারের রিমাইন্ডার ঠিক করুন।</p>
-        <button class="btn ghost" id="setAlarmBtn" style="width:100%">অ্যালার্ম সেটিংসে যান</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">প্রতিদিনের আয়াত ও হাদিস</h3>
-        <p class="sub" style="margin:0 0 10px">প্রতিদিন সকাল ৬টায় আজকের আয়াত ও সন্ধ্যা ৬টায় আজকের হাদিসের নোটিফিকেশন পান।</p>
-        <button class="btn gold" id="dailyNotifBtn" style="width:100%">নোটিফিকেশন: অন</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">অ্যাকাউন্ট</h3>
-        <p class="sub" style="margin:0 0 10px">Google দিয়ে সাইন ইন করলে আপনার হিসাব প্রোফাইলের সঙ্গে থাকে।</p>
-        <button class="btn ghost" id="setAccountBtn" style="width:100%">প্রোফাইল ও সাইন ইন</button>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v4.1<br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
-        <p class="owner-btns" style="justify-content:flex-start; margin:10px 0 0"><a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a><a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a><a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a><a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a></p>
-      </div>
-    </section>
-
-  <section class="view" id="view-profile">
-    <h2 class="sec">আমার প্রোফাইল</h2>
-    <div id="lastReadBox"></div>
-    <div id="profileBody"></div>
-  </section>
-
-  <!-- ================= RAMADAN ================= -->
-  <section class="view" id="view-ramadan">
-    <h2 class="sec">রমজান ও রোজা</h2>
-    <p class="sub">সেহরি ও ইফতারের সময় নির্বাচিত জেলা অনুযায়ী হিসাব করা (সেহরি: ফজরের প্রায় ১০ মিনিট আগে শেষ — ইসলামিক ফাউন্ডেশন বাংলাদেশের সতর্কতামূলক সময় অনুযায়ী; ইফতার: মাগরিবের সময়)।</p>
-    <div class="card" style="text-align:center; padding:24px 18px">
-      <p style="margin:0; color:var(--ink-2)" id="ramadanHijri">…</p>
-      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px">
-        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
-          <div style="color:var(--ink-2); font-size:14px">আজকের সেহরির শেষ সময়</div>
-          <div style="font-size:30px; font-weight:700" id="sehriTime">—</div>
-        </div>
-        <div style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
-          <div style="color:var(--ink-2); font-size:14px">আজকের ইফতার</div>
-          <div style="font-size:30px; font-weight:700" id="iftarTime">—</div>
-        </div>
-      </div>
-      <p style="margin:16px 0 0; font-size:17px" id="ramadanNextLbl">পরবর্তী</p>
-      <div style="font-size:clamp(34px,8vw,46px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--green-800)" id="ramadanCd">--:--:--</div>
-      <p class="sub" style="margin-bottom:0" id="ramadanNote"></p>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">পুরো রমজানের সেহরি-ইফতার ক্যালেন্ডার</h3>
-      <p class="sub" id="ramadanCalNote" style="margin:0 0 10px"></p>
-      <div id="ramadanCalWrap" style="overflow-x:auto"></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা ও তারাবি ট্র্যাকার</h3>
-      <p class="sub" id="ramTrackSummary" style="margin:0"></p>
-      <p class="sub" style="margin:8px 0 0">উপরের ক্যালেন্ডারের প্রতিটি সারিতে "রোজা" ও "তারাবি" বোতামে চাপ দিয়ে হিসাব রাখুন — হিসাব আপনার ফোনেই সংরক্ষিত থাকে।</p>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা সম্পর্কে জরুরি কথা</h3>
-      <p>রমজানের রোজা প্রতিটি প্রাপ্তবয়স্ক, সুস্থ মুসলিমের ওপর ফরজ (সূরা আল-বাকারা: ১৮৩)। সেহরি খাওয়া সুন্নাত ও বরকতময় (সহিহ বুখারি: ১৯২৩), আর সূর্যাস্তের সঙ্গে সঙ্গে দ্রুত ইফতার করা সুন্নাত (সহিহ বুখারি: ১৯৫৭)। রোজা অবস্থায় মিথ্যা ও গুনাহের কাজ ছাড়তে না পারলে শুধু ক্ষুধা-তৃষ্ণাই সার হয় (সহিহ বুখারি: ১৯০৩)।</p>
-      <p style="margin-bottom:0">সেহরি ও ইফতারের দোয়া পাবেন <b>দোয়া</b> অংশে। নফল রোজার তালিকা দেখুন <b>আরও → নফল রোজা</b> অংশে।</p>
-    </div>
-  </section>
-  <!-- ================= TILAWAT ================= -->
-  <section class="view" id="view-tilawat">
-    <h2 class="sec">তিলাওয়াত — পূর্ণ সূরার অডিও</h2>
-    <p class="sub">ছয়জন ক্বারীর কণ্ঠে পূর্ণ সূরার তিলাওয়াত। উপরে থেকে ক্বারী বেছে নিন — তারপর যেকোনো সূরায় <b>শুনুন</b> চাপ দিলে অনলাইনে বাজবে, আর <b>ডাউনলোড</b> চাপ দিলে সেই সূরাটি ফোনে সেভ হয়ে যাবে, পরে ইন্টারনেট ছাড়াই শোনা যাবে।</p>
-    <div class="controls">
-      <label>ক্বারী
-        <select id="tilReciter">
-          <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
-          <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
-          <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
-          <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
-          <option value="ar.mahermuaiqly" selected>মাহের আল-মুয়াইকলি</option>
-          <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
-        </select>
-      </label>
-    </div>
-    <input class="search" type="text" id="tilSearch" placeholder="সূরা খুঁজুন…" aria-label="সূরা খুঁজুন" />
-    <div class="slist" id="tilList"><p class="loadmsg">তালিকা লোড হচ্ছে…</p></div>
-  </section>
-
-  <!-- ================= KITAB ================= -->
-  <section class="view" id="view-kitab">
-    <div id="kitabListWrap">
-      <h2 class="sec">কিতাব — ইসলামিক বইয়ের ভান্ডার</h2>
-      <p class="sub">কওমি মাদরাসার পাঠ্য ও প্রসিদ্ধ ইসলামিক কিতাব — পাশের ডাউনলোড বোতামে চাপ দিলে বইটির PDF ফোনের Downloads ফোল্ডারে ডাউনলোড হবে।</p>
-      <div class="seg" role="group" aria-label="কিতাবের তালিকা">
-        <button type="button" data-ktab="all" aria-pressed="true">সকল</button>
-        <button type="button" data-ktab="offline" aria-pressed="false">অফলাইন</button>
-        
-      </div>
-      <select id="kitabAuthor" class="search" style="margin-top:10px" aria-label="লেখক অনুযায়ী ছাঁকুন"></select>
-      <input class="search" type="text" id="kitabSearch" placeholder="কিতাব খুঁজুন…" aria-label="কিতাব খুঁজুন" />
-      <div id="kitabList"></div>
-    </div>
-    <div id="kitabReader" class="hidden">
-      <button class="btn ghost" id="kitabBackBtn" type="button">← বইয়ের তালিকায় ফিরুন</button>
-      <h3 id="kitabReaderTitle" style="margin:12px 0 4px"></h3>
-      <div id="kitabVolChips" style="display:flex; flex-wrap:wrap; gap:8px; margin:8px 0"></div>
-      <div class="card" style="text-align:center; padding:12px">
-        <img id="kitabPageImg" alt="কিতাবের পৃষ্ঠা" style="max-width:100%; height:auto; border-radius:8px" />
-        <p class="loadmsg" id="kitabPageMsg">পৃষ্ঠা লোড হচ্ছে…</p>
-        <div id="kitabFallback" class="hidden">
-          <p class="sub">এই খণ্ডটি অ্যাপের ভেতরে লোড করা যায়নি।</p>
-          <p><a class="btn" id="kitabExtLink" href="#" target="_blank" rel="noopener">ব্রাউজারে খুলুন</a></p>
-        </div>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap">
-        
-        <span id="kitabPageInfo" style="font-weight:700"></span>
-        
-      </div>
-      <p style="display:flex; gap:8px; align-items:center; margin-top:10px">
-        <input class="search" type="number" id="kitabJump" placeholder="পৃষ্ঠা নম্বর লিখুন" style="flex:1" aria-label="পৃষ্ঠা নম্বর" />
-        <button class="btn ghost" id="kitabJumpBtn" type="button">যান</button>
-      
+          <label>ব্যবসার পণ্য ও অন্যা

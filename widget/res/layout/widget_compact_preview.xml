@@ -9,6 +9,11 @@
   @color/widget_* resources), with static sample content in exactly
   the formats the provider writes. Preview only; the live widget
   keeps using widget_compact.xml untouched.
+  v4.2: mirrors the live widget's new look — top texts -1sp (dates
+  10, next 11, sunrise/sunset 8.5), emerald accent line + brand name,
+  one vivid colour per waqt label, emerald sunrise/sunset tints, and
+  the thicker emerald cell border (widget_cell_border_preview).
+  NO orange/amber anywhere (Khalilur's revision order, 2026-12-04).
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -36,7 +41,7 @@
                 android:gravity="start"
                 android:text="১০ জমাদিউস সানি ১৪৪৭ হিজরি&#10;১৭ অগ্রহায়ণ ১৪৩২"
                 android:textColor="#000000"
-                android:textSize="11sp"
+                android:textSize="10sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -44,8 +49,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="পরের ওয়াক্ত: মাগরিব ৫:৩৮ PM • বাকি ১ ঘণ্টা ১২ মিনিট"
-                android:textColor="#000000"
-                android:textSize="12sp"
+                android:textColor="#059669"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -68,7 +73,7 @@
                 android:layout_marginTop="2dp"
                 android:singleLine="true"
                 android:text="Muslim Path"
-                android:textColor="#000000"
+                android:textColor="#059669"
                 android:textSize="9sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -86,8 +91,8 @@
             android:layout_weight="1"
             android:gravity="start"
             android:text="সূর্যোদয় ৬:২৫ AM"
-            android:textColor="#000000"
-            android:textSize="9sp"
+            android:textColor="#059669"
+            android:textSize="8.5sp"
             android:textStyle="bold" />
 
         <TextView
@@ -96,8 +101,8 @@
             android:layout_weight="1"
             android:gravity="end"
             android:text="সূর্যাস্ত ৫:৩৬ PM"
-            android:textColor="#000000"
-            android:textSize="9sp"
+            android:textColor="#047857"
+            android:textSize="8.5sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -125,7 +130,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="ফজর"
-                android:textColor="#000000"
+                android:textColor="#0284C7"
                 android:textSize="10sp" />
 
             <TextView
@@ -157,7 +162,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="যোহর"
-                android:textColor="#000000"
+                android:textColor="#0D9488"
                 android:textSize="10sp" />
 
             <TextView
@@ -189,7 +194,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="আসর"
-                android:textColor="#000000"
+                android:textColor="#2563EB"
                 android:textSize="10sp" />
 
             <TextView
@@ -221,7 +226,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="মাগরিব"
-                android:textColor="#000000"
+                android:textColor="#E11D48"
                 android:textSize="10sp" />
 
             <TextView
@@ -253,7 +258,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="এশা"
-                android:textColor="#000000"
+                android:textColor="#7C3AED"
                 android:textSize="10sp" />
 
             <TextView

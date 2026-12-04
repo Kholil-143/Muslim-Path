@@ -1,697 +1,128 @@
- (document.body) document.body.classList.toggle('not-home', v !== 'home');
-  /* v2.16: every section opens like its own page — the home header stack
-     (hero) is shown ONLY on Home. */
-  var heroEl = document.querySelector('header.hero');
-  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
-  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
-  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
-  /* v3.5: arriving Home re-renders the daily ayah when the Quran
-     data is loaded, and retries the load when it never arrived —
-     the আজকের আয়াত card must not stay blank. */
-  if (v === 'home' && typeof renderDailyAyah === 'function'){ if (QURAN) renderDailyAyah(); else loadQuran(); }
-  /* v2.19: arriving via Back restores the view's saved scroll position;
-     forward navigation still opens the view at the top. The restore is
-     repeated after layout settles so late-rendered content cannot push
-     the restored position away. */
-  var restoreY = (navFromBack && viewScrollPos[v]) ? viewScrollPos[v] : 0;
-  window.scrollTo({ top: restoreY });
-  if (restoreY > 0){
-    requestAnimationFrame(function(){ window.scrollTo({ top: restoreY }); });
-    setTimeout(function(){ window.scrollTo({ top: restoreY }); }, 60);
-  }
-}
-function showView(v){
-  applyView(v);
-  navPush(v);
-}
-function goBackOne(){
-  /* Kitab reader open? Back first returns to the book list. */
-  if (window.kitabReaderOpen){ window.closeKitabReader(); return true; }
-  /* v3.0: inside a Kitab class list? Back returns to the class list. */
-  if (window.kitabClassOpen && currentView === 'kitab' && typeof window.kitabCloseClass === 'function'){ window.kitabCloseClass(); return true; }
-  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
-     own (#view-settings) — Back from Settings returns DIRECTLY to
-     Home. The "আরও জানুন" (More) page never appears in the Settings
-     back path, no matter which screen Settings was opened from. */
-  if (currentView === 'settings'){
-    navStack = ['home'];
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    return true;
-  }
-  /* v2.8 (Khalilur, 2026-11-30): a feature block is open (currentView is
-     its 'sub-<name>' id — the blocks are top-level since v2.8). Back
-     returns DIRECTLY to Home, the same rule as Settings above: the
-     "আরও জানুন" (More) page never appears in a feature's back path, and
-     applyView('home') hides the block again and restores Home's saved
-     scroll position via navFromBack. */
-  if (currentView && currentView.indexOf('sub-') === 0){
-    navStack = ['home'];
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    return true;
-  }
-  /* v2.7 (Khalilur, 2026-11-30): a feature subview inside More open?
-     Back returns DIRECTLY to Home — the "আরও জানুন" (More) menu never
-     appears in the back path of ANY feature, the same rule as Settings
-     above. The subviews are hidden again and the More block restored,
-     so the More menu stays intact when the user opens it deliberately
-     from its own entry point. */
-  if (currentView === 'more'){
-    var subs = document.querySelectorAll('.subview');
-    var anyOpen = false;
-    for (var si = 0; si < subs.length; si++){
-      if (!subs[si].classList.contains('hidden')) anyOpen = true;
-    }
-    if (anyOpen){
-      for (var sj = 0; sj < subs.length; sj++) subs[sj].classList.add('hidden');
-      var mhB = $('moreHead'), mgB = $('moreGrid');
-      if (mhB) mhB.style.display = '';
-      if (mgB) mgB.style.display = '';
-      navStack = ['home'];
-      navFromBack = true;
-      applyView('home');
-      navFromBack = false;
-      return true;
-    }
-  }
-  /* Quran reader open? Back first returns to the surah/juz list. */
-  var rw = $('readerWrap');
-  if (currentView === 'quran' && rw && !rw.classList.contains('hidden')){
-    stopAudio(); rw.classList.add('hidden'); $('quranListWrap').classList.remove('hidden');
-    return true;
-  }
-  if (navStack.length > 1){
-    navStack.pop();
-    /* v2.7: Back never lands on the More menu — skip past any 'more'
-       entry left in the stack (e.g. a top-level feature that was
-       opened from the More grid). */
-    while (navStack.length > 1 && (navStack[navStack.length - 1] === 'more' || navStack[navStack.length - 1].indexOf('sub-') === 0)) navStack.pop();
-    navFromBack = true;
-    applyView(navStack[navStack.length - 1]);
-    navFromBack = false;
-    return true;
-  }
-  if (currentView !== 'home'){
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    navStack = ['home'];
-    return true;
-  }
-  return false; /* already Home: let the system exit the app */
-}
-window.addEventListener('popstate', function(){
-  if (goBackOne()){
-    /* re-arm one history entry so the next back press is also delivered here */
-    try { history.pushState({ diView: currentView }, ''); } catch (e) {}
-  }
-});
-try { history.replaceState({ diView: 'home' }, ''); history.pushState({ diView: 'home' }, ''); } catch (e) {}
-/* v2.1: real Android back handling via the Capacitor App plugin.
-   With a backButton listener registered, Android does NOT close the app;
-   goBackOne() decides each step, and the app exits only from Home. */
-/* v2.2: this app ships without a JS bundler, and the injected Capacitor
-   bridge here has NO registerPlugin / Capacitor.Plugins — plugin listeners
-   must be registered through nativeCallback, which is exactly what the
-   plugin JS itself does under the hood. */
-try {
-  if (window.Capacitor && Capacitor.nativeCallback){
-    Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, function(){
-      if (!goBackOne()){
-        try { Capacitor.nativePromise('App', 'exitApp', {}); } catch (e) {}
-      }
-    });
-  }
-} catch (e) {}
-function openSub(name){
-  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
-     own now (#view-settings, moved out of the More section) — it
-     never opens inside More, so the "আরও জানুন" heading/grid can
-     never render inside or above it, and its Back goes straight
-     Home (see goBackOne). The v2.4 display-hiding workaround that
-     used to live here is gone because the nesting that required it
-     is gone. */
-  if (name === 'settings'){ showView('settings'); window.scrollTo({ top: 0 }); return; }
-  /* v2.8 (Khalilur, 2026-11-30): the eleven feature blocks were moved
-     OUT of #view-more into top-level blocks of their own — inside More,
-     its "আরও জানুন" heading + feature grid rendered above the opened
-     feature. A feature now opens as its own view, exactly like Settings:
-     applyView switches every section off, unhides only this block (see
-     the v2.8 subview line in applyView) and hides the hero, so ONLY the
-     feature shows. Back returns DIRECTLY to Home (see goBackOne). */
-  showView('sub-' + name);
-  window.scrollTo({ top: 0 });
-}
-document.querySelector('.bottomnav').addEventListener('click', function(e){
-  var b = e.target.closest('button[data-view]'); if (!b) return;
-  var v = b.getAttribute('data-view');
-  showView(v);
-  if (v === 'profile' && typeof renderProfile === 'function') renderProfile();
-});
-document.addEventListener('click', function(e){
-  var g = e.target.closest('[data-goto]'); if (g){ showView(g.getAttribute('data-goto')); return; }
-  var s = e.target.closest('[data-sub]'); if (s){ openSub(s.getAttribute('data-sub')); }
-});
+দ দেখুন</button>
+      </p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
+    <div id="famousMosques"></div>
+  </section>
 
-/* ================= Icons & feature grid ================= */
-function svgIcon(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
-var ICONS = {
-  clock: svgIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
-  quran: svgIcon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/><path d="M12 6.4l.85 1.75 1.95.3-1.4 1.4.35 1.95L12 10.85l-1.75.95.35-1.95-1.4-1.4 1.95-.3z"/>'),
-  hadith: svgIcon('<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
-  dua: svgIcon('<path d="M12 20.5c-4.5-1.2-7.5-4-7.5-8.2 0-1 .8-1.6 1.6-1.3 1.5.6 2.4 2 2.9 3.5V6.8c0-1 .7-1.8 1.5-1.8.4 0 .8.2 1 .5.2-.3.6-.5 1-.5.8 0 1.5.8 1.5 1.8v7.7c.5-1.5 1.4-2.9 2.9-3.5.8-.3 1.6.3 1.6 1.3 0 4.2-3 7-7.5 8.2z"/>'),
-  qibla: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9z"/><circle cx="12" cy="12" r=".6"/>'),
-  tasbih: svgIcon('<circle cx="12" cy="10" r="6.5" stroke-dasharray="0.1 3.05"/><path d="M12 16.5v1.8"/><path d="M10.9 21.2l1.1-2.6 1.1 2.6"/>'),
-  quiz: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3A2.7 2.7 0 1 1 12 12.2v.9"/><path d="M12 16.8h.01"/>'),
-  names: svgIcon('<path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/>'),
-  settings: svgIcon('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.02-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34 1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>'),
-  zakat: svgIcon('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>'),
-  kalima: svgIcon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>'),
-  book: svgIcon('<path d="M12 6.5C10 4.8 7.2 4.2 4 4.5v13.6c3.2-.3 6 .3 8 2 2-1.7 4.8-2.3 8-2V4.5c-3.2-.3-6 .3-8 2z"/><path d="M12 6.5v13.6"/>'),
-  moon: svgIcon('<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5z"/>'),
-  play: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>'),
-  check: svgIcon('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/>'),
-  mic: svgIcon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>'),
-  pin: svgIcon('<path d="M12 21s-6.5-5.3-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>'),
-  help: svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.8 5.8l3.6 3.6M18.2 5.8l-3.6 3.6M5.8 18.2l3.6-3.6M18.2 18.2l-3.6-3.6"/>')
-};
-var FEATURES = [
-  { sec:'ilm', view:'quran', ic:'quran', t:'কুরআন', col:1 },
-  { sec:'ilm', view:'hadith', ic:'hadith', t:'হাদীস', col:2 },
-  { sec:'ilm', view:'prayer', ic:'clock', t:'নামাযের সময়', col:3 },
-  { sec:'ilm', view:'tilawat', ic:'play', t:'তিলাওয়াত', col:4 },
-  { sec:'ilm', view:'kitab', ic:'book', t:'কিতাব', col:5 },
-  { sec:'ilm', view:'probondho', ic:'kalima', t:'প্রবন্ধ', col:6 },
-  { sec:'ilm', view:'qshikkha', ic:'book', t:'কুরআন শিক্ষা', col:7 },
-  { sec:'ilm', view:'dua', ic:'dua', t:'দুআ', col:8 },
-  { sec:'seba', view:'taleem', ic:'hadith', t:'তালিম', col:2 },
-  { sec:'seba', view:'quiz', ic:'quiz', t:'ইসলামিক কুইজ', col:3 },
-  { sec:'seba', view:'amal', ic:'check', t:'আমল ট্র্যাকার', col:4 },
-  { sec:'seba', sub:'masala', ic:'quiz', t:'দ্বীনি জিজ্ঞাসা', col:5 },
-  { sec:'seba', sub:'zakat', ic:'zakat', t:'যাকাত-ফিতরা', col:6 },
-  { sec:'seba', sub:'hajj', ic:'qibla', t:'হজ ও ওমরা', col:7 },
-  { sec:'seba', view:'qibla', ic:'qibla', t:'কিবলা', col:8 },
-  { sec:'seba', view:'tasbih', ic:'tasbih', t:'তাসবিহ', col:1 },
-  { sec:'seba', sub:'names', ic:'names', t:'আসমাউল হুসনা', col:2 },
-  { sec:'seba', view:'roza', ic:'moon', t:'রোজা', col:3 },
-  { sec:'seba', view:'sunnah', ic:'names', t:'সুন্নাহ', col:4 },
-  { sec:'seba', view:'bayan', ic:'mic', t:'বয়ান', col:5 },
-  { sec:'seba', view:'mymosque', ic:'pin', t:'আমার মসজিদ', col:6 },
-  { sec:'seba', view:'findmosque', ic:'pin', t:'মসজিদ খুঁজি', col:7 },
-  { sec:'seba', sub:'days', ic:'kalima', t:'ক্যালেন্ডার ও দিবস', col:8 },
-  { sec:'seba', sub:'baby', ic:'names', t:'ইসলামিক নাম', col:1 },
-  { sec:'seba', sub:'kalima', ic:'kalima', t:'ছয় কালিমা', col:2 },
-  { sec:'seba', sub:'shikkha', ic:'book', t:'নামাজ শিক্ষা', col:3 },
-  { sec:'seba', sub:'adhkar', ic:'tasbih', t:'যিকির ও আমল', col:4 },
-  { sec:'seba', sub:'roza', ic:'dua', t:'নফল রোজা', col:5 },
-  { sec:'seba', view:'support', ic:'help', t:'সাপোর্ট', col:6 },
-  { sec:'seba', sub:'settings', ic:'settings', t:'সেটিংস', col:7 }
-];
-(function buildGrid(){
-  var ilm = '', seba = '';
-  FEATURES.forEach(function(f){
-    var attr = f.sub ? 'data-sub="' + f.sub + '"' : 'data-goto="' + f.view + '"';
-    var h = '<button class="htile" ' + attr + '><span class="hic c' + f.col + '">' + ICONS[f.ic] + '</span><span>' + f.t + '</span></button>';
-    if (f.sec === 'ilm') ilm += h; else seba += h;
-  });
-  $('featureGridIlm').innerHTML = ilm;
-  $('featureGridSeba').innerHTML = seba;
-  document.querySelectorAll('[data-ic]').forEach(function(el){ el.innerHTML = ICONS[el.getAttribute('data-ic')] || ''; });
-  document.addEventListener('click', function(e){
-    var j = e.target.closest('[data-juz]'); if (j){ showView('quran'); switchQuranTab('juz'); }
-  });
-})();
+  <!-- ================= BAYAN ================= -->
+  <section class="view" id="view-bayan">
+    <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডিও বয়ান</h2>
+    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুমার বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "ভিডিও ও অডিও বয়ান" অংশে আগের অডিও-ভিডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
+    <div class="seg" role="group" aria-label="বয়ানের ধরন">
+      <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
+      <button type="button" id="btabMedia" aria-pressed="false">ভিডিও ও অডিও বয়ান</button>
+    </div>
+    <div id="bayanWritten"></div>
+    <div id="bayanMedia" class="hidden"><div id="bayanList"></div></div>
+  </section>
 
-/* ================= Prayer time engine ================= */
-function dtr(d){ return d * Math.PI / 180; }
-function rtd(r){ return r * 180 / Math.PI; }
-function pSin(d){ return Math.sin(dtr(d)); }
-function pCos(d){ return Math.cos(dtr(d)); }
-function pTan(d){ return Math.tan(dtr(d)); }
-function pAsin(x){ return rtd(Math.asin(x)); }
-function pAcos(x){ return rtd(Math.acos(x)); }
-function pAtan2(y, x){ return rtd(Math.atan2(y, x)); }
-function pAcot(x){ return rtd(Math.atan(1 / x)); }
-function fixA(a){ a = a - 360 * Math.floor(a / 360); return a < 0 ? a + 360 : a; }
-function fixH(a){ a = a - 24 * Math.floor(a / 24); return a < 0 ? a + 24 : a; }
-function julian(y, m, d){
-  if (m <= 2){ y -= 1; m += 12; }
-  var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
-  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
-}
-function sunPos(jd){
-  var D = jd - 2451545.0;
-  var g = fixA(357.529 + 0.98560028 * D);
-  var q = fixA(280.459 + 0.98564736 * D);
-  var L = fixA(q + 1.915 * pSin(g) + 0.020 * pSin(2 * g));
-  var e = 23.439 - 0.00000036 * D;
-  var RA = fixH(pAtan2(pCos(e) * pSin(L), pCos(L)) / 15);
-  return { decl: pAsin(pSin(e) * pSin(L)), eq: q / 15 - RA };
-}
-function prayerTimes(date, lat, lng, tz){
-  var jd = julian(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lng / (15 * 24);
-  function noon(t){ return fixH(12 - sunPos(jd + t).eq); }
-  function angleTime(angle, t, ccw){
-    var D = sunPos(jd + t).decl, Z = noon(t);
-    var V = pAcos((-pSin(angle) - pSin(D) * pSin(lat)) / (pCos(D) * pCos(lat))) / 15;
-    return Z + (ccw ? -V : V);
-  }
-  function asrTime(factor, t){
-    var D = sunPos(jd + t).decl;
-    var G = -pAcot(factor + pTan(Math.abs(lat - D)));
-    return angleTime(G, t, false);
-  }
-  var t = {
-    fajr: angleTime(18, 5/24, true),
-    sunrise: angleTime(0.833, 6/24, true),
-    dhuhr: noon(12/24),
-    asr: asrTime(2, 13/24, false),
-    maghrib: angleTime(0.833, 18/24, false),
-    sunset: angleTime(0.833, 18/24, false),
-    isha: angleTime(18, 18/24, false)
-  };
-  var ADJ = { fajr: 1/60, dhuhr: 3/60, maghrib: 3/60, isha: 1/60 };
-  for (var k in t) t[k] = fixH(t[k] + tz - lng / 15 + (ADJ[k] || 0));
-  return t;
-}
-var CITIES = [
-  ['ভাঙা, ফরিদপুর', 23.3736, 90.0272],
-  ['ঢাকা', 23.8103, 90.4125], ['গাজীপুর', 24.0023, 90.4264], ['নারায়ণগঞ্জ', 23.6238, 90.5000],
-  ['নরসিংদী', 23.9322, 90.7151], ['মুন্সীগঞ্জ', 23.5422, 90.5305], ['মানিকগঞ্জ', 23.8617, 90.0003],
-  ['টাঙ্গাইল', 24.2513, 89.9167], ['কিশোরগঞ্জ', 24.4260, 90.9821], ['ফরিদপুর', 23.6070, 89.8429],
-  ['গোপালগঞ্জ', 23.0488, 89.8879], ['মাদারীপুর', 23.1641, 90.1897], ['শরীয়তপুর', 23.2423, 90.4348],
-  ['রাজবাড়ী', 23.7574, 89.6445], ['ময়মনসিংহ', 24.7471, 90.4203], ['জামালপুর', 24.9375, 89.9463],
-  ['নেত্রকোনা', 24.8703, 90.7310], ['শেরপুর', 25.0205, 90.2137], ['চট্টগ্রাম', 22.3569, 91.7832],
-  ['কক্সবাজার', 21.4397, 92.0096], ['কুমিল্লা', 23.4683, 91.1788], ['ব্রাহ্মণবাড়িয়া', 23.9571, 91.1119],
-  ['চাঁদপুর', 23.2321, 90.6655], ['ফেনী', 23.0159, 91.3976], ['লক্ষ্মীপুর', 22.9447, 90.8252],
-  ['নোয়াখালী', 22.8696, 91.0990], ['খাগড়াছড়ি', 23.1193, 91.9847], ['রাঙ্গামাটি', 22.6574, 92.1564],
-  ['বান্দরবান', 22.1953, 92.1865], ['খুলনা', 22.8456, 89.5403], ['যশোর', 23.1697, 89.2137],
-  ['সাতক্ষীরা', 22.7234, 89.0751], ['বাগেরহাট', 22.6517, 89.7859], ['ঝিনাইদহ', 23.5450, 89.1839],
-  ['মাগুরা', 23.4853, 89.4198], ['নড়াইল', 23.1725, 89.5127], ['কুষ্টিয়া', 23.9013, 89.1200],
-  ['চুয়াডাঙ্গা', 23.6401, 88.8412], ['মেহেরপুর', 23.7623, 88.6318], ['রাজশাহী', 24.3745, 88.6042],
-  ['চাঁপাইনবাবগঞ্জ', 24.5965, 88.2775], ['নওগাঁ', 24.7936, 88.9318], ['নাটোর', 24.4102, 89.0076],
-  ['পাবনা', 23.9984, 89.2337], ['সিরাজগঞ্জ', 24.4534, 89.7006], ['বগুড়া', 24.8510, 89.3711],
-  ['জয়পুরহাট', 25.0968, 89.0225], ['রংপুর', 25.7439, 89.2752], ['দিনাজপুর', 25.6217, 88.6380],
-  ['গাইবান্ধা', 25.3257, 89.5432], ['কুড়িগ্রাম', 25.8072, 89.6295], ['লালমনিরহাট', 25.9166, 89.4500],
-  ['নীলফামারী', 25.9318, 88.8560], ['পঞ্চগড়', 26.3354, 88.5541], ['ঠাকুরগাঁও', 26.0335, 88.4617],
-  ['বরিশাল', 22.7010, 90.3535], ['পটুয়াখালী', 22.3596, 90.3299], ['পিরোজপুর', 22.5841, 89.9720],
-  ['ঝালকাঠি', 22.6437, 90.2000], ['বরগুনা', 22.0953, 90.1268], ['ভোলা', 22.6859, 90.6482],
-  ['সিলেট', 24.9045, 91.8611], ['মৌলভীবাজার', 24.4829, 91.7777], ['হবিগঞ্জ', 24.3749, 91.4155],
-  ['সুনামগঞ্জ', 25.0715, 91.3992]
-];
-var PRAYERS = [
-  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'],
-  ['asr', 'আসর'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
-];
-var PRAYER_ROWS = [
-  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'],
-  ['asr', 'আসর'], ['sunset', 'সূর্যাস্ত'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
-];
-/* On Fridays the Dhuhr slot is displayed as জুমা (time and key unchanged). */
-function waqtLbl(key, name, d){ return (key === 'dhuhr' && d && d.getDay() === 5) ? 'জুমা' : name; }
-var cityIdx = 0;
-/* v2.16: restore the saved district so it survives a full app restart. */
-try { var _sci = parseInt(localStorage.getItem('di_city'), 10); if (!isNaN(_sci) && _sci >= 0 && _sci < CITIES.length) cityIdx = _sci; } catch (e) {}
-var gpsLoc = null, useGps = false;
-var customLoc = null, useCustom = false;
-function curLoc(){
-  if (useCustom && customLoc) return customLoc;
-  if (useGps && gpsLoc) return gpsLoc;
-  var c = CITIES[cityIdx];
-  return { name: c[0], lat: c[1], lng: c[2], tz: 6 };
-}
-function tzForCoords(lat, lng){
-  if (lat >= 20.5 && lat <= 26.7 && lng >= 88 && lng <= 92.7) return 6;
-  var tz = Math.round(lng / 15);
-  return Math.max(-12, Math.min(14, tz));
-}
-function nowInTz(tz){
-  var d = new Date();
-  var utc = d.getTime() + d.getTimezoneOffset() * 60000;
-  return new Date(utc + tz * 3600000);
-}
-function nowFrame(){ return nowInTz(curLoc().tz); }
-function setCustomLoc(name, lat, lng){
-  customLoc = { name: name, lat: lat, lng: lng, tz: tzForCoords(lat, lng) };
-  useCustom = true; useGps = false;
-  syncLocSelects();
-  refreshLocation();
-}
-function syncLocSelects(){
-  var val, label;
-  if (useCustom && customLoc){ val = '-2'; label = customLoc.name; }
-  else if (useGps && gpsLoc){ val = '-1'; label = gpsLoc.name; }
-  else { val = String(cityIdx); label = null; }
-  ['citySel', 'homeCitySel', 'setCitySel'].forEach(function(id){
-    var sel = $(id); if (!sel) return;
-    var co = null;
-    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === '-2') co = sel.options[i];
-    if (co && label && val === '-2') co.textContent = 'খোঁজা জায়গা: ' + label;
-    sel.value = val;
-  });
-}
-function onLocSelect(sel){
-  if (sel.value === '-1'){ useCustom = false; requestGps(); return; }
-  if (sel.value === '-2'){
-    if (customLoc){ useCustom = true; useGps = false; syncLocSelects(); refreshLocation(); toast(customLoc.name + ' — এই জায়গার সময় দেখানো হচ্ছে'); }
-    else { syncLocSelects(); toast('আগে "অন্য জায়গা খুঁজুন" দিয়ে যেকোনো জায়গার নাম লিখে খুঁজুন'); showView('prayer'); var ps = $('placeSearch'); if (ps) ps.focus(); }
-    return;
-  }
-  useGps = false; useCustom = false; cityIdx = +sel.value;
-  try { localStorage.setItem('di_city', String(cityIdx)); } catch (e) {}
-  syncLocSelects();
-  refreshLocation();
-  toast(CITIES[cityIdx][0] + ' — এই জায়গার সময় দেখানো হচ্ছে');
-}
-function fmtTime(hoursFloat){
-  var mins = Math.round(hoursFloat * 60);
-  var h = Math.floor(mins / 60) % 24, m = mins % 60;
-  var h12 = h % 12; if (h12 === 0) h12 = 12;
-  return periodWord(h) + ' ' + bn(h12) + ':' + bn(pad2(m));
-}
-function timeToDate(base, hoursFloat){
-  var mins = Math.round(hoursFloat * 60);
-  var d = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, mins);
-  return d;
-}
-function nextEvent(now){
-  var c = curLoc();
-  var t = prayerTimes(now, c.lat, c.lng, c.tz);
-  for (var i = 0; i < PRAYERS.length; i++){
-    var dt = timeToDate(now, t[PRAYERS[i][0]]);
-    if (dt > now) return { name: waqtLbl(PRAYERS[i][0], PRAYERS[i][1], now), at: dt, key: PRAYERS[i][0] };
-  }
-  var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  var t2 = prayerTimes(tom, c.lat, c.lng, c.tz);
-  return { name: 'ফজর', at: timeToDate(tom, t2.fajr), key: 'fajr' };
-}
-function currentEventKey(now){
-  var c = curLoc();
-  var t = prayerTimes(now, c.lat, c.lng, c.tz);
-  var key = 'isha';
-  for (var i = 0; i < PRAYERS.length; i++){
-    if (timeToDate(now, t[PRAYERS[i][0]]) <= now) key = PRAYERS[i][0];
-  }
-  return key;
-}
-function updateCountdown(now){
-  now = nowFrame();
-  var nx = nextEvent(now);
-  var diff = Math.max(0, Math.floor((nx.at - now) / 1000));
-  var h = Math.floor(diff / 3600), m = Math.floor((diff % 3600) / 60), s = diff % 60;
-  $('nextPrayerName').textContent = nx.name + ' — ' + fmtTime(nx.at.getHours() + nx.at.getMinutes() / 60);
-  $('nextPrayerCd').textContent = bn(pad2(h)) + ':' + bn(pad2(m)) + ':' + bn(pad2(s));
-}
-function renderPrayer(){
-  var c = curLoc();
-  var inp = $('prayerDate').value;
-  var base = inp ? new Date(inp + 'T12:00:00') : nowFrame();
-  var t = prayerTimes(base, c.lat, c.lng, c.tz);
-  var today = nowFrame();
-  var ls = $('locStatus'); if (ls) ls.textContent = 'সক্রিয় লোকেশন: ' + c.name;
-  var isToday = base.getFullYear() === today.getFullYear() && base.getMonth() === today.getMonth() && base.getDate() === today.getDate();
-  var curKey = isToday ? currentEventKey(today) : null;
-  var nxKey = isToday ? nextEvent(today).key : null;
-  var ends = { fajr: t.sunrise, sunrise: t.sunrise + 20/60, dhuhr: t.asr, asr: t.maghrib, sunset: t.maghrib, maghrib: t.isha, isha: t.fajr + 24 };
-  var html = '';
-  PRAYER_ROWS.forEach(function(p){
-    var lbl = waqtLbl(p[0], p[1], base);
-    var cls = (p[0] === curKey) ? ' class="now"' : '';
-    var badge = (p[0] === nxKey) ? ' <span class="badge">পরবর্তী</span>' : (p[0] === curKey ? ' <span class="badge">চলমান ওয়াক্ত</span>' : '');
-    var endLbl = p[0] === 'isha' ? ' <small>(পরদিন ফজর)</small>' : (p[0] === 'sunrise' ? ' <small>(ইশরাক শুরু)</small>' : '');
-    var alarmCell = '';
-    if (p[0] !== 'sunrise' && p[0] !== 'sunset'){
-      var aOn = (typeof ALARMS !== 'undefined' && ALARMS[p[0]] && ALARMS[p[0]].on);
-      alarmCell = '<button class="tk' + (aOn ? ' done' : '') + '" data-alarm="' + p[0] + '" aria-label="' + lbl + ' অ্যালার্ম">' + (aOn ? '✓ অন' : 'অফ') + '</button>';
-    }
-    html += '<tr' + cls + '><td>' + lbl + badge + '</td><td class="time">' + fmtTime(t[p[0]]) + '</td><td class="end">' + fmtTime(ends[p[0]]) + endLbl + '</td><td>' + alarmCell + '</td></tr>';
-  });
-  $('prayerBody').innerHTML = html;
-  /* নফল নামাজের সময় */
-  var tom2 = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
-  var tTom = prayerTimes(tom2, c.lat, c.lng, c.tz);
-  var nightSpan = (tTom.fajr + 24) - t.maghrib;
-  var tahajjudStart = t.maghrib + nightSpan * 2 / 3;
-  var nafal = [
-    ['ইশরাক', t.sunrise + 20/60, t.sunrise + 45/60, 'সূর্য ভালোভাবে উঠলে ২/৪ রাকাত'],
-    ['চাশত (দুহা)', t.sunrise + 1, t.dhuhr - 10/60, 'সকালের নফল নামাজ, ২–৮ রাকাত'],
-    ['আওয়াবিন', t.maghrib, t.isha, 'মাগরিবের পর ৬ রাকাত'],
-    ['তাহাজ্জুদ', tahajjudStart, tTom.fajr + 24, 'রাতের শেষ তৃতীয়াংশে, ২–৮ রাকাত']
-  ];
-  $('nafalBody').innerHTML = nafal.map(function(n){
-    return '<tr><td><b>' + n[0] + '</b><br /><small style="color:var(--ink-2)">' + n[3] + '</small></td><td class="time">' + fmtTime(n[1]) + '</td><td class="end">' + fmtTime(n[2]) + ' পর্যন্ত</td></tr>';
-  }).join('');
-  /* নিষিদ্ধ সময় */
-  var forb = [
-    ['সূর্যোদয়ের সময়', t.sunrise, t.sunrise + 20/60],
-    ['জাওয়াল (সূর্য মাথার ওপরে)', t.dhuhr - 10/60, t.dhuhr],
-    ['সূর্যাস্তের সময়', t.maghrib - 20/60, t.maghrib]
-  ];
-  $('forbidBody').innerHTML = forb.map(function(f){
-    return '<tr><td><b>' + f[0] + '</b></td><td class="time">' + fmtTime(f[1]) + '</td><td class="end">' + fmtTime(f[2]) + ' পর্যন্ত</td></tr>';
-  }).join('');
-  $('prayerNote').textContent = 'হিসাব পদ্ধতি: ফজর ও এশার জন্য সূর্যের ১৮° কোণ, আসর হানাফি মাযহাব (ছায়া দ্বিগুণ) অনুযায়ী। জুমার দিন যোহরের সময়েই জুমার নামাজ অনুষ্ঠিত হয়। স্থানীয় মসজিদের আজানের সময়ের সঙ্গে ২–৩ মিনিট পার্থক্য থাকতে পারে।';
-  renderHomePrayer();
-  updateCountdown();
-}
-function renderHomePrayer(){
-  var c = curLoc();
-  var now = nowFrame();
-  var t = prayerTimes(now, c.lat, c.lng, c.tz);
-  var curKey = currentEventKey(now), nxKey = nextEvent(now).key;
-  $('homePrayerCity').textContent = 'আজকের সময়সূচি — ' + c.name;
-  var html = '<table class="ptable"><tbody>';
-  PRAYER_ROWS.forEach(function(p){
-    var mark = p[0] === nxKey ? ' <span class="badge">পরবর্তী</span>' : (p[0] === curKey ? ' <span class="badge">চলমান</span>' : '');
-    html += '<tr' + (p[0] === curKey ? ' class="now"' : '') + '><td>' + waqtLbl(p[0], p[1], now) + mark + '</td><td class="time">' + fmtTime(t[p[0]]) + '</td></tr>';
-  });
-  $('homePrayerList').innerHTML = html + '</tbody></table>';
-}
-/* ---------- Permanent calendar (v4.1) ----------
-   Compact month table for the current year, computed with the same
-   prayerTimes() engine, selected location and built-in ihtiyat as
-   the daily lists — so it always matches the day-to-day times.
-   Left arrow = previous month, right arrow = next month (wrapping). */
-var CAL_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-var calMonth = null;
-function calFmt(hoursFloat){
-  var mins = Math.round(hoursFloat * 60);
-  var h = Math.floor(mins / 60) % 24, m = mins % 60;
-  var h12 = h % 12; if (h12 === 0) h12 = 12;
-  return bn(h12) + ':' + bn(pad2(m));
-}
-function renderPermCal(){
-  var body = $('calBody'); if (!body) return;
-  var c = curLoc();
-  var now = new Date();
-  if (calMonth === null) calMonth = now.getMonth();
-  var y = now.getFullYear(), m = calMonth;
-  var title = $('calTitle');
-  if (title) title.textContent = CAL_MONTHS[m] + ' ' + bn(y);
-  var note = $('calLocNote');
-  if (note) note.textContent = 'জেলা: ' + c.name + ' — দুই পাশের তীর চিহ্ন দিয়ে মাস বদলান।';
-  var days = new Date(y, m + 1, 0).getDate();
-  var html = '<table class="caltable"><thead><tr><th>তারিখ</th>';
-  PRAYER_ROWS.forEach(function(p){ html += '<th>' + p[1] + '</th>'; });
-  html += '</tr></thead><tbody>';
-  for (var d = 1; d <= days; d++){
-    var dt = new Date(y, m, d);
-    var t = prayerTimes(dt, c.lat, c.lng, c.tz);
-    var isToday = d === now.getDate() && m === now.getMonth() && y === now.getFullYear();
-    html += '<tr' + (isToday ? ' class="today"' : '') + '><td class="day">' + bn(d) + '</td>';
-    PRAYER_ROWS.forEach(function(p){ html += '<td>' + calFmt(t[p[0]]) + '</td>'; });
-    html += '</tr>';
-  }
-  body.innerHTML = html + '</tbody></table>';
-}
-(function(){
-  var prev = $('calPrev'), next = $('calNext'), open = $('permCalBtn');
-  if (prev) prev.addEventListener('click', function(){
-    if (calMonth === null) calMonth = new Date().getMonth();
-    calMonth = (calMonth + 11) % 12; renderPermCal();
-  });
-  if (next) next.addEventListener('click', function(){
-    if (calMonth === null) calMonth = new Date().getMonth();
-    calMonth = (calMonth + 1) % 12; renderPermCal();
-  });
-  if (open) open.addEventListener('click', function(){ renderPermCal(); showView('calendar'); });
-})();
+  <!-- ================= SUPPORT ================= -->
+  <section class="view" id="view-support">
+    <h2 class="sec">সাপোর্ট — সাহায্য ও যোগাযোগ</h2>
+    <div class="card" style="text-align:center; padding:24px 20px">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAIAAgADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKTNLQAUUZpM0ALRRmjNABRRRmgAoopMigBaKbu56GnZoAKKTIozQAtFN3f7JpQc9qAFoopMigBaKMikyKAFooooAKKTIpc0AFFJkUuRQAUUZooAKKKMigAooyKMigAopCcdjRu9jQAtFJn2NLmgAopMijd7GgBaKTNLQAUUZozQAUUUZFABRSZozQAtFGRRkUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRSHpQAtFJmloAKKKKACiikzQAtFJml4oATFAxR2oFAC4FFFFABRRRQAUUUhoAWjikzxSUALxRxQKSgB1FIKWgAooooAKKM0h6UAGaOKTFFAC5o4NJSigA70cUGgUALRSGkHWgB1FFFACY5pcUd6KACiiigAooooAKKKKACiiigAowKKaetADqKQdKWgAooooAKKKKACiiigAooooAKKKKACiiigApD0paDQA2nDpSGjOKADvQaM0lAC9qSlzSUAFFFFABRRRQAueKSlBpD1oAM0oNJS4oAM0lFFABRRRQAUUUUAFLmkxWZrXiDSvD9skuo3BDytshgjUvLM391EHLH6VFSpClFzm7JdWVGLk7RV2atFeVeIfH/iYQxvZWC6VbTEKjuouJ3z90AD5Qx6BRuOQemDV/Q/BGsaldR6v4u1nVZAGEkWnG7OEwcgyFMDP+yowPU148c59vW9jhabk1u37qX36/hr0Ox4Lkhz1ZJfi/wCvmeiUopKK9s4Rc0lFFABRRRQAvNHSkpetABkUUYo6UAGaAaDSUALQelGeKM0AJRS44pKAFBpabTh0oAKQmlpD1oADQKSigBx6U2lJpKAFFLSDpS0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFB6UUh6UAJmjrRRQAuKSlzSUAFFFFABRRRQAUUUUAFBoooAKXNJRQAUUUUAFFFFABSikqrqOoWuk6Rc6leyeXb28Zkkb2A7e9TOahFyk7JDSbdkZfifxKmhW0dvaxpc6ncBjBA77UVVGWlkb+GNRyT+A5NeD6prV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" alt="Muslim Path লোগো" style="width:min(320px,88%); height:auto; border-radius:16px; border:2px solid var(--gold)" />
+      <h3 style="margin:10px 0 2px; font-size:20px">Muslim Path</h3>
+      <p class="sub" style="margin:0">অ্যাপ সম্পর্কে যেকোনো মতামত, ভুল ধরিয়ে দেওয়া বা পরামর্শের জন্য যোগাযোগ করুন।</p>
+      <div style="margin:16px auto 2px; max-width:520px; border:1px solid rgba(201,162,75,.55); border-radius:14px; padding:14px 18px; background:rgba(201,162,75,.07)" class="owner-block">
+        <p style="margin:0 0 4px; font-size:13px; color:#c9a24b">— অ্যাপের মালিক —</p>
+        <p class="owner-name" style="margin:0">হাফেজ খলিলুর রহমান</p>
+        <p style="margin:2px 0 0; font-size:14px; color:var(--ink-2)">Hafez Khalilur Rahman</p>
+        <p class="owner-btns" style="margin:12px 0 0">
+          <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a>
+          <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none"><span class="mail-ico" aria-hidden="true">✉️</span> ইমেইল করুন</a>
+          <a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
+          <a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a>
+        </p>
+        <p style="margin:10px 0 0; font-size:14.5px; color:var(--ink-2)">ইমেইল: mdkholil500a@gmail.com</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">সাধারণ জিজ্ঞাসা</h3>
+      <details class="acc"><summary>নামাজের সময় কিভাবে হিসাব করা হয়?</summary><div class="body"><p>আপনার বেছে নেওয়া জেলা বা GPS লোকেশনের অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী জ্যোতির্বিজ্ঞানের সূত্রে হিসাব করা হয় — ফজর ও এশায় সূর্যের ১৮° কোণ এবং আসরে হানাফি মাযহাব (ছায়া দ্বিগুণ) ধরা হয়। স্থানীয় মসজিদের আজানের সঙ্গে ২–৩ মিনিট পার্থক্য থাকতে পারে।</p></div></details>
+      <details class="acc"><summary>কুরআনের অডিও চলছে না কেন?</summary><div class="body"><p>অডিও ইন্টারনেট থেকে স্ট্রিম হয় — সংযোগ ঠিক আছে কিনা দেখুন। অন্য ক্বারী বেছে আবার চেষ্টা করুন।</p></div></details>
+      <details class="acc"><summary>কোনো ভুল তথ্য দেখলে কী করব?</summary><div class="body"><p>উপরের ইমেইল বা ফোনে জানালে যাচাই করে ঠিক করে দেওয়া হবে, ইনশাআল্লাহ। দ্বীনি বিষয়ে ভুল ধরিয়ে দেওয়া সদকায়ে জারিয়ার কাজ।</p></div></details>
+    </div>
+  </section>
 
-/* ---------- Waqt card (current period, arc, progress, countdown) ---------- */
-function currentSegment(now){
-  var c = curLoc();
-  var t = prayerTimes(now, c.lat, c.lng, c.tz);
-  var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-  var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  var tY = prayerTimes(yest, c.lat, c.lng, c.tz);
-  var tT = prayerTimes(tom, c.lat, c.lng, c.tz);
-  var evs = [{ key:'isha', name:'এশা', at: timeToDate(yest, tY.isha) }];
-  PRAYERS.forEach(function(p){ evs.push({ key: p[0], name: waqtLbl(p[0], p[1], now), at: timeToDate(now, t[p[0]]) }); });
-  evs.push({ key:'fajr', name:'ফজর', at: timeToDate(tom, tT.fajr) });
-  var cur = evs[0], nxt = evs[evs.length - 1];
-  for (var i = 0; i < evs.length; i++){
-    if (evs[i].at <= now) cur = evs[i];
-    if (evs[i].at > now){ nxt = evs[i]; break; }
-  }
-  var seg = { name: cur.name, key: cur.key, start: cur.at, end: nxt.at, nextName: nxt.name };
-  /* তাহাজ্জুদ: রাতের শেষ তৃতীয়াংশ (মাগরিব থেকে পরের ফজর) */
-  var nightStart, fajrNext;
-  if (now >= timeToDate(now, t.maghrib)){ nightStart = timeToDate(now, t.maghrib); fajrNext = timeToDate(tom, tT.fajr); }
-  else { nightStart = timeToDate(yest, tY.maghrib); fajrNext = timeToDate(now, t.fajr); }
-  var tStart = new Date(nightStart.getTime() + (fajrNext - nightStart) * 2 / 3);
-  if (now >= tStart && now < fajrNext){
-    seg = { name: 'তাহাজ্জুদ', key: 'tahajjud', start: tStart, end: fajrNext, nextName: 'ফজর' };
-  }
-  seg.isDay = now >= timeToDate(now, t.sunrise) && now < timeToDate(now, t.maghrib);
-  return seg;
-}
-function fmtClockOf(d){ return fmtTime(d.getHours() + d.getMinutes() / 60); }
-function updateWaqtCard(){
-  var nameEl = $('wqName'); if (!nameEl) return;
-  var now = nowFrame();
-  var seg = currentSegment(now);
-  var tt = prayerTimes(now, curLoc().lat, curLoc().lng, curLoc().tz);
-  var srEl = $('arcSunrise'), ssEl = $('arcSunset');
-  if (srEl) srEl.textContent = fmtTime(tt.sunrise);
-  if (ssEl) ssEl.textContent = fmtTime(tt.sunset);
-  var dS = timeToDate(now, tt.sunrise), dD = timeToDate(now, tt.dhuhr), dM = timeToDate(now, tt.maghrib), dI = timeToDate(now, tt.isha);
-  var ishS = new Date(dS.getTime() + 20 * 60000), ishE = new Date(dS.getTime() + 45 * 60000);
-  var chaS = new Date(dS.getTime() + 60 * 60000), chaE = new Date(dD.getTime() - 10 * 60000);
-  var nfWin = null;
-  if (now >= ishS && now < ishE) nfWin = { name: 'ইশরাক', start: ishS, end: ishE };
-  else if (now >= chaS && now < chaE) nfWin = { name: 'চাশত (দুহা)', start: chaS, end: chaE };
-  var total = seg.end - seg.start, done = now - seg.start;
-  var frac = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
-  nameEl.textContent = seg.name;
-  $('wqEnd').textContent = 'শেষ সময়: ' + fmtClockOf(seg.end);
-  $('wqNext').innerHTML = 'পরের ওয়াক্ত: <b>' + seg.nextName + '</b> — ' + fmtClockOf(seg.end);
-  var rem = Math.max(0, Math.floor((seg.end - now) / 1000));
-  var rh = Math.floor(rem / 3600), rm = Math.floor((rem % 3600) / 60), rs = rem % 60;
-  $('wqCd').textContent = bn(rh) + ' ঘণ্টা ' + bn(rm) + ' মিনিট ' + bn(rs) + ' সেকেন্ড বাকি';
-  $('wqProg').style.width = (frac * 100).toFixed(1) + '%';
-  var arcFrac;
-  if (seg.isDay){ arcFrac = (now - dS) / (timeToDate(now, tt.sunset) - dS); }
-  else if (now >= dM){ var tomD = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1); arcFrac = (now - dM) / (timeToDate(tomD, prayerTimes(tomD, curLoc().lat, curLoc().lng, curLoc().tz).fajr) - dM); }
-  else { var yesD = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); var mgY = timeToDate(yesD, prayerTimes(yesD, curLoc().lat, curLoc().lng, curLoc().tz).maghrib); arcFrac = (now - mgY) / (timeToDate(now, tt.fajr) - mgY); }
-  arcFrac = Math.max(0, Math.min(1, arcFrac || 0));
-  var ang = Math.PI * (1 - arcFrac);
-  var x = 150 + 125 * Math.cos(ang), y = 122 - 125 * Math.sin(ang);
-  var sun = $('arcSun'), moon = $('arcMoon');
-  if (sun && moon){
-    if (seg.isDay){
-      sun.style.display = ''; moon.style.display = 'none';
-      var sc = $('arcSunC'); sc.setAttribute('cx', x.toFixed(1)); sc.setAttribute('cy', y.toFixed(1));
-      var rays = $('arcSunRays');
-      rays.innerHTML =
-        '<line x1="' + x.toFixed(1) + '" y1="' + (y - 22).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 17).toFixed(1) + '"/>' +
-        '<line x1="' + (x - 22).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x - 17).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' +
-        '<line x1="' + (x + 17).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + 22).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' +
-        '<line x1="' + (x - 15).toFixed(1) + '" y1="' + (y - 15).toFixed(1) + '" x2="' + (x - 11.5).toFixed(1) + '" y2="' + (y - 11.5).toFixed(1) + '"/>' +
-        '<line x1="' + (x + 11.5).toFixed(1) + '" y1="' + (y - 11.5).toFixed(1) + '" x2="' + (x + 15).toFixed(1) + '" y2="' + (y - 15).toFixed(1) + '"/>';
-    } else {
-      sun.style.display = 'none'; moon.style.display = '';
-      var mp = $('arcMoonP');
-      mp.setAttribute('transform', 'translate(' + (x - 47).toFixed(1) + ' ' + (y - 115).toFixed(1) + ')');
-    }
-  }
-  var nfEl = $('wqNafl');
-  if (nfEl) nfEl.textContent = 'নফল: ইশরাক ' + fmtClockOf(ishS) + ' – ' + fmtClockOf(ishE) + ' • চাশত ' + fmtClockOf(chaS) + ' – ' + fmtClockOf(chaE) + ' • আওয়াবিন ' + fmtClockOf(dM) + ' – ' + fmtClockOf(dI);
-  if (nfWin){
-    nameEl.textContent = nfWin.name;
-    $('wqEnd').textContent = 'সময়: ' + fmtClockOf(nfWin.start) + ' – ' + fmtClockOf(nfWin.end);
-    var nrem = Math.max(0, Math.floor((nfWin.end - now) / 1000));
-    $('wqCd').textContent = bn(Math.floor(nrem / 3600)) + ' ঘণ্টা ' + bn(Math.floor((nrem % 3600) / 60)) + ' মিনিট ' + bn(nrem % 60) + ' সেকেন্ড বাকি';
-    $('wqProg').style.width = ((now - nfWin.start) / (nfWin.end - nfWin.start) * 100).toFixed(1) + '%';
-  }
-}
-function refreshLocation(){
-  renderPrayer(); updateQiblaInfo(); if (typeof renderTracker === 'function') renderTracker(); if (typeof renderAmal === 'function') renderAmal(); tickRamadan(); if (typeof renderRamadanDashboard === 'function') renderRamadanDashboard(); if (typeof syncAzanAlarmsNative === 'function') syncAzanAlarmsNative();
-}
-function requestGps(){
-  if (!navigator.geolocation){ toast('এই ডিভাইসে লোকেশন (GPS) সুবিধা নেই'); syncLocSelects(); return; }
-  toast('লোকেশন খোঁজা হচ্ছে… অনুমতি দিন');
-  navigator.geolocation.getCurrentPosition(function(pos){
-    var la = pos.coords.latitude, ln = pos.coords.longitude;
-    gpsLoc = { name: 'আমার বর্তমান অবস্থান', lat: la, lng: ln, tz: tzForCoords(la, ln) };
-    useGps = true; useCustom = false;
-    syncLocSelects();
-    refreshLocation();
-    toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে');
-  }, function(){
-    toast('লোকেশন পাওয়া যায়নি — অনুমতি দিন অথবা তালিকা থেকে জেলা বেছে নিন');
-    syncLocSelects();
-  }, { timeout: 12000, maximumAge: 300000 });
-}
-function searchPlace(){
-  var q = $('placeSearch').value.trim();
-  var st = $('placeStatus');
-  if (!q){ toast('আগে জায়গার নাম লিখুন'); $('placeSearch').focus(); return; }
-  st.textContent = 'খোঁজা হচ্ছে…';
-  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q=' + encodeURIComponent(q))
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (!res || !res.length){ st.textContent = 'পাওয়া যায়নি — নামটি ইংরেজিতে লিখে আবার চেষ্টা করুন, অথবা নিচে অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; return; }
-      var p = res[0];
-      var lat = parseFloat(p.lat), lng = parseFloat(p.lon);
-      var nm = String(p.display_name || q).split(',').slice(0, 2).join(', ');
-      st.textContent = '';
-      setCustomLoc(nm, lat, lng);
-      toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
-    })
-    .catch(function(){ st.textContent = 'খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখুন, অথবা অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; });
-}
-function buildLocSelect(sel){
-  var og = document.createElement('option'); og.value = '-1'; og.textContent = 'আমার বর্তমান অবস্থান (GPS)'; sel.appendChild(og);
-  var oc = document.createElement('option'); oc.value = '-2'; oc.textContent = 'খোঁজা জায়গা (নাম লিখে খুঁজুন)'; sel.appendChild(oc);
-  CITIES.forEach(function(c, i){ var o = document.createElement('option'); o.value = i; o.textContent = c[0]; sel.appendChild(o); });
-  sel.value = String(cityIdx);
-  sel.addEventListener('change', function(){ onLocSelect(sel); });
-}
-(function initPrayer(){
-  buildLocSelect($('citySel'));
-  buildLocSelect($('homeCitySel'));
-  buildLocSelect($('setCitySel'));
-  $('gpsBtn').addEventListener('click', requestGps);
-  $('homeGpsBtn').addEventListener('click', requestGps);
-  $('homeSearchBtn').addEventListener('click', function(){
-    showView('prayer');
-    setTimeout(function(){ var ps = $('placeSearch'); if (ps){ ps.focus(); ps.scrollIntoView({ block: 'center' }); } }, 60);
-  });
-  $('placeSearchBtn').addEventListener('click', searchPlace);
-  $('placeSearch').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); searchPlace(); } });
-  $('customApply').addEventListener('click', function(){
-    var lat = parseFloat($('customLat').value), lng = parseFloat($('customLng').value);
-    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ toast('সঠিক অক্ষাংশ ও দ্রাঘিমাংশ লিখুন'); return; }
-    var nm = $('customName').value.trim() || 'কাস্টম লোকেশন';
-    setCustomLoc(nm, lat, lng);
-    toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
-  });
-  var now = nowFrame();
-  $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
-  $('prayerDate').addEventListener('change', renderPrayer);
-  $('todayBtn').addEventListener('click', function(){
-    var n = nowFrame();
-    $('prayerDate').value = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
-    renderPrayer();
-  });
-  renderPrayer();
-})();
-setInterval(updateClock, 1000);
-updateClock();
-setInterval(function(){ renderPrayer(); }, 60000);
-</script>
-<script>
-/* ================= Quran ================= */
-var SURA_BN = ['আল-ফাতিহা','আল-বাকারা','আলে-ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হুদ','ইউসুফ','আর-রাদ','ইবরাহিম','আল-হিজর','আন-নাহল','আল-ইসরা','আল-কাহফ','মারইয়াম','ত্ব-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কলম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত-তাকভীর','আল-ইনফিতার','আল-মুতাফফিফিন','আল-ইনশিকাক','আল-বুরুজ','আত-তারিক','আল-আলা','আল-গাশিয়া','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আশ-শারহ','আত-তীন','আল-আলাক','আল-কদর','আল-বাইয়্যিনা','আয-যালযালা','আল-আদিয়াত','আল-কারিয়া','আত-তাকাসুর','আল-আসর','আল-হুমাযা','আল-ফীল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরুন','আন-নাসর','আল-মাসাদ','আল-ইখলাস','আল-ফালাক','আন-নাস'];
-var JUZ_NAMES = ['আলিফ লাম মীম','সায়াকুল','তিলকার রুসুল','লান তানালু','ওয়াল মুহসানাত','লা ইউহিব্বুল্লাহ','ওয়া ইযা সামিউ','ওয়া লাও আন্নানা','কালাল মালা','ওয়ালামু','ইয়া আয়্যুহা','ওয়া মা মিন দাব্বা','ওয়া মা উবাররি','রুবামা','সুবহানাল্লাযি','কালাল্লাযি','ইকতারাবা','কাদ আফলাহা','ওয়া কালাল্লাযিনা','আম্মান খালাকা','উতলু মা উহিয়া','ওয়া মান ইয়াকনুত','ওয়া মা লিয়া','ফামান আজলাম','ইলাইহি ইউরাদ্দু','হা মীম','কালা ফামা খাতবুকুম','কাদ সামিউল্লাহ','তাবারাকাল্লাযি','আম্মা ইয়াতাসাআলুন'];
-var QURAN = null, quranTab = 'surah';
-var readerState = { mode: 'surah', idx: 0 };
-var player = $('player');
-var playCtx = null;
+  <!-- ================= MIRAS / FARAYEZ (v4.2 NEW) ================= -->
+  <section class="view" id="view-miras">
+    <h2 class="sec">উত্তরাধিকার হিসাব</h2>
+    <p class="sub">কুরআনে বর্ণিত ফারায়েজ অনুযায়ী মৃত ব্যক্তির সম্পত্তিতে ওয়ারিশদের অংশের হিসাব। প্রথমে মৃতের ঋণ পরিশোধ ও ওসিয়ত (সর্বোচ্চ এক-তৃতীয়াংশ) বাদ দিয়ে যা থাকে, সেই পরিমাণটাই এখানে লিখুন।</p>
+    <div id="mirasWrap"></div>
+  </section>
 
-function loadQuran(cb, isRetry){
-  if (QURAN){ cb(); return; }
-  fetch('data:application/json;base64,eyJzdXJhaHMiOlt7Im4iOjEsImFyIjoi2bHZhNmS2YHZjtin2KrZkNit2Y7YqdmQIiwiZW4iOiJBbC1GYWF0aWhhIiwicmV2IjoiTWFra2kiLCJjbnQiOjcsImp1eiI6W1swLDFdXSwiYSI6W1si2KjZkNiz2ZLZhdmQINmx2YTZhNmR2Y7Zh9mQINmx2YTYsdmR2Y7YrdmS2YXZjtmw2YbZkCDZsdmE2LHZkdmO2K3ZkNmK2YXZkCIsIuCmtuCngeCmsOCngSDgppXgprDgppvgpr8g4KaG4Kay4KeN4Kay4Ka+4Ka54KawIOCmqOCmvuCmruCnhyDgpq/gpr/gpqjgpr8g4Kaq4Kaw4KauIOCmleCmsOCngeCmo+CmvuCmruCnnywg4KaF4Kak4Ka/IOCmpuCnn+CmvuCmsuCngeClpCJdLFsi2bHZhNmS2K3ZjtmF2ZLYr9mPINmE2ZDZhNmR2Y7Zh9mQINix2Y7YqNmR2ZAg2bHZhNmS2LnZjtmw2YTZjtmF2ZDZitmG2Y4iLCLgpq/gpr7gpqzgpqTgp4Dgp58g4Kaq4KeN4Kaw4Ka24KaC4Ka44Ka+IOCmhuCmsuCnjeCmsuCmvuCmuSDgpqTgpr7gpobgprLgpr7gprAg4Kav4Ka/4Kao4Ka/IOCmuOCmleCmsiDgprjgp4Pgprfgp43gpp/gpr8g4Kac4KaX4Kak4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuClpCJdLFsi2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQIiwi4Kav4Ka/4Kao4Ka/IOCmqOCmv+CmpOCmvuCmqOCnjeCmpCDgpq7gp4fgprngp4fgprDgpqzgpr7gpqgg4KaTIOCmpuCnn+CmvuCmsuCngeClpCJdLFsi2YXZjtmw2YTZkNmD2ZAg2YrZjtmI2ZLZhdmQINmx2YTYr9mR2ZDZitmG2ZAiLCLgpq/gpr/gpqjgpr8g4Kas4Ka/4Kaa4Ka+4KawIOCmpuCmv+CmqOCnh+CmsCDgpq7gpr7gprLgpr/gppXgpaQiXSxbItil2ZDZitmR2Y7Yp9mD2Y4g2YbZjti52ZLYqNmP2K/ZjyDZiNmO2KXZkNmK2ZHZjtin2YPZjiDZhtmO2LPZktiq2Y7YudmQ2YrZhtmPIiwi4KaG4Kau4Kaw4Ka+IOCmj+CmleCmruCmvuCmpOCnjeCmsCDgpqTgp4fgpr7gpq7gpr7gprDgpocg4KaH4Kas4Ka+4Kam4KakIOCmleCmsOCmvyDgpo/gpqzgpoIg4Ka24KeB4Kan4KeB4Kau4Ka+4Kak4KeN4KawIOCmpOCnh+CmvuCmruCmvuCmsOCmhyDgprjgpr7gprngpr7gpq/gp43gpq8g4Kaq4KeN4Kaw4Ka+4Kaw4KeN4Kal4Kao4Ka+IOCmleCmsOCmv+ClpCJdLFsi2bHZh9mS2K/ZkNmG2Y7YpyDZsdmE2LXZkdmQ2LHZjtmw2LfZjiDZsdmE2ZLZhdmP2LPZktiq2Y7ZgtmQ2YrZhdmOIiwi4KaG4Kau4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmuOCmsOCmsiDgpqrgpqUg4Kam4KeH4KaW4Ka+4KaTLCJdLFsi2LXZkNix2Y7ZsNi32Y4g2bHZhNmR2Y7YsNmQ2YrZhtmOINij2Y7ZhtmS2LnZjtmF2ZLYqtmOINi52Y7ZhNmO2YrZktmH2ZDZhdmSINi62Y7ZitmS2LHZkCDZsdmE2ZLZhdmO2LrZkti22Y/ZiNio2ZAg2LnZjtmE2Y7ZitmS2YfZkNmF2ZIg2YjZjtmE2Y7YpyDZsdmE2LbZkdmO2KfZk9mE2ZHZkNmK2YbZjiIsIuCmuOCnhyDgprjgpq7gprjgp43gpqQg4Kay4KeH4Ka+4KaV4KeH4KawIOCmquCmpSwg4Kav4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmpOCngeCmruCmvyDgpqjgp4fgp5/gpr7gpq7gpqQg4Kam4Ka+4KaoIOCmleCmsOCnh+Cmm+ClpCDgpqTgpr7gpqbgp4fgprAg4Kaq4KalIOCmqOCnnywg4Kav4Ka+4Kam4KeH4KawIOCmquCnjeCmsOCmpOCmvyDgpqTgp4fgpr7gpq7gpr7gprAg4KaX4Kac4KasIOCmqOCmvuCmr+Cmv+CmsiDgprngp5/gp4fgppvgp4cg4KaP4Kas4KaCIOCmr+CmvuCmsOCmviDgpqrgpqXgpq3gp43gprDgprfgp43gpp8g4Ka54Kef4KeH4Kab4KeH4KWkIl1dfSx7Im4iOjIsImFyIjoi2KfZhNio2Y7ZgtmO2LHZjtip2ZAiLCJlbiI6IkFsLUJhcWFyYSIsInJldiI6Ik1hZGFuaSIsImNudCI6Mjg2LCJqdXoiOltbMCwxXSxbMTQxLDJdLFsyNTIsM11dLCJhIjpbWyLYqNmQ2LPZktmF2ZAg2bHZhNmE2ZHZjtmH2ZAg2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQINin2YTZk9mF2ZMiLCLgpobgprLgpr/gpqsg4Kay4Ka+4KauIOCmruCngOCmruClpCJdLFsi2LDZjtmw2YTZkNmD2Y4g2bHZhNmS2YPZkNiq2Y7ZsNio2Y8g2YTZjtinINix2Y7ZitmS2KjZjiDbmyDZgdmQ2YrZh9mQINubINmH2Y/Yr9mL263ZiSDZhNmR2ZDZhNmS2YXZj9iq2ZHZjtmC2ZDZitmG2Y4iLCLgpo8g4Ka44KeH4KaHIOCmleCmv+CmpOCmvuCmrCDgpq/gpr7gpqTgp4cg4KaV4KeH4Ka+4Kao4KaHIOCmuOCmqOCnjeCmpuCnh+CmuSDgpqjgp4fgpofgpaQg4Kaq4KalIOCmquCnjeCmsOCmpuCmsOCnjeCmtuCmqOCmleCmvuCmsOCngCDgpqrgprDgprngp4fgpq/gppfgpr7gprDgpqbgp4fgprAg4Kac4Kao4KeN4KavLCJdLFsi2bHZhNmR2Y7YsNmQ2YrZhtmOINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4g2KjZkNmx2YTZkti62Y7ZitmS2KjZkCDZiNmO2YrZj9mC2ZDZitmF2Y/ZiNmG2Y4g2bHZhNi12ZHZjtmE2Y7ZiNmw2KnZjiDZiNmO2YXZkNmF2ZHZjtinINix2Y7YstmO2YLZktmG2Y7ZsNmH2Y/ZhdmSINmK2Y/ZhtmB2ZDZgtmP2YjZhtmOIiwi4Kav4Ka+4Kaw4Ka+IOCmheCmpuCnh+CmluCmviDgpqzgpr/gprfgp5/gp4fgprAg4KaJ4Kaq4KawIOCmrOCmv+CmtuCnjeCmrOCmvuCmuCDgprjgp43gpqXgpr7gpqrgpqgg4KaV4Kaw4KeHIOCmj+CmrOCmgiDgpqjgpr7gpq7gpr7gpq8g4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+IOCmleCmsOCnh+ClpCDgpobgprAg4KaG4Kau4Ka/IOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpq/gp4cg4Kaw4KeB4Kav4KeAIOCmpuCmvuCmqCDgppXgprDgp4fgppvgpr8g4Kak4Ka+IOCmpeCnh+CmleCnhyDgpqzgp43gpq/gp58g4KaV4Kaw4KeHIl0sWyLZiNmO2bHZhNmR2Y7YsNmQ2YrZhtmOINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4g2KjZkNmF2Y7Yp9mTINij2Y/Zhtiy2ZDZhNmOINil2ZDZhNmO2YrZktmD2Y4g2YjZjtmF2Y7Yp9mTINij2Y/Zhtiy2ZDZhNmOINmF2ZDZhiDZgtmO2KjZktmE2ZDZg9mOINmI2Y7YqNmQ2bHZhNmS2KHZjtin2K7ZkNix2Y7YqdmQINmH2Y/ZhdmSINmK2Y/ZiNmC2ZDZhtmP2YjZhtmOIiwi4KaP4Kas4KaCIOCmr+CmvuCmsOCmviDgpqzgpr/gprbgp43gpqzgpr7gprgg4Ka44KeN4Kal4Ka+4Kaq4KaoIOCmleCmsOCnh+Cmm+CnhyDgprjgp4fgprjgpqwg4Kas4Ka/4Ka34Kef4KeH4KawIOCmieCmquCmsCDgpq/gpr4g4KaV4Ka/4Kab4KeBIOCmpOCnh+CmvuCmruCmvuCmsCDgpqrgp43gprDgpqTgpr8g4KaF4Kas4Kak4KeA4Kaw4KeN4KajIOCmueCnn+Cnh+Cmm+CnhyDgpo/gpqzgpoIg4Ka44KeH4Ka44KasIOCmrOCmv+Cmt+Cnn+Cnh+CmsCDgpongpqrgprAg4Kav4Ka+IOCmpOCnh+CmvuCmruCmvuCmsCDgpqrgp4LgprDgp43gpqzgpqzgprDgp43gpqTgp4Dgpqbgp4fgprAg4Kaq4KeN4Kaw4Kak4Ka/IOCmheCmrOCmpOCngOCmsOCnjeCmoyDgprngp5/gp4fgppvgp4fgpaQg4KaG4KawIOCmhuCmluCnh+CmsOCmvuCmpOCmleCnhyDgpq/gpr7gprDgpr4g4Kao4Ka/4Ka24KeN4Kaa4Ka/4KakIOCmrOCmsuCnhyDgpqzgpr/gprbgp43gpqzgpr7gprgg4KaV4Kaw4KeH4KWkIl0sWyLYo9mP2Yjbn9mE2Y7ZsNmT2KbZkNmD2Y4g2LnZjtmE2Y7ZidmwINmH2Y/Yr9mL263ZiSDZhdmR2ZDZhiDYsdmR2Y7YqNmR2ZDZh9mQ2YXZkiDbliDZiNmO2KPZj9mI25/ZhNmO2bDZk9im2ZDZg9mOINmH2Y/ZhdmPINmx2YTZktmF2Y/ZgdmS2YTZkNit2Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr7gpocg4Kao4Ka/4Kac4KeH4Kam4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuCmsCDgpqrgppXgp43gprcg4Kal4KeH4KaV4KeHIOCmuOCngeCmquCmpSDgpqrgp43gprDgpr7gpqrgp43gpqQsIOCmhuCmsCDgpqTgpr7gprDgpr7gpocg4Kav4Kal4Ka+4Kaw4KeN4KalIOCmuOCmq+CmsuCmleCmvuCmruClpCJdLFsi2KXZkNmG2ZHZjiDZsdmE2ZHZjtiw2ZDZitmG2Y4g2YPZjtmB2Y7YsdmP2YjYp9ufINiz2Y7ZiNmO2KfZk9ih2Ywg2LnZjtmE2Y7ZitmS2YfZkNmF2ZIg2KHZjtij2Y7Zhtiw2Y7YsdmS2KrZjtmH2Y/ZhdmSINij2Y7ZhdmSINmE2Y7ZhdmSINiq2Y/Zhtiw2ZDYsdmS2YfZj9mF2ZIg2YTZjtinINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4iLCLgpqjgpr/gprbgp43gpprgpr/gpqTgpocg4Kav4Ka+4Kaw4Ka+IOCmleCmvuCmq+Cnh+CmsCDgprngp5/gp4fgppvgp4cg4Kak4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmhuCmquCmqOCmvyDgpq3gp58g4Kaq4KeN4Kaw4Kam4Kaw4KeN4Ka24KaoIOCmleCmsOCngeCmqCDgpobgprAg4Kao4Ka+4KaHIOCmleCmsOCngeCmqCDgpqTgpr7gpqTgp4cg4KaV4Ka/4Kab4KeB4KaHIOCmhuCmuOCnhyDgpq/gpr7gp58g4Kao4Ka+LCDgpqTgpr7gprDgpr4g4KaI4Kau4Ka+4KaoIOCmhuCmqOCmrOCnhyDgpqjgpr7gpaQiXSxbItiu2Y7YqtmO2YXZjiDZsdmE2YTZkdmO2YfZjyDYudmO2YTZjtmJ2bAg2YLZj9mE2Y/ZiNio2ZDZh9mQ2YXZkiDZiNmO2LnZjtmE2Y7ZidmwINiz2Y7ZhdmS2LnZkNmH2ZDZhdmSINuWINmI2Y7YudmO2YTZjtmJ2bDZkyDYo9mO2KjZkti12Y7ZsNix2ZDZh9mQ2YXZkiDYutmQ2LTZjtmw2YjZjtip2YzbrSDbliDZiNmO2YTZjtmH2Y/ZhdmSINi52Y7YsNmO2KfYqNmMINi52Y7YuNmQ2YrZhdmM260iLCLgpobgprLgp43gprLgpr7gprkg4Kak4Ka+4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmleCmsOCmoyDgpo/gpqzgpoIg4Kak4Ka+4Kam4KeH4KawIOCmleCmvuCmqOCmuOCmruCnguCmuSDgpqzgpqjgp43gpqcg4KaV4Kaw4KeHIOCmpuCmv+Cnn+Cnh+Cmm+Cnh+CmqCwg4KaG4KawIOCmpOCmvuCmpuCnh+CmsCDgpprgp4fgpr7gppbgprjgpq7gp4Lgprkg4Kaq4Kaw4KeN4Kam4Ka+4KefIOCmouCnh+CmleCnhyDgpqbgpr/gp5/gp4fgppvgp4fgpqjgpaQg4KaG4KawIOCmpOCmvuCmpuCnh+CmsCDgppzgpqjgp43gpq8g4Kaw4Kef4KeH4Kab4KeHIOCmleCmoOCnh+CmvuCmsCDgprbgpr7gprjgp43gpqTgpr/gpaQiXSxbItmI2Y7ZhdmQ2YbZjiDZsdmE2YbZkdmO2KfYs9mQINmF2Y7ZhiDZitmO2YLZj9mI2YTZjyDYodmO2KfZhdmO2YbZkdmO2Kcg2KjZkNmx2YTZhNmR2Y7Zh9mQINmI2Y7YqNmQ2bHZhNmS2YrZjtmI2ZLZhdmQINmx2YTZktih2Y7Yp9iu2ZDYsdmQINmI2Y7ZhdmO2Kcg2YfZj9mFINio2ZDZhdmP2KTZktmF2ZDZhtmQ2YrZhtmOIiwi4KaG4KawIOCmruCmvuCmqOCngeCmt+Cnh+CmsCDgpq7gpqfgp43gpq/gp4cg4KaV4Ka/4Kab4KeBIOCmsuCnh+CmvuCmlSDgpo/gpq7gpqgg4Kaw4Kef4KeH4Kab4KeHIOCmr+CmvuCmsOCmviDgpqzgprLgp4csIOCmhuCmruCmsOCmviDgpobgprLgp43gprLgpr7gprkg4KaTIOCmquCmsOCmleCmvuCmsuCnh+CmsCDgpqrgp43gprDgpqTgpr8g4KaI4Kau4Ka+4KaoIOCmj+CmqOCnh+Cmm+CmvyDgpoXgpqXgppog4KaG4Kam4KeH4KeXIOCmpOCmvuCmsOCmviDgpojgpq7gpr7gpqjgpqbgpr7gprAg4Kao4Kef4KWkIl0sWyLZitmP2K7Zjtmw2K/ZkNi52Y/ZiNmG2Y4g2bHZhNmE2ZHZjtmH2Y4g2YjZjtmx2YTZkdmO2LDZkNmK2YbZjiDYodmO2KfZhdmO2YbZj9mI2KfbnyDZiNmO2YXZjtinINmK2Y7YrtmS2K/Zjti52Y/ZiNmG2Y4g2KXZkNmE2ZHZjtin2ZMg2KPZjtmG2YHZj9iz2Y7Zh9mP2YXZkiDZiNmO2YXZjtinINmK2Y7YtNmS2LnZj9ix2Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr4g4KaG4Kay4KeN4Kay4Ka+4Ka5IOCmj+CmrOCmgiDgpojgpq7gpr7gpqjgpqbgpr7gprDgppfgpqPgppXgp4cg4Kan4KeH4Ka+4KaB4KaV4Ka+IOCmpuCnh+Cnn+ClpCDgpoXgpqXgppog4KaP4Kak4KeHIOCmpOCmvuCmsOCmviDgpqjgpr/gppzgp4fgpqbgp4fgprDgppXgp4cg4Kab4Ka+4Kec4Ka+IOCmheCmqOCnjeCmryDgppXgpr7gpongppXgp4cg4Kan4KeH4Ka+4KaB4KaV4Ka+IOCmpuCnh+CnnyDgpqjgpr4g4KaF4Kal4KaaIOCmpOCmvuCmsOCmviDgpqTgpr4g4KaF4Kao4KeB4Kat4KasIOCmleCmsOCmpOCnhyDgpqrgpr7gprDgp4cg4Kao4Ka+4KWkIl0sWyLZgdmQ2Ykg2YLZj9mE2Y/ZiNio2ZDZh9mQ2YUg2YXZkdmO2LHZjti22YzbrSDZgdmO2LLZjtin2K/ZjtmH2Y/ZhdmPINmx2YTZhNmR2Y7Zh9mPINmF2Y7YsdmO2LbZi9ut2Kcg25Yg2YjZjtmE2Y7Zh9mP2YXZkiDYudmO2LDZjtin2KjZjCDYo9mO2YTZkNmK2YXZjNuiINio2ZDZhdmO2Kcg2YPZjtin2YbZj9mI2KfbnyDZitmO2YPZktiw2ZDYqNmP2YjZhtmOIiwi4Kak4Ka+4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmg+CmleCmsOCmoyDgpqzgp43gpq/gpqfgpr/gppfgp43gprDgprjgp43gpqQg4KaG4KawIOCmhuCmsuCnjeCmsuCmvuCmuSDgpqTgpr7gpqbgp4fgprAg4Kas4KeN4Kav4Kan4Ka/IOCmhuCmsOCnh+CmviDgpqzgpr7gp5zgpr/gp5/gp4cg4Kam4Ka/4Kef4KeH4Kab4KeH4Kao4KWkIOCmrOCmuOCnjeCmpOCngeCmpOCmgyDgpqTgpr7gpqbgp4fgprAg4Kac4Kao4KeN4KavIOCmqOCmv+CmsOCnjeCmp+CmvuCmsOCmv+CmpCDgprDgp5/gp4fgppvgp4cg4Kat4Kef4Ka+4Kas4Ka5IOCmhuCmr+CmvuCmrCwg4Kak4Ka+4Kam4KeH4KawIOCmruCmv+CmpeCnjeCmr+CmvuCmmuCmvuCmsOCnh+CmsCDgpqbgprDgp4HgpqjgpaQiXSxbItmI2Y7YpdmQ2LDZjtinINmC2ZDZitmE2Y4g2YTZjtmH2Y/ZhdmSINmE2Y7YpyDYqtmP2YHZktiz2ZDYr9mP2YjYp9ufINmB2ZDZiSDZsdmE2ZLYo9mO2LHZkti22ZAg2YLZjtin2YTZj9mI2ZPYp9ufINil2ZDZhtmR2Y7ZhdmO2Kcg2YbZjtit2ZLZhtmPINmF2Y/YtdmS2YTZkNit2Y/ZiNmG2Y4iLCLgpobgprAg4Kav4KaW4KaoIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqzgprLgpr4g4Ka54KefIOCmr+Cnhywg4Kam4KeB4Kao4Ka/4Kef4Ka+4KawIOCmrOCngeCmleCnhyDgpqbgpr7gppngp43gppfgpr4t4Ka54Ka+4KaZ4KeN4KaX4Ka+4Kau4Ka+IOCmuOCng+Cmt+CnjeCmn+CmvyDgppXgprDgp4fgpr4g4Kao4Ka+LCDgpqTgppbgpqgg4Kak4Ka+4Kaw4Ka+IOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmpOCnh+CmviDgpq7gp4Dgpq7gpr7gpoLgprjgpr7gprAg4Kaq4KalIOCmheCmrOCmsuCmruCnjeCmrOCmqCDgppXgprDgp4fgppvgpr/gpaQiXSxbItij2Y7ZhNmO2KfZkyDYpdmQ2YbZkdmO2YfZj9mF2ZIg2YfZj9mF2Y8g2bHZhNmS2YXZj9mB2ZLYs9mQ2K/Zj9mI2YbZjiDZiNmO2YTZjtmw2YPZkNmGINmE2ZHZjtinINmK2Y7YtNmS2LnZj9ix2Y/ZiNmG2Y4iLCLgpq7gpqjgp4cg4Kaw4KeH4KaW4KeH4Ka+LCDgpqTgpr7gprDgpr7gpocg4Ka54Ka+4KaZ4KeN4KaX4Ka+4Kau4Ka+IOCmuOCng+Cmt+CnjeCmn+Cmv+CmleCmvuCmsOCngCwg4KaV4Ka/4Kao4KeN4Kak4KeBIOCmpOCmvuCmsOCmviDgpqTgpr4g4KaJ4Kaq4Kay4Kas4KeN4Kan4Ka/IOCmleCmsOCnhyDgpqjgpr7gpaQiXSxbItmI2Y7YpdmQ2LDZjtinINmC2ZDZitmE2Y4g2YTZjtmH2Y/ZhdmSINih2Y7Yp9mF2ZDZhtmP2YjYp9ufINmD2Y7ZhdmO2KfZkyDYodmO2KfZhdmO2YbZjiDZsdmE2YbZkdmO2KfYs9mPINmC2Y7Yp9mE2Y/ZiNmT2KfbnyDYo9mO2YbZj9ik2ZLZhdmQ2YbZjyDZg9mO2YXZjtin2ZMg2KHZjtin2YXZjtmG2Y4g2bHZhNiz2ZHZj9mB2Y7Zh9mO2KfZk9ih2Y8g25cg2KPZjtmE2Y7Yp9mTINil2ZDZhtmR2Y7Zh9mP2YXZkiDZh9mP2YXZjyDZsdmE2LPZkdmP2YHZjtmH2Y7Yp9mT2KHZjyDZiNmO2YTZjtmw2YPZkNmGINmE2ZHZjtinINmK2Y7YudmS2YTZjtmF2Y/ZiNmG2Y4iLCLgpobgprAg4Kav4KaW4KaoIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqzgprLgpr4g4Ka54KefLCDgpoXgpqjgp43gpq/gpr7gpqjgp43gpq/gprDgpr4g4Kav4KeH4Kat4Ka+4Kas4KeHIOCmiOCmruCmvuCmqCDgpo/gpqjgp4fgppvgp4cg4Kak4KeH4Ka+4Kau4Kaw4Ka+4KaTIOCmuOCnh+CmreCmvuCmrOCnhyDgpojgpq7gpr7gpqgg4KaG4KaoLCDgpqTgppbgpqgg4Kak4Ka+4Kaw4Ka+IOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+4KaTIOCmleCmvyDgpojgpq7gpr7gpqgg4KaG4Kao4KasIOCmrOCnh+CmvuCmleCmvuCmpuCnh+CmsOCmhyDgpq7gpqQhIOCmruCmqOCnhyDgprDgp4fgppbgp4fgpr4sIOCmquCnjeCmsOCmleCng+CmpOCmquCmleCnjeCmt+CnhyDgpqTgpr7gprDgpr7gpocg4Kas4KeH4Ka+4KaV4Ka+LCDgppXgpr/gpqjgp43gpqTgp4Eg4Kak4Ka+4Kaw4Ka+IOCmpOCmviDgpqzgp4fgpr7gpp3gp4cg4Kao4Ka+4KWkIl0sWyLZiNmO2KXZkNiw2Y7YpyDZhNmO2YLZj9mI2KfbnyDZsdmE2ZHZjtiw2ZDZitmG2Y4g2KHZjtin2YXZjtmG2Y/ZiNin258g2YLZjtin2YTZj9mI2ZPYp9ufINih2Y7Yp9mF2Y7ZhtmR2Y7YpyDZiNmO2KXZkNiw2Y7YpyDYrtmO2YTZjtmI2ZLYp9ufINil2ZDZhNmO2YnZsCDYtNmO2YrZjtmw2LfZkNmK2YbZkNmH2ZDZhdmSINmC2Y7Yp9mE2Y/ZiNmT2KfbnyDYpdmQ2YbZkdmO2Kcg2YXZjti52Y7Zg9mP2YXZkiDYpdmQ2YbZkdmO2YXZjtinINmG2Y7YrdmS2YbZjyDZhdmP2LPZktiq2Y7Zh9mS2LLZkNih2Y/ZiNmG2Y4iLCLgpobgprAg4Kak4Ka+4Kaw4Ka+IOCmr+CmluCmqCDgpojgpq7gpr7gpqjgpqbgpr7gprDgpqbgp4fgprAg4Ka44Ka+4Kal4KeHIOCmruCmv+CmtuCnhywg4Kak4KaW4KaoIOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmiOCmruCmvuCmqCDgpo/gpqjgp4fgppvgpr/gpaQg4KaG4Kas4Ka+4KawIOCmr+CmluCmqCDgpqTgpr7gpqbgp4fgprAg4Ka24Kef4Kak4Ka+4Kao4Kam4KeH4KawIOCmuOCmvuCmpeCnhyDgpo/gppXgpr7gpqjgp43gpqTgp4cg4Ka44Ka+4KaV4KeN4Ka34Ka+4KeOIOCmleCmsOCnhywg4Kak4KaW4KaoIOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmpOCnh+CmvuCmruCmvuCmpuCnh+CmsCDgprjgpr7gpqXgp4cg4Kaw4Kef4KeH4Kab4Ka/4KWkIOCmhuCmruCmsOCmviDgpqTgp4fgpr4gKOCmruCngeCmuOCmsuCmruCmvuCmqOCmpuCnh+CmsCDgprjgpr7gpqXgp4cpIOCmieCmquCmueCmvuCmuCDgppXgprDgpr8g4Kau4Ka+4Kak4KeN4Kaw4Ka+4KWkIl0sWyLZsdmE2YTZkdmO2YfZjyDZitmO2LPZktiq2Y7Zh9mS2LLZkNim2Y8g2KjZkNmH2ZDZhdmSINmI2Y7ZitmO2YXZj9iv2ZHZj9mH2Y/ZhdmSINmB2ZDZiSDYt9mP2LrZktmK2Y7ZsNmG2ZDZh9mQ2YXZkiDZitmO2LnZktmF2Y7Zh9mP2YjZhtmOIiwi4Kas4Kaw4KaCIOCmhuCmsuCnjeCmsuCmvuCmueCmhyDgpqTgpr7gpqbgp4fgprAg4Ka44Ka+4Kal4KeHIOCmieCmquCmueCmvuCmuCDgppXgprDgp4fgpqjgpaQg4KaG4KawIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqTgpr/gpqjgpr8g4Kab4KeH4Kec4KeHIOCmpuCmv+Cnn+Cnh+Cmm+Cnh+CmqCDgpq/gp4fgpqgg4Kak4Ka+4Kaw4Ka+IOCmqOCmv+CmnOCnh+CmpuCnh+CmsCDgpoXgprngpoLgppXgpr7gprAg4KaTIOCmleCngeCmruCmpOCmsuCmrOCnhyDgprngp5/gprDgpr7gpqgg4KaTIOCmquCnh+CmsOCnh+CmtuCmvuCmqCDgpqXgpr7gppXgp4fgpaQiXSxbItij2Y/ZiNuf2YTZjtmw2ZPYptmQ2YPZjiDZsdmE2ZHZjtiw2ZDZitmG2Y4g2bHYtNmS2KrZjtix2Y7ZiNmP2KfbnyDZsdmE2LbZkdmO2YTZjtmw2YTZjtip2Y4g2KjZkNmx2YTZktmH2Y/Yr9mO2YnZsCDZgdmO2YXZjtinINix2Y7YqNmQ2K3ZjtiqINiq2ZHZkNis2Y7ZsNix2Y7YqtmP2YfZj9mF2ZIg2YjZjtmF2Y7YpyDZg9mO2KfZhtmP2YjYp9ufINmF2Y/Zh9mS2KrZjtiv2ZDZitmG2Y4iLCLgpqTgpr7gprDgpr4g4Ka44KeHIOCmuOCmruCmuOCnjeCmpCDgprLgp4fgpr7gppUsIOCmr+CmvuCmsOCmviDgprngp4fgpqbgpr7gp5/gp4fgpqTgp4fgprAg4Kas4Ka/4Kao4Ka/4Kau4Kef4KeHIOCml+Cnh+CmvuCmruCmsOCmvuCmueCngCDgppbgprDgpr/gpqYg4KaV4Kaw4KeH4KWkIOCmrOCmuOCnjeCmpOCngeCmpOCmgyDgpqTgpr7gprDgpr4g4Kak4Ka+4Kam4KeH4KawIOCmjyDgpqzgp43gpq/gpqzgprjgpr7gp58g4Kay4Ka+4Kat4Kas4Ka+4KaoIOCmueCmpOCnhyDgpqrgpr7gprDgp4fgpqjgpr8g4KaP4Kas4KaCIOCmpOCmvuCmsOCmviDgprngp4fgpqbgpr7gp5/gp4fgpqTgppMg4Kay4Ka+4KatIOCmleCmsOCmpOCnhyDgpqrgpr7gprDgp4fgpqjgpr/gpaQiXSxbItmF2Y7Yq9mO2YTZj9mH2Y/ZhdmSINmD2Y7ZhdmO2KvZjtmE2ZAg2bHZhNmR2Y7YsNmQ2Ykg2bHYs9mS2KrZjtmI2ZLZgtmO2K/ZjiDZhtmO2KfYsdmL263YpyDZgdmO2YTZjtmF2ZHZjtin2ZMg2KPZjti22Y7Yp9mT2KHZjtiq2ZIg2YXZjtinINit2Y7ZiNmS2YTZjtmH2Y/bpSDYsNmO2YfZjtio2Y4g2bHZhNmE2ZHZjtmH2Y8g2KjZkNmG2Y/ZiNix2ZDZh9mQ2YXZkiDZiNmO2KrZjtix2Y7Zg9mO2YfZj9mF2ZIg2YHZkNmJINi42Y/ZhNmP2YXZjtmw2KrZjduiINmE2ZHZjtinINmK2Y/YqNmS2LXZkNix2Y/ZiNmG2Y4iLCLgpqTgpr7gpqbgp4fgprAg4KaF4Kas4Ka44KeN4Kal4Ka+IOCmuOCnhyDgpqzgp43gpq/gppXgp43gpqTgpr/gprAg4Kau4KakLCDgpq/gp4cg4Kay4KeH4Ka+4KaVIOCmleCnh+CmvuCmpeCmvuCmkyDgpobgppfgp4Hgpqgg4Kac4KeN4Kas4Ka+4Kay4Ka+4Kay4KeH4Ka+IOCmj+CmrOCmgiDgpqTgpr7gprAg4Kaa4Ka+4Kaw4Kam4Ka/4KaV4KaV4Ka+4KawIOCmuOCmrOCmleCmv+Cmm+CngeCmleCnhyDgpq/gppbgpqgg4KaG4KaX4KeB4KaoIOCmuOCnjeCmquCmt+CnjeCmnyDgppXgprDgp4cg4Kak4KeB4Kay4Kay4KeH4Ka+LCDgpqDgpr/gppUg4KaP4Kau4Kao4Ka/IOCmuOCmruCnnyDgpobgprLgp43gprLgpr7gprkg4Kak4Ka+4KawIOCmmuCmvuCmsOCmpuCmv+CmleCnh+CmsCDgpobgprLgp4fgpr7gppXgp4cg4KaJ4Kag4Ka/4Kef4KeHIOCmqOCmv+CmsuCnh+CmqCDgpo/gpqzgpoIg4Kak4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmheCmqOCnjeCmp+CmleCmvuCmsOCnhyDgppvgp4fgp5zgp4cg4Kam4Ka/4Kay4KeH4Kao4KWkIOCmq+CmsuCnhywg4Kak4Ka+4Kaw4Ka+IOCmleCmv+Cmm+CngeCmhyDgpqbgp4fgppbgpqTgp4cg4Kaq4Ka+4KefIOCmqOCmvuClpCJdLFsi2LXZj9mF2ZHZjNuiINio2Y/Zg9mS2YXZjCDYudmP2YXZktmJ2YzbrSDZgdmO2YfZj9mF2ZIg2YTZjtinINmK2Y7YsdmS2KzZkNi52Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr4g4Kas4Kan4Ka/4KawLCDgpq7gp4LgppUg4KaTIOCmheCmqOCnjeCmp+ClpCDgprjgp4HgpqTgprDgpr7gpoIg4Kak4Ka+4Kaw4Ka+IOCmq+Cmv+CmsOCnhyDgpobgprjgpqzgp4cg4Kao4Ka+4KWkIl0sWyLYo9mO2YjZkiDZg9mO2LXZjtmK2ZHZkNio2Y3boiDZhdmR2ZDZhtmOINmx2YTYs9mR2Y7ZhdmO2KfZk9ih2ZAg2YHZkNmK2YfZkCDYuNmP2YTZj9mF2Y7ZsNiq2YzbrSDZiNmO2LHZjti52ZLYr9mM260g2YjZjtio2Y7YsdmS2YLZjNutINmK2Y7YrNmS2LnZjtmE2Y/ZiNmG2Y4g2KPZjti12Y7ZsNio2ZDYudmO2YfZj9mF2ZIg2YHZkNmJ2ZMg2KHZjtin2LDZjtin2YbZkNmH2ZDZhSDZhdmR2ZDZhtmOINmx2YTYtdmR2Y7ZiNmO2bDYudmQ2YLZkCDYrdmO2LDZjtix2Y4g2bHZhNmS2YXZjtmI2ZLYqtmQINuaINmI2Y7ZsdmE2YTZkdmO2YfZjyDZhdmP2K3ZkNmK2LfZjNuiINio2ZDZsdmE2ZLZg9mO2bDZgdmQ2LHZkNmK2YbZjiIsIuCmhuCmsCDgpqTgpr7gpqbgp4fgprAg4KaJ4Kam4Ka+4Ka54Kaw4KajIOCmuOCnh+CmuOCmrCDgprLgp4fgpr7gppXgp4fgprAg4Kau4KakIOCmr+CmvuCmsOCmviDgpqbgp4HgprDgp43gpq/gp4fgpr7gppfgpqrgp4LgprDgp43gpqMg4Kad4Kec4KeH4Ka+IOCmsOCmvuCmpOCnhyDgpqrgpqUg4Kaa4Kay4KeHLCDgpq/gpr7gpqTgp4cg4Kal4Ka+4KaV4KeHIOCmhuCmgeCmp+CmvuCmsCwg4KaX4Kaw4KeN4Kac4KaoIOCmkyDgpqzgpr/gpqbgp43gpq/gp4Hgp47gpprgpq7gppXgpaQg4Kau4KeD4Kak4KeN4Kav4KeB4KawIOCmreCnn+CnhyDgppfgprDgp43gppzgpqjgp4fgprAg4Ka44Kau4KefIOCmleCmvuCmqOCnhyDgpobgppngp43gppfgp4HgprIg4Kam4Ka/4Kef4KeHIOCmsOCmleCnjeCmt+CmviDgpqrgp4fgpqTgp4cg4Kaa4Ka+4Kef4KWkIOCmheCmpeCmmiDgprjgpq7gprjgp43gpqQg4KaV4Ka+4Kar4KeH4Kaw4KaHIOCmhuCmsuCnjeCmsuCmvuCmuSDgppXgprDgp43gpqTgp4PgppUg4Kaq4Kaw4Ka/4Kas4KeH4Ka34KeN4Kag4Ka/4Kak4KWkIl0sWyLZitmO2YPZjtin2K/ZjyDZsdmE2ZLYqNmO2LHZktmC2Y8g2YrZjtiu2ZLYt9mO2YHZjyDYo9mO2KjZkti12Y7ZsNix2Y7Zh9mP2YXZkiDbliDZg9mP2YTZkdmO2YXZjtin2ZMg2KPZjti22Y7Yp9mT2KHZjiDZhNmO2YfZj9mFINmF2ZHZjti02Y7ZiNmS2KfbnyDZgdmQ2YrZh9mQINmI2Y7YpdmQ2LDZjtin2ZMg2KPZjti42ZLZhNmO2YXZjiDYudmO2YTZjtmK2ZLZh9mQ2YXZkiDZgtmO2KfZhdmP2YjYp9ufINuaINmI2Y7ZhNmO2YjZkiDYtNmO2KfZk9ih2Y4g2bHZhNmE2ZHZjtmH2Y8g2YTZjtiw2Y7Zh9mO2KjZjiDYqNmQ2LPZjtmF2ZLYudmQ2YfZkNmF2ZIg2YjZjtij2Y7YqNmS2LXZjtmw2LHZkNmH2ZDZhdmSINuaINil2ZDZhtmR2Y4g2bHZhNmE2ZHZjtmH2Y4g2LnZjtmE2Y7ZidmwINmD2Y/ZhNmR2ZAg2LTZjtmJ2ZLYodmN26Ig2YLZjtiv2ZDZitix2YzbrSIsIuCmrOCmv+CmpuCnjeCmr+CngeCmpOCmvuCmsuCnh+CmvuCmleCnhyDgpq/gppbgpqgg4Ka44Ka+4Kau4Ka+4Kao4KeN4KavIOCmhuCmsuCnh+CmvuCmleCmv+CmpCDgprngp58sIOCmpOCmluCmqCDgppXgpr/gppvgp4Hgpp/gpr4g4Kaq4KalIOCmmuCmsuCnh+ClpCDgpobgpqzgpr7gprAg4Kav4KaW4KaoIOCmheCmqOCnjeCmp+CmleCmvuCmsCDgprngp5/gp4cg4Kav4Ka+4KefLCDgpqTgppbgpqgg4Kag4Ka+4KaB4KefIOCmpuCmvuCmgeCnnOCmv+Cnn+CnhyDgpqXgpr7gppXgp4fgpaQg4Kav4Kam4Ka/IOCmhuCmsuCnjeCmsuCmvuCmuSDgpofgpprgp43gppvgpr4g4KaV4Kaw4KeH4KaoLCDgpqTgpr7gprngprLgp4cg4Kak4Ka+4Kam4KeH4KawIOCmtuCnjeCmsOCmrOCmo+CmtuCmleCnjeCmpOCmvyDgppMg4Kam4KeD4Ka34KeN4Kaf4Ka/4Ka24KaV4KeN4Kak4Ka/IOCmm+Cmv+CmqOCmv+Cnn+CnhyDgpqjgpr/gpqTgp4cg4Kaq4Ka+4Kaw4KeH4Kao4KWkIOCmhuCmsuCnjeCmsuCmvuCmuSDgpq/gpr7gpqzgpqTgp4Dgp58g4Kas4Ka/4Ka34Kef4KeH4KawIOCmieCmquCmsCDgprjgprDgp43gpqzgpq7gp58g4KaV4KeN4Ka34Kau4Kak4Ka+4Ka24KeA4Kay4KWkIl0sWyLZitmO2bDZk9ij2Y7ZitmR2Y/Zh9mO2Kcg2bHZhNmG2ZHZjtin2LPZjyDZsdi52ZLYqNmP2K/Zj9mI2KfbnyDYsdmO2KjZkdmO2YPZj9mF2Y8g2bHZhNmR2Y7YsNmQ2Ykg2K7ZjtmE2Y7ZgtmO2YPZj9mF2ZIg2YjZjtmx2YTZkdmO2LDZkNmK2YbZjiDZhdmQ2YYg2YLZjtio2ZLZhNmQ2YPZj9mF2ZIg2YTZjti52Y7ZhNmR2Y7Zg9mP2YXZkiDYqtmO2KrZkdmO2YLZj9mI2YbZjiIsIuCmueCnhyDgpq7gpr7gpqjgpqwg4Ka44Kau4Ka+4KacISDgpqTgp4fgpr7gpq7gprDgpr4g4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuCmsCDgpo/gpqzgpr7gpqbgpqQg4KaV4KawLCDgpq/gpr/gpqjgpr8g4Kak4KeH4Ka+4Kau4Ka+4Kam4Ka/4KaX4KaV4KeHIOCmj+CmrOCmgiDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4Kaq4KeC4Kaw4KeN4Kas4Kas4Kaw4KeN4Kak4KeA4Kam4Ka/4KaX4KaV4KeHIOCmuOCng+Cmt+CnjeCmn+CmvyDgppXgprDgp4fgppvgp4fgpqjgpaQg4Kak4Ka+4Kak4KeHIOCmhuCmtuCmviDgppXgprDgpr4g4Kav4Ka+4KefLCDgpqTgp4fgpr7gpq7gprDgpr4g4Kaq4Kaw4Ka54KeH4Kav4KaX4Ka+4Kaw4KeAIOCmheCmsOCnjeCmnOCmqCDgppXgprDgpqTgp4cg4Kaq4Ka+4Kaw4Kas4KeH4KWkIl0sWyLZsdmE2ZHZjtiw2ZDZiSDYrNmO2LnZjtmE2Y4g2YTZjtmD2Y/ZhdmPINmx2YTZktij2Y7YsdmS2LbZjiDZgdmQ2LHZjtmw2LTZi9ut2Kcg2YjZjtmx2YTYs9mR2Y7ZhdmO2KfZk9ih2Y4g2KjZkNmG2Y7Yp9mT2KHZi9utINmI2Y7Yo9mO2YbYstmO2YTZjiDZhdmQ2YbZjiDZsdmE2LPZkdmO2YXZjtin2ZPYodmQINmF2Y7Yp9mT2KHZi9utINmB2Y7Yo9mO2K7Zktix2Y7YrNmOINio2ZDZh9mQ26Yg2YXZkNmG2Y4g2bHZhNir2ZHZjtmF2Y7YsdmO2bDYqtmQINix2ZDYstmS2YLZi9ut2Kcg2YTZkdmO2YPZj9mF2ZIg25Yg2YHZjtmE2Y7YpyDYqtmO2KzZkti52Y7ZhNmP2YjYp9ufINmE2ZDZhNmR2Y7Zh9mQINij2Y7Zhtiv2Y7Yp9iv2YvbrdinINmI2Y7Yo9mO2YbYqtmP2YXZkiDYqtmO2LnZktmE2Y7ZhdmP2YjZhtmOIiwi4Kav4KeHIOCmquCmrOCmv+CmpOCnjeCmsOCmuOCmpOCnjeCmpOCmviDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4Kac4Kao4KeN4KavIOCmreCnguCmruCmv+CmleCnhyDgpqzgpr/gppvgpr7gpqjgpr4g4KaP4Kas4KaCIOCmhuCmleCmvuCmtuCmleCnhyDgppvgpr7gpqYg4Ka44KeN4Kas4Kaw4KeC4KaqIOCmuOCnjeCmpeCmvuCmquCmqCDgppXgprDgp4cg4Kam4Ka/4Kef4KeH4Kab4KeH4KaoLCDgpobgprAg4KaG4KaV4Ka+4Ka2IOCmpeCnh+CmleCnhyDgpqrgpr7gpqjgpr8g4Kas4Kaw4KeN4Ka34KajIOCmleCmsOCnhyDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4Kac4Kao4KeN4KavIOCmq+Cmsi3gpqvgprjgprIg4KaJ4KeO4Kaq4Ka+4Kam4KaoIOCmleCmsOCnh+Cmm+Cnh+CmqCDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4KaW4Ka+4Kam4KeN4KavIOCmueCmv+CmuOCmvuCmrOCnh+ClpCDgpoXgpqTgpo/gpqwsIOCmhuCmsuCnjeCmsuCmvuCmueCmsCDgprjgpr7gpqXgp4cg4Kak4KeH4Ka+4Kau4Kaw4Ka+IOCmheCmqOCnjeCmryDgppXgpr7gppXgp4fgppMg4Ka44Kau4KaV4KaV4KeN4Ka3IOCmleCmsOCnh+CmviDgpqjgpr7gpaQg4Kas4Ka44KeN4Kak4KeB4Kak4KaDIOCmj+CmuOCmrCDgpqTgp4fgpr7gpq7gprDgpr4g4Kac4Ka+4Kao4KWkI
+  <!-- ================= QURBANI GUIDE (v4.2 NEW) ================= -->
+  <section class="view" id="view-qurbani">
+    <h2 class="sec">কুরবানি গাইড</h2>
+    <p class="sub">কুরবানির বিধি-বিধান, পশু নির্বাচন, ভাগ ও গোশত বণ্টনের পূর্ণাঙ্গ নির্দেশিকা — হানাফি মাজহাব অনুযায়ী।</p>
+    <div class="card qurbani-body">
+<p>কুরবানি ইসলামের একটি গুরুত্বপূর্ণ ইবাদত ও শিআর। সঠিক নিয়মে কুরবানি আদায়ের জন্য মাসআলাগুলো জেনে নেওয়া জরুরি। হানাফি মাজহাব অনুযায়ী বাংলাদেশে প্রচলিত ও নির্ভরযোগ্য বিধানগুলো এখানে সহজ ভাষায় তুলে ধরা হলো।</p>
+
+<h4>১. কুরবানি কী ও তার গুরুত্ব</h4>
+<p>আরবি ‘কুরবান’ শব্দের অর্থ নৈকট্য। আল্লাহ তাআলার নৈকট্য ও সন্তুষ্টি লাভের উদ্দেশ্যে জিলহজ মাসের নির্দিষ্ট দিনগুলোতে নির্দিষ্ট পশু জবাই করাকে কুরবানি বলে। এটি হজরত ইবরাহিম আলাইহিস সালামের মহান ত্যাগের স্মৃতি বহন করে, যিনি আল্লাহর হুকুমে প্রিয় পুত্রকে কুরবানি করতে প্রস্তুত হয়েছিলেন।</p>
+<p>আল্লাহ তাআলা বলেন: “তাদের গোশত ও রক্ত আল্লাহর কাছে পৌঁছে না, বরং তাঁর কাছে পৌঁছে তোমাদের তাকওয়া।” (সূরা আল-হজ, ২২:৩৭) অন্য আয়াতে ইরশাদ হয়েছে: “অতএব তুমি তোমার রবের উদ্দেশ্যে নামাজ পড়ো এবং কুরবানি করো।” (সূরা আল-কাউসার, ১০৮:২)</p>
+<p>কুরবানির ফজিলত সম্পর্কে রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, কুরবানির দিনে আদমসন্তানের কোনো আমল আল্লাহর কাছে পশুর রক্ত প্রবাহিত করার চেয়ে বেশি প্রিয় নয়; কিয়ামতের দিন কুরবানির পশু তার শিং, পশম ও খুরসহ উপস্থিত হবে এবং রক্ত মাটিতে পড়ার আগেই তা আল্লাহর কাছে কবুল হয়ে যায়। (তিরমিজি, ইবনে মাজাহ) সহিহ মুসলিমে বর্ণিত হয়েছে, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম নিজে দুটি শিংওয়ালা, হৃষ্টপুষ্ট খাসি ভেড়া নিজ হাতে কুরবানি করেছেন। হানাফি মাজহাব অনুযায়ী সামর্থ্যবান ব্যক্তির ওপর কুরবানি করা ওয়াজিব।</p>
+
+<h4>২. কার ওপর কুরবানি ওয়াজিব</h4>
+<p>হানাফি মাজহাব অনুযায়ী প্রত্যেক মুসলিম, আকিল (সুস্থ মস্তিষ্কসম্পন্ন), বালিগ (প্রাপ্তবয়স্ক) ও মুকিম (নিজ এলাকায় অবস্থানরত) ব্যক্তির ওপর কুরবানি ওয়াজিব হবে, যদি তিনি নিসাব পরিমাণ সম্পদের মালিক হন। মুসাফিরের ওপর কুরবানি ওয়াজিব নয়, তবে তিনি নফল হিসেবে করলে সওয়াব পাবেন। নারী-পুরুষ উভয়ের ক্ষেত্রেই একই বিধান; নিসাবের মালিক নারীর ওপরও কুরবানি ওয়াজিব। (ফতোয়ায়ে আলমগিরি, বাহারে শরিয়ত)</p>
+<p>নিসাবের পরিমাণ:</p>
+<ul>
+<li>সাড়ে সাত তোলা (ভরি) সোনা, অথবা</li>
+<li>সাড়ে বাহান্ন তোলা (ভরি) রূপা, অথবা</li>
+<li>সোনা-রূপা, নগদ টাকা, ব্যবসার মাল ও প্রয়োজনের অতিরিক্ত সম্পদ মিলিয়ে সাড়ে বাহান্ন তোলা রূপার মূল্যের সমপরিমাণ সম্পদ।</li>
+</ul>
+<p>এখানে ‘প্রয়োজন’ বলতে বোঝায় বসবাসের ঘর, পরিধেয় বস্ত্র, ঘরের প্রয়োজনীয় আসবাব, যানবাহন ইত্যাদি জীবনধারণের মৌলিক উপকরণ। এসবের বাইরে অতিরিক্ত সম্পদ নিসাব পরিমাণ হলেই কুরবানি ওয়াজিব। যাকাতের মতো এ সম্পদ এক বছর অতিবাহিত হওয়া শর্ত নয়; কুরবানির দিনগুলোতে নিসাবের মালিক থাকলেই ওয়াজিব হবে। ঋণ থাকলে তা বাদ দিয়ে হিসাব করতে হবে।</p>
+<p>নিসাবের বর্তমান টাকার হিসাব বের করার পদ্ধতি: রূপার দাম ওঠানামা করে বলে নির্দিষ্ট টাকার অঙ্ক স্থির থাকে না। হিসাবের নিয়ম হলো — কুরবানির সময় বাজারে এক ভরি রূপার যে দাম চলছে, তাকে ৫২.৫ দিয়ে গুণ করলেই নিসাবের টাকার পরিমাণ পাওয়া যাবে। উদাহরণস্বরূপ, কোনো নির্ভরযোগ্য জুয়েলারি দোকান বা বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশনের ঘোষিত দর থেকে এক ভরি রূপার দাম জেনে নিয়ে এই গুণ করতে হবে। কারও কাছে সোনা থাকলে একইভাবে সাড়ে সাত ভরি সোনার দাম দিয়ে হিসাব করা যায়। সন্দেহ হলে স্থানীয় নির্ভরযোগ্য আলেমের কাছে জেনে নেওয়া উত্তম।</p>
+
+<h4>৩. কুরবানির সময়</h4>
+<p>হানাফি মাজহাব অনুযায়ী কুরবানির সময় মোট তিন দিন: ১০ জিলহজ ঈদের নামাজের পর থেকে ১২ জিলহজ সূর্যাস্ত পর্যন্ত। এই সময়ের আগে বা পরে জবাই করলে কুরবানি আদায় হবে না। প্রথম দিন জবাই করা সবচেয়ে উত্তম, এরপর দ্বিতীয় দিন, এরপর তৃতীয় দিন।</p>
+<p>যেসব এলাকায় ঈদের নামাজ পড়া হয় (শহর ও ঈদের জামাত হয় এমন জনপদ), সেখানে ঈদের নামাজের আগে জবাই করা জায়েজ নেই। নামাজের আগে কেউ জবাই করলে তা কুরবানি হিসেবে গণ্য হবে না, সাধারণ জবাই হিসেবে গণ্য হবে এবং তাকে পুনরায় কুরবানি করতে হবে। হাদিসে এসেছে, যে ব্যক্তি ঈদের নামাজের আগে জবাই করল, সে নিজের খাওয়ার জন্য জবাই করল; আর যে নামাজের পরে জবাই করল, তার কুরবানি পূর্ণ হলো। (সহিহ বুখারি, সহিহ মুসলিম — হজরত বারা ইবনে আজিব রা. থেকে বর্ণিত) রাতে জবাই করা জায়েজ আছে, তবে ভুল-ত্রুটির আশঙ্কায় দিনের বেলা জবাই করাই ভালো।</p>
+
+<h4>৪. পশু নির্বাচন</h4>
+<p>কুরবানি শুধুমাত্র গৃহপালিত নির্দিষ্ট পশু দিয়েই হয়: উট, গরু, মহিষ, ছাগল, ভেড়া ও দুম্বা। বন্য পশু বা হাঁস-মুরগি দিয়ে কুরবানি হয় না। পশু কেনার সময় বয়স ও সুস্থতার দিকে বিশেষ খেয়াল রাখতে হবে।</p>
+<p>নির্ধারিত বয়স:</p>
+<ul>
+<li>উট: পূর্ণ ৫ বছর।</li>
+<li>গরু ও মহিষ: পূর্ণ ২ বছর।</li>
+<li>ছাগল: পূর্ণ ১ বছর।</li>
+<li>ভেড়া ও দুম্বা: পূর্ণ ১ বছর; তবে ৬ মাসের বেশি বয়সী ভেড়া বা দুম্বা যদি এত হৃষ্টপুষ্ট হয় যে দেখতে এক বছরের মতো মনে হয়, তাহলে তা দিয়ে কুরবানি জায়েজ আছে। ছাগলের ক্ষেত্রে এই ছাড় নেই, পূর্ণ এক বছর হতেই হবে।</li>
+</ul>
+<p>যেসব ত্রুটি থাকলে কুরবানি চলবে না: হজরত বারা ইবনে আজিব রাদিয়াল্লাহু আনহু থেকে বর্ণিত, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম চার ধরনের পশু কুরবানি করতে নিষেধ করেছেন — স্পষ্টভাবে কানা পশু, স্পষ্টভাবে রোগা পশু, স্পষ্টভাবে খোঁড়া পশু এবং এমন দুর্বল পশু যার হাড়ে মগজ নেই (অতিশয় হাড়জিরজিরে)। (তিরমিজি, আবু দাউদ, নাসায়ি, ইবনে মাজাহ)</p>
+<p>এছাড়া হানাফি ফিকহ অনুযায়ী যেসব বড় ত্রুটিতে কুরবানি হবে না:</p>
+<ul>
+<li>দুই চোখের অন্ধ পশু, অথবা এক চোখের দৃষ্টি সম্পূর্ণ নষ্ট।</li>
+<li>এতটাই খোঁড়া যে নিজে হেঁটে জবাইয়ের জায়গা পর্যন্ত যেতে পারে না।</li>
+<li>কান বা লেজের এক-তৃতীয়াংশের বেশি কাটা বা জন্মগতভাবে না থাকা।</li>
+<li>শিং গোড়া থেকে ভেঙে গেছে এমন পশু; তবে জন্মগতভাবে শিং না থাকলে বা শিংয়ের কিছু অংশ ভাঙলে অসুবিধা নেই।</li>
+<li>অধিকাংশ দাঁত পড়ে গেছে এমন পশু।</li>
+<li>এত দুর্বল ও রুগ্‌ণ পশু যে দাঁড়াতে কষ্ট হয়।</li>
+</ul>
+<p>সামান্য ত্রুটি, যেমন কানে ছোট ছিদ্র বা চেরা, শিংয়ের আগা ভাঙা — এসবে কুরবানি হয়ে যাবে, তবে ত্রুটিমুক্ত সুস্থ-সবল পশু বেছে নেওয়াই উত্তম ও তাকওয়ার পরিচয়।</p>
+
+<h4>৫. ভাগ ও শরিক</h4>
+<p>ছাগল, ভেড়া ও দুম্বায় কেবল একজনের পক্ষ থেকে এক ভাগ কুরবানি হবে; এতে শরিক হওয়া যায় না। গরু, মহিষ ও উটে সর্বোচ্চ সাতজন পর্যন্ত শরিক হতে পারবে; ভাগ সাতের কম হতে পারে, তবে কোনো শরিকের অংশ সাত ভাগের এক ভাগের কম হতে পারবে না। (সহিহ মুসলিমে হজরত জাবির রা. থেকে বর্ণিত হয়েছে, সাহাবায়ে কেরাম রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের সঙ্গে উট ও গরুতে সাতজন করে শরিক হয়ে কুরবানি করেছেন।)</p>
+<p>শরিকদের ক্ষেত্রে শর্ত হলো — প্রত্যেক শরিকের নিয়ত হতে হবে আল্লাহর সন্তুষ্টির জন্য কুরবানি করা। কোনো একজন শরিকের নিয়ত যদি শুধু গোশত খাওয়া হয়, তাহলে কারো কুরবানিই সহিহ হবে না। তাই শরিক নির্বাচনে সতর্ক থাকতে হবে; যার উপার্জন সম্পূর্ণ হারাম বলে জানা যায়, তাকে শরিক করা যাবে না, কারণ হারাম মাল দিয়ে ইবাদত কবুল হয় না। গোশত ওজন করে সমানভাবে ভাগ করতে হবে, অনুমানে ভাগ করলে কমবেশি হওয়ার আশঙ্কা থাকে।</p>
+<p>মৃত ব্যক্তির পক্ষ থেকে কুরবানি করা জায়েজ ও সওয়াবের কাজ। মৃতের পক্ষ থেকে করা কুরবানির গোশতের বিধান সাধারণ কুরবানির মতোই; তবে মৃত ব্যক্তি যদি ওসিয়ত করে গিয়ে থাকেন, তাহলে সেই গোশত নিজে না খেয়ে পুরোটা সদকা করে দেওয়া ওয়াজিব। (বাহারে শরিয়ত, ফতোয়ায়ে আলমগিরি) জীবিত ব্যক্তির অনুমতি নিয়ে তার পক্ষ থেকেও কুরবানি করা যায়।</p>
+
+<h4>৬. জবাইয়ের নিয়ম ও দোয়া</h4>
+<p>নিজের কুরবানি নিজ হাতে জবাই করা উত্তম; না পারলে অন্য মুসলিমকে দিয়ে জবাই করানো যায়, তবে জবাইয়ের সময় উপস্থিত থাকা ভালো। পশুকে কিবলামুখী করে বাম কাতে শোয়াতে হয়। ছুরি আগে থেকে ভালোভাবে ধার দিয়ে রাখতে হবে এবং পশুর সামনে ছুরি ধার দেওয়া যাবে না। পশুর সঙ্গে সদয় আচরণ করতে হবে — টানাহেঁচড়া, মারধর বা কষ্ট দেওয়া গুনাহ। হাদিসে এসেছে, আল্লাহ তাআলা প্রতিটি বিষয়ে সদাচরণকে ফরজ করেছেন; তাই জবাই করলে উত্তমভাবে জবাই করো, ছুরি ধারালো করো এবং পশুকে কষ্ট থেকে স্বস্তি দাও। (সহিহ মুসলিম)</p>
+<p>জবাইয়ের সময় শ্বাসনালি, খাদ্যনালি ও পাশের প্রধান দুটি রগ কাটতে হয়। জবাইয়ের শুরুতে ‘বিসমিল্লাহি আল্লাহু আকবার’ বলা ওয়াজিব। ইচ্ছা করে বিসমিল্লাহ ছেড়ে দিলে সেই পশুর গোশত খাওয়া হালাল হবে না।</p>
+<p>জবাইয়ের দোয়া:</p>
+<p class="ar" style="font-size:21px; line-height:2.1">إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيْفًا وَّمَا أَنَا مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلَّهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ، بِسْمِ اللهِ وَاللهُ أَكْبَرُ، اَللَّهُمَّ مِنْكَ وَلَكَ، اَللَّهُمَّ تَقَبَّلْ مِنِّيْ</p>
+<p>অর্থ: “আমি একনিষ্ঠভাবে আমার মুখ সেই সত্তার দিকে ফেরালাম, যিনি আসমানসমূহ ও জমিন সৃষ্টি করেছেন, এবং আমি মুশরিকদের অন্তর্ভুক্ত নই। নিশ্চয়ই আমার নামাজ, আমার কুরবানি, আমার জীবন ও আমার মরণ বিশ্বজগতের রব আল্লাহর জন্যই। তাঁর কোনো শরিক নেই; আমাকে এই নির্দেশই দেওয়া হয়েছে এবং আমি মুসলিমদের অন্তর্ভুক্ত। আল্লাহর নামে (জবাই করছি), আল্লাহ সবচেয়ে মহান। হে আল্লাহ! এ দান আপনার পক্ষ থেকেই এবং আপনার জন্যই; হে আল্লাহ! আমার পক্ষ থেকে এটি কবুল করুন।” অন্যের পশু জবাই করলে শেষে ‘মিন’ বলে মালিকের নাম নিতে হয়। জবাইয়ের পর পশু পুরোপুরি ঠান্ডা ও নিস্তেজ হওয়ার আগে চামড়া ছাড়ানো বা অঙ্গ কাটা যাবে না।</p>
+
+<h4>৭. গোশত বণ্টন</h4>
+<p>কুরবানির গোশত তিন ভাগ করা মুস্তাহাব: এক ভাগ নিজের ও পরিবারের জন্য, এক ভাগ আত্মীয়-স্বজন ও বন্ধুদের জন্য এবং এক ভাগ গরিব-মিসকিনদের জন্য। আল্লাহ তাআলা বলেছেন: “তোমরা তা থেকে খাও এবং দুস্থ অভাবীকে খাওয়াও।” (সূরা আল-হজ, ২২:২৮) তবে কেউ চাইলে পুরো গোশত নিজে রাখতে বা পুরোটা সদকা করে দিতেও পারে; তিন ভাগ করা ওয়াজিব নয়, উত্তম পদ্ধতি মাত্র। পরিবারের সদস্য বেশি হলে নিজের ভাগ বেশি রাখলেও কোনো দোষ নেই।</p>
+<p>চামড়ার বিধান: কুরবানির চামড়া নিজে ব্যবহার করা যায় (যেমন জায়নামাজ বা অন্য কাজে), অথবা কোনো গরিবকে সদকা করে দেওয়া যায়। চামড়া বিক্রি করলে সেই টাকা নিজে খরচ করা জায়েজ নয়, পুরো টাকা গরিব-মিসকিনকে সদকা করে দিতে হবে। মসজিদ-মাদরাসার নির্মাণকাজে বা বেতন বাবদ চামড়া বা এর মূল্য দেওয়া যাবে না; এতিম ও গরিব ছাত্রদের কল্যাণে ব্যয় হয় এমন খাতে দেওয়া উত্তম। (ফতোয়ায়ে আলমগিরি, বাহারে শরিয়ত)</p>
+<p>কসাইয়ের মজুরি টাকা দিয়ে দিতে হবে। কসাইকে মজুরি হিসেবে কুরবানির গোশত, চামড়া, মাথা বা পায়া দেওয়া জায়েজ নয়। তবে মজুরি দেওয়ার পর আলাদাভাবে হাদিয়া বা সদকা হিসেবে গোশত দিলে তা জায়েজ আছে। কুরবানির কোনো অংশ — গোশত, চর্বি, হাড় — বিক্রি করা কুরবানিদাতার জন্য জায়েজ নয়।</p>
+
+<h4>৮. সাধারণ ভুল ও প্রশ্নোত্তর</h4>
+<p>প্রশ্ন: ঋণ করে কি কুরবানি করা যাবে?</p>
+<p>উত্তর: যার ওপর কুরবানি ওয়াজিব নয়, তার জন্য ঋণ করে কুরবানি করা জরুরি নয়। তবে কেউ ঋণ নিয়ে কুরবানি করলে এবং ঋণ পরিশোধের সামর্থ্য থাকলে কুরবানি আদায় হয়ে যাবে। আর যার ওপর ওয়াজিব, তিনি নিসাবের মালিক হওয়া সত্ত্বেও হাতে নগদ টাকা না থাকলে প্রয়োজনে ঋণ নিয়ে বা সম্পদ বিক্রি করে কুরবানি করবেন। সুদি ঋণ নেওয়া সর্বাবস্থায় হারাম।</p>
+<p>প্রশ্ন: কিস্তিতে পশু কিনলে কুরবানি হবে কি?</p>
+<p>উত্তর: হ্যাঁ, হবে। বাকিতে বা কিস্তিতে পশু কিনে তার মালিক হয়ে কুরবানি করলে কুরবানি সহিহ হবে, যদিও কিস্তি পুরো পরিশোধ না হয়ে থাকে। শর্ত হলো চুক্তি সুদমুক্ত হতে হবে।</p>
+<p>প্রশ্ন: গর্ভবতী পশু কুরবানি করা যাবে কি?</p>
+<p>উত্তর: গর্ভবতী পশু কুরবানি করা জায়েজ আছে, তবে গর্ভ স্পষ্টভাবে বোঝা গেলে এমন পশু কুরবানি করা মাকরূহ; তাই কেনার সময় গর্ভবতী পশু এড়িয়ে চলা উত্তম। জবাইয়ের পর পেটে মৃত বাচ্চা পাওয়া গেলে সেই বাচ্চার গোশত খাওয়া যাবে না, ফেলে দিতে হবে।</p>
+<p>প্রশ্ন: কুরবানির পশু হারিয়ে গেলে বা মারা গেলে কী করণীয়?</p>
+<p>উত্তর: যার ওপর কুরবানি ওয়াজিব, তার কেনা পশু হারিয়ে গেলে বা মারা গেলে তাকে আরেকটি পশু কিনে কুরবানি করত

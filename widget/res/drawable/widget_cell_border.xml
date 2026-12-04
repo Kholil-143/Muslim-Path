@@ -3,12 +3,16 @@
   Border for each waqt cell in the compact widget's bottom row
   (v2.17, Khalilur's request): transparent fill, thin translucent
   gold outline, softly rounded corners.
+  v4.2 (Khalilur, 2026-12-04): border made THICKER (1dp → 2dp) and
+  brighter — vivid emerald of the new Bright Vivid Light design
+  instead of the pale translucent gold, so the five cells stand out
+  clearly on the white background.
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="#00000000" />
     <stroke
-        android:width="1dp"
-        android:color="#66C9A227" />
+        android:width="2dp"
+        android:color="#059669" />
     <corners android:radius="6dp" />
 </shape>

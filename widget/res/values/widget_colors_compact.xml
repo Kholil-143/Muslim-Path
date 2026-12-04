@@ -14,6 +14,16 @@
   the light set of widget_colors.xml, which is the white design
   Khalilur approved. Widgets #1 (black) and #3 (colourful) do not use
   these names and are untouched.
+
+  v4.2 (Khalilur, 2026-12-04): BRIGHTER colouring in line with the new
+  "Bright Vivid Light" app design — the accent turns vivid emerald
+  (was deep gold), each waqt label gets its own vivid colour from the
+  same palette as the app's home tiles, and the sunrise/sunset lines
+  get emerald tints. The white background and the black /
+  near-black main text are UNCHANGED (his standing identity for #2).
+  REVISION (same day, his order): NO orange/amber anywhere in this
+  widget — the যোহর/আসর labels and sunrise/sunset lines use teal,
+  royal blue and emerald tones instead.
 -->
 <resources>
     <!-- Always white background -->
@@ -21,11 +31,26 @@
 
     <!-- Near-black main text (prayer times) on white -->
     <color name="widget_compact_text_primary">#1B1B1B</color>
-    <!-- Deep green for the small labels (prayer names) -->
-    <color name="widget_compact_text_secondary">#3E6B58</color>
-    <!-- Pure black for the dates / weather / sunrise / sunset lines
+    <!-- Shared label green — kept for any label without its own colour -->
+    <color name="widget_compact_text_secondary">#0D9488</color>
+    <!-- Pure black for the dates / weather lines
          (v3.4: Khalilur asked for darker black so they read clearly on white) -->
     <color name="widget_compact_text_dates">#000000</color>
-    <!-- Deep gold accent (app name + next-prayer line), dark enough for white -->
-    <color name="widget_compact_accent">#8C6D00</color>
+    <!-- Vivid emerald accent (app name + next-prayer line), v4.2;
+         replaces the deep gold #8C6D00 of v3.3–v4.1 -->
+    <color name="widget_compact_accent">#059669</color>
+
+    <!-- v4.2: one vivid colour per waqt label, matching the app's
+         Bright Vivid Light home-tile palette (darkened one step where
+         needed so 10sp text stays readable on white) -->
+    <color name="widget_compact_label_fajr">#0284C7</color>
+    <color name="widget_compact_label_dhuhr">#0D9488</color>
+    <color name="widget_compact_label_asr">#2563EB</color>
+    <color name="widget_compact_label_maghrib">#E11D48</color>
+    <color name="widget_compact_label_isha">#7C3AED</color>
+
+    <!-- v4.2: emerald tints for the sunrise / sunset lines
+         (no orange/amber in this widget — Khalilur's order) -->
+    <color name="widget_compact_sunrise">#059669</color>
+    <color name="widget_compact_sunset">#047857</color>
 </resources>
