@@ -1,4 +1,8 @@
-থেকে বেঁচে থাকো; কেননা হিংসা নেকিসমূহকে এমনভাবে খেয়ে ফেলে, যেমন আগুন শুকনো কাঠ খেয়ে ফেলে।', s:'সুনানে আবু দাউদ: ৪৯০৩' },
+দি জানত আজান দেওয়া ও প্রথম কাতারে কত সওয়াব, তারপর লটারি ছাড়া তা পাওয়ার উপায় না থাকত, তাহলে তারা লটারিই করত।', s:'সহিহ বুখারি: ৬১৫' },
+ { c:'নামাজ', t:'এশা ও ফজর জামাতে পড়ার সওয়াব', ar:'مَنْ صَلَّى الْعِشَاءَ فِي جَمَاعَةٍ فَكَأَنَّمَا قَامَ نِصْفَ اللَّيْلِ، وَمَنْ صَلَّى الصُّبْحَ فِي جَمَاعَةٍ فَكَأَنَّمَا صَلَّى اللَّيْلَ كُلَّهُ', bn:'যে এশার নামাজ জামাতে পড়ল, সে যেন অর্ধেক রাত ইবাদত করল; আর যে ফজরের নামাজ জামাতে পড়ল, সে যেন সারা রাত নামাজ পড়ল।', s:'সহিহ মুসলিম: ৬৫৬' },
+ { c:'চরিত্র ও আচরণ', t:'উত্তম চরিত্রের মর্যাদা', ar:'إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا', bn:'তোমাদের মধ্যে সর্বোত্তম তারাই, যাদের চরিত্র সবচেয়ে উত্তম।', s:'সহিহ বুখারি: ৩৫৫৯' },
+ { c:'চরিত্র ও আচরণ', t:'গিবত কী', ar:'أَتَدْرُونَ مَا الْغِيبَةُ؟ قَالُوا: اللَّهُ وَرَسُولُهُ أَعْلَمُ، قَالَ: ذِكْرُكَ أَخَاكَ بِمَا يَكْرَهُ', bn:'তোমরা কি জানো গিবত কী? সাহাবিরা বললেন, আল্লাহ ও তাঁর রাসূলই ভালো জানেন। তিনি বললেন, তোমার ভাইয়ের এমন দোষ উল্লেখ করা, যা সে অপছন্দ করে।', s:'সহিহ মুসলিম: ২৫৮৯' },
+ { c:'চরিত্র ও আচরণ', t:'হিংসার পরিণতি', ar:'إِيَّاكُمْ وَالْحَسَدَ، فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ', bn:'তোমরা হিংসা থেকে বেঁচে থাকো; কেননা হিংসা নেকিসমূহকে এমনভাবে খেয়ে ফেলে, যেমন আগুন শুকনো কাঠ খেয়ে ফেলে।', s:'সুনানে আবু দাউদ: ৪৯০৩' },
  { c:'চরিত্র ও আচরণ', t:'মুনাফিকের তিন আলামত', ar:'آيَةُ الْمُنَافِقِ ثَلَاثٌ: إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ', bn:'মুনাফিকের আলামত তিনটি: কথা বললে মিথ্যা বলে, ওয়াদা করলে ভঙ্গ করে এবং আমানত রাখলে খিয়ানত করে।', s:'সহিহ বুখারি: ৩৩' },
  { c:'চরিত্র ও আচরণ', t:'আল্লাহ সদয়, সদয়তা পছন্দ করেন', ar:'إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ', bn:'নিশ্চয়ই আল্লাহ সদয় ও নম্র; তিনি প্রতিটি কাজে নম্রতা ও সদয় আচরণ পছন্দ করেন।', s:'সহিহ বুখারি: ৬৯২৭' },
  { c:'চরিত্র ও আচরণ', t:'ভালো কথা অথবা চুপ থাকা', ar:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ', bn:'যে ব্যক্তি আল্লাহ ও আখিরাতের দিনে বিশ্বাস করে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।', s:'সহিহ বুখারি: ৬০১৮' },
@@ -208,49 +212,4 @@ function updateQiblaInfo(){
    listening started. The needle kept snapping between the two heading
    references and looked broken; with no smoothing it also jittered,
    and nothing started until the button was tapped. Now: absolute
-   events win (relative ones are dropped once absolute arrives),
-   webkitCompassHeading is preferred where present (iOS), headings are
-   low-pass smoothed across the 0/360 wrap, listening starts when the
-   Qibla page opens and stops when leaving it, and a 4-second watchdog
-   tells the user to use the numeric angle if the sensor stays silent. */
-function onOrient(e){
-  var h = null;
-  if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;
-  else if (e.alpha !== null && e.alpha !== undefined){
-    if (e.type === 'deviceorientation' && e.absolute !== true && compassAbsActive) return;
-    h = 360 - e.alpha;
-  }
-  if (h === null || isNaN(h)) return;
-  if (e.type === 'deviceorientationabsolute') compassAbsActive = true;
-  compassLastEventAt = Date.now();
-  h = ((h % 360) + 360) % 360;
-  if (smoothHeading === null) smoothHeading = h;
-  else {
-    var diff = ((h - smoothHeading + 540) % 360) - 180;
-    smoothHeading = ((smoothHeading + diff * 0.25) % 360 + 360) % 360;
-  }
-  deviceHeading = smoothHeading;
-  renderQibla();
-}
-function startCompass(){
-  if (compassOn) return;
-  window.addEventListener('deviceorientationabsolute', onOrient);
-  window.addEventListener('deviceorientation', onOrient);
-  compassOn = true; compassAbsActive = false; compassLastEventAt = 0;
-  $('compassBtn').textContent = 'কম্পাস বন্ধ করুন';
-  $('compassMsg').textContent = 'কম্পাস চালু হয়েছে — ফোন ঘোরালে তীর কিবলার দিকেই থাকবে। সোনালি তীর যেদিকে, সেদিকেই কিবলা।';
-  if (compassWatchdog) clearTimeout(compassWatchdog);
-  compassWatchdog = setTimeout(function(){
-    if (compassOn && !compassLastEventAt){
-      $('compassMsg').textContent = 'কম্পাস সেন্সর সাড়া দিচ্ছে না — নিচের কোণ (ডিগ্রি) দেখে দিক মিলিয়ে নিন।';
-    }
-  }, 4000);
-}
-function stopCompass(){
-  if (!compassOn) return;
-  window.removeEventListener('deviceorientationabsolute', onOrient);
-  window.removeEventListener('deviceorientation', onOrient);
-  compassOn = false; deviceHeading = null; smoothHeading = null;
-  if (compassWatchdog){ clearTimeout(compassWatchdog); compassWatchdog = null; }
-  var btn = $('compassBtn'); if (btn) btn.textContent = 'কম্পাস চালু করুন';
-  var msg = $('
+   events

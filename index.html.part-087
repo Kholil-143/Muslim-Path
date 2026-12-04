@@ -1,4 +1,29 @@
- (PROFILE.google ? ('Google অ্যাকাউন্ট' + (PROFILE.email ? ' • ' + esc(PROFILE.email) : '')) : 'সেশন প্রোফাইল • গেস্ট অ্যাকাউন্ট') + '</p>' +
+mk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
+        }).join('') + '</div>';
+    }
+    $('pfCreate').addEventListener('click', function(){
+      var name = $('pfName').value.trim();
+      if (!name){ toast('আগে আপনার নাম লিখুন'); $('pfName').focus(); return; }
+      PROFILE = { name: name };
+      try { localStorage.setItem('di_profile', JSON.stringify(PROFILE)); } catch(e){}
+      renderProfileChip(); renderProfile();
+      toast('স্বাগতম, ' + name + '! আপনার প্রোফাইল তৈরি হয়েছে');
+    });
+    return;
+  }
+  var initial = PROFILE.name.trim().charAt(0) || 'ম';
+  var bmkHtml = BOOKMARKS.length ? BOOKMARKS.map(function(b, i){
+    return '<button class="bmk" data-open-bmk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
+  }).join('') : '<p class="sub" style="margin:0">এখনো কোনো বুকমার্ক নেই। কুরআন পড়ার সময় "বুকমার্ক করুন" বা হাদিস কার্ডের "বুকমার্ক" বোতামে চাপ দিলে এখানে জমা হবে।</p>';
+  var avatarHtml = '<div class="avatar">' + esc(initial) + '</div>';
+  if (PROFILE.google && PROFILE.photo){
+    /* v3.8 (items 4+6): আসল Google প্রোফাইল ছবি (বড় =s256-c সংস্করণ), চারপাশে ধীরে ঘূর্ণায়মান হরেক-রঙের রিং; ছবি লোড না হলে নামের অক্ষরটাই থাকে */
+    avatarHtml = '<div class="pf-ring"><div class="avatar" style="border-color:transparent">' + esc(initial) + '<img src="' + esc(gpUrl(PROFILE.photo)) + '" alt="" referrerpolicy="no-referrer" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover" onerror="this.remove()" /></div></div>';
+  }
+  box.innerHTML = '<div class="card" style="text-align:center; padding:24px 20px">' +
+    avatarHtml +
+    '<h3 style="margin:10px 0 2px; font-size:22px">' + esc(PROFILE.name) + '</h3>' +
+    '<p class="sub" style="margin:0">' + (PROFILE.google ? ('Google অ্যাকাউন্ট' + (PROFILE.email ? ' • ' + esc(PROFILE.email) : '')) : 'সেশন প্রোফাইল • গেস্ট অ্যাকাউন্ট') + '</p>' +
     (PROFILE.google ? '' : '<div style="max-width:400px; margin:14px auto 0"><button class="gbtn" id="googleBtn2">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button><p id="googleNote2" class="sub" style="margin:10px 0 0; display:none"></p></div>') +
     '<div class="pstats">' +
     '<div class="st"><b>' + bn(trackerDoneCount()) + '/৫</b><span>আজকের নামাজ</span></div>' +
@@ -236,10 +261,4 @@ var KITAB_EXTRA = [
  { t:'সুনানে আবু দাউদ খণ্ড ৫', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-5.pdf' },
  { t:'সুনানে তিরমিযি খণ্ড ১', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-1.pdf' },
  { t:'সুনানে তিরমিযি খণ্ড ২', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-2.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৩', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-3.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৪', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-4.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৫', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-5.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৬', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-6.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ১', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-1.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ২', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-2.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ৩', a:'ইমাম আহমদ ইবনে শু
+ { t:'সুনানে তিরমিযি খণ্ড ৩', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-book

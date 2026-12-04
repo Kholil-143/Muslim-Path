@@ -1,4 +1,41 @@
-mirasHusband'),
+বাদ দিয়ে হিসাব করতে হয় — তাই মোট সম্পত্তির ঘরে ঋণ ও ওসিয়ত বাদ দেওয়ার পরের পরিমাণ বসান।</p>' +
+    '<label style="display:block;margin:8px 0;">মোট সম্পত্তির মূল্য (টাকা) — ঐচ্ছিক' +
+      ' <input type="number" id="mirasEstate" min="0" step="any" inputmode="decimal" placeholder="না দিলে শুধু অংশ ও শতকরা দেখাবে" style="width:200px;padding:6px;margin-right:8px;"></label>' +
+    inputRow('স্বামী (মৃত ব্যক্তি নারী হলে)', 'mirasHusband', 1) +
+    inputRow('স্ত্রী (মৃত ব্যক্তি পুরুষ হলে, সর্বোচ্চ ৪ জন)', 'mirasWives', 4) +
+    inputRow('বাবা', 'mirasFather', 1) +
+    inputRow('মা', 'mirasMother', 1) +
+    inputRow('ছেলে (কতজন)', 'mirasSons', null) +
+    inputRow('মেয়ে (কতজন)', 'mirasDaughters', null) +
+    inputRow('আপন ভাই (কতজন)', 'mirasBrothers', null) +
+    inputRow('আপন বোন (কতজন)', 'mirasSisters', null) +
+    '<button type="button" onclick="mirasRender()" style="padding:10px 22px;margin:10px 0;font-size:16px;cursor:pointer;">হিসাব করুন</button>' +
+    '<div id="mirasResult"></div>' +
+    '<p style="font-size:12px;color:#666;line-height:1.7;">এটি সাধারণ হিসাবের জন্য; জটিল ক্ষেত্রে (অন্যান্য ওয়ারিশ, ঋণ, ওসিয়ত, জীবিতকালে বণ্টন ইত্যাদি) একজন আলেম/মুফতির পরামর্শ নিন।</p>' +
+  '</div>';
+}
+
+/* =========================== UI: render ============================= */
+function mirasRender() {
+  var box = document.getElementById('mirasResult');
+  if (!box) return;
+
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var v = parseInt(el.value, 10);
+    return isNaN(v) ? 0 : v;
+  }
+  var estate = null;
+  var eEl = document.getElementById('mirasEstate');
+  if (eEl && eEl.value !== '' && eEl.value !== null) {
+    var ev = parseFloat(eEl.value);
+    if (!isNaN(ev) && ev > 0) estate = ev;
+  }
+
+  var state = {
+    estate: estate,
+    husband: val('mirasHusband'),
     wives: val('mirasWives'),
     father: val('mirasFather'),
     mother: val('mirasMother'),

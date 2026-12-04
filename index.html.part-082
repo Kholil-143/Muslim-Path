@@ -1,4 +1,49 @@
-compassMsg'); if (msg) msg.textContent = 'কম্পাস বন্ধ আছে — নিচের কোণ দেখে দিক মিলিয়ে নিন।';
+ win (relative ones are dropped once absolute arrives),
+   webkitCompassHeading is preferred where present (iOS), headings are
+   low-pass smoothed across the 0/360 wrap, listening starts when the
+   Qibla page opens and stops when leaving it, and a 4-second watchdog
+   tells the user to use the numeric angle if the sensor stays silent. */
+function onOrient(e){
+  var h = null;
+  if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;
+  else if (e.alpha !== null && e.alpha !== undefined){
+    if (e.type === 'deviceorientation' && e.absolute !== true && compassAbsActive) return;
+    h = 360 - e.alpha;
+  }
+  if (h === null || isNaN(h)) return;
+  if (e.type === 'deviceorientationabsolute') compassAbsActive = true;
+  compassLastEventAt = Date.now();
+  h = ((h % 360) + 360) % 360;
+  if (smoothHeading === null) smoothHeading = h;
+  else {
+    var diff = ((h - smoothHeading + 540) % 360) - 180;
+    smoothHeading = ((smoothHeading + diff * 0.25) % 360 + 360) % 360;
+  }
+  deviceHeading = smoothHeading;
+  renderQibla();
+}
+function startCompass(){
+  if (compassOn) return;
+  window.addEventListener('deviceorientationabsolute', onOrient);
+  window.addEventListener('deviceorientation', onOrient);
+  compassOn = true; compassAbsActive = false; compassLastEventAt = 0;
+  $('compassBtn').textContent = 'কম্পাস বন্ধ করুন';
+  $('compassMsg').textContent = 'কম্পাস চালু হয়েছে — ফোন ঘোরালে তীর কিবলার দিকেই থাকবে। সোনালি তীর যেদিকে, সেদিকেই কিবলা।';
+  if (compassWatchdog) clearTimeout(compassWatchdog);
+  compassWatchdog = setTimeout(function(){
+    if (compassOn && !compassLastEventAt){
+      $('compassMsg').textContent = 'কম্পাস সেন্সর সাড়া দিচ্ছে না — নিচের কোণ (ডিগ্রি) দেখে দিক মিলিয়ে নিন।';
+    }
+  }, 4000);
+}
+function stopCompass(){
+  if (!compassOn) return;
+  window.removeEventListener('deviceorientationabsolute', onOrient);
+  window.removeEventListener('deviceorientation', onOrient);
+  compassOn = false; deviceHeading = null; smoothHeading = null;
+  if (compassWatchdog){ clearTimeout(compassWatchdog); compassWatchdog = null; }
+  var btn = $('compassBtn'); if (btn) btn.textContent = 'কম্পাস চালু করুন';
+  var msg = $('compassMsg'); if (msg) msg.textContent = 'কম্পাস বন্ধ আছে — নিচের কোণ দেখে দিক মিলিয়ে নিন।';
   renderQibla();
 }
 /* Auto-start on opening the Qibla page (called from applyView). iOS
@@ -205,8 +250,4 @@ var QUIZ = [
  { q:'নামাজে কোনো ওয়াজিব ছুটে গেলে তার প্রতিকার কী?', o:['নামাজ আবার পড়া','সিজদায়ে সাহু','সদকা করা','কিছুই করতে হয় না'], a:1, e:'ভুলক্রমে ওয়াজিব ছুটে গেলে বা ভুল হলে নামাজের শেষে সিজদায়ে সাহু দিলে নামাজ শুদ্ধ হয়ে যায়।', s:'সহিহ মুসলিম: ৫৭২ (প্রসঙ্গ); হানাফি ফিকহ' },
  { q:'বিতর নামাজ কত রাকাত?', o:['১ রাকাত','৩ রাকাত','৫ রাকাত','৭ রাকাত'], a:1, e:'হানাফি মাজহাব অনুযায়ী বিতর ৩ রাকাত ও ওয়াজিব; প্রতিদিন এশার পর পড়তে হয়।', s:'সুনানে আবু দাউদ: ১৪২২ (প্রসঙ্গ); হানাফি ফিকহ' },
  { q:'জানাজার নামাজে কয়টি তাকবির বলা হয়?', o:['৩টি','৪টি','৫টি','৬টি'], a:1, e:'জানাজার নামাজে রুকু-সিজদা নেই; দাঁড়িয়ে ৪টি তাকবির বলা হয়। নাজাশির জানাজায় রাসূলুল্লাহ ﷺ ৪ তাকবির বলেছিলেন।', s:'সহিহ বুখারি: ১২৪৫' },
- { q:'কোন নামাজে রুকু ও সিজদা নেই?', o:['বিতর','জানাজার নামাজ','ইস্তিসকার নামাজ','খাওফের নামাজ'], a:1, e:'জানাজার নামাজ পুরোটাই দাঁড়িয়ে আদায় করা হয় — এতে রুকু ও সিজদা নেই, আছে ৪ তাকবির ও দোয়া।', s:'ফিকহের কিতাবসমূহ' },
- { q:'তারাবিহর নামাজ কত রাকাত পড়া প্রসিদ্ধ সুন্নাত পদ্ধতি?', o:['৮ রাকাত','১২ রাকাত','২০ রাকাত','৩৬ রাকাত'], a:2, e:'হযরত উমর (রা.)-এর খিলাফতকাল থেকে সাহাবায়ে কেরামের সর্বসম্মত আমলে ২০ রাকাত তারাবিহ প্রচলিত ও প্রতিষ্ঠিত।', s:'সাহাবায়ে কেরামের আমল; ফিকহের কিতাবসমূহ' },
- { q:'ঈদুল ফিতরের দিন নামাজে যাওয়ার আগে কী করা সুন্নাত?', o:['খেজুর বা মিষ্টি কিছু খাওয়া','রোজা রাখা','শুধু গোসল করা','নতুন পোশাক পরা'], a:0, e:'রাসূলুল্লাহ ﷺ ঈদুল ফিতরের দিন কয়েকটি খেজুর না খেয়ে নামাজের জন্য বের হতেন না।', s:'সহিহ বুখারি: ৯৫৩' },
- { q:'তায়াম্মুম কোন অবস্থায় করা যায়?', o:['আলস্যে','পানি না পাওয়া গেলে বা পানি ব্যবহারে অক্ষম হলে','শুধু সফরে','শুধু শীতকালে'], a:1, e:'পানি পাওয়া না গেলে বা অসুস্থতার কারণে পানি ব্যবহার ক্ষতিকর হলে পবিত্র মাটি দিয়ে তায়াম্মুম করা যায়।', s:'সূরা আল-মায়িদা: ৬' },
- { q:'হানাফি মাজহাব অনুযায়ী কুরবানির দিন মোট কয়টি?', o:['২ দিন','৩ দিন','৪ দিন','৫ দিন'], a:1, e:'১০, ১১ ও ১২ জিলহজ — এই ৩ দিন কুরবানি করা যায়; প্রথম দিনই সর্বোত্তম।', s:'হানাফি ফিকহের কিতাবসমূহ' }
+ { q:'কোন নামাজে রুকু ও সিজদা নেই?', o:['বিতর','জানাজার নামাজ','ইস্তিসকার নামাজ','খাওফের নামাজ'], a:1, e:'জানাজার নামাজ পুরোটাই দাঁড়িয়ে আদায় করা হয় — এতে রু
