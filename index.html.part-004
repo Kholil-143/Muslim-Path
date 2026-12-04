@@ -1,4 +1,21 @@
-s-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
+ar">تُو</span><small>তূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">نِي</span><small>নী</small></span>
+        <span class="qs-chip"><span class="qs-ar">يَا</span><small>ইয়া</small></span>
+        <span class="qs-chip"><span class="qs-ar">مُو</span><small>মূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">سِي</span><small>সী</small></span>
+      </div>
+      <p><b>স্তর ২ — সহজ শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">كِتَاب</span><small>কিতাব — বই</small></span>
+        <span class="qs-chip"><span class="qs-ar">قَلَم</span><small>ক্বলাম — কলম</small></span>
+        <span class="qs-chip"><span class="qs-ar">بَيْت</span><small>বাইত — ঘর</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+        <span class="qs-chip"><span class="qs-ar">مَاء</span><small>মা — পানি</small></span>
+        <span class="qs-chip"><span class="qs-ar">نَار</span><small>নার — আগুন</small></span>
+        <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
+        <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
+      </div>
+      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="qs-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
     </div>
     <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৪: তানউইন, সুকুন ও তাশদিদ</h3><label class="qs-done"><input type="checkbox" data-qs-step="4"> শেখা শেষ</label></div>
     <div class="card" style="padding:12px 14px">
@@ -200,13 +217,4 @@ s-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন —
     </div>
     <div class="card" style="margin-top:12px">
       <h3 style="margin-top:0">সাধারণ জিজ্ঞাসা</h3>
-      <details class="acc"><summary>নামাজের সময় কিভাবে হিসাব করা হয়?</summary><div class="body"><p>আপনার বেছে নেওয়া জেলা বা GPS লোকেশনের অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী জ্যোতির্বিজ্ঞানের সূত্রে হিসাব করা হয় — ফজর ও এশায় সূর্যের ১৮° কোণ এবং আসরে হানাফি মাযহাব (ছায়া দ্বিগুণ) ধরা হয়। স্থানীয় মসজিদের আজানের সঙ্গে ২–৩ মিনিট পার্থক্য থাকতে পারে।</p></div></details>
-      <details class="acc"><summary>কুরআনের অডিও চলছে না কেন?</summary><div class="body"><p>অডিও ইন্টারনেট থেকে স্ট্রিম হয় — সংযোগ ঠিক আছে কিনা দেখুন। অন্য ক্বারী বেছে আবার চেষ্টা করুন।</p></div></details>
-      <details class="acc"><summary>কোনো ভুল তথ্য দেখলে কী করব?</summary><div class="body"><p>উপরের ইমেইল বা ফোনে জানালে যাচাই করে ঠিক করে দেওয়া হবে, ইনশাআল্লাহ। দ্বীনি বিষয়ে ভুল ধরিয়ে দেওয়া সদকায়ে জারিয়ার কাজ।</p></div></details>
-    </div>
-  </section>
-
-  <!-- ================= MIRAS / FARAYEZ (v4.2 NEW) ================= -->
-  <section class="view" id="view-miras">
-    <h2 class="sec">উত্তরাধিকার হিসাব</h2>
-    <p class="sub">কুরআনে বর্ণিত ফারায়েজ অনুযায়ী মৃত ব্যক্তির সম্পত্তিতে ওয়ারিশদের অংশের হিসাব। প্রথমে মৃতের ঋণ পরিশোধ ও ওসিয়ত (সর্বোচ্চ এক-তৃতীয়াংশ) ব
+      <details class="acc"><summary>নামাজের সময় কিভাবে হিসাব করা হয়?</summary><div class="body"><p>আপনার বেছে নেওয়া জেলা বা GPS লোকেশনের অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী জ্যোতির্বিজ্ঞানের সূত্রে হিসাব করা হয় — ফজর ও এশায় সূর্যের ১৮° কোণ এবং আসরে হানাফি মাযহাব (ছায়া দ্বিগুণ) ধরা হয়। স্থানীয় মসজিদের আজানের সঙ্গে 

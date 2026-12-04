@@ -1,4 +1,24 @@
- আমাদের সম্পর্কে.
+le="margin-top:0">প্রতিদিনের আয়াত ও হাদিস</h3>
+        <p class="sub" style="margin:0 0 10px">প্রতিদিন সকাল ৬টায় আজকের আয়াত ও সন্ধ্যা ৬টায় আজকের হাদিসের নোটিফিকেশন পান।</p>
+        <button class="btn gold" id="dailyNotifBtn" style="width:100%">নোটিফিকেশন: অন</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">অ্যাকাউন্ট</h3>
+        <p class="sub" style="margin:0 0 10px">Google দিয়ে সাইন ইন করলে আপনার হিসাব প্রোফাইলের সঙ্গে থাকে।</p>
+        <button class="btn ghost" id="setAccountBtn" style="width:100%">প্রোফাইল ও সাইন ইন</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v4.5</p>
+      </div>
+    </section>
+
+  <section class="view" id="view-profile">
+    <h2 class="sec">আমার প্রোফাইল</h2>
+    <div id="lastReadBox"></div>
+    <div id="profileBody"></div>
+    <!-- v4.2 (Khalilur, 2026-12-04): the Profile tab is now a LIST —
+         সেটিংস / যোগাযোগ করুন / অ্যাপ শেয়ার করুন / আরো অ্যাপসমূহ / আমাদের সম্পর্কে.
          Settings lives ONLY here (no Home tile, no More-grid tile),
          and the old "অ্যাপের মালিক" owner block is removed entirely. -->
     <div class="slist" id="profileMenu" style="margin-top:12px">
@@ -224,21 +244,4 @@
       <p style="margin-top:0"><b>স্তর ১ — দুই হরফের মিলন:</b></p>
       <div class="qs-drills">
         <span class="qs-chip"><span class="qs-ar">بَا</span><small>বা</small></span>
-        <span class="qs-chip"><span class="qs-ar">تُو</span><small>তূ</small></span>
-        <span class="qs-chip"><span class="qs-ar">نِي</span><small>নী</small></span>
-        <span class="qs-chip"><span class="qs-ar">يَا</span><small>ইয়া</small></span>
-        <span class="qs-chip"><span class="qs-ar">مُو</span><small>মূ</small></span>
-        <span class="qs-chip"><span class="qs-ar">سِي</span><small>সী</small></span>
-      </div>
-      <p><b>স্তর ২ — সহজ শব্দ:</b></p>
-      <div class="qs-drills">
-        <span class="qs-chip"><span class="qs-ar">كِتَاب</span><small>কিতাব — বই</small></span>
-        <span class="qs-chip"><span class="qs-ar">قَلَم</span><small>ক্বলাম — কলম</small></span>
-        <span class="qs-chip"><span class="qs-ar">بَيْت</span><small>বাইত — ঘর</small></span>
-        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
-        <span class="qs-chip"><span class="qs-ar">مَاء</span><small>মা — পানি</small></span>
-        <span class="qs-chip"><span class="qs-ar">نَار</span><small>নার — আগুন</small></span>
-        <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
-        <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
-      </div>
-      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="q
+        <span class="qs-chip"><span class="qs-

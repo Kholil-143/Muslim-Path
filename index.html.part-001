@@ -479,6 +479,24 @@
      a 306px box at 360px viewport). Smaller + tighter so the whole
      line fits on ONE line; the Hijri line itself is untouched. */
   .hb-sub{ font-size:10px; letter-spacing:-.4px; }
+  /* v4.5 FIX 8 (Khalilur): GREEN theme — remove the black/dark
+     patches so the theme reads as one clean uniform green. All
+     rules below are GREEN-SCOPED only; dark and light themes are
+     untouched. (1) card shadows were pure black rgba(0,0,0,...) —
+     now deep-green tints. (2) hero/চলমান card shadow likewise.
+     (3) the theme button and refresh button had warm-black
+     translucent backgrounds (visible black circles) — now the
+     theme's own white-glass tint. (4) .btn.gold lost its gold
+     gradient to the green .btn override and showed dark text on
+     flat green — gold restored. (5) toast + alarm banner were
+     near-black #171410 — now deep green. */
+  :root[data-theme="green"]{ --card-shadow:0 2px 10px rgba(2,26,17,.45), 0 10px 30px rgba(2,26,17,.32); }
+  :root[data-theme="green"] .waqt-card, :root[data-theme="green"] .hero-prayer{ box-shadow:0 14px 34px rgba(2,26,17,.5), inset 0 1px 0 rgba(255,255,255,.28); }
+  :root[data-theme="green"] .htile{ box-shadow:0 4px 12px rgba(2,26,17,.35), inset 0 1px 0 rgba(255,255,255,.16); }
+  :root[data-theme="green"] .theme-mini, :root[data-theme="green"] .refresh-btn{ background:rgba(255,255,255,.14); }
+  :root[data-theme="green"] .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#231a04; border-color:var(--gold); }
+  :root[data-theme="green"] .toast{ background:#04392a; color:#ffffff; box-shadow:0 10px 30px rgba(2,26,17,.5); }
+  :root[data-theme="green"] #alarmBanner{ background:#064e3b !important; box-shadow:0 14px 44px rgba(2,26,17,.55) !important; }
 </style>
 </head>
 <body>
@@ -671,13 +689,4 @@
     </div>
     <div class="card" style="padding:6px 0; overflow-x:auto">
       <div id="calBody"></div>
-    </div>
-    <p class="sub">সময়গুলো বেছে নেওয়া জেলা ও অ্যাপের দৈনন্দিন হিসাব (সতর্কতামূলক ইহতিয়াতসহ) অনুযায়ী — তাই প্রতিদিনের সময়সূচির সঙ্গে মিলে যায়। জেলা বদলাতে নামাজের সময়সূচি পেজে যান।</p>
-  </section>
-
-  <!-- ================= QURAN ================= -->
-  <section class="view" id="view-quran">
-    <div id="quranListWrap">
-      <h2 class="sec">পবিত্র কুরআন</h2>
-      <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
-      <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #05
+    </di
