@@ -167,12 +167,14 @@ s = s.replace('import com.getcapacitor.BridgeActivity;',
               'import android.os.Bundle;\n'
               'import com.getcapacitor.BridgeActivity;\n'
               'import com.kholil.muslimpath.notify.AppUpdatePlugin;\n'
-              'import com.kholil.muslimpath.notify.DailyNotifyPlugin;', 1)
+              'import com.kholil.muslimpath.notify.DailyNotifyPlugin;\n'
+              'import com.kholil.muslimpath.notify.SharePlugin;', 1)
 new_body = ('public class MainActivity extends BridgeActivity {\n'
             '    @Override\n'
             '    public void onCreate(Bundle savedInstanceState) {\n'
             '        registerPlugin(DailyNotifyPlugin.class);\n'
             '        registerPlugin(AppUpdatePlugin.class);\n'
+            '        registerPlugin(SharePlugin.class);\n'
             '        super.onCreate(savedInstanceState);\n'
             '        /* v3.5: rebuild the jamaat reminder schedule natively on\n'
             '           every launch, independent of the WebView/JS. */\n'
@@ -227,6 +229,7 @@ PYEOF
 
 grep -q "DailyNotifyReceiver" "$MANIFEST"
 grep -q "DailyNotifyPlugin" "$MAINACT"
+grep -q "SharePlugin" "$MAINACT"
 grep -q "JamaatReminderReceiver" "$MANIFEST"
 ! grep -q "JamaatSilent" "$MANIFEST"
 ! grep -q "JamaatSilent" "$MAINACT"

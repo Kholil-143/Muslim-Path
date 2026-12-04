@@ -1,0 +1,207 @@
+!== null && hasPerHead ? '<th style="border:1px solid #ccc;padding:6px;">জনপ্রতি পরিমাণ (টাকা)</th>' : '') +
+    '</tr>';
+
+  var totalFrac = mirasFrac(0, 1);
+  for (i = 0; i < res.rows.length; i++) {
+    r = res.rows[i];
+    totalFrac = mirasFracAdd(totalFrac, r.frac);
+    var label = r.label + (r.count > 1 ? ' (' + mirasBn(r.count) + ' জন)' : '');
+    html += '<tr>' +
+      '<td style="border:1px solid #ccc;padding:6px;">' + label + '</td>' +
+      '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' + mirasFracStr(r.frac) + '</td>' +
+      '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' + mirasPctStr(r.frac) + '</td>' +
+      (hasPerHead ? '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' +
+        (r.perHead ? mirasFracStr(r.perHead) : '—') + '</td>' : '') +
+      (estate !== null ? '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' +
+        mirasMoneyStr(estate * r.frac.n / r.frac.d) + '</td>' : '') +
+      (estate !== null && hasPerHead ? '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' +
+        (r.perHead ? mirasMoneyStr(estate * r.perHead.n / r.perHead.d) : '—') + '</td>' : '') +
+      '</tr>';
+  }
+  html += '</table>';
+
+  /* Basis notes */
+  html += '<ul style="line-height:1.8;">';
+  for (i = 0; i < res.rows.length; i++) {
+    r = res.rows[i];
+    if (r.note) html += '<li><b>' + r.label + ':</b> ' + r.note + '</li>';
+  }
+  html += '</ul>';
+
+  /* Blocked (mahjub) full siblings — they were entered but receive nothing. */
+  if ((state.brothers > 0 || state.sisters > 0) && (state.father > 0 || state.sons > 0)) {
+    html += '<p>বাবা অথবা ছেলে থাকায় আপন ভাই-বোন এই ক্ষেত্রে মাহজুব — তারা কোনো অংশ পাবেন না।</p>';
+  }
+
+  /* Undistributed remainder (e.g. only a spouse survives — Hanafi: no radd
+   * to spouses, the rest goes to বাইতুল মাল). */
+  if (mirasFracCmp(totalFrac, mirasFrac(1, 1)) < 0) {
+    var left = mirasFracSub(mirasFrac(1, 1), totalFrac);
+    html += '<p>মোট বণ্টিত অংশ ' + mirasFracStr(totalFrac) + ' (' + mirasPctStr(totalFrac) +
+      ')। অবশিষ্ট ' + mirasFracStr(left) + ' (' + mirasPctStr(left) +
+      ') হানাফি মতে বাইতুল মালে যাবে, কারণ স্বামী/স্ত্রীর ওপর রদ্দ হয় না।</p>';
+  }
+
+  html += '<p style="font-size:12px;color:#666;line-height:1.7;">দ্রষ্টব্য: এই হিসাবের আগে মৃত ব্যক্তির সম্পত্তি থেকে দাফন-কাফনের খরচ, ঋণ ও ওসিয়ত (সর্বোচ্চ ১/৩) বাদ দিতে হয়। এটি সাধারণ হিসাবের জন্য; জটিল ক্ষেত্রে (অন্যান্য ওয়ারিশ, ঋণ, ওসিয়ত, জীবিতকালে বণ্টন ইত্যাদি) একজন আলেম/মুফতির পরামর্শ নিন।</p>';
+
+  box.innerHTML = html;
+}
+
+/* ============================ Test cases ============================
+ * Hand-verified worked cases. In every case the expected row fractions
+ * sum to exactly 1/1 (the whole estate) unless a sum is stated otherwise.
+ *
+ *  1) husband + 2 sons: husband 1/4 (children), sons take residue 3/4.
+ *     Sum = 1/4 + 3/4 = 1. Per son = 3/8.
+ *  2) wife + 1 daughter + father + mother: wife 1/8, daughter 1/2,
+ *     mother 1/6, father 1/6 + residue 1/24 = 5/24.
+ *     Sum = 3/24 + 12/24 + 4/24 + 5/24 = 24/24 = 1.
+ *  3) 2 daughters + father: daughters 2/3, father 1/6 + residue 1/6 = 1/3.
+ *     Sum = 2/3 + 1/3 = 1. Per daughter = 1/3.
+ *  4) 2 sisters only: fixed 2/3, no residuary, so radd returns the
+ *     remaining 1/3 to the sisters -> sisters 1/1. Sum = 1. Per sister 1/2.
+ *  5) 1 brother + 1 sister only: pure residue split 2:1 ->
+ *     brother 2/3, sister 1/3. Sum = 1.
+ *  6) Umariyyah — husband + mother + father: husband 1/2, mother 1/3 of
+ *     the remainder (1/2) = 1/6, father residue 1/3. Sum = 1.
+ *  7) 'Awl — husband + mother + 2 full sisters: fixed 1/2 + 1/6 + 2/3
+ *     = 8/6 > 1, so 'awl to base 8: husband 3/8, mother 1/8, sisters 4/8
+ *     = 1/2. Sum = 3/8 + 1/8 + 1/2 = 1.
+ *  8) Radd — mother + 1 daughter: fixed 1/6 + 1/2 = 2/3, no residuary,
+ *     no spouse, radd scales by 3/2: daughter 3/4, mother 1/4. Sum = 1.
+ *  9) Radd with spouse excluded — wife + mother + 1 daughter:
+ *     fixed 1/8 + 1/6 + 1/2 = 19/24. Wife stays 1/8; the non-spouse
+ *     heirs share the remaining 7/8 in the ratio 1/2 : 1/6 = 3 : 1 ->
+ *     daughter 21/32, mother 7/32. Sum = 4/32 + 21/32 + 7/32 = 1.
+ * 10) Umariyyah (wife form) — wife + mother + father: wife 1/4,
+ *     mother 1/3 of remainder (3/4) = 1/4, father 1/2. Sum = 1.
+ * 11) Daughter + full sister (asaba ma'a al-ghayr): daughter 1/2,
+ *     sister takes residue 1/2. Sum = 1.
+ * 12) 1 son + 1 daughter only: residue split 2:1 -> son 2/3,
+ *     daughter 1/3. Sum = 1.
+ * ===================================================================== */
+
+/* Mount the faraid calculator into its view */
+(function(){ var mw = document.getElementById("mirasWrap"); if (mw && typeof mirasHTML === "function") mw.innerHTML = mirasHTML(); })();
+</script>
+<script>
+/* ================= v4.2 additions: Ramadan countdown + Nobider Jiboni ================= */
+/* Live Ramadan countdown — computed with the app's own Bangladesh
+   Hijri reckoning (hijriOf: Umm al-Qura minus one day). Before
+   Ramadan it counts down to 1 Ramadan (days + ticking h/m/s); during
+   Ramadan it shows the current day of Ramadan and counts to Eid. */
+function ramadanState42(){
+  var now = dhakaNow();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var h0 = hijriOf(today);
+  if (!h0) return null;
+  var i, d, h;
+  if (h0.month === 9){
+    for (i = 1; i <= 32; i++){
+      d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      h = hijriOf(d);
+      if (h && h.month === 10 && h.day === 1) return { mode: 'in', day: h0.day, eid: d };
+    }
+    return { mode: 'in', day: h0.day, eid: null };
+  }
+  for (i = 0; i < 400; i++){
+    d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    h = hijriOf(d);
+    if (h && h.month === 9 && h.day === 1) return { mode: 'before', date: d };
+  }
+  return null;
+}
+var _ram42 = null, _ram42Day = '';
+function tickRamadanCountdown(){
+  var now = dhakaNow();
+  var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+  if (_ram42Day !== key){ _ram42 = ramadanState42(); _ram42Day = key; }
+  var st = _ram42; if (!st) return;
+  for (var n = 1; n <= 2; n++){
+    var lbl = $('ramCdLbl' + n), big = $('ramCdBig' + n), sub = $('ramCdSub' + n);
+    if (!big) continue;
+    if (st.mode === 'in'){
+      if (lbl) lbl.textContent = 'আলহামদুলিল্লাহ — পবিত্র রমজান চলছে';
+      big.textContent = 'রমজানের ' + bn(st.day) + 'তম দিন';
+      if (sub){
+        if (st.eid){
+          var diff = Math.max(0, st.eid.getTime() - now.getTime());
+          var dd = Math.floor(diff / 86400000), hh = Math.floor(diff % 86400000 / 3600000), mm = Math.floor(diff % 3600000 / 60000), ss = Math.floor(diff % 60000 / 1000);
+          sub.textContent = 'ঈদুল ফিতর আসতে বাকি: ' + bn(dd) + ' দিন • ' + bn(pad2(hh)) + ':' + bn(pad2(mm)) + ':' + bn(pad2(ss));
+        } else sub.textContent = '';
+      }
+    } else {
+      var diff2 = Math.max(0, st.date.getTime() - now.getTime());
+      var d2 = Math.floor(diff2 / 86400000), h2 = Math.floor(diff2 % 86400000 / 3600000), m2 = Math.floor(diff2 % 3600000 / 60000), s2 = Math.floor(diff2 % 60000 / 1000);
+      if (lbl) lbl.textContent = 'পবিত্র রমজান আসতে বাকি';
+      big.textContent = 'আর ' + bn(d2) + ' দিন';
+      var dateStr = '';
+      try { dateStr = new Intl.DateTimeFormat('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(st.date); } catch (e) {}
+      if (sub) sub.textContent = bn(h2) + ' ঘণ্টা ' + bn(m2) + ' মিনিট ' + bn(s2) + ' সেকেন্ড' + (dateStr ? ' • সম্ভাব্য ১ রমজান: ' + dateStr + ' (বাংলাদেশের হিসাব অনুযায়ী; চাঁদ দেখার ওপর নির্ভরশীল)' : '');
+    }
+  }
+}
+setInterval(tickRamadanCountdown, 1000);
+tickRamadanCountdown();
+
+/* ---------- Nobider Jiboni (v4.2 NEW) ---------- */
+function renderNobiList(){
+  var el = $('nobiList');
+  if (!el || typeof NOBI_LIST === 'undefined') return;
+  var intro = $('nobiIntro');
+  if (intro && typeof INTRO_NOBI !== 'undefined') intro.textContent = INTRO_NOBI;
+  el.innerHTML = NOBI_LIST.map(function(p, i){
+    return '<button class="sitem" data-nobi="' + i + '"><span class="no"><i>' + bn(i + 1) + '</i></span><span class="tt"><b>' + p.name + '</b><span>' + p.era + '</span></span><span class="arn">' + p.arabic + '</span></button>';
+  }).join('');
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-nobi]');
+  if (!b || typeof NOBI_LIST === 'undefined') return;
+  var p = NOBI_LIST[+b.getAttribute('data-nobi')];
+  if (!p) return;
+  var d = $('nobiDetail'), list = $('nobiList');
+  if (!d || !list) return;
+  d.innerHTML = '<div class="card" style="margin-bottom:12px"><p class="ar" style="font-size:30px; text-align:center; margin:0; line-height:1.9">' + p.arabic + '</p>' +
+    '<h3 style="text-align:center; margin:6px 0 2px">' + p.name + '</h3>' +
+    '<p class="sub" style="text-align:center">' + p.era + '</p>' +
+    '<p style="line-height:1.85">' + p.bio + '</p>' +
+    '<p style="text-align:center; margin-bottom:0"><button class="btn" id="nobiBack" type="button">← তালিকায় ফিরুন</button></p></div>';
+  list.classList.add('hidden');
+  window.scrollTo({ top: 0 });
+  $('nobiBack').addEventListener('click', function(){
+    d.innerHTML = '';
+    list.classList.remove('hidden');
+  });
+});
+renderNobiList();
+
+/* ---------- Share the app (v4.2, Profile list item) ---------- */
+function shareApp42(){
+  var link = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
+  var text = 'Muslim Path — কুরআন, হাদিস, দোয়া ও নামাজের সময়ের পূর্ণাঙ্গ ইসলামিক অ্যাপ। ডাউনলোড করুন: ' + link;
+  function copyFallback(){
+    function done(){ toast('অ্যাপের ডাউনলোড লিংক কপি হয়েছে'); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ toast('লিংক: ' + link); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('লিংক: ' + link); }
+      ta.remove();
+    }
+  }
+  if (window.Capacitor && Capacitor.nativePromise){
+    Capacitor.nativePromise('Share', 'share', { title: 'Muslim Path', text: text, url: link })
+      .then(function(){}, function(){
+        if (navigator.share) navigator.share({ title: 'Muslim Path', text: text, url: link }).catch(function(){});
+        else copyFallback();
+      });
+    return;
+  }
+  if (navigator.share){ navigator.share({ title: 'Muslim Path', text: text, url: link }).catch(function(){}); return; }
+  copyFallback();
+}
+var _sab = $('shareAppBtn'); if (_sab) _sab.addEventListener('click', shareApp42);
+</script>
+</body>
+</html>

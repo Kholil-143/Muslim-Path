@@ -145,6 +145,36 @@ print("INTERNET permission added.")
 PYEOF
 
 grep -q "android.permission.INTERNET" "$MANIFEST"
+
+echo "Ensuring location permissions (v4.4: GPS prayer times need them declared)..."
+python3 - "$MANIFEST" <<'PYEOF'
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as f:
+    xml = f.read()
+
+missing = [p for p in ("android.permission.ACCESS_FINE_LOCATION",
+                       "android.permission.ACCESS_COARSE_LOCATION")
+           if p not in xml]
+
+if not missing:
+    print("Location permissions already present.")
+    sys.exit(0)
+
+anchor = "<application"
+if anchor not in xml:
+    sys.exit("ERROR: '<application' not found in " + path)
+
+lines = "".join('<uses-permission android:name="%s" />\n' % p for p in missing)
+xml = xml.replace(anchor, lines + "\n    " + anchor, 1)
+with open(path, "w", encoding="utf-8") as f:
+    f.write(xml)
+print("Location permissions added: " + ", ".join(missing))
+PYEOF
+
+grep -q "android.permission.ACCESS_FINE_LOCATION" "$MANIFEST"
+grep -q "android.permission.ACCESS_COARSE_LOCATION" "$MANIFEST"
 echo "Widget installation complete."
 
 # --- App launcher icon ---------------------------------------------------
@@ -187,17 +217,17 @@ fi
 # The Capacitor template defaults to versionCode 1 / versionName "1.0", which
 # is what Settings > App info showed for every release so far. Set the real
 # release version here (this script runs after `cap sync`, before the build).
-echo "Setting app version (versionName 4.3, versionCode 62)..."
+echo "Setting app version (versionName 4.4, versionCode 63)..."
 python3 - "$ROOT/android/app/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 62', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "4.3"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 63', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "4.4"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 62, versionName "4.3"')
+print('app/build.gradle: versionCode 63, versionName "4.4"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
