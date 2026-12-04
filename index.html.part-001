@@ -436,6 +436,43 @@
   .hero-prayer .ptable td:first-child{ font-size:12px; }
   .hero-prayer .ptable td.time{ font-size:13px; }
   .hero-prayer .hp-loc button{ padding:4px 10px; font-size:12px; }
+  /* ==== v4.5 FIX 3 (Khalilur): calendar "today" highlights in the
+     WHITE theme. The Hijri grid's today cell used inline
+     background:var(--gold) — but in the light theme --gold is #111111,
+     so the cell rendered SOLID BLACK with near-black text and the
+     date was invisible. Explicit per-theme colours now: dark/green
+     keep a real gold cell with dark text; light gets a light gold
+     tint with pure black bold text. (Scan of every other
+     var(--gold)-background + dark-text rule — nav tabs, .ptable
+     .badge, .btn.gold, .play.playing, .rtog.on, .wq-live — showed
+     each already has an explicit light-theme override; the theme
+     picker's pressed button did NOT, so it is fixed here too.) ==== */
+  .hj-today{ background:#c9a24b; color:#231a04; font-weight:700; }
+  :root[data-theme="light"] .hj-today, :root:not([data-theme="dark"]):not([data-theme="green"]) .hj-today{ background:#ffe9a8; color:#000000; }
+  /* Ramadan calendar's today row was rgba(255,255,255,.14) — invisible
+     on white; same light gold tint in the light theme. (The permanent
+     calendar's tr.today is rgba(201,162,75,.22) — already a visible
+     gold tint on white with dark text; verified, left unchanged.) */
+  :root[data-theme="light"] tr.ramtoday td, :root:not([data-theme="dark"]):not([data-theme="green"]) tr.ramtoday td{ background:#ffe9a8; }
+  :root[data-theme="light"] .themepick button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="green"]) .themepick button[aria-pressed="true"]{ background:linear-gradient(180deg, #fbbf24, #f59e0b); border-color:#f59e0b; color:#3a2503; }
+  /* ==== v4.5 FIX 4 (Khalilur): HOME চলমান card — the TEXTS get a
+     clear step bigger while the card keeps its v4.4 compact
+     footprint (padding grows only slightly). The .waqt-card lives
+     only in the home hero, so the prayer page is untouched. The
+     clock is made harmonious: hour/minute at 18px, the seconds at
+     .82em (~15px — was .68em ≈ 10px and looked tiny), the period
+     word at .72em; tabular digits already apply, so no jitter. ==== */
+  .waqt-card{ padding:4px 8px 5px; }
+  .wq-live{ font-size:12.5px; }
+  .wq-clock{ font-size:18px; }
+  .wq-clock .wq-sec{ font-size:.82em; font-weight:700; opacity:1; }
+  .wq-clock small{ font-size:.72em; }
+  .wq-name{ font-size:clamp(17px,4.4vw,20px); }
+  .wq-cd{ font-size:15px; }
+  .wq-end{ font-size:13px; }
+  .wq-next{ font-size:13px; }
+  .wq-ends{ font-size:12px; }
+  .wq-nafl{ font-size:12.5px; }
 </style>
 </head>
 <body>
@@ -638,4 +675,4 @@
       <h2 class="sec">পবিত্র কুরআন</h2>
       <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
       <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:14px 0 6px; box-shadow:0 4px 14px rgba(5,150,105,.14)">
-        <img src="data:image/png;base64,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
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAABVi0lEQVR4nO2dd5zcdZ3/n982fWZ7z6Z3EhJCQm8iCIgUARXOgljP8/RO/Xl6p57tTu/OdrYTFRsWQFQ6IiAQSkggPaT37GZ7nT7f9vn9MTObyWZmdmZ3ZhPMvngs2Z359M/n3d/fz1cSQgimMIXTFPLJHsAUpnAyMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAU
