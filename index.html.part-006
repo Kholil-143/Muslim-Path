@@ -1,4 +1,307 @@
-1.2-7.5-4-7.5-8.2 0-1 .8-1.6 1.6-1.3 1.5.6 2.4 2 2.9 3.5V6.8c0-1 .7-1.8 1.5-1.8.4 0 .8.2 1 .5.2-.3.6-.5 1-.5.8 0 1.5.8 1.5 1.8v7.7c.5-1.5 1.4-2.9 2.9-3.5.8-.3 1.6.3 1.6 1.3 0 4.2-3 7-7.5 8.2z"/>'),
+one:'Asia/Dhaka' })); }
+
+/* ================= Bengali calendar (Bangladesh) ================= */
+var BN_MONTHS = ['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+function bengaliDate(d){
+  var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  var startYear = (m > 3 || (m === 3 && day >= 14)) ? y : y - 1;
+  var start = new Date(startYear, 3, 14);
+  var offset = Math.round((new Date(y, m, day) - start) / 86400000);
+  var febYear = startYear + 1;
+  var leap = (febYear % 4 === 0 && febYear % 100 !== 0) || febYear % 400 === 0;
+  var lens = [31,31,31,31,31,31,30,30,30,30, leap ? 30 : 29, 30];
+  var mi = 0; while (offset >= lens[mi]){ offset -= lens[mi]; mi++; }
+  return { day: offset + 1, month: BN_MONTHS[mi], year: startYear - 593 };
+}
+
+var EN_MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var HIJRI_MONTHS_BD = ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+/* Hijri date by Bangladesh local moon sighting: Umm al-Qura minus one day (same method as his blog) */
+function hijriBD(d){
+  try {
+    var prev = new Date(d.getTime() - 86400000);
+    var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' }).formatToParts(prev);
+    var o = {}; parts.forEach(function(p){ o[p.type] = +p.value; });
+    if (!o.month || o.month < 1 || o.month > 12) return null;
+    return { day: o.day, month: HIJRI_MONTHS_BD[o.month - 1], monthNum: o.month, year: o.year };
+  } catch(e){ return null; }
+}
+/* Maghrib-rule Hijri display (Khalilur's design): the Hijri day begins at
+   Maghrib. From Maghrib to midnight the OLD day number is shown struck
+   through in red with the NEW day number beside it, and the month/year are
+   the NEW date's; from midnight to the next Maghrib the date shows plain.
+   Maghrib comes from the same prayerTimes() used everywhere else. */
+var _hjEveCache = null;
+function hijriDateHTML(now){
+  var info = null;
+  try {
+    var c = curLoc();
+    var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate() + '|' + c.lat + '|' + c.lng + '|' + c.tz;
+    if (!_hjEveCache || _hjEveCache.key !== key){
+      var t = prayerTimes(now, c.lat, c.lng, c.tz);
+      var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      _hjEveCache = { key: key, magMs: timeToDate(now, t.maghrib).getTime(), oldH: hijriBD(now), newH: hijriBD(tom) };
+    }
+    info = _hjEveCache;
+  } catch(e){ info = null; }
+  var oldH = info ? info.oldH : hijriBD(now);
+  if (!oldH) return '';
+  if (info && info.newH && now.getTime() >= info.magMs){
+    return '<span style="color:#d32f2f;text-decoration:line-through;text-decoration-color:#d32f2f">' + bn(oldH.day) + '</span> ' + bn(info.newH.day) + ' ' + info.newH.month + ' ' + bn(info.newH.year) + ' হিজরি';
+  }
+  return bn(oldH.day) + ' ' + oldH.month + ' ' + bn(oldH.year) + ' হিজরি';
+}
+
+/* ================= Clock & dates ================= */
+function periodWord(h){
+  if (h < 4) return 'রাত';
+  if (h < 6) return 'ভোর';
+  if (h < 11) return 'সকাল';
+  if (h < 15) return 'দুপুর';
+  if (h < 17) return 'বিকেল';
+  if (h < 19) return 'সন্ধ্যা';
+  return 'রাত';
+}
+function fmtClock(d){
+  var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  /* v4.6 (Khalilur): seconds shown the SAME size as hours:minutes —
+     the .wq-sec span is sized 1em by the v4.6 clock CSS block. */
+  return bn(h12) + ':' + bn(pad2(m)) + '<small class="wq-sec">:' + bn(pad2(s)) + '</small> <small>' + periodWord(h) + '</small>';
+}
+function bnSeason(monthName){
+  var map = { 'বৈশাখ':'গ্রীষ্মকাল', 'জ্যৈষ্ঠ':'গ্রীষ্মকাল', 'আষাঢ়':'বর্ষাকাল', 'শ্রাবণ':'বর্ষাকাল', 'ভাদ্র':'শরৎকাল', 'আশ্বিন':'শরৎকাল', 'কার্তিক':'হেমন্তকাল', 'অগ্রহায়ণ':'হেমন্তকাল', 'পৌষ':'শীতকাল', 'মাঘ':'শীতকাল', 'ফাল্গুন':'বসন্তকাল', 'চৈত্র':'বসন্তকাল' };
+  return map[monthName] || '';
+}
+function updateClock(){
+  var now = dhakaNow();
+  var clockEl = $('clock'); if (clockEl) clockEl.innerHTML = fmtClock(now);
+  var bd = bengaliDate(now);
+  var wd = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][now.getDay()];
+  var chip = $('topDateChip');
+  if (chip) chip.textContent = EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getDate());
+  var hb = $('hijriBig'), hs = $('hijriSub');
+  if (hb) hb.innerHTML = hijriDateHTML(now);
+  if (hs) hs.textContent = 'বাংলা: ' + bn(bd.day) + ' ' + bd.month + ' ' + bn(bd.year) + ' • ' + wd + ' • ' + bnSeason(bd.month) + ' • ইংরেজি: ' + bn(now.getDate()) + ' ' + EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getFullYear());
+  updateCountdown(now);
+  if (typeof updateWaqtCard === 'function') updateWaqtCard();
+}
+
+/* ================= Navigation ================= */
+var currentView = 'home';
+/* v4 in-app back navigation: a view-history stack + history.pushState, so the
+   Android back button steps back one screen at a time (option -> previous
+   view -> home) and only leaves the app from Home. Capacitor's backButton
+   event is hooked too when the native bridge is present. */
+var navStack = ['home'];
+var navFromBack = false;
+function navPush(v){
+  if (navFromBack) return;
+  if (navStack[navStack.length - 1] !== v) navStack.push(v);
+  try { history.pushState({ diView: v }, ''); } catch (e) {}
+}
+/* v2.19: per-view scroll memory. Leaving a view saves its scroll position;
+   returning to it via Back restores that position (e.g. Home returns to the
+   spot where the user tapped a section) instead of jumping to the top. */
+var viewScrollPos = {};
+function applyView(v){
+  if (currentView !== v){
+    viewScrollPos[currentView] = window.scrollY || (document.documentElement ? document.documentElement.scrollTop : 0) || 0;
+  }
+  currentView = v;
+  var secs = document.querySelectorAll('main section.view');
+  for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].id === 'view-' + v);
+  /* v2.8: the eleven feature blocks (sub-*) are top-level blocks now, no
+     longer nested inside #view-more. A subview is visible only while it
+     IS the current view (openSub passes v = its own 'sub-<name>' id);
+     every other view change hides them all, so a feature can never
+     linger above or below a section view. */
+  var subBlocks = document.querySelectorAll('.subview');
+  for (var k = 0; k < subBlocks.length; k++) subBlocks[k].classList.toggle('hidden', subBlocks[k].id !== v);
+  var tabs = document.querySelectorAll('.bottomnav button');
+  for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-view') === v ? 'true' : 'false');
+  if (v !== 'quran'){ stopAudio(); $('readerWrap').classList.add('hidden'); $('quranListWrap').classList.remove('hidden'); }
+  /* v4: waqt / prayer-time hero interface is Home-only */
+  if (document.body) document.body.classList.toggle('not-home', v !== 'home');
+  /* v2.16: every section opens like its own page — the home header stack
+     (hero) is shown ONLY on Home. */
+  var heroEl = document.querySelector('header.hero');
+  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
+  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
+  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
+  /* v4.4: the Qibla compass starts listening when its page opens and
+     stops when the user leaves it (functions live in the Qibla block). */
+  if (v === 'qibla' && typeof compassAutoStart === 'function') compassAutoStart();
+  if (v !== 'qibla' && typeof stopCompass === 'function') stopCompass();
+  /* v4.4 FIX 10 (Khalilur): নবীদের জীবনী always opens at the prophets
+     LIST — a previously opened bio detail must not linger when the
+     section is re-entered via the bottom nav / back. Same pattern in
+     Kitab: an open reader is closed back to the book list on entry
+     (the Quran reader already self-resets above). */
+  if (v === 'nobi'){
+    var ndx = $('nobiDetail'), nlx = $('nobiList');
+    if (ndx) ndx.innerHTML = '';
+    if (nlx) nlx.classList.remove('hidden');
+  }
+  if (v === 'kitab' && window.kitabReaderOpen && typeof closeKitabReader === 'function') closeKitabReader();
+  /* v3.5: arriving Home re-renders the daily ayah when the Quran
+     data is loaded, and retries the load when it never arrived —
+     the আজকের আয়াত card must not stay blank. */
+  if (v === 'home' && typeof renderDailyAyah === 'function'){ if (QURAN) renderDailyAyah(); else loadQuran(); }
+  /* v2.19: arriving via Back restores the view's saved scroll position;
+     forward navigation still opens the view at the top. The restore is
+     repeated after layout settles so late-rendered content cannot push
+     the restored position away. */
+  var restoreY = (navFromBack && viewScrollPos[v]) ? viewScrollPos[v] : 0;
+  window.scrollTo({ top: restoreY });
+  if (restoreY > 0){
+    requestAnimationFrame(function(){ window.scrollTo({ top: restoreY }); });
+    setTimeout(function(){ window.scrollTo({ top: restoreY }); }, 60);
+  }
+}
+function showView(v){
+  applyView(v);
+  navPush(v);
+}
+function goBackOne(){
+  /* Kitab reader open? Back first returns to the book list. */
+  if (window.kitabReaderOpen){ window.closeKitabReader(); return true; }
+  /* v3.0: inside a Kitab class list? Back returns to the class list. */
+  if (window.kitabClassOpen && currentView === 'kitab' && typeof window.kitabCloseClass === 'function'){ window.kitabCloseClass(); return true; }
+  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
+     own (#view-settings) — Back from Settings returns DIRECTLY to
+     Home. The "আরও জানুন" (More) page never appears in the Settings
+     back path, no matter which screen Settings was opened from. */
+  if (currentView === 'settings'){
+    navStack = ['home'];
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    return true;
+  }
+  /* v2.8 (Khalilur, 2026-11-30): a feature block is open (currentView is
+     its 'sub-<name>' id — the blocks are top-level since v2.8). Back
+     returns DIRECTLY to Home, the same rule as Settings above: the
+     "আরও জানুন" (More) page never appears in a feature's back path, and
+     applyView('home') hides the block again and restores Home's saved
+     scroll position via navFromBack. */
+  if (currentView && currentView.indexOf('sub-') === 0){
+    navStack = ['home'];
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    return true;
+  }
+  /* v2.7 (Khalilur, 2026-11-30): a feature subview inside More open?
+     Back returns DIRECTLY to Home — the "আরও জানুন" (More) menu never
+     appears in the back path of ANY feature, the same rule as Settings
+     above. The subviews are hidden again and the More block restored,
+     so the More menu stays intact when the user opens it deliberately
+     from its own entry point. */
+  if (currentView === 'more'){
+    var subs = document.querySelectorAll('.subview');
+    var anyOpen = false;
+    for (var si = 0; si < subs.length; si++){
+      if (!subs[si].classList.contains('hidden')) anyOpen = true;
+    }
+    if (anyOpen){
+      for (var sj = 0; sj < subs.length; sj++) subs[sj].classList.add('hidden');
+      var mhB = $('moreHead'), mgB = $('moreGrid');
+      if (mhB) mhB.style.display = '';
+      if (mgB) mgB.style.display = '';
+      navStack = ['home'];
+      navFromBack = true;
+      applyView('home');
+      navFromBack = false;
+      return true;
+    }
+  }
+  /* Quran reader open? Back first returns to the surah/juz list. */
+  var rw = $('readerWrap');
+  if (currentView === 'quran' && rw && !rw.classList.contains('hidden')){
+    stopAudio(); rw.classList.add('hidden'); $('quranListWrap').classList.remove('hidden');
+    return true;
+  }
+  if (navStack.length > 1){
+    navStack.pop();
+    /* v2.7: Back never lands on the More menu — skip past any 'more'
+       entry left in the stack (e.g. a top-level feature that was
+       opened from the More grid). */
+    while (navStack.length > 1 && (navStack[navStack.length - 1] === 'more' || navStack[navStack.length - 1].indexOf('sub-') === 0)) navStack.pop();
+    navFromBack = true;
+    applyView(navStack[navStack.length - 1]);
+    navFromBack = false;
+    return true;
+  }
+  if (currentView !== 'home'){
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    navStack = ['home'];
+    return true;
+  }
+  return false; /* already Home: let the system exit the app */
+}
+window.addEventListener('popstate', function(){
+  if (goBackOne()){
+    /* re-arm one history entry so the next back press is also delivered here */
+    try { history.pushState({ diView: currentView }, ''); } catch (e) {}
+  }
+});
+try { history.replaceState({ diView: 'home' }, ''); history.pushState({ diView: 'home' }, ''); } catch (e) {}
+/* v2.1: real Android back handling via the Capacitor App plugin.
+   With a backButton listener registered, Android does NOT close the app;
+   goBackOne() decides each step, and the app exits only from Home. */
+/* v2.2: this app ships without a JS bundler, and the injected Capacitor
+   bridge here has NO registerPlugin / Capacitor.Plugins — plugin listeners
+   must be registered through nativeCallback, which is exactly what the
+   plugin JS itself does under the hood. */
+try {
+  if (window.Capacitor && Capacitor.nativeCallback){
+    Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, function(){
+      if (!goBackOne()){
+        try { Capacitor.nativePromise('App', 'exitApp', {}); } catch (e) {}
+      }
+    });
+  }
+} catch (e) {}
+function openSub(name){
+  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
+     own now (#view-settings, moved out of the More section) — it
+     never opens inside More, so the "আরও জানুন" heading/grid can
+     never render inside or above it, and its Back goes straight
+     Home (see goBackOne). The v2.4 display-hiding workaround that
+     used to live here is gone because the nesting that required it
+     is gone. */
+  if (name === 'settings'){ showView('settings'); window.scrollTo({ top: 0 }); return; }
+  /* v2.8 (Khalilur, 2026-11-30): the eleven feature blocks were moved
+     OUT of #view-more into top-level blocks of their own — inside More,
+     its "আরও জানুন" heading + feature grid rendered above the opened
+     feature. A feature now opens as its own view, exactly like Settings:
+     applyView switches every section off, unhides only this block (see
+     the v2.8 subview line in applyView) and hides the hero, so ONLY the
+     feature shows. Back returns DIRECTLY to Home (see goBackOne). */
+  showView('sub-' + name);
+  window.scrollTo({ top: 0 });
+}
+document.querySelector('.bottomnav').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-view]'); if (!b) return;
+  var v = b.getAttribute('data-view');
+  showView(v);
+  if (v === 'profile' && typeof renderProfile === 'function') renderProfile();
+});
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-goto]'); if (g){ showView(g.getAttribute('data-goto')); return; }
+  var s = e.target.closest('[data-sub]'); if (s){ openSub(s.getAttribute('data-sub')); }
+});
+
+/* ================= Icons & feature grid ================= */
+function svgIcon(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
+var ICONS = {
+  clock: svgIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  quran: svgIcon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/><path d="M12 6.4l.85 1.75 1.95.3-1.4 1.4.35 1.95L12 10.85l-1.75.95.35-1.95-1.4-1.4 1.95-.3z"/>'),
+  hadith: svgIcon('<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+  dua: svgIcon('<path d="M12 20.5c-4.5-1.2-7.5-4-7.5-8.2 0-1 .8-1.6 1.6-1.3 1.5.6 2.4 2 2.9 3.5V6.8c0-1 .7-1.8 1.5-1.8.4 0 .8.2 1 .5.2-.3.6-.5 1-.5.8 0 1.5.8 1.5 1.8v7.7c.5-1.5 1.4-2.9 2.9-3.5.8-.3 1.6.3 1.6 1.3 0 4.2-3 7-7.5 8.2z"/>'),
   qibla: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9z"/><circle cx="12" cy="12" r=".6"/>'),
   tasbih: svgIcon('<circle cx="12" cy="10" r="6.5" stroke-dasharray="0.1 3.05"/><path d="M12 16.5v1.8"/><path d="M10.9 21.2l1.1-2.6 1.1 2.6"/>'),
   quiz: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3A2.7 2.7 0 1 1 12 12.2v.9"/><path d="M12 16.8h.01"/>'),
@@ -691,32 +994,4 @@ function buildLocSelect(sel){
   $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
   $('prayerDate').addEventListener('change', renderPrayer);
   $('todayBtn').addEventListener('click', function(){
-    var n = nowFrame();
-    $('prayerDate').value = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
-    renderPrayer();
-  });
-  syncLocSelects();
-  renderPrayer();
-  /* v4.5: location state was restored before this init ran — push it to
-     the widgets once at start so they match the app from the outset. */
-  pushWidgetLocation();
-  /* v4.4: GPS mode was on at last use — refresh the position quietly in
-     the background; the saved coords keep showing if the refresh fails. */
-  if (locMode === 'gps' && gpsLoc) setTimeout(function(){ requestGps(true); }, 1500);
-})();
-setInterval(updateClock, 1000);
-updateClock();
-setInterval(function(){ renderPrayer(); }, 60000);
-</script>
-<script>
-/* ================= Quran ================= */
-var SURA_BN = ['আল-ফাতিহা','আল-বাকারা','আলে-ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হুদ','ইউসুফ','আর-রাদ','ইবরাহিম','আল-হিজর','আন-নাহল','আল-ইসরা','আল-কাহফ','মারইয়াম','ত্ব-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কলম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত-তাকভীর','আল-ইনফিতার','আল-মুতাফফিফিন','আল-ইনশিকাক','আল-বুরুজ','আত-তারিক','আল-আলা','আল-গাশিয়া','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আশ-শারহ','আত-তীন','আল-আলাক','আল-কদর','আল-বাইয়্যিনা','আয-যালযালা','আল-আদিয়াত','আল-কারিয়া','আত-তাকাসুর','আল-আসর','আল-হুমাযা','আল-ফীল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরুন','আন-নাসর','আল-মাসাদ','আল-ইখলাস','আল-ফালাক','আন-নাস'];
-var JUZ_NAMES = ['আলিফ লাম মীম','সায়াকুল','তিলকার রুসুল','লান তানালু','ওয়াল মুহসানাত','লা ইউহিব্বুল্লাহ','ওয়া ইযা সামিউ','ওয়া লাও আন্নানা','কালাল মালা','ওয়ালামু','ইয়া আয়্যুহা','ওয়া মা মিন দাব্বা','ওয়া মা উবাররি','রুবামা','সুবহানাল্লাযি','কালাল্লাযি','ইকতারাবা','কাদ আফলাহা','ওয়া কালাল্লাযিনা','আম্মান খালাকা','উতলু মা উহিয়া','ওয়া মান ইয়াকনুত','ওয়া মা লিয়া','ফামান আজলাম','ইলাইহি ইউরাদ্দু','হা মীম','কালা ফামা খাতবুকুম','কাদ সামিউল্লাহ','তাবারাকাল্লাযি','আম্মা ইয়াতাসাআলুন'];
-var QURAN = null, quranTab = 'surah';
-var readerState = { mode: 'surah', idx: 0 };
-var player = $('player');
-var playCtx = null;
-
-function loadQuran(cb, isRetry){
-  if (QURAN){ cb(); return; }
-  fetch('data:application/json;base64,eyJzdXJhaHMiOlt7Im4iOjEsImFyIjoi2bHZhNmS2YHZjtin2KrZkNit2Y7YqdmQIiwiZW4iOiJBbC1GYWF0aWhhIiwicmV2IjoiTWFra2kiLCJjbnQiOjcsImp1eiI6W1swLDFdXSwiYSI6W1si2KjZkNiz2ZLZhdmQINmx2YTZhNmR2Y7Zh9mQINmx2YTYsdmR2Y7YrdmS2YXZjtmw2YbZkCDZsdmE2LHZkdmO2K3ZkNmK2YXZkCIsIuCmtuCngeCmsOCngSDgppXgprDgppvgpr8g4KaG4Kay4KeN4Kay4Ka+4Ka54KawIOCmqOCmvuCmruCnhyDgpq/gpr/gpqjgpr8g4Kaq4Kaw4KauIOCmleCmsOCngeCmo+CmvuCmruCnnywg4KaF4Kak4Ka/IOCmpuCnn+CmvuCmsuCngeClpCJdLFsi2bHZhNmS2K3ZjtmF2ZLYr9mPINmE2ZDZhNmR2Y7Zh9mQINix2Y7YqNmR2ZAg2bHZhNmS2LnZjtmw2YTZjtmF2ZDZitmG2Y4iLCLgpq/gpr7gpqzgpqTgp4Dgp58g4Kaq4KeN4Kaw4Ka24KaC4Ka44Ka+IOCmhuCmsuCnjeCmsuCmvuCmuSDgpqTgpr7gpobgprLgpr7gprAg4Kav4Ka/4Kao4Ka/IOCmuOCmleCmsiDgprjgp4Pgprfgp43gpp/gpr8g4Kac4KaX4Kak4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuClpCJdLFsi2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQIiwi4Kav4Ka/4Kao4Ka/IOCmqOCmv+CmpOCmvuCmqOCnjeCmpCDgpq7gp4fgprngp4fgprDgpqzgpr7gpqgg4KaTIOCmpuCnn+CmvuCmsuCngeClpCJdLFsi2YXZjtmw2YTZkNmD2ZAg2YrZjtmI2ZLZhdmQINmx2YTYr9mR2ZDZitmG2ZAiLCLgpq/gpr/gpqjgpr8g4Kas4Ka/4Kaa4Ka+4KawIOCmpuCmv+CmqOCnh+CmsCDgpq7gpr7gprLgpr/gppXgpaQiXSxbItil2ZDZitmR2Y7Yp9mD2Y4g2YbZjti52ZLYqNmP2K/ZjyDZiNmO2KXZkNmK2ZHZjtin2YPZjiDZhtmO2LPZktiq2Y7YudmQ2YrZhtmPIiwi4KaG4Kau4Kaw4Ka+IOCmj+CmleCmruCmvuCmpOCnjeCmsCDgpqTgp4fgpr7gpq7gpr7gprDgpocg4KaH4Kas4Ka+4Kam4KakIOCmleCmsOCmvyDgpo/gpqzgpoIg4Ka24KeB4Kan4KeB4Kau4Ka+4Kak4KeN4KawIOCmpOCnh+CmvuCmruCmvuCmsOCmhyDgprjgpr7gprngpr7gpq/gp43gpq8g4Kaq4KeN4Kaw4Ka+4Kaw4KeN4Kal4Kao4Ka+IOCmleCmsOCmv+ClpCJdLFsi2bHZh9mS2K/ZkNmG2Y7YpyDZsdmE2LXZkdmQ2LHZjtmw2LfZjiDZsdmE2ZLZhdmP2LPZktiq2Y7ZgtmQ2YrZhdmOIiwi4KaG4Kau4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmuOCmsOCmsiDgpqrgpqUg4Kam4KeH4KaW4Ka+4KaTLCJdLFsi2LXZkNix2Y7ZsNi32Y4g2bHZhNmR2Y7YsNmQ2YrZhtmOINij2Y7ZhtmS2LnZjtmF2ZLYqtmOINi52Y7ZhNmO2YrZktmH2ZDZhdmSINi62Y7ZitmS2LHZkCDZsdmE2ZLZhdmO2LrZkti22Y/ZiNio2ZAg2LnZjtmE2Y7ZitmS2YfZkNmF2ZIg2YjZjtmE2Y7YpyDZsdmE2LbZkdmO2KfZk9mE2ZHZkNmK2YbZjiIsIuCmuOCnhyDgprjgpq7gprjgp43gpqQg4Kay4KeH4Ka+4KaV4KeH4KawIOCmquCmpSwg4Kav4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmpOCngeCmruCmvyDgpqjgp4fgp5/gpr7gpq7gpqQg4Kam4Ka+4KaoIOCmleCmsOCnh+Cmm+ClpCDgpqTgpr7gpqbgp4fgprAg4Kaq4KalIOCmqOCnnywg4Kav4Ka+4Kam4KeH4KawIOCmquCnjeCmsOCmpOCmvyDgpqTgp4fgpr7gpq7gpr7gprAg4KaX4Kac4KasIOCmqOCmvuCmr+Cmv+CmsiDgprngp5/gp4fgppvgp4cg4KaP4Kas4KaCIOCmr+CmvuCmsOCmviDgpqrgpqXgpq3gp43gprDgprfgp43gpp8g4Ka54Kef4KeH4Kab4KeH4KWkIl1dfSx7Im4iOjIsImFyIjoi2KfZhNio2Y7ZgtmO2LHZjtip2ZAiLCJlbiI6IkFsLUJhcWFyYSIsInJldiI6Ik1hZGFuaSIsImNudCI6Mjg2LCJqdXoiOltbMCwxXSxbMTQxLDJdLFsyNTIsM11dLCJhIjpbWyLYqNmQ2LPZktmF2ZAg2bHZhNmE2ZHZjtmH2ZAg2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQINin2YTZk9mF2ZMiLCLgpobgprLgpr/gpqsg4Kay4Ka+4KauIOCmruCngOCmruClpCJdLFsi2LDZjtmw2YTZkNmD2Y4g2bHZhNmS2YPZkNiq2Y7ZsNio2Y8g2YTZjtinINix2Y7ZitmS2KjZjiDbmyDZgdmQ2YrZh9mQINubINmH2Y/Yr9mL263ZiSDZhNmR2ZDZhNmS2YXZj9iq2ZHZjtmC2ZDZitmG2Y4iLCLgpo8g4Ka44KeH4KaHIOCmleCmv+CmpOCmvuCmrCDgpq/gpr7gpqTgp4cg4KaV4KeH4Ka+4Kao4KaHIOCmuOCmqOCnjeCmpuCnh+CmuSDgpqjgp4fgpofgpaQg4Kaq4KalIOCmquCnjeCmsOCmpuCmsOCnjeCmtuCmqOCmleCmvuCmsOCngCDgpqrgprDgprngp4fgpq/gppfgpr7gprDgpqbgp4fgprAg4Kac4Kao4KeN4KavLCJdLFsi2bHZhNmR2Y7YsNmQ2YrZhtmOINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4g2KjZkNmx2YTZkti62Y7ZitmS2KjZkCDZiNmO2YrZj9mC2ZDZitmF2Y/ZiNmG2Y4g2bHZhNi12ZHZjtmE2Y7ZiNmw2KnZjiDZiNmO2YXZkNmF2ZHZjtinINix2Y7YstmO2YLZktmG2Y7ZsNmH2Y/ZhdmSINmK2Y/ZhtmB2ZDZgtmP2YjZhtmOIiwi4Kav4Ka+4Kaw4Ka+IOCmheCmpuCnh+CmluCmviDgpqzgpr/gprfgp5/gp4fgprAg4KaJ4Kaq4KawIOCmrOCmv+CmtuCnjeCmrOCmvuCmuCDgprjgp43gpqXgpr7gpqrgpqgg4KaV4Kaw4KeHIOCmj+CmrOCmgiDgpqjgpr7gpq7gpr7gpq8g4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+IOCmleCmsOCnh+ClpCDgpobgprAg4KaG4Kau4Ka/IOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpq/gp4cg4Kaw4KeB4Kav4KeAIOCmpuCmvuCmqCDgppXgprDgp4fgppvgpr8g4Kak4Ka+IOCmpeCnh+CmleCnhyDgpqzgp43gpq/gp58g4KaV4Kaw4KeHIl0sWyLZiNmO2bHZhNmR2Y7YsNmQ2YrZhtmOINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4g2KjZkNmF2Y7Yp9mTINij2Y/Zhtiy2ZDZhNmOINil2ZDZhNmO2YrZktmD2Y4g2YjZjtmF2Y7Yp9mTINij2Y/Zhtiy2ZDZhNmOINmF2ZDZhiDZgtmO2KjZktmE2ZDZg9mOINmI2Y7YqNmQ2bHZhNmS2KHZjtin2K7ZkNix2Y7YqdmQINmH2Y/ZhdmSINmK2Y/ZiNmC2ZDZhtmP2YjZhtmOIiwi4KaP4Kas4KaCIOCmr+CmvuCmsOCmviDgpqzgpr/gprbgp43gpqzgpr7gprgg4Ka44KeN4Kal4Ka+4Kaq4KaoIOCmleCmsOCnh+Cmm+CnhyDgprjgp4fgprjgpqwg4Kas4Ka/4Ka34Kef4KeH4KawIOCmieCmquCmsCDgpq/gpr4g4KaV4Ka/4Kab4KeBIOCmpOCnh+CmvuCmruCmvuCmsCDgpqrgp43gprDgpqTgpr8g4KaF4Kas4Kak4KeA4Kaw4KeN4KajIOCmueCnn+Cnh+Cmm+CnhyDgpo/gpqzgpoIg4Ka44KeH4Ka44KasIOCmrOCmv+Cmt+Cnn+Cnh+CmsCDgpongpqrgprAg4Kav4Ka+IOCmpOCnh+CmvuCmruCmvuCmsCDgpqrgp4LgprDgp43gpqzgpqzgprDgp43gpqTgp4Dgpqbgp4fgprAg4Kaq4KeN4Kaw4Kak4Ka/IOCmheCmrOCmpOCngOCmsOCnjeCmoyDgprngp5/gp4fgppvgp4fgpaQg4KaG4KawIOCmhuCmluCnh+CmsOCmvuCmpOCmleCnhyDgpq/gpr7gprDgpr4g4Kao4Ka/4Ka24KeN4Kaa4Ka/4KakIOCmrOCmsuCnhyDgpqzgpr/gprbgp43gpqzgpr7gprgg4KaV4Kaw4KeH4KWkIl0sWyLYo9mP2Yjbn9mE2Y7ZsNmT2KbZkNmD2Y4g2LnZjtmE2Y7ZidmwINmH2Y/Yr9mL263ZiSDZhdmR2ZDZhiDYsdmR2Y7YqNmR2ZDZh9mQ2YXZkiDbliDZiNmO2KPZj9mI25/ZhNmO2bDZk9im2ZDZg9mOINmH2Y/ZhdmPINmx2YTZktmF2Y/ZgdmS2YTZkNit2Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr7gpocg4Kao4Ka/4Kac4KeH4Kam4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuCmsCDgpqrgppXgp43gprcg4Kal4KeH4KaV4KeHIOCmuOCngeCmquCmpSDgpqrgp43gprDgpr7gpqrgp43gpqQsIOCmhuCmsCDgpqTgpr7gprDgpr7gpocg4Kav4Kal4Ka+4Kaw4KeN4KalIOCmuOCmq+CmsuCmleCmvuCmruClpCJdLFsi2KXZkNmG2ZHZjiDZsdmE2ZHZjtiw2ZDZitmG2Y4g2YPZjtmB2Y7YsdmP2YjYp9ufINiz2Y7ZiNmO2KfZk9ih2Ywg2LnZjtmE2Y7ZitmS2YfZkNmF2ZIg2KHZjtij2Y7Zhtiw2Y7YsdmS2KrZjtmH2Y/ZhdmSINij2Y7ZhdmSINmE2Y7ZhdmSINiq2Y/Zhtiw2ZDYsdmS2YfZj9mF2ZIg2YTZjtinINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4iLCLgpqjgpr/gprbgp43gpprgpr/gpqTgpocg4Kav4Ka+4Kaw4Ka+IOCmleCmvuCmq+Cnh+CmsCDgprngp5/gp4fgppvgp4cg4Kak4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmhuCmquCmqOCmvyDgpq3gp58g4Kaq4KeN4Kaw4Kam4Kaw4KeN4Ka24KaoIOCmleCmsOCngeCmqCDgpobgprAg4Kao4Ka+4KaHIOCmleCmsOCngeCmqCDgpqTgpr7gpqTgp4cg4KaV4Ka/4Kab4KeB4KaHIOCmhuCmuOCnhyDgpq/gpr7gp58g4Kao4Ka+LCDgpqTgpr7gprDgpr4g4KaI4Kau4Ka+4KaoIOCmhuCmqOCmrOCnhyDgpqjgpr7gpaQiXSxbItiu2Y7YqtmO2YXZjiDZsdmE2YTZkdmO2YfZjyDYudmO2YTZjtmJ2bAg2YLZj9mE2Y/ZiNio2ZDZh9mQ2YXZkiDZiNmO2LnZjtmE2Y7ZidmwINiz2Y7ZhdmS2LnZkNmH2ZDZhdmSINuWINmI2Y7YudmO2YTZjtmJ2bDZkyDYo9mO2KjZkti12Y7ZsNix2ZDZh9mQ2YXZkiDYutmQ2LTZjtmw2YjZjtip2YzbrSDbliDZiNmO2YTZjtmH2Y/ZhdmSINi52Y7YsNmO2KfYqNmMINi52Y7YuNmQ2YrZhdmM260iLCLgpobgprLgp43gprLgpr7gprkg4Kak4Ka+4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmleCmsOCmoyDgpo/gpqzgpoIg4Kak4Ka+4Kam4KeH4KawIOCmleCmvuCmqOCmuOCmruCnguCmuSDgpqzgpqjgp43gpqcg4KaV4Kaw4KeHIOCmpuCmv+Cnn+Cnh+Cmm+Cnh+CmqCwg4KaG4KawIOCmpOCmvuCmpuCnh+CmsCDgpprgp4fgpr7gppbgprjgpq7gp4Lgprkg4Kaq4Kaw4KeN4Kam4Ka+4KefIOCmouCnh+CmleCnhyDgpqbgpr/gp5/gp4fgppvgp4fgpqjgpaQg4KaG4KawIOCmpOCmvuCmpuCnh+CmsCDgppzgpqjgp43gpq8g4Kaw4Kef4KeH4Kab4KeHIOCmleCmoOCnh+CmvuCmsCDgprbgpr7gprjgp43gpqTgpr/gpaQiXSxbItmI2Y7ZhdmQ2YbZjiDZsdmE2YbZkdmO2KfYs9mQINmF2Y7ZhiDZitmO2YLZj9mI2YTZjyDYodmO2KfZhdmO2YbZkdmO2Kcg2KjZkNmx2YTZhNmR2Y7Zh9mQINmI2Y7YqNmQ2bHZhNmS2YrZjtmI2ZLZhdmQINmx2YTZktih2Y7Yp9iu2ZDYsdmQINmI2Y7ZhdmO2Kcg2YfZj9mFINio2ZDZhdmP2KTZktmF2ZDZhtmQ2YrZhtmOIiwi4KaG4KawIOCmruCmvuCmqOCngeCmt+Cnh+CmsCDgpq7gpqfgp43gpq/gp4cg4KaV4Ka/4Kab4KeBIOCmsuCnh+CmvuCmlSDgpo/gpq7gpqgg4Kaw4Kef4KeH4Kab4KeHIOCmr+CmvuCmsOCmviDgpqzgprLgp4csIOCmhuCmruCmsOCmviDgpobgprLgp43gprLgpr7gprkg4KaTIOCmquCmsOCmleCmvuCmsuCnh+CmsCDgpqrgp43gprDgpqTgpr8g4KaI4Kau4Ka+4KaoIOCmj+CmqOCnh+Cmm+CmvyDgpoXgpqXgppog4KaG4Kam4KeH4KeXIOCmpOCmvuCmsOCmviDgpojgpq7gpr7gpqjgpqbgpr7gprAg4Kao4Kef4KWkIl0sWyLZitmP2K7Zjtmw2K/ZkNi52Y/ZiNmG2Y4g2bHZhNmE2ZHZjtmH2Y4g2YjZjtmx2YTZkdmO2LDZkNmK2YbZjiDYodmO2KfZhdmO2YbZj9mI2KfbnyDZiNmO2YXZjtinINmK2Y7YrtmS2K/Zjti52Y/ZiNmG2Y4g2KXZkNmE2ZHZjtin2ZMg2KPZjtmG2YHZj9iz2Y7Zh9mP2YXZkiDZiNmO2YXZjtinINmK2Y7YtNmS2LnZj9ix2Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr4g4KaG4Kay4KeN4Kay4Ka+4Ka5IOCmj+CmrOCmgiDgpojgpq7gpr7gpqjgpqbgpr7gprDgppfgpqPgppXgp4cg4Kan4KeH4Ka+4KaB4KaV4Ka+IOCmpuCnh+Cnn+ClpCDgpoXgpqXgppog4KaP4Kak4KeHIOCmpOCmvuCmsOCmviDgpqjgpr/gppzgp4fgpqbgp4fgprDgppXgp4cg4Kab4Ka+4Kec4Ka+IOCmheCmqOCnjeCmryDgppXgpr7gpongppXgp4cg4Kan4KeH4Ka+4KaB4KaV4Ka+IOCmpuCnh+CnnyDgpqjgpr4g4KaF4Kal4KaaIOCmpOCmvuCmsOCmviDgpqTgpr4g4KaF4Kao4KeB4Kat4KasIOCmleCmsOCmpOCnhyDgpqrgpr7gprDgp4cg4Kao4Ka+4KWkIl0sWyLZgdmQ2Ykg2YLZj9mE2Y/ZiNio2ZDZh9mQ2YUg2YXZkdmO2LHZjti22YzbrSDZgdmO2LLZjtin2K/ZjtmH2Y/ZhdmPINmx2YTZhNmR2Y7Zh9mPINmF2Y7YsdmO2LbZi9ut2Kcg25Yg2YjZjtmE2Y7Zh9mP2YXZkiDYudmO2LDZjtin2KjZjCDYo9mO2YTZkNmK2YXZjNuiINio2ZDZhdmO2Kcg2YPZjtin2YbZj9mI2KfbnyDZitmO2YPZktiw2ZDYqNmP2YjZhtmOIiwi4Kak4Ka+4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmg+CmleCmsOCmoyDgpqzgp43gpq/gpqfgpr/gppfgp43gprDgprjgp43gpqQg4KaG4KawIOCmhuCmsuCnjeCmsuCmvuCmuSDgpqTgpr7gpqbgp4fgprAg4Kas4KeN4Kav4Kan4Ka/IOCmhuCmsOCnh+CmviDgpqzgpr7gp5zgpr/gp5/gp4cg4Kam4Ka/4Kef4KeH4Kab4KeH4Kao4KWkIOCmrOCmuOCnjeCmpOCngeCmpOCmgyDgpqTgpr7gpqbgp4fgprAg4Kac4Kao4KeN4KavIOCmqOCmv+CmsOCnjeCmp+CmvuCmsOCmv+CmpCDgprDgp5/gp4fgppvgp4cg4Kat4Kef4Ka+4Kas4Ka5IOCmhuCmr+CmvuCmrCwg4Kak4Ka+4Kam4KeH4KawIOCmruCmv+CmpeCnjeCmr+CmvuCmmuCmvuCmsOCnh+CmsCDgpqbgprDgp4HgpqjgpaQiXSxbItmI2Y7YpdmQ2LDZjtinINmC2ZDZitmE2Y4g2YTZjtmH2Y/ZhdmSINmE2Y7YpyDYqtmP2YHZktiz2ZDYr9mP2YjYp9ufINmB2ZDZiSDZsdmE2ZLYo9mO2LHZkti22ZAg2YLZjtin2YTZj9mI2ZPYp9ufINil2ZDZhtmR2Y7ZhdmO2Kcg2YbZjtit2ZLZhtmPINmF2Y/YtdmS2YTZkNit2Y/ZiNmG2Y4iLCLgpobgprAg4Kav4KaW4KaoIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqzgprLgpr4g4Ka54KefIOCmr+Cnhywg4Kam4KeB4Kao4Ka/4Kef4Ka+4KawIOCmrOCngeCmleCnhyDgpqbgpr7gppngp43gppfgpr4t4Ka54Ka+4KaZ4KeN4KaX4Ka+4Kau4Ka+IOCmuOCng+Cmt+CnjeCmn+CmvyDgppXgprDgp4fgpr4g4Kao4Ka+LCDgpqTgppbgpqgg4Kak4Ka+4Kaw4Ka+IOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmpOCnh+CmviDgpq7gp4Dgpq7gpr7gpoLgprjgpr7gprAg4Kaq4KalIOCmheCmrOCmsuCmruCnjeCmrOCmqCDgppXgprDgp4fgppvgpr/gpaQiXSxbItij2Y7ZhNmO2KfZkyDYpdmQ2YbZkdmO2YfZj9mF2ZIg2YfZj9mF2Y8g2bHZhNmS2YXZj9mB2ZLYs9mQ2K/Zj9mI2YbZjiDZiNmO2YTZjtmw2YPZkNmGINmE2ZHZjtinINmK2Y7YtNmS2LnZj9ix2Y/ZiNmG2Y4iLCLgpq7gpqjgp4cg4Kaw4KeH4KaW4KeH4Ka+LCDgpqTgpr7gprDgpr7gpocg4Ka54Ka+4KaZ4KeN4KaX4Ka+4Kau4Ka+IOCmuOCng+Cmt+CnjeCmn+Cmv+CmleCmvuCmsOCngCwg4KaV4Ka/4Kao4KeN4Kak4KeBIOCmpOCmvuCmsOCmviDgpqTgpr4g4KaJ4Kaq4Kay4Kas4KeN4Kan4Ka/IOCmleCmsOCnhyDgpqjgpr7gpaQiXSxbItmI2Y7YpdmQ2LDZjtinINmC2ZDZitmE2Y4g2YTZjtmH2Y/ZhdmSINih2Y7Yp9mF2ZDZhtmP2YjYp9ufINmD2Y7ZhdmO2KfZkyDYodmO2KfZhdmO2YbZjiDZsdmE2YbZkdmO2KfYs9mPINmC2Y7Yp9mE2Y/ZiNmT2KfbnyDYo9mO2YbZj9ik2ZLZhdmQ2YbZjyDZg9mO2YXZjtin2ZMg2KHZjtin2YXZjtmG2Y4g2bHZhNiz2ZHZj9mB2Y7Zh9mO2KfZk9ih2Y8g25cg2KPZjtmE2Y7Yp9mTINil2ZDZhtmR2Y7Zh9mP2YXZkiDZh9mP2YXZjyDZsdmE2LPZkdmP2YHZjtmH2Y7Yp9mT2KHZjyDZiNmO2YTZjtmw2YPZkNmGINmE2ZHZjtinINmK2Y7YudmS2YTZjtmF2Y/ZiNmG2Y4iLCLgpobgprAg4Kav4KaW4KaoIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqzgprLgpr4g4Ka54KefLCDgpoXgpqjgp43gpq/gpr7gpqjgp43gpq/gprDgpr4g4Kav4KeH4Kat4Ka+4Kas4KeHIOCmiOCmruCmvuCmqCDgpo/gpqjgp4fgppvgp4cg4Kak4KeH4Ka+4Kau4Kaw4Ka+4KaTIOCmuOCnh+CmreCmvuCmrOCnhyDgpojgpq7gpr7gpqgg4KaG4KaoLCDgpqTgppbgpqgg4Kak4Ka+4Kaw4Ka+IOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+4KaTIOCmleCmvyDgpojgpq7gpr7gpqgg4KaG4Kao4KasIOCmrOCnh+CmvuCmleCmvuCmpuCnh+CmsOCmhyDgpq7gpqQhIOCmruCmqOCnhyDgprDgp4fgppbgp4fgpr4sIOCmquCnjeCmsOCmleCng+CmpOCmquCmleCnjeCmt+CnhyDgpqTgpr7gprDgpr7gpocg4Kas4KeH4Ka+4KaV4Ka+LCDgppXgpr/gpqjgp43gpqTgp4Eg4Kak4Ka+4Kaw4Ka+IOCmpOCmviDgpqzgp4fgpr7gpp3gp4cg4Kao4Ka+4KWkIl0sWyLZiNmO2KXZkNiw2Y7YpyDZhNmO2YLZj9mI2KfbnyDZsdmE2ZHZjtiw2ZDZitmG2Y4g2KHZjtin2YXZjtmG2Y/ZiNin258g2YLZjtin2YTZj9mI2ZPYp9ufINih2Y7Yp9mF2Y7ZhtmR2Y7YpyDZiNmO2KXZkNiw2Y7YpyDYrtmO2YTZjtmI2ZLYp9ufINil2ZDZhNmO2YnZsCDYtNmO2YrZjtmw2LfZkNmK2YbZkNmH2ZDZhdmSINmC2Y7Yp9mE2Y/ZiNmT2KfbnyDYpdmQ2YbZkdmO2Kcg2YXZjti52Y7Zg9mP2YXZkiDYpdmQ2YbZkdmO2YXZjtinINmG2Y7YrdmS2YbZjyDZhdmP2LPZktiq2Y7Zh9mS2LLZkNih2Y/ZiNmG2Y4iLCLgpobgprAg4Kak4Ka+4Kaw4Ka+IOCmr+CmluCmqCDgpojgpq7gpr7gpqjgpqbgpr7gprDgpqbgp4fgprAg4Ka44Ka+4Kal4KeHIOCmruCmv+CmtuCnhywg4Kak4KaW4KaoIOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmiOCmruCmvuCmqCDgpo/gpqjgp4fgppvgpr/gpaQg4KaG4Kas4Ka+4KawIOCmr+CmluCmqCDgpqTgpr7gpqbgp4fgprAg4Ka24Kef4Kak4Ka+4Kao4Kam4KeH4KawIOCmuOCmvuCmpeCnhyDgpo/gppXgpr7gpqjgp43gpqTgp4cg4Ka44Ka+4KaV4KeN4Ka34Ka+4KeOIOCmleCmsOCnhywg4Kak4KaW4KaoIOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmpOCnh+CmvuCmruCmvuCmpuCnh+CmsCDgprjgpr7gpqXgp4cg4Kaw4Kef4KeH4Kab4Ka/4KWkIOCmhuCmruCmsOCmviDgpqTgp4fgpr4gKOCmruCngeCmuOCmsuCmruCmvuCmqOCmpuCnh+CmsCDgprjgpr7gpqXgp4cpIOCmieCmquCmueCmvuCmuCDgppXgprDgpr8g4Kau4Ka+4Kak4KeN4Kaw4Ka+4KWkIl0sWyLZsdmE2YTZkdmO2YfZjyDZitmO2LPZktiq2Y7Zh9mS2LLZkNim2Y8g2KjZkNmH2ZDZhdmSINmI2Y7ZitmO2YXZj9iv2ZHZj9mH2Y/ZhdmSINmB2ZDZiSDYt9mP2LrZktmK2Y7ZsNmG2ZDZh9mQ2YXZkiDZitmO2LnZktmF2Y7Zh9mP2YjZhtmOIiwi4Kas4Kaw4KaCIOCmhuCmsuCnjeCmsuCmv
+    var n = nowFra

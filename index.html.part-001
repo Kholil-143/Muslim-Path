@@ -497,6 +497,18 @@
   :root[data-theme="green"] .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#231a04; border-color:var(--gold); }
   :root[data-theme="green"] .toast{ background:#04392a; color:#ffffff; box-shadow:0 10px 30px rgba(2,26,17,.5); }
   :root[data-theme="green"] #alarmBanner{ background:#064e3b !important; box-shadow:0 14px 44px rgba(2,26,17,.55) !important; }
+  /* ==== v4.6 (Khalilur): চলমান card LIVE CLOCK — noticeably BIGGER
+     so it catches the eye (18px → 26px), and ALL digits the SAME
+     size: hour, minute AND second equal (the seconds span goes to
+     1em, overriding the v4.5 .82em and the older .68em). Only the
+     clock changes — the period word keeps its smaller size, nothing
+     else in the card grows, and the card keeps its compact padding.
+     This block is the LAST word in the stylesheet so it wins over
+     every earlier .wq-clock rule; the single #clock element is
+     rendered by fmtClock() and styled by .wq-clock wherever the
+     চলমান card shows. ==== */
+  .wq-clock{ font-size:26px; }
+  .wq-clock .wq-sec{ font-size:1em; font-weight:700; opacity:1; }
 </style>
 </head>
 <body>
@@ -677,16 +689,4 @@
   </section>
 
   <!-- ================= PERMANENT CALENDAR (v4.1) ================= -->
-  <section class="view" id="view-calendar">
-    <h2 class="sec">স্থায়ী ক্যালেন্ডার</h2>
-    <p class="sub" id="calLocNote"></p>
-    <div class="cal-head">
-      <button type="button" class="cal-arrow" id="calPrev" aria-label="আগের মাস">‹</button>
-      <button type="button" class="cal-arrow" id="calYearPrev" aria-label="আগের বছর">«</button>
-      <span class="cal-title" id="calTitle">—</span>
-      <button type="button" class="cal-arrow" id="calYearNext" aria-label="পরের বছর">»</button>
-      <button type="button" class="cal-arrow" id="calNext" aria-label="পরের মাস">›</button>
-    </div>
-    <div class="card" style="padding:6px 0; overflow-x:auto">
-      <div id="calBody"></div>
-    </di
+  <section class="view" id="view-calenda
