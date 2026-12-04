@@ -1,4 +1,204 @@
-ন্য সম্পদ (৳)<input type="number" min="0" id="zBiz" placeholder="০" /></label>
+0SoqmVPjQZMFw4bEkfYezl20lPs+903e+sWPs+ngHmZNq8erCmwk9vbFMAYHOWPhYr793n/i7PlL+PHjf+Snj9zHob42fF43Xq8foahIwsIwDUzdQhUCza2Bz0vY5SDmdqE4VGYHNBa5ZQYGw+zY1kXfpiMsMMLcsaSCRU1uunvDbD0QpmvQRJIljHgYWZY489I38daP/D8WrTwfzeHAssxkdDnPq1rzoZh9ft0TQD5xl+3ul4ki3ZZtWyipe/Mty2T9M0/wyE+/y861L2JZJprbhyrLtFQprFhQg1uDF/YN80inYL/mJrC4gfNWTcdX7Wdb0ORw2CRh2TgsE380jjwcxorq2BYoqoyQZYQEGjaReIzIcJiZrXP53w99mjcsW8UX7/4h/3v/3eBycdWZ02kfjrF9bzvnLl7GvZ/7Jjd96eNs2r+bZfNaqPc6eGp7OyQSfOKW2/nyuz/CXze/wj//5Bsc7jiMv8KLx+XGsFOvVrVthLBQVRXZrWFWeAl63JiyilOG6R6ZpT6NaDDOi+sOEX2tnTMUnRtbnZzZ5GI4arDtUJjuYYFlGuixEIrmZNF5F3Hjhz7JisuuSGV5Ciwr+X6A5AUC49f5i9nPfPVOeQIoqPMSE0Bm/5lvZwRY/cC9PP7LH7Hn1ZdB2GjeADI2TVUq5yyswevSeGrfMA8ejNLu9lGzYgbnrZyO5PdwIKize0jHkkBWJHx6AsdQBGsoAoYFMlhS8rVEiiwRj0WIROK845Jr+daH/h9rdm7hI9/9KkPxKL7KSob7+zh3/lLu+8K3eOuXPs6mA7uorqsnNDSIX3Pxk098kfMXLeNTd/0v9z73MF6vG4/bi2nZ2MJGsUXydgaXA7naQyLgI+zQsG1QJZjn15gX0DAHw6x55QhDW9uYZ8a5YaaTi1o9DCcsNu0dpmMwqT7GI8NomoMzLriUN737g1x07c3JdQRs00y90zh7glo57oEt5CydUgSQidGLUwopUGiZbLDTb3CRFRLxGC8+8geevucX7FizGlmR0TwBZCForXOysNWF06Gx+WiUB/ZFORCopGn5dJYsaUCr8XJo0GBH0ACHgqQpeOIGjlAEeSCEHU1gaemX8MmoqsJgbzfTqqdx35f+F4/TxbX/+mHagkMgS5wzcx73fuHb3PzlT7CpbR9YMLOmnoe+/F2C0Sjv/q9/oa2/naraeizTxLRtZFsg2zaKz41VHUAPeIg4FEjYIARLAioz/BpGX4itWzvp2naUuZFhbp7rYsU0D6GIybaDIToGky/ySESHEAKWXvRGrnnPhzn/zW9FluURu0ou8EUf4z2M2dTgQmzEUqZClDUOkOvgFmoIl84tJrDMYzZCODjExmf+wiN3fY/d619GVR1IDheKDLMb3SxuceNwOVl7MMLauMwmh5famTUsPmsagYCb7QMJdkcsUJIuU49l4RwKofQNo8d0ROpKdNXhxIpHsXTBrz79dVbMW8Sln/0AbW2HOH/pSn73b9/glq9+gg07NjGjdQ4vfONnrNv5Gu/+n39Bcylobj+2qSNsgTBtHC4Vsy6AXl1JVFFBt0BYLAyoLPIrDA/F2LmxnZ79vZyZiHB5ncyqaS4i4QQ7jsZo601g2zKmHkFYJksuupw3v++jLL/4jXh8fmwr6TmSVWXMdIbC174w5IodvC4kQLEGbbGeoPFKgNG+ZpHyGqU9RrFImHV/eZiH7vw2B7dvTT6Io7lxqBIz6zQWz6ygrt7P5o4IP1k/yGG/n6olTZx91nQqqjxsHEhwJGRgSjI4VDymibtvELN7GEsIJFVB1jRkUyc4MMQfvvwj5ra0suy917HqjOX86Svf5y3/+iG2Ht7P9rse5rWDe3j7V/+JQHUlQnUgTAMrYaDKElpTFZG6SmKKDLqNJmBGQOPsahc9XYNsevUIw7u7mZUI8f4zqziz0cHgYJzXDoY51G9gmjboEQQS884+l+s/9AlWXn4VTrcHBBiGjqKqRR2sQoNeE8HrggAykS3AkbXjCeh5hRpho8dyjEiTl8umRXwiHmP1H3/Hn+/+Cfu3bkCSJDRPAKcKLZUKy+ZUoqnw/P4wzyUcHHT68Myr57xlzVgulT0hk4NhCxsFyaURiEaQ23qJRxKomgySioxJOBxn7Xd+ywtbN/DzR+/lme/9jos+8jY+/c4Ps3T2Is7/1G34fW6E5EDCxogbuH0O7JZahr1ehJH09MwKqMzzSEgxg5c3HCWxt4v5xLnEoXPx/EpiCZPN+wbpHBQYtiARCSJLEnPPWsnVt3+Ey276O5TU3PO9/K5QTCYBlLqvsnqBMv+eCHJJlwkvhki+WyB9AGKRMH/9/d08+dtfcGDLelRNQ/P6UYXFjCYXS6b7qa/zs6UnwS/X97HD66d+cQtnL29CrQ2wb0Bn55ABqopbtnEd7SbWE0RzKAhFIxELMauulUe+/AN++9wTXL5kBS/u2sotF17BNV/8BzoHunG4vNi2gWXYeBv9RJtriRoSGAYLq5zMr3Kj9wR5ZeMRBnYeZUk8xO1nVbG0wUVvf5SdbVEOdiWwkNEjQYRlMP+cC7ni1ju47OZ34nC6Ut4ye4QIjl+SKQIoGsXkfuSyFUaXydZmsd6HbO2N/jddzrasEf/2YG83ax77E0/85icc3LwZp8eFpLnQFJhR7+LMGX58bpkNbSGeizpZp3ppntfE4qUtyE6VXQNx9kZtZFUm0N1HomMA2aEiqU7CQ3187Mbb+d/3f4L9nW3Ma5nBh370dX762O8IVNRi2wa2KXC1VDBUX4Nt2Czyq8ytdBDtD7N3axe97QNcJEU5X42yvMVDNG6x9XCYo/0Gpi1h6THisThzVqzizbd/hAuuuRFfZdUJ8ywU43VAlArlJIJJkQDpz2BiBFBKZB2jncztV9SkjTDU38OLj/yBx+/6Pp37dyM7XMiqE02ymVHvZMmMALUNHo4aKj/e0M8rppvGZdM466xmvC4na/vidOk2ytE+pN4QDpdK3AJs+Mt//JjLFizi8a2beMtXPopDldFksCyBVF+BXl9NiwPOqlCJ6Tabt3TSvf4gFzji3HF2DTPdEj29YbbtD9I2YGBaYBkJbDPB9MXLePP7PsY5V11HRXUtAKZhoCjKhN7vNR7/fylQTk/QpBFA+vOsgyjQt1zKDcjXlp3KM0qrCMHBfp763c/5y69/Suf+vTg8HoSs4lJgZr2LJbP9eBywri3GQ90SB1wBAktbOGdxLcLnZnvIpGN7G0ZQp8Kt0iIHee+qs3nnG6/jF089yG83baFd9xGKmbjrvDQubmWpC4zhKOte6yKyu5OFZoybGiWWNqgMxyx2t8Vo79OJmYClYyeiTFt8Jtfc8Y9ceuNteHw+AEzLTL7Ee9TBL1RqZ2NkUwQwCoUuSjEBsrHqT3QBCiGmtOcofXiG+nv46x9+x59/+l0GuntQHA6wBQoms1p8LJ9fjVeG9R0xHmrX2ax5aV4xg5XLmwmGokT3HuZcv048YrOlI8aRYIzZVV6WtrhQPDKvDrvxz5+J163xyqtt9G4/yjI7zPXNCiubvEQtwZYDQ+xvD2MKFVmRsYwE9S3TeOs/foaLb3g7bk/y4Nu2nfRq5VnLU+FwF4JyEsApeS1Kro3IlBTFxBdytVVQGSEQloWkKDgdTuY1VdA/J0BXIEb7gMVQ2AA09rVHae+NMXtagEUtHpY1OHj5SJTH1+7g4W0d3HDtfFZO8/HbDf10Rh3g8EGlSlfCYM1unWlendvOCbDbNHn415tYGgvygRaFVS1eYgmbV/YFOdgZIaYLZFVDEoJKv0ZzQKOp0U2NQ2AbySfS0g/Hj8VIss29GEk8VrmxMDoQWkg7r3sj+LjOC3S7FZNnNFb9wpB8K4skSSBJWJbFzifvY8P9P2To8BYaWxupaqhi//ZODrSF6IlDwpaQkDB1E4dDYnazj/kNLtS4zq86bJ6rb+GyN8xBxA1kO5lUJiGjyDICGxMF4XXx/OqDXNp5mPe2gOnU2N0Z52BnjJhuoTg0JARuRVDrtJnV4mfO0iYGu4c4erCTmtnLOee2T7DoypuR02skROqZ6sKYQyF2WLk9M/lc6a9bAkiXO67zPJHiXGWzbcxYsYdiFi0zx90yLY5seZFXfvMNenetw1Y0GlprUAT0tvUjo2AqKnEBXX0ReoYMEqZAFmDaFk6HwuxqB3UBjV+GnOzVvDjqfRhODYemoSgSti0wDAtFN0n0RlgQD/Mub5SeYYNDQzqmkcw/QgK3CnUBjcZ6Lw5JIBs6QobmWXXELUFXWz8OS9Cw+HxWvetTtCw9F0VRUnOi4AurxuLIUwQwCuOVABNFodHnzHI5N9W2kzdPaw4AOnZuZMN932f/Sw8Tj+so3kqaWqvRJINIME5lXQXBoMHQQIgKv0YinMAQKke6wnQHDUw7+ZCgLSWfBGsJqPTKKl2oBIVExBIYgGrbeGSZCk0wTbao1A06giZBXYxcA6rJ0Fyh0lLvQbEN3AEXwyETb6Ubt0slGopQXe0hbqn0dgyjB4dxOJ3Mvfh6Vt72TzTOWwKAZejIiprXE1SMK3r0+k4U5ZXqOdo52UZwNp98sapRNo6RTbfMtaGZmaNd+7az7ZFfsP/Z++nr7yPQ0sK0adWIaAhfwMNrO/tRZJPGxiqGusP4a53YNiRiJnYkyvCwgel2E4kkONIdxUTGsgEhqHPLtFZqaApkTk+RBKYtc3hIpyeaMl5lgSJs5k4L4PE6kIIh/FUuJLcbr0vC6dDoODpEVb2X7q5hUFysWNrA4EAIvH66jgwQ7uymtqGBWZfdwtLr7qB+1nwAbMtAUrSs2T757IKyBSRH9ZPZbj7PYSlQMgJAKjx9Kt9Ex5p0Idy+MKMqeUdP2sMT6u9m/f0/Zt9ff4sV7WFY9+DyunG4ZGrqAxw50MeR7gT1NW6WLKrCiJsYMZ1g1MSwoXV2BcGjg+zePUTzzGr8mHT2RemN2AxETAxbQrdI5gilxiULUtcgCoRIPufslEFToNqjUOOWaG7wMSwp9B/uY/6iWpx1lRzZ1YPPKeP3OVDdKmCyZW+EaAwaKxVmz6+n5+ggRkLCNuJ4lSi46pl/ze2c87YP4wlUJVfAtlLSoPCAYyklQC5mV4hkf117gUbr85kTzTfpQmg1W1sncDPbRlIUZFkiFg7y2qN3s/uJXxHu2Ye3rp5OpZWDO48yu1kllrA5cjREwrQJVLiYVqthxBJ094QRKCiahqpauFwKYUkmlrCwBBiGjd+pUOd3crg/waFBE5cjed2JSI0j/VIMSZJSNyoIbBumVSq0VqrEEiYJ3cJyqEQTFpZt43IKZE0mZMhE+2NoqqC6xsPcWicH+3Q6+hMEN3bi9yjoukXXoMGCpdOpFCF23P/fHH7xIZbe8GHOfPNtqA5nck0sM2kfpNZpvDlBxWIydPwxxzCZKlCuuicMqkwbkH6/gCTLJGIR9r/0GBvv+y59+7dhOzxotbUMRSyIxqh2S2hCYBkmlhDUNVcRqHYz1BeiaUEL7W39RLpDJIIRWmbV0rG/n+lLm9m3v58qvwspHKN3ME5XDIZiEI/FiEUjyfkl7yVPL0DymQUByBIejxen24vfadHklmiocSH8bkKhODNmBGjb1UXD9FraDvTjCHipavDR1OKn/3Af1ZVehoYSdHcMIQsBqoopKQwmBIrPTbVXIdbTi2rqNC5YybJ3fIzZ516Jw+VG2OlnANTj9mUybIBi+ipVnyPtTLYNUOiClpYABLZloqgObCHYv/ZpXnvwhxx45Wks1YMhubAtG7/HgSZMhFDp7g/hkQ18AT/oOv7mag4N29i9g8xfWI2wBT2H+pm+pBGPz01v2zDeCgeWbjA4kGDfkTD9hkI8YRIdHKCmuYmzLr+GmqZpOBxOXP4AmkPD1A0ioRB6NMJATyebnn2CgY4OPJVVOJ0a1Q6DhbMqqa5wILsUhvqi1DRXEg3FObKzm6ZZNZiGxf4jIRy1lcwIKAx19CJrTiLhCAmhUVsdQMbE1FSGIyaKLCHpIRzCYN55V7Pkpo8y59zLgKShrGgaUPgelIL5FZM5MJE+T2inFARQCMZj4RdqCOctJ8SI16Nt61o2/fHHtL/yOAlhEXVUISd0VASxmI4wTTqG4rR3RvDU1TJrZiMzRA9qwMeGfYPYhsUZi+rxSRa9h/uZu6IVp1clMhTHpSoM9Ec51BXlSJ+OIRSiwUE0h8aFN9zKm+/4yMg9Ovmwe+MrPPqz7/PiQ/dhmxbOigocwmZmnYsZDW4qqpwkTItAjZf4sMG+zUeon1lL0JDZtrMbh8fJitkBooMhjto1HOroJT4wyIxGH/UVGpLiwO1xotsWiteNFunDpTqYfcnNLH/rB2ledNbI2o8nTlMMchHA6M/L6Xk65dygxR7+zLInLlbytjJDj/HSz77Grid+jW2H8TVPYyhsIyJR2jqD7D3ch3C48Qb8eCqrufjam1l1xVW89uuvMXhgE/uCMjOnB5jR7GPg6ACegBfVqRDqDaKpMnrC4nB3jCN9JmFdYCZimIkYZ15yJTd+9NMsv/iNyLKMaRhpNRshOHZrtJT6WwJF1bAsm/XP/Jn7v/c1dq5bg8PpQnO6qfCotFartDa4cDoVbFvgCrgQpoURNaio9XGgPczBjigzfAYVrYtZ9p7Psf7Zp3n5iQcw43Eiw0GsSJD5M2ppbvBj+7zUeAXhzg4kJcCSGz7Ahe/9LEr6Fa5F7FmpMJbXqZR9nrIEMFadQsoJ20ZWZHY99zCPf/FW6ltb0RUVy4aBnjDb9/cxGLNY+aa3cNPf/zO1DU14/AEqaup57vuf5bUHf0zQUYnfYTN9WgWDg1E8XhWnx0F0KIapW3QP6uzv1BmO2xjxKIaRYPrCpdz00U9z/ptvwul2J7NMhY0sK/nXSYBlJ5PXJFkmFgmx+qHf89Cd3+bonh2oDg8Ol5dKl2B2g4OmGicOt4KrwkMsrBMPG9TW+9h/eJCBqKBaH2Lxte/lyn/5HsO93Ri6zmB/Lw/c+R3WPHQ/Pg2Wza+jos4PMjiETu/BDm75zmPMOuey1D3/SkHpERNBrsBmPrzuCCBdbswBlZwAFB7+6oc5uv4hama0EOoepm/Q5tUdbXhqGvnAV77BJTfcOlJHj0dZ+4v/Yv09/8uQ5GHJihZ8iuDokSHqW6uwjDjBrhChGOzrjNMfgXgiTiISonHGLK5894d48+0fwReoAFK3KihjHPzR4x4VmwgND/Hoz3/AU3ffRU/7YZw+Pw6Hg3oPzGtxE/CqBOq84HDS3zlMy7QqYpLC5rWHcCWGOP+9n+ai938B1eEY6eOlR+/nR//6CRJ9XZyzZBo1NQ589RV07zvMnEtu5c2f/d7I647KRQCF+P3/ZlSgdLm8g8kSFJvAoJLenmiY33zgYhwMMhgUHOyMsedQL9MXLuRTP/oNc888G9PQUTUHR7asYe1dX+HAxhcwfTUsWFCDz6Nw6PAwsgzVboWe3gj7O2P0BiUMyyYWHMBbXc1lb3sP177vo7TMnAskb6Mo9FaFfMhsp23fbh7/5Z2s/uNvCPf34aqsQpNkWvyC2S1eaup99IdNzITJ3IV1RCM6u3cPYgf7WHT+lZz7/s/TsvhsTMNA1TT2bd3Af3/wnXTs3c38mbXMaHJTE1Cw1Rpu++nzOFyeSQ16Zfs8F/4mCaBkkI69UHv3cw/y0L/fwaDlZve+LnRZ5fJbbuO2T36eplnzMHUd1eHg1d//kFd++Z8MBkMo/lrqat0omkLnvi7q6n2AoL03wZE+nWjCRo+GUDWF865/O29538dYcNY5AJiGjqJqJeeUlmkkrx8naSg/ctd3eeHB+wBwuwO4nRKtNU6mNSQfeezqGKZlfjNuWaajO0R8qIfa6hpWvOtfOPfWj6aIwEHHgT3c852v8cz9v8WBxaI5TdQ4DK7/8s+Yd8l1eQm5sIBj7jmNRjHev79pAiiFG9QyTVRN4/5vfo6ff+VrqF6Nsy67grd97DOcce6FyIqKkYihOd1suP+HPPWtTxJxVGFaMnVuQcgQBAJOaqvcHGwP0tZnEY6Z6PEw2CZLLrmCm/7xMyw575Lk1eqGjiwrJeH6uWBbFsK2UTQN0zTYuPop/vSDb7Bn7QtIqorq8lLhVZlRozCt3kXPkMXgcJxqJ/QnFGTZoMIY5PJPfJuVt34cMxFHdbqwLYstLz3H7//3a2xb8zwiYvLeL3yWt/3L17FMY+QJuUxMVC067Qggnx5XCskwevGESKY59Bxt41df/wJnX/ZGLr3xHSiqA8vQk3cEKSp7nrqXJ779aYYUJ7KmcnRvJzOaPbTU++kf1tnRFiUYtTBiESRh07poKdd9+BNccsPbUTVHxi3VJ6YUlAVCYNk2iiyDJGHoCZ5/8D4e+NG3aN+9HUVxoLrdVDhh8XQ/FZUOurojHOkK0zynEUWy8MbjXPnP32DR1beBnXxfgKI5MI0Ez/7ht6x/9ilu/9x/0jxjdtYX3mWucXrti59G4Xk/2fC6JoBiIn6FIptLNB8ig33sfOwXPP+r/8EKVODyeKjUdCTDYnA4wd7DEfoTKvF4hEQ4wsxFi7j6fR/linfcjsvjS6VwpF4HNMnhewBSKSRS8u16REJBnvrdXfz5lz+ifc8+nH4fmsNJrQcWTfdTXenCVGDYVIlFo9j9g1x82z+y5MYPUdEwbZxDKI4A8uV7va69QBNFMQluub7PhUwR3r13G6Yep2/fVnY8fS97Nr6CWlHJ3FY/mmnQO2Swtz3M0QEDWwgSwWF89fW86V0f4up3fZD6adMRduoC3iw3K+Ta4GI9QPmQra1MPb3j4D4e++WdPH3Pz4kNDeIKVKEiaK5WmdPspa7Sga6o7O8IYQ8NsPDMFSy6+nbqF65AUlUa5p15wrqNNc6Jqr/ZsnXHsw7jwaRGgrNx/nyur0IfyMisN1LGtkciwINH97P+d99n7wuPoKgyA/299AcT1NXVM6vJzXA4zv7OBJ1DJnHDQo8GcbpcXHzTu7n2/f/AzIVLATB0HUVVkFIvgRuPyzbfeoxuJ19K8gn1bBsr49a7vVs38NjP/o81D92DoZuobh9OTaKlUmFukxuv18nB7jjD/YNUBlTq6xrQYzFmX/QWznnnJ6lunZPq1x6Zb665ltoD+LqTALkCGaM/K8TNmYtIRn+WD1KyIeLhYTbcfydbH/kZA0MDuKv8dA+ZGJEEi6f7cDkVDrZHOdRrENUt9FgYIWDpxZfzjk9+nkUrL0CSJEzTQEIal4Fb7EYVQhj52rWt5MuDZUXFti22rlnNPd/8CrteeRlJFjjcPjyazJx6J7Oa3ETiNtuPhJCcKtPqnMQHh6iqqWfFWz/Eips/hMsbOBamLmIs5earpxQBjMZYHLoYXbDYxU3qxYLdLzzOSz/9KvH+AzhrqrFUB4NDcfwulSqHREdPiN1HE0QNiUQ0iLBM5i5fxZs/8HEuuuHtKLKSNHABOfVMbbFLNV7jMJsEHL1m+SPKAluI1GOQMqZpsPqBe3nsZz9g35ZXUFQnLo8fr2ozv8VNc62XnphF1LKp9LpQhY4VHMJTN5cLP/gl5l3wJpLv9ZYzusg/nokcq8l8HuCUeUneaD1wPEZS2vMz3NPOj287D1/AprK5mehgkKp6H4MdgwwP6xzs0RmIgq7H0CMRZi5ewpvf/4+84ZZ34XR7sSwTKctdOsXOrZgM2Xxq4ESCUZnvUouGQ/zlt3fx5N0/oW33Llx+H4rmpMYFs+odVFVqVDXX0NsTwVvhIdrTSSLh4/2/eQlvdcMJkmD0HEZ/NnouY6EYlfeUJYBCjZdsRJNvoQrhMOnUh+1P/YFHvnQHNfPmgBHG53ESHkqw63CIrmETw7KIBoepa57G1e/9ey5/27upa5mOECJlUKo5HTsT5WzF+rnzrVMxqqRlmSiph166Dh/gqft+yZN3/4Shnm5cgSpkCVoCMgtnBnD7nCQsE1Xz0Lf3INd+9W4WveHGCaVGjDXuYiXJKUsA6b/zdppn8AUZuPmCKJLEA//2Ljo3/ZmmOTPobe/nUE+co0M2cdPCjIZwef1c9vb38Jb3fZTmWfMAMPQEiqIiK8c2+GTotpnzSfeX7eAUYjSOXrPk1Y8mqpZ8Euzwnh386Uff4aUH7sHU42huP25VoalSYla9k/rWWjr2H6HxrKu5+b9+m2wziypYrBGciwAy55atXrF9FoJTigCK0flyEUG47yi/fu+FSMKgL6FwsDtOKGagR0O4PB5WXvkW3voPn2bO0rOApLsPSc56U3IuTAYR5HMGjEcNy6wjbBtgxKjftvYFHvy/b7Dl+acxDQOH24/XqTKn0Um1SyCEwrt//jyBxhnJuqPGNt7DWIgkKTcBnJRngsdzgPIZfpIkJd8SqSisf+jX7D/QScRdx3A4RiISBBnOvOSNXPfBf2bVG68BSL0xhuPeI1YoSpGqUQzGNHoLQOaY0+7hNCEsPe9ilp53MS88fB8P3vld9m1aixF3sN3yU+lz4Y128eqDv+aNf//5466TLzcmY41PqasRxzpY+YzfNFeKyT72BzViPUfRJJi74mxu/MinuPAtN6OqDkwj9Y5bRS6I6+QjunxjylZ2dB/5pFqmGjYezp+t3xMCdClCsG0bYdtcfP07WPGGa1j9wD089vMfcGj7awz1gcPl4TLVn26kqDEUO8Z84y0HJv1N8aVCtmirEMk8mYOvbWTnupfxVVay/LI3UV3fiG3bJ9yNP5YtMh5bJds4C0Wh7uNCUWw8wTJNFFUBJPo629i8+q9Eg8MsPOcCZi9ZgaJkzwkqlTqSDX+TNkA5MHJIMiLAaZi6jpzlbvxiIrH5yo01pkKQb6PHu56FGvGZ5dKMIh1RHmt8Y/U3UfxN2gDlwMhCpeyB9LJJEqlbDo5HKVSbXPVLobNPFOP1YEmShKKqqTXMZAYnqoynylwngklRgQpx2ZUKY21GPhdn5vf52ivUX30yJcB4IrPj6avch/91IQHG8tBMFgrtqxiXW17DO6OtUrgCc30/noM5Xk/beOqUa48nQ5Ue/wujCoQQx64+PFXEZakWdrLcoSfDpjoVkOkBKxfKTgCjcaps5miX40Q45njndKqsxesNpVy3SSeAyUAxB/pkHcKpw18YJmpbjYXSEMBJ3stMz00xB6uUqlAp64wW/Zl/nwoq5HhxsvYnH0pDAKP2JL1hJQtWlMnALAXGM7Zicp7S5SeqbpUDxe5xrvLl9vTkQ2niAIITiCCNiQTIRnPBQoNUk4GJ9J/JzfO5ZXOtXS7je7KCkaVa+3K5ZotBWSTAmMXHkBAnMw35ZKCQA1XM4X69rNXJZmJwkozgbMGmzJ9M3/dYyXG5yhS7uMWqbSfDfig0yDfRfiYyhmJQyBq+LpLhivHvF1s2FwrhiMVKkomqEJORFDaRyPBY9Ypt+2RFgUvZ90m/Fyhf6kEhG5avrULLFNtvunwhaRP5UAgzKMX2jJXfVGzaxGTaAOUeQ0lUoFIGgkpJj9k2NtMAzWdkjoV0W6eCHlsISn34x0oReb3gpAXCTobra7QvPd+hH2scoz1U6fZOxQBcPkkznhyjTJdsrsTH1wsmNRcoE9kO0ERRDDfL1KnH4mrFolAVKl02nzFfKhTadiliOMWonaWOGRWLSZMAY21wsYewWNfh6LFk+328EeViUUz72SLCk3FoiiHiUpUrdd1CMOkPxGS6ODM/SyOXapGJsdIIikE50hjG2954bKJSqByjVaRSe4Iy2y92L8utTpWdAPJNvNDFmGzxODoWUcg4ivXnZ9PLc0WDx/IWFXq4xiN1Jup+PdVxSrwp/lT3pJzsFIxyrdHJXPtsKSDZmE4u/M3EAaYwhXyYaKxlLJT9kcjJQqFjyJd8Vky5cm9MIShkLqXam2LTTUq1PuVWvaYkwBROa/xNPhE2hSkUiikCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjSkCmMJpjf8P4cfi/4pUUZMAAAAASUVORK5CYII=" alt="Al Quran অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
+        <div style="flex:1; min-width:0">
+          <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">হাফেজি কোরআন শরীফ</p>
+          <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">সম্পূর্ণ ৬১০ পৃষ্ঠার বাংলাদেশি হাফেজি ছাপা — সম্পূর্ণ অফলাইন। আমাদের আলাদা Al Quran অ্যাপে পাবেন।</p>
+          <a href="https://github.com/Kholil-143/Al-Quran/releases/latest/download/Al-Quran.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
+        </div>
+      </div>
+      <div class="qshort" role="group" aria-label="শর্টকাট">
+        <button type="button" data-qsc="tilawat"><span>🔊</span>তিলাওয়াত</button>
+        <button type="button" data-qsc="tafsir"><span>📖</span>তাফসীর</button>
+        <button type="button" data-qsc="search"><span>🔍</span>অনুসন্ধান</button>
+        <button type="button" data-qsc="bookmark"><span>🔖</span>বুকমার্ক</button>
+      </div>
+      <p style="margin:10px 0 4px; font-weight:700; color:var(--gold)">কুইক লিংক</p>
+      <div class="qchips">
+        <button type="button" data-qchip="kursi">আয়াতুল কুরসী</button>
+        <button type="button" data-qchip="yasin">সূরা ইয়াসীন</button>
+        <button type="button" data-qchip="kahf">সূরা আল-কাহফ</button>
+        <button type="button" data-qchip="rahman">সূরা আর-রাহমান</button>
+        <button type="button" data-qchip="waqiah">সূরা আল-ওয়াকিয়া</button>
+        <button type="button" data-qchip="mulk">সূরা আল-মুলক</button>
+        <button type="button" data-qchip="dukhan">সূরা আদ-দুখান</button>
+        <button type="button" data-qchip="sajdah">সূরা আস-সাজদাহ</button>
+        <button type="button" data-qchip="fath">সূরা আল-ফাতহ</button>
+        <button type="button" data-qchip="naba">সূরা আন-নাবা</button>
+      </div>
+      <div class="seg" role="group" aria-label="তালিকার ধরন">
+        <button id="segSurah" aria-pressed="true">সূরা অনুযায়ী</button>
+        <button id="segJuz" aria-pressed="false" title="কুরআনের ভিতরেই ৩০ পারার তালিকা">পারা অনুযায়ী (৩০ পারা)</button>
+      </div>
+      <input class="search" type="text" id="surahSearch" placeholder="সূরা খুঁজুন — নাম বা নম্বর লিখুন…" aria-label="সূরা খুঁজুন" />
+      <div class="slist" id="surahList"><p class="loadmsg">কুরআনের তথ্য লোড হচ্ছে…</p></div>
+      <div class="slist hidden" id="juzList"></div>
+    </div>
+    <div id="readerWrap" class="hidden">
+      <div class="reader-head">
+        <button class="btn ghost" id="readerBack">← তালিকায় ফিরুন</button>
+        <h3 id="readerTitle"></h3>
+        <button class="btn gold" id="playAllBtn">▶ পুরো অংশ শুনুন</button>
+        <button class="btn ghost" id="bookmarkBtn">🔖 বুকমার্ক করুন</button>
+        <label style="display:flex; align-items:center; gap:7px; font-weight:600; font-size:14.5px">ক্বারী:
+          <select id="reciterSel" aria-label="ক্বারী বাছাই করুন">
+            <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
+            <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
+            <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
+            <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
+            <option value="ar.mahermuaiqly">মাহের আল-মুয়াইকলি</option>
+            <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
+          </select>
+        </label>
+      </div>
+      <p class="sub" id="readerMeta" style="margin-bottom:0"></p>
+      <div class="card" style="margin-top:10px">
+        <div id="readerBody"></div>
+      </div>
+      <div class="reader-head" style="margin-top:14px">
+        <button class="btn ghost" id="prevPartBtn">← আগেরটি</button>
+        <span style="flex:1"></span>
+        <button class="btn" id="nextPartBtn">পরেরটি →</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ================= HADITH ================= -->
+  <section class="view" id="view-hadith">
+    <h2 class="sec">হাদিস ভান্ডার</h2>
+    <p class="sub">সহিহ হাদিস — আরবি পাঠ, বাংলা অর্থ ও পূর্ণ সূত্রসহ।</p>
+    <input class="search" type="text" id="hadithSearch" placeholder="হাদিস খুঁজুন…" aria-label="হাদিস খুঁজুন" />
+    <div id="hadithList"></div>
+    <h3 class="sec" style="margin-top:28px">বড় হাদিসের কিতাবসমূহ — হাজার হাজার হাদিস</h3>
+    <p class="sub">আটটি প্রসিদ্ধ হাদিসের কিতাবের পূর্ণ বাংলা অনুবাদ — অধ্যায় অনুযায়ী পড়ুন বা খুঁজুন। সব কিতাব অ্যাপের ভেতরেই আছে, তাই ইন্টারনেট ছাড়াই পড়া যাবে।</p>
+    <div class="controls">
+      <label>কিতাব
+        <select id="hbBookSel">
+          <option value="ben-bukhari">সহিহ বুখারি</option>
+          <option value="ben-muslim">সহিহ মুসলিম</option>
+          <option value="ben-abudawud">সুনানে আবু দাউদ</option>
+          <option value="ben-tirmidhi">সুনানে তিরমিযি</option>
+          <option value="ben-nasai">সুনানে নাসায়ি</option>
+          <option value="ben-ibnmajah">সুনানে ইবনে মাজাহ</option>
+          <option value="ben-malik">মুয়াত্তা মালিক</option>
+          <option value="ben-nawawi">আরবাইন নববী (চল্লিশ হাদিস)</option>
+        </select>
+      </label>
+      <label>অধ্যায়
+        <select id="hbSecSel"><option value="">সব অধ্যায়</option></select>
+      </label>
+    </div>
+    <input class="search" type="text" id="hbSearch" placeholder="এই কিতাবে হাদিস খুঁজুন…" aria-label="কিতাবে হাদিস খুঁজুন" />
+    <p class="sub" id="hbStatus"></p>
+    <div id="hbList"></div>
+    <button class="btn ghost" id="hbMore" style="display:none; width:100%; margin-top:10px">আরও হাদিস দেখুন</button>
+  </section>
+
+  <!-- ================= DUA ================= -->
+  <section class="view" id="view-dua">
+    <h2 class="sec">দৈনন্দিন ও মাসনুন দোয়া</h2>
+    <p class="sub">ঘুম, খাবার, ঘর থেকে বের হওয়া থেকে শুরু করে বিপদ-আপদের দোয়া — আরবি, বাংলা অর্থ ও সূত্রসহ। যেসব দোয়া নির্দিষ্ট সংখ্যায় পড়তে হয়, সেগুলোর সংখ্যা দেওয়া আছে।</p>
+    <input class="search" type="text" id="duaSearch" placeholder="দোয়া খুঁজুন…" aria-label="দোয়া খুঁজুন" />
+    <div id="duaList"></div>
+  </section>
+
+  <!-- ================= QIBLA ================= -->
+  <section class="view" id="view-qibla">
+    <h2 class="sec">কিবলা নির্ণয়</h2>
+    <p class="sub">আপনার অবস্থান থেকে পবিত্র কাবা শরিফের দিক। ফোনের কম্পাস চালু করলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</p>
+    <div class="qibla-flex">
+      <div class="card">
+        <div class="compass" aria-label="কিবলা কম্পাস">
+          <div class="ring"></div>
+          <div class="dial" id="compassDial">
+            <span class="dir">উ</span><span class="dir e">পূ</span><span class="dir s">দ</span><span class="dir w">প</span>
+            <span class="kaaba" aria-hidden="true">🕋</span>
+          </div>
+          <div class="needle" id="qiblaNeedle"></div>
+          <div class="pin"></div>
+        </div>
+        <p style="text-align:center; margin:12px 0 0">
+          <button class="btn gold" id="compassBtn">কম্পাস চালু করুন</button>
+        </p>
+        <p class="sub" style="text-align:center; margin:8px 0 0" id="compassMsg">কম্পাস বন্ধ আছে — নিচের কোণ দেখে দিক মিলিয়ে নিন।</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">কিবলার দিকের তথ্য</h3>
+        <p>শহর: <b id="qiblaCity">ভাঙা, ফরিদপুর</b></p>
+        <p>কিবলার কোণ (উত্তর থেকে ঘড়ির কাঁটার দিকে): <b id="qiblaAngle" style="font-size:20px">—°</b></p>
+        <p>কাবা শরিফের দূরত্ব: <b id="qiblaDist">—</b></p>
+        <p class="sub" style="margin-bottom:0">কম্পাস ব্যবহারের সময় ফোনটি ধাতব জিনিস ও চুম্বক থেকে দূরে রাখুন এবং একবার ইংরেজি 8-এর মতো করে ঘুরিয়ে ক্যালিব্রেট করুন। কম্পাস ছাড়া: সূর্য বা মানচিত্রের উত্তর দিক ধরে উপরের কোণ অনুযায়ী ঘুরে দাঁড়ালেই কিবলা পাবেন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TASBIH ================= -->
+  <section class="view" id="view-tasbih">
+    <h2 class="sec">ডিজিটাল তাসবিহ</h2>
+    <p class="sub">বড় বোতামে চাপ দিয়ে যিকির গুনুন। লক্ষ্যে পৌঁছালে পরের যিকিরে চলে যাওয়া যাবে।</p>
+    <div class="card tasbih">
+      <div class="chips" id="dhikrChips"></div>
+      <div class="dhikr-ar" id="dhikrAr"></div>
+      <div style="font-weight:600" id="dhikrBn"></div>
+      <div class="sub" id="dhikrMeaning" style="margin:3px 0 0; display:none"></div>
+      <div class="big" id="tasbihCount">০</div>
+      <p style="margin:0; color:var(--ink-2)">লক্ষ্য: <b id="tasbihTarget"></b> &nbsp;•&nbsp; মোট গণনা: <b id="tasbihTotal">০</b> &nbsp;•&nbsp; চক্র: <b id="tasbihCycle">০</b></p>
+      <button class="tapbtn" id="tapBtn">চাপ দিন</button>
+      <div class="chips">
+        <button id="tasbihUndo">↩ এক কমান</button>
+        <button id="tasbihReset">শূন্য করুন</button>
+      </div>
+      <div style="margin-top:16px; border-top:1px solid var(--line); padding-top:12px; text-align:left">
+        <p style="margin:0 0 8px; font-weight:700; text-align:center">নিজের যিকির যোগ করুন</p>
+        <input class="search" type="text" id="cdBn" placeholder="যিকিরটি বাংলায় লিখুন" aria-label="নিজের যিকির" />
+        <input class="search" type="text" id="cdAr" placeholder="আরবি (ঐচ্ছিক)" aria-label="যিকিরের আরবি" />
+        <input class="search" type="text" id="cdMean" placeholder="অর্থ (ঐচ্ছিক)" aria-label="যিকিরের অর্থ" />
+        <input class="search" type="number" id="cdTarget" placeholder="লক্ষ্য — কতবার পড়বেন (যেমন ১০০)" aria-label="যিকিরের লক্ষ্য" min="1" />
+        <button class="btn" id="cdAdd" type="button" style="width:100%; margin-top:8px">যোগ করুন</button>
+        <p class="sub" style="margin:8px 0 0; text-align:center">নিজের যিকির মুছতে চাইলে ওপরের তালিকায় তার চিপের ✕ চাপুন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="view" id="view-quiz">
+    <h2 class="sec">ইসলামিক কুইজ</h2>
+    <p class="sub">কুরআন, হাদিস, সীরাত ও ইসলামের ইতিহাস থেকে প্রশ্ন — প্রতিটি উত্তরের ব্যাখ্যা ও সূত্রসহ।</p>
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ================= MORE ================= -->
+  <section class="view" id="view-more">
+    <h2 class="sec" id="moreHead">আরও জানুন</h2>
+    <div class="grid" id="moreGrid" style="grid-template-columns:repeat(2,1fr)">
+      <button class="tile" data-sub="names"><span class="ic" data-ic="names"></span>আসমাউল হুসনা<small>আল্লাহর ৯৯ নাম অর্থসহ</small></button>
+      <button class="tile" data-sub="zakat"><span class="ic" data-ic="zakat"></span>যাকাত-ফিতরা-সাদাকা<small>যাকাত ও ফিতরার হিসাব</small></button>
+      <button class="tile" data-sub="kalima"><span class="ic" data-ic="kalima"></span>কালিমা<small>ছয় কালিমা অর্থসহ</small></button>
+      <button class="tile" data-sub="shikkha"><span class="ic" data-ic="book"></span>নামাজ শিক্ষা<small>ওযু, রাকাত ও নামাজের ধাপ</small></button>
+      <button class="tile" data-sub="adhkar"><span class="ic" data-ic="tasbih"></span>যিকির ও আমল<small>সকাল-সন্ধ্যা ও নামাজের পরের যিকির</small></button>
+      <button class="tile" data-goto="amal"><span class="ic" data-ic="clock"></span>আমল ট্র্যাকার<small>নামাজ, রোজা ও যিকিরের দৈনিক হিসাব</small></button>
+      <button class="tile" data-sub="hajj"><span class="ic" data-ic="qibla"></span>হজ ও উমরাহ গাইড<small>ধাপে ধাপে নিয়ম ও দোয়া</small></button>
+      <button class="tile" data-sub="baby"><span class="ic" data-ic="names"></span>ইসলামিক নাম<small>ছেলে ও মেয়েদের নাম অর্থসহ</small></button>
+      <button class="tile" data-sub="masala"><span class="ic" data-ic="quiz"></span>দ্বীনি জিজ্ঞাসা<small>দৈনন্দিন জীবনের সাধারণ মাসআলা</small></button>
+      <button class="tile" data-sub="roza"><span class="ic" data-ic="dua"></span>নফল রোজা<small>সোম-বৃহস্পতি, বীজ, আরাফা ও আশুরা</small></button>
+      <button class="tile" data-sub="days"><span class="ic" data-ic="kalima"></span>ক্যালেন্ডার ও গুরুত্বপূর্ণ দিবস<small>হিজরি ক্যালেন্ডার ও দিবসের তালিকা</small></button>
+    </div>
+  </section>
+
+<div id="sub-names" class="subview hidden">
+      <h2 class="sec">আল্লাহর ৯৯ নাম — আসমাউল হুসনা</h2>
+      <p class="sub">রাসূলুল্লাহ ﷺ বলেছেন: "আল্লাহর নিরানব্বইটি নাম রয়েছে; যে তা মুখস্থ ও ধারণ করবে, সে জান্নাতে প্রবেশ করবে।" (সহিহ বুখারি: ২৭৩৬; সহিহ মুসলিম: ২৬৭৭)</p>
+      <div class="names" id="namesGrid"></div>
+    </div>
+
+    <div id="sub-zakat" class="subview hidden">
+      <h2 class="sec">যাকাত, ফিতরা ও সাদাকা</h2>
+      <p class="sub">এক বছর ধরে নিসাব পরিমাণ সম্পদ থাকলে মোট সম্পদের ২.৫% যাকাত দিতে হয়। নিসাব = ৫২.৫ তোলা (প্রায় ৬১২ গ্রাম) রূপার মূল্য অথবা ৭.৫ তোলা (৮৭.৪৮ গ্রাম) সোনার মূল্য — যেটি কম, সেটি ধরাই নিরাপদ।</p>
+      <div class="card">
+        <div class="zform">
+          <label>নগদ টাকা ও ব্যাংক ব্যালেন্স (৳)<input type="number" min="0" id="zCash" placeholder="০" /></label>
+          <label>সোনার মূল্য (৳)<small>আপনার কাছে থাকা সোনার বর্তমান বাজারমূল্য</small><input type="number" min="0" id="zGold" placeholder="০" /></label>
+          <label>রূপার মূল্য (৳)<input type="number" min="0" id="zSilver" placeholder="০" /></label>
+          <label>ব্যবসার পণ্য ও অন্যান্য সম্পদ (৳)<input type="number" min="0" id="zBiz" placeholder="০" /></label>
           <label>ঋণ / দেনা (৳)<small>যা এখনই পরিশোধ করতে হবে</small><input type="number" min="0" id="zDebt" placeholder="০" /></label>
           <label>নিসাবের পরিমাণ (৳)<small>৬১২ গ্রাম রূপার বর্তমান দাম লিখুন</small><input type="number" min="0" id="zNisab" placeholder="যেমন: ৯০০০০" /></label>
         </div>
@@ -148,13 +348,14 @@
     <div id="lastReadBox"></div>
     <div id="profileBody"></div>
     <!-- v4.2 (Khalilur, 2026-12-04): the Profile tab is now a LIST —
-         সেটিংস / যোগাযোগ করুন / অ্যাপ শেয়ার করুন / আমাদের সম্পর্কে.
+         সেটিংস / যোগাযোগ করুন / অ্যাপ শেয়ার করুন / আরো অ্যাপসমূহ / আমাদের সম্পর্কে.
          Settings lives ONLY here (no Home tile, no More-grid tile),
          and the old "অ্যাপের মালিক" owner block is removed entirely. -->
     <div class="slist" id="profileMenu" style="margin-top:12px">
       <button class="sitem" data-sub="settings"><span class="tt"><b>সেটিংস</b><span>থিম, লোকেশন, অ্যালার্ম ও অ্যাপের সব সেটিং</span></span><span class="arn">›</span></button>
       <button class="sitem" data-goto="contact"><span class="tt"><b>যোগাযোগ করুন</b><span>ইমেইল, ফোন, WhatsApp, টেলিগ্রাম ও ফেসবুক</span></span><span class="arn">›</span></button>
       <button class="sitem" id="shareAppBtn" type="button"><span class="tt"><b>অ্যাপ শেয়ার করুন</b><span>বন্ধুদের কাছে Muslim Path পৌঁছে দিন</span></span><span class="arn">›</span></button>
+      <button class="sitem" data-goto="moreapps"><span class="tt"><b>আরো অ্যাপসমূহ</b><span>আমাদের তৈরি অন্যান্য অ্যাপ ও ওয়েবসাইট</span></span><span class="arn">›</span></button>
       <button class="sitem" data-goto="about"><span class="tt"><b>আমাদের সম্পর্কে</b><span>হাফেজ খলিলুর রহমান ও Muslim Path</span></span><span class="arn">›</span></button>
     </div>
   </section>
@@ -194,316 +395,9 @@
     </div>
   </section>
 
-  <!-- ================= RAMADAN ================= -->
-  <section class="view" id="view-ramadan">
-    <h2 class="sec">রমজান ও রোজা</h2>
-    <p class="sub">সেহরি ও ইফতারের সময় নির্বাচিত জেলা অনুযায়ী হিসাব করা (সেহরি: ফজরের প্রায় ১০ মিনিট আগে শেষ — ইসলামিক ফাউন্ডেশন বাংলাদেশের সতর্কতামূলক সময় অনুযায়ী; ইফতার: মাগরিবের সময়)।</p>
-    <div class="card ramcd">
-      <p class="ramcd-lbl" id="ramCdLbl2">পবিত্র রমজান আসতে বাকি</p>
-      <div class="ramcd-big" id="ramCdBig2">…</div>
-      <p class="ramcd-sub" id="ramCdSub2"></p>
-    </div>
-    <div class="card" style="text-align:center; padding:24px 18px">
-      <p style="margin:0; color:var(--ink-2)" id="ramadanHijri">…</p>
-      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px">
-        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
-          <div style="color:var(--ink-2); font-size:14px">আজকের সেহরির শেষ সময়</div>
-          <div style="font-size:30px; font-weight:700" id="sehriTime">—</div>
-        </div>
-        <div style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
-          <div style="color:var(--ink-2); font-size:14px">আজকের ইফতার</div>
-          <div style="font-size:30px; font-weight:700" id="iftarTime">—</div>
-        </div>
-      </div>
-      <p style="margin:16px 0 0; font-size:17px" id="ramadanNextLbl">পরবর্তী</p>
-      <div style="font-size:clamp(34px,8vw,46px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--green-800)" id="ramadanCd">--:--:--</div>
-      <p class="sub" style="margin-bottom:0" id="ramadanNote"></p>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">পুরো রমজানের সেহরি-ইফতার ক্যালেন্ডার</h3>
-      <p class="sub" id="ramadanCalNote" style="margin:0 0 10px"></p>
-      <div id="ramadanCalWrap" style="overflow-x:auto"></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা ও তারাবি ট্র্যাকার</h3>
-      <p class="sub" id="ramTrackSummary" style="margin:0"></p>
-      <p class="sub" style="margin:8px 0 0">উপরের ক্যালেন্ডারের প্রতিটি সারিতে "রোজা" ও "তারাবি" বোতামে চাপ দিয়ে হিসাব রাখুন — হিসাব আপনার ফোনেই সংরক্ষিত থাকে।</p>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা সম্পর্কে জরুরি কথা</h3>
-      <p>রমজানের রোজা প্রতিটি প্রাপ্তবয়স্ক, সুস্থ মুসলিমের ওপর ফরজ (সূরা আল-বাকারা: ১৮৩)। সেহরি খাওয়া সুন্নাত ও বরকতময় (সহিহ বুখারি: ১৯২৩), আর সূর্যাস্তের সঙ্গে সঙ্গে দ্রুত ইফতার করা সুন্নাত (সহিহ বুখারি: ১৯৫৭)। রোজা অবস্থায় মিথ্যা ও গুনাহের কাজ ছাড়তে না পারলে শুধু ক্ষুধা-তৃষ্ণাই সার হয় (সহিহ বুখারি: ১৯০৩)।</p>
-      <p style="margin-bottom:0">সেহরি ও ইফতারের দোয়া পাবেন <b>দোয়া</b> অংশে। নফল রোজার তালিকা দেখুন <b>আরও → নফল রোজা</b> অংশে।</p>
-    </div>
-  </section>
-  <!-- ================= TILAWAT ================= -->
-  <section class="view" id="view-tilawat">
-    <h2 class="sec">তিলাওয়াত — পূর্ণ সূরার অডিও</h2>
-    <p class="sub">ছয়জন ক্বারীর কণ্ঠে পূর্ণ সূরার তিলাওয়াত। উপরে থেকে ক্বারী বেছে নিন — তারপর যেকোনো সূরায় <b>শুনুন</b> চাপ দিলে অনলাইনে বাজবে, আর <b>ডাউনলোড</b> চাপ দিলে সেই সূরাটি ফোনে সেভ হয়ে যাবে, পরে ইন্টারনেট ছাড়াই শোনা যাবে।</p>
-    <div class="controls">
-      <label>ক্বারী
-        <select id="tilReciter">
-          <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
-          <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
-          <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
-          <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
-          <option value="ar.mahermuaiqly" selected>মাহের আল-মুয়াইকলি</option>
-          <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
-        </select>
-      </label>
-    </div>
-    <input class="search" type="text" id="tilSearch" placeholder="সূরা খুঁজুন…" aria-label="সূরা খুঁজুন" />
-    <div class="slist" id="tilList"><p class="loadmsg">তালিকা লোড হচ্ছে…</p></div>
-  </section>
-
-  <!-- ================= KITAB ================= -->
-  <section class="view" id="view-kitab">
-    <div id="kitabListWrap">
-      <h2 class="sec">কিতাব — ইসলামিক বইয়ের ভান্ডার</h2>
-      <p class="sub">কওমি মাদরাসার পাঠ্য ও প্রসিদ্ধ ইসলামিক কিতাব — পাশের ডাউনলোড বোতামে চাপ দিলে বইটির PDF ফোনের Downloads ফোল্ডারে ডাউনলোড হবে।</p>
-      <div class="seg" role="group" aria-label="কিতাবের তালিকা">
-        <button type="button" data-ktab="all" aria-pressed="true">সকল</button>
-        <button type="button" data-ktab="offline" aria-pressed="false">অফলাইন</button>
-        
-      </div>
-      <select id="kitabAuthor" class="search" style="margin-top:10px" aria-label="লেখক অনুযায়ী ছাঁকুন"></select>
-      <input class="search" type="text" id="kitabSearch" placeholder="কিতাব খুঁজুন…" aria-label="কিতাব খুঁজুন" />
-      <div id="kitabList"></div>
-    </div>
-    <div id="kitabReader" class="hidden">
-      <button class="btn ghost" id="kitabBackBtn" type="button">← বইয়ের তালিকায় ফিরুন</button>
-      <h3 id="kitabReaderTitle" style="margin:12px 0 4px"></h3>
-      <div id="kitabVolChips" style="display:flex; flex-wrap:wrap; gap:8px; margin:8px 0"></div>
-      <div class="card" style="text-align:center; padding:12px">
-        <img id="kitabPageImg" alt="কিতাবের পৃষ্ঠা" style="max-width:100%; height:auto; border-radius:8px" />
-        <p class="loadmsg" id="kitabPageMsg">পৃষ্ঠা লোড হচ্ছে…</p>
-        <div id="kitabFallback" class="hidden">
-          <p class="sub">এই খণ্ডটি অ্যাপের ভেতরে লোড করা যায়নি।</p>
-          <p><a class="btn" id="kitabExtLink" href="#" target="_blank" rel="noopener">ব্রাউজারে খুলুন</a></p>
-        </div>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap">
-        
-        <span id="kitabPageInfo" style="font-weight:700"></span>
-        
-      </div>
-      <p style="display:flex; gap:8px; align-items:center; margin-top:10px">
-        <input class="search" type="number" id="kitabJump" placeholder="পৃষ্ঠা নম্বর লিখুন" style="flex:1" aria-label="পৃষ্ঠা নম্বর" />
-        <button class="btn ghost" id="kitabJumpBtn" type="button">যান</button>
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= PROBONDHO ================= -->
-  <section class="view" id="view-probondho">
-    <h2 class="sec">প্রবন্ধ — ইসলামিক রচনাবলি</h2>
-    <p class="sub">ঈমান, আমল ও চরিত্র নিয়ে সংক্ষিপ্ত প্রবন্ধ। যেকোনো শিরোনামে চাপ দিলে পুরো লেখা খুলবে।</p>
-    <div id="articleList"></div>
-  </section>
-
-  <!-- ================= QURAN SHIKKHA ================= -->
-  <section class="view" id="view-qshikkha">
-    <h2 class="sec">কুরআন শিক্ষা — হরফ ও তাজবীদ</h2>
-    <p class="sub">শূন্য থেকে কুরআন পড়া শেখার প্রথম ধাপ: আরবি হরফ চেনা, মাখরাজ ও তাজউইদের মূল নিয়ম। এরপর একজন শিক্ষকের কাছে সহিহ তিলাওয়াত শেখা সবচেয়ে উত্তম।</p>
-    <div class="card" style="padding:12px 14px; margin-bottom:6px">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px">
-        <b>📈 আমার অগ্রগতি</b><span class="sub" id="qsProgressText" style="margin:0"></span>
-      </div>
-      <div style="height:8px; border-radius:99px; background:var(--line); margin-top:8px; overflow:hidden"><div id="qsProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #2e7d5f, #c9a24b); border-radius:99px"></div></div>
-      <p class="sub" style="margin:8px 0 0">নিচের ৯টি ধাপ একে একে শেষ করুন। প্রতিটি ধাপ শেখা হয়ে গেলে ধাপের পাশের "শেখা শেষ" ঘরে টিক দিন — অগ্রগতি এই ফোনেই সংরক্ষিত থাকবে।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ১: হরফ পরিচিতি ও মাখরাজ</h3><label class="qs-done"><input type="checkbox" data-qs-step="1"> শেখা শেষ</label></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">আরবি হরফ — ২৯টি</h3>
-    <div class="names" id="letterGrid" style="grid-template-columns:repeat(3,1fr)"></div>
-    <p class="sub" style="margin-top:14px"><b>হরফের জোড়া আকার:</b> শব্দে অবস্থান অনুযায়ী বেশিরভাগ হরফের আকার বদলায়। নিচে প্রতিটি হরফের আলাদা, শব্দের শুরুতে, মাঝখানে ও শেষের আকার দেওয়া হলো। মনে রাখুন: ا د ذ ر ز و — এই হরফগুলো পরের হরফের সঙ্গে মিলে না, শুধু আগের হরফের সঙ্গে যুক্ত হয়।</p>
-    <div id="letterForms"></div>
-    <div class="card" style="padding:12px 14px">
-      <b>মাখরাজ (উচ্চারণের স্থান)</b>
-      <p style="margin:6px 0 0">প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ, প্রধান পাঁচটি অঞ্চলে ভাগ করা: <b>হলক (গলা)</b>, <b>লিসান (জিহ্বা)</b>, <b>শাফাতান (দুই ঠোঁট)</b>, <b>খাইশুম (নাকের ভেতর)</b> ও <b>জাওফ (মুখের খালি জায়গা)</b>। উদাহরণ: <span class="qs-ar">ع</span> ও <span class="qs-ar">ح</span> গলার মাঝখান থেকে, <span class="qs-ar">ق</span> জিহ্বার গোড়া থেকে, <span class="qs-ar">ك</span> জিহ্বার গোড়ার সামনের অংশ থেকে, <span class="qs-ar">ب</span> <span class="qs-ar">م</span> <span class="qs-ar">و</span> ঠোঁট থেকে উচ্চারিত হয়। মাখরাজ নির্ভুল করা মুখে মুখে শিক্ষকের কাছে শেখাই সবচেয়ে ভালো উপায়।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ২: হরকত (জবর, জের, পেশ)</h3><label class="qs-done"><input type="checkbox" data-qs-step="2"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0">হরফের ওপর-নিচের ছোট চিহ্নগুলোই হরকত। <b>জবর (ফাতহা)</b> — হরফের ওপরে তির্যক দাগ, উচ্চারণ "আ"-কার; <b>জের (কাসরা)</b> — হরফের নিচে তির্যক দাগ, উচ্চারণ "ই"-কার; <b>পেশ (দাম্মা)</b> — হরফের ওপরে ছোট ওয়াও-আকৃতির চিহ্ন, উচ্চারণ "উ"-কার।</p>
-      <table class="qs-table"><thead><tr><th>হরফ</th><th>জবর দিয়ে</th><th>জের দিয়ে</th><th>পেশ দিয়ে</th></tr></thead><tbody>
-        <tr><td>বা</td><td><span class="qs-ar">بَ</span> (বা)</td><td><span class="qs-ar">بِ</span> (বি)</td><td><span class="qs-ar">بُ</span> (বু)</td></tr>
-        <tr><td>তা</td><td><span class="qs-ar">تَ</span> (তা)</td><td><span class="qs-ar">تِ</span> (তি)</td><td><span class="qs-ar">تُ</span> (তু)</td></tr>
-        <tr><td>নুন</td><td><span class="qs-ar">نَ</span> (না)</td><td><span class="qs-ar">نِ</span> (নি)</td><td><span class="qs-ar">نُ</span> (নু)</td></tr>
-        <tr><td>মিম</td><td><span class="qs-ar">مَ</span> (মা)</td><td><span class="qs-ar">مِ</span> (মি)</td><td><span class="qs-ar">مُ</span> (মু)</td></tr>
-      </tbody></table>
-      <p style="margin-bottom:0">মিলিত উদাহরণ: <span class="qs-ar">كَتَبَ</span> (কাতাবা — সে লিখল), <span class="qs-ar">قَرَأَ</span> (ক্বারাআ — সে পড়ল), <span class="qs-ar">عَلِمَ</span> (আলিমা — সে জানল)। প্রতিটি হরফে তিনটি হরকত দিয়ে জোরে জোরে পড়ে অনুশীলন করুন।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৩: হরফ মিলিয়ে পড়া</h3><label class="qs-done"><input type="checkbox" data-qs-step="3"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0"><b>স্তর ১ — দুই হরফের মিলন:</b></p>
-      <div class="qs-drills">
-        <span class="qs-chip"><span class="qs-ar">بَا</span><small>বা</small></span>
-        <span class="qs-chip"><span class="qs-ar">تُو</span><small>তূ</small></span>
-        <span class="qs-chip"><span class="qs-ar">نِي</span><small>নী</small></span>
-        <span class="qs-chip"><span class="qs-ar">يَا</span><small>ইয়া</small></span>
-        <span class="qs-chip"><span class="qs-ar">مُو</span><small>মূ</small></span>
-        <span class="qs-chip"><span class="qs-ar">سِي</span><small>সী</small></span>
-      </div>
-      <p><b>স্তর ২ — সহজ শব্দ:</b></p>
-      <div class="qs-drills">
-        <span class="qs-chip"><span class="qs-ar">كِتَاب</span><small>কিতাব — বই</small></span>
-        <span class="qs-chip"><span class="qs-ar">قَلَم</span><small>ক্বলাম — কলম</small></span>
-        <span class="qs-chip"><span class="qs-ar">بَيْت</span><small>বাইত — ঘর</small></span>
-        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
-        <span class="qs-chip"><span class="qs-ar">مَاء</span><small>মা — পানি</small></span>
-        <span class="qs-chip"><span class="qs-ar">نَار</span><small>নার — আগুন</small></span>
-        <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
-        <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
-      </div>
-      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="qs-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৪: তানউইন, সুকুন ও তাশদিদ</h3><label class="qs-done"><input type="checkbox" data-qs-step="4"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0"><b>তানউইন (দ্বৈত হরকত):</b> হরকত দ্বিগুণ হলে শেষে "ন"-এর আওয়াজ যুক্ত হয়। দুই জবর <span class="qs-ar">كِتَابًا</span> (কিতাবান), দুই জের <span class="qs-ar">كِتَابٍ</span> (কিতাবিন), দুই পেশ <span class="qs-ar">كِتَابٌ</span> (কিতাবুন)।</p>
-      <p><b>সুকুন (জযম):</b> হরফের ওপরে ছোট চিহ্ন ( ْ ) থাকলে সেই হরফ হরকত ছাড়া, আগের হরফের সঙ্গে মিলিয়ে পড়া হয়। উদাহরণ: <span class="qs-ar">مِنْ</span> (মিন — থেকে), <span class="qs-ar">عَنْ</span> (আন — সম্পর্কে), <span class="qs-ar">قُلْ</span> (কুল — বলুন), <span class="qs-ar">لَمْ يَلِدْ</span> (লাম ইয়ালিদ — তিনি জন্ম দেননি)।</p>
-      <p style="margin-bottom:0"><b>তাশদিদ (শাদ্দা):</b> হরফের ওপরে ( ّ ) চিহ্ন থাকলে হরফটি দ্বিগুণ করে জোর দিয়ে পড়া হয় — প্রথমটি সাকিন, দ্বিতীয়টি হরকতযুক্ত। উদাহরণ: <span class="qs-ar">رَبّ</span> (রব্ব), <span class="qs-ar">إِنَّ</span> (ইন্না), <span class="qs-ar">مُحَمَّد</span> (মুহাম্মাদ)। নুন ও মিমে শাদ্দা থাকলে গুন্নাহ (নাকের আওয়াজ) করতে হয়।</p>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif; margin-top:22px">তাজউইদের মূল নিয়ম</h3>
-    <p class="sub">(এই সারসংক্ষেপটি ধাপ ৫, ৬ ও ৭-এর বিষয়বস্তু — বিস্তারিত ব্যাখ্যা ও আরও উদাহরণ ঠিক এর পরের ধাপগুলোতে দেওয়া আছে।)</p>
-    <div id="tajwidBody">
-      <details class="acc"><summary>নূন সাকিনা ও তানভিনের বিধান (৪টি)</summary><div class="body">
-        <p><b>১. ইজহার (স্পষ্ট করা):</b> নূন সাকিনা/তানভিনের পর حلقي হরফ (ء ه ع ح غ خ) এলে নূন স্পষ্ট উচ্চারণ হয়। উদাহরণ: مِنْ هَادٍ</p>
-        <p><b>২. ইদগাম (মিলিয়ে দেওয়া):</b> পরের হরফ (ي ر م ل و ن) হলে নূন মিলে যায়; ي م و ن-এর সঙ্গে গুন্নাহসহ, ل ر-এর সঙ্গে গুন্নাহ ছাড়া। উদাহরণ: مَنْ يَعْمَلُ</p>
-        <p><b>৩. ইকলাব (বদলে দেওয়া):</b> পরের হরফ ب হলে নূন م-এ বদলে গুন্নাহসহ পড়া হয়। উদাহরণ: مِنْ بَعْدِ</p>
-        <p><b>৪. ইখফা (গোপন করা):</b> বাকি ১৫ হরফের আগে নূন হালকা গুন্নাহসহ গোপন করে পড়া হয়। উদাহরণ: مِنْ قَبْلُ</p>
-      </div></details>
-      <details class="acc"><summary>মদ্দ (টেনে পড়া)</summary><div class="body">
-        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয়। <b>মদ্দে তাবিয়ি:</b> স্বাভাবিক ১ আলিফ (প্রায় ২ হরকত) টানা। <b>মদ্দে মুত্তাসিল:</b> একই শব্দে মদ্দের পর হামজা এলে ৪–৫ হরকত। <b>মদ্দে মুনফাসিল:</b> আলাদা শব্দে হামজা এলে ২–৫ হরকত। <b>মদ্দে লাজিম:</b> ৬ হরকত টানা ওয়াজিব।</p>
-      </div></details>
-      <details class="acc"><summary>ওয়াকফ (থামা) ও গুন্নাহ</summary><div class="body">
-        <p><b>গুন্নাহ:</b> নূন ও মিমের নাকের আওয়াজ — শদ্দা থাকলে (نّ مّ) এবং ইখফা-ইদগামে গুন্নাহ করতে হয়, পরিমাণ প্রায় ২ হরকত।</p>
-        <p><b>ওয়াকফের চিহ্ন:</b> مـ (থামা উত্তম/লাজিম), ط (থামা যায়), ج (থামা বা চালিয়ে যাওয়া দুটোই যায়), لا (থামবে না), صلى/قلى (চালিয়ে যাওয়া/থামা উত্তম)। আয়াতের শেষে থামাই নিয়ম।</p>
-        <p><b>মাখরাজ:</b> প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ। শিক্ষকের কাছে মুখে মুখে শেখাই এর সঠিক উপায়।</p>
-      </div></details>
-      <details class="acc"><summary>কিভাবে শুরু করবেন</summary><div class="body">
-        <ol class="steps">
-          <li>প্রথমে ২৯টি হরফ চিনুন ও প্রতিটির উচ্চারণ শিখুন (নূরানি কায়দা দিয়ে শুরু করা সবচেয়ে সহজ)।</li>
-          <li>হরকত (জবর, জের, পেশ) ও তানভিন শিখে ছোট ছোট শব্দ পড়া অনুশীলন করুন।</li>
-          <li>হরফ জোড়া দিয়ে শব্দ ও বাক্য পড়া শিখুন; প্রতিদিন অন্তত ১৫–২০ মিনিট অনুশীলন করুন।</li>
-          <li>এরপর তাজউইদের নিয়মসহ ধীরে ধীরে কুরআন পড়া শুরু করুন — প্রথমে ছোট সূরাগুলো (জুয আম্মা)।</li>
-          <li>সম্ভব হলে একজন কারি/শিক্ষকের কাছে তিলাওয়াত শুনিয়ে শুদ্ধ করুন — এটাই সহিহ শেখার পথ।</li>
-        </ol>
-      </div></details>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৫: মাদ্দের নিয়ম (বিস্তারিত)</h3><label class="qs-done"><input type="checkbox" data-qs-step="5"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0">মাদ্দ মানে টেনে পড়া। মাদ্দের হরফ তিনটি: জবরের পর আলিফ, পেশের পর ওয়াও সাকিন, জেরের পর ইয়া সাকিন।</p>
-      <table class="qs-table"><thead><tr><th>মাদ্দের নাম</th><th>পরিমাণ</th><th>উদাহরণ</th></tr></thead><tbody>
-        <tr><td>মাদ্দে তাবেয়ি (আসলি)</td><td>২ হরকত (১ আলিফ)</td><td><span class="qs-ar">قَالَ</span> (ক্বা-লা), <span class="qs-ar">يَقُولُ</span> (ইয়াকূ-লু)</td></tr>
-        <tr><td>মাদ্দে মুনফাসিল</td><td>২–৫ হরকত</td><td><span class="qs-ar">يَا أَيُّهَا</span> (ইয়া— আইয়ুহা) — মাদ্দের পরের শব্দে হামজা</td></tr>
-        <tr><td>মাদ্দে মুত্তাসিল</td><td>৪–৫ হরকত</td><td><span class="qs-ar">جَاءَ</span> (জা—আ), <span class="qs-ar">سَمَاء</span> (সামা—) — একই শব্দে হামজা</td></tr>
-        <tr><td>মাদ্দে লাযিম</td><td>৬ হরকত (ওয়াজিব)</td><td><span class="qs-ar">الضَّالِّينَ</span> (আদ-দোয়া—ল্লীন) — মাদ্দের পর শাদ্দা/সুকুন</td></tr>
-        <tr><td>মাদ্দে লিন</td><td>থামলে ২–৬ হরকত</td><td><span class="qs-ar">خَوْف</span> (খাওফ), <span class="qs-ar">قُرَيْش</span> (কুরাইশ) — জবরের পর ওয়াও/ইয়া সাকিন</td></tr>
-        <tr><td>মাদ্দে আরিজ লিস-সুকুন</td><td>থামলে ২/৪/৬ হরকত</td><td><span class="qs-ar">الْعَالَمِينَ</span> — থামলে শেষ হরফ সাকিন হয়ে মাদ্দ হয়</td></tr>
-      </tbody></table>
-      <p style="margin-bottom:0">অনুশীলন: প্রতিটি উদাহরণ ধীরে ধীরে টেনে পড়ুন — টানার পরিমাণ আঙুল গুনে মাপতে পারেন (এক হরকত ≈ একটি আঙুল ভাঁজ করার সময়)।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৬: নুন সাকিন, তানউইন ও মিম সাকিনের বিধান</h3><label class="qs-done"><input type="checkbox" data-qs-step="6"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0"><b>নুন সাকিন ও তানউইনের ৪ বিধান</b> (পরের হরফ অনুযায়ী):</p>
-      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
-        <tr><td>ইজহার (স্পষ্ট)</td><td>গলার হরফ ء ه ع ح غ خ-এর আগে</td><td><span class="qs-ar">مِنْ هَادٍ</span> (মিন হাদিন)</td></tr>
-        <tr><td>ইদগাম (মিলিয়ে)</td><td>ي ر م ل و ن-এর আগে — ي م و ن-এ গুন্নাহসহ, ل ر-এ গুন্নাহ ছাড়া</td><td><span class="qs-ar">مَنْ يَعْمَلُ</span> (মাই ইয়া'মালু), <span class="qs-ar">مِن رَّبِّهِمْ</span> (মির রব্বিহিম)</td></tr>
-        <tr><td>ইকলাব (বদলে)</td><td>ب-এর আগে — নুন মিম হয়ে গুন্নাহসহ</td><td><span class="qs-ar">مِنْ بَعْدِ</span> (মিম বাদি)</td></tr>
-        <tr><td>ইখফা (গোপন)</td><td>বাকি ১৫ হরফের আগে — হালকা গুন্নাহসহ</td><td><span class="qs-ar">مِنْ قَبْلُ</span> (মিন ক্ববলু)</td></tr>
-      </tbody></table>
-      <p><b>মিম সাকিনের ৩ বিধান:</b></p>
-      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
-        <tr><td>ইখফা শাফাবি</td><td>পরের হরফ ب হলে — গুন্নাহসহ গোপন</td><td><span class="qs-ar">تَرْمِيهِم بِحِجَارَةٍ</span> (তারমিহিম বিহিজারাহ)</td></tr>
-        <tr><td>ইদগাম শাফাবি</td><td>পরের হরফ م হলে — মিলিয়ে গুন্নাহসহ</td><td><span class="qs-ar">لَكُم مَّا كَسَبْتُمْ</span> (লাকুম মা কাসাবতুম)</td></tr>
-        <tr><td>ইজহার শাফাবি</td><td>বাকি সব হরফের আগে স্পষ্ট — و ও ف-এর আগে বিশেষ সতর্কতা</td><td><span class="qs-ar">عَلَيْهِمْ وَلَا</span> (আলাইহিম ওয়ালা)</td></tr>
-      </tbody></table>
-      <p style="margin-bottom:0">গুন্নাহর পরিমাণ প্রায় ২ হরকত — নাকের ভেতর আওয়াজ ধরে রাখা।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৭: ওয়াকফ (থামার নিয়ম ও চিহ্ন)</h3><label class="qs-done"><input type="checkbox" data-qs-step="7"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0">তিলাওয়াতের সময় সঠিক জায়গায় থামা অর্থ ঠিক রাখার জন্য জরুরি। মুসহাফে ছোট ছোট চিহ্ন দিয়ে থামার নির্দেশনা দেওয়া থাকে:</p>
-      <table class="qs-table"><thead><tr><th>চিহ্ন</th><th>অর্থ</th></tr></thead><tbody>
-        <tr><td><span class="qs-ar">م</span></td><td>ওয়াকফে লাযিম — অবশ্যই থামতে হবে, না থামলে অর্থ বদলে যেতে পারে</td></tr>
-        <tr><td><span class="qs-ar">ط</span></td><td>থামা উত্তম</td></tr>
-        <tr><td><span class="qs-ar">ج</span></td><td>থামা ও চালিয়ে যাওয়া — দুটোই জায়েজ</td></tr>
-        <tr><td><span class="qs-ar">قلى</span></td><td>থামা উত্তম (চালানোর চেয়ে)</td></tr>
-        <tr><td><span class="qs-ar">صلى</span></td><td>চালিয়ে যাওয়া উত্তম (থামার চেয়ে)</td></tr>
-        <tr><td><span class="qs-ar">لا</span></td><td>থামা যাবে না — এখানে থামলে অর্থ বিকৃত হয়</td></tr>
-      </tbody></table>
-      <p style="margin-bottom:0"><b>মূল নিয়ম:</b> আয়াতের শেষে (۝ চিহ্নে) থামাই সুন্নাত। থামার সময় শেষ হরফটি সাধারণত সাকিন করে পড়া হয়। অর্থ অসম্পূর্ণ থাকে এমন জায়গায় থামা (ওয়াকফে কাবিহ) থেকে বিরত থাকুন। শ্বাস ফুরিয়ে গেলে এমন জায়গায় থামুন যেখানে অর্থ মোটামুটি পূর্ণ, তারপর একটু পেছন থেকে আবার শুরু করুন।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৮: অনুশীলন পাঠ — শব্দ থেকে সূরা</h3><label class="qs-done"><input type="checkbox" data-qs-step="8"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0"><b>ক) কুরআনের ছোট শব্দ:</b></p>
-      <div class="qs-drills">
-        <span class="qs-chip"><span class="qs-ar">ٱقْرَأْ</span><small>ইকরা — পড়ুন!</small></span>
-        <span class="qs-chip"><span class="qs-ar">خَلَقَ</span><small>খলাক্বা — সৃষ্টি করেছেন</small></span>
-        <span class="qs-chip"><span class="qs-ar">رَبّ</span><small>রব্ব — প্রতিপালক</small></span>
-        <span class="qs-chip"><span class="qs-ar">هُدًى</span><small>হুদা — হেদায়েত</small></span>
-        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
-      </div>
-      <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
-      <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
-      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
-      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
-      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px">
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 112)">সূরা আল-ফালাক</button>
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 113)">সূরা আন-নাস</button>
-      </div>
-      <p class="sub" style="margin-bottom:0">প্রতিটি সূরা প্রথমে ধীরে ধীরে নিজে পড়ুন, তারপর রিডারের অডিও চালিয়ে শুনে শুনে নিজের পড়া মিলিয়ে নিন।</p>
-    </div>
-    <div class="card" style="padding:12px 14px; border-color:var(--gold)">
-      <b>🎓 এবার পূর্ণ কুরআন শরীফ</b>
-      <p style="margin:6px 0 10px">ছোট সূরাগুলো সাবলীল হলে আপনি পূর্ণ কুরআন পড়ার জন্য তৈরি। অ্যাপের কুরআন রিডারে হাফেজি পৃষ্ঠা অনুযায়ী পুরো কুরআন শরীফ পড়তে পারবেন — প্রতিদিন নির্দিষ্ট কয়েক পৃষ্ঠা করে পড়ে এগিয়ে যান।</p>
-      <button class="btn gold" type="button" onclick="showView('quran')">📖 কুরআন (হাফেজি পৃষ্ঠা) রিডারে যান</button>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৯: অগ্রগতি যাচাই</h3><label class="qs-done"><input type="checkbox" data-qs-step="9"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0">প্রতিটি ধাপ শেষ করে উপরের "শেখা শেষ" ঘরে টিক দিয়েছেন তো? এই পেজের একদম ওপরে আপনার মোট অগ্রগতি দেখা যাবে। সব ধাপ সম্পন্ন হলে নিজেকে পরীক্ষা করুন: জুজ আম্মার যেকোনো ছোট সূরা না দেখে-শুনে নিজে পড়তে পারছেন কিনা।</p>
-      <p>সবচেয়ে গুরুত্বপূর্ণ কথা: এই পাঠ শুধু শুরু। সহিহ তিলাওয়াতের জন্য একজন যোগ্য কারি/শিক্ষকের কাছে নিয়মিত তিলাওয়াত শুনিয়ে যাচাই করানো অপরিহার্য — মাখরাজ ও তাজউইদের সূক্ষ্ম ভুল নিজে ধরা কঠিন।</p>
-      <button class="btn" type="button" id="qsReset">↺ অগ্রগতি মুছে আবার শুরু করুন</button>
-    </div>
-  </section>
-
-  <!-- ================= TALEEM ================= -->
-  <section class="view" id="view-taleem">
-    <h2 class="sec">তালিম — দৈনন্দিন দ্বীনি পাঠ</h2>
-    <p class="sub">প্রতিদিনের ছোট্ট একটি তালিম — কুরআনের আয়াত বা হাদিসের আলোকে জীবনঘনিষ্ঠ শিক্ষা। পরিবারের সবাই মিলে পড়ার অভ্যাস করুন।</p>
-    <div id="taleemToday"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">সব তালিমের তালিকা</h3>
-    <div id="taleemList"></div>
-  </section>
-
-  <!-- ================= AMAL TRACKER ================= -->
-  <section class="view" id="view-amal">
-    <h2 class="sec">আমল ট্র্যাকার</h2>
-    <p class="sub">প্রতিদিনের আমলের হিসাব রাখুন — নামাজ, রোজা, কুরআন তিলাওয়াত, যিকির, সদকা ও তাহাজ্জুদ। (হিসাব এই সেশনে থাকে।)</p>
-    <div class="card" id="amalBody"></div>
-  </section>
-
-  <!-- ================= ROZA ================= -->
-  <section class="view" id="view-roza">
-    <h2 class="sec">রোজা — রমজান ও নফল রোজা</h2>
-    <p class="sub">আজকের সেহরি-ইফতারের সময় (সক্রিয় লোকেশন অনুযায়ী), রোজার নিয়ত ও দোয়া, নফল রোজার তালিকা এবং রমজানের পূর্ণ সময়সূচি।</p>
-    <div class="card ramcd">
-      <p class="ramcd-lbl" id="ramCdLbl1">পবিত্র রমজান আসতে বাকি</p>
-      <div class="ramcd-big" id="ramCdBig1">…</div>
-      <p class="ramcd-sub" id="ramCdSub1"></p>
-    </div>
-    <div class="card" style="text-align:center; padding:20px 18px">
-      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center">
-        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
-          <div style="color:var(--ink-2); font-size:14px">সেহরির শেষ সময়</div>
-          <div style="font-size:28px; font-weight:700" id="rozaSehri">—</div>
-        </div>
-        <div style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
-          <div style="color:var(--ink-2); font-size:14px">ইফতারের সময়</div>
-          <div style="font-size:28px; font-weight:700" id="rozaIftar">—</div>
-        </div>
-      </div>
-      <p class="sub" style="margin:12px 0 0" id="rozaNote"></p>
+  <!-- ================= MORE APPS (v4.2, from Profile) ================= -->
+  <section class="view" id="view-moreapps">
+    <h2 class="sec">আরো অ্যাপসমূহ</h2>
+    <p class="sub">আমাদের তৈরি আরো কিছু অ্যাপ ও ওয়েবসাইট — আশা করি এগুলোও আপনার উপকারে আসবে, ইনশাআল্লাহ।</p>
+    <div style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:12px 0; box-shadow:0 4px 14px rgba(5,150,105,.12)">
+      <img src="data:image/png;base64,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

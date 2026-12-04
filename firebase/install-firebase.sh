@@ -51,6 +51,7 @@ if 'daily-islam.p12' not in s:
             keyAlias 'android'
             keyPassword 'dailyislam143'
             storeType 'PKCS12'
+            enableV3Signing true
         }
     }
 """
