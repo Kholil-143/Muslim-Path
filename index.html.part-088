@@ -1,4 +1,4 @@
-লেছেন, দুটি বাক্য জিহ্বায় হালকা, মিজানে ভারী এবং দয়াময়ের কাছে অতি প্রিয় — সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজিম (সহিহ বুখারি: ৬৪০৭)। ফজর ও মাগরিবের পরের মাসনুন জিকির, ঘুমানোর আগের দোয়া ও চলতে-ফিরতে ইস্তিগফার অন্তরে নূর আনে।\nজিকিরের অভ্যাস গড়তে বড় আয়োজনের দরকার নেই। কাজের ফাঁকে, গাড়িতে, হাঁটতে হাঁটতেই জিহ্বা সিক্ত রাখা যায়। যে ঘরে নিয়মিত জিকির হয়, সেখানে শয়তান দূরে থাকে এবং রহমত নাজিল হয়। দুশ্চিন্তার মুহূর্তে ওষুধের আগে একবার মন থেকে আল্লাহকে ডেকে দেখুন — হৃদয়ে এমন প্রশান্তি নামবে, যা দুনিয়ার কোনো সম্পদে কেনা যায় না।" }
+া শান্তির ঠিকানা স্পষ্ট করে দিয়েছেন, জেনে রাখো, আল্লাহর জিকিরেই অন্তরসমূহ প্রশান্ত হয় (সূরা আর-রাদ: ২৮)। জিকির মানে শুধু তসবিহ গোনা নয়, প্রতিটি কাজে আল্লাহকে স্মরণে রাখা, তাঁর নেয়ামতের কথা ভাবা এবং জিহ্বাকে তাঁর প্রশংসায় ব্যস্ত রাখা।\nআল্লাহ তাআলা বলেন, তোমরা আমাকে স্মরণ করো, আমি তোমাদের স্মরণ করব; আমার প্রতি কৃতজ্ঞ হও, অকৃতজ্ঞ হয়ো না (সূরা আল-বাকারা: ১৫২)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, দুটি বাক্য জিহ্বায় হালকা, মিজানে ভারী এবং দয়াময়ের কাছে অতি প্রিয় — সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজিম (সহিহ বুখারি: ৬৪০৭)। ফজর ও মাগরিবের পরের মাসনুন জিকির, ঘুমানোর আগের দোয়া ও চলতে-ফিরতে ইস্তিগফার অন্তরে নূর আনে।\nজিকিরের অভ্যাস গড়তে বড় আয়োজনের দরকার নেই। কাজের ফাঁকে, গাড়িতে, হাঁটতে হাঁটতেই জিহ্বা সিক্ত রাখা যায়। যে ঘরে নিয়মিত জিকির হয়, সেখানে শয়তান দূরে থাকে এবং রহমত নাজিল হয়। দুশ্চিন্তার মুহূর্তে ওষুধের আগে একবার মন থেকে আল্লাহকে ডেকে দেখুন — হৃদয়ে এমন প্রশান্তি নামবে, যা দুনিয়ার কোনো সম্পদে কেনা যায় না।" }
 ];
 $('articleList').innerHTML = ARTICLES.map(function(a){
   var paras = a.b.split('\n').map(function(p){ return '<p>' + p + '</p>'; }).join('');
@@ -148,11 +148,4 @@ function renderAmal(){
     html += '<div class="tk-row"><span class="nm">' + x[1] + '</span><button class="tk' + (amal[x[0]] ? ' done' : '') + '" data-amal="' + x[0] + '">' + (amal[x[0]] ? '✓ হয়েছে' : 'হয়নি') + '</button></div>';
   });
   if (amal.quranMin >= 10) done++;
-  html += '<div class="tk-row"><span class="nm">কুরআন তিলাওয়াত (মিনিট)</span><span><input type="number" id="amalMin" min="0" value="' + amal.quranMin + '" style="width:80px" /> <button class="tk" id="amalMinSave">রাখুন</button></span></div>';
-  html += '<div class="tk-row"><span class="nm">আজকের যিকির (তাসবিহ থেকে)</span><span class="tm">' + bn(tasbih.total) + ' বার</span></div>';
-  var pct = Math.round(done / 9 * 100);
-  html += '<div style="margin-top:16px"><div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-2)"><span>আজকের আমলের অগ্রগতি</span><b>' + bn(pct) + '%</b></div><div style="height:12px; border-radius:8px; background:var(--line); overflow:hidden; margin-top:6px"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg, var(--green-700), var(--gold)); border-radius:8px"></div></div><p class="sub" style="margin:8px 0 0">মোট ৯টি আমলের মধ্যে ' + bn(done) + 'টি সম্পন্ন। আল্লাহ আপনার আমল কবুল করুন।</p></div>';
-  box.innerHTML = html;
-}
-$('amalBody').addEventListener('click', function(e){
-  var tk = e.target.closest('[da
+  html += '<div class="tk-row"><span class="nm">কুরআন তিলাওয়াত (মিনিট)</span><span><input type="number" id="amalMin" min="0" value="' + amal.quranMin + '" style="width:80px" /> <button class="tk" id="amalMinSave

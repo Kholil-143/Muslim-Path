@@ -1,4 +1,29 @@
-{
+url, r.clone()); } catch(e){} return r.json(); });
+        });
+      });
+    }
+    return fetch(url).then(function(r){ return r.json(); });
+  });
+  return p.then(function(d){ hbCache[id] = d; return d; });
+}
+function hbSections(d){
+  var secs = (d.metadata && d.metadata.sections) || {};
+  var html = '<option value="">সব অধ্যায়</option>';
+  Object.keys(secs).forEach(function(k){ if (secs[k]) html += '<option value="' + k + '">' + esc(secs[k]) + '</option>'; });
+  $('hbSecSel').innerHTML = html;
+}
+function hbApply(){
+  var d = hbCache[hbCur]; if (!d) return;
+  var sec = $('hbSecSel').value, q = ($('hbSearch').value || '').trim();
+  hbFiltered = (d.hadiths || []).filter(function(h){
+    if (sec && String((h.reference || {}).book) !== sec) return false;
+    if (q && (h.text || '').indexOf(q) === -1) return false;
+    return true;
+  });
+  hbShown = 0; $('hbList').innerHTML = ''; hbRenderMore();
+  $('hbStatus').textContent = 'মোট ' + bn(hbFiltered.length) + 'টি হাদিস পাওয়া গেছে';
+}
+function hbRenderMore(){
   var d = hbCache[hbCur]; if (!d) return;
   var secs = (d.metadata && d.metadata.sections) || {};
   var chunk = hbFiltered.slice(hbShown, hbShown + 30); hbShown += chunk.length;
@@ -315,20 +340,4 @@ function quizRender(){
       quizState.score >= total * 0.4 ? 'ভালো চেষ্টা! আরও পড়লে আরও ভালো হবে, ইনশাআল্লাহ।' :
       'চেষ্টা চালিয়ে যান — কুরআন-হাদিসের জ্ঞান ধীরে ধীরে বাড়বে, ইনশাআল্লাহ।';
     card.innerHTML = '<div style="text-align:center; padding:14px 0">' +
-      '<div style="font-size:52px; font-weight:700; color:var(--green-800)">' + bn(quizState.score) + '/' + bn(total) + '</div>' +
-      '<p style="font-size:18px; font-weight:600">' + msg + '</p>' +
-      '<button class="btn gold" id="quizAgain">আবার খেলুন</button></div>';
-    $('quizAgain').addEventListener('click', quizStart);
-    return;
-  }
-  var item = QUIZ[quizState.order[quizState.pos]];
-  quizState.answered = false;
-  var opts = '';
-  item.o.forEach(function(o, i){ opts += '<button class="quiz-opt" data-opt="' + i + '">' + o + '</button>'; });
-  card.innerHTML = '<div class="qmeta"><span>প্রশ্ন ' + bn(quizState.pos + 1) + '/' + bn(quizState.order.length) + '</span><span>স্কোর: ' + bn(quizState.score) + '</span></div>' +
-    '<h3 style="margin:4px 0 10px; font-size:19.5px">' + item.q + '</h3>' + opts + '<div id="quizExp"></div>';
-}
-$('quizCard').addEventListener('click', function(e){
-  var b = e.target.closest('[data-opt]'); if (!b || quizState.answered) return;
-  quizState.answered = true;
-  var item = QUIZ[quizState.order[quizS
+      '<div style="
