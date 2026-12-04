@@ -1,4 +1,39 @@
-:</b></p>
+/td><td><span class="qs-ar">لَكُم مَّا كَسَبْتُمْ</span> (লাকুম মা কাসাবতুম)</td></tr>
+        <tr><td>ইজহার শাফাবি</td><td>বাকি সব হরফের আগে স্পষ্ট — و ও ف-এর আগে বিশেষ সতর্কতা</td><td><span class="qs-ar">عَلَيْهِمْ وَلَا</span> (আলাইহিম ওয়ালা)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">গুন্নাহর পরিমাণ প্রায় ২ হরকত — নাকের ভেতর আওয়াজ ধরে রাখা।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৭: ওয়াকফ (থামার নিয়ম ও চিহ্ন)</h3><label class="qs-done"><input type="checkbox" data-qs-step="7"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">তিলাওয়াতের সময় সঠিক জায়গায় থামা অর্থ ঠিক রাখার জন্য জরুরি। মুসহাফে ছোট ছোট চিহ্ন দিয়ে থামার নির্দেশনা দেওয়া থাকে:</p>
+      <table class="qs-table"><thead><tr><th>চিহ্ন</th><th>অর্থ</th></tr></thead><tbody>
+        <tr><td><span class="qs-ar">م</span></td><td>ওয়াকফে লাযিম — অবশ্যই থামতে হবে, না থামলে অর্থ বদলে যেতে পারে</td></tr>
+        <tr><td><span class="qs-ar">ط</span></td><td>থামা উত্তম</td></tr>
+        <tr><td><span class="qs-ar">ج</span></td><td>থামা ও চালিয়ে যাওয়া — দুটোই জায়েজ</td></tr>
+        <tr><td><span class="qs-ar">قلى</span></td><td>থামা উত্তম (চালানোর চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">صلى</span></td><td>চালিয়ে যাওয়া উত্তম (থামার চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">لا</span></td><td>থামা যাবে না — এখানে থামলে অর্থ বিকৃত হয়</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>মূল নিয়ম:</b> আয়াতের শেষে (۝ চিহ্নে) থামাই সুন্নাত। থামার সময় শেষ হরফটি সাধারণত সাকিন করে পড়া হয়। অর্থ অসম্পূর্ণ থাকে এমন জায়গায় থামা (ওয়াকফে কাবিহ) থেকে বিরত থাকুন। শ্বাস ফুরিয়ে গেলে এমন জায়গায় থামুন যেখানে অর্থ মোটামুটি পূর্ণ, তারপর একটু পেছন থেকে আবার শুরু করুন।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৮: অনুশীলন পাঠ — শব্দ থেকে সূরা</h3><label class="qs-done"><input type="checkbox" data-qs-step="8"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>ক) কুরআনের ছোট শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">ٱقْرَأْ</span><small>ইকরা — পড়ুন!</small></span>
+        <span class="qs-chip"><span class="qs-ar">خَلَقَ</span><small>খলাক্বা — সৃষ্টি করেছেন</small></span>
+        <span class="qs-chip"><span class="qs-ar">رَبّ</span><small>রব্ব — প্রতিপালক</small></span>
+        <span class="qs-chip"><span class="qs-ar">هُدًى</span><small>হুদা — হেদায়েত</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+      </div>
+      <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
+      <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
+      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
       <div style="display:flex; flex-wrap:wrap; gap:8px">
         <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
         <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
@@ -36,35 +71,6 @@
     <div class="card" id="amalBody"></div>
   </section>
 
-  <!-- ================= ROZA ================= -->
-  <section class="view" id="view-roza">
-    <h2 class="sec">রোজা — রমজান ও নফল রোজা</h2>
-    <p class="sub">আজকের সেহরি-ইফতারের সময় (সক্রিয় লোকেশন অনুযায়ী), রোজার নিয়ত ও দোয়া, নফল রোজার তালিকা এবং রমজানের পূর্ণ সময়সূচি।</p>
-    <div class="card ramcd">
-      <p class="ramcd-lbl" id="ramCdLbl1">পবিত্র রমজান আসতে বাকি</p>
-      <div class="ramcd-big" id="ramCdBig1">…</div>
-      <p class="ramcd-sub" id="ramCdSub1"></p>
-    </div>
-    <div class="card" style="text-align:center; padding:20px 18px">
-      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center">
-        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
-          <div style="color:var(--ink-2); font-size:14px">সেহরির শেষ সময়</div>
-          <div style="font-size:28px; font-weight:700" id="rozaSehri">—</div>
-        </div>
-        <div style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
-          <div style="color:var(--ink-2); font-size:14px">ইফতারের সময়</div>
-          <div style="font-size:28px; font-weight:700" id="rozaIftar">—</div>
-        </div>
-      </div>
-      <p class="sub" style="margin:12px 0 0" id="rozaNote"></p>
-      <p style="margin:12px 0 0"><button class="btn gold" id="ramadanTableBtn">রমজানের ৩০ দিনের সময়সূচি দেখুন</button></p>
-      <div id="ramadanTable" style="text-align:left; margin-top:14px"></div>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
-    <div id="rozaDuas"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">নফল রোজা</h3>
-    <div id="rozaViewList"></div>
-  </section>
 
   <!-- ================= SUNNAH ================= -->
   <section class="view" id="view-sunnah">
@@ -190,15 +196,4 @@
 <li>এতটাই খোঁড়া যে নিজে হেঁটে জবাইয়ের জায়গা পর্যন্ত যেতে পারে না।</li>
 <li>কান বা লেজের এক-তৃতীয়াংশের বেশি কাটা বা জন্মগতভাবে না থাকা।</li>
 <li>শিং গোড়া থেকে ভেঙে গেছে এমন পশু; তবে জন্মগতভাবে শিং না থাকলে বা শিংয়ের কিছু অংশ ভাঙলে অসুবিধা নেই।</li>
-<li>অধিকাংশ দাঁত পড়ে গেছে এমন পশু।</li>
-<li>এত দুর্বল ও রুগ্‌ণ পশু যে দাঁড়াতে কষ্ট হয়।</li>
-</ul>
-<p>সামান্য ত্রুটি, যেমন কানে ছোট ছিদ্র বা চেরা, শিংয়ের আগা ভাঙা — এসবে কুরবানি হয়ে যাবে, তবে ত্রুটিমুক্ত সুস্থ-সবল পশু বেছে নেওয়াই উত্তম ও তাকওয়ার পরিচয়।</p>
-
-<h4>৫. ভাগ ও শরিক</h4>
-<p>ছাগল, ভেড়া ও দুম্বায় কেবল একজনের পক্ষ থেকে এক ভাগ কুরবানি হবে; এতে শরিক হওয়া যায় না। গরু, মহিষ ও উটে সর্বোচ্চ সাতজন পর্যন্ত শরিক হতে পারবে; ভাগ সাতের কম হতে পারে, তবে কোনো শরিকের অংশ সাত ভাগের এক ভাগের কম হতে পারবে না। (সহিহ মুসলিমে হজরত জাবির রা. থেকে বর্ণিত হয়েছে, সাহাবায়ে কেরাম রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের সঙ্গে উট ও গরুতে সাতজন করে শরিক হয়ে কুরবানি করেছেন।)</p>
-<p>শরিকদের ক্ষেত্রে শর্ত হলো — প্রত্যেক শরিকের নিয়ত হতে হবে আল্লাহর সন্তুষ্টির জন্য কুরবানি করা। কোনো একজন শরিকের নিয়ত যদি শুধু গোশত খাওয়া হয়, তাহলে কারো কুরবানিই সহিহ হবে না। তাই শরিক নির্বাচনে সতর্ক থাকতে হবে; যার উপার্জন সম্পূর্ণ হারাম বলে জানা যায়, তাকে শরিক করা যাবে না, কারণ হারাম মাল দিয়ে ইবাদত কবুল হয় না। গোশত ওজন করে সমানভাবে ভাগ করতে হবে, অনুমানে ভাগ করলে কমবেশি হওয়ার আশঙ্কা থাকে।</p>
-<p>মৃত ব্যক্তির পক্ষ থেকে কুরবানি করা জায়েজ ও সওয়াবের কাজ। মৃতের পক্ষ থেকে করা কুরবানির গোশতের বিধান সাধারণ কুরবানির মতোই; তবে মৃত ব্যক্তি যদি ওসিয়ত করে গিয়ে থাকেন, তাহলে সেই গোশত নিজে না খেয়ে পুরোটা সদকা করে দেওয়া ওয়াজিব। (বাহারে শরিয়ত, ফতোয়ায়ে আলমগিরি) জীবিত ব্যক্তির অনুমতি নিয়ে তার পক্ষ থেকেও কুরবানি করা যায়।</p>
-
-<h4>৬. জবাইয়ের নিয়ম ও দোয়া</h4>
-<p>নিজের কুরবানি নিজ হাতে জবাই করা উত্তম; না পারলে অন্য মুস
+<li>অধিকাংশ দাঁত পড়ে গ
