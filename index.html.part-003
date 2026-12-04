@@ -1,4 +1,8 @@
-লার্ম ও অ্যাপের সব সেটিং</span></span><span class="arn">›</span></button>
+ আমাদের সম্পর্কে.
+         Settings lives ONLY here (no Home tile, no More-grid tile),
+         and the old "অ্যাপের মালিক" owner block is removed entirely. -->
+    <div class="slist" id="profileMenu" style="margin-top:12px">
+      <button class="sitem" data-sub="settings"><span class="tt"><b>সেটিংস</b><span>থিম, লোকেশন, অ্যালার্ম ও অ্যাপের সব সেটিং</span></span><span class="arn">›</span></button>
       <button class="sitem" data-goto="contact"><span class="tt"><b>যোগাযোগ করুন</b><span>ইমেইল, ফোন, WhatsApp, টেলিগ্রাম ও ফেসবুক</span></span><span class="arn">›</span></button>
       <button class="sitem" id="shareAppBtn" type="button"><span class="tt"><b>অ্যাপ শেয়ার করুন</b><span>বন্ধুদের কাছে Muslim Path পৌঁছে দিন</span></span><span class="arn">›</span></button>
       <button class="sitem" data-goto="moreapps"><span class="tt"><b>আরো অ্যাপসমূহ</b><span>আমাদের তৈরি অন্যান্য অ্যাপ ও ওয়েবসাইট</span></span><span class="arn">›</span></button>
@@ -237,4 +241,4 @@
         <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
         <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
       </div>
-      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="qs-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্র
+      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="q

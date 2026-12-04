@@ -473,6 +473,12 @@
   .wq-next{ font-size:13px; }
   .wq-ends{ font-size:12px; }
   .wq-nafl{ font-size:12.5px; }
+  /* v4.5 FIX 6 (Khalilur): the HOME date sub-line (.hb-sub — the
+     বাংলা + ইংরেজি dates under the Hijri line) wrapped the year
+     (২০২৬) onto a second line at 12.5px (measured 392px of text in
+     a 306px box at 360px viewport). Smaller + tighter so the whole
+     line fits on ONE line; the Hijri line itself is untouched. */
+  .hb-sub{ font-size:10px; letter-spacing:-.4px; }
 </style>
 </head>
 <body>
@@ -674,5 +680,4 @@
     <div id="quranListWrap">
       <h2 class="sec">পবিত্র কুরআন</h2>
       <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
-      <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:14px 0 6px; box-shadow:0 4px 14px rgba(5,150,105,.14)">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAABVi0lEQVR4nO2dd5zcdZ3/n982fWZ7z6Z3EhJCQm8iCIgUARXOgljP8/RO/Xl6p57tTu/OdrYTFRsWQFQ6IiAQSkggPaT37GZ7nT7f9vn9MTObyWZmdmZ3ZhPMvngs2Z359M/n3d/fz1cSQgimMIXTFPLJHsAUpnAyMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAUzitMUUAU
+      <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #05

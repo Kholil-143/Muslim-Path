@@ -1,4 +1,4 @@
-থমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
+s-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
     </div>
     <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৪: তানউইন, সুকুন ও তাশদিদ</h3><label class="qs-done"><input type="checkbox" data-qs-step="4"> শেখা শেষ</label></div>
     <div class="card" style="padding:12px 14px">
@@ -156,7 +156,7 @@
         <label>আসর জামাত<input type="time" id="mmAsr" /></label>
         <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
         <label>এশা জামাত<input type="time" id="mmIsha" /></label>
-        <label>জুমা জামাত<input type="time" id="mmJumuah" /></label>
+        <label>জুম'আ জামাত<input type="time" id="mmJumuah" /></label>
       </div>
       <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
     </div>
@@ -181,7 +181,7 @@
   <!-- ================= BAYAN ================= -->
   <section class="view" id="view-bayan">
     <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডিও বয়ান</h2>
-    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুমার বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "ভিডিও ও অডিও বয়ান" অংশে আগের অডিও-ভিডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
+    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুম'আর বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "ভিডিও ও অডিও বয়ান" অংশে আগের অডিও-ভিডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
     <div class="seg" role="group" aria-label="বয়ানের ধরন">
       <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
       <button type="button" id="btabMedia" aria-pressed="false">ভিডিও ও অডিও বয়ান</button>
@@ -209,11 +209,4 @@
   <!-- ================= MIRAS / FARAYEZ (v4.2 NEW) ================= -->
   <section class="view" id="view-miras">
     <h2 class="sec">উত্তরাধিকার হিসাব</h2>
-    <p class="sub">কুরআনে বর্ণিত ফারায়েজ অনুযায়ী মৃত ব্যক্তির সম্পত্তিতে ওয়ারিশদের অংশের হিসাব। প্রথমে মৃতের ঋণ পরিশোধ ও ওসিয়ত (সর্বোচ্চ এক-তৃতীয়াংশ) বাদ দিয়ে যা থাকে, সেই পরিমাণটাই এখানে লিখুন।</p>
-    <div id="mirasWrap"></div>
-  </section>
-
-  <!-- ================= QURBANI GUIDE (v4.2 NEW) ================= -->
-  <section class="view" id="view-qurbani">
-    <h2 class="sec">কুরবানি গাইড</h2>
-    <p class="sub">কুরবানির বিধি-বিধান, প
+    <p class="sub">কুরআনে বর্ণিত ফারায়েজ অনুযায়ী মৃত ব্যক্তির সম্পত্তিতে ওয়ারিশদের অংশের হিসাব। প্রথমে মৃতের ঋণ পরিশোধ ও ওসিয়ত (সর্বোচ্চ এক-তৃতীয়াংশ) ব
