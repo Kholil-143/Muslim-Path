@@ -1,4 +1,5 @@
-সে দুই হাত মেরে মুখ মাসেহ করুন, আবার হাত মেরে কনুইসহ দুই হাত মাসেহ করুন। পানি পাওয়া গেলে তায়াম্মুম ভেঙে যাবে।', s:'সূরা আল-মায়িদা: ৬; সুনানে আবু দাউদ: ৩১৭' },
+য়ে কিছু বের হলে, বায়ু নির্গত হলে, ঘুমালে (শুয়ে বা হেলান দিয়ে), বেহুশ হলে, রক্ত/পুঁজ বের হয়ে গড়িয়ে গেলে, মুখ ভরে বমি হলে এবং নামাজে শব্দ করে হাসলে ওযু ভেঙে যায়। শুধু হাসি (শব্দ ছাড়া) বা সন্দেহে ওযু ভাঙে না।', s:'ফতোয়ায়ে আলমগিরি; বেহেশতি জেওর' },
+ { q:'তায়াম্মুম কখন ও কিভাবে করব?', a:'পানি না পেলে বা পানি ব্যবহারে অসুস্থতা বাড়ার আশঙ্কা থাকলে তায়াম্মুম করা যায়। নিয়ত করে পবিত্র মাটিতে/মাটির জিনিসে দুই হাত মেরে মুখ মাসেহ করুন, আবার হাত মেরে কনুইসহ দুই হাত মাসেহ করুন। পানি পাওয়া গেলে তায়াম্মুম ভেঙে যাবে।', s:'সূরা আল-মায়িদা: ৬; সুনানে আবু দাউদ: ৩১৭' },
  { q:'মৃত ব্যক্তির জন্য কী কী করা যায়?', a:'মৃতের জন্য দোয়া, ইস্তিগফার, তার পক্ষ থেকে সদকা (সদকায়ে জারিয়া) ও হজ করা যায় — এগুলোর সওয়াব মৃতের কাছে পৌঁছায়। কুরআন খতম করে সওয়াব বখশিশ করা অনেক আলেমের মতে জায়েজ। জানাজা ও দাফনে অংশ নেওয়া ফরজে কিফায়া।', s:'সহিহ মুসলিম: ১৬৩১, ২৬৮৩'.replace('ih','হি') },
  { q:'যাকাত কাকে দেওয়া যায়?', a:'যাকাতের হকদার আট শ্রেণি: ফকির, মিসকিন, যাকাত আদায়কারী, নওমুসলিমদের মন জয় করা, দাস মুক্তি, ঋণগ্রস্ত, আল্লাহর পথে ও মুসাফির। নিজের পিতা-মাতা, দাদা-দাদি, সন্তান-নাতি ও স্বামী-স্ত্রীকে যাকাত দেওয়া যায় না। ধনী ও নিসাবের মালিককে যাকাত দেওয়া যাবে না।', s:'সূরা আত-তাওবা: ৬০' },
  { q:'কুরবানি কার ওপর ওয়াজিব?', a:'প্রাপ্তবয়স্ক, মুকিম (মুসাফির নয়), সুস্থ মস্তিষ্ক ও নিসাব পরিমাণ সম্পদের মালিক মুসলিমের ওপর কুরবানি ওয়াজিব (হানাফি মাযহাব)। কুরবানির পশু: ছাগল/ভেড়া ১ বছর, গরু/মহিষ ২ বছর, উট ৫ বছর বয়সী হতে হবে। গরু-উটে সর্বোচ্চ ৭ জন শরিক হওয়া যায়।', s:'সুনানে আবু দাউদ: ২৭৮৮; ফতোয়ায়ে আলমগিরি' },
@@ -248,7 +249,7 @@ function renderProfile(){
       '<div style="max-width:400px; margin:0 auto">' +
       '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
       '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
-      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: v4.4</p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: v4.5</p>' +
       '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
       '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
       '<button class="btn gold" id="pfCreate" style="width:100%">প্রোফাইল তৈরি করুন</button>' +
@@ -284,12 +285,4 @@ function renderProfile(){
   box.innerHTML = '<div class="card" style="text-align:center; padding:24px 20px">' +
     avatarHtml +
     '<h3 style="margin:10px 0 2px; font-size:22px">' + esc(PROFILE.name) + '</h3>' +
-    '<p class="sub" style="margin:0">' + (PROFILE.google ? ('Google অ্যাকাউন্ট' + (PROFILE.email ? ' • ' + esc(PROFILE.email) : '')) : 'সেশন প্রোফাইল • গেস্ট অ্যাকাউন্ট') + '</p>' +
-    (PROFILE.google ? '' : '<div style="max-width:400px; margin:14px auto 0"><button class="gbtn" id="googleBtn2">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button><p id="googleNote2" class="sub" style="margin:10px 0 0; display:none"></p></div>') +
-    '<div class="pstats">' +
-    '<div class="st"><b>' + bn(trackerDoneCount()) + '/৫</b><span>আজকের নামাজ</span></div>' +
-    '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
-    '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
-    '</div>' +
-    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: v4.4</p>' +
-    '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</b
+    '<p class="sub" style="margin:0">' +

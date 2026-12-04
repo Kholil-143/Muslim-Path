@@ -1,4 +1,12 @@
-utton></p>' +
+ (PROFILE.google ? ('Google অ্যাকাউন্ট' + (PROFILE.email ? ' • ' + esc(PROFILE.email) : '')) : 'সেশন প্রোফাইল • গেস্ট অ্যাকাউন্ট') + '</p>' +
+    (PROFILE.google ? '' : '<div style="max-width:400px; margin:14px auto 0"><button class="gbtn" id="googleBtn2">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button><p id="googleNote2" class="sub" style="margin:10px 0 0; display:none"></p></div>') +
+    '<div class="pstats">' +
+    '<div class="st"><b>' + bn(trackerDoneCount()) + '/৫</b><span>আজকের নামাজ</span></div>' +
+    '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
+    '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
+    '</div>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: v4.5</p>' +
+    '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
     '</div>' +
     '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">আমার বুকমার্ক</h3>' + bmkHtml + '</div>';
   var gb2 = $('googleBtn2'); if (gb2) gb2.addEventListener('click', googleSignInFn);
@@ -234,6 +242,4 @@ var KITAB_EXTRA = [
  { t:'সুনানে তিরমিযি খণ্ড ৬', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-6.pdf' },
  { t:'সুনানে নাসায়ি খণ্ড ১', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-1.pdf' },
  { t:'সুনানে নাসায়ি খণ্ড ২', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-2.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ৩', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-3.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ৪', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-4.pdf' },
- { t:'সুনানে ইবনে মাজাহ', a:'ইমাম ইবনে মাজাহ (রহ.)', d:'সিহাহ সিত্তার ষষ্ঠ কিতাব — ফিতনা, যুহদ ও ব্যবসা-বাণিজ্যের অধ্যায়ে সমৃদ্ধ।', pdf:'https://archive.org/download/SunanIbnMajah-1/Sunan
+ { t:'সুনানে নাসায়ি খণ্ড ৩', a:'ইমাম আহমদ ইবনে শু
