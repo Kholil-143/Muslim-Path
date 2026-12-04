@@ -1,4 +1,94 @@
-url, r.clone()); } catch(e){} return r.json(); });
+classList.toggle('playing', on);
+    b.innerHTML = on ? '⏸ চলছে…' : '▶ শুনুন';
+  });
+  $('playAllBtn').textContent = playAllOn ? '⏸ থামান' : '▶ পুরো অংশ শুনুন';
+}
+function playAyah(g, autoNext){
+  playingG = g; playAllOn = !!autoNext;
+  playAudioSmart(audioUrl(g));
+  if (playCtx && playCtx.list){ var ci = playCtx.list.indexOf(g); if (ci > -1){ for (var cj = ci + 1; cj < Math.min(ci + 4, playCtx.list.length); cj++) cacheAudio(audioUrl(playCtx.list[cj])); } }
+  markPlaying();
+  var el = $('ayah-' + g);
+  if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function stopAudio(){
+  player.pause(); playingG = null; playAllOn = false; markPlaying();
+}
+player.addEventListener('ended', function(){
+  if (playAllOn && playCtx && playingG){
+    var i = playCtx.list.indexOf(playingG);
+    if (i > -1 && i < playCtx.list.length - 1){ playAyah(playCtx.list[i + 1], true); return; }
+  }
+  playingG = null; playAllOn = false; markPlaying();
+});
+$('readerBody').addEventListener('click', function(e){
+  var b = e.target.closest('[data-play]'); if (!b) return;
+  var g = +b.getAttribute('data-play');
+  if (playingG === g && !player.paused){ stopAudio(); } else { playAyah(g, false); }
+});
+$('playAllBtn').addEventListener('click', function(){
+  if (playAllOn){ stopAudio(); return; }
+  if (playCtx && playCtx.list.length) playAyah(playCtx.list[0], true);
+});
+/* ---- daily ayah ---- */
+function dayIndex(){ var n = dhakaNow(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000); }
+function renderDailyAyah(){
+  if (!QURAN) return;
+  try {
+    var flat = [];
+    QURAN.surahs.forEach(function(s, si){ s.a.forEach(function(a, ai){ flat.push([si, ai]); }); });
+    var pick = flat[dayIndex() % flat.length];
+    var s = QURAN.surahs[pick[0]], a = s.a[pick[1]];
+    $('dailyAyahAr').textContent = a[0];
+    $('dailyAyahBn').textContent = a[1];
+    $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[pick[0]] + ', আয়াত ' + bn(pick[1] + 1);
+  } catch(e){
+    /* v3.5: never leave the card empty — fall back to flat[0],
+       the first ayah of the Quran (Al-Fatiha 1:1). */
+    try {
+      var fs = QURAN.surahs[0], fa = fs.a[0];
+      $('dailyAyahAr').textContent = fa[0];
+      $('dailyAyahBn').textContent = fa[1];
+      $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[0] + ', আয়াত ' + bn(1);
+    } catch(e2){}
+  }
+}
+loadQuran();
+</script>
+<script>
+/* ================= Hadith ================= */
+
+/* ---------- Big hadith collections (v2.7): thousands of hadith in Bengali ---------- */
+var hbCache = {}, hbCur = 'ben-bukhari', hbShown = 0, hbFiltered = [], hbStarted = false;
+function hbFetch(id){
+  if (hbCache[id]) return Promise.resolve(hbCache[id]);
+  var url = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/' + id + '.json';
+  /* v2.18: every collection is bundled inside the app (assets/hadith/),
+     so the books work fully offline from first install. The CDN + cache
+     path below remains only as a fallback. */
+  var p = fetch('assets/hadith/' + id + '.json').then(function(r){
+    if (!r.ok) throw new Error('bundled copy missing');
+    return r.json();
+  }).catch(function(){
+    /* The four largest collections are bundled as .json.part-NNN chunks
+       (joined here in order) because of snapshot push size limits. */
+    var parts = [], idx = 0;
+    function next(){
+      return fetch('assets/hadith/' + id + '.json.part-' + ('00' + idx).slice(-3)).then(function(r){
+        if (!r.ok){
+          if (!parts.length) throw new Error('bundled copy missing');
+          return JSON.parse(parts.join(''));
+        }
+        return r.text().then(function(t){ parts.push(t); idx++; return next(); });
+      });
+    }
+    return next();
+  }).catch(function(){
+    if ('caches' in window){
+      return caches.open('di-hadith-v1').then(function(c){
+        return c.match(url).then(function(m){
+          if (m) return m.json();
+          return fetch(url).then(function(r){ try { c.put(url, r.clone()); } catch(e){} return r.json(); });
         });
       });
     }
@@ -314,30 +404,4 @@ var QUIZ = [
  { q:'কুরআনে কোন সূরায় বিসমিল্লাহ নেই?', o:['সূরা আল-আনফাল','সূরা আত-তাওবা','সূরা ইউনুস','সূরা হুদ'], a:1, e:'সূরা আত-তাওবার শুরুতে বিসমিল্লাহ লেখা ও পড়া হয় না। অন্যদিকে সূরা আন-নামলের ৩০ নম্বর আয়াতের ভেতরে বিসমিল্লাহ রয়েছে।', s:'তাফসিরে ইবনে কাসির; সহিহ বুখারি: ৪৩৬৪ (প্রসঙ্গ)' },
  { q:'আয়াতুল কুরসি কোন সূরার আয়াত?', o:['সূরা আল-বাকারা: ২৫৫','সূরা আলে-ইমরান: ১৮','সূরা আল-ইখলাস: ১','সূরা ইয়াসিন: ৫৮'], a:0, e:'আয়াতুল কুরসি সূরা আল-বাকারার ২৫৫ নম্বর আয়াত; এটি কুরআনের অন্যতম শ্রেষ্ঠ আয়াত।', s:'সূরা আল-বাকারা: ২৫৫; সহিহ মুসলিম: ৮১০' },
  { q:'সর্বশেষ অবতীর্ণ পূর্ণ সূরা কোনটি বলে প্রসিদ্ধ?', o:['সূরা আন-নাসর','সূরা আল-মায়িদা','সূরা আত-তাওবা','সূরা আল-ফাতহ'], a:0, e:'সূরা আন-নাসরকে সর্বশেষ অবতীর্ণ পূর্ণ সূরা বলা হয়; এটি রাসূলুল্লাহ ﷺ-এর ইন্তিকালের অল্পকাল আগে অবতীর্ণ হয়।', s:'সহিহ বুখারি: ৪২৯৪' },
- { q:'হযরত আদম (আ.)-এর পর দ্বিতীয় নবী কে?', o:['হযরত ইদরিস (আ.)','হযরত নূহ (আ.)','হযরত শীষ (আ.)','হযরত হুদ (আ.)'], a:2, e:'প্রসিদ্ধ বর্ণনা অনুযায়ী হযরত আদম (আ.)-এর পুত্র হযরত শীষ (আ.) তাঁর পরে নবী হন; এরপর হযরত ইদরিস (আ.) ও হযরত নূহ (আ.)।', s:'তারিখ ও সীরাতের কিতাবসমূহ' },
- { q:'দৈনিক ফরজ নামাজ মোট কত রাকাত?', o:['১২ রাকাত','১৭ রাকাত','২০ রাকাত','৩২ রাকাত'], a:1, e:'ফজর ২ + যোহর ৪ + আসর ৪ + মাগরিব ৩ + এশা ৪ = মোট ১৭ রাকাত ফরজ।', s:'সহিহ বুখারি: ৩৪৯ (পাঁচ ওয়াক্ত ফরজ)' },
- { q:'যাকাতের হার শতকরা কত?', o:['১%','২%','২.৫%','৫%'], a:2, e:'নিসাব পরিমাণ সম্পদ এক বছর থাকলে মোট সম্পদের ২.৫% (চল্লিশ ভাগের এক ভাগ) যাকাত দিতে হয়।', s:'সহিহ বুখারি: ১৪৫৪; সূরা আত-তাওবা: ৬০' },
- { q:'কোন শহরকে "মদিনাতুন নবী" বলা হয়?', o:['মক্কা','তায়েফ','ইয়াসরিব (মদিনা)','খায়বার'], a:2, e:'হিজরতের পর ইয়াসরিবের নাম হয় মদিনাতুন নবী (নবীর শহর), সংক্ষেপে মদিনা।', s:'সহিহ বুখারি: ১৮৭১' },
- { q:'উহুদের যুদ্ধ কোন হিজরি সালে হয়?', o:['২ হিজরি','৩ হিজরি','৫ হিজরি','৬ হিজরি'], a:1, e:'উহুদের যুদ্ধ ৩ হিজরির শাওয়াল মাসে সংঘটিত হয়; এতে ৭০ জন সাহাবি শহীদ হন।', s:'সীরাতে ইবনে হিশাম; সহিহ বুখারি: ৪০৪৩' },
- { q:'কুরআন সংকলন (এক খণ্ডে গ্রন্থন) প্রথম কার খিলাফতে হয়?', o:['হযরত উমর (রা.)','হযরত আবু বকর (রা.)','হযরত উসমান (রা.)','হযরত আলী (রা.)'], a:1, e:'ইয়ামামার যুদ্ধে অনেক হাফেজ শহীদ হলে হযরত উমর (রা.)-এর পরামর্শে খলিফা আবু বকর (রা.)-এর আমলে যায়েদ ইবনে সাবিত (রা.) কুরআন সংকলন করেন। পরে উসমান (রা.)-এর আমলে প্রমিত অনুলিপি তৈরি হয়।', s:'সহিহ বুখারি: ৪৯৮৬' }
-];
-var quizState = { order: [], pos: 0, score: 0, answered: false };
-function quizStart(){
-  quizState.order = QUIZ.map(function(_, i){ return i; });
-  for (var i = quizState.order.length - 1; i > 0; i--){
-    var j = Math.floor(Math.random() * (i + 1));
-    var tmp = quizState.order[i]; quizState.order[i] = quizState.order[j]; quizState.order[j] = tmp;
-  }
-  quizState.pos = 0; quizState.score = 0;
-  quizRender();
-}
-function quizRender(){
-  var card = $('quizCard');
-  if (quizState.pos >= quizState.order.length){
-    var total = quizState.order.length;
-    var msg = quizState.score === total ? 'মাশাআল্লাহ! সব উত্তর সঠিক হয়েছে।' :
-      quizState.score >= total * 0.7 ? 'খুব ভালো! আলহামদুলিল্লাহ।' :
-      quizState.score >= total * 0.4 ? 'ভালো চেষ্টা! আরও পড়লে আরও ভালো হবে, ইনশাআল্লাহ।' :
-      'চেষ্টা চালিয়ে যান — কুরআন-হাদিসের জ্ঞান ধীরে ধীরে বাড়বে, ইনশাআল্লাহ।';
-    card.innerHTML = '<div style="text-align:center; padding:14px 0">' +
-      '<div style="
+ { q:'হযরত আদম (আ.)-এর পর দ্বিতীয় নবী কে?', o:['হযরত ইদরিস (আ.)','হযরত নূহ (আ.)','হযরত শীষ (আ.)','হযরত হুদ (আ.)'], a:2, e:'প্রসিদ্ধ বর্ণনা অনুযায়ী হযরত আদম (আ.)-এর পুত্র হযরত শীষ (আ.) তাঁর পরে নবী হ
