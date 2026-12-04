@@ -1,4 +1,6 @@
-data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
+-theme="dark"]):not([data-theme="green"]) .hcard, :root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="green"]) .sitem, :root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="green"]) .name-card, :root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="green"]) details.acc, :root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="green"]) .steps li, :root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="green"]) .krow{ border-color:#000000; }
+:root[data-theme="light"] .krow .kdl, :root:not([data-theme="dark"]):not([data-theme="green"]) .krow .kdl{ border-color:#000000; }
+:root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
 :root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="green"]) .seg button[aria-pressed="true"], :root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="green"]) .chips button[aria-pressed="true"], :root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="green"]) .tk.done{ background:#ffffff; color:#000000; border-color:#000000; }
 :root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="green"]) .hcard .cat{ background:#ffffff; color:#000000; border:1px solid #000000; }
 :root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="green"]) .steps li::before{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
@@ -313,6 +315,113 @@ data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#0
 :root[data-theme="light"] .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="green"]) .wq-live .dot{ background:#000000; }
 :root[data-theme="light"] .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="green"]) .ptable .badge{ border:1px solid #1a1a1a; }
 :root[data-theme="light"] .hchip, :root:not([data-theme="dark"]):not([data-theme="green"]) .hchip{ background:#ffffff; color:#000000; border:1px solid #1a1a1a; }
+  /* ==== v4.4: চলমান card + prayer schedules made smaller (his repeat order, borders included) ==== */
+  .waqt-card{ padding:2px 6px 3px; border-radius:13px; margin-top:6px; }
+  .wq-live{ font-size:11.5px; padding:2px 10px; gap:5px; }
+  .wq-live .dot{ width:7px; height:7px; }
+  .wq-clock{ font-size:15px; }
+  .arcwrap{ max-width:126px; }
+  .wq-ends{ font-size:10.5px; margin-top:1px; }
+  .wq-name{ font-size:clamp(14.5px,3.8vw,17px); }
+  .wq-end{ font-size:11.5px; }
+  .wq-bar{ height:5px; margin:3px 0 2px; }
+  .wq-next{ font-size:11.5px; }
+  .wq-nafl{ font-size:11px; margin-top:3px; }
+  .wq-cd{ font-size:12px; }
+  .hero-prayer{ padding:5px 8px 4px; border-radius:13px; margin-top:6px; }
+  .hero-prayer .ptable td{ padding:1.6px 4px; }
+  .hero-prayer .ptable td:first-child{ font-size:12.5px; }
+  .hero-prayer .ptable td.time{ font-size:13.5px; }
+  .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 3px 0 0 var(--gold); }
+  .hero-prayer .hp-city{ font-size:11px; }
+  .hero-prayer .hp-foot button{ padding:4px 14px; font-size:13px; }
+  #view-prayer .ptable{ font-size:14px; }
+  #view-prayer .ptable th, #view-prayer .ptable td{ padding:7px 10px; }
+  #view-prayer .ptable thead th{ font-size:13.5px; }
+  #view-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 3px 0 0 var(--gold); }
+  /* v4.4 FIX 2 (his screenshot): the prayer-page schedule overflowed the
+     right edge — the অ্যালার্ম buttons were clipped and the table border
+     itself ran off-screen, because the auto table layout sized columns
+     by their longest nowrap content (শেষ notes like "(পরদিন ফজর)").
+     Fixed layout + set column widths keep the whole row on screen. */
+  #view-prayer table.ptable.sched{ table-layout:fixed; width:100%; }
+  #view-prayer table.ptable.sched th, #view-prayer table.ptable.sched td{ padding:7px 6px; overflow:hidden; }
+  #view-prayer table.ptable.sched th:nth-child(1), #view-prayer table.ptable.sched td:nth-child(1){ width:29%; }
+  #view-prayer table.ptable.sched th:nth-child(2), #view-prayer table.ptable.sched td:nth-child(2){ width:23%; }
+  #view-prayer table.ptable.sched th:nth-child(3), #view-prayer table.ptable.sched td:nth-child(3){ width:30%; }
+  #view-prayer table.ptable.sched th:nth-child(4), #view-prayer table.ptable.sched td:nth-child(4){ width:18%; padding-left:2px; padding-right:4px; }
+  #view-prayer table.ptable.sched td{ font-size:13.5px; }
+  #view-prayer table.ptable.sched td.time{ font-size:13.5px; white-space:nowrap; }
+  #view-prayer table.ptable.sched td.end{ white-space:normal; line-height:1.35; }
+  #view-prayer table.ptable.sched td.end small{ font-size:10.5px; white-space:nowrap; }
+  #view-prayer table.ptable.sched .badge{
+    display:inline-block; white-space:nowrap; font-size:10px; padding:0 6px; line-height:1.7; vertical-align:1px;
+  }
+  #view-prayer table.ptable.sched .tk{
+    /* .tk's global min-width:104px (tracker toggles) is what pushed the
+       alarm column off-screen — reset it inside the schedule table. */
+    min-width:0; width:auto; padding:3px 8px; font-size:11.5px; white-space:nowrap; max-width:100%;
+  }
+  /* v4.4 FIX 5+6: the permanent calendar is zoomed out so the WHOLE
+     month — all days and all columns (now incl. সাহরি + ইফতার) — fits
+     the phone width with NO horizontal scrolling. */
+  .caltable th, .caltable td{ padding:2px 2px; font-size:10.5px; }
+  .caltable thead th{ white-space:normal; line-height:1.2; font-size:9.5px; padding:3px 1px; }
+  .caltable td.day{ font-weight:700; }
+  /* v4.4: the alarm rows' azan <select>s sized themselves to their
+     longest option (~323px) and pushed the whole prayer page sideways;
+     cap them so the page never scrolls horizontally. */
+  #view-prayer #alarmRows .tk-row{ flex-wrap:wrap; }
+  #view-prayer #alarmRows .tk-row > span{ min-width:0; max-width:100%; }
+  #view-prayer #alarmRows select{ flex:1 1 128px; min-width:0; max-width:168px; }
+  /* v4.4: with the two year steppers added, keep the calendar head on
+     one line at phone width. */
+  .cal-head{ gap:6px; }
+  .cal-arrow{ width:38px; }
+  .cal-title{ white-space:nowrap; font-size:17.5px; }
+  /* v4.4 FIX 7 (Khalilur): the home tiles' icon chips keep the WHITE
+     theme's vivid colours in EVERY theme — "হোয়াইট থিমে যেমন আছে,
+     ওই রকম"। Tile card surfaces still follow the theme; only the
+     icon chips are pinned (light-theme values, incl. chip shape). */
+  .htile .hic{ border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.18); color:#ffffff; }
+  .hic.c1{ background:#059669; }
+  .hic.c2{ background:#0d9488; }
+  .hic.c3{ background:#2563eb; }
+  .hic.c4{ background:#0284c7; }
+  .hic.c5{ background:#f59e0b; }
+  .hic.c6{ background:#ea580c; }
+  .hic.c7{ background:#e11d48; }
+  .hic.c8{ background:#7c3aed; }
+  /* v4.4 FIX 8 (Khalilur): (a) the footer Bismillah is BLACK in the
+     white theme (a v4.3 rule had turned it gold #fbbf24); dark/green
+     themes keep their gold. (b) The tagline sits on ONE centred line;
+     the bold app name is white on dark/green, black on white. */
+  :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="green"]) footer .ar{ color:#000000; }
+  footer p.ftag{ white-space:nowrap; font-size:11px; letter-spacing:-.2px; }
+  footer p.ftag b{ color:#ffffff; }
+  :root[data-theme="light"] footer p.ftag b, :root:not([data-theme="dark"]):not([data-theme="green"]) footer p.ftag b{ color:#000000; }
+  /* v4.4 FIX 3 PRO (Khalilur: "আরেকটু প্রফেশনাল"): degree ring with
+     ticks every 15° (long at cardinals) + degree numbers, a needle
+     with a counterweight tail gliding on cumulative rotation, the
+     Kaaba marker as a black-and-gold badge ON the ring, a centred
+     readout (heading / qibla / distance) and a green ALIGNED state. */
+  .compass .dial svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .compass .needle{ transition:transform .15s linear; }
+  .compass .needle::after{
+    content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+    border:5px solid transparent; border-bottom:0; border-top:17px solid var(--ink-2); opacity:.8;
+  }
+  .compass .qmark .qm-icon{
+    width:37px; height:37px; margin:0 auto; display:grid; place-items:center; font-size:21px;
+    background:#171208; border:2px solid var(--gold); border-radius:50%;
+  }
+  .qread{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:12px; font-size:13.5px; color:var(--ink-2); }
+  .qread b{ color:var(--ink); font-size:15.5px; }
+  .qaligned{ text-align:center; margin:9px 0 0; font-weight:700; font-size:16.5px; color:#15803d; }
+  :root[data-theme="dark"] .qaligned, :root[data-theme="green"] .qaligned{ color:#4ade80; }
+  .compass.aligned .ring{ border-color:#22c55e; box-shadow:0 0 0 5px rgba(34,197,94,.22), var(--card-shadow); }
+  .compass.aligned .qmark .qm-icon{ border-color:#22c55e; box-shadow:0 0 16px rgba(34,197,94,.7); }
+  .compass.aligned .qmark .qm-lbl{ background:#15803d; border-color:#22c55e; }
 </style>
 </head>
 <body>
@@ -415,7 +524,7 @@ data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#0
   <!-- ================= PRAYER ================= -->
   <section class="view" id="view-prayer">
     <h2 class="sec">নামাজের সময়সূচি</h2>
-    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সেহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
+    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সাহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
     <div class="controls">
       <label>জেলা / শহর
         <select id="citySel"></select>
@@ -451,14 +560,14 @@ data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#0
       <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
     </details>
     <div class="card" style="padding:6px 0; overflow:hidden">
-      <table class="ptable">
+      <table class="ptable sched">
         <thead><tr><th>নামাজ</th><th>শুরু</th><th>শেষ</th><th>অ্যালার্ম</th></tr></thead>
         <tbody id="prayerBody"></tbody>
       </table>
     </div>
     <div class="card" style="padding:12px 14px; margin-top:14px; text-align:center">
-      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজের সময়সূচি</button>
-      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময় — বেছে নেওয়া জেলা অনুযায়ী।</p>
+      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজ ও সাহরি-ইফতারের সময়সূচি</button>
+      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময়, সঙ্গে সাহরি ও ইফতার — বেছে নেওয়া জেলা অনুযায়ী।</p>
     </div>
     <div class="card" style="padding:14px 16px; margin-top:14px">
       <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
@@ -471,7 +580,7 @@ data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#0
     </div>
     <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
       <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
-      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সেহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম এখন অ্যাপ বন্ধ থাকলেও ঠিক ওয়াক্তের সময় বাজবে — ফোন ঘুমন্ত থাকলেও আজান শোনা যাবে। আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
+      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সাহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম এখন অ্যাপ বন্ধ থাকলেও ঠিক ওয়াক্তের সময় বাজবে — ফোন ঘুমন্ত থাকলেও আজান শোনা যাবে। আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
       <div id="alarmRows"></div>
       <div class="zform" style="margin-top:14px">
         <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
@@ -498,7 +607,9 @@ data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#0
     <p class="sub" id="calLocNote"></p>
     <div class="cal-head">
       <button type="button" class="cal-arrow" id="calPrev" aria-label="আগের মাস">‹</button>
+      <button type="button" class="cal-arrow" id="calYearPrev" aria-label="আগের বছর">«</button>
       <span class="cal-title" id="calTitle">—</span>
+      <button type="button" class="cal-arrow" id="calYearNext" aria-label="পরের বছর">»</button>
       <button type="button" class="cal-arrow" id="calNext" aria-label="পরের মাস">›</button>
     </div>
     <div class="card" style="padding:6px 0; overflow-x:auto">
@@ -513,4 +624,4 @@ data-theme="dark"]):not([data-theme="green"]) .btn{ background:#ffffff; color:#0
       <h2 class="sec">পবিত্র কুরআন</h2>
       <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
       <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:14px 0 6px; box-shadow:0 4px 14px rgba(5,150,105,.14)">
-        <img src="data:image/png;base64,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
+        <img src="data:image/png;base64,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

@@ -274,14 +274,28 @@
     border:3px solid var(--gold); box-shadow:var(--card-shadow);
   }
   .compass .dial{ position:absolute; inset:0; transition:transform .18s linear; }
-  .compass .dial .dir{ position:absolute; left:50%; top:7px; transform:translateX(-50%); font-weight:700; font-size:17px; color:var(--danger); }
-  .compass .dial .dir.e{ top:50%; left:auto; right:10px; transform:translateY(-50%); color:var(--ink-2); font-size:14px; }
-  .compass .dial .dir.s{ top:auto; bottom:7px; color:var(--ink-2); font-size:14px; }
-  .compass .dial .dir.w{ top:50%; left:10px; transform:translateY(-50%); color:var(--ink-2); font-size:14px; }
-  .compass .kaaba{ position:absolute; left:50%; top:15%; transform:translate(-50%,-50%); font-size:30px; }
+  .compass .dial .dir{ position:absolute; left:50%; top:7px; transform:translateX(-50%); font-weight:700; font-size:16px; color:var(--danger); white-space:nowrap; }
+  .compass .dial .dir.e{ top:50%; left:auto; right:7px; transform:translateY(-50%); color:var(--ink-2); font-size:13px; }
+  .compass .dial .dir.s{ top:auto; bottom:7px; color:var(--ink-2); font-size:13.5px; }
+  .compass .dial .dir.w{ top:50%; left:7px; transform:translateY(-50%); color:var(--ink-2); font-size:13px; }
   .compass .needle{
     position:absolute; left:50%; top:50%; width:4px; height:41%; transform-origin:50% 100%;
     transform:translate(-50%,-100%); background:linear-gradient(var(--gold), var(--green-700)); border-radius:4px;
+  }
+  .compass .needle::before{
+    content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+    border:6.5px solid transparent; border-top:0; border-bottom:11px solid var(--gold);
+  }
+  /* v4.4: Qibla marker — sits on the rim at the computed bearing, always
+     upright, with its own কিবলা pill label. */
+  .compass .qmark{
+    position:absolute; left:50%; top:11%; transform:translate(-50%,-50%);
+    text-align:center; pointer-events:none; z-index:3; line-height:1;
+  }
+  .compass .qmark .qm-icon{ display:block; font-size:23px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .compass .qmark .qm-lbl{
+    display:inline-block; margin-top:2px; font-size:10.5px; font-weight:700; line-height:1.5;
+    background:var(--green-800); color:#ffffff; border:1px solid var(--gold); border-radius:999px; padding:0 7px;
   }
   .compass .pin{ position:absolute; left:50%; top:50%; width:16px; height:16px; transform:translate(-50%,-50%); border-radius:50%; background:var(--green-800); border:2.5px solid var(--gold); }
 
@@ -894,6 +908,4 @@
 :root[data-theme="light"] .hero-prayer .hp-loc button, :root:not([data-theme="dark"]):not([data-theme="green"]) .hero-prayer .hp-loc button{ background:#ffffff; color:#000000; border-color:#000000; }
 :root[data-theme="light"] .ptable thead th, :root:not([data-theme="dark"]):not([data-theme="green"]) .ptable thead th, :root[data-theme="light"] .rakat thead th, :root:not([data-theme="dark"]):not([data-theme="green"]) .rakat thead th{ background:#ffffff; color:#000000; border-bottom:1px solid #000000; }
 :root[data-theme="light"] .htile, :root:not([data-theme="dark"]):not([data-theme="green"]) .htile{ background:#ffffff; border:1px solid #000000; color:#000000; box-shadow:0 2px 8px rgba(20,17,12,.10); }
-:root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="green"]) .card, :root[data-theme="light"] .hcard, :root:not([data-theme="dark"]):not([data-theme="green"]) .hcard, :root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="green"]) .sitem, :root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="green"]) .name-card, :root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="green"]) details.acc, :root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="green"]) .steps li, :root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="green"]) .krow{ border-color:#000000; }
-:root[data-theme="light"] .krow .kdl, :root:not([data-theme="dark"]):not([data-theme="green"]) .krow .kdl{ border-color:#000000; }
-:root[data-theme="light"] .btn, :root:not([
+:root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="green"]) .card, :root[data-theme="light"] .hcard, :root:not([data
