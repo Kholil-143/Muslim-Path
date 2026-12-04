@@ -1,4 +1,9 @@
-রাই উত্তম।</li>' +
+ারি: ৫৫৬৫; সহিহ মুসলিম: ১৯৬৬)।</p></div></details>' +
+ '<details class="acc"><summary>মহিলাদের হজের বিশেষ নিয়ম</summary><div class="body"><ol class="steps">' +
+ '<li><b>মাহরাম:</b> হানাফি মতে মহিলা মাহরাম (স্বামী বা যার সঙ্গে বিবাহ চিরদিন হারাম এমন আত্মীয়) ছাড়া হজের সফরে যাবেন না — "কোনো নারী মাহরাম ছাড়া সফর করবে না" (সহিহ বুখারি: ১৮৬২; সহিহ মুসলিম: ১৩৪১)।</li>' +
+ '<li><b>পোশাক:</b> ইহরামে স্বাভাবিক সেলাই করা পোশাকই পরা যাবে; তবে মুখ ঢাকা (নিকাব) ও গ্লাভস পরা যাবে না। পর্দার প্রয়োজনে মুখের সামনে এমনভাবে কাপড় ঝুলিয়ে রাখা যায় যেন তা মুখে না লাগে।</li>' +
+ '<li><b>তালবিয়া ও রমল:</b> তালবিয়া নিচু স্বরে পড়বেন। তাওয়াফে রমল (দ্রুত হাঁটা) ও সায়িতে দ্রুত হাঁটা মহিলাদের জন্য নয়।</li>' +
+ '<li><b>হাজরে আসওয়াদ:</b> ভিড়ের মধ্যে না গিয়ে দূর থেকে ইশারা করাই উত্তম।</li>' +
  '<li><b>চুল কাটা:</b> মহিলাদের হলক নেই — আঙুলের এক গাঁট (আনমুলা) পরিমাণ চুল কাটলেই কসর হবে (সুনানে আবু দাউদ: ১৯৮৫)।</li>' +
  '<li><b>ঋতুস্রাব/নিফাস:</b> এ অবস্থায় তাওয়াফ ছাড়া হজের সব কাজ করা যাবে; পবিত্র হওয়ার পর তাওয়াফে জিয়ারত করবেন (হযরত আয়েশা রা.-এর ঘটনা — সহিহ বুখারি: ৩০৫)। তাওয়াফে ওয়াদা (বিদায়ী তাওয়াফ) ঋতুবতী মহিলার জন্য মাফ (সহিহ বুখারি: ১৭৫৫; সহিহ মুসলিম: ১৩২৮)।</li>' +
  '</ol></div></details>' +
@@ -409,27 +414,4 @@ var SPECIAL_DAYS = [
  { m:9, d:1, t:'মাহে রমজান শুরু', d:'রোজার মাসের প্রথম দিন' },
  { m:9, d:27, t:'শবে কদর (সম্ভাব্য)', d:'লাইলাতুল কদর — হাজার মাসের চেয়ে উত্তম রাত; শেষ দশকের বেজোড় রাতগুলোতে অন্বেষণ করুন' },
  { m:10, d:1, t:'ঈদুল ফিতর', d:'রমজানের রোজা শেষে আনন্দের ঈদ; ঈদের আগে ফিতরা দেওয়া ওয়াজিব' },
- { m:12, d:9, t:'আরাফার দিন', d:'হজের প্রধান দিন; হাজিদের বাইরে অন্যদের জন্য রোজা রাখা উত্তম' },
- { m:12, d:10, t:'ঈদুল আজহা', d:'কুরবানির ঈদ; হযরত ইবরাহিম (আ.)-এর ত্যাগের স্মরণ' }
-];
-function hijriOf(d){
-  var h = hijriBD(d); if (!h) return null;
-  return { day: h.day, month: h.monthNum, year: h.year };
-}
-function renderDays(){
-  var now = dhakaNow();
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var rows = SPECIAL_DAYS.map(function(sd){
-    var found = null;
-    for (var i = 0; i < 380; i++){
-      var dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-      var h = hijriOf(dt);
-      if (h && h.month === sd.m && h.day === sd.d){ found = { date: dt, away: i }; break; }
-    }
-    return { sd: sd, found: found };
-  }).filter(function(r){ return r.found; }).sort(function(a, b){ return a.found.away - b.found.away; });
-  $('daysList').innerHTML = rows.map(function(r){
-    var dt = r.found.date;
-    var dateStr = new Intl.DateTimeFormat('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(dt);
-    var away = r.found.away === 0 ? 'আজ' : (r.found.away === 1 ? 'আগামীকাল' : bn(r.found.away) + ' দিন পর');
-    return '<div class="dayrow"><div class="dt"><b>' + bn(r.sd.d) + '</b><span>' + ['','মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'][r.sd.m] + '</span></di
+ { m:12, d:9, t:'আরাফার দিন', d:'হজের প্রধান দিন; হাজিদের বাইরে অ

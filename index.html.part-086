@@ -1,4 +1,20 @@
-l = JSON.parse(localStorage.getItem('di_kitab_dl_v2') || '{}'); } catch (e) { kitabDl = {}; }
+){ var c = KITAB_CLASS_OF[k.t]; return c ? c.slice() : []; }
+function kitabClassOf(k){ var c = kitabClassesOf(k); return c.length ? c[0] : null; }
+window.kitabCloseClass = function(){ kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); };
+kitabRefreshLocal(false);
+/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
+   archive.org does NOT send CORS headers for its PDF files, so the PDFs
+   themselves cannot be fetched into the app. The reader therefore uses
+   archive.org's BookReader page images (the same scans the PDFs were
+   made from): page images load as plain <img> (no CORS needed) and, for
+   offline use, are stored in Cache Storage ('di-kitab-v2') through
+   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
+   whose page images archive.org does not provide. */
+var KITAB_CACHE = 'di-kitab-v2';
+var kitabTab = 'all', kitabAuthor = '';
+var kitabDl = {}, kitabProg = {}, kitabBmk = {};
+try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk_v2') || '{}'); } catch (e) { kitabBmk = {}; }
+try { kitabDl = JSON.parse(localStorage.getItem('di_kitab_dl_v2') || '{}'); } catch (e) { kitabDl = {}; }
 function kitabSaveDl(){ try { localStorage.setItem('di_kitab_dl_v2', JSON.stringify(kitabDl)); } catch (e) {} }
 function kitabSaveBmk(){ try { localStorage.setItem('di_kitab_bmk_v2', JSON.stringify(kitabBmk)); } catch (e) {} }
 function kitabSrc(k){
@@ -466,5 +482,4 @@ $('letterGrid').innerHTML = LETTERS.map(function(L){
 
 /* ---------- Taleem ---------- */
 var TALEEM = [
- { t:'আজকের তালিম: নিয়তের গুরুত্ব', b:'সব আমলের ভিত্তি হলো নিয়ত। কোনো কাজ বাইরে থেকে যত বড়ই হোক, নিয়ত বিশুদ্ধ না হলে আল্লাহর কাছে তার মূল্য নেই। আবার ছোট্ট একটি কাজও খাঁটি নিয়তের কারণে পাহাড়সম সওয়াবের হয়। তাই প্রতিটি কাজের আগে নিজেকে প্রশ্ন করুন: আমি এটি কার জন্য করছি?', s:'সহিহ বুখারি: ১; সহিহ মুসলিম: ১৯০৭' },
- { t:'আজকের তালিম: সত্যবাদিতা', b:'সত্য মানুষকে পুণ্যের দিকে নিয়ে যায়, আর পুণ্য জান্নাতের দিকে। যে ব্যক্তি সত্য বলতে থাকে, আল্লাহর কাছে সে "সিদ্দিক" (পরম সত্যবাদী) হিসেবে লিখিত হয়। আর মিথ্যা পাপের দিকে নিয়ে যায়, পাপ জাহান্নামের দিকে।', s:'সহিহ বুখারি: ৬০৯৪; সহিহ মুসলিম: 
+ { t:'আজকের তালিম: নিয়তের গুরুত্ব', b:'সব আমলের ভিত্তি হলো নিয়ত। কোনো কাজ বাইরে থেকে যত বড়ই হোক, নিয়ত বিশুদ্ধ না হলে আল্লাহর কাছে তার মূল্য নেই। আ

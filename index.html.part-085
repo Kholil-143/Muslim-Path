@@ -1,4 +1,6 @@
-A6%BE%20%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%AE%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%20updet%20pdf.pdf' },
+— বাংলা সংস্করণ (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/MT-shorhe-akaid-2%5BAlmodina.com%5D_text.pdf' },
+ { t:'নুখবাতুল ফিকার', a:'হাফিজ ইবনে হাজার আসকালানি (রহ.)', d:'উসুলে হাদিসের সবচেয়ে প্রসিদ্ধ প্রাথমিক কিতাব — বাংলা শরহসহ (ইসলামিয়া কুতুবখানা)।', pdf:'https://archive.org/download/kawmi/MT-Nukhbatil-Fikar%5BAlmodina.com%5D_text.pdf' },
+ { t:'মুয়াত্তা ইমাম মুহাম্মদ', a:'ইমাম মুহাম্মদ ইবনে হাসান আশ-শায়বানি (রহ.)', d:'ইমাম মালিকের মুয়াত্তার ইমাম মুহাম্মদের বর্ণনা — আরবি (৩ খণ্ড)।', pdf:'https://archive.org/download/AriyanrasikulUpdetPdf-muyatta-imam-muhammod/%E0%A6%AE%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%AE%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%20updet%20pdf.pdf' },
  { t:'বেহেশতী গাওহার', a:'মাওলানা আশরাফ আলী থানভি (রহ.)', d:'বেহেশতি জেওরের লেখকের আরেকটি অমূল্য গ্রন্থ — বাংলা অনুবাদ: মাওলানা আহমদ মায়মূন (ইসলামিয়া কুতুবখানা, ঢাকা)।', pdf:'https://boisomogro.com/?bsg_dl=68021' },
  { t:'পাঞ্জেগঞ্জ', a:'ফার্সি ব্যাকরণের প্রসিদ্ধ সংকলন', d:'ফার্সি সরফ-নাহুর পাঁচটি প্রসিদ্ধ রিসালার সংকলন — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Panje-Ganj%5BAlmodina.com%5D_text.pdf' },
  { t:'ইলমুস সরফ', a:'মাওলানা মুশতাক আহমদ চরথাওলী (রহ.)', d:'আরবি সরফ (শব্দরূপবিদ্যা) শেখার প্রসিদ্ধ কিতাব — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Ilmus-sorof%5BAlmodina.com%5D_text.pdf' },
@@ -205,20 +207,4 @@ var KITAB_CLASS_OF = {
 var kitabClass = null;
 var kitabOpenIdx = -1;
 window.kitabClassOpen = false;
-function kitabClassesOf(k){ var c = KITAB_CLASS_OF[k.t]; return c ? c.slice() : []; }
-function kitabClassOf(k){ var c = kitabClassesOf(k); return c.length ? c[0] : null; }
-window.kitabCloseClass = function(){ kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); };
-kitabRefreshLocal(false);
-/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
-   archive.org does NOT send CORS headers for its PDF files, so the PDFs
-   themselves cannot be fetched into the app. The reader therefore uses
-   archive.org's BookReader page images (the same scans the PDFs were
-   made from): page images load as plain <img> (no CORS needed) and, for
-   offline use, are stored in Cache Storage ('di-kitab-v2') through
-   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
-   whose page images archive.org does not provide. */
-var KITAB_CACHE = 'di-kitab-v2';
-var kitabTab = 'all', kitabAuthor = '';
-var kitabDl = {}, kitabProg = {}, kitabBmk = {};
-try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk_v2') || '{}'); } catch (e) { kitabBmk = {}; }
-try { kitabD
+function kitabClassesOf(k

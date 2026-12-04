@@ -1,4 +1,5 @@
-২৬০৭' },
+বার ছোট্ট একটি কাজও খাঁটি নিয়তের কারণে পাহাড়সম সওয়াবের হয়। তাই প্রতিটি কাজের আগে নিজেকে প্রশ্ন করুন: আমি এটি কার জন্য করছি?', s:'সহিহ বুখারি: ১; সহিহ মুসলিম: ১৯০৭' },
+ { t:'আজকের তালিম: সত্যবাদিতা', b:'সত্য মানুষকে পুণ্যের দিকে নিয়ে যায়, আর পুণ্য জান্নাতের দিকে। যে ব্যক্তি সত্য বলতে থাকে, আল্লাহর কাছে সে "সিদ্দিক" (পরম সত্যবাদী) হিসেবে লিখিত হয়। আর মিথ্যা পাপের দিকে নিয়ে যায়, পাপ জাহান্নামের দিকে।', s:'সহিহ বুখারি: ৬০৯৪; সহিহ মুসলিম: ২৬০৭' },
  { t:'আজকের তালিম: রাগ নিয়ন্ত্রণ', b:'প্রকৃত শক্তিশালী সে নয় যে কুস্তিতে হারাতে পারে; প্রকৃত শক্তিশালী সে, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে। রাগ এলে ওযু করুন, দাঁড়িয়ে থাকলে বসুন, বসে থাকলে শুয়ে পড়ুন — শয়তান আগুন থেকে সৃষ্টি, আর আগুন পানিতে নেভে।', s:'সহিহ বুখারি: ৬১১৪; সুনানে আবু দাউদ: ৪৭৮২' },
  { t:'আজকের তালিম: প্রতিবেশীর হক', b:'জিবরাইল (আ.) রাসূলুল্লাহ ﷺ-কে প্রতিবেশী সম্পর্কে এত বেশি উপদেশ দিতেন যে তিনি ভেবেছিলেন প্রতিবেশীকে উত্তরাধিকারী বানানো হবে। প্রতিবেশী ক্ষুধার্ত থাকতে নিজে পেট ভরে খাওয়া পূর্ণ ঈমানের পরিচয় নয়।', s:'সহিহ বুখারি: ৬০১৪; সহিহ মুসলিম: ৪৭' },
  { t:'আজকের তালিম: সময়ের মূল্য', b:'দুটি নেয়ামতের ব্যাপারে অধিকাংশ মানুষ প্রতারিত: সুস্থতা ও অবসর সময়। সময় একবার গেলে আর ফিরে আসে না। প্রতিদিন অন্তত কিছু সময় কুরআন, যিকির ও দ্বীন শেখার জন্য নির্দিষ্ট করুন — ছোট কিন্তু নিয়মিত আমলই আল্লাহর প্রিয়।', s:'সহিহ বুখারি: ৬৪১২, ৬৪৬৪' },
@@ -166,26 +167,4 @@ function renderLastRead(){
   if (!LASTREAD){ box.innerHTML = ''; return; }
   var label = LASTREAD.mode === 'surah' ? ('সূরা ' + SURA_BN[LASTREAD.idx]) : ('পারা ' + bn(LASTREAD.idx + 1) + ' — ' + JUZ_NAMES[LASTREAD.idx]);
   box.innerHTML = '<div class="card" style="margin-bottom:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap"><div style="flex:1; min-width:210px"><b>শেষ পড়া</b><br><span style="color:var(--ink-2)">' + label + ' — আয়াত ' + bn(LASTREAD.ai + 1) + ' পর্যন্ত পড়েছেন (এই সেশনে)</span></div><button class="btn gold" id="resumeBtn">পড়া চালিয়ে যান</button></div>';
-  $('resumeBtn').addEventListener('click', function(){
-    var lr = LASTREAD; showView('quran'); openReader(lr.mode, lr.idx);
-    setTimeout(function(){
-      var el = $('ayah-' + globalAyah(lr.si, lr.ai));
-      if (el){ el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--gold)'; setTimeout(function(){ el.style.outline = ''; }, 2600); }
-    }, 800);
-  });
-}
-$('readerBody').addEventListener('click', function(e){
-  var b = e.target.closest('[data-lr]'); if (!b) return;
-  var p = b.getAttribute('data-lr').split(':');
-  setLastRead(readerState.mode, readerState.idx, +p[0], +p[1]);
-  toast('থামার চিহ্ন রাখা হয়েছে — প্রোফাইলে পাবেন');
-});
-
-/* ---------- Hijri calendar ---------- */
-(function renderHijriCal(){
-  var box = $('hijriCal'); if (!box) return;
-  var now = dhakaNow(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var h0 = hijriOf(today); if (!h0) return;
-  var first = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (h0.day - 1));
-  for (var adj = -2; adj <= 2; adj++){
-    var cand = new Date(fi
+  $('resumeBtn').addEventListener
