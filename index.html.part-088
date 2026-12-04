@@ -1,118 +1,260 @@
-ে তিরমিযি খণ্ড ৩', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-3.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৪', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-4.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৫', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-5.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৬', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-6.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ১', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-1.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ২', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-2.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ৩', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-3.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ৪', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-4.pdf' },
- { t:'সুনানে ইবনে মাজাহ', a:'ইমাম ইবনে মাজাহ (রহ.)', d:'সিহাহ সিত্তার ষষ্ঠ কিতাব — ফিতনা, যুহদ ও ব্যবসা-বাণিজ্যের অধ্যায়ে সমৃদ্ধ।', pdf:'https://archive.org/download/SunanIbnMajah-1/SunanIbnMajah-1.pdf' },
- { t:'ফার্সি কি পেহলি কিতাব', a:'ফার্সি ভাষার প্রাথমিক পাঠ্যবই', d:'ফার্সি শেখার প্রথম ধাপের প্রসিদ্ধ পাঠ্যবই — ফার্সি মূলপাঠ, উর্দু অনুবাদসহ সংস্করণ।', pdf:'https://archive.org/download/kawmi/T-bangla-urdo-farshe-pahelee%5BAlmodina.com%5D_text.pdf' },
- { t:'উর্দু কি পেহলি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার প্রথম পাঠ্যবই — মাদরাসার প্রাথমিক জামাতে বহুল পঠিত।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20ki%20paheli%20kitab.pdf' },
- { t:'উর্দু কি দোসরি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার দ্বিতীয় ধাপের পাঠ্যবই — পেহলি কিতাবের পরের স্তর।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20Ka%20Dusri%20Kitab%202.pdf' },
- { t:'সহজ নুজহাতুল কারী', a:'তাজউইদ ও ক্বিরাতের প্রাথমিক কিতাব', d:'কুরআন তিলাওয়াতের সহিহ উচ্চারণ ও তাজউইদ শেখার সহজ বাংলা কিতাব — কওমি মাদরাসার প্রাথমিক পাঠ্য।', pdf:'https://archive.org/download/kawmi/T-Nuzhatul-Kari%5BAlmodina.com%5D_text.pdf' },
- { t:'এসো আরবি শিখি (খণ্ড ১)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'বাংলা ভাষায় আরবি শেখার সবচেয়ে জনপ্রিয় বই — শুরু থেকে ধাপে ধাপে আরবি ভাষা ও ব্যাকরণ (১ম খণ্ড)।', pdf:'https://archive.org/download/3-easo-arbi-shikhi/3_easo_arbi_shikhi.pdf' },
- { t:'এসো আরবি শিখি (খণ্ড ২)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'এসো আরবি শিখি সিরিজের ২য় খণ্ড — ১ম খণ্ডের পরের ধাপের আরবি পাঠ ও ব্যাকরণ। দ্রষ্টব্য: অনলাইনে এই বইটি তিন খণ্ড একত্রে বাঁধাই করা একটিমাত্র স্ক্যান হিসেবেই পাওয়া যায়; এই ফাইলের ১০৩–২৫৪ পৃষ্ঠায় ২য় খণ্ডটি রয়েছে।', pdf:'https://archive.org/download/esho-arbi-shikhi/%E0%A6%8F%E0%A6%B8%E0%A7%8B%20%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B6%E0%A6%BF%E0%A6%96%E0%A6%BF%20(1).pdf' },
- { t:'এসো আরবি শিখি (খণ্ড ৩)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'এসো আরবি শিখি সিরিজের ৩য় (শেষ) খণ্ড — উন্নত আরবি পাঠ, রচনা ও ব্যাকরণ। দ্রষ্টব্য: অনলাইনে এই বইটি তিন খণ্ড একত্রে বাঁধাই করা একটিমাত্র স্ক্যান হিসেবেই পাওয়া যায়; এই ফাইলের ২৫৫–৪৪৬ পৃষ্ঠায় ৩য় খণ্ডটি রয়েছে।', pdf:'https://archive.org/download/esho-arbi-shikhi/%E0%A6%8F%E0%A6%B8%E0%A7%8B%20%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B6%E0%A6%BF%E0%A6%96%E0%A6%BF%20(1).pdf' },
- { t:'মিজান আত-তামরিন', a:'মাওলানা আবু তাহের মিসবাহ', d:'মিজান জামাতের তামরিন (অনুশীলন) কিতাব — আত তামরীনুল কিতাবী; আরবি লেখা ও বাক্য গঠনের লিখিত অনুশীলনী।', pdf:'https://archive.org/download/3-at-tamrinul-kitabi/3_at_tamrinul_kitabi.pdf' },
- { t:'পান্দেনামা', a:'শায়খ ফরিদুদ্দিন আত্তার (রহ.)', d:'ফরিদুদ্দিন আত্তারের বিখ্যাত ফার্সি নসিহত-কাব্যের বাংলা সংস্করণ — নৈতিক শিক্ষার উপদেশমালা।', pdf:'https://archive.org/download/PandeNamaBangla/Pande%20Nama%20Bangla.pdf' },
- { t:'তারিখুল ইসলাম', a:'ইসলামের ইতিহাস', d:'ইসলামের ইতিহাসের প্রাথমিক পাঠ্য — প্রশ্নোত্তর আকারে সাজানো বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/M-Tarekhul-islam-part-1%5BAlmodina.com%5D_text.pdf' },
- { t:'শরহে মিয়াতে আমেল', a:'আরবি ব্যাকরণের প্রসিদ্ধ শরহ', d:'আল-আওয়ামিলুল মিয়াহ (মিয়াতে আমেল) গ্রন্থের প্রসিদ্ধ আরবি শরহ — নাহু শেখার ভিত্তি।', pdf:'https://archive.org/download/kawmi/N-Sarhe-meaate-Amal%5BAlmodina.com%5D_text.pdf' },
- { t:'রাওজাতুল আদব', a:'মাওলানা মুশতাক আহমদ চরথাওলী (রহ.)', d:'আরবি সাহিত্য (আদব) পাঠের প্রসিদ্ধ কিতাব — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Rowjatul-arab%5BAlmodina.com%5D_text.pdf' },
- { t:'গুলিস্তা', a:'শায়খ সাদি শিরাজি (রহ.)', d:'শায়খ সাদির বিশ্ববিখ্যাত গুলিস্তান — আরবি অনুবাদ সংস্করণ; গল্প ও কবিতায় নৈতিক শিক্ষা।', pdf:'https://drive.google.com/uc?export=download&id=1kfRxSbKaX1SQBaYv2WVRNM8TBfhd-VET' },
- { t:'ইলমুস সিগা', a:'মুফতি ইনায়াত আহমদ (রহ.)', d:'সহজ ইলমুছ ছীগাহ — আরবি সরফের সিগা (ক্রিয়ার রূপ) শেখার কিতাব (বাংলা অনুবাদ, আল কাউসার প্রকাশনী)।', pdf:'https://archive.org/download/kawmi/H-Ilmus-Sigah%5BAlmodina.com%5D_text.pdf' },
- { t:'কায়লুবি', a:'ভাষান্তর: মাওলানা আব্দুর রহিম মুহাম্মদ নোমান', d:'সহজ কালয়ূবী (আরবি-বাংলা) — হেদায়াতুন নাহু জামাতের পাঠ্য আরবি কিতাব।', pdf:'https://archive.org/download/kawmi/H-Kaloobi%5BAlmodina.com%5D_text.pdf' },
- { t:'মান্তিক (তাইসিরুল মান্তিক)', a:'ওমর আবদুল্লাহ কামিল', d:'তাইসিরুল মান্তিকের আরবি অধ্যয়ন-সহায়িকা (মুজাক্কিরাহ) — যুক্তিবিদ্যা (মান্তিক) শেখার প্রাথমিক ধাপ।', pdf:'https://drive.google.com/uc?export=download&id=1qD2VoCaVfHI1l8RUxtEN0xihV4Ks__PS' },
- { t:'শরহে জামি', a:'মোল্লা নুরুদ্দিন আবদুর রহমান জামি (রহ.)', d:'কাফিয়ার সবচেয়ে প্রসিদ্ধ শরহ "ফাওয়াইদে জামিয়া" — বাংলা সংস্করণ।', pdf:'https://archive.org/download/SharheJamiBangla/Sharhe%20Jami%20Bangla.pdf' },
- { t:'কানযুদ দাকায়েক খণ্ড ১', a:'আবুল বারাকাত আন-নাসাফি (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন — আরবি মূলপাঠ।', pdf:'https://drive.google.com/uc?export=download&id=144JOCYSnWmIytOumLXkl_Z26B9VqOYPw' },
- { t:'কানযুদ দাকায়েক খণ্ড ২', a:'আবুল বারাকাত আন-নাসাফি (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন — আরবি মূলপাঠ।', pdf:'https://drive.google.com/uc?export=download&id=1bvz9ZbejhSRATW_Hb_R9ueO_BaLp-tMR' },
- { t:'উসুলুশ শাশি', a:'নিজামুদ্দিন আশ-শাশি (রহ.)', d:'উসুলে ফিকহের প্রাথমিক ও প্রসিদ্ধ কিতাব — বাংলা শরহসহ সংস্করণ।', pdf:'https://archive.org/download/SharheUshulushShashiBangla/Sharhe%20Ushulush%20Shashi%20Bangla.pdf' },
- { t:'শরহে তাহযিব', a:'তাহযিবুল মান্তিকের আরবি শরহ', d:'তাফতাজানির তাহযিবুল মান্তিক গ্রন্থের আরবি শরহ — মান্তিকের গভীর অধ্যয়ন (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/S-At-takrib-shorhe-tahzib%5BAlmodina.com%5D_text.pdf' },
- { t:'দুরুসুল বালাগাত', a:'হিফনি নাসিফ ও অন্যান্য', d:'আরবি বালাগাত (অলংকারশাস্ত্র) শেখার প্রসিদ্ধ আরবি পাঠ্যবই।', pdf:'https://archive.org/download/DurusulBalagat/Durusul%20Balagat.pdf' },
- { t:'মুখতাসারুল মা\'আনি', a:'সাদুদ্দিন তাফতাজানি (রহ.)', d:'বালাগাতের বিখ্যাত কিতাব "মুতাওয়াল"-এর সংক্ষেপ — আরবি মূলপাঠ (৩ খণ্ড)।', pdf:'https://archive.org/download/kawmi/J-Mukhtasarul-maani%5BAlmodina.com%5D_text.pdf' },
- { t:'শরহে বেকায়া খণ্ড ১', a:'সদরুশ শরিয়াহ (রহ.)', d:'ওয়িকায়ার প্রসিদ্ধ শরহ — হানাফি ফিকহের গভীর অধ্যয়নের কিতাব (আরবি, ২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/S-Shorhe-bekaya%5BAlmodina.com%5D_text.pdf' },
- { t:'শরহে বেকায়া খণ্ড ২', a:'সদরুশ শরিয়াহ (রহ.)', d:'ওয়িকায়ার প্রসিদ্ধ শরহ — হানাফি ফিকহের গভীর অধ্যয়নের কিতাব (আরবি, ২ খণ্ড)।', pdf:'https://archive.org/download/sohoj-shrohe-bekaya-2-hmsharif.com/sohoj_shrohe_bekaya_2%20%5Bhmsharif.com%5D.pdf' },
- { t:'মাকামাতে হারিরী', a:'আবু মুহাম্মদ আল-কাসিম আল-হারিরি (রহ.)', d:'আরবি সাহিত্যের অমর কীর্তি — বায়রুত সংস্করণ (আরবি মূলপাঠ)।', pdf:'https://archive.org/download/kawmi/S-Makamate-hariri%5BAlmodina.com%5D_text.pdf' },
- { t:'ইসলামী অর্থনীতি', a:'মুফতী মুহাম্মদ তাকী উসমানী', d:'"ইসলাম ও আধুনিক অর্থনীতি ও ব্যবসায়নীতি" — আধুনিক অর্থব্যবস্থা ও ব্যবসা-বাণিজ্যের শরয়ী বিশ্লেষণ (বাংলা অনুবাদ)।', pdf:'https://drive.google.com/uc?export=download&id=1Oz4eflrcBmoYijGfcd6yYRvljhPzxY1W' },
- { t:'শরহুল আকায়েদ খণ্ড ১', a:'সাদুদ্দিন তাফতাজানি (রহ.)', d:'আকায়েদে নসফির প্রসিদ্ধ শরহ — বাংলা সংস্করণ (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/MT-Shorhe%20akaid-1%5BAlmodina.com%5D_text.pdf' },
- { t:'শরহুল আকায়েদ খণ্ড ২', a:'সাদুদ্দিন তাফতাজানি (রহ.)', d:'আকায়েদে নসফির প্রসিদ্ধ শরহ — বাংলা সংস্করণ (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/MT-shorhe-akaid-2%5BAlmodina.com%5D_text.pdf' },
- { t:'নুখবাতুল ফিকার', a:'হাফিজ ইবনে হাজার আসকালানি (রহ.)', d:'উসুলে হাদিসের সবচেয়ে প্রসিদ্ধ প্রাথমিক কিতাব — বাংলা শরহসহ (ইসলামিয়া কুতুবখানা)।', pdf:'https://archive.org/download/kawmi/MT-Nukhbatil-Fikar%5BAlmodina.com%5D_text.pdf' },
- { t:'মুয়াত্তা ইমাম মুহাম্মদ', a:'ইমাম মুহাম্মদ ইবনে হাসান আশ-শায়বানি (রহ.)', d:'ইমাম মালিকের মুয়াত্তার ইমাম মুহাম্মদের বর্ণনা — আরবি (৩ খণ্ড)।', pdf:'https://archive.org/download/AriyanrasikulUpdetPdf-muyatta-imam-muhammod/%E0%A6%AE%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%AE%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%20updet%20pdf.pdf' },
- { t:'বেহেশতী গাওহার', a:'মাওলানা আশরাফ আলী থানভি (রহ.)', d:'বেহেশতি জেওরের লেখকের আরেকটি অমূল্য গ্রন্থ — বাংলা অনুবাদ: মাওলানা আহমদ মায়মূন (ইসলামিয়া কুতুবখানা, ঢাকা)।', pdf:'https://boisomogro.com/?bsg_dl=68021' },
- { t:'পাঞ্জেগঞ্জ', a:'ফার্সি ব্যাকরণের প্রসিদ্ধ সংকলন', d:'ফার্সি সরফ-নাহুর পাঁচটি প্রসিদ্ধ রিসালার সংকলন — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Panje-Ganj%5BAlmodina.com%5D_text.pdf' },
- { t:'ইলমুস সরফ', a:'মাওলানা মুশতাক আহমদ চরথাওলী (রহ.)', d:'আরবি সরফ (শব্দরূপবিদ্যা) শেখার প্রসিদ্ধ কিতাব — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Ilmus-sorof%5BAlmodina.com%5D_text.pdf' },
- { t:'মালাবুদ্দা মিনহু', a:'কাজী ছানাউল্লাহ পানিপথী (রহ.)', d:'প্রশ্নোত্তরে মা-লা-বুদ্দা মিনহু — হানাফি ফিকহের অপরিহার্য মাসআলার কিতাব (বাংলা অনুবাদ: মাওলানা আনোয়ার হোসাইন)।', pdf:'https://archive.org/download/kawmi/N-Mala-Buddah-minho%5BAlmodina.com%5D_text.pdf' },
- { t:'তারিখে মিল্লাত (২য় খণ্ড)', a:'কাজী জয়নুল আবেদীন সাজ্জাদ মিরাঠী (রহ.)', d:'ইসলামের ইতিহাস — ২য় খণ্ড: খেলাফতে রাশেদা (বাংলা অনুবাদ: মাওলানা লিয়াকত আলী, আল কাউসার প্রকাশনী)।', pdf:'https://archive.org/download/kawmi/H-Tarekhe-mellat-part-2%5BAlmodina.com%5D_text.pdf' },
- { t:'সিরাজী', a:'ইমাম সিরাজুদ্দিন আস-সাজাওয়ান্দি (রহ.)', d:'আল-ফারাইদ আস-সিরাজিয়্যা — ইলমুল ফারায়েজ (উত্তরাধিকার আইন) শাস্ত্রের প্রসিদ্ধ মতন (আরবি)।', pdf:'https://archive.org/download/kawmi/J-Kashfur-razi-fi-holle-siraji_text.pdf' },
- { t:'আল ফাউজুল কাবির', a:'শাহ ওয়ালিউল্লাহ দেহলভী (রহ.)', d:'"আল-ফাউজুল কাবির ফি উসুলিত তাফসির" — উসুলে তাফসিরের বিশ্ববিখ্যাত কিতাব (আরবি মূলপাঠ)।', pdf:'https://archive.org/download/kawmi/J-Al-faujul-kabir-fee-usolit-Tafsir%5BAlmodina.com%5D_text.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ১', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-1%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ২', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-2%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৩', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-3%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৪', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-4%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৫', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-5%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৬', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-6%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৭', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-7%29.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ১', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। প্রথম খণ্ড: তাহারাত, সালাত, যাকাত, সাওম ও হজসহ মৌলিক ইবাদতের বিস্তারিত মাসআলা।', pdf:'https://archive.org/download/kawmi/J-Ashraful-hidayah-part-1%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ২', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। দ্বিতীয় খণ্ড: নিকাহ, তালাকসহ পারিবারিক আইন ও হুদূদ-দণ্ডবিধির বিস্তারিত আলোচনা।', pdf:'https://archive.org/download/kawmi/J-Ashraful-hidayah-part-2%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৩', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। তৃতীয় খণ্ড: ক্রয়-বিক্রয়সহ অর্থব্যবস্থা ও বিচারিক বিধানের বিস্তারিত মাসআলা।', pdf:'https://archive.org/download/kawmi/J-Ashraful-hidayah-part-3%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৪', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। চতুর্থ খণ্ড: মুয়ামালাত, অংশীদারি (শিরকত) ও ওয়াকফ সংক্রান্ত বিস্তারিত বিধান।', pdf:'https://drive.google.com/uc?export=download&id=1lnU3x8YmCjL1T4c_e-IE5fgyDCpyCKz7' },
- { t:'আশরাফুল হিদায়া খণ্ড ৫', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। পঞ্চম খণ্ড: বাণিজ্যিক আইন, বন্ধক (রাহন) ও সারফসহ মুয়ামালাতের বিস্তারিত মাসআলা।', pdf:'https://archive.org/download/kawmi/MT-Ashraful-hidayah-part-5%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৬', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। ষষ্ঠ খণ্ড: বিচারব্যবস্থা, মামলা (দাওয়া) ও সাক্ষ্য সংক্রান্ত বিস্তারিত বিধান।', pdf:'https://archive.org/download/kawmi/MT-Ashraful-hidayah-part-6%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৯', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। নবম খণ্ড: জিনায়াত (অপরাধ), দিয়াত, ওসিয়ত ও ফারায়েজ (উত্তরাধিকার) সংক্রান্ত বিস্তারিত বিধান।', pdf:'https://archive.org/download/kawmi/MT-Ashraful-hidayah-part-9%5BAlmodina.com%5D_text.pdf' },
- { t:'নুরুল ইজাহ', a:'হাসান ইবনে আম্মার আশ-শুরুনবুলালি (রহ.)', d:'ইবাদতের মাসআলার সহজ ও সংক্ষিপ্ত কিতাব — ফিকহ শেখার শুরুতে পঠিত।', pdf:'https://archive.org/download/NurulIzahBangla/Nurul%20Izah%20Bangla.pdf' },
- { t:'আকীদাতুত তাহাবী', a:'ইমাম আবু জাফর আহমাদ আত-তাহাবি (রহ.)', d:'আহলে সুন্নাত ওয়াল জামাতের আকিদা — ইমাম তাহাবি (রহ.)-এর মূল মতন (আরবি মূলপাঠ ও বাংলা অনুবাদ); কোনো শরহ বা ব্যাখ্যা নয়। জালালাইন জামাতের পাঠ্য।', pdf:'https://archive.org/download/bn_imam_tahabi_likhito_ahle_sunnat_wal_jamater_akida/bn_imam_tahabi_likhito_ahle_sunnat_wal_jamater_akida.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ১', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-1%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ২', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-2%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৩', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-3%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৪', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-4%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৫', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-5%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৬', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-6%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৭', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-7%29.pdf' },
- { t:'হেদায়েতুন নাহু', a:'সরফ-নাহুর প্রসিদ্ধ কিতাব', d:'আরবি ব্যাকরণ (নাহু) শেখার প্রসিদ্ধ কিতাব — বাংলা ব্যাখ্যাসহ।', pdf:'https://archive.org/download/HedayatunNahuBangla/Hedayatun%20Nahu%20Bangla.pdf' },
- { t:'কাফিয়া', a:'ইবনে হাজিব (রহ.)', d:'ইবনে হাজিবের নাহুর বিখ্যাত মতন — ব্যাকরণের গভীর অধ্যয়নের ভিত্তি।', pdf:'https://archive.org/download/kawmi/K-Kafia%5BAlmodina.com%5D_text.pdf' },
- { t:'মিযানুস সরফ', a:'সরফের প্রাথমিক কিতাব', d:'আরবি সরফ (শব্দরূপ) শেখার প্রাথমিক কিতাব — প্রশ্নোত্তরে সাজানো।', pdf:'https://archive.org/download/proshnottore-mizanus-sorof-eleyas-salman/proshnottore-mizanus-sorof-eleyas-salman%20.pdf' },
- { t:'তালিমুল ইসলাম', a:'মুফতি কিফায়াতুল্লাহ (রহ.)', d:'ঈমান, ইবাদত ও আখলাকের প্রাথমিক শিক্ষার প্রসিদ্ধ বই — প্রশ্নোত্তর আকারে।', pdf:'https://archive.org/download/madrasah_201610/talimul%20islam.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ১', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part1.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ২', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part2.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৩', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part3.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৪', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part4.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৫', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part5.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৬', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part6.pdf' },
- { t:'মুনতাখাব হাদিস', a:'মাওলানা মুহাম্মদ ইউসুফ কান্ধলভি (রহ.)', d:'ঈমান, নামাজ, ইলম, যিকির, ইকরাম ও দাওয়াত — ছয় গুণের ওপর বাছাইকৃত হাদিসের সংকলন।', pdf:'https://archive.org/download/azharmea-www.eelm.weebly.com-skype-id-azharmea/Muntakhab%20Hadith.pdf' },
- { t:'নুরুল আনওয়ার (কিতাবুল্লাহ)', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — কিতাবুল্লাহ অংশ (বাংলা সংস্করণের ১ম খণ্ড)।', pdf:'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Alim%20Bnagla%20(Part-1).pdf' },
- { t:'নুরুল আনওয়ার (কিতাবুস সুন্নাহ)', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — কিতাবুস সুন্নাহ অংশ (বাংলা সংস্করণের ২য় খণ্ড)।', pdf:'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Fazil%20Bnagla%20(Part-2).pdf' },
- { t:'সহিহ হাদিসে কুদসি', a:'হাদিসে কুদসির সংকলন', d:'হাদিসে কুদসির বাংলা সংকলন — যেসব হাদিসে আল্লাহ নিজে বাণী দিয়েছেন।', pdf:'https://archive.org/download/0968-pdf-islam-translation-bengali-language-sahih-hadise-qudsi/0968%20pdf%20%20islam%20translation%20bengali%20language%20%20%20%20%20sahih_hadise_qudsi.pdf' },
- { t:'উর্দু কি তেসরি কিতাব', a:'মুফতি মাহমূদুল হাসান', d:'উর্দু শেখার তৃতীয় ধাপের পাঠ্যবই — পেহলি ও দোসরি কিতাবের পরের স্তর (আল-কাউসার প্রকাশনী); তাইসির জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/T-Urdo-ke-tesere-ketab%5BAlmodina.com%5D_text.pdf' },
- { t:'কারিমা', a:'শায়খ সাদী (রহ.)', d:'শেখ সাদীর বিখ্যাত ফার্সি নসিহত-কাব্য — অর্থ ও বঙ্গানুবাদসহ; মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Karima-1%5BAlmodina.com%5D_text.pdf' },
- { t:'সফওয়াতুল মাসাদির', a:'মাওলানা মুশতাক আহমদ চরথাওলী', d:'আরবি মাসদার (ধাতু) শেখার নির্ভরযোগ্য কিতাব — বাংলা অর্থসহ মাসদারের সুবিন্যস্ত তালিকা; মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Safwatul-Masader%5BAlmodina.com%5D_text.pdf' },
- { t:'বাকুরাতুল আদব', a:'মাওলানা সায়্যেদ আব্দুল আহাদ কাসেমী', d:'আরবি আদব (সাহিত্য) শেখার প্রাথমিক কিতাব — আরবী-উর্দূ-বাংলা (আল-আকসা লাইব্রেরী); মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Bakoratul-adab%5BAlmodina.com%5D_text.pdf' },
- { t:'জামালুল কুরআন', a:'মাওলানা আশরাফ আলী থানভী (রহ.)', d:'হাকীমুল উম্মত থানভী (রহ.)-এর তাজউইদ শিক্ষার সংক্ষিপ্ত ও সহজ কিতাব — "দশ মিনিটে তাজবীদ শিক্ষা"সহ; মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Jamalul-Quran-10-munite%20a-tajweed-shikha_text.pdf' },
- { t:'আল ফিকহুল মুয়াসসার', a:'মাওলানা শফীকুর রহমান নদভী', d:'সহজ ও সরল ভাষায় ফিকহের প্রাথমিক মাসআলা-মাসায়েল — ভাষান্তর: মাওলানা আশরাফ হালিমী; নাহবেমির জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/N-Al-fiqahul-mooassar%5BAlmodina.com%5D_text.pdf' },
- { t:'সীরাতে খাতামুল আম্বিয়া', a:'মুফতি মুহাম্মদ শফী (রহ.)', d:'শেষ নবী হযরত মুহাম্মদ ﷺ-এর সংক্ষিপ্ত ও প্রামাণ্য জীবনী (এমদাদিয়া লাইব্রেরী, ঢাকা); নাহবেমির জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/N-Serate-khatabun-ambiya%5BAlmodina.com%5D_text.pdf' },
- { t:'যাদুত তালিবিন', a:'মাওলানা আশেক এলাহী বুলন্দশহরী (রহ.)', d:'মিশকাতুল মাসাবিহ থেকে সংকলিত নির্বাচিত হাদিসের সংকলন — তালিবে ইলমের পাথেয়; হেদায়াতুন্নাহু জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/H-Jadut-taleben%5BAlmodina.com%5D_text.pdf' },
- { t:'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ১)', a:'আবুল হাসান আহমদ ইবনে মুহাম্মদ আল-কুদূরী (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন মুখতাসারুল কুদুরির আরবি-বাংলা শরহ "মিসবাহুন নূরী" (ইসলামিয়া কুতুবখানা, ঢাকা) — ১ম খণ্ড; কাফিয়া জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/K-Al-misbahun-nuri-shorhe-mukhtasarul-kuduri-part-1_text.pdf' },
- { t:'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ২)', a:'আবুল হাসান আহমদ ইবনে মুহাম্মদ আল-কুদূরী (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন মুখতাসারুল কুদুরির আরবি-বাংলা শরহ "মিসবাহুন নূরী" (ইসলামিয়া কুতুবখানা, ঢাকা) — ২য় খণ্ড; কাফিয়া জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/K-Al-misbahun-nuri-shorhe-mukhtasarul-kuduri-part-2_text.pdf' },
- { t:'নাফহাতুল আরব', a:'শায়খুল আদব মাওলানা এজাজ আলী (রহ.)', d:'আরবি সাহিত্য ও রচনা শেখার প্রসিদ্ধ কিতাব (ইসলামিয়া কুতুবখানা); কাফিয়া জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/K-Nufhatul-Arab%5BAlmodina.com%5D_text.pdf' },
- { t:'আলফিয়াতুল হাদিস', a:'মাওলানা মনযূর নোমানী (রহ.)', d:'হাদিস ও উসুলে হাদিসের ওপর রচিত প্রসিদ্ধ গ্রন্থের আরবি-বাংলা সংস্করণ — অনুবাদ: মুফতী মোবারক উল্লাহ; শরহে জামি পর্যায়ের পাঠ্য (অ্যাপে কাফিয়া জামাতের তালিকায়)।', pdf:'https://archive.org/download/kawmi/S-Alfiyatul-hadith%5BAlmodina.com%5D_text.pdf' },
- { t:'তালিমুল মুতা’য়াল্লিম', a:'শায়খ বুরহানুদ্দিন আয-যারনুজি (রহ.)', d:'"শিক্ষার্থীর জন্য পথনির্দেশ" — ইলম অর্জনের আদব, নিয়ত ও পদ্ধতি নিয়ে যুগান্তকারী গ্রন্থ; জালালাইন জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/J-Talimul-motaallim%5BAlmodina.com%5D_text.pdf' },
- { t:'লামিয়াতুল মু’জিজাত', a:'মাওলানা হাবীবুর রহমান', d:'রাসূলুল্লাহ ﷺ-এর একশত মু’জিজা নিয়ে কবিতা আকারে রচিত প্রসিদ্ধ গ্রন্থ (ইসলামিয়া কুতুবখানা); জালালাইন জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/J-Lamiyatul-mojizat%5BAlmodina.com%5D_text.pdf' },
- { t:'তাফসিরে বাইজাবি', a:'কাজী নাসিরুদ্দিন আব্দুল্লাহ ইবনে উমর আল-বাইজাবি (রহ.)', d:'"আনওয়ারুত তানজিল ওয়া আসরারুত তাউইল" — সংক্ষিপ্ত অথচ গভীর এই তাফসিরের মিশকাত জামাতে পঠিত অংশ (মুকাদ্দিমাসহ)।', pdf:'https://archive.org/download/kawmi/MT-Tafsirul-Bayzabi%5BAlmodina.com%5D_text.pdf' },
- { t:'দেওবন্দ আন্দোলন: ইতিহাস, ঐতিহ্য, অবদান', a:'আবুল ফাতাহ মুহাম্মদ ইয়াহইয়া', d:'দেওবন্দ আন্দোলনের ইতিহাস, ঐতিহ্য ও অবদান নিয়ে গবেষণামূলক গ্রন্থ — বেফাক কর্তৃক ফযীলত (মিশকাত) জামাতের "তাহরীকে দেওবন্দ" বিষয়ের পাঠ্যপুস্তক হিসেবে অনুমোদিত।', pdf:'https://archive.org/download/kawmi/MT-Deoband-Andolon%5BAlmodina.com%5D_text.pdf' },
- { t:'আদাবুল মুফরাদ', a:'ইমাম বুখারি (রহ.)', d:'দৈনন্দিন জীবনের শিষ্টাচার ও চরিত্র গঠনের অনন্য হাদিস গ্রন্থ — পিতামাতা, আত্মীয়, প্রতিবেশী ও সমাজজীবনের আদব-কায়দার বিস্তারিত সংকলন (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/AlAdabulMufradBanglaByIslamicFoundation/Al-Adabul%20Mufrad%20%28Bangla%20by%20Islamic%20Foundation%29.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ১', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%201.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ২', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%20%202.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ৩', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%20%203.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ৪', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%20%204.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ৫', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%205.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ১', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ২', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%A8%E0%A7%9F%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৩', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%A9%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৪', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%AA%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৫', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%AB%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৬', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%AC%E0%A6%B7%E0%A7%8D%E0%A6%A0%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মুসনাদে আহমাদ খণ্ড ১', a:'ইমাম আহমদ ইবনে হাম্বল (রহ.)', d:'বিশাল হাদিস ভান্ডার মুসনাদে আহমাদের বাংলা অনুবাদ (ইসলামিক ফাউন্ডেশন) — বাংলায় প্রকাশিত দুই খণ্ড।', pdf:'https://archive.org/download/musnad-ahmad-bin-hanbal-bangla/Musnad_Ahmad_Part-1%20Bangla.pdf' },
- { t:'মুসনাদে আহমাদ খণ্ড ২', a:'ইমাম আহমদ ইবনে হাম্বল (রহ.)', d:'বিশাল হাদিস ভান্ডার মুসনাদে আহমাদের বাংলা অনুবাদ (ইসলামিক ফাউন্ডেশন) — বাংলায় প্রকাশিত দুই খণ্ড।', pdf:'https://archive.org/download/musnad-ahmad-bin-hanbal-bangla/Musnad_Ahmad_Part-2%20Bangla.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ১', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/1.%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ২', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%A8%E0%A7%9F%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৩', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%A9%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%AE%E0%A6%B9%E0%A7%80%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A7%80%E0%A6%A8%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A7%80%E0%A6%B0%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৪', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকল
+ং ফজর পর্যন্ত শান্তি বিরাজ করে। (সূরা আল-কদর: ১–৫)',
+  102: 'সূরা আল-আসর (মাক্কী, ৩ আয়াত) — সময়ের শপথ করে বলা হয়েছে: সব মানুষ ক্ষতির মধ্যে, তারা ছাড়া যারা ঈমান আনে, সৎকাজ করে, পরস্পরকে সত্যের ও ধৈর্যের উপদেশ দেয়। ইমাম শাফেয়ি (রহ.) বলেছেন, মানুষ চিন্তা করলে শুধু এই সূরাই তাদের জন্য যথেষ্ট হতো।',
+  107: 'সূরা আল-কাউসার (মাক্কী, ৩ আয়াত) — কুরআনের সবচেয়ে ছোট সূরা। "কাউসার" হলো জান্নাতে রাসূলুল্লাহ ﷺ-কে দেওয়া বিশেষ নহর/হাউজ ও প্রচুর কল্যাণ। এতে নামাজ ও কুরবানির নির্দেশ এবং শত্রুদেরই নির্বংশ হওয়ার ঘোষণা এসেছে।',
+  108: 'সূরা আল-কাফিরুন (মাক্কী, ৬ আয়াত) — তাওহিদের স্পষ্ট ঘোষণা: ইবাদতে কোনো আপস নেই — "তোমাদের ধর্ম তোমাদের জন্য, আমার ধর্ম আমার জন্য।" একে কুরআনের এক-চতুর্থাংশের সমতুল্য বলা হয়েছে হাদিসে। (সুনানে তিরমিযি: ৩৪০৫)',
+  111: 'সূরা আল-ইখলাস (মাক্কী, ৪ আয়াত) — আল্লাহর একত্বের বিশুদ্ধ বর্ণনা: তিনি এক, অমুখাপেক্ষী; তিনি কাউকে জন্ম দেননি, তাঁকেও জন্ম দেওয়া হয়নি; তাঁর সমতুল্য কেউ নেই। এই সূরা কুরআনের এক-তৃতীয়াংশের সমান মর্যাদা রাখে। (সহিহ বুখারি: ৫০১৩)'.replace('ih','হি'),
+  112: 'সূরা আল-ফালাক (মাক্কী, ৫ আয়াত) — ভোরের রবের কাছে সব সৃষ্টির অনিষ্ট, অন্ধকারের অনিষ্ট, জাদুকরদের অনিষ্ট ও হিংসুকের হিংসা থেকে আশ্রয় চাওয়ার দোয়া। সূরা আন-নাসের সঙ্গে মিলিয়ে এ দুটিকে "মুআওয়িযাতাইন" বলা হয়; সকাল-সন্ধ্যায় তিনবার করে পড়া সুন্নাত।',
+  113: 'সূরা আন-নাস (মাক্কী, ৬ আয়াত) — কুরআনের শেষ সূরা। মানুষের রব, বাদশাহ ও ইলাহের কাছে শয়তানের কুমন্ত্রণা থেকে আশ্রয় চাওয়া হয়েছে — যে শয়তান মানুষের অন্তরে কুমন্ত্রণা দিয়ে সরে পড়ে, জিন হোক বা মানুষ।'
+};
+
+/* ================= Theme toggle ================= */
+var THEME_ORDER = ['light', 'dark', 'green'];
+var THEME_NAMES = { light: 'সাদা', dark: 'কালো', green: 'সবুজ' };
+function currentTheme(){
+  var t = document.documentElement.getAttribute('data-theme');
+  if (t === 'blue') t = 'green';
+  if (t === 'light' || t === 'dark' || t === 'green') return t;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function syncThemeBtns(){
+  var t = currentTheme();
+  document.querySelectorAll('[data-settheme]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-settheme') === t ? 'true' : 'false');
+  });
+}
+function applyTheme(t, silent){
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('di_theme', t); } catch(e){}
+  syncThemeBtns();
+  if (!silent) toast(THEME_NAMES[t] + ' থিম চালু হয়েছে');
+}
+$('themeBtn').addEventListener('click', function(){
+  var i = THEME_ORDER.indexOf(currentTheme());
+  applyTheme(THEME_ORDER[(i + 1) % THEME_ORDER.length]);
+});
+document.querySelectorAll('[data-settheme]').forEach(function(b){
+  b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-settheme')); });
+});
+syncThemeBtns();
+$('setAlarmBtn').addEventListener('click', function(){ showView('prayer'); });
+$('setAccountBtn').addEventListener('click', function(){ showView('profile'); });
+
+/* ================= Ramadan =================
+   v4.3: the separate রমজান tile in সেবা was removed — Ramadan now
+   lives in বিবিধ as the merged "রমজান ও রোজা" tile (FEATURES). */
+function hijriParts(d){
+  var h = hijriBD(d); if (!h) return null;
+  return { day: bn(h.day), month: h.month, year: bn(h.year) };
+}
+function tickRamadan(){
+  if (currentView !== 'ramadan' && !$('ramadanCd')) return;
+  var now = nowFrame();
+  var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  var sehri = timeToDate(now, t.fajr - 10/60);
+  var iftar = timeToDate(now, t.maghrib);
+  $('sehriTime').textContent = fmtTime(t.fajr - 10/60);
+  $('iftarTime').textContent = fmtTime(t.maghrib);
+  var target, lbl;
+  if (now < sehri){ target = sehri; lbl = 'সাহরি শেষ হতে বাকি'; }
+  else if (now < iftar){ target = iftar; lbl = 'ইফতার হতে বাকি'; }
+  else {
+    var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    var tt = prayerTimes(tom, c.lat, c.lng, c.tz);
+    target = timeToDate(tom, tt.fajr - 10/60); lbl = 'আগামীকালের সাহরি শেষ হতে বাকি';
+  }
+  var diff = Math.max(0, Math.floor((target - now) / 1000));
+  $('ramadanCd').textContent = bn(pad2(Math.floor(diff/3600))) + ':' + bn(pad2(Math.floor((diff%3600)/60))) + ':' + bn(pad2(diff%60));
+  $('ramadanNextLbl').textContent = lbl + ' —';
+  var hp = hijriParts(now);
+  if (hp){
+    $('ramadanHijri').innerHTML = 'আজ হিজরি: ' + hijriDateHTML(now) + ' • জেলা: ' + c.name;
+    $('ramadanNote').textContent = hp.month === 'রমজান'
+      ? 'মাহে রমজান মোবারক! আজ রমজানের ' + hp.day + ' তারিখ। আল্লাহ আমাদের রোজা, তারাবি ও ইবাদত কবুল করুন।'
+      : 'এখন রমজান মাস নয় — তবে এই সময়গুলো দিয়েই সারা বছরের নফল রোজার (সোমবার, বৃহস্পতিবার, আইয়ামে বীজ) সাহরি-ইফতারের হিসাব করা যায়।';
+  }
+}
+
+/* ================= Ramadan dashboard (v2.16) =================
+   Full-month calendar from the app's own prayer engine and BD Hijri
+   reckoning (hijriOf): sehri = Fajr - 10 min, iftar = Maghrib — the
+   same rule as the widget. Trackers persist in localStorage. */
+var ramTrack = { y: 0, roza: {}, tarabih: {} };
+try { var _rt = JSON.parse(localStorage.getItem('di_ramadan_track') || 'null'); if (_rt && _rt.roza && _rt.tarabih) ramTrack = _rt; } catch (e) {}
+function ramSaveTrack(){ try { localStorage.setItem('di_ramadan_track', JSON.stringify(ramTrack)); } catch (e) {} }
+function renderRamadanDashboard(){
+  var wrap = $('ramadanCalWrap'); if (!wrap) return;
+  var c = curLoc();
+  var td = dhakaNow();
+  var today = new Date(td.getFullYear(), td.getMonth(), td.getDate());
+  var hToday = hijriOf(today); if (!hToday) return;
+  var targetY = hToday.year + (hToday.month > 9 ? 1 : 0);
+  if (ramTrack.y !== targetY){ ramTrack = { y: targetY, roza: {}, tarabih: {} }; ramSaveTrack(); }
+  var start = null;
+  for (var i = -40; i < 420 && !start; i++){
+    var dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    var h = hijriOf(dt);
+    if (h && h.year === targetY && h.month === 9 && h.day === 1) start = dt;
+  }
+  if (!start){ wrap.innerHTML = '<p class="loadmsg">ক্যালেন্ডার তৈরি করা যায়নি।</p>'; return; }
+  var todayDay = (hToday.year === targetY && hToday.month === 9) ? hToday.day : 0;
+  var rows = '', days = 0;
+  for (var d = 0; d < 30; d++){
+    var g = new Date(start.getFullYear(), start.getMonth(), start.getDate() + d);
+    var hh = hijriOf(g);
+    if (!hh || hh.month !== 9 || hh.year !== targetY) break;
+    days++;
+    var t = prayerTimes(g, c.lat, c.lng, c.tz);
+    var gStr = new Intl.DateTimeFormat('bn-BD', { day: 'numeric', month: 'short' }).format(g);
+    var isToday = todayDay > 0 && hh.day === todayDay;
+    rows += '<tr' + (isToday ? ' class="ramtoday"' : '') + '><td><b>রমজান ' + bn(hh.day) + '</b></td><td>' + gStr + '</td><td>' + fmtTime(t.fajr - 10/60) + '</td><td>' + fmtTime(t.maghrib) + '</td>' +
+      '<td><button type="button" class="rtog' + (ramTrack.roza[hh.day] ? ' on' : '') + '" data-ram="roza:' + hh.day + '">রোজা' + (ramTrack.roza[hh.day] ? ' ✓' : '') + '</button></td>' +
+      '<td><button type="button" class="rtog' + (ramTrack.tarabih[hh.day] ? ' on' : '') + '" data-ram="tarabih:' + hh.day + '">তারাবি' + (ramTrack.tarabih[hh.day] ? ' ✓' : '') + '</button></td></tr>';
+  }
+  wrap.innerHTML = '<table class="ptable ramtable"><thead><tr><th>দিন</th><th>তারিখ</th><th>সাহরি</th><th>ইফতার</th><th>রোজা</th><th>তারাবি</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  var note = $('ramadanCalNote');
+  if (note) note.textContent = 'রমজান ' + bn(targetY) + ' হিজরি • জেলা: ' + c.name + ' • সাহরি = ফজর − ১০ মিনিট, ইফতার = মাগরিব (বাংলাদেশের চাঁদ-দেখা হিসাব অনুযায়ী; চাঁদ দেখার ওপর ভিত্তি করে তারিখ এক দিন এদিক-সেদিক হতে পারে)';
+  var rc = Object.keys(ramTrack.roza).length, tc = Object.keys(ramTrack.tarabih).length;
+  var sum = $('ramTrackSummary');
+  if (sum) sum.innerHTML = 'রোজা রেখেছেন: <b>' + bn(rc) + ' / ' + bn(days || 30) + '</b> • তারাবি পড়েছেন: <b>' + bn(tc) + ' / ' + bn(days || 30) + '</b>';
+}
+var _rcw = $('ramadanCalWrap');
+if (_rcw) _rcw.addEventListener('click', function(e){
+  var b = e.target.closest('[data-ram]'); if (!b) return;
+  var parts = b.getAttribute('data-ram').split(':');
+  var kind = parts[0], day = parts[1];
+  if (ramTrack[kind][day]) delete ramTrack[kind][day]; else ramTrack[kind][day] = true;
+  ramSaveTrack();
+  renderRamadanDashboard();
+});
+
+setInterval(tickRamadan, 1000);
+tickRamadan();
+</script>
+<script>
+/* ================= Adhkar (সকাল-সন্ধ্যা ও নামাজের পর) ================= */
+var ADHKAR = [
+ { g:'সকাল ও সন্ধ্যার যিকির', t:'আয়াতুল কুরসি', ar:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ', bn:'সকালে পড়লে সন্ধ্যা পর্যন্ত এবং সন্ধ্যায় পড়লে সকাল পর্যন্ত আল্লাহর হিফাজতে থাকা যায়। (পূর্ণ আয়াত দোয়া অংশে আছে)', s:'সূরা আল-বাকারা: ২৫৫; মুসনাদে হাকিম: ১/৫৬২', n:'১ বার' },
+ { g:'সকাল ও সন্ধ্যার যিকির', t:'সাইয়্যিদুল ইস্তিগফার', ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ', bn:'ক্ষমা প্রার্থনার শ্রেষ্ঠ দোয়া — পূর্ণ পাঠ দোয়া অংশে রয়েছে। সকালে পড়ে সেদিন মারা গেলে জান্নাতি, সন্ধ্যায় পড়ে রাতে মারা গেলেও জান্নাতি — ইনশাআল্লাহ।', s:'সহিহ বুখারি: ৬৩০৬', n:'১ বার' },
+ { g:'সকাল ও সন্ধ্যার যিকির', t:'তিন কুল (ইখলাস, ফালাক, নাস)', ar:'قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ', bn:'তিনটি সূরা তিনবার করে পড়লে সব অনিষ্ট থেকে সুরক্ষার জন্য যথেষ্ট হয়।', s:'সুনানে আবু দাউদ: ৫০৮২; সুনানে তিরমিযি: ৩৫৭৫', n:'৩ বার করে' },
+ { g:'সকাল ও সন্ধ্যার যিকির', t:'বিসমিল্লাহিল্লাযি লা ইয়াদুররু', ar:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', bn:'সকালে পড়লে সন্ধ্যা পর্যন্ত, সন্ধ্যায় পড়লে সকাল পর্যন্ত কোনো কিছু ক্ষতি করতে পারে না।', s:'সুনানে আবু দাউদ: ৫০৮৮', n:'৩ বার' },
+ { g:'সকাল ও সন্ধ্যার যিকির', t:'রাদিতু বিল্লাহি রাব্বা', ar:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا', bn:'আমি আল্লাহকে রব, ইসলামকে ধর্ম এবং মুহাম্মদ ﷺ-কে নবী হিসেবে পেয়ে সন্তুষ্ট। যে সকাল-সন্ধ্যায় পড়বে, কিয়ামতের দিন আল্লাহ তাকে সন্তুষ্ট করবেন।', s:'সুনানে আবু দাউদ: ৫০৭২; মুসনাদে আহমাদ: ১৮৯৬৭', n:'৩ বার' },
+ { g:'সকাল ও সন্ধ্যার যিকির', t:'সুবহানাল্লাহি ওয়া বিহামদিহি', ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', bn:'যে সকালে একশ বার পড়বে, তার গুনাহ সমুদ্রের ফেনার পরিমাণ হলেও মাফ হয়ে যাবে।', s:'সহিহ বুখারি: ৬৪০৫; সহিহ মুসলিম: ২৬৯১', n:'১০০ বার' },
+ { g:'সকাল ও সন্ধ্যার যিকির', t:'সন্ধ্যার বিশেষ দোয়া', ar:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ', bn:'আমরা সন্ধ্যায় উপনীত হলাম, রাজত্ব আল্লাহরই; সব প্রশংসা আল্লাহর; আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর শরিক নেই। সকালে "আসবাহনা ওয়া আসবাহাল মুলকু লিল্লাহ" বলে একই দোয়া পড়তে হয়।', s:'সহিহ মুসলিম: ২৭২৩', n:'১ বার' },,
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'সকালের বিশেষ দোয়া', ar:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', bn:'সকালের মাসনুন দোয়া — আমরা সকালে উপনীত হলাম, রাজত্ব আল্লাহরই; সব প্রশংসা আল্লাহর; আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই। (সন্ধ্যার রূপটি "সন্ধ্যার বিশেষ দোয়া" এন্ট্রিতে আছে)', s:'সহিহ মুসলিম: ২৭২৩', n:'১ বার' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'আউজু বিকালিমাতিল্লাহিত তাম্মাত', ar:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', bn:'আমি আল্লাহর পরিপূর্ণ বাণীসমূহের ওসিলায় তাঁর সৃষ্টির অনিষ্ট থেকে আশ্রয় চাই — সন্ধ্যায় তিনবার পড়লে সকাল পর্যন্ত কোনো ক্ষতিকর জিনিস ক্ষতি করতে পারে না।', s:'সহিহ মুসলিম: ২৭০৮', n:'৩ বার (সন্ধ্যায়)' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'ইয়া হাইয়্যু ইয়া কাইয়্যুম', ar:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', bn:'হে চিরঞ্জীব, হে সবকিছুর ধারক ও রক্ষক! আপনার রহমতের ওসিলায় আমি সাহায্য চাই — রাসূল ﷺ ফাতিমা (রা.)-কে সকাল-সন্ধ্যায় এই দোয়া পড়তে শিখিয়েছিলেন।', s:'সুনানে তিরমিযি: ৩৫২৪', n:'১ বার' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'আল্লাহুম্মা আফিনি ফি বাদানি', ar:'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ', bn:'হে আল্লাহ! আমার শরীরে সুস্থতা দিন, আমার শ্রবণে সুস্থতা দিন, আমার দৃষ্টিতে সুস্থতা দিন — আপনি ছাড়া কোনো ইলাহ নেই।', s:'সুনানে আবু দাউদ: ৫০৯০', n:'৩ বার' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'আল্লাহুম্মা ইন্নি আউজুবিকা মিনাল কুফরি', ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ', bn:'হে আল্লাহ! আমি কুফরি ও দারিদ্র্য থেকে আপনার আশ্রয় চাই; হে আল্লাহ! আমি কবরের আজাব থেকে আপনার আশ্রয় চাই — আপনি ছাড়া কোনো ইলাহ নেই।', s:'সুনানে আবু দাউদ: ৫০৯০', n:'৩ বার' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'আসবাহনা আলা ফিতরাতিল ইসলাম', ar:'أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ', bn:'আমরা ইসলামের ফিতরাত, ইখলাসের কালিমা, আমাদের নবী মুহাম্মদ ﷺ-এর ধর্ম এবং আমাদের পিতা ইবরাহিম (আ.)-এর মিল্লাতের ওপর সকাল করলাম — তিনি ছিলেন একনিষ্ঠ মুসলিম, মুশরিকদের অন্তর্ভুক্ত ছিলেন না।', s:'মুসনাদে আহমাদ: ৩/৪০৬', n:'১ বার' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'জুওয়াইরিয়া (রা.)-এর তাসবিহ', ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ', bn:'আল্লাহর পবিত্রতা ও প্রশংসা — তাঁর সৃষ্টির সংখ্যা, তাঁর সন্তুষ্টি, তাঁর আরশের ওজন এবং তাঁর বাণীর কালির পরিমাণ অনুযায়ী। ফজরের পর মাত্র তিনবার পড়লে সকালভর জিকিরের চেয়েও ওজনে ভারী হয়।', s:'সহিহ মুসলিম: ২৭২৬', n:'৩ বার (সকালে)' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'দরুদ শরিফ (সকাল-সন্ধ্যা)', ar:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', bn:'যে ব্যক্তি সকালে দশবার ও সন্ধ্যায় দশবার দরুদ পড়বে, কিয়ামতের দিন সে রাসূল ﷺ-এর শাফায়াত লাভ করবে।', s:'আত-তাবারানি; সহিহুত তারগিব: ৬৫৬', n:'১০ বার করে' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'আস্তাগফিরুল্লাহ ওয়া আতুবু ইলাইহি', ar:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', bn:'আমি আল্লাহর কাছে ক্ষমা চাই এবং তাঁর দিকে তওবা করি — রাসূল ﷺ বলেছেন, হে মানুষ! আল্লাহর দিকে তওবা করো, আমি প্রতিদিন তাঁর কাছে একশ বার তওবা করি।', s:'সহিহ মুসলিম: ২৭০২', n:'১০০ বার' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'আল্লাহর প্রিয় চার বাক্য', ar:'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ', bn:'আল্লাহর কাছে সবচেয়ে প্রিয় চারটি বাক্য — সুবহানাল্লাহ, আলহামদুলিল্লাহ, লা ইলাহা ইল্লাল্লাহ ও আল্লাহু আকবার।', s:'সহিহ মুসলিম: ২১৩৭', n:'১ বার' },
+  { g:'সকাল ও সন্ধ্যার যিকির', t:'লা হাওলা ওয়া লা কুওয়্যাতা ইল্লা বিল্লাহ', ar:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', bn:'আল্লাহ ছাড়া (গুনাহ থেকে বাঁচার) কোনো উপায় ও (নেকির) কোনো শক্তি নেই — রাসূল ﷺ বলেছেন, এটি জান্নাতের ভান্ডারসমূহের একটি ভান্ডার।', s:'সহিহ বুখারি: ৪২০৫; সহিহ মুসলিম: ২৭০৪', n:'১ বার' },
+ { g:'নামাজের পরের যিকির', t:'ইস্তিগফার ও সালামের দোয়া', ar:'أَسْتَغْفِرُ اللَّهَ (٣ مرات) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', bn:'ফরজ নামাজের সালামের পর তিনবার আস্তাগফিরুল্লাহ, তারপর এই দোয়া পড়া সুন্নাত।', s:'সহিহ মুসলিম: ৫৯১', n:'৩ বার + ১ বার' },
+ { g:'নামাজের পরের যিকির', t:'তাসবিহে ফাতেমি', ar:'سُبْحَانَ اللَّهِ (٣٣) الْحَمْدُ لِلَّهِ (٣٣) اللَّهُ أَكْبَرُ (٣٤)', bn:'প্রতিটি ফরজ নামাজের পর সুবহানাল্লাহ ৩৩, আলহামদুলিল্লাহ ৩৩ ও আল্লাহু আকবার ৩৪ বার — গুনাহ মাফের সুসংবাদ হাদিসে এসেছে।', s:'সহিহ মুসলিম: ৫৯৭'.replace('ih','হি'), n:'৩৩+৩৩+৩৪' },
+ { g:'নামাজের পরের যিকির', t:'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু', ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', bn:'প্রতি ফরজ নামাজের পর একবার পড়লে গুনাহ মাফ হয়, যদিও তা সমুদ্রের ফেনার মতো হয়।', s:'সহিহ মুসলিম: ৫৯৭'.replace('ih','হি'), n:'১ বার' },
+ { g:'নামাজের পরের যিকির', t:'মুআওয়িযাত (ফালাক ও নাস)', ar:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ', bn:'প্রতিটি নামাজের পর সূরা আল-ফালাক ও সূরা আন-নাস পড়ার নির্দেশ রাসূলুল্লাহ ﷺ দিয়েছেন।', s:'সুনানে আবু দাউদ: ১৫২৩', n:'১ বার করে' }
+,
+  { g:'নামাজের পরের যিকির', t:'আল্লাহুম্মা লা মানিয়া লিমা আতাইতা', ar:'اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ', bn:'হে আল্লাহ! আপনি যা দিয়েছেন তা কেউ ঠেকাতে পারে না, আর আপনি যা ঠেকিয়েছেন তা কেউ দিতে পারে না; ধনীর ধন আপনার কাছে কোনো কাজে আসে না। প্রতি ফরজ নামাজের পর রাসূল ﷺ এই দোয়া পড়তেন।', s:'সহিহ বুখারি: ৮৪৪; সহিহ মুসলিম: ৫৯৩', n:'১ বার' },
+  { g:'নামাজের পরের যিকির', t:'আল্লাহুম্মা আইন্নি আলা জিকরিকা', ar:'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ', bn:'হে আল্লাহ! আপনার জিকির, আপনার শুকরিয়া এবং উত্তমভাবে আপনার ইবাদত করতে আমাকে সাহায্য করুন — রাসূল ﷺ মুয়াজ (রা.)-কে প্রত্যেক নামাজের পর এই দোয়া কখনো না ছাড়ার ওসিয়ত করেছিলেন।', s:'সুনানে আবু দাউদ: ১৫২২', n:'১ বার' },
+  { g:'নামাজের পরের যিকির', t:'ফজরের পরের দোয়া (ইলমান নাফিয়া)', ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا', bn:'হে আল্লাহ! আমি আপনার কাছে উপকারী জ্ঞান, পবিত্র রিজিক ও কবুলযোগ্য আমল চাই — ফজরের নামাজের পর রাসূল ﷺ এই দোয়া পড়তেন।', s:'সুনানে ইবনে মাজাহ: ৯২৫', n:'১ বার (ফজরের পর)' },
+  { g:'নামাজের পরের যিকির', t:'সুবহানাল মালিকিল কুদ্দুস', ar:'سُبْحَانَ الْمَلِكِ الْقُدُّوسِ', bn:'পবিত্র বাদশাহ আল্লাহর পবিত্রতা ঘোষণা করছি — বিতর নামাজের পর রাসূল ﷺ তিনবার এই তাসবিহ পড়তেন।', s:'সুনানে আবু দাউদ: ১৪৩০', n:'৩ বার (বিতরের পর)' }];
+$('adhkarList').innerHTML = (function(){
+  var groups = {};
+  ADHKAR.forEach(function(a){ (groups[a.g] = groups[a.g] || []).push(a); });
+  var html = '';
+  Object.keys(groups).forEach(function(g){
+    html += '<h3 style="font-family:\'Noto Sans Bengali\',\'Hind Siliguri\',sans-serif; margin:18px 0 10px">' + g + '</h3>';
+    groups[g].forEach(function(a){
+      html += '<article class="hcard"><h3>' + a.t + ' <span class="cnt">' + a.n + '</span></h3><p class="ar">' + a.ar + '</p><p>' + a.bn + '</p><p class="src">সূত্র: ' + a.s + '</p></article>';
+    });
+  });
+  return html;
+})();
+
+/* ================= Hajj & Umrah ================= */
+var HAJJ = '' +
+ '<details class="acc" open><summary>উমরাহর ধাপসমূহ (৪টি কাজ)</summary><div class="body"><ol class="steps">' +
+ '<li><b>ইহরাম:</b> মিকাত থেকে বা তার আগে গোসল করে ইহরামের কাপড় পরে উমরাহর নিয়ত করুন এবং তালবিয়া পড়ুন: <span class="ar" style="display:block">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</span></li>' +
+ '<li><b>তাওয়াফ:</b> কাবা শরিফের চারদিকে হাজরে আসওয়াদ থেকে শুরু করে ৭ বার প্রদক্ষিণ করুন; প্রথম ৩ চক্করে পুরুষরা রমল (দ্রুত হাঁটা) করবেন। তাওয়াফের নির্দিষ্ট দোয়া নেই — যেকোনো দোয়া ও যিকির করা যায়; রুকনে ইয়ামানি থেকে হাজরে আসওয়াদ পর্যন্ত পড়ুন: <span class="ar" style="display:block">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</span></li>' +
+ '<li><b>মাকামে ইবরাহিমে নামাজ ও জমজম:</b> তাওয়াফের পর সম্ভব হলে মাকামে ইবরাহিমের পেছনে ২ রাকাত নামাজ পড়ুন এবং জমজমের পানি পান করুন।</li>' +
+ '<li><b>সায়ি:</b> সাফা থেকে শুরু করে মারওয়ায় শেষ — মোট ৭ বার যাতায়াত করুন। সাফা-মারওয়ায় উঠে কিবলামুখী হয়ে দোয়া করুন।</li>' +
+ '<li><b>হলক/কসর:</b> মাথা মুণ্ডন (হলক) বা চুল ছোট (কসর) করলেই উমরাহ সম্পন্ন; মহিলারা আঙুলের এক গাঁট পরিমাণ চুল কাটবেন।</li>' +
+ '</ol></div></details>' +
+ '<details class="acc"><summary>হজের ধাপসমূহ (৮–১৩ জিলহজ)</summary><div class="body"><ol class="steps">' +
+ '<li><b>৮ জিলহজ (ইয়াওমুত তারউইয়া):</b> ইহরাম বেঁধে মিনায় যান; সেখানে যোহর থেকে ফজর পর্যন্ত পাঁচ ওয়াক্ত নামাজ কসর করে পড়ুন।</li>' +
+ '<li><b>৯ জিলহজ — আরাফা:</b> সূর্যোদয়ের পর আরাফাতের ময়দানে যান। যোহর-আসর একত্রে (জমা তাকদিম) পড়ে সূর্যাস্ত পর্যন্ত দোয়া, যিকির ও ইস্তিগফারে মগ্ন থাকুন — এটাই হজের সবচেয়ে বড় রুকন: "হজ হলো আরাফা" (তিরমিযি: ৮৮৯)। সেরা দোয়া: <span class="ar" style="display:block">لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</span></li>' +
+ '<li><b>মুজদালিফা:</b> সূর্যাস্তের পর মুজদালিফায় এসে মাগরিব-এশা একত্রে পড়ুন, রাত যাপন করুন এবং জমরায় মারার জন্য কঙ্কর সংগ্রহ করুন।</li>' +
+ '<li><b>১০ জিলহজ (ঈদুল আজহা):</b> ফজরের পর মিনায় ফিরে জমরাতুল আকাবায় ৭টি কঙ্কর মারুন, কুরবানি করুন, হলক/কসর করে ইহরাম খুলুন (প্রথম তাহাল্লুল)। এরপর মক্কায় গিয়ে তাওয়াফে জিয়ারত (ফরজ তাওয়াফ) ও সায়ি করুন।</li>' +
+ '<li><b>১১–১৩ জিলহজ (আইয়ামে তাশরিক):</b> প্রতিদিন যোহরের পর তিনটি জমরায় (ছোট, মাঝারি, বড়) ৭টি করে মোট ২১টি কঙ্কর মারুন। মিনায় রাত যাপন করুন।</li>' +
+ '<li><b>বিদায়ী তাওয়াফ:</b> মক্কা ছাড়ার আগে তাওয়াফে ওয়াদা (বিদায়ী তাওয়াফ) করুন — এটি ওয়াজিব।</li>' +
+ '</ol><p>হজ তিন প্রকার: তামাত্তু, কিরান ও ইফরাদ। বাংলাদেশ থেকে সাধারণত তামাত্তু হজ করা হয় — প্রথমে উমরাহ করে ইহরাম খুলে ফেলা হয়, তারপর ৮ জিলহজ নতুন ইহরামে হজ করা হয়।</p></div></details>' +
+ '<details class="acc"><summary>মদিনা জিয়ারত (পূর্ণাঙ্গ)</summary><div class="body">' +
+ '<p><b>মসজিদে নববি:</b> এখানে এক রাকাত নামাজ অন্য মসজিদের হাজার রাকাতের সমান সওয়াব (মসজিদে হারাম ও মসজিদে আকসা ছাড়া) — সহিহ বুখারি: ১১৯০। সম্ভব হলে পাঁচ ওয়াক্তই জামাতে পড়ুন।</p>' +
+ '<p><b>রওজা শরীফ ও রিয়াজুল জান্নাহ:</b> রাসূলুল্লাহ ﷺ বলেছেন, "আমার ঘর ও আমার মিম্বরের মাঝখানের জায়গাটি জান্নাতের বাগানসমূহের একটি বাগান" (সহিহ বুখারি: ১১৯৬; সহিহ মুসলিম: ১৩৯১)। ধাক্কাধাক্কি না করে সুযোগ পেলে সেখানে ২ রাকাত নামাজ পড়ুন। রওজা মোবারকের সামনে দাঁড়িয়ে আস্তে ও আদবের সঙ্গে সালাম পেশ করুন — আওয়াজ উঁচু করা যাবে না (সূরা আল-হুজুরাত: ২):</p>' +
+ '<p class="ar">السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ، السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، السَّلَامُ عَلَيْكَ يَا عُمَرَ</p>' +
+ '<p><b>জান্নাতুল বাকি:</b> বহু সাহাবি ও আহলে বাইতের কবরস্থান। কবর জিয়ারতের সালাম: <span class="ar" style="display:block">السَّلَامُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ</span> (সহিহ মুসলিম: ৯৭৪)।</p>' +
+ '<p><b>উহুদ:</b> উহুদের শহীদদের (হযরত হামজা রা. সহ) কবর জিয়ারত করে সালাম দিন। রাসূলুল্লাহ ﷺ বলেছেন, "উহুদ এমন এক পাহাড়, যে আমাদের ভালোবাসে এবং আমরাও তাকে ভালোবাসি" (সহিহ মুসলিম: ১৩৯৩)।</p>' +
+ '<p><b>মসজিদে কুবা:</b> ইসলামের প্রথম মসজিদ। ঘর থেকে ওযু করে এসে এখানে ২ রাকাত নামাজ পড়লে একটি পূর্ণ উমরাহর সওয়াব পাওয়া যায় (সুনানে তিরমিযি: ৩২৪)। রাসূলুল্লাহ ﷺ প্রতি শনিবার মসজিদে কুবায় যেতেন (সহিহ বুখারি: ১১৯৩)।</p>' +
+ '<p><b>খন্দক:</b> খন্দকের যুদ্ধের (৫ হিজরি) স্মৃতিবিজড়িত এলাকা — এখানে কয়েকটি ছোট মসজিদ (সাবআ মাসাজিদ) রয়েছে।</p>' +
+ '<p><b>মসজিদে কিবলাতাইন:</b> যে মসজিদে নামাজের মধ্যেই কিবলা বাইতুল মুকাদ্দাস থেকে কাবা শরিফের দিকে পরিবর্তনের নির্দেশ আসে (সূরা আল-বাকারা: ১৪৪) — তাই এর নাম "দুই কিবলার মসজিদ"।</p></div></details>' +
+ '<details class="acc"><summary>হজের ফরজ, ওয়াজিব ও সুন্নাত</summary><div class="body">' +
+ '<p><b>ফরজ (৩টি) — যেকোনো একটি ছুটলে হজ হবে না:</b></p><ol class="steps">' +
+ '<li><b>ইহরাম:</b> মিকাত থেকে নিয়তসহ ইহরাম বাঁধা।</li>' +
+ '<li><b>উকুফে আরাফা:</b> ৯ জিলহজ দুপুরের পর থেকে ১০ জিলহজ সুবহে সাদিকের আগ পর্যন্ত আরাফাতের সীমানার ভেতরে যেকোনো মুহূর্ত অবস্থান করা।</li>' +
+ '<li><b>তাওয়াফে জিয়ারত:</b> ১০ জিলহজের পর তাওয়াফ করা (হানাফি মতে ১২ জিলহজ সূর্যাস্তের মধ্যে করা ওয়াজিব — এরপর দেরি হলে দম দিতে হয়)।</li></ol>' +
+ '<p><b>ওয়াজিবসমূহ (হানাফি মাযহাব) — ছুটলে দম (কুরবানি) দিতে হয়, তবে হজ হয়ে যায়:</b> মুজদালিফায় উকুফ (ফজরের পর কিছুক্ষণ অবস্থান), সায়ি করা, নির্ধারিত দিনে ও ক্রম অনুযায়ী জমরায় রমি, হলক/কসর, তামাত্তু ও কিরান হজে কুরবানি (হাদি), তাওয়াফে ওয়াদা (বিদায়ী তাওয়াফ — মক্কার বাইরে থেকে আসা হাজির জন্য), তাকবিরে তাশরিক (৯ জিলহজ ফজর থেকে ১৩ জিলহজ আসর পর্যন্ত প্রত্যেক ফরজ নামাজের পর একবার)।</p>' +
+ '<p><b>সুন্নাতসমূহ:</b> ইহরামের আগে গোসল করা, বেশি বেশি তালবিয়া পড়া, তাওয়াফের প্রথম ৩ চক্করে রমল ও ইজতিবা (পুরুষদের জন্য), ৮ জিলহজ মিনায় রাত যাপন, আরাফার দিন গোসল ও খুতবা শোনা, মুজদালিফা থেকে কঙ্কর সংগ্রহ করা, তাশরিকের রাতগুলো মিনায় যাপন করা।</p></div></details>' +
+ '<details class="acc"><summary>ইহরাম পূর্ণাঙ্গ: মিকাত, নিয়ম ও নিষিদ্ধ কাজ</summary><div class="body">' +
+ '<p><b>পাঁচটি মিকাত</b> (সহিহ বুখারি: ১৫২৪; সহিহ মুসলিম: ১১৮১):</p><ol class="steps">' +
+ '<li><b>যুল-হুলাইফা</b> — মদিনা ও সে দিক থেকে আসা হাজিদের জন্য।</li>' +
+ '<li><b>জুহফা</b> — শাম ও মিসরের দিক থেকে আসা হাজিদের জন্য।</li>' +
+ '<li><b>কারনুল মানাজিল</b> — নজদের দিক থেকে আসা হাজিদের জন্য।</li>' +
+ '<li><b>ইয়ালামলাম</b> — ইয়েমেনের দিক থেকে আসা হাজিদের জন্য। বাংলাদেশ ও ভারত উপমহাদেশের হাজিরা আকাশ বা সমুদ্রপথে সাধারণত এই মিকাত অতিক্রম করেন — তাই জেদ্দা পৌঁছার আগেই বিমানে ইহরাম বাঁধতে হয়।</li>' +
+ '<li><b>যাতে ইরক</b> — ইরাকের দিক থেকে আসা হাজিদের জন্য।</li></ol>' +
+ '<p>মিকাতের ভেতরে বসবাসকারীদের মিকাত নিজের বাসস্থান; মক্কাবাসীর হজের মিকাত মক্কা নিজেই।</p>' +
+ '<p><b>ইহরাম বাঁধার নিয়ম:</b> (১) আগে নখ ও অতিরিক্ত লোম পরিষ্কার করে গোসল বা ওযু করুন; (২) পুরুষরা সেলাইবিহীন দুটি সাদা কাপড় (ইজার ও রিদা) পরুন, মাথা খোলা রাখুন ও সেলাইবিহীন স্যান্ডেল পরুন; মহিলারা স্বাভাবিক পোশাকই পরবেন, তবে মুখ খোলা রাখবেন; (৩) পুরুষরা শরীরে সুগন্ধি লাগাতে পারেন (কাপড়ে নয়); (৪) ২ রাকাত নামাজ পড়ুন; (৫) নিয়ত করুন: <span class="ar" style="display:block">اللَّهُمَّ إِنِّي أُرِيدُ الْحَجَّ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي</span> অসুস্থতা বা বাধার আশঙ্কা থাকলে শর্ত জুড়ে দেওয়া যায়: <span class="ar" style="display:block">إِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي</span> (সহিহ বুখারি: ৫০৮৯; সহিহ মুসলিম: ১২০৭); (৬) তালবিয়া পড়ুন — নিয়তের সঙ্গে তালবিয়া পড়লেই ইহরাম কার্যকর হয়ে যায়।</p>' +
+ '<p><b>তালবিয়া:</b> <span class="ar" style="display:block">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</span> অর্থ: "আমি হাজির, হে আল্লাহ, আমি হাজির; আমি হাজির, আপনার কোনো শরিক নেই, আমি হাজির। নিশ্চয় সব প্রশংসা ও নিয়ামত আপনারই এবং রাজত্বও আপনার; আপনার কোনো শরিক নেই।" (সহিহ বুখারি: ১৫৪৯) পুরুষরা উচ্চস্বরে, মহিলারা নিচু স্বরে পড়বেন।</p>' +
+ '<p><b>ইহরাম অবস্থায় নিষিদ্ধ কাজ:</b> পুরুষদের সেলাই করা পোশাক পরা ও মাথা ঢাকা; মহিলাদের মুখ ঢাকা (নিকাব) ও গ্লাভস পরা; সুগন্ধি ব্যবহার করা; চুল বা নখ কাটা/উপড়ানো; স্থলের প্রাণী শিকার করা; বিবাহ করা, করানো বা প্রস্তাব দেওয়া; স্ত্রী-সহবাস ও কামোদ্দীপক কথা-কাজ; ঝগড়া-বিবাদ, গালি ও পাপাচার (সূরা আল-বাকারা: ১৯৭)। অনিচ্ছায় বা ভুলে কিছু হয়ে গেলে তার বিধান আলেমের কাছে জেনে নিন।</p></div></details>' +
+ '<details class="acc"><summary>ধাপভিত্তিক দোয়া সংকলন</summary><div class="body">' +
+ '<p><b>মসজিদে হারামে প্রবেশের দোয়া:</b> <span class="ar" style="display:block">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</span> (সহিহ মুসলিম: ৭১৩)। কাবা শরিফ প্রথম দেখে হাত উঠিয়ে মন থেকে দোয়া করুন — এই সময়ের দোয়া কবুল হয় বলে বর্ণিত আছে; নির্দিষ্ট কোনো পাঠ নেই।</p>' +
+ '<p><b>হাজরে আসওয়াদ:</b> ভিড় কম থাকলে চুমু দিন; না হলে হাত দিয়ে ছুঁয়ে হাতে চুমু দিন; তাও সম্ভব না হলে দূর থেকে ইশারা করে বলুন: <span class="ar" style="display:block">بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ</span> (সুনানে তিরমিযি: ৮৫৬)। ভিড়ে ধাক্কাধাক্কি করে অন্যকে কষ্ট দেওয়া যাবে না — ইশারাই যথেষ্ট।</p>' +
+ '<p><b>রুকনে ইয়ামানি:</b> সম্ভব হলে ডান হাত দিয়ে স্পর্শ করুন (এতে চুমু নেই)। রুকনে ইয়ামানি থেকে হাজরে আসওয়াদ পর্যন্ত পড়ুন: <span class="ar" style="display:block">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</span> (সূরা আল-বাকারা: ২০১)।</p>' +
+ '<p><b>মাকামে ইবরাহিম:</b> "তোমরা মাকামে ইবরাহিমকে নামাজের জায়গা হিসেবে গ্রহণ করো" (সূরা আল-বাকারা: ১২৫)। তাওয়াফের পর এখানে ২ রাকাত নামাজ পড়ুন — প্রথম রাকাতে সূরা আল-কাফিরুন ও দ্বিতীয় রাকাতে সূরা আল-ইখলাস (সহিহ মুসলিম: ১২১৮)। জায়গা না পেলে মসজিদের যেকোনো জায়গায় পড়লেই চলবে।</p>' +
+ '<p><b>জমজম পানের দোয়া:</b> কিবলামুখী হয়ে বিসমিল্লাহ বলে তৃপ্তি নিয়ে পান করুন এবং পড়ুন: <span class="ar" style="display:block">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ</span> অর্থ: "হে আল্লাহ, আমি আপনার কাছে উপকারী জ্ঞান, প্রশস্ত রিজিক এবং সব রোগ থেকে আরোগ্য চাই।" (সুনানে ইবনে মাজাহ: ৩০৬২)</p>' +
+ '<p><b>সায়ির দোয়া:</b> সাফা পাহাড়ে উঠে প্রথমে পড়ুন: <span class="ar" style="display:block">إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ</span> (সূরা আল-বাকারা: ১৫৮)। এরপর কিবলামুখী হয়ে তিনবার পড়ুন: <span class="ar" style="display:block">لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ</span> এবং মাঝে মাঝে নিজের ভাষায় দোয়া করুন (সহিহ মুসলিম: ১২১৮)। সবুজ চিহ্নিত অংশে পুরুষরা দ্রুত হাঁটবেন; মহিলারা স্বাভাবিক গতিতে হাঁটবেন।</p>' +
+ '<p><b>আরাফার দোয়া:</b> হজের ধাপে দেওয়া শ্রেষ্ঠ দোয়াটি (লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু…) বেশি বেশি পড়ুন; সঙ্গে "রব্বানা আতিনা", ইস্তিগফার ও নিজের ভাষায় প্রাণ খুলে দোয়া করুন — আরাফার দিনের দোয়াই সর্বশ্রেষ্ঠ দোয়া (সুনানে তিরমিযি: ৩৫৮৫)।</p>' +
+ '<p><b>মুলতাজাম:</b> হাজরে আসওয়াদ ও কাবার দরজার মাঝের অংশ। সুযোগ পেলে সেখানে দাঁড়িয়ে মন থেকে দোয়া করুন — নির্দিষ্ট কোনো দোয়া নেই।</p>' +
+ '<p><b>রমির দোয়া:</b> প্রতিটি কঙ্কর মারার সময় বলুন: <span class="ar" style="display:block">بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ</span> রাসূলুল্লাহ ﷺ প্রতিটি কঙ্করের সঙ্গে তাকবির বলতেন (সহিহ বুখারি: ১৭৫০)।</p>' +
+ '<p><b>কুরবানির দোয়া:</b> পশু কিবলামুখী করে শুইয়ে পড়ুন: <span class="ar" style="display:block">إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ</span> (সুনানে আবু দাউদ: ২৭৯৫) এবং জবাইয়ের সময় বলুন: <span class="ar" style="display:block">بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ</span> (সহিহ বুখারি: ৫৫৬৫; সহিহ মুসলিম: ১৯৬৬)।</p></div></details>' +
+ '<details class="acc"><summary>মহিলাদের হজের বিশেষ নিয়ম</summary><div class="body"><ol class="steps">' +
+ '<li><b>মাহরাম:</b> হানাফি মতে মহিলা মাহরাম (স্বামী বা যার সঙ্গে বিবাহ চিরদিন হারাম এমন আত্মীয়) ছাড়া হজের সফরে যাবেন না — "কোনো নারী মাহরাম ছাড়া সফর করবে না" (সহিহ বুখারি: ১৮৬২; সহিহ মুসলিম: ১৩৪১)।</li>' +
+ '<li><b>পোশাক:</b> ইহরামে স্বাভাবিক সেলাই করা পোশাকই পরা যাবে; তবে মুখ ঢাকা (নিকাব) ও গ্লাভস পরা যাবে না। পর্দার প্রয়োজনে মুখের সামনে এমনভাবে কাপড় ঝুলিয়ে রাখা যায় যেন তা মুখে না লাগে।</li>' +
+ '<li><b>তালবিয়া ও রমল:</b> তালবিয়া নিচু স্বরে পড়বেন। তাওয়াফে রমল (দ্রুত হাঁটা) ও সায়িতে দ্রুত হাঁটা মহিলাদের জন্য নয়।</li>' +
+ '<li><b>হাজরে আসওয়াদ:</b> ভিড়ের মধ্যে না গিয়ে দূর থেকে ইশারা করাই উত্তম।</li>' +
+ '<li><b>চুল কাটা:</b> মহিলাদের হলক নেই — আঙুলের এক গাঁট (আনমুলা) পরিমাণ চুল কাটলেই কসর হবে (সুনানে আবু দাউদ: ১৯৮৫)।</li>' +
+ '<li><b>ঋতুস্রাব/নিফাস:</b> এ অবস্থায় তাওয়াফ ছাড়া হজের সব কাজ করা যাবে; পবিত্র হওয়ার পর তাওয়াফে জিয়ারত করবেন (হযরত আয়েশা রা.-এর ঘটনা — সহিহ বুখারি: ৩০৫)। তাওয়াফে ওয়াদা (বিদায়ী তাওয়াফ) ঋতুবতী মহিলার জন্য মাফ (সহিহ বুখারি: ১৭৫৫; সহিহ মুসলিম: ১৩২৮)।</li>' +
+ '</ol></div></details>' +
+ '<details class="acc"><summary>হজের প্রস্তুতি: ব্যাগে যা যা নেবেন</summary><div class="body"><ol class="steps">' +
+ '<li>পাসপোর্ট, ভিসা, টিকিট ও হোটেলের কাগজপত্র — মূল কপি, ফটোকপি ও মোবাইলে ছবি।</li>' +
+ '<li>ইহরামের কাপড় ২ সেট ও ইহরামের বেল্ট; সেলাইবিহীন স্যান্ডেল এক জোড়া ও সাধারণ জুতা এক জোড়া।</li>' +
+ '<li>টাকা ও কাগজপত্র রাখার ছোট কোমরব্যাগ বা গলার ব্যাগ।</li>' +
+ '<li>নিয়মিত খাওয়া ওষুধ (পুরো সফরের পরিমাণ) ও প্রাথমিক ওষুধ — জ্বর, ব্যথা, পেটের সমস্যা, স্যালাইন (ORS) ইত্যাদি।</li>' +
+ '<li>ছাতা, টুপি (ইহরামের বাইরে ব্যবহারের জন্য) ও সানগ্লাস — মক্কা-মদিনার গরম প্রচণ্ড।</li>' +
+ '<li>পানির বোতল ও কঙ্কর রাখার ছোট থলি।</li>' +
+ '<li>মোবাইল চার্জার ও পাওয়ার ব্যাংক; সৌদি প্লাগের অ্যাডাপ্টার।</li>' +
+ '<li>তাসবিহ, ছোট দোয়ার বই ও এই গাইডের প্রিন্ট/স্ক্রিনশট।</li>' +
+ '<li>হালকা শুকনো খাবার (খেজুর, বাদাম, বিস্কুট) ও প্রয়োজনীয় প্রসাধনী (সুগন্ধিহীন — ইহরামের জন্য)।</li>' +
+ '<li>প্রয়োজনীয় টাকা সৌদি রিয়ালে ভাঙিয়ে নেওয়া এবং গাইড/দলের জরুরি নম্বর মোবাইলে সেভ করা।</li>' +
+ '</ol></div></details>' +
+ '<details class="acc"><summary>সাধারণ ভুল ও সতর্কতা</summary><div class="body"><ol class="steps">' +
+ '<li><b>ইহরাম ছাড়া মিকাত পার হওয়া:</b> ফিরে গিয়ে ইহরাম বাঁধা উত্তম; না হলে দম ওয়াজিব হয়।</li>' +
+ '<li><b>আরাফা থেকে সূর্যাস্তের আগে বের হয়ে যাওয়া:</b> সূর্যাস্তের আগে আরাফাতের সীমানা ছাড়লে দম আসতে পারে — সূর্যাস্ত পর্যন্ত অপেক্ষা করুন।</li>' +
+ '<li><b>রমির দিন ও ক্রমে ভুল:</b> নির্ধারিত দিনে ও সঠিক ক্রমে কঙ্কর মারুন; দিন গড়িয়ে গেলে বা ক্রম উল্টালে বিধান আলেমের কাছে জেনে নিন।</li>' +
+ '<li><b>ওয়াজিব ছুটে যাওয়া:</b> ওয়াজিব ছুটলে দম (কুরবানি) দিলে হজ শুদ্ধ হয়; কিন্তু ফরজ ছুটলে হজ হয় না — তাই ফরজগুলোতে সর্বোচ্চ সতর্কতা।</li>' +
+ '<li><b>বিদায়ী তাওয়াফ না করে মক্কা ছাড়া:</b> (ঋতুবতী মহিলা ছাড়া) দম ওয়াজিব হয়।</li>' +
+ '<li><b>ভিড়ে ধাক্কাধাক্কি:</b> হাজরে আসওয়াদে চুমু খেতে গিয়ে অন্যকে কষ্ট দেওয়া গুনাহ — ইশারাই যথেষ্ট।</li>' +
+ '<li><b>গরম ও পানিশূন্যতা:</b> প্রচুর পানি পান করুন, ছাতা ব্যবহার করুন, প্রয়োজনে ছায়ায় বিশ্রাম নিন — হিটস্ট্রোকের ঝুঁকি থাকে।</li>' +
+ '<li><b>সময় নষ্ট:</b> 

@@ -1,381 +1,210 @@
- عَلَيْهِ وَسَلَّمَ إِذَا أَخَذَ مَضْجَعَهُ قَالَ بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', hm:'নবী ﷺ যখন শয্যায় শুতেন তখন বলতেন: "তোমার নামে, হে আল্লাহ! আমি মৃত্যুবরণ করি (ঘুমাই) এবং জীবিত হই (জেগে উঠি)।"' },
- { t:'জুম\'আর দিনের সুন্নাত', d:'গোসল করা, পরিষ্কার পোশাক ও সুগন্ধি ব্যবহার, তাড়াতাড়ি মসজিদে যাওয়া, সূরা আল-কাহফ পড়া এবং বেশি বেশি দরুদ পাঠ করা।', s:'সহিহ বুখারি: ৮৭৭; সুনানে আবু দাউদ: ১০৪৭', h:'لَا يَغْتَسِلُ رَجُلٌ يَوْمَ الْجُمُعَةِ وَيَتَطَهَّرُ مَا اسْتَطَاعَ مِنْ طُهْرٍ وَيَدَّهِنُ مِنْ دُهْنِهِ أَوْ يَمَسُّ مِنْ طِيبِ بَيْتِهِ ثُمَّ يَخْرُجُ فَلَا يُفَرِّقُ بَيْنَ اثْنَيْنِ ثُمَّ يُصَلِّي مَا كُتِبَ لَهُ ثُمَّ يُنْصِتُ إِذَا تَكَلَّمَ الْإِمَامُ إِلَّا غُفِرَ لَهُ مَا بَيْنَهُ وَبَيْنَ الْجُمُعَةِ الْأُخْرَى', hm:'যে ব্যক্তি জুম\'আর দিন গোসল করে, যথাসাধ্য পবিত্রতা অর্জন করে, তেল লাগায় বা ঘরের সুগন্ধি ব্যবহার করে, তারপর (মসজিদে) বেরিয়ে যায়, দুজনের মাঝখানে ফাঁক করে বসে না, তার জন্য নির্ধারিত নামাজ আদায় করে এবং ইমাম কথা বললে চুপ থাকে — তার এই জুম\'আ থেকে পরের জুম\'আ পর্যন্ত (সগিরা গুনাহ) মাফ করে দেওয়া হয়।' },
- { t:'দরুদ পাঠ', d:'রাসূলুল্লাহ ﷺ-এর ওপর একবার দরুদ পড়লে আল্লাহ তার ওপর দশবার রহমত বর্ষণ করেন। জুম\'আর দিন ও রাতে দরুদ বেশি পড়ার বিশেষ তাগিদ রয়েছে।', s:'সহিহ মুসলিম: ৪০৮', h:'مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا', hm:'যে ব্যক্তি আমার ওপর একবার দরুদ পাঠ করে, আল্লাহ তার ওপর দশবার রহমত বর্ষণ করেন।' },
- { t:'রোগী দেখতে যাওয়া', d:'অসুস্থ মুসলিম ভাইকে দেখতে যাওয়া ও তার জন্য দোয়া করা সুন্নাত এবং জান্নাতের ফল আহরণের মতো সওয়াবের কাজ।', s:'সহিহ মুসলিম: ২৫৬৮', h:'إِنَّ الْمُسْلِمَ إِذَا عَادَ أَخَاهُ الْمُسْلِمَ لَمْ يَزَلْ فِي خُرْفَةِ الْجَنَّةِ حَتَّى يَرْجِعَ', hm:'কোনো মুসলিম যখন তার (অসুস্থ) মুসলিম ভাইকে দেখতে যায়, সে ফিরে না আসা পর্যন্ত জান্নাতের ফল আহরণে রত থাকে।' },
- { t:'হাঁচির জবাব', d:'হাঁচি দিয়ে "আলহামদুলিল্লাহ" বলা, শ্রোতা "ইয়ারহামুকাল্লাহ" বলবে, হাঁচিদাতা বলবে "ইয়াহদিকুমুল্লাহু ওয়া ইউসলিহু বালাকুম"।', s:'সহিহ বুখারি: ৬২২৪', h:'إِذَا عَطَسَ أَحَدُكُمْ فَلْيَقُلِ الْحَمْدُ لِلَّهِ وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ يَرْحَمُكَ اللَّهُ فَإِذَا قَالَ لَهُ يَرْحَمُكَ اللَّهُ فَلْيَقُلْ يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ', hm:'তোমাদের কেউ হাঁচি দিলে সে যেন বলে "আলহামদুলিল্লাহ"; তার ভাই বা সঙ্গী যেন বলে "ইয়ারহামুকাল্লাহ"। সে তা বললে (হাঁচিদাতা) যেন বলে "ইয়াহদিকুমুল্লাহু ওয়া ইউসলিহু বালাকুম" (আল্লাহ তোমাদের হেদায়েত দিন ও অবস্থা সংশোধন করুন)।' },
- { t:'রাতে তাহাজ্জুদ ও বিতর', d:'রাতের শেষ তৃতীয়াংশে উঠে তাহাজ্জুদ পড়া ও বিতর দিয়ে রাত শেষ করা সুন্নাত। আল্লাহ রাতের শেষ অংশে দুনিয়ার আসমানে এসে দোয়া কবুলের ঘোষণা দেন।', s:'সহিহ বুখারি: ১১৪৫', h:'يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الْآخِرُ يَقُولُ مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ مَنْ يَسْأَلُنِي فَأُعْطِيَهُ مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ', hm:'আমাদের রব প্রতি রাতে, রাতের শেষ তৃতীয়াংশ বাকি থাকতে, দুনিয়ার আসমানে নেমে আসেন এবং বলেন: কে আমাকে ডাকবে, আমি তার ডাকে সাড়া দেবো? কে আমার কাছে চাইবে, আমি তাকে দান করব? কে আমার কাছে ক্ষমা প্রার্থনা করবে, আমি তাকে ক্ষমা করে দেবো?' },
- { t:'কথা কম ও ভালো কথা', d:'যে আল্লাহ ও আখিরাতের দিনে বিশ্বাস করে, সে যেন ভালো কথা বলে অথবা চুপ থাকে। অপ্রয়োজনীয় কথা থেকে বিরত থাকা ইসলামের সৌন্দর্য।', s:'সহিহ বুখারি: ৬০১৮; সুনানে তিরমিযি: ২৩১৭', h:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ', hm:'যে ব্যক্তি আল্লাহ ও আখিরাতের দিনে বিশ্বাস করে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।' },
- { t:'মসজিদে যাওয়ার আদব', d:'ধীরে-সুস্থে মসজিদে যাওয়া, প্রবেশের সময় ডান পা আগে দিয়ে দোয়া পড়া এবং দুই রাকাত তাহিয়্যাতুল মসজিদ পড়ে বসা।', s:'সহিহ বুখারি: ৬৩৫; সহিহ মুসলিম: ৭১৩', h:'إِذَا دَخَلَ أَحَدُكُمُ الْمَسْجِدَ فَلَا يَجْلِسْ حَتَّى يُصَلِّيَ رَكْعَتَيْنِ', hm:'তোমাদের কেউ মসজিদে প্রবেশ করলে সে যেন দুই রাকাত নামাজ না পড়ে না বসে।' },
- { t:'ওযুর সুন্নাত তরিকা', d:'বিসমিল্লাহ বলে ওযু শুরু করা, কব্জি পর্যন্ত তিনবার হাত ধোয়া, কুলি করা ও নাকে পানি দেওয়া, প্রতিটি অঙ্গ তিনবার করে ধুয়ে শেষে ওযুর দোয়া পড়া সুন্নাত।', s:'সহিহ মুসলিম: ২২৬', h:'مَنْ تَوَضَّأَ نَحْوَ وُضُوئِي هَذَا ثُمَّ صَلَّى رَكْعَتَيْنِ لَا يُحَدِّثُ فِيهِمَا نَفْسَهُ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', hm:'যে ব্যক্তি আমার এই ওযুর মতো ওযু করে, অতঃপর মনোযোগ সহকারে দুই রাকাত নামাজ পড়ে, তার পূর্বের (সগিরা) গুনাহ মাফ করে দেওয়া হয়।' },
- { t:'ঘুম থেকে ওঠার সুন্নাত', d:'ঘুম থেকে জেগে প্রথমেই আল্লাহর শুকরিয়ার দোয়া পড়া সুন্নাত — ঘুমকে মৃত্যুর সঙ্গে তুলনা করে নতুন জীবনের জন্য কৃতজ্ঞতা প্রকাশ করা হয়।', s:'সহিহ বুখারি: ৬৩১২', h:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', hm:'সব প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করলেন; আর তাঁরই দিকে প্রত্যাবর্তন।' },
- { t:'ঘরে প্রবেশ ও বের হওয়ার সুন্নাত', d:'ঘর থেকে বের হওয়ার সময় এই দোয়া পড়লে বলা হয়: তুমি হেদায়েত পেলে, রক্ষা পেলে ও যথেষ্ট হলে। ঘরে প্রবেশের সময় বিসমিল্লাহ বলে ও পরিবারের লোকদের সালাম দিয়ে ঢোকা সুন্নাত।', s:'সুনানে আবু দাউদ: ৫০৯৫; সুনানে তিরমিযি: ৩৪২৬', h:'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', hm:'আল্লাহর নামে (বের হচ্ছি), আল্লাহর ওপরই ভরসা করলাম; আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই।' },
- { t:'পানি পানের সুন্নাত', d:'বসে পান করা, পান করার আগে বিসমিল্লাহ বলা, ডান হাতে ধরা, তিন ঢোকে (মাঝে মাঝে নিঃশ্বাস নিয়ে) পান করা এবং শেষে আলহামদুলিল্লাহ বলা সুন্নাত।', s:'সুনানে তিরমিযি: ১৮৮৫', h:'كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَتَنَفَّسُ فِي الشَّرَابِ ثَلَاثًا', hm:'রাসূলুল্লাহ ﷺ পান করার সময় তিনবার নিঃশ্বাস নিতেন (তিন ঢোকে পান করতেন)।' },
- { t:'সাক্ষাতে মুসাফাহা ও হাসিমুখ', d:'মুসলিম ভাইয়ের সঙ্গে সাক্ষাৎ হলে সালামের পর মুসাফাহা (হাত মেলানো) করা ও হাসিমুখে কথা বলা সুন্নাত; ভাইয়ের দিকে হাসিমুখে তাকানোও সদকার সওয়াব দেয়।', s:'সুনানে তিরমিযি: ২৭২৭', h:'مَا مِنْ مُسْلِمَيْنِ يَلْتَقِيَانِ فَيَتَصَافَحَانِ إِلَّا غُفِرَ لَهُمَا قَبْلَ أَنْ يَفْتَرِقَا', hm:'দুই মুসলিম সাক্ষাৎ করে মুসাফাহা করলে, তারা আলাদা হওয়ার আগেই উভয়ের গুনাহ মাফ করে দেওয়া হয়।' },
- { t:'আতর ব্যবহার', d:'পরিষ্কার-পরিচ্ছন্ন থেকে সুগন্ধি ব্যবহার করা নবীজির প্রিয় সুন্নাত; বিশেষ করে জুম\'আ ও ঈদের দিন এবং মসজিদে যাওয়ার সময় আতর লাগানো উত্তম।', s:'সুনানে নাসায়ি: ৩৯৩৯', h:'حُبِّبَ إِلَيَّ مِنَ الدُّنْيَا النِّسَاءُ وَالطِّيبُ وَجُعِلَتْ قُرَّةُ عَيْنِي فِي الصَّلَاةِ', hm:'দুনিয়ার জিনিসগুলোর মধ্যে নারী ও সুগন্ধি আমার কাছে প্রিয় করা হয়েছে, আর নামাজে রাখা হয়েছে আমার চোখের শীতলতা।' },
- { t:'সকাল-সন্ধ্যার জিকির', d:'প্রতিদিন সকাল ও সন্ধ্যায় নির্দিষ্ট জিকির-আজকার করা সুন্নাত; এর মধ্যে সাইয়্যিদুল ইস্তিগফার (সর্বশ্রেষ্ঠ ক্ষমা প্রার্থনা) অন্যতম — সকালে পড়ে সেদিন মারা গেলে জান্নাতের প্রতিশ্রুতি রয়েছে।', s:'সহিহ বুখারি: ৬৩০৬', h:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', hm:'হে আল্লাহ! তুমিই আমার রব, তুমি ছাড়া কোনো ইলাহ নেই। তুমি আমাকে সৃষ্টি করেছ, আমি তোমার বান্দা। আমি সাধ্যমতো তোমার অঙ্গীকার ও প্রতিশ্রুতির ওপর আছি। আমি যা করেছি তার অনিষ্ট থেকে তোমার কাছে আশ্রয় চাই। আমার ওপর তোমার নেয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি — আমাকে ক্ষমা করে দাও, কারণ তুমি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না।' },
- { t:'বাজারে যাওয়ার দোয়া', d:'বাজারে প্রবেশের সময় এই দোয়া পড়ার অনেক বড় ফজিলত বর্ণিত হয়েছে — আল্লাহ তার জন্য দশ লক্ষ নেকি লিখে দেন, দশ লক্ষ গুনাহ মুছে দেন।', s:'সুনানে তিরমিযি: ৩৪২৮', h:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', hm:'আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই, সব প্রশংসা তাঁরই। তিনি জীবন দেন ও মৃত্যু দেন; তিনি চিরঞ্জীব, তাঁর মৃত্যু নেই। সব কল্যাণ তাঁর হাতে, আর তিনি সবকিছুর ওপর সর্বশক্তিমান।' },
- { t:'প্রতিবেশীর সঙ্গে সদাচরণ', d:'প্রতিবেশীর খোঁজখবর নেওয়া, কষ্ট না দেওয়া, খাবার রান্না হলে ভাগ দেওয়া ও বিপদে পাশে দাঁড়ানো ঈমানের দাবি; জিবরাইল (আ.) এ ব্যাপারে বারবার ওসিয়ত করেছেন।', s:'সহিহ বুখারি: ৬০১৪; সহিহ মুসলিম: ২৬২৪', h:'مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ', hm:'জিবরাইল (আ.) আমাকে প্রতিবেশী সম্পর্কে বারবার ওসিয়ত করতে থাকলেন, এমনকি আমার মনে হলো তিনি প্রতিবেশীকে উত্তরাধিকারী বানিয়ে দেবেন।' },
- { t:'কুরআন তিলাওয়াতের আদব', d:'ওযু অবস্থায় বসে, মনোযোগ ও তারতিলসহ (থেমে থেমে স্পষ্ট করে) তিলাওয়াত করা এবং আয়াতের অর্থ নিয়ে চিন্তা করা সুন্নাত; নিয়মিত তিলাওয়াত কিয়ামতে সুপারিশের মাধ্যম হবে।', s:'সহিহ মুসলিম: ৮০৪', h:'اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ', hm:'তোমরা কুরআন পড়ো; কেননা কিয়ামতের দিন তা তার পাঠকারীদের জন্য সুপারিশকারী হয়ে আসবে।' },
- { t:'দান-সদকার অভ্যাস', d:'প্রতিদিন সাধ্যমতো কিছু না কিছু দান করা সুন্নাতি অভ্যাস — ছোট হলেও নিয়মিত দান আল্লাহর কাছে প্রিয়; দানশীল ব্যক্তির জন্য ফেরেশতারা প্রতিদিন সম্পদ বৃদ্ধির দোয়া করেন।', s:'সহিহ বুখারি: ১৪৪২; সহিহ মুসলিম: ১০১০', h:'مَا مِنْ يَوْمٍ يُصْبِحُ الْعِبَادُ فِيهِ إِلَّا مَلَكَانِ يَنْزِلَانِ فَيَقُولُ أَحَدُهُمَا اللَّهُمَّ أَعْطِ مُنْفِقًا خَلَفًا وَيَقُولُ الْآخَرُ اللَّهُمَّ أَعْطِ مُمْسِكًا تَلَفًا', hm:'প্রতিদিন সকালে দুই ফেরেশতা অবতরণ করেন; একজন বলেন: হে আল্লাহ! দানকারীকে (এর) প্রতিদান দাও। অন্যজন বলেন: হে আল্লাহ! কৃপণকে ধ্বংস দাও।' }
-];
-$('sunnahList').innerHTML = SUNNAH.map(function(x){
-  var hb = x.h ? '<div style="background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:10px; padding:9px 12px; margin:0 0 8px"><p class="ar" style="margin:0 0 5px; font-size:19px; line-height:1.9">' + x.h + '</p><p style="margin:0; font-size:14.5px"><b>হাদিসের অর্থ:</b> ' + x.hm + '</p></div>' : '';
-  return '<article class="hcard"><h3>' + x.t + '</h3><p>' + x.d + '</p>' + hb + '<p class="src">সূত্র: ' + x.s + '</p></article>';
-}).join('');
-
-/* ---------- Amal tracker ---------- */
-var amal = { roza: false, tahajjud: false, sadaka: false, quranMin: 0 };
-function renderAmal(){
-  var box = $('amalBody'); if (!box) return;
-  var now = nowFrame(); var c = curLoc();
-  var t = prayerTimes(now, c.lat, c.lng, c.tz);
-  var list = [['fajr','ফজর'],['dhuhr','যোহর'],['asr','আসর'],['maghrib','মাগরিব'],['isha','এশা']];
-  var done = 0, html = '<p style="margin-top:0"><b>' + new Intl.DateTimeFormat('bn-BD', { weekday:'long', day:'numeric', month:'long' }).format(now) + '</b> — পাঁচ ওয়াক্ত নামাজ</p>';
-  list.forEach(function(p){
-    if (tracker[p[0]]) done++;
-    html += '<div class="tk-row"><span class="nm">' + waqtLbl(p[0], p[1], now) + '</span><span class="tm">' + fmtTime(t[p[0]]) + '</span><button class="tk' + (tracker[p[0]] ? ' done' : '') + '" data-tk="' + p[0] + '">' + (tracker[p[0]] ? '✓ পড়েছি' : 'পড়া হয়নি') + '</button></div>';
-  });
-  var extras = [['roza','আজকের রোজা / নফল রোজা'],['tahajjud','তাহাজ্জুদ'],['sadaka','সদকা / দান']];
-  html += '<p style="margin:16px 0 6px"><b>অন্যান্য আমল</b></p>';
-  extras.forEach(function(x){
-    if (amal[x[0]]) done++;
-    html += '<div class="tk-row"><span class="nm">' + x[1] + '</span><button class="tk' + (amal[x[0]] ? ' done' : '') + '" data-amal="' + x[0] + '">' + (amal[x[0]] ? '✓ হয়েছে' : 'হয়নি') + '</button></div>';
-  });
-  if (amal.quranMin >= 10) done++;
-  html += '<div class="tk-row"><span class="nm">কুরআন তিলাওয়াত (মিনিট)</span><span><input type="number" id="amalMin" min="0" value="' + amal.quranMin + '" style="width:80px" /> <button class="tk" id="amalMinSave">রাখুন</button></span></div>';
-  html += '<div class="tk-row"><span class="nm">আজকের যিকির (তাসবিহ থেকে)</span><span class="tm">' + bn(tasbih.total) + ' বার</span></div>';
-  var pct = Math.round(done / 9 * 100);
-  html += '<div style="margin-top:16px"><div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-2)"><span>আজকের আমলের অগ্রগতি</span><b>' + bn(pct) + '%</b></div><div style="height:12px; border-radius:8px; background:var(--line); overflow:hidden; margin-top:6px"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg, var(--green-700), var(--gold)); border-radius:8px"></div></div><p class="sub" style="margin:8px 0 0">মোট ৯টি আমলের মধ্যে ' + bn(done) + 'টি সম্পন্ন। আল্লাহ আপনার আমল কবুল করুন।</p></div>';
-  box.innerHTML = html;
-}
-$('amalBody').addEventListener('click', function(e){
-  var tk = e.target.closest('[data-tk]');
-  if (tk){ var k = tk.getAttribute('data-tk'); tracker[k] = !tracker[k]; renderAmal(); renderTracker(); return; }
-  var am = e.target.closest('[data-amal]');
-  if (am){ var k2 = am.getAttribute('data-amal'); amal[k2] = !amal[k2]; renderAmal(); return; }
-  if (e.target.closest('#amalMinSave')){ amal.quranMin = Math.max(0, parseInt($('amalMin').value, 10) || 0); renderAmal(); toast('তিলাওয়াতের সময় রাখা হয়েছে'); }
-});
-document.addEventListener('click', function(e){ if (e.target.closest('[data-goto="amal"]')) setTimeout(renderAmal, 40); });
-renderAmal();
-
-/* ---------- Roza view ---------- */
-$('rozaViewList').innerHTML = ROZA.map(function(r){
-  return '<article class="hcard"><h3>' + r.t + '</h3><p>' + r.d + '</p><p class="src">সূত্র: ' + r.s + '</p></article>';
-}).join('');
-$('rozaDuas').innerHTML = DUAS.filter(function(d){ return d.t.indexOf('সাহরি') === 0 || d.t.indexOf('ইফতার') === 0; }).map(duaCard).join('');
-function tickRoza(){
-  var sEl = $('rozaSehri'); if (!sEl) return;
-  var now = nowFrame(); var c = curLoc();
-  var t = prayerTimes(now, c.lat, c.lng, c.tz);
-  sEl.textContent = fmtTime(t.fajr - 10/60);
-  $('rozaIftar').textContent = fmtTime(t.maghrib);
-  var hp = (typeof hijriParts === 'function') ? hijriParts(now) : null;
-  $('rozaNote').innerHTML = 'লোকেশন: ' + c.name + (hp ? ' • আজ হিজরি ' + hijriDateHTML(now) : '');
-}
-setInterval(tickRoza, 1000); tickRoza();
-$('ramadanTableBtn').addEventListener('click', function(){
-  var now = nowFrame(); var c = curLoc(); var start = null;
-  for (var i = -40; i < 380 && !start; i++){
-    var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-    var h = hijriOf(dt);
-    if (h && h.month === 9 && h.day === 1) start = dt;
-  }
-  if (!start){ $('ramadanTable').innerHTML = '<p class="loadmsg">তারিখ হিসাব করা যায়নি।</p>'; return; }
-  var rows = '';
-  for (var k = 0; k < 30; k++){
-    var d2 = new Date(start.getFullYear(), start.getMonth(), start.getDate() + k);
-    var tt = prayerTimes(d2, c.lat, c.lng, c.tz);
-    rows += '<tr><td style="padding:7px 8px; border-bottom:1px solid var(--line)">' + bn(k + 1) + '</td><td style="padding:7px 8px; border-bottom:1px solid var(--line)">' + new Intl.DateTimeFormat('bn-BD', { weekday:'short', day:'numeric', month:'short' }).format(d2) + '</td><td style="padding:7px 8px; border-bottom:1px solid var(--line)">' + fmtTime(tt.fajr - 10/60) + '</td><td style="padding:7px 8px; border-bottom:1px solid var(--line)">' + fmtTime(tt.maghrib) + '</td></tr>';
-  }
-  $('ramadanTable').innerHTML = '<h4 style="margin:4px 0 8px; text-align:center">রমজানের ৩০ দিনের সময়সূচি — ' + c.name + '</h4><div style="overflow-x:auto"><table style="width:100%; border-collapse:collapse; font-size:14.5px"><thead><tr><th style="text-align:left; padding:7px 8px; border-bottom:2px solid var(--gold)">রোজা</th><th style="text-align:left; padding:7px 8px; border-bottom:2px solid var(--gold)">তারিখ</th><th style="text-align:left; padding:7px 8px; border-bottom:2px solid var(--gold)">সাহরি শেষ</th><th style="text-align:left; padding:7px 8px; border-bottom:2px solid var(--gold)">ইফতার</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="sub" style="margin:8px 0 0">চাঁদ দেখার ওপর ভিত্তি করে রমজান এক দিন এদিক-সেদিক হতে পারে।</p>';
-});
-
-/* ---------- Dua bookmarks + profile open ---------- */
-document.addEventListener('click', function(e){
-  var db = e.target.closest('[data-bmd]');
-  if (db){
-    toggleBookmark({ key: 'dua:' + db.getAttribute('data-bmd'), type: 'dua', idx: 0, label: db.getAttribute('data-bmd'), sub: 'দোয়া' });
-    renderDuas($('duaSearch').value.trim());
-    return;
-  }
-  var ob = e.target.closest('[data-open-bmk]');
-  if (ob){
-    var b = BOOKMARKS[+ob.getAttribute('data-open-bmk')];
-    if (b && b.type === 'dua'){ showView('dua'); $('duaSearch').value = b.label; renderDuas(b.label); }
-  }
-});
-
-/* ---------- Last read ---------- */
-var LASTREAD = null;
-function setLastRead(mode, idx, si, ai){ LASTREAD = { mode: mode, idx: idx, si: si, ai: ai }; renderLastRead(); }
-function renderLastRead(){
-  var box = $('lastReadBox'); if (!box) return;
-  if (!LASTREAD){ box.innerHTML = ''; return; }
-  var label = LASTREAD.mode === 'surah' ? ('সূরা ' + SURA_BN[LASTREAD.idx]) : ('পারা ' + bn(LASTREAD.idx + 1) + ' — ' + JUZ_NAMES[LASTREAD.idx]);
-  box.innerHTML = '<div class="card" style="margin-bottom:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap"><div style="flex:1; min-width:210px"><b>শেষ পড়া</b><br><span style="color:var(--ink-2)">' + label + ' — আয়াত ' + bn(LASTREAD.ai + 1) + ' পর্যন্ত পড়েছেন (এই সেশনে)</span></div><button class="btn gold" id="resumeBtn">পড়া চালিয়ে যান</button></div>';
-  $('resumeBtn').addEventListener('click', function(){
-    var lr = LASTREAD; showView('quran'); openReader(lr.mode, lr.idx);
-    setTimeout(function(){
-      var el = $('ayah-' + globalAyah(lr.si, lr.ai));
-      if (el){ el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--gold)'; setTimeout(function(){ el.style.outline = ''; }, 2600); }
-    }, 800);
-  });
-}
+ বিশুদ্ধ ঘোষণা।',
+ '112:2': '"সামাদ" অর্থ: তিনি সবার প্রয়োজন পূরণকারী, সবাই তাঁর মুখাপেক্ষী; অথচ তিনি কারো মুখাপেক্ষী নন, তাঁর কোনো অভাব নেই।',
+ '112:3': 'আল্লাহ কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি — সন্তান ও পিতা-মাতার সম্পর্ক থেকে তিনি পবিত্র। এটি খ্রিস্টান ও মুশরিকদের ভ্রান্ত ধারণার জবাব।',
+ '112:4': 'তাঁর সমতুল্য, সমকক্ষ বা সদৃশ কেউ নেই — কোনো দিক থেকেই সৃষ্টির সঙ্গে তাঁর তুলনা চলে না।',
+ '113:1': 'ভোরের রবের কাছে আশ্রয় — যিনি অন্ধকার বিদীর্ণ করে আলো আনেন, তিনিই সব অনিষ্ট দূর করতে সক্ষম। এই সূরা ও সূরা আন-নাস মিলে "মুআওয়িযাতাইন"; সকাল-সন্ধ্যায় পড়া সুন্নাত।',
+ '114:1': 'মানুষের রব, বাদশাহ ও ইলাহ — এই তিনটি গুণ উল্লেখ করে আশ্রয় চাওয়া হয়েছে গোপনে কুমন্ত্রণাদাতা শয়তানের থেকে, যে মানুষের বুকে ওয়াসওয়াসা দিয়ে পিছিয়ে যায়। কুরআনের শেষ সূরাটি সুরক্ষার দোয়া দিয়ে শেষ হয়েছে।'
+};
 $('readerBody').addEventListener('click', function(e){
-  var b = e.target.closest('[data-lr]'); if (!b) return;
-  var p = b.getAttribute('data-lr').split(':');
-  setLastRead(readerState.mode, readerState.idx, +p[0], +p[1]);
-  toast('থামার চিহ্ন রাখা হয়েছে — প্রোফাইলে পাবেন');
+  var b = e.target.closest('[data-tafsir]'); if (!b) return;
+  var box = $('tfs-' + b.getAttribute('data-tafsir'));
+  if (!box) return;
+  box.classList.toggle('hidden');
+  b.textContent = box.classList.contains('hidden') ? 'তাফসির দেখুন' : 'তাফসির লুকান';
 });
+</script>
+<script>
+/* ================= New sections: tilawat, kitab, articles, quran shikkha, taleem, amal, roza, sunnah, mosque, bayan, fitra, hijri calendar, dua bookmarks, last read ================= */
 
-/* ---------- Hijri calendar ---------- */
-(function renderHijriCal(){
-  var box = $('hijriCal'); if (!box) return;
-  var now = dhakaNow(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var h0 = hijriOf(today); if (!h0) return;
-  var first = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (h0.day - 1));
-  for (var adj = -2; adj <= 2; adj++){
-    var cand = new Date(first.getFullYear(), first.getMonth(), first.getDate() + adj);
-    var hc = hijriOf(cand);
-    if (hc && hc.day === 1 && hc.month === h0.month){ first = cand; break; }
+/* ---------- Tilawat (full-surah audio) ---------- */
+var tilSurah = null;
+var TIL_RECITER = 'ar.mahermuaiqly';
+/* Full-surah audio per reciter — every source HTTP-verified on 2026-11-28 (range checks, 206 audio/mpeg for surahs 1, 2, 36, 114).
+   Maher / Husary / Minshawi / Hani Ar-Rifai: mp3quran CDN Hafs-Murattal sets (114 surahs each).
+   Alafasy / Abdul Basit: Islamic Network full-surah endpoint. That endpoint returns 403 for
+   husary / minshawi / hanirifai, so those three use their verified mp3quran sets instead. */
+var TIL_MP3QURAN = { 'ar.mahermuaiqly': 'maher-muaiqly/r1', 'ar.husary': 'mahmoud-husary/r1', 'ar.minshawi': 'muhammad-minshawi/r1', 'ar.hanirifai': 'hani-rifai/r1' };
+function tilUrl(n){
+  var mq = TIL_MP3QURAN[TIL_RECITER];
+  if (mq) return 'https://cdn.mp3quran.net/audio/' + mq + '/' + ('00' + n).slice(-3) + '.mp3';
+  return 'https://cdn.islamic.network/quran/audio-surah/128/' + TIL_RECITER + '/' + n + '.mp3';
+}
+var tilCached = {}, tilDownloading = {};
+function tilRefreshCache(done){
+  if (!('caches' in window)){ if (done) done(); return; }
+  caches.open(AUDIO_CACHE).then(function(c){ return c.keys(); }).then(function(reqs){
+    var map = {};
+    reqs.forEach(function(r){ map[r.url] = true; });
+    tilCached = map;
+    if (done) done();
+  }).catch(function(){ if (done) done(); });
+}
+function buildTilawat(){
+  if (typeof QURAN === 'undefined' || !QURAN) return;
+  var q = ($('tilSearch').value || '').trim();
+  var html = '';
+  QURAN.surahs.forEach(function(s, i){
+    if (q && (SURA_BN[i] + ' ' + s.n).indexOf(q) === -1) return;
+    var playing = tilSurah === s.n && !player.paused;
+    var url = tilUrl(s.n);
+    var dl = tilDownloading[url]
+      ? '<button class="btn" data-til-dl="' + s.n + '" disabled style="padding:7px 11px; font-size:13.5px">ডাউনলোড হচ্ছে…</button>'
+      : tilCached[url]
+        ? '<button class="btn" data-til-dl="' + s.n + '" disabled style="padding:7px 11px; font-size:13.5px">✓ ডাউনলোড হয়েছে</button>'
+        : '<button class="btn" data-til-dl="' + s.n + '" style="padding:7px 11px; font-size:13.5px">⬇ ডাউনলোড</button>';
+    html += '<div class="sitem"><span class="no"><i>' + bn(s.n) + '</i></span><span class="tt"><b>সূরা ' + SURA_BN[i] + ' (' + s.ar + ')</b><span>' + bn(s.cnt) + ' আয়াত • ' + (s.rev === 'Makki' ? 'মাক্কী' : 'মাদানী') + '</span></span>' +
+      '<button class="btn gold" data-til-play="' + s.n + '" style="padding:7px 11px; font-size:13.5px">' + (playing ? '❚❚ চলছে' : '▶ শুনুন') + '</button>' + dl + '</div>';
+  });
+  $('tilList').innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
+}
+function tilDownload(n){
+  var url = tilUrl(n);
+  if (tilCached[url] || tilDownloading[url]) return;
+  if (!('caches' in window)){ toast('এই ডিভাইসে ডাউনলোড সুবিধা নেই'); return; }
+  tilDownloading[url] = true; buildTilawat();
+  function done(ok){
+    delete tilDownloading[url];
+    if (ok){ tilCached[url] = true; toast('✓ ডাউনলোড হয়েছে — এখন নেট ছাড়াই শোনা যাবে'); }
+    else toast('ডাউনলোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');
+    buildTilawat();
   }
-  $('hijriCalTitle').textContent = HIJRI_MONTHS_BD[h0.month - 1] + ' ' + bn(h0.year) + ' হিজরি';
-  var wd = ['রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি'];
-  var cells = wd.map(function(w){ return '<div style="text-align:center; font-weight:700; font-size:12px; color:var(--gold); padding:4px 0">' + w + '</div>'; }).join('');
-  for (var e = 0; e < first.getDay(); e++) cells += '<div></div>';
-  for (var k = 0; k < 31; k++){
-    var d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + k);
-    var hh = hijriOf(d); if (!hh || hh.month !== h0.month) break;
-    var isToday = d.getTime() === today.getTime();
-    var special = SPECIAL_DAYS.some(function(sd){ return sd.m === hh.month && sd.d === hh.day; });
-    cells += '<div' + (isToday ? ' class="hj-today"' : '') + ' style="text-align:center; padding:6px 2px; border-radius:9px;' + (special && !isToday ? 'border:1.5px solid var(--gold);' : '') + '"><div style="font-size:16px; line-height:1.15">' + bn(hh.day) + '</div><div style="font-size:10.5px; opacity:.75">' + bn(d.getDate()) + '</div></div>';
-  }
-  box.innerHTML = '<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px">' + cells + '</div><p class="sub" style="margin:8px 0 0; text-align:center">সোনালি ঘের দেওয়া ঘর = বিশেষ দিবস • ছোট সংখ্যা = ইংরেজি তারিখ</p>';
-})();
-
-/* ---------- Fitra ---------- */
-$('fCalc').addEventListener('click', function(){
-  var per = parseFloat($('fPer').value) || 0, cnt = parseInt($('fCount').value, 10) || 0;
-  var box = $('fResult'); box.classList.remove('hidden');
-  if (per <= 0 || cnt <= 0){ box.innerHTML = 'সঠিক পরিমাণ ও সদস্য সংখ্যা লিখুন।'; return; }
-  box.innerHTML = 'মোট ফিতরা: <b>৳ ' + bn(String(per * cnt)) + '</b> — ' + bn(cnt) + ' জন সদস্যের জন্য (জনপ্রতি ৳ ' + bn(String(per)) + ' করে)। ঈদের নামাজের আগেই গরিব-মিসকিনের কাছে পৌঁছে দিন।';
+  caches.open(AUDIO_CACHE).then(function(c){
+    c.match(url).then(function(m){
+      if (m){ done(true); return; }
+      c.add(url).then(function(){ done(true); }).catch(function(){ done(false); });
+    }).catch(function(){ done(false); });
+  }).catch(function(){ done(false); });
+}
+loadQuran(function(){ tilRefreshCache(function(){ buildTilawat(); }); });
+$('tilSearch').addEventListener('input', buildTilawat);
+$('tilReciter').addEventListener('change', function(){
+  TIL_RECITER = this.value;
+  if (tilSurah){ stopAudio(); tilSurah = null; }
+  tilRefreshCache(function(){ buildTilawat(); });
+  toast('ক্বারী পরিবর্তন করা হয়েছে');
 });
-
-/* ---------- My mosque ---------- */
-var MYMOSQUE = null;
-var MM_KEY = 'di_my_mosque';
-function fmtClockVal(v){
-  if (!v) return '—';
-  var p = v.split(':'); var h = +p[0]; var h12 = h % 12; if (h12 === 0) h12 = 12;
-  return periodWord(h) + ' ' + bn(h12) + ':' + bn(p[1]);
-}
-function renderMyMosque(){
-  var box = $('mmDisplay'); if (!box) return;
-  if (!MYMOSQUE){ box.innerHTML = ''; return; }
-  var rows = '';
-  for (var k in MYMOSQUE.times){ if (!MYMOSQUE.times[k]) continue; rows += '<div class="tk-row"><span class="nm">' + k + ' জামাত</span><span class="tm">' + fmtClockVal(MYMOSQUE.times[k]) + '</span></div>'; }
-  box.innerHTML = '<div class="card"><h3 style="margin-top:0">' + esc(MYMOSQUE.name) + '</h3>' + (MYMOSQUE.area ? '<p class="sub" style="margin-top:0">' + esc(MYMOSQUE.area) + '</p>' : '') + rows + '</div>';
-}
-/* v4.0: master switch for the jamaat reminder (the button at the
-   top of this section). DEFAULT OFF for everyone: the localStorage
-   key is absent until the user turns the switch on, and the native
-   side defaults off as well, so after this update nobody gets the
-   reminder card/announcement until they opt in here. Toggling
-   reaches the native scheduler immediately — no form save needed —
-   and the form save below also carries the current switch state. */
-var JR_KEY = 'di_jamaat_reminder_on';
-function jamaatReminderOn(){
-  try { return localStorage.getItem(JR_KEY) === '1'; } catch (e) { return false; }
-}
-function renderMmReminderBtn(){
-  var b = $('mmReminderBtn'); if (!b) return;
-  var on = jamaatReminderOn();
-  b.className = 'tk' + (on ? ' done' : '');
-  b.textContent = on ? '✓ রিমাইন্ডার অন' : 'রিমাইন্ডার অফ';
-  b.setAttribute('aria-pressed', on ? 'true' : 'false');
-}
-function syncJamaatReminderEnabled(){
-  try {
-    var C = window.Capacitor;
-    if (!C || !C.nativePromise) return;
-    C.nativePromise('DailyNotify', 'setJamaatReminderEnabled', {
-      enabled: jamaatReminderOn()
-    }).catch(function(){});
-  } catch (e) {}
-}
-/* v3.6: the times saved here drive the native jamaat reminder — the
-   plugin writes them into the reminder rules and rebuilds the
-   schedule, so the announcement + full-screen card come 5 minutes
-   before each of these jamaat times. An empty field turns that
-   waqt's reminder off. Only this explicit save touches the rules;
-   rules saved by the old settings UI keep working untouched until
-   the user saves here. */
-function syncMosqueReminder(){
-  try {
-    var C = window.Capacitor;
-    if (!C || !C.nativePromise) return;
-    var t = (MYMOSQUE && MYMOSQUE.times) || {};
-    C.nativePromise('DailyNotify', 'setMosqueJamaat', {
-      fajr: t['ফজর'] || '', dhuhr: t['যোহর'] || '', asr: t['আসর'] || '',
-      maghrib: t['মাগরিব'] || '', isha: t['এশা'] || '', jumuah: t['জুমা'] || '',
-      enabled: jamaatReminderOn()
-    }).catch(function(){});
-  } catch (e) {}
-}
-function fillMyMosqueForm(){
-  if (!MYMOSQUE) return;
-  var t = MYMOSQUE.times || {};
-  try {
-    $('mmName').value = MYMOSQUE.name || '';
-    $('mmArea').value = MYMOSQUE.area || '';
-    $('mmFajr').value = t['ফজর'] || '';
-    $('mmDhuhr').value = t['যোহর'] || '';
-    $('mmAsr').value = t['আসর'] || '';
-    $('mmMaghrib').value = t['মাগরিব'] || '';
-    $('mmIsha').value = t['এশা'] || '';
-    $('mmJumuah').value = t['জুমা'] || '';
-  } catch (e) {}
-}
-/* v3.6: My Mosque data persists (localStorage) — reload it on start,
-   pre-fill the form and render the saved card. */
-try {
-  var mmSaved = JSON.parse(localStorage.getItem(MM_KEY) || 'null');
-  if (mmSaved && mmSaved.name) MYMOSQUE = mmSaved;
-} catch (e) {}
-fillMyMosqueForm();
-renderMyMosque();
-/* v4.0: reflect the stored switch state and wire the toggle. */
-renderMmReminderBtn();
-var _mmReminderBtn = $('mmReminderBtn');
-if (_mmReminderBtn) _mmReminderBtn.addEventListener('click', function(){
-  var on = !jamaatReminderOn();
-  try { localStorage.setItem(JR_KEY, on ? '1' : '0'); } catch (e) {}
-  renderMmReminderBtn();
-  syncJamaatReminderEnabled();
-  toast(on ? 'জামাতের রিমাইন্ডার চালু করা হয়েছে' : 'জামাতের রিমাইন্ডার বন্ধ করা হয়েছে');
+$('tilList').addEventListener('click', function(e){
+  var dlb = e.target.closest('[data-til-dl]');
+  if (dlb){ tilDownload(+dlb.getAttribute('data-til-dl')); return; }
+  var b = e.target.closest('[data-til-play]'); if (!b) return;
+  var n = +b.getAttribute('data-til-play');
+  if (tilSurah === n && !player.paused){ player.pause(); }
+  else { stopAudio(); tilSurah = n; playAudioSmart(tilUrl(n)); }
+  setTimeout(buildTilawat, 80);
 });
-$('mmSave').addEventListener('click', function(){
-  var name = $('mmName').value.trim();
-  if (!name){ toast('আগে মসজিদের নাম লিখুন'); $('mmName').focus(); return; }
-  MYMOSQUE = { name: name, area: $('mmArea').value.trim(), times: { 'ফজর': $('mmFajr').value, 'যোহর': $('mmDhuhr').value, 'আসর': $('mmAsr').value, 'মাগরিব': $('mmMaghrib').value, 'এশা': $('mmIsha').value, 'জুমা': $('mmJumuah').value } };
-  try { localStorage.setItem(MM_KEY, JSON.stringify(MYMOSQUE)); } catch (e) {}
-  renderMyMosque();
-  syncMosqueReminder();
-  toast('মসজিদের তথ্য সংরক্ষণ করা হয়েছে');
-});
+player.addEventListener('ended', function(){ if (tilSurah){ tilSurah = null; buildTilawat(); } });
+player.addEventListener('pause', function(){ if (tilSurah && currentView === 'tilawat') setTimeout(buildTilawat, 80); });
 
-/* ---------- Find mosque ---------- */
-var FAMOUS = [
- { n:'বায়তুল মোকাররম জাতীয় মসজিদ', a:'পল্টন, ঢাকা', d:'বাংলাদেশের জাতীয় মসজিদ — কাবা শরিফের আকৃতির অনুকরণে নির্মিত বিশাল মসজিদ কমপ্লেক্স।' },
- { n:'তারা মসজিদ', a:'আরমানিটোলা, ঢাকা', d:'মোগল আমলের মসজিদ; দেয়ালে চিনি-টিকরি ও নীল তারার অলংকরণের জন্য বিখ্যাত।' },
- { n:'ষাট গম্বুজ মসজিদ', a:'বাগেরহাট', d:'খান জাহান আলী (রহ.) নির্মিত পঞ্চদশ শতকের মসজিদ; ইউনেস্কো বিশ্ব ঐতিহ্যের অংশ।' },
- { n:'ছোট সোনা মসজিদ', a:'শিবগঞ্জ, চাঁপাইনবাবগঞ্জ', d:'সুলতানি আমলের (আনুমানিক ১৪৯৩–১৫১৯ খ্রি.) মসজিদ; গম্বুজে একসময় সোনালি গিল্টি ছিল।' },
- { n:'কুসুম্বা মসজিদ', a:'মান্দা, নওগাঁ', d:'১৫৫৮–৫৯ খ্রিস্টাব্দে নির্মিত কালো পাথরের প্রাচীন মসজিদ, মান্দা দিঘির পাড়ে অবস্থিত।' },
- { n:'আতিয়া জামে মসজিদ', a:'দেলদুয়ার, টাঙ্গাইল', d:'১৬০৯ খ্রিস্টাব্দে নির্মিত মোগল স্থাপত্যের সুন্দর নিদর্শন।' }
+
+/* ---------- Kitab ---------- */
+var KITAB = [
+ { t:'ফিকহুস সুন্নাহ', a:'সাইয়েদ সাবেক (রহ.)', d:'ইবাদতের ফিকহ — পবিত্রতা, নামাজ, রোজা, যাকাত ও হজের মাসআলা কুরআন-হাদিসের দলিলসহ সহজ ভাষায়। চার মাযহাবের মতামতের তুলনামূলক আলোচনাও রয়েছে।' },
+ { t:'বেহেশতি জেওর', a:'মাওলানা আশরাফ আলী থানভি (রহ.)', d:'মহিলাদের জন্য রচিত বিখ্যাত ফিকহের বই — ঈমান, ইবাদত, বিবাহ, পর্দা ও দৈনন্দিন জীবনের মাসআলা। উপমহাদেশের ঘরে ঘরে পঠিত।' },
+ { t:'আর-রাহিকুল মাখতুম (সীরাতে নববি)', a:'আল্লামা সফিউর রহমান মোবারকপুরি (রহ.)', d:'রাসূলুল্লাহ ﷺ-এর পূর্ণাঙ্গ জীবনী — জন্ম থেকে ওফাত পর্যন্ত ধারাবাহিক ও প্রামাণ্য বর্ণনা। মক্কা শরিফে অনুষ্ঠিত বিশ্ব সীরাত প্রতিযোগিতায় প্রথম পুরস্কারপ্রাপ্ত গ্রন্থ।' },
+ { t:'হিসনুল মুসলিম', a:'ড. সাইদ ইবন আলি আল-কাহতানি', d:'কুরআন ও সহিহ হাদিস থেকে সংকলিত দৈনন্দিন দোয়া ও যিকিরের ছোট্ট কিন্তু অমূল্য বই — সকাল-সন্ধ্যার আমল, ঘুম, খাবার, সফরসহ জীবনের প্রতিটি মুহূর্তের দোয়া।' },
 ];
-$('famousMosques').innerHTML = FAMOUS.map(function(f){
-  var link = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.n + ' ' + f.a);
-  return '<article class="hcard"><h3>' + f.n + '</h3><p style="margin:0 0 4px; color:var(--gold); font-weight:600">' + f.a + '</p><p style="margin:0 0 10px">' + f.d + '</p><a class="btn fm-link" target="_blank" rel="noopener" href="' + link + '" style="text-decoration:none">মানচিত্রে দেখুন</a></article>';
-}).join('');
-/* v4.4 FIX 12 (Khalilur): মসজিদ খুঁজি was dead end-to-end — (1) the
-   GPS call had no enableHighAccuracy and one weak attempt, and the
-   app had no location permission in the manifest (FIX 1 adds it);
-   (2) window.open(url, '_blank') goes nowhere inside this Capacitor
-   WebView. External links that WORK in this app (e.g. the update
-   popup's download fallback) use window.open(url, '_system'), which
-   hands the URL to the phone's browser — all Maps opens now go
-   through that same channel, with an anchor-style fallback. */
-function openExternalUrl(url){
-  try { var w = window.open(url, '_system'); if (w) return; } catch (e) {}
-  try { window.open(url, '_blank'); } catch (e) {}
-}
-/* v4.5 FIX 2 (Khalilur): the old URL was
-   ".../maps/search/?api=1&query=mosque+near+" + lat + "," + lng — the
-   query literally read "mosque near+23.37,90.02", so Google ignored
-   the coordinates and ranked mosques by prominence: famous far-away
-   mosques showed instead of the ones around him. The
-   /search/mosque/@<lat>,<lng>,<zoom>z form CENTRES the map on the
-   exact point at close zoom, so the nearest mosques come first. */
-function openMosqueMap(lat, lng, zoom){ openExternalUrl('https://www.google.com/maps/search/mosque/@' + lat + ',' + lng + ',' + (zoom || 16) + 'z'); }
-document.addEventListener('click', function(e){
-  var a = e.target.closest('a.fm-link');
-  if (!a) return;
-  e.preventDefault();
-  openExternalUrl(a.getAttribute('href'));
-});
-$('fmCityBtn').addEventListener('click', function(){ var c = curLoc(); toast(c.name + ' — আশেপাশের মসজিদ দেখানো হচ্ছে'); openMosqueMap(c.lat, c.lng, 14); });
-$('fmGpsBtn').addEventListener('click', function(){
-  if (!navigator.geolocation){ toast('এই ডিভাইসে GPS সুবিধা নেই — "বর্তমান জেলায় মসজিদ দেখুন" বোতামটি ব্যবহার করুন'); return; }
-  toast('লোকেশন নেওয়া হচ্ছে… অনুমতি দিন');
-  function ok(pos){
-    /* v4.5 FIX 2: centre the map on THIS fresh fix and say whose
-       location it is (the v4.4 reverse-geocoded name when we have
-       one), so he can see the search really used his position. */
-    var nm = (gpsLoc && gpsLoc.name) ? gpsLoc.name : 'আপনার বর্তমান অবস্থান';
-    toast('আপনার অবস্থান: ' + nm + ' — আশেপাশের মসজিদ দেখানো হচ্ছে');
-    openMosqueMap(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5), 16);
-  }
-  function fail(err){
-    if (err && err.code === 1) toast('লোকেশন পাওয়া যায়নি — অনুমতি দিন: সেটিংস → অ্যাপ → Muslim Path → Permissions → Location; অথবা জেলা দিয়ে খুঁজুন');
-    else toast('লোকেশন পাওয়া যায়নি — ফোনের GPS চালু করে আবার চেষ্টা করুন, অথবা "বর্তমান জেলায় মসজিদ দেখুন" চাপুন');
-  }
-  /* Same two-attempt GPS path as FIX 1 (high accuracy first, one
-     network retry on TIMEOUT / POSITION_UNAVAILABLE) — but v4.5
-     FIX 2 takes a FRESH fix (maximumAge 0, then 60s on the retry),
-     never a minutes-old cached position, so the map centres where
-     he actually is now. */
-  navigator.geolocation.getCurrentPosition(ok, function(err){
-    if (err && (err.code === 2 || err.code === 3)){
-      navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
-    } else fail(err);
-  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-});
-
-/* ---------- Bayan (verified YouTube links) ---------- */
-var BAYAN = [
- { t:'মৃত্যুর পরের ভয়াবহ দৃশ্য — জান্নাত ও জাহান্নাম', sp:'ড. মিজানুর রহমান আজহারী', topic:'আখিরাত', url:'https://www.youtube.com/watch?v=C-2Pk4B2OCQ' },
- { t:'তওবা ও ক্ষমা — নবীজি ﷺ-এর শেষ উপদেশ', sp:'ড. মিজানুর রহমান আজহারী', topic:'তওবা', url:'https://www.youtube.com/watch?v=0olVRge0Cpk' },
- { t:'মা-বাবার মর্যাদা ও জুরাইজের ঘটনা', sp:'ড. মিজানুর রহমান আজহারী', topic:'পিতামাতা', url:'https://www.youtube.com/watch?v=T2Y2aK2bPrA' },
- { t:'যে মাহফিলে হুজুর নিজেই কান্নায় ভেঙে পড়লেন', sp:'মাওলানা মিজানুর রহমান আজহারী', topic:'আখিরাত', url:'https://www.youtube.com/watch?v=Vrv9rYS9LFQ' },
- { t:'যশোরের মাটিতে হৃদয়ছোঁয়া বয়ান', sp:'শায়খ আহমাদুল্লাহ', topic:'সাধারণ বয়ান', url:'https://www.youtube.com/watch?v=DmfRpzXWaa4' },
- { t:'দৈনন্দিন জীবনের দুটি বড় ভুল', sp:'শায়খ আহমাদুল্লাহ', topic:'দৈনন্দিন সুন্নাহ', url:'https://www.youtube.com/watch?v=fQ3iUhByQLM' },
- { t:'মহিলাদের মেহেদী দেওয়া প্রসঙ্গে প্রশ্নোত্তর', sp:'শায়খ আহমাদুল্লাহ', topic:'প্রশ্নোত্তর', url:'https://www.youtube.com/watch?v=IDNLo_jhzEw' },
- { t:'নবীজি ﷺ-এর জীবনী', sp:'ড. মিজানুর রহমান আজহারী', topic:'সীরাত', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Biography_of_Prophet_Muhammad_By_Mizanur_Rahman_Azhari.mp3' },
- { t:'কিয়ামতের ময়দান', sp:'ড. মিজানুর রহমান আজহারী', topic:'আখিরাত', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Kiyamoter_Moydan_By_Mizanur_Rahman_Azhari.mp3' },
- { t:'কুরআনের জন্য মরণ', sp:'ড. মিজানুর রহমান আজহারী', topic:'কুরআন', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Quraner_Jonno_Moron_By_Mizanur_Rahman_Azhari.mp3' },
- { t:'স্বামী-স্ত্রীর সম্পর্ক', sp:'ড. মিজানুর রহমান আজহারী', topic:'পরিবার', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Shami_Strir_Shomporke_By_Mizanur_Rahman_Azhari.mp3' },
- { t:'সূরা যিলযালের তাফসির', sp:'ড. মিজানুর রহমান আজহারী', topic:'তাফসির', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Tafsir_of_Surah_Zilzal_By_Mizanur_Rahman_Azhari.mp3' },
- { t:'আপনার রোজা হচ্ছে না — শুনুন কেন', sp:'শায়খ আহমাদুল্লাহ', topic:'রোজা', audio:'https://archive.org/download/BYSheikAhmadullah/%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%BE%20%E0%A6%B9%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A7%87%E0%A6%A8%E0%A6%BE%20%21%20%E0%A6%B6%E0%A7%81%E0%A6%A8%E0%A7%81%E0%A6%A8%20%E0%A6%95%E0%A7%87%E0%A6%A8%20...%20BY%20Sheik%20Ahmadullah.mp3' },
- { t:'মেঘদূত যুব সংঘ ওয়াজ মাহফিল ২০১৭', sp:'মুফতি কাজী মুহাম্মদ ইব্রাহিম', topic:'সাধারণ বয়ান', audio:'https://archive.org/download/429BanglaWazMeghdutJuboSonghoWajMahfil2017ByMuftiKaziMuhammadIbrahimwww.tawhidmedia.com/429%20Bangla%20Waz%20Meghdut%20Jubo%20Songho%20Waj%20Mahfil%202017%20by%20Mufti%20Kazi%20Muhammad%20Ibrahim%5Bwww.tawhidmedia.com%5D.mp3' },
- { t:'সমাজে অশ্লীলতা ও মাদকদ্রব্যের ভয়াবহতা', sp:'মুজাফফর বিন মুহসিন', topic:'সমাজ', audio:'https://archive.org/download/388BanglaWajSomajeOslilotaOMadokDrobber......ByMujafforBinMuhsinwww.tawhidmedia.com/388%20Bangla%20Waj%20Somaje%20Oslilota%20O%20Madok%20Drobber......%20by%20Mujaffor%20bin%20Muhsin%5Bwww.tawhidmedia.com%5D.mp3' },
- { t:'রমজান মাসে আমাদের করণীয় ও বর্জনীয়', sp:'ড. আবু বকর মুহাম্মদ জাকারিয়া', topic:'রমজান', audio:'https://archive.org/download/48JumarKhutbaRamazanMaseAmaderKoroniyoOBorjoniyoByDrAbuBokorMuhammadZakariawww.tawhidmedia.com/48%20Jumar%20Khutba%20Ramazan%20Mase%20Amader%20Koroniyo%20O%20Borjoniyo%20by%20Dr%20abu%20Bokor%20Muhammad%20Zakaria%5Bwww.tawhidmedia.com%5D.mp3' }
-];
-var boyanIdx = -1;
-function renderBayan(){
-  $('bayanList').innerHTML = BAYAN.map(function(b, i){
-    var playing = boyanIdx === i && !player.paused;
-    var audioBtn = b.audio ? '<button class="btn" data-bayan-play="' + i + '">' + (playing ? '⏸ চলছে…' : '▶ অডিও শুনুন') + '</button>' : '';
-    var ytBtn = b.url ? '<a class="btn gold" target="_blank" rel="noopener" href="' + b.url + '" style="text-decoration:none">▶ YouTube-এ শুনুন</a>' : '';
-    var btns = (audioBtn || ytBtn) ? '<p style="margin:0; display:flex; gap:8px; flex-wrap:wrap">' + audioBtn + ytBtn + '</p>' : '';
-    return '<article class="hcard"><span class="cat">' + b.topic + '</span><h3>' + b.t + '</h3><p style="margin:0 0 10px; color:var(--ink-2)">বক্তা: ' + b.sp + '</p>' + btns + '</article>';
-  }).join('');
-}
-renderBayan();
-$('bayanList').addEventListener('click', function(e){
-  var btn = e.target.closest('[data-bayan-play]'); if (!btn) return;
-  var i = +btn.getAttribute('data-bayan-play');
-  if (boyanIdx === i && !player.paused){ player.pause(); }
-  else {
-    stopAudio();
-    if (tilSurah){ tilSurah = null; buildTilawat(); }
-    boyanIdx = i;
-    playAudioSmart(BAYAN[i].audio);
-  }
-  setTimeout(renderBayan, 80);
-});
-player.addEventListener('ended', function(){ if (boyanIdx >= 0){ boyanIdx = -1; renderBayan(); } });
-player.addEventListener('pause', function(){ if (boyanIdx >= 0 && currentView === 'bayan') setTimeout(renderBayan, 80); });
-/* ---------- Written boyans (v2.18): 52 weekly, Hijri month -> week ---------- */
-var HIJRI_MONTHS_B = ['মহররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শা\'বান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
-var WRITTEN_BOYANS = [
- { m:0, w:1, t:"হিজরি নববর্ষ: আত্মপর্যালোচনা ও নতুন সংকল্প", b:"ভূমিকা — আলহামদুলিল্লাহ, মহান আল্লাহ তাআলা আমাদেরকে আরেকটি হিজরি নববর্ষে পৌঁছে দিয়েছেন। সময় আল্লাহর এক মহান নেয়ামত, আর বছর ঘুরে নতুন বছরের আগমন মানে আমাদের হায়াতের খাতা থেকে আরও একটি বছর ঝরে গেল। মুহাররম মাস দিয়ে হিজরি বছরের সূচনা হয়; এটি সেই চারটি সম্মানিত মাসের একটি, যেগুলোকে আল্লাহ তাআলা বিশেষ মর্যাদা দিয়েছেন। নতুন বছরের এই মুহূর্তে আনন্দ-উল্লাসের চেয়ে বেশি জরুরি হলো থমকে দাঁড়িয়ে নিজের জীবনের হিসাব মেলানো — গত বছর আমি আল্লাহর কতটা কাছাকাছি গেলাম, আর কতটা দূরে সরে গেলাম। আজকের বয়ানে আমরা আত্মপর্যালোচনা ও নতুন সংকল্পের গুরুত্ব নিয়ে আলোচনা করব ইনশাআল্লাহ।\nমূল আলোচনা — আল্লাহ তাআলা বলেন, মাসের সংখ্যা আল্লাহর কাছে বারোটি, যার মধ্যে চারটি সম্মানিত মাস (সূরা আত-তাওবা: ৩৬)। মুহাররম সেই সম্মানিত মাসগুলোর অন্যতম। আবার আল্লাহ তাআলা মুমিনদেরকে আত্মপর্যালোচনার নির্দেশ দিয়ে বলেন, হে মুমিনগণ, তোমরা আল্লাহকে ভয় করো এবং প্রত্যেকেই যেন লক্ষ্য করে, আগামীকাল অর্থাৎ পরকালের জন্য সে কী অগ্রিম পাঠিয়েছে (সূরা আল-হাশর: ১৮)। এই আয়াত আমাদের শেখায়, প্রতিটি নতুন বছর, প্রতিটি নতুন দিন হলো নিজের আমলের হিসাব নেওয়ার সুযোগ। হযরত উমর রাদিয়াল্লাহু আনহু বলতেন, তোমাদের হিসাব নেওয়ার আগেই তোমরা নিজেদের হিসাব নাও। এই বাণীটি তিরমিজিসহ হাদিসের কিতাবগুলোতে বর্ণিত হয়েছে। যে ব্যক্তি নিজে হিসাব নেয়, কিয়ামতের দিন তার হিসাব সহজ হয়।\nগত বছরের দিকে ফিরে তাকালে আমরা দেখতে পাই, কত নামাজ কাজা হয়েছে, কতদিন কুরআন খোলা হয়নি, কত মানুষের হক নষ্ট হয়েছে, কত গুনাহ চোখ, কান ও জিহ্বা দিয়ে হয়েছে। আত্মপর্যালোচনা মানে শুধু অনুশোচনায় ডুবে যাওয়া নয়; বরং ভুল চিহ্নিত করে তা শোধরানোর পরিকল্পনা করা। একজন ব্যবসায়ী বছরের শেষে লাভ-ক্ষতির হিসাব মেলান, একজন ছাত্র পরীক্ষার আগে নিজের প্রস্তুতি যাচাই করে। তাহলে আখিরাতের চিরস্থায়ী জীবনের জন্য আমরা কেন হিসাব মেলাব না? রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, বুদ্ধিমান সেই ব্যক্তি যে নিজের নফসের হিসাব নেয় এবং মৃত্যুর পরের জীবনের জন্য আমল করে (সুনানে তিরমিজি)।\nনতুন বছরের সংকল্প হতে হবে সুনির্দিষ্ট ও বাস্তবসম্মত। যেমন — পাঁচ ওয়াক্ত নামাজ জামাতে আদায় করব, প্রতিদিন অন্তত এক পৃষ্ঠা কুরআন অর্থসহ পড়ব, মা-বাবার খেদমত করব, হারাম উপার্জন থেকে দূরে থাকব, জিহ্বাকে গীবত ও মিথ্যা থেকে বাঁচাব। বড় বড় অস্পষ্ট সংকল্পের বদলে ছোট ছোট ধারাবাহিক আমল আল্লাহর কাছে বেশি প্রিয়। রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা কম হয় (সহিহ বুখারি)। তাই সংকল্প লিখে রাখুন, পরিবারকে জানান এবং প্রতি মাসে নিজের অগ্রগতি যাচাই করুন।\nহিজরি সনের সূচনা হযরত মুহাম্মদ সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের হিজরতের মহান স্মৃতির সঙ্গে জড়িত। হিজরত শেখায়, আল্লাহর সন্তুষ্টির জন্য ত্যাগ স্বীকার করতে হয়, পুরোনো গুনাহের পরিবেশ ছেড়ে নতুন জীবনের দিকে পা বাড়াতে হয়। আমরাও এই নববর্ষে গুনাহ থেকে তাওবার দিকে, অলসতা থেকে ইবাদতের দিকে, উদাসীনতা থেকে আল্লাহর স্মরণের দিকে হিজরত করার সংকল্প করি। মনে রাখবেন, ক্যালেন্ডারের পাতা বদলালেই জীবন বদলায় না; জীবন বদলায় সিদ্ধান্ত ও আমল বদলালে। আজকের এই মুহূর্তটাই হোক আমাদের পরিবর্তনের সূচনা।\nআত্মপর্যালোচনার ভিত্তি সম্পর্কে আল্লাহ তাআলা আরও বলেন, إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ — অর্থাৎ, নিশ্চয় আল্লাহর কাছে মাসের সংখ্যা বারোটি, আল্লাহর কিতাবে যেদিন তিনি আসমানসমূহ ও জমিন সৃষ্টি করেছেন; সেগুলোর মধ্যে চারটি সম্মানিত মাস (সূরা আত-তাওবা: ৩৬)। আর সময়ের মূল্য বোঝাতে আল্লাহ তাআলা শপথ করে বলেন, وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ — অর্থাৎ, সময়ের শপথ! নিশ্চয় মানুষ ক্ষতির মধ্যে রয়েছে, তারা ছাড়া যারা ঈমান এনেছে, সৎকাজ করেছে, একে অপরকে সত্যের উপদেশ দিয়েছে এবং একে অপরকে ধৈর্যের উপদেশ দিয়েছে (সূরা আল-আসর: ১-৩)। এই সূরা আমাদের শেখায়, সময় কাজে লাগানোর উপায় চারটি — ঈমান, নেক আমল, সত্যের দাওয়াত ও ধৈর্য। নতুন বছরের সংকল্পে এই চারটি বিষয়কেই ভিত্তি বানানো উচিত।\nনিয়তের গুরুত্বও এই প্রসঙ্গে স্মরণীয়। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَىٰ — অর্থাৎ, নিশ্চয় সব আমল নিয়তের ওপর নির্ভরশীল, আর প্রত্যেক ব্যক্তি তাই পাবে যার নিয়ত সে করেছে (সহিহ বুখারি: ১)। বছরের শুরুতেই যদি আমরা খাঁটি নিয়ত করি যে, এই বছরটি আল্লাহর সন্তুষ্টির জন্য কাটাব, তাহলে আমাদের সাধারণ কাজগুলোও — উপার্জন, পড়াশোনা, পরিবারের সেবা — ইবাদতে পরিণত হবে। আবার বুদ্ধিমান ব্যক্তির পরিচয় দিয়ে রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, الْكَيِّسُ مَنْ دَانَ نَفْسَهُ وَعَمِلَ لِمَا بَعْدَ الْمَوْتِ — অর্থাৎ, বুদ্ধিমান সেই ব্যক্তি যে নিজের নফসের হিসাব নেয় এবং মৃত্যুর পরের জীবনের জন্য আমল করে (সুনানে তিরমিজি: ২৪৫৯)। প্রতিদিন ঘুমানোর আগে মাত্র পাঁচ মিনিট নিজেকে প্রশ্ন করা — আজ আমি কী ভালো করলাম, কী গুনাহ করলাম, কার হক নষ্ট করলাম — এই অভ্যাসই আত্মপর্যালোচনাকে দৈনন্দিন জীবনে বাস্তব করে তোলে।\nব্যবহারিক দিক থেকে নতুন বছরের পরিকল্পনা লিখিত আকারে করা উত্তম। একটি খাতায় তিনটি তালিকা 
+var KITAB_PDF = {
+ 'ফিকহুস সুন্নাহ': { pdf: 'https://boisomogro.com/?bsg_dl=59356' },
+ 'বেহেশতি জেওর': { pdf: 'https://archive.org/download/kawmi/T-Beheshte-jewor%5BAlmodina.com%5D_text.pdf' },
+ 'আর-রাহিকুল মাখতুম (সীরাতে নববি)': { pdf: 'https://archive.org/download/ar-rahikul-makhtum-somokalin/%E0%A6%86%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%95%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%96%E0%A6%A4%E0%A7%81%E0%A6%AE%20-%20%E0%A6%B8%E0%A6%AE%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%A8.pdf' },
+ 'হিসনুল মুসলিম': { pdf: 'https://archive.org/download/HisnulMuslimBangla/Hisnul%20Muslim%20%28Bangla%29.pdf' },
+};
+var KITAB_EXTRA = [
+ { t:'রিয়াদুস সালেহিন খণ্ড ১', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1444/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'রিয়াদুস সালেহিন খণ্ড ২', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1445/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%A8%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'রিয়াদুস সালেহিন খণ্ড ৩', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1701/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%A9%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'রিয়াদুস সালেহিন খণ্ড ৪', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1458/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%AA%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'ফাজায়েলে আমল খণ্ড ১', a:'শায়খুল হাদিস মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'নামাজ, কুরআন তিলাওয়াত, যিকির, রমজান, হজ ও দাওয়াতের ফজিলত-বিষয়ক হাদিসের সংকলন — ফাজায়েলে কুরআন, ফাজায়েলে নামাজ, ফাজায়েলে রমজান ইত্যাদি খণ্ডে বিভক্ত; তালিমের মজলিসে বহুল পঠিত।', pdf:'https://archive.org/download/offlinedeeniapp_202107/fazail%20Amal%201.pdf' },
+ { t:'ফাজায়েলে আমল খণ্ড ২', a:'শায়খুল হাদিস মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'নামাজ, কুরআন তিলাওয়াত, যিকির, রমজান, হজ ও দাওয়াতের ফজিলত-বিষয়ক হাদিসের সংকলন — ফাজায়েলে কুরআন, ফাজায়েলে নামাজ, ফাজায়েলে রমজান ইত্যাদি খণ্ডে বিভক্ত; তালিমের মজলিসে বহুল পঠিত।', pdf:'https://archive.org/download/www.eelm.weebly.com_201512/Fazail-E-Amal2-Fazail-E-Darud-Hajj-sadakat%20MaulanaZakariah.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ১', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%201.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ২', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%202.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৩', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%203.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৪', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%204.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৫', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%205.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৬', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%206.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৭', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%207.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৮', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%208.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ১', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%201st%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ২', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%202nd%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ৩', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%203rd%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ৪', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%204th%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ৫', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%205th%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ৬', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%206th%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ৭', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%207th%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ৮', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%208th%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ৯', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%209th%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ১০', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%2010th%20Part.pdf' },
+ { t:'তাফসিরে ইবনে কাসির খণ্ড ১১', a:'হাফিজ ইমাদুদ্দিন ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সবচেয়ে প্রসিদ্ধ আছারভিত্তিক তাফসির — কুরআনের আয়াত দিয়ে আয়াতের ব্যাখ্যা, হাদিস ও সাহাবিদের বর্ণনার ভিত্তিতে তাফসির। গভীর অধ্যয়নের জন্য অপরিহার্য।', pdf:'https://archive.org/download/TafsirIbnKathirIFB/Tafsir%20Ibn%20Kathir%20IFB%2011th%20Part.pdf' },
+ { t:'সহিহ বুখারি খণ্ড ১', a:'ইমাম মুহাম্মদ ইবনে ইসমাইল আল-বুখারি (রহ.)', d:'সবচেয়ে নির্ভরযোগ্য হাদিসের কিতাব — ইমাম বুখারি (রহ.) ষোলো বছরে প্রায় ছয় লাখ হাদিস থেকে বাছাই করে সংকলন করেন।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-bukhari-bangla-vol-1.pdf' },
+ { t:'সহিহ বুখারি খণ্ড ২', a:'ইমাম মুহাম্মদ ইবনে ইসমাইল আল-বুখারি (রহ.)', d:'সবচেয়ে নির্ভরযোগ্য হাদিসের কিতাব — ইমাম বুখারি (রহ.) ষোলো বছরে প্রায় ছয় লাখ হাদিস থেকে বাছাই করে সংকলন করেন।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-bukhari-bangla-vol-2.pdf' },
+ { t:'সহিহ বুখারি খণ্ড ৩', a:'ইমাম মুহাম্মদ ইবনে ইসমাইল আল-বুখারি (রহ.)', d:'সবচেয়ে নির্ভরযোগ্য হাদিসের কিতাব — ইমাম বুখারি (রহ.) ষোলো বছরে প্রায় ছয় লাখ হাদিস থেকে বাছাই করে সংকলন করেন।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-bukhari-bangla-vol-3.pdf' },
+ { t:'সহিহ বুখারি খণ্ড ৪', a:'ইমাম মুহাম্মদ ইবনে ইসমাইল আল-বুখারি (রহ.)', d:'সবচেয়ে নির্ভরযোগ্য হাদিসের কিতাব — ইমাম বুখারি (রহ.) ষোলো বছরে প্রায় ছয় লাখ হাদিস থেকে বাছাই করে সংকলন করেন।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-bukhari-bangla-vol-4.pdf' },
+ { t:'সহিহ বুখারি খণ্ড ৫', a:'ইমাম মুহাম্মদ ইবনে ইসমাইল আল-বুখারি (রহ.)', d:'সবচেয়ে নির্ভরযোগ্য হাদিসের কিতাব — ইমাম বুখারি (রহ.) ষোলো বছরে প্রায় ছয় লাখ হাদিস থেকে বাছাই করে সংকলন করেন।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-bukhari-bangla-vol-5.pdf' },
+ { t:'সহিহ বুখারি খণ্ড ৬', a:'ইমাম মুহাম্মদ ইবনে ইসমাইল আল-বুখারি (রহ.)', d:'সবচেয়ে নির্ভরযোগ্য হাদিসের কিতাব — ইমাম বুখারি (রহ.) ষোলো বছরে প্রায় ছয় লাখ হাদিস থেকে বাছাই করে সংকলন করেন।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-bukhari-bangla-vol-6.pdf' },
+ { t:'সহিহ মুসলিম খণ্ড ১', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-1.pdf' },
+ { t:'সহিহ মুসলিম খণ্ড ২', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-2.pdf' },
+ { t:'সহিহ মুসলিম খণ্ড ৩', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-3.pdf' },
+ { t:'সহিহ মুসলিম খণ্ড ৪', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-4.pdf' },
+ { t:'সহিহ মুসলিম খণ্ড ৫', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-5.pdf' },
+ { t:'সহিহ মুসলিম খণ্ড ৬', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-6.pdf' },
+ { t:'সুনানে আবু দাউদ খণ্ড ১', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-1.pdf' },
+ { t:'সুনানে আবু দাউদ খণ্ড ২', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-2.pdf' },
+ { t:'সুনানে আবু দাউদ খণ্ড ৩', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-3.pdf' },
+ { t:'সুনানে আবু দাউদ খণ্ড ৪', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-4.pdf' },
+ { t:'সুনানে আবু দাউদ খণ্ড ৫', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-5.pdf' },
+ { t:'সুনানে তিরমিযি খণ্ড ১', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-1.pdf' },
+ { t:'সুনানে তিরমিযি খণ্ড ২', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-2.pdf' },
+ { t:'সুনানে তিরমিযি খণ্ড ৩', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-3.pdf' },
+ { t:'সুনানে তিরমিযি খণ্ড ৪', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-4.pdf' },
+ { t:'সুনানে তিরমিযি খণ্ড ৫', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-5.pdf' },
+ { t:'সুনানে তিরমিযি খণ্ড ৬', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-6.pdf' },
+ { t:'সুনানে নাসায়ি খণ্ড ১', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-1.pdf' },
+ { t:'সুনানে নাসায়ি খণ্ড ২', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-2.pdf' },
+ { t:'সুনানে নাসায়ি খণ্ড ৩', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-3.pdf' },
+ { t:'সুনানে নাসায়ি খণ্ড ৪', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-4.pdf' },
+ { t:'সুনানে ইবনে মাজাহ', a:'ইমাম ইবনে মাজাহ (রহ.)', d:'সিহাহ সিত্তার ষষ্ঠ কিতাব — ফিতনা, যুহদ ও ব্যবসা-বাণিজ্যের অধ্যায়ে সমৃদ্ধ।', pdf:'https://archive.org/download/SunanIbnMajah-1/SunanIbnMajah-1.pdf' },
+ { t:'ফার্সি কি পেহলি কিতাব', a:'ফার্সি ভাষার প্রাথমিক পাঠ্যবই', d:'ফার্সি শেখার প্রথম ধাপের প্রসিদ্ধ পাঠ্যবই — ফার্সি মূলপাঠ, উর্দু অনুবাদসহ সংস্করণ।', pdf:'https://archive.org/download/kawmi/T-bangla-urdo-farshe-pahelee%5BAlmodina.com%5D_text.pdf' },
+ { t:'উর্দু কি পেহলি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার প্রথম পাঠ্যবই — মাদরাসার প্রাথমিক জামাতে বহুল পঠিত।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20ki%20paheli%20kitab.pdf' },
+ { t:'উর্দু কি দোসরি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার দ্বিতীয় ধাপের পাঠ্যবই — পেহলি কিতাবের পরের স্তর।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20Ka%20Dusri%20Kitab%202.pdf' },
+ { t:'সহজ নুজহাতুল কারী', a:'তাজউইদ ও ক্বিরাতের প্রাথমিক কিতাব', d:'কুরআন তিলাওয়াতের সহিহ উচ্চারণ ও তাজউইদ শেখার সহজ বাংলা কিতাব — কওমি মাদরাসার প্রাথমিক পাঠ্য।', pdf:'https://archive.org/download/kawmi/T-Nuzhatul-Kari%5BAlmodina.com%5D_text.pdf' },
+ { t:'এসো আরবি শিখি (খণ্ড ১)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'বাংলা ভাষায় আরবি শেখার সবচেয়ে জনপ্রিয় বই — শুরু থেকে ধাপে ধাপে আরবি ভাষা ও ব্যাকরণ (১ম খণ্ড)।', pdf:'https://archive.org/download/3-easo-arbi-shikhi/3_easo_arbi_shikhi.pdf' },
+ { t:'এসো আরবি শিখি (খণ্ড ২)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'এসো আরবি শিখি সিরিজের ২য় খণ্ড — ১ম খণ্ডের পরের ধাপের আরবি পাঠ ও ব্যাকরণ। দ্রষ্টব্য: অনলাইনে এই বইটি তিন খণ্ড একত্রে বাঁধাই করা একটিমাত্র স্ক্যান হিসেবেই পাওয়া যায়; এই ফাইলের ১০৩–২৫৪ পৃষ্ঠায় ২য় খণ্ডটি রয়েছে।', pdf:'https://archive.org/download/esho-arbi-shikhi/%E0%A6%8F%E0%A6%B8%E0%A7%8B%20%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B6%E0%A6%BF%E0%A6%96%E0%A6%BF%20(1).pdf' },
+ { t:'এসো আরবি শিখি (খণ্ড ৩)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'এসো আরবি শিখি সিরিজের ৩য় (শেষ) খণ্ড — উন্নত আরবি পাঠ, রচনা ও ব্যাকরণ। দ্রষ্টব্য: অনলাইনে এই বইটি তিন খণ্ড একত্রে বাঁধাই করা একটিমাত্র স্ক্যান হিসেবেই পাওয়া যায়; এই ফাইলের ২৫৫–৪৪৬ পৃষ্ঠায় ৩য় খণ্ডটি রয়েছে।', pdf:'https://archive.org/download/esho-arbi-shikhi/%E0%A6%8F%E0%A6%B8%E0%A7%8B%20%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B6%E0%A6%BF%E0%A6%96%E0%A6%BF%20(1).pdf' },
+ { t:'মিজান আত-তামরিন', a:'মাওলানা আবু তাহের মিসবাহ', d:'মিজান জামাতের তামরিন (অনুশীলন) কিতাব — আত তামরীনুল কিতাবী; আরবি লেখা ও বাক্য গঠনের লিখিত অনুশীলনী।', pdf:'https://archive.org/download/3-at-tamrinul-kitabi/3_at_tamrinul_kitabi.pdf' },
+ { t:'পান্দেনামা', a:'শায়খ ফরিদুদ্দিন আত্তার (রহ.)', d:'ফরিদুদ্দিন আত্তারের বিখ্যাত ফার্সি নসিহত-কাব্যের বাংলা সংস্করণ — নৈতিক শিক্ষার উপদেশমালা।', pdf:'https://archive.org/download/PandeNamaBangla/Pande%20Nama%20Bangla.pdf' },
+ { t:'তারিখুল ইসলাম', a:'ইসলামের ইতিহাস', d:'ইসলামের ইতিহাসের প্রাথমিক পাঠ্য — প্রশ্নোত্তর আকারে সাজানো বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/M-Tarekhul-islam-part-1%5BAlmodina.com%5D_text.pdf' },
+ { t:'শরহে মিয়াতে আমেল', a:'আরবি ব্যাকরণের প্রসিদ্ধ শরহ', d:'আল-আওয়ামিলুল মিয়াহ (মিয়াতে আমেল) গ্রন্থের প্রসিদ্ধ আরবি শরহ — নাহু শেখার ভিত্তি।', pdf:'https://archive.org/download/kawmi/N-Sarhe-meaate-Amal%5BAlmodina.com%5D_text.pdf' },
+ { t:'রাওজাতুল আদব', a:'মাওলানা মুশতাক আহমদ চরথাওলী (রহ.)', d:'আরবি সাহিত্য (আদব) পাঠের প্রসিদ্ধ কিতাব — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Rowjatul-arab%5BAlmodina.com%5D_text.pdf' },
+ { t:'গুলিস্তা', a:'শায়খ সাদি শিরাজি (রহ.)', d:'শায়খ সাদির বিশ্ববিখ্যাত গুলিস্তান — আরবি অনুবাদ সংস্করণ; গল্প ও কবিতায় নৈতিক শিক্ষা।', pdf:'https://drive.google.com/uc?export=download&id=1kfRxSbKaX1SQBaYv2WVRNM8TBfhd-VET' },
+ { t:'ইলমুস সিগা', a:'মুফতি ইনায়াত আহমদ (রহ.)', d:'সহজ ইলমুছ ছীগাহ — আরবি সরফের সিগা (ক্রিয়ার রূপ) শেখার কিতাব (বাংলা অনুবাদ, আল কাউসার প্রকাশনী)।', pdf:'https://archive.org/download/kawmi/H-Ilmus-Sigah%5BAlmodina.com%5D_text.pdf' },
+ { t:'কায়লুবি', a:'ভাষান্তর: মাওলানা আব্দুর রহিম মুহাম্মদ নোমান', d:'সহজ কালয়ূবী (আরবি-বাংলা) — হেদায়াতুন নাহু জামাতের পাঠ্য আরবি কিতাব।', pdf:'https://archive.org/download/kawmi/H-Kaloobi%5BAlmodina.com%5D_text.pdf' },
+ { t:'মান্তিক (তাইসিরুল মান্তিক)', a:'ওমর আবদুল্লাহ কামিল', d:'তাইসিরুল মান্তিকের আরবি অধ্যয়ন-সহায়িকা (মুজাক্কিরাহ) — যুক্তিবিদ্যা (মান্তিক) শেখার প্রাথমিক ধাপ।', pdf:'https://drive.google.com/uc?export=download&id=1qD2VoCaVfHI1l8RUxtEN0xihV4Ks__PS' },
+ { t:'শরহে জামি', a:'মোল্লা নুরুদ্দিন আবদুর রহমান জামি (রহ.)', d:'কাফিয়ার সবচেয়ে প্রসিদ্ধ শরহ "ফাওয়াইদে জামিয়া" — বাংলা সংস্করণ।', pdf:'https://archive.org/download/SharheJamiBangla/Sharhe%20Jami%20Bangla.pdf' },
+ { t:'কানযুদ দাকায়েক খণ্ড ১', a:'আবুল বারাকাত আন-নাসাফি (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন — আরবি মূলপাঠ।', pdf:'https://drive.google.com/uc?export=download&id=144JOCYSnWmIytOumLXkl_Z26B9VqOYPw' },
+ { t:'কানযুদ দাকায়েক খণ্ড ২', a:'আবুল বারাকাত আন-নাসাফি (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন — আরবি মূলপাঠ।', pdf:'https://drive.google.com/uc?export=download&id=1bvz9ZbejhSRATW_Hb_R9ueO_BaLp-tMR' },
+ { t:'উসুলুশ শাশি', a:'নিজামুদ্দিন আশ-শাশি (রহ.)', d:'উসুলে ফিকহের প্রাথমিক ও প্রসিদ্ধ কিতাব — বাংলা শরহসহ সংস্করণ।', pdf:'https://archive.org/download/SharheUshulushShashiBangla/Sharhe%20Ushulush%20Shashi%20Bangla.pdf' },
+ { t:'শরহে তাহযিব', a:'তাহযিবুল মান্তিকের আরবি শরহ', d:'তাফতাজানির তাহযিবুল মান্তিক গ্রন্থের আরবি শরহ — মান্তিকের গভীর অধ্যয়ন (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/S-At-takrib-shorhe-tahzib%5BAlmodina.com%5D_text.pdf' },
+ { t:'দুরুসুল বালাগাত', a:'হিফনি নাসিফ ও অন্যান্য', d:'আরবি বালাগাত (অলংকারশাস্ত্র) শেখার প্রসিদ্ধ আরবি পাঠ্যবই।', pdf:'https://archive.org/download/DurusulBalagat/Durusul%20Balagat.pdf' },
+ { t:'মুখতাসারুল মা\'আনি', a:'সাদুদ্দিন তাফতাজানি (রহ.)', d:'বালাগাতের বিখ্যাত কিতাব "মুতাওয়াল"-এর সংক্ষেপ — আরবি মূলপাঠ (৩ খণ্ড)।', pdf:'https://archive.org/download/kawmi/J-Mukhtasarul-maani%5BAlmodina.com%5D_text.pdf' },
+ { t:'শরহে বেকায়া খণ্ড ১', a:'সদরুশ শরিয়াহ (রহ.)', d:'ওয়িকায়ার প্রসিদ্ধ শরহ — হানাফি ফিকহের গভীর অধ্যয়নের কিতাব (আরবি, ২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/S-Shorhe-bekaya%5BAlmodina.com%5D_text.pdf' },
+ { t:'শরহে বেকায়া খণ্ড ২', a:'সদরুশ শরিয়াহ (রহ.)', d:'ওয়িকায়ার প্রসিদ্ধ শরহ — হানাফি ফিকহের গভীর অধ্যয়নের কিতাব (আরবি, ২ খণ্ড)।', pdf:'https://archive.org/download/sohoj-shrohe-bekaya-2-hmsharif.com/sohoj_shrohe_bekaya_2%20%5Bhmsharif.com%5D.pdf' },
+ { t:'মাকামাতে হারিরী', a:'আবু মুহাম্মদ আল-কাসিম আল-হারিরি (রহ.)', d:'আরবি সাহিত্যের অমর কীর্তি — বায়রুত সংস্করণ (আরবি মূলপাঠ)।', pdf:'https://archive.org/download/kawmi/S-Makamate-hariri%5BAlmodina.com%5D_text.pdf' },
+ { t:'ইসলামী অর্থনীতি', a:'মুফতী মুহাম্মদ তাকী উসমানী', d:'"ইসলাম ও আধুনিক অর্থনীতি ও ব্যবসায়নীতি" — আধুনিক অর্থব্যবস্থা ও ব্যবসা-বাণিজ্যের শরয়ী বিশ্লেষণ (বাংলা অনুবাদ)।', pdf:'https://drive.google.com/uc?export=download&id=1Oz4eflrcBmoYijGfcd6yYRvljhPzxY1W' },
+ { t:'শরহুল আকায়েদ খণ্ড ১', a:'সাদুদ্দিন তাফতাজানি (রহ.)', d:'আকায়েদে নসফির প্রসিদ্ধ শরহ — বাংলা সংস্করণ (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/MT-Shorhe%20akaid-1%5BAlmodina.com%5D_text.pdf' },
+ { t:'শরহুল আকায়েদ খণ্ড ২', a:'সাদুদ্দিন তাফতাজানি (রহ.)', d:'আকায়েদে নসফির প্রসিদ্ধ শরহ — বাংলা সংস্করণ (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/MT-shorhe-akaid-2%5BAlmodina.com%5D_text.pdf' },
+ { t:'নুখবাতুল ফিকার', a:'হাফিজ ইবনে হাজার আসকালানি (রহ.)', d:'উসুলে হাদিসের সবচেয়ে প্রসিদ্ধ প্রাথমিক কিতাব — বাংলা শরহসহ (ইসলামিয়া কুতুবখানা)।', pdf:'https://archive.org/download/kawmi/MT-Nukhbatil-Fikar%5BAlmodina.com%5D_text.pdf' },
+ { t:'মুয়াত্তা ইমাম মুহাম্মদ', a:'ইমাম মুহাম্মদ ইবনে হাসান আশ-শায়বানি (রহ.)', d:'ইমাম মালিকের মুয়াত্তার ইমাম মুহাম্মদের বর্ণনা — আরবি (৩ খণ্ড)।', pdf:'https://archive.org/download/AriyanrasikulUpdetPdf-muyatta-imam-muhammod/%E0%A6%AE%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%AE%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%20updet%20pdf.pdf' },
+ { t:'বেহেশতী গাওহার', a:'মাওলানা আশরাফ আলী থানভি (রহ.)', d:'বেহেশতি জেওরের লেখকের আরেকটি অমূল্য গ্রন্থ — বাংলা অনুবাদ: মাওলানা আহমদ মায়মূন (ইসলামিয়া কুতুবখানা, ঢাকা)।', pdf:'https://boisomogro.com/?bsg_dl=68021' },
+ { t:'পাঞ্জেগঞ্জ', a:'ফার্সি ব্যাকরণের প্রসিদ্ধ সংকলন', d:'ফার্সি সরফ-নাহুর পাঁচটি প্রসিদ্ধ রিসালার সংকলন — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Panje-Ganj%5BAlmodina.com%5D_text.pdf' },
+ { t:'ইলমুস সরফ', a:'মাওলানা মুশতাক আহমদ চরথাওলী (রহ.)', d:'আরবি সরফ (শব্দরূপবিদ্যা) শেখার প্রসিদ্ধ কিতাব — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Ilmus-sorof%5BAlmodina.com%5D_text.pdf' },
+ { t:'মালাবুদ্দা মিনহু', a:'কাজী ছানাউল্লাহ পানিপথী (রহ.)', d:'প্রশ্নোত্তরে মা-লা-বুদ্দা মিনহু — হানাফি ফিকহের অপরিহার্য মাসআলার কিতাব (বাংলা অনুবাদ: মাওলানা আনোয়ার হোসাইন)।', pdf:'https://archive.org/download/kawmi/N-Mala-Buddah-minho%5BAlmodina.com%5D_text.pdf' },
+ { t:'তারিখে মিল্লাত (২য় খণ্ড)', a:'কাজী জয়নুল আবেদীন সাজ্জাদ মিরাঠী (রহ.)', d:'ইসলামের ইতিহাস — ২য় খণ্ড: খেলাফতে রাশেদা (বাংলা অনুবাদ: মাওলানা লিয়াকত আলী, আল কাউসার প্রকাশনী)।', pdf:'https://archive.org/download/kawmi/H-Tarekhe-mellat-part-2%5BAlmodina.com%5D_text.pdf' },
+ { t:'সিরাজী', a:'ইমাম সিরাজুদ্দিন আস-সাজাওয়ান্দি (রহ.)', d:'আল-ফারাইদ আস-সিরাজিয়্যা — ইলমুল ফারায়েজ (উত্তরাধিকার আইন) শাস্ত্রের প্রসিদ্ধ মতন (আরবি)।', pdf:'https://archive.org/download/kawmi/J-Kashfur-razi-fi-holle-siraji_text.pdf' },
+ { t:'আল ফাউজুল কাবির', a:'শাহ ওয়ালিউল্লাহ দেহলভী (রহ.)', d:'"আল-ফাউজুল কাবির ফি উসুলিত তাফসির" — উসুলে তাফসিরের বিশ্ববিখ্যাত কিতাব (আরবি মূলপাঠ)।', pdf:'https://archive.org/download/kawmi/J-Al-faujul-kabir-fee-usolit-Tafsir%5BAlmodina.com%5D_text.pdf' },
+ { t:'মিশকাতুল মাসাবিহ খণ্ড ১', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-1%29.pdf' },
+ { t:'মিশকাতুল মাসাবিহ খণ্ড ২', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-2%29.pdf' },
+ { t:'মিশকাতুল মাসাবিহ খণ্ড ৩', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-3%29.pdf' },
+ { t:'মিশকাতুল মাসাবিহ খণ্ড ৪', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-4%29.pdf' },
+ { t:'মিশকাতুল মাসাবিহ খণ্ড ৫', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-5%29.pdf' },
+ { t:'মিশকাতুল মাসাবিহ খণ্ড ৬', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-6%29.pdf' },
+ { t:'মিশকাতুল মাসাবিহ 
