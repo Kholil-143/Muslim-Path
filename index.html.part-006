@@ -334,12 +334,15 @@ var ICONS = {
   scroll: svgIcon('<path d="M8 5h10.5a2 2 0 0 1 2 2v9.5"/><path d="M8 5a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M8 19h10.5a2 2 0 0 0 2-2"/><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>'),
   /* v4.6 (Khalilur): NEW professional home-tile icon set — the exact
      line icons from the sample he approved (icon-sample.png), ported
-     tile for tile. কুরআন gets a brand-new design of its own: an open
-     Quran resting on a রেহাল (traditional wooden X-stand) — he
-     rejected the sample's book-with-crescent for this tile. FEATURES
+     tile for tile. কুরআন gets a brand-new design of its own: a
+     CLOSED mushaf with an ornamented cover (double-line frame,
+     eight-point star medallion, bookmark ribbon) — he rejected the
+     sample's book-with-crescent for this tile, and a first rehal
+     (open book on an X-stand) attempt was likewise rejected for
+     looking like a face. FEATURES
      below points at these keys; the older keys above stay untouched
      for their non-home usages (data-ic rows, ICONS.book lists). */
-  rehal: svgIcon('<path d="M5 4.8C7.3 4.1 9.9 4.3 12 5.8c2.1-1.5 4.7-1.7 7-.9v6.5c-2.3-.7-4.9-.5-7 1-2.1-1.5-4.7-1.7-7-1z"/><path d="M12 5.8v6.6"/><path d="M7.2 7.4c1.2-.3 2.5-.3 3.6.3M13.2 7.7c1.1-.6 2.4-.6 3.6-.3"/><path d="M6.4 20.6L17.6 11.9M17.6 20.6L6.4 11.9"/><circle cx="12" cy="16.25" r="0.75" fill="currentColor" stroke="none"/>'),
+  mushaf: svgIcon('<rect x="5.2" y="2.8" width="13.6" height="16.8" rx="1.6"/><rect x="8.6" y="5.2" width="8.6" height="12" rx="0.8"/><rect x="10.6" y="8.9" width="4.6" height="4.6"/><path d="M12.9 8L16.1 11.2 12.9 14.4 9.7 11.2z"/><circle cx="12.9" cy="11.2" r="0.65" fill="currentColor" stroke="none"/><path d="M14.6 19.6v2.8l.9-.8.9.8v-2.8"/>'),
   openbook: svgIcon('<path d="M12 6.2C10.1 4.7 7.4 4.2 4.5 4.5v13.4c2.9-.3 5.6.2 7.5 1.7 1.9-1.5 4.6-2 7.5-1.7V4.5c-2.9-.3-5.6.2-7.5 1.7z"/><path d="M12 6.2v13.4"/><path d="M7 8.3c1.2-.1 2.3 0 3.3.4M7 11.3c1.2-.1 2.3 0 3.3.4M13.7 8.7c1-.4 2.1-.5 3.3-.4M13.7 11.7c1-.4 2.1-.5 3.3-.4"/>'),
   taleem: svgIcon('<circle cx="12" cy="4.9" r="2.2"/><path d="M4.5 20.4v-8.4c2.6-.3 5.2.3 7.5 1.9 2.3-1.6 4.9-2.2 7.5-1.9v8.4c-2.6-.3-5.2.3-7.5 1.9-2.3-1.6-4.9-2.2-7.5-1.9z"/><path d="M12 13.9v8.4"/>'),
   headphone: svgIcon('<path d="M4.5 15.2v-2.6a7.5 7.5 0 0 1 15 0v2.6"/><rect x="3.4" y="14.4" width="3.6" height="5.4" rx="1.7"/><rect x="17" y="14.4" width="3.6" height="5.4" rx="1.7"/><path d="M20.6 19.8c0 1.7-1.4 2.4-3.2 2.4h-3.2"/>'),
@@ -378,7 +381,7 @@ var ICONS = {
    "রমজান ও রোজা" tile -> view-ramadan; the সেবা রমজান tile and
    view-roza are gone; নফল রোজা lives inside view-ramadan. */
 var FEATURES = [
-  { sec:'ilm', view:'quran', ic:'rehal', t:'কুরআন', col:1 },
+  { sec:'ilm', view:'quran', ic:'mushaf', t:'কুরআন', col:1 },
   { sec:'ilm', view:'hadith', ic:'openbook', t:'হাদীস', col:2 },
   { sec:'ilm', view:'taleem', ic:'taleem', t:'তালিম', col:3 },
   { sec:'ilm', view:'tilawat', ic:'headphone', t:'তিলাওয়াত', col:4 },
@@ -916,7 +919,4 @@ function reverseGeocodeGps(){
          (>= 20 km) is the district part of the label replaced with
          the nearest district's name. Village/union and upazila parts
          stay exactly as geocoded; the prayer-time coordinates are
-         never touched — only the displayed district label. */
-      var farFromBD = false;
-      {
-        var normD = function(x){ return String(x || '').replace(/\s*জেলা\s*/g, '
+         never touched — only th
