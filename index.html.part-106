@@ -1,4 +1,30 @@
-s:6px;">রদ্দ প্রয়োগ করা হয়েছে: আসাবা (অবশিষ্টভোগী) না থাকায় বাকি অংশ স্বামী/স্ত্রী ছাড়া নির্ধারিত অংশের ওয়ারিশদের মধ্যে আনুপাতিক হারে ফেরত দেওয়া হয়েছে (হানাফি মত)।</p>';
+mirasHusband'),
+    wives: val('mirasWives'),
+    father: val('mirasFather'),
+    mother: val('mirasMother'),
+    sons: val('mirasSons'),
+    daughters: val('mirasDaughters'),
+    brothers: val('mirasBrothers'),
+    sisters: val('mirasSisters')
+  };
+
+  var res = mirasCalc(state);
+  if (res.error) {
+    box.innerHTML = '<p style="color:#b00020;padding:10px;border:1px solid #b00020;border-radius:6px;">' +
+      res.error + '</p>';
+    return;
+  }
+
+  var hasPerHead = false;
+  var r;
+  for (var i = 0; i < res.rows.length; i++) { if (res.rows[i].perHead) { hasPerHead = true; break; } }
+
+  var html = '<h4>বণ্টনের ফলাফল</h4>';
+  if (res.awlApplied) {
+    html += '<p style="padding:8px;background:#fff8e1;border-radius:6px;">আওল প্রয়োগ করা হয়েছে: নির্ধারিত অংশগুলোর যোগফল পুরো সম্পত্তির চেয়ে বেশি হওয়ায় প্রতিটি অংশ আনুপাতিক হারে কমিয়ে দেওয়া হয়েছে।</p>';
+  }
+  if (res.raddApplied) {
+    html += '<p style="padding:8px;background:#e8f5e9;border-radius:6px;">রদ্দ প্রয়োগ করা হয়েছে: আসাবা (অবশিষ্টভোগী) না থাকায় বাকি অংশ স্বামী/স্ত্রী ছাড়া নির্ধারিত অংশের ওয়ারিশদের মধ্যে আনুপাতিক হারে ফেরত দেওয়া হয়েছে (হানাফি মত)।</p>';
   }
 
   html += '<table style="border-collapse:collapse;width:100%;margin:8px 0;">' +
