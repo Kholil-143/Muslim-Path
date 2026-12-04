@@ -509,6 +509,15 @@
      চলমান card shows. ==== */
   .wq-clock{ font-size:26px; }
   .wq-clock .wq-sec{ font-size:1em; font-weight:700; opacity:1; }
+  /* ==== v4.6 icons update (Khalilur): the home section headings'
+     diamond marks get ONE COLOUR PER SECTION (they were all the
+     same black): এলেম ও আমল green, সেবা blue, বিবিধ deep orange.
+     Scoped to #view-home with the per-section classes on the three
+     home h2.hsec elements, appended at the very end so it wins in
+     every theme; nothing else about the headers changes. ==== */
+  #view-home .hsec.hsec-ilm::before{ background:#059669; border-color:#059669; }
+  #view-home .hsec.hsec-seba::before{ background:#2563eb; border-color:#2563eb; }
+  #view-home .hsec.hsec-bibidh::before{ background:#ea580c; border-color:#ea580c; }
 </style>
 </head>
 <body>
@@ -584,11 +593,11 @@
       <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
       <div id="globalResults"></div>
     </div>
-    <h2 class="hsec" style="margin-top:2px">এলেম ও আমল <span class="hchip">৮টি</span></h2>
+    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">৮টি</span></h2>
     <div class="hgrid" id="featureGridIlm"></div>
-    <h2 class="hsec">সেবা <span class="hchip">৮টি</span></h2>
+    <h2 class="hsec hsec-seba">সেবা <span class="hchip">৮টি</span></h2>
     <div class="hgrid" id="featureGridSeba"></div>
-    <h2 class="hsec">বিবিধ <span class="hchip">১২টি</span></h2>
+    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১২টি</span></h2>
     <div class="hgrid" id="featureGridBibidh"></div>
 
     <div class="daily">
@@ -676,17 +685,4 @@
             <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
             <option value="azan:alafasy">আজান — মিশারি রাশিদ আল-আফাসি</option>
             <option value="azan:alafasyfajr">আজান — ফজরের আজান (আল-আফাসি)</option>
-            <option value="azan:fakhry">আজান — সাবাহ ফাখরি (সিরীয় সুর)</option>
-          </select>
-        </label>
-        <label>ভলিউম
-          <input type="range" id="alarmVol" min="0" max="100" value="80" />
-        </label>
-      </div>
-      <p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="alarmTest">টেস্ট শুনুন</button><button class="btn" id="alarmStop" disabled>বন্ধ করুন</button></p>
-    </div>
-    <p class="sub" style="margin-top:12px" id="prayerNote"></p>
-  </section>
-
-  <!-- ================= PERMANENT CALENDAR (v4.1) ================= -->
-  <section class="view" id="view-calenda
+            <option value="aza

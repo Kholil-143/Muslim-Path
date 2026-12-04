@@ -1,4 +1,17 @@
-one:'Asia/Dhaka' })); }
+d="none"></audio>
+<script>
+/* ================= Helpers ================= */
+var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
+function $(id){ return document.getElementById(id); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function dhakaNow(){ return new Date(new Date().toLocaleString('en-US', { timeZone:'Asia/Dhaka' })); }
 
 /* ================= Bengali calendar (Bangladesh) ================= */
 var BN_MONTHS = ['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
@@ -318,7 +331,42 @@ var ICONS = {
   help: svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.8 5.8l3.6 3.6M18.2 5.8l-3.6 3.6M5.8 18.2l3.6-3.6M18.2 18.2l-3.6-3.6"/>'),
   scale: svgIcon('<path d="M12 4v12"/><path d="M12 4H6.5M12 4h5.5"/><path d="M6.5 4L4 9.2a2.9 2.9 0 0 0 5 0L6.5 4z"/><path d="M17.5 4L15 9.2a2.9 2.9 0 0 0 5 0L17.5 4z"/><path d="M12 16v2.2"/><path d="M8.2 20.5h7.6"/><circle cx="12" cy="4" r=".7"/>'),
   cow: svgIcon('<path d="M5.2 6.2C4.4 4.6 3.2 3.9 2.2 4.2c.1 1.9 1 3.2 2.3 3.9"/><path d="M18.8 6.2c.8-1.6 2-2.3 3-2-.1 1.9-1 3.2-2.3 3.9"/><rect x="5.2" y="6" width="13.6" height="11.5" rx="5.4"/><circle cx="9.4" cy="11" r=".5"/><circle cx="14.6" cy="11" r=".5"/><path d="M10 14.4c.6.5 1.3.7 2 .7s1.4-.2 2-.7"/>'),
-  scroll: svgIcon('<path d="M8 5h10.5a2 2 0 0 1 2 2v9.5"/><path d="M8 5a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M8 19h10.5a2 2 0 0 0 2-2"/><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>')
+  scroll: svgIcon('<path d="M8 5h10.5a2 2 0 0 1 2 2v9.5"/><path d="M8 5a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M8 19h10.5a2 2 0 0 0 2-2"/><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>'),
+  /* v4.6 (Khalilur): NEW professional home-tile icon set — the exact
+     line icons from the sample he approved (icon-sample.png), ported
+     tile for tile. কুরআন gets a brand-new design of its own: an open
+     Quran resting on a রেহাল (traditional wooden X-stand) — he
+     rejected the sample's book-with-crescent for this tile. FEATURES
+     below points at these keys; the older keys above stay untouched
+     for their non-home usages (data-ic rows, ICONS.book lists). */
+  rehal: svgIcon('<path d="M5 4.8C7.3 4.1 9.9 4.3 12 5.8c2.1-1.5 4.7-1.7 7-.9v6.5c-2.3-.7-4.9-.5-7 1-2.1-1.5-4.7-1.7-7-1z"/><path d="M12 5.8v6.6"/><path d="M7.2 7.4c1.2-.3 2.5-.3 3.6.3M13.2 7.7c1.1-.6 2.4-.6 3.6-.3"/><path d="M6.4 20.6L17.6 11.9M17.6 20.6L6.4 11.9"/><circle cx="12" cy="16.25" r="0.75" fill="currentColor" stroke="none"/>'),
+  openbook: svgIcon('<path d="M12 6.2C10.1 4.7 7.4 4.2 4.5 4.5v13.4c2.9-.3 5.6.2 7.5 1.7 1.9-1.5 4.6-2 7.5-1.7V4.5c-2.9-.3-5.6.2-7.5 1.7z"/><path d="M12 6.2v13.4"/><path d="M7 8.3c1.2-.1 2.3 0 3.3.4M7 11.3c1.2-.1 2.3 0 3.3.4M13.7 8.7c1-.4 2.1-.5 3.3-.4M13.7 11.7c1-.4 2.1-.5 3.3-.4"/>'),
+  taleem: svgIcon('<circle cx="12" cy="4.9" r="2.2"/><path d="M4.5 20.4v-8.4c2.6-.3 5.2.3 7.5 1.9 2.3-1.6 4.9-2.2 7.5-1.9v8.4c-2.6-.3-5.2.3-7.5 1.9-2.3-1.6-4.9-2.2-7.5-1.9z"/><path d="M12 13.9v8.4"/>'),
+  headphone: svgIcon('<path d="M4.5 15.2v-2.6a7.5 7.5 0 0 1 15 0v2.6"/><rect x="3.4" y="14.4" width="3.6" height="5.4" rx="1.7"/><rect x="17" y="14.4" width="3.6" height="5.4" rx="1.7"/><path d="M20.6 19.8c0 1.7-1.4 2.4-3.2 2.4h-3.2"/>'),
+  shelf: svgIcon('<rect x="4" y="6.5" width="3.8" height="13.5" rx="1"/><rect x="9.1" y="4.5" width="3.8" height="15.5" rx="1"/><path d="M15.6 4.9l3.4 1.2-3.5 13.7-3.4-1.2z"/><path d="M3.2 20.8h17.6"/>'),
+  article: svgIcon('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7.5 8h4.3"/><rect x="13.9" y="6.2" width="3.2" height="3.2" rx="0.6"/><path d="M7.5 12.2h9M7.5 15.7h9"/>'),
+  gradcap: svgIcon('<path d="M12 4L3.9 7.4 12 10.8l8.1-3.4z"/><path d="M20.1 7.4v3.8"/><path d="M5 13.2c2.3-.6 4.7-.4 7 .8 2.3-1.2 4.7-1.4 7-.8v6.4c-2.3-.6-4.7-.4-7 .8-2.3-1.2-4.7-1.4-7-.8z"/><path d="M12 14v6.4"/>'),
+  palm: svgIcon('<path d="M8.5 20.8v-5.2C7 14.7 6.1 13.2 6.1 11.3V8.7C6.1 5.8 8.7 3.4 12 3.4s5.9 2.4 5.9 5.3v2.6c0 1.9-.9 3.4-2.4 4.3v5.2"/><path d="M8.5 20.8h7"/><path d="M9.6 4.3v3.2M12 3.9v3.6M14.4 4.3v3.2"/>'),
+  quizq: svgIcon('<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.5c.3-1.3 1.3-2.1 2.5-2.1 1.4 0 2.5 1 2.5 2.3 0 1.7-2.3 2-2.3 3.6"/><circle cx="12.3" cy="16.8" r="0.6" fill="currentColor" stroke="none"/>'),
+  clipboard: svgIcon('<rect x="5.5" y="5" width="13" height="15.5" rx="2"/><rect x="9.2" y="3" width="5.6" height="3.4" rx="1.2"/><path d="M8.2 11l1.3 1.3 2.1-2.3"/><path d="M13.6 10.9h3.1"/><path d="M8.2 16.6l1.3 1.3 2.1-2.3"/><path d="M13.6 16.5h3.1"/>'),
+  chatq: svgIcon('<path d="M12 4.3c4.7 0 8.5 3.2 8.5 7.1 0 2.2-1.2 4.2-3.1 5.4-.3 1.2-1 2.5-2.1 3.4.2-1.2.2-2.3 0-3.3-.9.3-2 .5-3.2.5-4.7 0-8.5-3.2-8.5-7.1S7.3 4.3 12 4.3z"/><path d="M9.9 9.7c.2-1.1 1.1-1.8 2.2-1.8 1.2 0 2.1.8 2.1 1.9 0 1.4-2 1.7-2 3"/><circle cx="12.2" cy="15.5" r="0.6" fill="currentColor" stroke="none"/>'),
+  moneybag: svgIcon('<path d="M9.3 3.2h5.4l-1.1 3.1h-3.2z"/><path d="M12 6.3c3.9 0 6.7 3 6.7 6.8 0 4.1-3 7.7-6.7 7.7s-6.7-3.6-6.7-7.7c0-3.8 2.8-6.8 6.7-6.8z"/><path d="M13.9 11.2a2.9 2.9 0 1 0 1.4 4.7 2.3 2.3 0 0 1-1.4-4.7z"/>'),
+  kaaba: svgIcon('<path d="M4.8 7.2L7.4 4.8h12.3l-2.6 2.4"/><path d="M17.1 7.2l2.6-2.4v12l-2.6 2.4"/><rect x="4.8" y="7.2" width="12.3" height="12"/><path d="M4.8 10.6h12.3M17.1 10.6l2.6-2.4"/><path d="M13.2 19.2v-4.4a1.1 1.1 0 0 1 1.1-1.1h.6a1.1 1.1 0 0 1 1.1 1.1v4.4"/>'),
+  mosque: svgIcon('<path d="M12 2.6v1.3"/><circle cx="12" cy="2.2" r="0.5" fill="currentColor" stroke="none"/><path d="M12 3.9c1 1.1 2.7 2.6 2.7 4.8H9.3c0-2.2 1.7-3.7 2.7-4.8z"/><path d="M6.6 20.5v-8.6h10.8v8.6"/><path d="M10.2 20.5v-3.5a1.8 1.8 0 0 1 3.6 0v3.5"/><path d="M4.7 20.5V10M19.3 20.5V10"/><path d="M3.5 10c.4-.9.8-1.5 1.2-2.1.4.6.8 1.2 1.2 2.1zM18.1 10c.4-.9.8-1.5 1.2-2.1.4.6.8 1.2 1.2 2.1z"/><path d="M3.6 20.5h16.8"/>'),
+  justice: svgIcon('<circle cx="12" cy="3.3" r="0.9"/><path d="M12 4.2v13"/><path d="M12 4.6H6.8M12 4.6h5.2"/><path d="M6.8 4.6L4.4 9.9a3.1 3.1 0 0 0 4.8 0L6.8 4.6z"/><path d="M17.2 4.6l-2.4 5.3a3.1 3.1 0 0 0 4.8 0L17.2 4.6z"/><path d="M12 17.2v1.5"/><path d="M7.8 20.5h8.4"/>'),
+  cowhead: svgIcon('<path d="M8.1 6.7C7.7 5.3 6.9 4.4 5.8 4M15.9 6.7c.4-1.4 1.2-2.3 2.3-2.7"/><path d="M7 9.6C5.4 9.4 4.2 8.5 3.8 7.1c1.4-.2 2.6.3 3.4 1.2M17 9.6c1.6-.2 2.8-1.1 3.2-2.5-1.4-.2-2.6.3-3.4 1.2"/><path d="M7 8.6c0-1 .8-1.9 1.9-1.9h6.2c1.1 0 1.9.9 1.9 1.9v5c0 2.9-2.2 5.2-5 5.2s-5-2.3-5-5.2z"/><circle cx="9.6" cy="11.3" r="0.55" fill="currentColor" stroke="none"/><circle cx="14.4" cy="11.3" r="0.55" fill="currentColor" stroke="none"/><rect x="8.7" y="14.5" width="6.6" height="3.2" rx="1.6"/><circle cx="10.4" cy="16.1" r="0.5" fill="currentColor" stroke="none"/><circle cx="13.6" cy="16.1" r="0.5" fill="currentColor" stroke="none"/>'),
+  beads: svgIcon('<circle cx="12" cy="9.8" r="6.6" stroke-width="2.7" stroke-dasharray="0.1 3.04"/><path d="M12 16.4v1.5" stroke-width="1.9"/><path d="M10.9 21.5l1.1-3.6 1.1 3.6" stroke-width="1.9"/>'),
+  micpro: svgIcon('<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M9.2 6.8h5.6M9.2 9.9h5.6"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.4v3.3"/><path d="M8.8 20.7h6.4"/>'),
+  pinmosque: svgIcon('<path d="M12 21.2S5.8 15.6 5.8 10.6a6.2 6.2 0 0 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><path d="M12 7.3c.7.7 1.5 1.6 1.5 2.8h-3c0-1.2.8-2.1 1.5-2.8z"/><path d="M9.3 13.7v-3.6h5.4v3.6"/>'),
+  compass: svgIcon('<circle cx="12" cy="12" r="8.8"/><path d="M12 3.7v1.7M12 18.6v1.7M3.7 12h1.7M18.6 12h1.7"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/><circle cx="12" cy="12" r="0.7" fill="currentColor" stroke="none"/>'),
+  janamaz: svgIcon('<rect x="5.5" y="3.5" width="13" height="16" rx="1.5"/><path d="M12 6.1l.55 1.18 1.18.55-1.18.55L12 9.56l-.55-1.18-1.18-.55 1.18-.55z"/><path d="M9 17.6v-4.9a3 3 0 0 1 6 0v4.9"/><path d="M7.6 19.5v1.6M12 19.5v1.6M16.4 19.5v1.6"/>'),
+  starmedal: svgIcon('<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4l1.4 2.85 3.14.46-2.27 2.21.54 3.13-2.81-1.48-2.81 1.48.54-3.13-2.27-2.21 3.14-.46z"/>'),
+  moonstar: svgIcon('<path d="M19.8 14.5A8.4 8.4 0 1 1 9.5 4.2a6.7 6.7 0 0 0 10.3 10.3z"/><path d="M17.7 3.4l.68 1.77 1.77.68-1.77.68-.68 1.77-.68-1.77-1.77-.68 1.77-.68z"/>'),
+  heartcheck: svgIcon('<path d="M12 20.3S4.3 15.4 4.3 9.9A4.35 4.35 0 0 1 12 7a4.35 4.35 0 0 1 7.7 2.9c0 5.5-7.7 10.4-7.7 10.4z"/><path d="M9.2 11.7l2 2 3.5-3.9"/>'),
+  babyface: svgIcon('<circle cx="12" cy="13.2" r="7.4"/><path d="M12 5.8c-.3-1.5.7-2.7 2.1-2.8.2 1.3-.5 2.3-1.5 2.8"/><circle cx="9.4" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><path d="M9.8 15.9c.7.8 1.4 1.1 2.2 1.1s1.5-.3 2.2-1.1"/>'),
+  calmoon: svgIcon('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v4M15.5 3.5v4"/><path d="M13.9 13a3.1 3.1 0 1 0 1.5 5.3 2.5 2.5 0 0 1-1.5-5.3z"/>'),
+  calstar: svgIcon('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v4M15.5 3.5v4"/><path d="M12 12.1l1.05 2.13 2.35.34-1.7 1.66.4 2.34-2.1-1.1-2.1 1.1.4-2.34-1.7-1.66 2.35-.34z"/>'),
+  scrollpro: svgIcon('<path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/><path d="M13.5 8h4M13.5 11.5h4"/>')
 };
 /* v4.2: home restructured into Khalilur's three approved sections —
    এলেম ও আমল (৮) / সেবা (৮) / বিবিধ (১২). Tiles removed from Home
@@ -330,34 +378,34 @@ var ICONS = {
    "রমজান ও রোজা" tile -> view-ramadan; the সেবা রমজান tile and
    view-roza are gone; নফল রোজা lives inside view-ramadan. */
 var FEATURES = [
-  { sec:'ilm', view:'quran', ic:'quran', t:'কুরআন', col:1 },
-  { sec:'ilm', view:'hadith', ic:'hadith', t:'হাদীস', col:2 },
-  { sec:'ilm', view:'taleem', ic:'hadith', t:'তালিম', col:3 },
-  { sec:'ilm', view:'tilawat', ic:'play', t:'তিলাওয়াত', col:4 },
-  { sec:'ilm', view:'kitab', ic:'book', t:'কিতাব', col:5 },
-  { sec:'ilm', view:'probondho', ic:'kalima', t:'প্রবন্ধ', col:6 },
-  { sec:'ilm', view:'qshikkha', ic:'book', t:'কুরআন শিক্ষা', col:7 },
-  { sec:'ilm', view:'dua', ic:'dua', t:'দুআ', col:8 },
-  { sec:'seba', view:'quiz', ic:'quiz', t:'ইসলামিক কুইজ', col:3 },
-  { sec:'seba', view:'amal', ic:'check', t:'আমল ট্র্যাকার', col:4 },
-  { sec:'seba', sub:'masala', ic:'quiz', t:'দ্বীনি জিজ্ঞাসা', col:5 },
-  { sec:'seba', sub:'zakat', ic:'zakat', t:'যাকাত ফিতরা ও সদকা', col:6 },
-  { sec:'seba', sub:'hajj', ic:'qibla', t:'হজ ও ওমরা', col:7 },
-  { sec:'seba', view:'mymosque', ic:'pin', t:'আমার মসজিদ', col:8 },
-  { sec:'seba', view:'miras', ic:'scale', t:'উত্তরাধিকার হিসাব', col:1 },
-  { sec:'seba', view:'qurbani', ic:'cow', t:'কুরবানি গাইড', col:2 },
-  { sec:'bibidh', view:'tasbih', ic:'tasbih', t:'তাসবিহ', col:2 },
-  { sec:'bibidh', view:'bayan', ic:'mic', t:'বয়ান', col:3 },
-  { sec:'bibidh', view:'findmosque', ic:'pin', t:'মসজিদ খুঁজি', col:4 },
-  { sec:'bibidh', view:'qibla', ic:'qibla', t:'কিবলা', col:5 },
-  { sec:'bibidh', view:'prayer', ic:'clock', t:'নামাজ', col:6 },
-  { sec:'bibidh', sub:'names', ic:'names', t:'আসমাউল হুসনা', col:7 },
-  { sec:'bibidh', view:'ramadan', ic:'moon', t:'রমজান ও রোজা', col:8 },
-  { sec:'bibidh', view:'sunnah', ic:'names', t:'সুন্নাহ', col:1 },
-  { sec:'bibidh', sub:'baby', ic:'names', t:'ইসলামিক নাম', col:3 },
-  { sec:'bibidh', sub:'days', ic:'kalima', t:'ক্যালেন্ডার', col:4 },
-  { sec:'bibidh', sub:'impdays', ic:'kalima', t:'গুরুত্বপূর্ণ দিন', col:5 },
-  { sec:'bibidh', view:'nobi', ic:'scroll', t:'নবীদের জীবনী', col:6 }
+  { sec:'ilm', view:'quran', ic:'rehal', t:'কুরআন', col:1 },
+  { sec:'ilm', view:'hadith', ic:'openbook', t:'হাদীস', col:2 },
+  { sec:'ilm', view:'taleem', ic:'taleem', t:'তালিম', col:3 },
+  { sec:'ilm', view:'tilawat', ic:'headphone', t:'তিলাওয়াত', col:4 },
+  { sec:'ilm', view:'kitab', ic:'shelf', t:'কিতাব', col:5 },
+  { sec:'ilm', view:'probondho', ic:'article', t:'প্রবন্ধ', col:6 },
+  { sec:'ilm', view:'qshikkha', ic:'gradcap', t:'কুরআন শিক্ষা', col:7 },
+  { sec:'ilm', view:'dua', ic:'palm', t:'দুআ', col:8 },
+  { sec:'seba', view:'quiz', ic:'quizq', t:'ইসলামিক কুইজ', col:3 },
+  { sec:'seba', view:'amal', ic:'clipboard', t:'আমল ট্র্যাকার', col:4 },
+  { sec:'seba', sub:'masala', ic:'chatq', t:'দ্বীনি জিজ্ঞাসা', col:5 },
+  { sec:'seba', sub:'zakat', ic:'moneybag', t:'যাকাত ফিতরা ও সদকা', col:6 },
+  { sec:'seba', sub:'hajj', ic:'kaaba', t:'হজ ও ওমরা', col:7 },
+  { sec:'seba', view:'mymosque', ic:'mosque', t:'আমার মসজিদ', col:8 },
+  { sec:'seba', view:'miras', ic:'justice', t:'উত্তরাধিকার হিসাব', col:1 },
+  { sec:'seba', view:'qurbani', ic:'cowhead', t:'কুরবানি গাইড', col:2 },
+  { sec:'bibidh', view:'tasbih', ic:'beads', t:'তাসবিহ', col:2 },
+  { sec:'bibidh', view:'bayan', ic:'micpro', t:'বয়ান', col:3 },
+  { sec:'bibidh', view:'findmosque', ic:'pinmosque', t:'মসজিদ খুঁজি', col:4 },
+  { sec:'bibidh', view:'qibla', ic:'compass', t:'কিবলা', col:5 },
+  { sec:'bibidh', view:'prayer', ic:'janamaz', t:'নামাজ', col:6 },
+  { sec:'bibidh', sub:'names', ic:'starmedal', t:'আসমাউল হুসনা', col:7 },
+  { sec:'bibidh', view:'ramadan', ic:'moonstar', t:'রমজান ও রোজা', col:8 },
+  { sec:'bibidh', view:'sunnah', ic:'heartcheck', t:'সুন্নাহ', col:1 },
+  { sec:'bibidh', sub:'baby', ic:'babyface', t:'ইসলামিক নাম', col:3 },
+  { sec:'bibidh', sub:'days', ic:'calmoon', t:'ক্যালেন্ডার', col:4 },
+  { sec:'bibidh', sub:'impdays', ic:'calstar', t:'গুরুত্বপূর্ণ দিন', col:5 },
+  { sec:'bibidh', view:'nobi', ic:'scrollpro', t:'নবীদের জীবনী', col:6 }
 ];
 (function buildGrid(){
   var ilm = '', seba = '', bibidh = '';
@@ -871,127 +919,4 @@ function reverseGeocodeGps(){
          never touched — only the displayed district label. */
       var farFromBD = false;
       {
-        var normD = function(x){ return String(x || '').replace(/\s*জেলা\s*/g, '').replace(/ী/g, 'ি').replace(/়/g, '').trim(); };
-        var distOf = function(nm){ var pp = String(nm).split(','); return pp[pp.length - 1].trim(); };
-        var kmTo = function(la2, ln2){ var dLa = (la2 - la) * Math.PI / 180, dLn = (ln2 - ln) * Math.PI / 180; var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la * Math.PI / 180) * Math.cos(la2 * Math.PI / 180) * Math.sin(dLn / 2) * Math.sin(dLn / 2); return 2 * 6371 * Math.asin(Math.sqrt(h)); };
-        var wantD = normD(big), dGeo = null, dNear = null, nearDist = '';
-        for (var ci = 0; ci < CITIES.length; ci++){
-          var cdName = distOf(CITIES[ci][0]), ddKm = kmTo(CITIES[ci][1], CITIES[ci][2]);
-          if (normD(cdName) === wantD) dGeo = (dGeo === null ? ddKm : Math.min(dGeo, ddKm));
-          if (dNear === null || ddKm < dNear){ dNear = ddKm; nearDist = cdName; }
-        }
-        if (big && dGeo !== null && nearDist && normD(nearDist) !== wantD && (dGeo - dNear) >= 20) big = nearDist;
-        /* v4.5 FIX 9 (extension): WORLDWIDE naming. The district
-           table check above can only match inside Bangladesh (a
-           foreign region name never equals a table district, so no
-           Bangladeshi name is ever forced abroad). Far from every
-           table centre (>150 km), the label keeps the geocoder's own
-           hierarchy and gains the COUNTRY as its last part, e.g.
-           "locality, city, country". Names are used exactly as the
-           geocoder returns them — no translation. */
-        farFromBD = (dNear !== null && dNear > 150);
-      }
-      var parts = [];
-      [small, mid, big].forEach(function(p){ if (p && parts.indexOf(p) === -1) parts.push(p); });
-      if (!parts.length && res.display_name) parts = [String(res.display_name).split(',').slice(0, 2).join(', ')];
-      if (farFromBD && a.country && parts.join(', ').indexOf(a.country) === -1) parts.push(a.country);
-      if (parts.length){
-        gpsLoc.name = parts.join(', ');
-        saveLocState();
-        syncLocSelects();
-        refreshLocation();
-      }
-    })
-    .catch(function(){});
-}
-function gpsErrorToast(err){
-  if (err && err.code === 1) toast('লোকেশন পাওয়া যায়নি — অনুমতি দিন: সেটিংস → অ্যাপ → Muslim Path → Permissions → Location চালু করুন');
-  else toast('লোকেশন পাওয়া যায়নি — ফোনের GPS/লোকেশন চালু করে আবার চেষ্টা করুন');
-}
-/* v4.4: high-accuracy first attempt; on TIMEOUT / POSITION_UNAVAILABLE
-   one retry with network location and a longer window. `silent` is the
-   background refresh at app start (saved coords stay if it fails). */
-function requestGps(silent){
-  if (!navigator.geolocation){ if (!silent) toast('এই ডিভাইসে লোকেশন (GPS) সুবিধা নেই'); syncLocSelects(); return; }
-  if (!silent) toast('লোকেশন খোঁজা হচ্ছে… অনুমতি দিন');
-  /* v4.5 FIX 9: accuracy gate — a coarse first fix (cell/wifi can be
-     hundreds of metres off, enough to cross a district border like
-     Bhanga/Faridpur–Madaripur) is NOT accepted at once: one more
-     fresh high-accuracy attempt is made and the BEST fix wins.
-     Fresh fixes only (maximumAge 0). The error fallback is the
-     v4.4 network retry, unchanged. */
-  var bestPos = null, tries = 0;
-  function gotPos(pos){
-    if (!bestPos || (pos.coords.accuracy || 99999) < (bestPos.coords.accuracy || 99999)) bestPos = pos;
-    var acc = pos.coords.accuracy || 99999;
-    if (acc <= 100 || tries >= 2){ applyGpsPos(bestPos); if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে'); return; }
-    tries++;
-    navigator.geolocation.getCurrentPosition(gotPos, gotErr, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
-  }
-  function gotErr(err){
-    if (bestPos){ applyGpsPos(bestPos); if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে'); return; }
-    if (err && (err.code === 2 || err.code === 3)){
-      navigator.geolocation.getCurrentPosition(function(pos){
-        applyGpsPos(pos);
-        if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে');
-      }, function(err2){
-        if (!silent) gpsErrorToast(err2);
-        syncLocSelects();
-      }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 300000 });
-    } else {
-      if (!silent) gpsErrorToast(err);
-      syncLocSelects();
-    }
-  }
-  tries = 1;
-  navigator.geolocation.getCurrentPosition(gotPos, gotErr, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-}
-function searchPlace(){
-  var q = $('placeSearch').value.trim();
-  var st = $('placeStatus');
-  if (!q){ toast('আগে জায়গার নাম লিখুন'); $('placeSearch').focus(); return; }
-  st.textContent = 'খোঁজা হচ্ছে…';
-  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q=' + encodeURIComponent(q))
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (!res || !res.length){ st.textContent = 'পাওয়া যায়নি — নামটি ইংরেজিতে লিখে আবার চেষ্টা করুন, অথবা নিচে অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; return; }
-      var p = res[0];
-      var lat = parseFloat(p.lat), lng = parseFloat(p.lon);
-      var nm = String(p.display_name || q).split(',').slice(0, 2).join(', ');
-      st.textContent = '';
-      setCustomLoc(nm, lat, lng);
-      toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
-    })
-    .catch(function(){ st.textContent = 'খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখুন, অথবা অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; });
-}
-function buildLocSelect(sel){
-  var og = document.createElement('option'); og.value = '-1'; og.textContent = 'আমার বর্তমান অবস্থান (GPS)'; sel.appendChild(og);
-  var oc = document.createElement('option'); oc.value = '-2'; oc.textContent = 'খোঁজা জায়গা (নাম লিখে খুঁজুন)'; sel.appendChild(oc);
-  CITIES.forEach(function(c, i){ var o = document.createElement('option'); o.value = i; o.textContent = c[0]; sel.appendChild(o); });
-  sel.value = String(cityIdx);
-  sel.addEventListener('change', function(){ onLocSelect(sel); });
-}
-(function initPrayer(){
-  buildLocSelect($('citySel'));
-  buildLocSelect($('homeCitySel'));
-  buildLocSelect($('setCitySel'));
-  $('gpsBtn').addEventListener('click', requestGps);
-  $('homeGpsBtn').addEventListener('click', requestGps);
-  $('homeSearchBtn').addEventListener('click', function(){
-    showView('prayer');
-    setTimeout(function(){ var ps = $('placeSearch'); if (ps){ ps.focus(); ps.scrollIntoView({ block: 'center' }); } }, 60);
-  });
-  $('placeSearchBtn').addEventListener('click', searchPlace);
-  $('placeSearch').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); searchPlace(); } });
-  $('customApply').addEventListener('click', function(){
-    var lat = parseFloat($('customLat').value), lng = parseFloat($('customLng').value);
-    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ toast('সঠিক অক্ষাংশ ও দ্রাঘিমাংশ লিখুন'); return; }
-    var nm = $('customName').value.trim() || 'কাস্টম লোকেশন';
-    setCustomLoc(nm, lat, lng);
-    toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
-  });
-  var now = nowFrame();
-  $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
-  $('prayerDate').addEventListener('change', renderPrayer);
-  $('todayBtn').addEventListener('click', function(){
-    var n = nowFra
+        var normD = function(x){ return String(x || '').replace(/\s*জেলা\s*/g, '
