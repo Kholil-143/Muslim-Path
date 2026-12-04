@@ -1,4 +1,89 @@
-দতের কথা, পরে সাহায্য চাওয়ার কথা — কারণ ইবাদতই উদ্দেশ্য, সাহায্য তার উপায়।',
+iiigAooooAKKXFJQAUUUUAFFFFABS0YoIoAM0GkooAKKKKACigdaU0AJRRRigApcUCg0AJRRiigAooooAKKKKAFzSHrRRQAUUUUAFFLikoAKKKUUAJRSmkoAKKBRigAooooAKKKKAFHSlpF6H60tABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABSEZpaKACiiigBMe5paKKACkxS0UAJgUtFFABSYpaKAExS0UUAFFFFABRRRQAmKMUtFACYApaKKAExRjilooAMCiiigAoxRRQAmKXFFFABSEZpaKAExS0UUAJgUYpaKACjFFFABRRRQAmKWiigAooooAKKKKAAjNJj3paKADFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB/9k=" alt="Muslim Path লোগো" style="width:76px; height:76px; border-radius:18px; border:2px solid var(--gold)" />' +
+      '<h3 style="margin:10px 0 4px; font-size:21px">Muslim Path-এ স্বাগতম</h3>' +
+      '<p class="sub" style="margin:0 auto 16px; max-width:430px">সাইন ইন করলে আপনার তাসবিহের হিসাব, নামাজ ট্র্যাকার ও বুকমার্ক আপনার প্রোফাইলের সঙ্গে যুক্ত থাকবে। সাইন ইন ছাড়াও গেস্ট হিসেবে অ্যাপের সব ফিচার ব্যবহার করা যাবে।</p>' +
+      '<div style="max-width:400px; margin:0 auto">' +
+      '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
+      '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: v4.6</p>' +
+      '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
+      '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
+      '<button class="btn gold" id="pfCreate" style="width:100%">প্রোফাইল তৈরি করুন</button>' +
+      '<p class="sub" style="margin:10px 0 0">প্রোফাইল ও হিসাব শুধু এই সেশনে থাকে — পেজ বন্ধ করলে মুছে যাবে।</p>' +
+      '</div></div>';
+    $('googleBtn').addEventListener('click', googleSignInFn);
+    if (BOOKMARKS.length){
+      box.innerHTML += '<div class="card"><h3 style="margin:0 0 4px">আমার বুকমার্ক</h3>' +
+        '<p class="sub" style="margin:0 0 10px">গেস্ট হিসেবে এই সেশনে সংরক্ষিত — প্রোফাইল তৈরি করলেও এগুলো থাকবে।</p>' +
+        BOOKMARKS.map(function(b, i){
+          return '<button class="bmk" data-open-bmk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
+        }).join('') + '</div>';
+    }
+    $('pfCreate').addEventListener('click', function(){
+      var name = $('pfName').value.trim();
+      if (!name){ toast('আগে আপনার নাম লিখুন'); $('pfName').focus(); return; }
+      PROFILE = { name: name };
+      try { localStorage.setItem('di_profile', JSON.stringify(PROFILE)); } catch(e){}
+      renderProfileChip(); renderProfile();
+      toast('স্বাগতম, ' + name + '! আপনার প্রোফাইল তৈরি হয়েছে');
+    });
+    return;
+  }
+  var initial = PROFILE.name.trim().charAt(0) || 'ম';
+  var bmkHtml = BOOKMARKS.length ? BOOKMARKS.map(function(b, i){
+    return '<button class="bmk" data-open-bmk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
+  }).join('') : '<p class="sub" style="margin:0">এখনো কোনো বুকমার্ক নেই। কুরআন পড়ার সময় "বুকমার্ক করুন" বা হাদিস কার্ডের "বুকমার্ক" বোতামে চাপ দিলে এখানে জমা হবে।</p>';
+  var avatarHtml = '<div class="avatar">' + esc(initial) + '</div>';
+  if (PROFILE.google && PROFILE.photo){
+    /* v3.8 (items 4+6): আসল Google প্রোফাইল ছবি (বড় =s256-c সংস্করণ), চারপাশে ধীরে ঘূর্ণায়মান হরেক-রঙের রিং; ছবি লোড না হলে নামের অক্ষরটাই থাকে */
+    avatarHtml = '<div class="pf-ring"><div class="avatar" style="border-color:transparent">' + esc(initial) + '<img src="' + esc(gpUrl(PROFILE.photo)) + '" alt="" referrerpolicy="no-referrer" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover" onerror="this.remove()" /></div></div>';
+  }
+  box.innerHTML = '<div class="card" style="text-align:center; padding:24px 20px">' +
+    avatarHtml +
+    '<h3 style="margin:10px 0 2px; font-size:22px">' + esc(PROFILE.name) + '</h3>' +
+    '<p class="sub" style="margin:0">' + (PROFILE.google ? ('Google অ্যাকাউন্ট' + (PROFILE.email ? ' • ' + esc(PROFILE.email) : '')) : 'সেশন প্রোফাইল • গেস্ট অ্যাকাউন্ট') + '</p>' +
+    (PROFILE.google ? '' : '<div style="max-width:400px; margin:14px auto 0"><button class="gbtn" id="googleBtn2">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button><p id="googleNote2" class="sub" style="margin:10px 0 0; display:none"></p></div>') +
+    '<div class="pstats">' +
+    '<div class="st"><b>' + bn(trackerDoneCount()) + '/৫</b><span>আজকের নামাজ</span></div>' +
+    '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
+    '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
+    '</div>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: v4.6</p>' +
+    '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
+    '</div>' +
+    '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">আমার বুকমার্ক</h3>' + bmkHtml + '</div>';
+  var gb2 = $('googleBtn2'); if (gb2) gb2.addEventListener('click', googleSignInFn);
+  $('pfOut').addEventListener('click', function(){
+      if (PROFILE && PROFILE.google && window.Capacitor){
+        faCall('signOut').catch(function(){});
+      }
+      try { localStorage.removeItem('di_profile'); } catch(e){}
+    PROFILE = null;
+    renderProfileChip(); renderProfile();
+    toast('আপনি গেস্ট হিসেবে আছেন');
+  });
+}
+var _pcb = $('profileChip'); if (_pcb) { _pcb.addEventListener('click', function(){ showView('profile'); renderProfile(); }); }
+renderProfileChip();
+renderProfile();
+if (window.Capacitor){
+  faCall('getCurrentUser').then(function(r){
+    var u = r && r.user;
+    if (u){
+      PROFILE = { name: u.displayName || (u.email ? u.email.split('@')[0] : 'ব্যবহারকারী'), email: u.email || '', photo: u.photoUrl || '', google: true };
+      try { localStorage.setItem('di_profile', JSON.stringify(PROFILE)); } catch(e){}
+      renderProfileChip(); renderProfile();
+    }
+  }).catch(function(){});
+}
+</script>
+<script>
+/* ================= Per-ayah tafsir ================= */
+var TAFSIR_AYAH = {
+ '1:1': 'প্রতিটি ভালো কাজ আল্লাহর নামে শুরু করাই সুন্নাত। "রহমান" অর্থ যাঁর দয়া দুনিয়ায় সব সৃষ্টিকে বেষ্টন করে আছে; "রহিম" অর্থ যিনি আখিরাতে বিশেষভাবে মুমিনদের প্রতি দয়ালু। (তাফসিরে ইবনে কাসির)',
+ '1:2': 'সব ধরনের প্রশংসা ও কৃতজ্ঞতা একমাত্র আল্লাহরই প্রাপ্য, কারণ তিনি সমগ্র বিশ্বজগতের সৃষ্টিকর্তা, মালিক ও প্রতিপালক — ধীরে ধীরে সবকিছুকে পূর্ণতার দিকে নিয়ে যান।',
+ '1:3': 'আল্লাহর রহমতের বিশালতা আবার স্মরণ করানো হয়েছে, যাতে বান্দা ভয়ের পাশাপাশি আশা নিয়েও তাঁর দিকে এগিয়ে যায়।',
+ '1:4': 'প্রতিদান দিবস (কিয়ামত) এর একচ্ছত্র মালিক আল্লাহ; সেদিন কারো কোনো কর্তৃত্ব থাকবে না। এই আয়াত মানুষকে জবাবদিহিতার ভয়ে সৎকর্মে উদ্বুদ্ধ করে।',
+ '1:5': 'তাওহিদের সারকথা: ইবাদত (নামাজ, রোজা, দোয়া, মানত ইত্যাদি) শুধু আল্লাহর জন্যই এবং সাহায্যও চাইতে হবে শুধু তাঁর কাছেই। প্রথমে ইবাদতের কথা, পরে সাহায্য চাওয়ার কথা — কারণ ইবাদতই উদ্দেশ্য, সাহায্য তার উপায়।',
  '1:6': 'সিরাতুল মুস্তাকিম অর্থাৎ সরল পথ — যা আল্লাহর সন্তুষ্টি ও জান্নাত পর্যন্ত পৌঁছে দেয়। এটাই সূরা ফাতিহার প্রধান দোয়া; তাই এই সূরা ছাড়া নামাজ হয় না।',
  '1:7': 'নেয়ামতপ্রাপ্তরা হলেন নবী, সিদ্দিক, শহীদ ও সালেহিন (সূরা আন-নিসা: ৬৯)। "মাগদুব" অর্থ যারা জেনে-বুঝে সত্য প্রত্যাখ্যান করে আল্লাহর গজবের পাত্র হয়েছে; "দাল্লিন" অর্থ যারা অজ্ঞতায় পথভ্রষ্ট হয়েছে। মুসলিম প্রতিদিন নামাজে এই দুই পথ থেকে বাঁচার দোয়া করে।',
  '2:45': 'সবর (ধৈর্য) ও নামাজ — এই দুটিকে আল্লাহ সাহায্য লাভের মাধ্যম বানিয়েছেন। নামাজে মনোযোগী (খাশিয়িন) ছাড়া অন্যদের কাছে এটি ভারী মনে হয়।',
@@ -186,26 +271,4 @@ var KITAB_EXTRA = [
  { t:'সহিহ মুসলিম খণ্ড ৪', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-4.pdf' },
  { t:'সহিহ মুসলিম খণ্ড ৫', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-5.pdf' },
  { t:'সহিহ মুসলিম খণ্ড ৬', a:'ইমাম মুসলিম ইবনে হাজ্জাজ (রহ.)', d:'দ্বিতীয় সর্বাধিক নির্ভরযোগ্য হাদিস-সংকলন; বিষয়ভিত্তিক সুন্দর বিন্যাসের জন্য প্রসিদ্ধ।', pdf:'https://archive.org/download/hadith-books-bangla/sahih-muslim-bangla-vol-6.pdf' },
- { t:'সুনানে আবু দাউদ খণ্ড ১', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-1.pdf' },
- { t:'সুনানে আবু দাউদ খণ্ড ২', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-2.pdf' },
- { t:'সুনানে আবু দাউদ খণ্ড ৩', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-3.pdf' },
- { t:'সুনানে আবু দাউদ খণ্ড ৪', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-4.pdf' },
- { t:'সুনানে আবু দাউদ খণ্ড ৫', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-5.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ১', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-1.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ২', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-2.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৩', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-3.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৪', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-4.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৫', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-5.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৬', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-6.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ১', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-1.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ২', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-2.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ৩', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-3.pdf' },
- { t:'সুনানে নাসায়ি খণ্ড ৪', a:'ইমাম আহমদ ইবনে শুআইব আন-নাসায়ি (রহ.)', d:'সনদের কঠোর যাচাইয়ের জন্য প্রসিদ্ধ হাদিস-সংকলন।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-nasai-bangla-vol-4.pdf' },
- { t:'সুনানে ইবনে মাজাহ', a:'ইমাম ইবনে মাজাহ (রহ.)', d:'সিহাহ সিত্তার ষষ্ঠ কিতাব — ফিতনা, যুহদ ও ব্যবসা-বাণিজ্যের অধ্যায়ে সমৃদ্ধ।', pdf:'https://archive.org/download/SunanIbnMajah-1/SunanIbnMajah-1.pdf' },
- { t:'ফার্সি কি পেহলি কিতাব', a:'ফার্সি ভাষার প্রাথমিক পাঠ্যবই', d:'ফার্সি শেখার প্রথম ধাপের প্রসিদ্ধ পাঠ্যবই — ফার্সি মূলপাঠ, উর্দু অনুবাদসহ সংস্করণ।', pdf:'https://archive.org/download/kawmi/T-bangla-urdo-farshe-pahelee%5BAlmodina.com%5D_text.pdf' },
- { t:'উর্দু কি পেহলি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার প্রথম পাঠ্যবই — মাদরাসার প্রাথমিক জামাতে বহুল পঠিত।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20ki%20paheli%20kitab.pdf' },
- { t:'উর্দু কি দোসরি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার দ্বিতীয় ধাপের পাঠ্যবই — পেহলি কিতাবের পরের স্তর।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20Ka%20Dusri%20Kitab%202.pdf' },
- { t:'সহজ নুজহাতুল কারী', a:'তাজউইদ ও ক্বিরাতের প্রাথমিক কিতাব', d:'কুরআন তিলাওয়াতের সহিহ উচ্চারণ ও তাজউইদ শেখার সহজ বাংলা কিতাব — কওমি মাদরাসার প্রাথমিক পাঠ্য।', pdf:'https://archive.org/download/kawmi/T-Nuzhatul-Kari%5BAlmodina.com%5D_text.pdf' },
- { t:'এসো আরবি শিখি (খণ্ড ১)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'বাংলা ভাষায় আরবি শেখার সবচেয়ে জনপ্রিয় বই — শুরু থেকে ধাপে ধাপে আরবি ভাষা ও ব্যাকরণ (১ম খণ্ড)।', pdf:'https://archive.org/download/3-easo-arbi-shikhi/3_easo_arbi_shikhi.pdf' },
- { t:'এসো আরবি শিখি (খণ্ড ২)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'এসো আরবি শিখি সিরিজের ২য় খণ্ড — ১ম খণ্ডের পরের ধাপের আরবি পাঠ ও ব্যাকরণ। দ্রষ্টব্য: অনলাইনে এই বইটি তিন খণ্ড একত্রে বাঁধাই করা একটিমাত্র স্ক্যান হিসেবেই পাওয়া যায়; এই ফাইলের ১০৩–২৫৪ পৃষ্ঠায় ২য় খণ্ডটি রয়েছে।', pdf:'https://archive.org/download/esho-arbi-shikhi/%E0%A6%8F%E0%A6%B8%E0%A7%8B%20%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B6%E0%A6%BF%E0%A6%96%E0%A6%BF%20(1).pdf' },
- { t:'এসো আরবি শিখ
+ { t:'সুনানে আবু দাউদ খণ্ড 

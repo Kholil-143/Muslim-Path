@@ -1,4 +1,166 @@
-কৃত শক্তি', ar:'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ', bn:'কুস্তিতে জয়ী ব্যক্তি শক্তিশালী নয়; প্রকৃত শক্তিশালী সেই ব্যক্তি, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে।', s:'সহিহ বুখারি: ৬১১৪; সহিহ মুসলিম: ২৬০৯' },
+oast('অডিও চালানো যায়নি — ইন্টারনেট সংযোগ দেখুন'); }); }
+  if (!('caches' in window)){ player.src = url; go(); return; }
+  caches.open(AUDIO_CACHE).then(function(c){ return c.match(url); }).then(function(res){
+    if (res){ res.blob().then(function(b){ player.src = URL.createObjectURL(b); go(); }); }
+    else { player.src = url; go(); cacheAudio(url); }
+  }).catch(function(){ player.src = url; go(); });
+}
+var RECITER = 'ar.alafasy';
+function audioUrl(g){ return 'https://cdn.islamic.network/quran/audio/128/' + RECITER + '/' + g + '.mp3'; }
+$('reciterSel').addEventListener('change', function(){
+  RECITER = this.value;
+  if (playingG !== null){ var g = playingG, all = playAllOn; playAyah(g, all); }
+  toast('ক্বারী পরিবর্তন করা হয়েছে');
+});
+function markPlaying(){
+  document.querySelectorAll('.ayah .play').forEach(function(b){
+    var on = +b.getAttribute('data-play') === playingG;
+    b.classList.toggle('playing', on);
+    b.innerHTML = on ? '⏸ চলছে…' : '▶ শুনুন';
+  });
+  $('playAllBtn').textContent = playAllOn ? '⏸ থামান' : '▶ পুরো অংশ শুনুন';
+}
+function playAyah(g, autoNext){
+  playingG = g; playAllOn = !!autoNext;
+  playAudioSmart(audioUrl(g));
+  if (playCtx && playCtx.list){ var ci = playCtx.list.indexOf(g); if (ci > -1){ for (var cj = ci + 1; cj < Math.min(ci + 4, playCtx.list.length); cj++) cacheAudio(audioUrl(playCtx.list[cj])); } }
+  markPlaying();
+  var el = $('ayah-' + g);
+  if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function stopAudio(){
+  player.pause(); playingG = null; playAllOn = false; markPlaying();
+}
+player.addEventListener('ended', function(){
+  if (playAllOn && playCtx && playingG){
+    var i = playCtx.list.indexOf(playingG);
+    if (i > -1 && i < playCtx.list.length - 1){ playAyah(playCtx.list[i + 1], true); return; }
+  }
+  playingG = null; playAllOn = false; markPlaying();
+});
+$('readerBody').addEventListener('click', function(e){
+  var b = e.target.closest('[data-play]'); if (!b) return;
+  var g = +b.getAttribute('data-play');
+  if (playingG === g && !player.paused){ stopAudio(); } else { playAyah(g, false); }
+});
+$('playAllBtn').addEventListener('click', function(){
+  if (playAllOn){ stopAudio(); return; }
+  if (playCtx && playCtx.list.length) playAyah(playCtx.list[0], true);
+});
+/* ---- daily ayah ---- */
+function dayIndex(){ var n = dhakaNow(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000); }
+function renderDailyAyah(){
+  if (!QURAN) return;
+  try {
+    var flat = [];
+    QURAN.surahs.forEach(function(s, si){ s.a.forEach(function(a, ai){ flat.push([si, ai]); }); });
+    var pick = flat[dayIndex() % flat.length];
+    var s = QURAN.surahs[pick[0]], a = s.a[pick[1]];
+    $('dailyAyahAr').textContent = a[0];
+    $('dailyAyahBn').textContent = a[1];
+    $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[pick[0]] + ', আয়াত ' + bn(pick[1] + 1);
+  } catch(e){
+    /* v3.5: never leave the card empty — fall back to flat[0],
+       the first ayah of the Quran (Al-Fatiha 1:1). */
+    try {
+      var fs = QURAN.surahs[0], fa = fs.a[0];
+      $('dailyAyahAr').textContent = fa[0];
+      $('dailyAyahBn').textContent = fa[1];
+      $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[0] + ', আয়াত ' + bn(1);
+    } catch(e2){}
+  }
+}
+loadQuran();
+</script>
+<script>
+/* ================= Hadith ================= */
+
+/* ---------- Big hadith collections (v2.7): thousands of hadith in Bengali ---------- */
+var hbCache = {}, hbCur = 'ben-bukhari', hbShown = 0, hbFiltered = [], hbStarted = false;
+function hbFetch(id){
+  if (hbCache[id]) return Promise.resolve(hbCache[id]);
+  var url = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/' + id + '.json';
+  /* v2.18: every collection is bundled inside the app (assets/hadith/),
+     so the books work fully offline from first install. The CDN + cache
+     path below remains only as a fallback. */
+  var p = fetch('assets/hadith/' + id + '.json').then(function(r){
+    if (!r.ok) throw new Error('bundled copy missing');
+    return r.json();
+  }).catch(function(){
+    /* The four largest collections are bundled as .json.part-NNN chunks
+       (joined here in order) because of snapshot push size limits. */
+    var parts = [], idx = 0;
+    function next(){
+      return fetch('assets/hadith/' + id + '.json.part-' + ('00' + idx).slice(-3)).then(function(r){
+        if (!r.ok){
+          if (!parts.length) throw new Error('bundled copy missing');
+          return JSON.parse(parts.join(''));
+        }
+        return r.text().then(function(t){ parts.push(t); idx++; return next(); });
+      });
+    }
+    return next();
+  }).catch(function(){
+    if ('caches' in window){
+      return caches.open('di-hadith-v1').then(function(c){
+        return c.match(url).then(function(m){
+          if (m) return m.json();
+          return fetch(url).then(function(r){ try { c.put(url, r.clone()); } catch(e){} return r.json(); });
+        });
+      });
+    }
+    return fetch(url).then(function(r){ return r.json(); });
+  });
+  return p.then(function(d){ hbCache[id] = d; return d; });
+}
+function hbSections(d){
+  var secs = (d.metadata && d.metadata.sections) || {};
+  var html = '<option value="">সব অধ্যায়</option>';
+  Object.keys(secs).forEach(function(k){ if (secs[k]) html += '<option value="' + k + '">' + esc(secs[k]) + '</option>'; });
+  $('hbSecSel').innerHTML = html;
+}
+function hbApply(){
+  var d = hbCache[hbCur]; if (!d) return;
+  var sec = $('hbSecSel').value, q = ($('hbSearch').value || '').trim();
+  hbFiltered = (d.hadiths || []).filter(function(h){
+    if (sec && String((h.reference || {}).book) !== sec) return false;
+    if (q && (h.text || '').indexOf(q) === -1) return false;
+    return true;
+  });
+  hbShown = 0; $('hbList').innerHTML = ''; hbRenderMore();
+  $('hbStatus').textContent = 'মোট ' + bn(hbFiltered.length) + 'টি হাদিস পাওয়া গেছে';
+}
+function hbRenderMore(){
+  var d = hbCache[hbCur]; if (!d) return;
+  var secs = (d.metadata && d.metadata.sections) || {};
+  var chunk = hbFiltered.slice(hbShown, hbShown + 30); hbShown += chunk.length;
+  var html = chunk.map(function(h){
+    var ref = h.reference || {};
+    var secName = secs[ref.book] || '';
+    return '<article class="hcard"><p style="margin:0 0 6px"><b>হাদিস নং ' + bn(h.hadithnumber) + '</b>' + (secName ? ' <span class="src">' + esc(secName) + '</span>' : '') + '</p><p style="margin:0">' + esc(h.text || '') + '</p></article>';
+  }).join('');
+  $('hbList').insertAdjacentHTML('beforeend', html);
+  $('hbMore').style.display = hbShown < hbFiltered.length ? 'block' : 'none';
+}
+function hbLoadBook(id){
+  hbCur = id;
+  $('hbStatus').textContent = 'কিতাব লোড হচ্ছে… (প্রথমবার একটু সময় লাগতে পারে)';
+  $('hbList').innerHTML = ''; $('hbMore').style.display = 'none';
+  hbFetch(id).then(function(d){ hbSections(d); hbApply(); })
+    .catch(function(){ $('hbStatus').textContent = 'লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'; });
+}
+$('hbBookSel').addEventListener('change', function(){ hbLoadBook(this.value); });
+$('hbSecSel').addEventListener('change', hbApply);
+$('hbSearch').addEventListener('input', hbApply);
+$('hbMore').addEventListener('click', hbRenderMore);
+setInterval(function(){ if (!hbStarted && currentView === 'hadith'){ hbStarted = true; hbLoadBook('ben-bukhari'); } }, 800);
+
+var HADITHS = [
+ { c:'ঈমান ও নিয়ত', t:'নিয়তের ওপর আমলের ভিত্তি', ar:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَىٰ', bn:'সব আমলের ফলাফল নিয়তের ওপর নির্ভরশীল, আর প্রত্যেক মানুষ তাই পাবে যার সে নিয়ত করেছে।', s:'সহিহ বুখারি: ১; সহিহ মুসলিম: ১৯০৭' },
+ { c:'ঈমান ও নিয়ত', t:'দ্বীনের ভিত্তি কল্যাণকামিতা', ar:'الدِّينُ النَّصِيحَةُ', bn:'দ্বীন হলো কল্যাণকামিতা — আল্লাহর জন্য, তাঁর কিতাবের জন্য, তাঁর রাসূলের জন্য, মুসলিম শাসকদের জন্য এবং সর্বসাধারণ মুসলিমের জন্য।', s:'সহিহ মুসলিম: ৫৫' },
+ { c:'চরিত্র ও আচরণ', t:'সেরা মুসলিম কে', ar:'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ', bn:'প্রকৃত মুসলিম সেই ব্যক্তি, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।', s:'সহিহ বুখারি: ১০; সহিহ মুসলিম: ৪০' },
+ { c:'চরিত্র ও আচরণ', t:'নিজের জন্য যা পছন্দ, ভাইয়ের জন্যও তাই', ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّىٰ يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ', bn:'তোমাদের কেউ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে নিজের জন্য যা পছন্দ করে, তার ভাইয়ের জন্যও তা-ই পছন্দ করে।', s:'সহিহ বুখারি: ১৩; সহিহ মুসলিম: ৪৫' },
+ { c:'চরিত্র ও আচরণ', t:'রাগ নিয়ন্ত্রণই প্রকৃত শক্তি', ar:'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ', bn:'কুস্তিতে জয়ী ব্যক্তি শক্তিশালী নয়; প্রকৃত শক্তিশালী সেই ব্যক্তি, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে।', s:'সহিহ বুখারি: ৬১১৪; সহিহ মুসলিম: ২৬০৯' },
  { c:'চরিত্র ও আচরণ', t:'সত্য ও মিথ্যা', ar:'إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ، وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ', bn:'সত্য সৎকর্মের দিকে পথ দেখায়, আর সৎকর্ম জান্নাতের দিকে নিয়ে যায়। আর মিথ্যা পাপের দিকে পথ দেখায়, আর পাপ জাহান্নামের দিকে নিয়ে যায়।', s:'সহিহ বুখারি: ৬০৯৪; সহিহ মুসলিম: ২৬০৭' },
  { c:'নামাজ', t:'নামাজ দ্বীনের স্তম্ভ', ar:'رَأْسُ الْأَمْرِ الْإِسْلَامُ، وَعَمُودُهُ الصَّلَاةُ، وَذِرْوَةُ سَنَامِهِ الْجِهَادُ', bn:'সবকিছুর মূল হলো ইসলাম, তার স্তম্ভ হলো নামাজ, আর তার সর্বোচ্চ শিখর হলো জিহাদ (আল্লাহর পথে সংগ্রাম)।', s:'সুনানে তিরমিযি: ২৬১৬ (সহিহ)' },
  { c:'নামাজ', t:'প্রথম হিসাব হবে নামাজের', ar:'إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ', bn:'কিয়ামতের দিন বান্দার আমলের মধ্যে সর্বপ্রথম নামাজের হিসাব নেওয়া হবে।', s:'সুনানে তিরমিযি: ৪১৩; সুনানে আবু দাউদ: ৮৬৪' },
@@ -81,17 +243,4 @@
  { c:'হালাল রিজিক', t:'নিজ হাতে উপার্জনের খাবার সেরা', ar:'مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ', bn:'কেউ কখনো নিজ হাতের উপার্জনের খাবারের চেয়ে উত্তম খাবার খায়নি।', s:'সহিহ বুখারি: ২০৭২' },
  { c:'হালাল রিজিক', t:'ঋণ পরিশোধের নিয়ত', ar:'مَنْ أَخَذَ أَمْوَالَ النَّاسِ يُرِيدُ أَدَاءَهَا أَدَّى اللَّهُ عَنْهُ، وَمَنْ أَخَذَ يُرِيدُ إِتْلَافَهَا أَتْلَفَهُ اللَّهُ', bn:'যে মানুষের সম্পদ (ঋণ) পরিশোধের নিয়তে নেয়, আল্লাহ তার পক্ষ থেকে তা পরিশোধের ব্যবস্থা করেন; আর যে ধ্বংস (আত্মসাৎ) করার নিয়তে নেয়, আল্লাহ তাকে ধ্বংস করেন।', s:'সহিহ বুখারি: ২৩৮৭' },
  { c:'হালাল রিজিক', t:'মজুরের মজুরি সময়মতো দেওয়া', ar:'أَعْطُوا الْأَجِيرَ أَجْرَهُ قَبْلَ أَنْ يَجِفَّ عَرَقُهُ', bn:'মজুরকে তার মজুরি তার ঘাম শুকানোর আগেই দিয়ে দাও।', s:'সুনানে ইবনে মাজাহ: ২৪৪৩' },
- { c:'হালাল রিজিক', t:'হারাম খাদ্য ও দোয়া', ar:'الرَّجُلَ يُطِيلُ السَّفَرَ أَشْعَثَ أَغْبَرَ يَمُدُّ يَدَيْهِ إِلَى السَّمَاءِ: يَا رَبِّ يَا رَبِّ، وَمَطْعَمُهُ حَرَامٌ وَمَشْرَبُهُ حَرَامٌ وَمَلْبَسُهُ حَرَامٌ وَغُذِيَ بِالْحَرَامِ، فَأَنَّىٰ يُسْتَجَابُ لِذَٰلِكَ', bn:'এক ব্যক্তি দীর্ঘ সফরে এলোমেলো চুল ও ধুলোমলিন অবস্থায় আকাশের দিকে হাত তুলে বলে, হে রব! হে রব! অথচ তার খাবার হারাম, পানীয় হারাম, পোশাক হারাম এবং সে হারাম দিয়েই পুষ্ট — তাহলে তার দোয়া কীভাবে কবুল হবে?', s:'সহিহ মুসলিম: ১০১৫' },
- { c:'আখিরাত ও মৃত্যু', t:'মৃত্যুর স্মরণ বেশি করা', ar:'أَكْثِرُوا ذِكْرَ هَاذِمِ اللَّذَّاتِ', bn:'তোমরা স্বাদ ধ্বংসকারী (মৃত্যু)-এর স্মরণ বেশি বেশি করো।', s:'সুনানে তিরমিযি: ২৩০৭' },
- { c:'আখিরাত ও মৃত্যু', t:'কবর আখিরাতের প্রথম মঞ্জিল', ar:'إِنَّ الْقَبْرَ أَوَّلُ مَنَازِلِ الْآخِرَةِ، فَإِنْ نَجَا مِنْهُ فَمَا بَعْدَهُ أَيْسَرُ مِنْهُ، وَإِنْ لَمْ يَنْجُ مِنْهُ فَمَا بَعْدَهُ أَشَدُّ مِنْهُ', bn:'কবর হলো আখিরাতের মঞ্জিলসমূহের প্রথম মঞ্জিল। কেউ সেখান থেকে মুক্তি পেলে পরের ধাপগুলো তার জন্য সহজ হবে; আর মুক্তি না পেলে পরেরগুলো আরও কঠিন হবে।', s:'সুনানে তিরমিযি: ২৩০৮' },
- { c:'আখিরাত ও মৃত্যু', t:'দুনিয়া মুমিনের কারাগার', ar:'الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ', bn:'দুনিয়া মুমিনের জন্য কারাগার এবং কাফেরের জন্য জান্নাত (স্বরূপ)।', s:'সহিহ মুসলিম: ২৯৫৬' },
- { c:'আখিরাত ও মৃত্যু', t:'সাতটি ধ্বংসকারী গুনাহ', ar:'اجْتَنِبُوا السَّبْعَ الْمُوبِقَاتِ: الشِّرْكُ بِاللَّهِ، وَالسِّحْرُ، وَقَتْلُ النَّفْسِ الَّتِي حَرَّمَ اللَّهُ إِلَّا بِالْحَقِّ، وَأَكْلُ الرِّبَا، وَأَكْلُ مَالِ الْيَتِيمِ، وَالتَّوَلِّي يَوْمَ الزَّحْفِ، وَقَذْفُ الْمُحْصَنَاتِ الْمُؤْمِنَاتِ الْغَافِلَاتِ', bn:'সাতটি ধ্বংসকারী গুনাহ থেকে বেঁচে থাকো: আল্লাহর সঙ্গে শিরক, জাদু, অন্যায়ভাবে মানুষ হত্যা, সুদ খাওয়া, এতিমের সম্পদ খাওয়া, যুদ্ধের ময়দান থেকে পলায়ন এবং সতী-সাধ্বী মুমিন নারীদের ওপর অপবাদ দেওয়া।', s:'সহিহ বুখারি: ২৭৬৬' },
- { c:'আখিরাত ও মৃত্যু', t:'কিয়ামতে পাঁচটি প্রশ্ন', ar:'لَا تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّىٰ يُسْأَلَ عَنْ عُمُرِهِ فِيمَا أَفْنَاهُ، وَعَنْ عِلْمِهِ فِيمَ فَعَلَ، وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَ أَنْفَقَهُ، وَعَنْ جِسْمِهِ فِيمَ أَبْلَاهُ', bn:'কিয়ামতের দিন বান্দার দুই পা সরবে না, যতক্ষণ না তাকে পাঁচটি বিষয়ে জিজ্ঞাসা করা হয়: জীবন কীভাবে কাটিয়েছে, জ্ঞান দিয়ে কী করেছে, সম্পদ কোথা থেকে উপার্জন করেছে ও কোথায় খরচ করেছে, আর শরীর কীভাবে ক্ষয় করেছে।', s:'সুনানে তিরমিযি: ২৪১৭' },
- { c:'আখিরাত ও মৃত্যু', t:'মৃত্যুর পরও তিনটি আমল চলতে থাকে', ar:'إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ', bn:'মানুষ মারা গেলে তার আমল বন্ধ হয়ে যায়, তিনটি ছাড়া: সদকায়ে জারিয়া, এমন জ্ঞান যা দিয়ে উপকার পাওয়া যায়, এবং নেক সন্তান যে তার জন্য দোয়া করে।', s:'সহিহ মুসলিম: ১৬৩১' },
- { c:'প্রতিবেশী ও আত্মীয়তা', t:'প্রতিবেশী যার অনিষ্ট থেকে নিরাপদ নয়', ar:'وَاللَّهِ لَا يُؤْمِنُ، وَاللَّهِ لَا يُؤْمِنُ، وَاللَّهِ لَا يُؤْمِنُ، قِيلَ: مَنْ يَا رَسُولَ اللَّهِ؟ قَالَ: الَّذِي لَا يَأْمَنُ جَارُهُ بَوَائِقَهُ', bn:'আল্লাহর শপথ, সে মুমিন নয় (তিনবার)! জিজ্ঞেস করা হলো, কে সে? তিনি বললেন, যার অনিষ্ট থেকে তার প্রতিবেশী নিরাপদ নয়।', s:'সহিহ বুখারি: ৬০১৬' },
- { c:'প্রতিবেশী ও আত্মীয়তা', t:'আত্মীয়তা ছিন্নকারী জান্নাতে যাবে না', ar:'لَا يَدْخُلُ الْجَنَّةَ قَاطِعٌ', bn:'আত্মীয়তার সম্পর্ক ছিন্নকারী জান্নাতে প্রবেশ করবে না।', s:'সহিহ বুখারি: ৫৯৮৪' },
- { c:'প্রতিবেশী ও আত্মীয়তা', t:'আত্মীয়তা (রহম) আরশের সঙ্গে ঝুলন্ত', ar:'الرَّحِمُ مُعَلَّقَةٌ بِالْعَرْشِ تَقُولُ: مَنْ وَصَلَنِي وَصَلَهُ اللَّهُ، وَمَنْ قَطَعَنِي قَطَعَهُ اللَّهُ', bn:'আত্মীয়তার বন্ধন (রহম) আরশের সঙ্গে ঝুলে আছে; সে বলে: যে আমাকে যুক্ত রাখবে, আল্লাহ তাকে (রহমতের সঙ্গে) যুক্ত রাখবেন; আর যে আমাকে ছিন্ন করবে, আল্লাহ তাকে বিচ্ছিন্ন করবেন।', s:'সহিহ বুখারি: ৫৯৮৯' },
- { c:'প্রতিবেশী ও আত্মীয়তা', t:'আত্মীয়কে দান দ্বিগুণ সওয়াব', ar:'الصَّدَقَةُ عَلَى الْمِسْكِينِ صَدَقَةٌ، وَهِيَ عَلَىٰ ذِي الرَّحِمِ ثِنْتَانِ: صَدَقَةٌ وَصِلَةٌ', bn:'মিসকিনকে দান করা শুধু সদকা; কিন্তু আত্মীয়কে দান করা দুটি জিনিস — সদকাও এবং আত্মীয়তার হক আদায়ও।', s:'সুনানে তিরমিযি: ৬৫৮' },
- { c:'প্রতিবেশী ও আত্মীয়তা', t:'সেরা সঙ্গী ও সেরা প্রতিবেশী', ar:'خَيْرُ الْأَصْحَابِ عِنْدَ اللَّهِ خَيْرُهُمْ لِصَاحِبِهِ، وَخَيْرُ الْجِيرَانِ عِنْدَ اللَّهِ خَيْرُهُمْ لِجَارِهِ', bn:'আল্লাহর কাছে সেরা সঙ্গী সেই, যে তার সঙ্গীর জন্য সবচেয়ে কল্যাণকর; আর আল্লাহর কাছে সেরা প্রতিবেশী সেই, যে তার প্রতিবেশীর জন্য সবচেয়ে কল্যাণকর।', s:'সুনানে তিরমিযি: ১৯৪৪' },
- { c:'নামাজ', t:'দুই ঠান্ডা নামাজের ফজিলত', ar:'مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ', bn:'যে ব্যক্তি দুই ঠান্ডা সময়ের নামাজ (ফজর ও আসর) আদায় করবে, সে জান্নাতে প্রবেশ করবে।', s:'সহিহ বুখারি: ৫৭৪' },
- { c:'ঈমান ও নিয়ত', t:'ঈমানের সত্তরটির বেশি শাখা', ar:'الْإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً، فَأَفْضَلُهَا قَوْلُ لَا إِلَهَ إِلَّا اللَّهُ، وَأَدْنَاهَا إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ، وَالْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ', bn:'রাসূলুল্লাহ ﷺ বলেছেন, ঈমানের সত্তরটিরও বেশি শাখা রয়েছে। সর্বোত্তম শাখা হলো \'লা ইলাহা ইল্লাল্লাহ\' বলা, আর সর্বনিম্ন শাখা 
+ { c:'হালাল রিজিক', t:'হারাম খাদ্য ও দোয়া', ar:'الرَّجُلَ يُطِيلُ السَّفَرَ أَشْعَثَ أَغْبَرَ يَمُدُّ يَدَيْهِ إِلَى السَّمَاءِ: يَا رَبِّ يَا رَبِّ، وَمَطْعَمُهُ حَرَامٌ وَمَشْرَبُهُ حَرَامٌ وَمَلْبَسُهُ حَرَامٌ وَغُذِيَ بِالْحَرَامِ، فَأَنَّىٰ يُسْتَجَابُ لِذَٰلِكَ', bn:'এক ব্যক্তি দীর্ঘ সফরে এলোমেলো চুল ও ধুলোমলিন অবস্থায় আকাশের দিকে হাত তুল

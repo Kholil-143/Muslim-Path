@@ -1,4 +1,141 @@
-মহান আল্লাহর পবিত্রতা ঘোষণা করছি', target:100 },
+N the ring at the exact Qibla
+     direction (upright, with its own কিবলা label) — it no longer sits
+     at the top of the dial where it looked like "Makkah is north". */
+  var qm = $('qiblaMark');
+  if (qm){
+    var rad = rot * Math.PI / 180, rr = 44;
+    qm.style.left = (50 + rr * Math.sin(rad)) + '%';
+    qm.style.top = (50 - rr * Math.cos(rad)) + '%';
+  }
+  $('qiblaAngle').textContent = bn(Math.round(b)) + '°';
+  var qh = $('qrHeading'); if (qh) qh.textContent = (deviceHeading === null) ? '—°' : bn(Math.round(deviceHeading)) + '°';
+  var qa2 = $('qrAngle'); if (qa2) qa2.textContent = bn(Math.round(b)) + '°';
+  /* ALIGNED state: heading within 3° of the Qibla bearing. */
+  var aligned = false;
+  if (deviceHeading !== null){
+    var dfl = ((b - deviceHeading + 540) % 360) - 180;
+    aligned = Math.abs(dfl) <= 3;
+  }
+  var cw = document.querySelector('#view-qibla .compass');
+  if (cw) cw.classList.toggle('aligned', aligned);
+  var qat = $('qiblaAligned'); if (qat) qat.classList.toggle('hidden', !aligned);
+  if (aligned && !qiblaWasAligned && navigator.vibrate) navigator.vibrate(40);
+  qiblaWasAligned = aligned;
+}
+/* v4.4 PRO: build the degree ring — ticks every 15° (longest at the
+   cardinals, medium at 45° steps) and degree numbers every 30°. */
+(function buildDialTicks(){
+  var svg = $('dialTicks'); if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg', out = '';
+  function pt(r, a){ var rad = a * Math.PI / 180; return (50 + r * Math.sin(rad)).toFixed(2) + ' ' + (50 - r * Math.cos(rad)).toFixed(2); }
+  for (var a = 0; a < 360; a += 15){
+    var card = (a % 90 === 0), mid = (a % 45 === 0);
+    var r1 = card ? 42.6 : (mid ? 44.2 : 45.4), r2 = 48.8;
+    var p1 = pt(r1, a).split(' '), p2 = pt(r2, a).split(' ');
+    out += '<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="' + (card ? 'var(--gold)' : 'var(--ink-2)') + '" stroke-width="' + (card ? 1.15 : 0.65) + '" opacity="' + (card ? 1 : 0.6) + '"/>';
+  }
+  for (var n = 30; n < 360; n += 30){
+    if (n % 90 === 0) continue;
+    var pp = pt(38.6, n).split(' ');
+    out += '<text x="' + pp[0] + '" y="' + pp[1] + '" font-size="4.4" fill="var(--ink-2)" text-anchor="middle" dominant-baseline="central" transform="rotate(' + n + ' ' + pp[0] + ' ' + pp[1] + ')">' + bn(n) + '</text>';
+  }
+  svg.innerHTML = out;
+})();
+function updateQiblaInfo(){
+  var c = curLoc();
+  $('qiblaCity').textContent = c.name;
+  var distStr = bn(haversineKm(c.lat, c.lng, KAABA.lat, KAABA.lng).toLocaleString('en-IN')) + ' কিমি (প্রায়)';
+  $('qiblaDist').textContent = distStr;
+  var qd = $('qrDist'); if (qd) qd.textContent = distStr;
+  renderQibla();
+}
+/* v4.4 compass fix. Root cause of "কম্পাস ঠিকমতো কাজ করে না": the old
+   handler listened to deviceorientationabsolute AND deviceorientation
+   at the same time and used alpha from both. On Android both fire, but
+   deviceorientation's alpha is only compass-true when e.absolute is
+   true — otherwise it is relative to wherever the phone pointed when
+   listening started. The needle kept snapping between the two heading
+   references and looked broken; with no smoothing it also jittered,
+   and nothing started until the button was tapped. Now: absolute
+   events win (relative ones are dropped once absolute arrives),
+   webkitCompassHeading is preferred where present (iOS), headings are
+   low-pass smoothed across the 0/360 wrap, listening starts when the
+   Qibla page opens and stops when leaving it, and a 4-second watchdog
+   tells the user to use the numeric angle if the sensor stays silent. */
+function onOrient(e){
+  var h = null;
+  if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;
+  else if (e.alpha !== null && e.alpha !== undefined){
+    if (e.type === 'deviceorientation' && e.absolute !== true && compassAbsActive) return;
+    h = 360 - e.alpha;
+  }
+  if (h === null || isNaN(h)) return;
+  if (e.type === 'deviceorientationabsolute') compassAbsActive = true;
+  compassLastEventAt = Date.now();
+  h = ((h % 360) + 360) % 360;
+  if (smoothHeading === null) smoothHeading = h;
+  else {
+    var diff = ((h - smoothHeading + 540) % 360) - 180;
+    smoothHeading = ((smoothHeading + diff * 0.25) % 360 + 360) % 360;
+  }
+  deviceHeading = smoothHeading;
+  renderQibla();
+}
+function startCompass(){
+  if (compassOn) return;
+  window.addEventListener('deviceorientationabsolute', onOrient);
+  window.addEventListener('deviceorientation', onOrient);
+  compassOn = true; compassAbsActive = false; compassLastEventAt = 0;
+  $('compassBtn').textContent = 'কম্পাস বন্ধ করুন';
+  $('compassMsg').textContent = 'কম্পাস চালু হয়েছে — ফোন ঘোরালে তীর কিবলার দিকেই থাকবে। সোনালি তীর যেদিকে, সেদিকেই কিবলা।';
+  if (compassWatchdog) clearTimeout(compassWatchdog);
+  compassWatchdog = setTimeout(function(){
+    if (compassOn && !compassLastEventAt){
+      $('compassMsg').textContent = 'কম্পাস সেন্সর সাড়া দিচ্ছে না — নিচের কোণ (ডিগ্রি) দেখে দিক মিলিয়ে নিন।';
+    }
+  }, 4000);
+}
+function stopCompass(){
+  if (!compassOn) return;
+  window.removeEventListener('deviceorientationabsolute', onOrient);
+  window.removeEventListener('deviceorientation', onOrient);
+  compassOn = false; deviceHeading = null; smoothHeading = null;
+  if (compassWatchdog){ clearTimeout(compassWatchdog); compassWatchdog = null; }
+  var btn = $('compassBtn'); if (btn) btn.textContent = 'কম্পাস চালু করুন';
+  var msg = $('compassMsg'); if (msg) msg.textContent = 'কম্পাস বন্ধ আছে — নিচের কোণ দেখে দিক মিলিয়ে নিন।';
+  renderQibla();
+}
+/* Auto-start on opening the Qibla page (called from applyView). iOS
+   requires a user tap for the permission prompt, so there the button
+   remains the starter. */
+function compassAutoStart(){
+  if (typeof DeviceOrientationEvent === 'undefined') return;
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') return;
+  startCompass();
+}
+$('compassBtn').addEventListener('click', function(){
+  if (compassOn){ stopCompass(); return; }
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+    DeviceOrientationEvent.requestPermission().then(function(res){
+      if (res === 'granted') startCompass(); else toast('কম্পাসের অনুমতি দেওয়া হয়নি');
+    }).catch(function(){ toast('এই ডিভাইসে কম্পাস পাওয়া যায়নি'); });
+  } else if (typeof DeviceOrientationEvent !== 'undefined'){ startCompass(); }
+  else { toast('এই ডিভাইসে কম্পাস সেন্সর নেই'); }
+});
+updateQiblaInfo();
+
+/* ================= Tasbih ================= */
+var DHIKRS = [
+  { ar:'سُبْحَانَ اللَّهِ', bn:'সুবহানাল্লাহ — আল্লাহ পবিত্র', mean:'আল্লাহ পবিত্র ও সকল দোষ-ত্রুটি থেকে মুক্ত', target:33 },
+  { ar:'الْحَمْدُ لِلَّهِ', bn:'আলহামদুলিল্লাহ — সব প্রশংসা আল্লাহর', mean:'সকল প্রশংসা ও কৃতজ্ঞতা একমাত্র আল্লাহরই জন্য', target:33 },
+  { ar:'اللَّهُ أَكْبَرُ', bn:'আল্লাহু আকবার — আল্লাহ সবচেয়ে বড়', mean:'আল্লাহ সবচেয়ে বড় ও সবার ঊর্ধ্বে মহান', target:34 },
+  { ar:'لَا إِلَٰهَ إِلَّا اللَّهُ', bn:'লা ইলাহা ইল্লাল্লাহ — আল্লাহ ছাড়া কোনো ইলাহ নেই', mean:'আল্লাহ ছাড়া সত্য কোনো উপাস্য নেই', target:100 },
+  { ar:'أَسْتَغْفِرُ اللَّهَ', bn:'আস্তাগফিরুল্লাহ — আমি আল্লাহর কাছে ক্ষমা চাই', mean:'আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করি', target:100 },
+  { ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', bn:'সুবহানাল্লাহি ওয়া বিহামদিহি', mean:'আল্লাহর প্রশংসাসহ তাঁর পবিত্রতা ঘোষণা করছি', target:100 },
+  { ar:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', bn:'লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ', mean:'আল্লাহর সাহায্য ছাড়া মন্দ থেকে বাঁচার ও ভালো কাজ করার কোনো শক্তি কারো নেই', target:100 },
+  { ar:'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', bn:'দরুদ শরিফ — আল্লাহুম্মা সাল্লি আলা মুহাম্মদ', mean:'হে আল্লাহ, মুহাম্মাদ (সা.)-এর ওপর রহমত ও শান্তি বর্ষণ করুন', target:100 },
+  { ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', bn:'হাসবুনাল্লাহু ওয়া নি’মাল ওয়াকিল', mean:'আল্লাহই আমাদের জন্য যথেষ্ট, আর তিনি কতই না উত্তম কর্মবিধায়ক', target:100 },
+  { ar:'سُبْحَانَ اللَّهِ الْعَظِيمِ', bn:'সুবহানাল্লাহিল আজিম', mean:'মহান আল্লাহর পবিত্রতা ঘোষণা করছি', target:100 },
   { ar:'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ', bn:'সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম', mean:'তাঁর (মুহাম্মাদ সা.) ওপর আল্লাহর রহমত ও শান্তি বর্ষিত হোক', target:100 },
   { ar:'لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', bn:'লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নি কুনতু মিনাজ জালিমিন', mean:'আপনি ছাড়া কোনো ইলাহ নেই; আপনি পবিত্র, নিশ্চয়ই আমি জালিমদের অন্তর্ভুক্ত হয়েছি', target:100 },
   { ar:'أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', bn:'আস্তাগফিরুল্লাহাল্লাজি লা ইলাহা ইল্লা হুয়াল হাইয়্যুল কাইয়্যুমু ওয়া আতুবু ইলাইহি', mean:'আমি সেই আল্লাহর কাছে ক্ষমা চাই, যিনি ছাড়া কোনো ইলাহ নেই — চিরঞ্জীব ও চিরস্থায়ী — এবং তাঁরই কাছে তাওবা করি', target:100 },
@@ -166,22 +303,4 @@ var QUIZ = [
  { q:'হানাফি মাজহাব অনুযায়ী ওযুর ফরজ কয়টি?', o:['৩টি','৪টি','৫টি','৬টি'], a:1, e:'মুখ ধোয়া, কনুইসহ দুই হাত ধোয়া, মাথার চার ভাগের এক ভাগ মাসেহ করা ও টাখনুসহ দুই পা ধোয়া — ওযুর ৪ ফরজ।', s:'সূরা আল-মায়িদা: ৬; হানাফি ফিকহ' },
  { q:'ফরজ গোসলের ফরজ কয়টি?', o:['২টি','৩টি','৪টি','৫টি'], a:1, e:'ভালোভাবে কুলি করা, নাকের নরম অংশ পর্যন্ত পানি পৌঁছানো এবং সারা শরীরে পানি পৌঁছানো — গোসলের ৩ ফরজ।', s:'হানাফি ফিকহের কিতাবসমূহ' },
  { q:'ভুলবশত (মনে না থাকায়) খেয়ে ফেললে রোজার হুকুম কী?', o:['রোজা ভেঙে যাবে','রোজা ভাঙবে না — আল্লাহই তাকে খাইয়েছেন','কাযা করতে হবে','কাফফারা দিতে হবে'], a:1, e:'রাসূলুল্লাহ ﷺ বলেছেন, যে রোজাদার ভুলে খেয়ে বা পান করে ফেলে, সে যেন রোজা পূর্ণ করে; আল্লাহই তাকে খাইয়েছেন ও পান করিয়েছেন।', s:'সহিহ বুখারি: ১৯৩৩' },
- { q:'যাকাতের খাত (ব্যয়ের ক্ষেত্র) কুরআনে কয়টি উল্লেখ করা হয়েছে?', o:['৫টি','৬টি','৭টি','৮টি'], a:3, e:'ফকির, মিসকিন, যাকাত আদায়কর্মী, নওমুসলিমদের মন জয়, দাসমুক্তি, ঋণগ্রস্ত, আল্লাহর পথ ও মুসাফির — মোট ৮টি খাত।', s:'সূরা আত-তাওবা: ৬০' },
- { q:'হানাফি মাজহাব অনুযায়ী হজের ফরজ কয়টি?', o:['২টি','৩টি','৪টি','৫টি'], a:1, e:'ইহরাম বাঁধা, ৯ জিলহজ আরাফাতের ময়দানে অবস্থান এবং তাওয়াফে জিয়ারত — হজের ৩টি ফরজ।', s:'হানাফি ফিকহের কিতাবসমূহ' },
- { q:'আরাফাতের দিন কোন তারিখে হয়?', o:['৮ জিলহজ','৯ জিলহজ','১০ জিলহজ','১১ জিলহজ'], a:1, e:'৯ জিলহজ হাজিগণ আরাফাতের ময়দানে অবস্থান করেন; রাসূলুল্লাহ ﷺ বলেছেন: "হজ হলো আরাফাত।"', s:'সুনানে তিরমিযি: ৮৮৯; সহিহ মুসলিম: ১৩৪৮ (প্রসঙ্গ)' },
- { q:'নামাজে কোনো ওয়াজিব ছুটে গেলে তার প্রতিকার কী?', o:['নামাজ আবার পড়া','সিজদায়ে সাহু','সদকা করা','কিছুই করতে হয় না'], a:1, e:'ভুলক্রমে ওয়াজিব ছুটে গেলে বা ভুল হলে নামাজের শেষে সিজদায়ে সাহু দিলে নামাজ শুদ্ধ হয়ে যায়।', s:'সহিহ মুসলিম: ৫৭২ (প্রসঙ্গ); হানাফি ফিকহ' },
- { q:'বিতর নামাজ কত রাকাত?', o:['১ রাকাত','৩ রাকাত','৫ রাকাত','৭ রাকাত'], a:1, e:'হানাফি মাজহাব অনুযায়ী বিতর ৩ রাকাত ও ওয়াজিব; প্রতিদিন এশার পর পড়তে হয়।', s:'সুনানে আবু দাউদ: ১৪২২ (প্রসঙ্গ); হানাফি ফিকহ' },
- { q:'জানাজার নামাজে কয়টি তাকবির বলা হয়?', o:['৩টি','৪টি','৫টি','৬টি'], a:1, e:'জানাজার নামাজে রুকু-সিজদা নেই; দাঁড়িয়ে ৪টি তাকবির বলা হয়। নাজাশির জানাজায় রাসূলুল্লাহ ﷺ ৪ তাকবির বলেছিলেন।', s:'সহিহ বুখারি: ১২৪৫' },
- { q:'কোন নামাজে রুকু ও সিজদা নেই?', o:['বিতর','জানাজার নামাজ','ইস্তিসকার নামাজ','খাওফের নামাজ'], a:1, e:'জানাজার নামাজ পুরোটাই দাঁড়িয়ে আদায় করা হয় — এতে রুকু ও সিজদা নেই, আছে ৪ তাকবির ও দোয়া।', s:'ফিকহের কিতাবসমূহ' },
- { q:'তারাবিহর নামাজ কত রাকাত পড়া প্রসিদ্ধ সুন্নাত পদ্ধতি?', o:['৮ রাকাত','১২ রাকাত','২০ রাকাত','৩৬ রাকাত'], a:2, e:'হযরত উমর (রা.)-এর খিলাফতকাল থেকে সাহাবায়ে কেরামের সর্বসম্মত আমলে ২০ রাকাত তারাবিহ প্রচলিত ও প্রতিষ্ঠিত।', s:'সাহাবায়ে কেরামের আমল; ফিকহের কিতাবসমূহ' },
- { q:'ঈদুল ফিতরের দিন নামাজে যাওয়ার আগে কী করা সুন্নাত?', o:['খেজুর বা মিষ্টি কিছু খাওয়া','রোজা রাখা','শুধু গোসল করা','নতুন পোশাক পরা'], a:0, e:'রাসূলুল্লাহ ﷺ ঈদুল ফিতরের দিন কয়েকটি খেজুর না খেয়ে নামাজের জন্য বের হতেন না।', s:'সহিহ বুখারি: ৯৫৩' },
- { q:'তায়াম্মুম কোন অবস্থায় করা যায়?', o:['আলস্যে','পানি না পাওয়া গেলে বা পানি ব্যবহারে অক্ষম হলে','শুধু সফরে','শুধু শীতকালে'], a:1, e:'পানি পাওয়া না গেলে বা অসুস্থতার কারণে পানি ব্যবহার ক্ষতিকর হলে পবিত্র মাটি দিয়ে তায়াম্মুম করা যায়।', s:'সূরা আল-মায়িদা: ৬' },
- { q:'হানাফি মাজহাব অনুযায়ী কুরবানির দিন মোট কয়টি?', o:['২ দিন','৩ দিন','৪ দিন','৫ দিন'], a:1, e:'১০, ১১ ও ১২ জিলহজ — এই ৩ দিন কুরবানি করা যায়; প্রথম দিনই সর্বোত্তম।', s:'হানাফি ফিকহের কিতাবসমূহ' },
- { q:'ইসলামের ইতিহাসে নির্মিত প্রথম মসজিদ কোনটি?', o:['মসজিদে নববী','মসজিদে কুবা','মসজিদুল হারাম','মসজিদে আকসা'], a:1, e:'হিজরতের পথে মদিনার উপকণ্ঠে কুবায় রাসূলুল্লাহ ﷺ প্রথম মসজিদের ভিত্তি স্থাপন করেন।', s:'সূরা আত-তাওবা: ১০৮' },
- { q:'মসজিদুল আকসা কোন শহরে অবস্থিত?', o:['দামেস্ক','জেরুজালেম (বাইতুল মুকাদ্দাস)','হেবরন','আম্মান'], a:1, e:'মসজিদুল আকসা বাইতুল মুকাদ্দাসে (জেরুজালেম) অবস্থিত; এখান থেকেই রাসূলুল্লাহ ﷺ মিরাজে গমন করেন।', s:'সূরা আল-ইসরা: ১' },
- { q:'মুসলিমদের প্রথম কিবলা কোনটি ছিল?', o:['কাবা শরিফ','মসজিদুল আকসা','মসজিদে নববী','মসজিদে কুবা'], a:1, e:'হিজরতের পর প্রায় ১৬-১৭ মাস মুসলিমরা বাইতুল মুকাদ্দাসের দিকে মুখ করে নামাজ পড়েন; পরে কিবলা কাবার দিকে পরিবর্তিত হয়।', s:'সূরা আল-বাকারা: ১৪৪' },
- { q:'খাইবার বিজয় কোন হিজরি সালে হয়?', o:['৬ হিজরি','৭ হিজরি','৮ হিজরি','৯ হিজরি'], a:1, e:'হুদায়বিয়ার সন্ধির পর ৭ হিজরির মুহাররম মাসে খাইবারের দুর্গসমূহ বিজিত হয়।', s:'সহিহ বুখারি: ৪১৯৬ (প্রসঙ্গ)' },
- { q:'আন্দালুস (স্পেন) বিজয়ের বিখ্যাত সেনাপতি কে?', o:['সালাহুদ্দিন আইয়ুবি','তারিক ইবনে জিয়াদ','মুহাম্মদ ইবনে কাসিম','কুতাইবা ইবনে মুসলিম'], a:1, e:'৯২ হিজরিতে (৭১১ খ্রি.) তারিক ইবনে জিয়াদ জিব্রাল্টার (জাবালুত তারিক) অতিক্রম করে স্পেন বিজয়ের সূচনা করেন।', s:'ইসলামের ইতিহাস' },
- { q:'সিন্ধু বিজয়ী মুসলিম সেনাপতি কে?', o:['মুহাম্মদ ইবনে কাসিম','মাহমুদ গজনবি','তারিক ইবনে জিয়াদ','মুসা ইবনে নুসাইর'], a:0, e:'মাত্র ১৭ বছর বয়সে মুহাম্মদ ইবনে কাসিম ৯২ হিজরিতে সিন্ধু বিজয় করেন।', s:'ইসলামের ইতিহাস' },
- { q:'ক্রুসেড যুদ্ধে জেরুজালেম পুনরুদ্ধার করেন কোন মুসলিম বীর?', o:['নুরুদ্দিন জঙ্গি','সালাহুদ্দিন আইয়ুবি','বাইবার্স','উমর ইবনে আবদুল আজিজ'], a:1, e:'৫৮৩ হিজরিতে (১১৮৭ খ্রি.) হিত্তিনের যুদ্ধে জয়লাভের পর সালাহুদ্দিন আইয়ুবি জেরুজালেম পুনরুদ্ধার করেন।', s:'ইসলামের ইতিহাস' },
- { q:'হাদিস অনুযায়ী ঈমানের শাখা কতটির বেশি?', o:['৪০টির বেশি','৫০টির বেশি','৬০টির বেশি','৯০টির বেশি'], a:2, e:'রাসূল
+ { q:'যাকাতের খাত (ব্যয়ের ক্ষেত্র) কুরআনে কয়টি উল্লেখ করা হয়েছে?', o:['৫টি','৬টি','৭টি','৮টি'], a:3, e:'ফকির, মিসকিন, যাকাত আ
