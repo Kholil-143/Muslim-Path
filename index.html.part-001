@@ -80,7 +80,7 @@ blue"]) .krow .kdl{ border-color:#000000; }
 /* ---- Part B: light theme design system ---- */
 :root[data-theme="light"], :root:not([data-theme="dark"]):not([data-theme="blue"]){
   --bg:#f6faf7; --surface:#ffffff; --surface-2:#eef6f0;
-  --ink:#12291f; --ink-2:#47604f; --line:#d9e7db; --linkc:#065f46;
+  --ink:#000000; --ink-2:#26332b; --line:#d9e7db; --linkc:#065f46;
   --gold:#059669; --gold-2:#0ba36a; --gold-soft:#e7f6ee;
   --green-950:#052e22; --green-900:#064e3b; --green-800:#065f46;
   --green-700:#047857; --green-600:#059669; --green-500:#10b981;
@@ -254,6 +254,8 @@ blue"]) .krow .kdl{ border-color:#000000; }
 :root[data-theme="light"] details.acc summary::after, :root:not([data-theme="dark"]):not([data-theme="blue"]) details.acc summary::after{ color:#059669; }
 :root[data-theme="light"] .dayrow .away, :root:not([data-theme="dark"]):not([data-theme="blue"]) .dayrow .away{ color:#047857; }
 :root[data-theme="light"] .qurbani-body h4, :root:not([data-theme="dark"]):not([data-theme="blue"]) .qurbani-body h4{ color:#065f46; }
+:root[data-theme="light"] body, :root:not([data-theme="dark"]):not([data-theme="blue"]) body{ font-weight:500; }
+:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="blue"]) h2.sec{ font-weight:800; }
 :root[data-theme="light"] input:focus-visible, :root:not([data-theme="dark"]):not([data-theme="blue"]) input:focus-visible,
 :root[data-theme="light"] select:focus-visible, :root:not([data-theme="dark"]):not([data-theme="blue"]) select:focus-visible,
 :root[data-theme="light"] button:focus-visible, :root:not([data-theme="dark"]):not([data-theme="blue"]) button:focus-visible{ outline-color:#059669; }
@@ -632,7 +634,6 @@ blue"]) .krow .kdl{ border-color:#000000; }
       <button class="tile" data-sub="masala"><span class="ic" data-ic="quiz"></span>দ্বীনি জিজ্ঞাসা<small>দৈনন্দিন জীবনের সাধারণ মাসআলা</small></button>
       <button class="tile" data-sub="roza"><span class="ic" data-ic="dua"></span>নফল রোজা<small>সোম-বৃহস্পতি, বীজ, আরাফা ও আশুরা</small></button>
       <button class="tile" data-sub="days"><span class="ic" data-ic="kalima"></span>ক্যালেন্ডার ও গুরুত্বপূর্ণ দিবস<small>হিজরি ক্যালেন্ডার ও দিবসের তালিকা</small></button>
-      <button class="tile" data-sub="settings"><span class="ic" data-ic="settings"></span>সেটিংস<small>থিম, লোকেশন, অ্যালার্ম ও অ্যাপের তথ্য</small></button>
     </div>
   </section>
 

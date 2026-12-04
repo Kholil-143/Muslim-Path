@@ -139,8 +139,7 @@
       </div>
       <div class="card" style="margin-top:12px">
         <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v4.2<br>ডেভেলপার: <span class="owner-name" style="font-size:19px">হাফেজ খলিলুর রহমান</span><br>সাপোর্ট: mdkholil500a@gmail.com<br>ফোন: +880 1910-664497</p>
-        <p class="owner-btns" style="justify-content:flex-start; margin:10px 0 0"><a class="btn gold" href="tel:+8801910664497" style="text-decoration:none;background:linear-gradient(180deg,#e3c878,#c9a24b);border-color:#c9a24b;color:#231a04;box-shadow:0 4px 12px rgba(140,105,25,.3)">📞 কল করুন</a><a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a><a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a><a class="btn" href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener" style="text-decoration:none">ফেসবুক</a></p>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: v4.2</p>
       </div>
     </section>
 
@@ -148,6 +147,51 @@
     <h2 class="sec">আমার প্রোফাইল</h2>
     <div id="lastReadBox"></div>
     <div id="profileBody"></div>
+    <!-- v4.2 (Khalilur, 2026-12-04): the Profile tab is now a LIST —
+         সেটিংস / যোগাযোগ করুন / অ্যাপ শেয়ার করুন / আমাদের সম্পর্কে.
+         Settings lives ONLY here (no Home tile, no More-grid tile),
+         and the old "অ্যাপের মালিক" owner block is removed entirely. -->
+    <div class="slist" id="profileMenu" style="margin-top:12px">
+      <button class="sitem" data-sub="settings"><span class="tt"><b>সেটিংস</b><span>থিম, লোকেশন, অ্যালার্ম ও অ্যাপের সব সেটিং</span></span><span class="arn">›</span></button>
+      <button class="sitem" data-goto="contact"><span class="tt"><b>যোগাযোগ করুন</b><span>ইমেইল, ফোন, WhatsApp, টেলিগ্রাম ও ফেসবুক</span></span><span class="arn">›</span></button>
+      <button class="sitem" id="shareAppBtn" type="button"><span class="tt"><b>অ্যাপ শেয়ার করুন</b><span>বন্ধুদের কাছে Muslim Path পৌঁছে দিন</span></span><span class="arn">›</span></button>
+      <button class="sitem" data-goto="about"><span class="tt"><b>আমাদের সম্পর্কে</b><span>হাফেজ খলিলুর রহমান ও Muslim Path</span></span><span class="arn">›</span></button>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT (v4.2, from Profile) ================= -->
+  <section class="view" id="view-contact">
+    <h2 class="sec">যোগাযোগ করুন</h2>
+    <p class="sub">অ্যাপ সম্পর্কে মতামত, ভুল ধরিয়ে দেওয়া বা যেকোনো পরামর্শের জন্য যোগাযোগ করুন।</p>
+    <div class="card">
+      <p style="margin:0 0 4px"><b>ইমেইল</b></p>
+      <p style="margin:0 0 14px"><a href="mailto:mdkholil500a@gmail.com">mdkholil500a@gmail.com</a></p>
+      <p style="margin:0 0 4px"><b>ফোন / WhatsApp</b></p>
+      <p style="margin:0 0 14px"><a href="tel:+8801910664497">+880 1910-664497</a></p>
+      <p style="margin:0 0 4px"><b>টেলিগ্রাম</b></p>
+      <p style="margin:0 0 14px"><a href="https://t.me/Kholil1430" target="_blank" rel="noopener">@Kholil1430</a></p>
+      <p style="margin:0 0 4px"><b>ফেসবুক</b></p>
+      <p style="margin:0 0 14px"><a href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener">Hafez Khalilur Rahman</a></p>
+      <p style="margin:0 0 4px"><b>ওয়েবসাইট</b></p>
+      <p style="margin:0"><a href="https://khalilur.vercel.app/" target="_blank" rel="noopener">khalilur.vercel.app</a></p>
+      <p style="margin:16px 0 0; display:flex; gap:8px; flex-wrap:wrap">
+        <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none">📞 কল করুন</a>
+        <a class="btn" href="https://wa.me/8801910664497" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
+        <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a>
+        <a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT (v4.2, from Profile) ================= -->
+  <section class="view" id="view-about">
+    <h2 class="sec">আমাদের সম্পর্কে</h2>
+    <div class="card">
+      <h3 style="margin-top:0">হাফেজ খলিলুর রহমান</h3>
+      <p>হাফেজ খলিলুর রহমান একজন কুরআনের হাফেজ ও মাদরাসা শিক্ষার্থী (জন্ম: ২০০২)। তাঁর বাড়ি নড়াইল জেলার লোহাগাড়া উপজেলার লাহুড়িয়া গ্রামে; বর্তমানে তিনি ফরিদপুরের ভাঙা উপজেলার একটি দাওরায়ে হাদিস মাদরাসায় অধ্যয়নরত।</p>
+      <p>দ্বীনি শিক্ষার পাশাপাশি প্রযুক্তির প্রতি তাঁর গভীর আগ্রহ রয়েছে। সাধারণ মুসলিমদের দৈনন্দিন ইবাদত সহজ করার উদ্দেশ্যেই তিনি তৈরি করেছেন Muslim Path — নামাজের সময় ও আজান, পূর্ণাঙ্গ কুরআন (বাংলাদেশি হাফেজি ছাপা) ও তিলাওয়াত, হাদিস, দোয়া, কিতাব, তাসবিহসহ প্রয়োজনীয় প্রায় সব ফিচার এক অ্যাপে।</p>
+      <p style="margin-bottom:0">অ্যাপটি সম্পূর্ণ ফ্রি ও সবার জন্য উন্মুক্ত। কোনো ভুল চোখে পড়লে বা পরামর্শ থাকলে প্রোফাইলের "যোগাযোগ করুন" অংশ থেকে জানালে কৃতজ্ঞ থাকব। আল্লাহ তাআলা এই ক্ষুদ্র প্রচেষ্টা কবুল করুন — আমিন।</p>
+    </div>
   </section>
 
   <!-- ================= RAMADAN ================= -->
@@ -462,53 +506,4 @@
           <div style="font-size:28px; font-weight:700" id="rozaIftar">—</div>
         </div>
       </div>
-      <p class="sub" style="margin:12px 0 0" id="rozaNote"></p>
-      <p style="margin:12px 0 0"><button class="btn gold" id="ramadanTableBtn">রমজানের ৩০ দিনের সময়সূচি দেখুন</button></p>
-      <div id="ramadanTable" style="text-align:left; margin-top:14px"></div>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
-    <div id="rozaDuas"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">নফল রোজা</h3>
-    <div id="rozaViewList"></div>
-  </section>
-
-  <!-- ================= SUNNAH ================= -->
-  <section class="view" id="view-sunnah">
-    <h2 class="sec">সুন্নাহ — দৈনন্দিন সুন্নাহ আমল</h2>
-    <p class="sub">রাসূলুল্লাহ ﷺ-এর দৈনন্দিন জীবনের সুন্নাহগুলো — ছোট ছোট আমল, অথচ সওয়াব অসীম।</p>
-    <div id="sunnahList"></div>
-  </section>
-
-  <!-- ================= MY MOSQUE ================= -->
-  <section class="view" id="view-mymosque">
-    <h2 class="sec">আমার মসজিদ</h2>
-    <p class="sub">নিজের মহল্লার মসজিদের নাম ও জামাতের সময় লিখে রাখুন — জামাত ধরতে সুবিধা হবে। এখানে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের ৫ মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা দিয়ে জানিয়ে দেওয়া হবে। (তথ্য স্থায়ীভাবে সংরক্ষিত থাকবে।)</p>
-    <div class="card">
-      <div class="tk-row" style="border-top:0; padding-top:0">
-        <span class="nm">জামাতের রিমাইন্ডার<span class="sub" style="display:block; font-weight:400; margin-top:3px">অন থাকলে নিচে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের ৫ মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে। ডিফল্টভাবে এটি বন্ধ থাকে।</span></span>
-        <button class="tk" id="mmReminderBtn" aria-pressed="false">রিমাইন্ডার অফ</button>
-      </div>
-      <div class="zform" style="margin-top:12px">
-        <label>মসজিদের নাম<input type="text" id="mmName" placeholder="যেমন: বায়তুল আমান জামে মসজিদ" /></label>
-        <label>এলাকা / ঠিকানা<input type="text" id="mmArea" placeholder="যেমন: মিরপুর ১০, ঢাকা" /></label>
-        <label>ফজর জামাত<input type="time" id="mmFajr" /></label>
-        <label>যোহর জামাত<input type="time" id="mmDhuhr" /></label>
-        <label>আসর জামাত<input type="time" id="mmAsr" /></label>
-        <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
-        <label>এশা জামাত<input type="time" id="mmIsha" /></label>
-        <label>জুমা জামাত<input type="time" id="mmJumuah" /></label>
-      </div>
-      <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
-    </div>
-    <div id="mmDisplay" style="margin-top:12px"></div>
-  </section>
-
-  <!-- ================= FIND MOSQUE ================= -->
-  <section class="view" id="view-findmosque">
-    <h2 class="sec">মসজিদ খুঁজি</h2>
-    <p class="sub">আপনার অবস্থানের কাছাকাছি মসজিদ মানচিত্রে দেখুন — নামাজের সময় বাইরে থাকলেও জামাত খুঁজে পাবেন।</p>
-    <div class="card" style="text-align:center; padding:22px 18px">
-      <p style="margin-top:0">নিচের বোতামে চাপ দিলে মানচিত্রে আপনার এলাকার মসজিদগুলো দেখা যাবে।</p>
-      <p style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:0">
-        <button class="btn gold" id="fmGpsBtn">GPS দিয়ে কাছাকাছি মসজিদ</button>
-        <button class="btn" id="fmCityBtn">বর্তমান জেলায় মসজি
+  
