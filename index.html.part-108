@@ -1,4 +1,166 @@
-ts = { fajr: t.fajr, dhuhr: t.dhuhr, asr: t.asr, maghrib: t.maghrib, isha: t.isha, sehri: t.fajr - 10/60, iftar: t.maghrib };
+ + dur + 0.05);
+}
+/* ---- Azan recordings (verified direct mp3 streams; cached after first play) ---- */
+var AZAN_URLS = {
+  'azan:makkah': 'https://archive.org/download/full-madinah.mp3/full-makkah.mp3.mp3',
+  'azan:madinah': 'https://archive.org/download/full-madinah.mp3/full-madinah.mp3.mp3',
+  'azan:alafasy': 'https://archive.org/download/Athan-AlafasyByDarifton/Athan-Alafasy1431.mp3',
+  'azan:alafasyfajr': 'https://archive.org/download/adhan-call-to-prayer-mishary-rashid-alafasy-fajr-maqam-hijaz-hd-320-kbps-1/Adhan%20%28Call%20to%20prayer%29%20_%20Mishary%20Rashid%20Alafasy%20_%20Fajr%20_%20Maqam%20Hijaz%20%E1%B4%B4%E1%B4%B0%20%28320%20kbps%29%20%281%29.mp3',
+  'azan:fakhry': 'https://upload.wikimedia.org/wikipedia/commons/2/27/Call_to_prayer_by_Sabah_Fakhry.mp3'
+};
+var azanEl = null;
+/* ---- Bundled azan recordings (v2.18): the five recordings ship inside the
+   app as base64 parts under assets/azan/ and are assembled on first use, so
+   the azan sounds work fully offline. Any failure falls back to the remote
+   URL in AZAN_URLS. ---- */
+var AZAN_PARTS = { 'azan:makkah': ['makkah', 2], 'azan:madinah': ['madinah', 3], 'azan:alafasy': ['alafasy', 2], 'azan:alafasyfajr': ['alafasyfajr', 2], 'azan:fakhry': ['fakhry', 2] };
+var azanLocalUrls = {};
+function azanLocalUrl(kind){
+  if (azanLocalUrls[kind]) return Promise.resolve(azanLocalUrls[kind]);
+  var spec = AZAN_PARTS[kind];
+  if (!spec) return Promise.reject(new Error('no bundled azan'));
+  var fetches = [];
+  for (var i = 0; i < spec[1]; i++){
+    (function(idx){
+      fetches.push(fetch('assets/azan/' + spec[0] + '.b64.part-' + ('00' + idx).slice(-3)).then(function(r){
+        if (!r.ok) throw new Error('azan part missing');
+        return r.text();
+      }));
+    })(i);
+  }
+  return Promise.all(fetches).then(function(chunks){
+    var bin = atob(chunks.join(''));
+    var bytes = new Uint8Array(bin.length);
+    for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+    var u = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+    azanLocalUrls[kind] = u;
+    return u;
+  });
+}
+function playAzanKind(kind){
+  azanLocalUrl(kind).then(function(u){
+    stopAzan();
+    if (!azanEl) azanEl = new Audio();
+    azanEl.volume = ((+$('alarmVol').value) || 80) / 100;
+    azanEl.src = u;
+    var pr = azanEl.play();
+    if (pr && pr.catch) pr.catch(function(){ playAzan(AZAN_URLS[kind]); });
+  }).catch(function(){ playAzan(AZAN_URLS[kind]); });
+}
+function stopAzan(){ if (azanEl){ try { azanEl.pause(); } catch(e){} } }
+function playAzan(url){
+  if (!url){ toast('আজানের অডিও পাওয়া যায়নি'); return; }
+  stopAzan();
+  if (!azanEl) azanEl = new Audio();
+  azanEl.volume = ((+$('alarmVol').value) || 80) / 100;
+  var go = function(){ var p = azanEl.play(); if (p && p.catch) p.catch(function(){ toast('আজান চালানো যায়নি — ইন্টারনেট সংযোগ দেখুন'); }); };
+  if (!('caches' in window)){ azanEl.src = url; go(); return; }
+  caches.open(AUDIO_CACHE).then(function(c){ return c.match(url); }).then(function(res){
+    if (res){ res.blob().then(function(b){ azanEl.src = URL.createObjectURL(b); go(); }); }
+    else { azanEl.src = url; go(); cacheAudio(url); }
+  }).catch(function(){ azanEl.src = url; go(); });
+}
+function playAlarmSound(key){
+  /* v2.6: each waqt may carry its own azan (ALARMS[key].sound); an empty
+     per-waqt choice means the global default in $('alarmSound'). */
+  var kind = (key && ALARMS[key] && ALARMS[key].sound) || $('alarmSound').value;
+  /* v2.19: azan recordings only — the bell / melody / beep tones were
+     removed from the picker. Any legacy or unknown value (e.g. a sound
+     saved by an older version) falls back to the Makkah azan, so an
+     alarm can never point at a sound that no longer exists. */
+  if (!AZAN_PARTS[kind]) kind = 'azan:makkah';
+  playAzanKind(kind);
+}
+/* v2.6: the five azans offered by both the global picker and each
+   per-waqt picker (kept in step with #alarmSound's options). */
+var AZAN_PICK = [['azan:makkah','আজান — মক্কা (হারাম শরীফ)'],['azan:madinah','আজান — মদিনা (মসজিদে নববী)'],['azan:alafasy','আজান — মিশারি রাশিদ আল-আফাসি'],['azan:alafasyfajr','আজান — ফজরের আজান (আল-আফাসি)'],['azan:fakhry','আজান — সাবাহ ফাখরি (সিরীয় সুর)']];
+function renderAlarmRows(){
+  var order = ['fajr','dhuhr','asr','maghrib','isha','sehri','iftar'];
+  $('alarmRows').innerHTML = order.map(function(k){
+    var a = ALARMS[k];
+    var opts = [0, 5, 10, 15].map(function(m){
+      return '<option value="' + m + '"' + (a.before === m ? ' selected' : '') + '>' + (m === 0 ? 'ঠিক সময়ে' : bn(m) + ' মিনিট আগে') + '</option>';
+    }).join('');
+    var sopts = '<option value=""' + (!a.sound ? ' selected' : '') + '>সাধারণ আজান</option>' + AZAN_PICK.map(function(p){
+      return '<option value="' + p[0] + '"' + (a.sound === p[0] ? ' selected' : '') + '>' + p[1] + '</option>';
+    }).join('');
+    return '<div class="tk-row"><span class="nm">' + alarmName(k) + '</span><span style="display:flex; gap:8px; align-items:center; flex-wrap:wrap"><select data-alarm-before="' + k + '" aria-label="' + alarmName(k) + ' অ্যালার্ম কখন বাজবে">' + opts + '</select><select data-alarm-sound="' + k + '" aria-label="' + alarmName(k) + 'র আজান">' + sopts + '</select><button class="tk' + (a.on ? ' done' : '') + '" data-alarm="' + k + '">' + (a.on ? '✓ অ্যালার্ম অন' : 'অ্যালার্ম অফ') + '</button></span></div>';
+  }).join('');
+}
+/* v2.16: restore saved alarm settings so they survive restarts. */
+try {
+  var _sa = JSON.parse(localStorage.getItem('di_alarms') || 'null');
+  if (_sa){
+    if (_sa.alarms) Object.keys(ALARMS).forEach(function(k){ if (_sa.alarms[k]){ ALARMS[k].on = !!_sa.alarms[k].on; ALARMS[k].before = +_sa.alarms[k].before || 0; ALARMS[k].sound = (_sa.alarms[k].sound && AZAN_PARTS[_sa.alarms[k].sound]) ? _sa.alarms[k].sound : ''; } });
+    /* v2.19: a tone saved by an older version (bell/melody/beep) is no
+       longer in the picker — fall back to the Makkah azan. */
+    if (_sa.sound && $('alarmSound')) $('alarmSound').value = AZAN_PARTS[_sa.sound] ? _sa.sound : 'azan:makkah';
+    if (_sa.vol != null && $('alarmVol')) $('alarmVol').value = _sa.vol;
+  }
+} catch (e) {}
+function saveAlarms(){
+  try {
+    var o = { alarms: {}, sound: $('alarmSound') ? $('alarmSound').value : 'azan:makkah', vol: $('alarmVol') ? $('alarmVol').value : 80 };
+    Object.keys(ALARMS).forEach(function(k){ o.alarms[k] = { on: ALARMS[k].on, before: ALARMS[k].before, sound: ALARMS[k].sound || '' }; });
+    localStorage.setItem('di_alarms', JSON.stringify(o));
+  } catch (e) {}
+  syncAzanAlarmsNative();
+}
+var _asl = $('alarmSound'); if (_asl) _asl.addEventListener('change', saveAlarms);
+renderAlarmRows();
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-alarm]');
+  if (!b) return;
+  var k = b.getAttribute('data-alarm');
+  ALARMS[k].on = !ALARMS[k].on;
+  if (ALARMS[k].on) ensureAudio();
+  renderAlarmRows(); renderPrayer(); saveAlarms();
+  toast(alarmName(k) + 'র অ্যালার্ম ' + (ALARMS[k].on ? 'চালু' : 'বন্ধ') + ' করা হয়েছে');
+});
+document.addEventListener('change', function(e){
+  var s = e.target.closest('[data-alarm-before]');
+  if (s){ ALARMS[s.getAttribute('data-alarm-before')].before = +s.value; saveAlarms(); }
+  var ss = e.target.closest('[data-alarm-sound]');
+  if (ss){ var kk = ss.getAttribute('data-alarm-sound'); ALARMS[kk].sound = AZAN_PARTS[ss.value] ? ss.value : ''; saveAlarms(); }
+});
+$('alarmVol').addEventListener('input', function(){ if (masterGain) masterGain.gain.value = ((+this.value) || 0) / 100; if (azanEl) azanEl.volume = ((+this.value) || 0) / 100; saveAlarms(); });
+$('alarmTest').addEventListener('click', function(){ playAlarmSound(); $('alarmStop').disabled = false; toast('টেস্ট শব্দ বাজছে'); });
+function hideAlarmBanner(){ stopAzan(); if (azanNativeOwned) azanDn('stopAzan').catch(function(){}); $('alarmBanner').classList.add('hidden'); $('alarmStop').disabled = true; }
+$('alarmStop').addEventListener('click', hideAlarmBanner);
+$('alarmBannerStop').addEventListener('click', hideAlarmBanner);
+/* ================= v3.8: native azan alarms =================
+   The setInterval below only runs while the app is open, so an
+   enabled alarm stayed silent whenever the app was closed and the
+   phone asleep (the Fajr case). The enabled alarms are therefore
+   ALSO handed to the DailyNotify plugin: it registers exact
+   AlarmManager alarms for the next 7 days and the native side owns
+   the SOUND (AzanPlayService, alarm stream). This timer then keeps
+   only the in-app banner + vibration — the azan never plays twice.
+   If the plugin is unavailable (plain web), azanNativeOwned stays
+   false and the timer keeps playing the sound exactly as before.
+   Resynced on app start (below), on every settings save
+   (saveAlarms) and on every location change (refreshLocation). */
+var azanNativeOwned = false;
+var azanExactPrompted = false;
+function azanDn(method, opts){
+  if (window.Capacitor && Capacitor.nativePromise) return Capacitor.nativePromise('DailyNotify', method, opts || {});
+  return Promise.reject(new Error('no bridge'));
+}
+function azanKindFor(k){
+  var kind = (ALARMS[k] && ALARMS[k].sound) || ($('alarmSound') ? $('alarmSound').value : '');
+  if (!AZAN_PARTS[kind]) kind = 'azan:makkah';
+  return kind;
+}
+function syncAzanAlarmsNative(){
+  if (!window.Capacitor) return;
+  var c = curLoc();
+  var base = new Date();
+  var idx = { fajr:0, dhuhr:1, asr:2, maghrib:3, isha:4, sehri:5, iftar:6 };
+  var items = [];
+  for (var d = 0; d < 7; d++){
+    var day = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d);
+    var t = prayerTimes(day, c.lat, c.lng, c.tz);
+    var targets = { fajr: t.fajr, dhuhr: t.dhuhr, asr: t.asr, maghrib: t.maghrib, isha: t.isha, sehri: t.fajr - 10/60, iftar: t.maghrib };
     for (var k in targets){
       var a = ALARMS[k]; if (!a || !a.on) continue;
       var trigger = new Date(timeToDate(day, targets[k]).getTime() - (a.before || 0) * 60000);
@@ -395,12 +557,4 @@ $('refreshBtn').addEventListener('click', function(){
 
 <script>
 /* ================= v4.2 data + faraid engine ================= */
-const INTRO_NOBI = 'ঈমানের অন্যতম স্তম্ভ হলো সব নবী ও রাসূলের প্রতি ঈমান আনা। আল্লাহ তাআলা যুগে যুগে মানবজাতির হিদায়াতের জন্য নবী পাঠিয়েছেন, আর তাঁদের সবার প্রতি কোনো পার্থক্য না করে ঈমান আনা প্রতিটি মুসলিমের জন্য ফরজ। আল্লাহ তাআলা বলেন, রাসূল ও মুমিনগণ সবাই ঈমান এনেছেন এবং তাঁরা বলেন, আমরা আল্লাহর রাসূলদের কারো মধ্যে পার্থক্য করি না (সূরা আল-বাকারা: ২৮৫)।';
-
-const NOBI_LIST = [
-{ name:'হযরত আদম (আ.)', arabic:'آدَم', era:'মানবজাতির সূচনাকাল, প্রথম নবী', bio:'হযরত আদম (আ.) হলেন প্রথম মানুষ ও প্রথম নবী। আল্লাহ তাআলা তাঁকে নিজ কুদরতে মাটি থেকে সৃষ্টি করেন, তাঁর মধ্যে রূহ ফুঁকে দেন এবং ফেরেশতাদের তাঁকে সিজদা করার নির্দেশ দেন। ইবলিস অহংকার করে সিজদা করতে অস্বীকার করে অভিশপ্ত হয়। আল্লাহ আদম (আ.)-কে সব বস্তুর নাম শিক্ষা দেন এবং হাওয়া (আ.)-কে তাঁর সঙ্গিনী হিসেবে সৃষ্টি করে দুজনকে জান্নাতে বসবাসের সুযোগ দেন। শয়তানের প্ররোচনায় নিষিদ্ধ গাছের ফল খাওয়ার পর তাঁরা পৃথিবীতে অবতীর্ণ হন। আদম (আ.) আন্তরিকভাবে তওবা করেন এবং আল্লাহ তাঁর তওবা কবুল করেন। পৃথিবীতে তিনি সন্তানদের আল্লাহর একত্ববাদ ও সৎপথের শিক্ষা দেন। তাঁর মাধ্যমেই মানবজাতির বিস্তার ঘটে, তাই তাঁকে মানবজাতির পিতা বলা হয়।' },
-{ name:'হযরত ইদরিস (আ.)', arabic:'إِدْرِيس', era:'হযরত আদম (আ.)-এর পরবর্তী যুগ', bio:'হযরত ইদরিস (আ.) ছিলেন আদম (আ.)-এর পরবর্তী যুগের একজন সম্মানিত নবী। কুরআনে তাঁকে সত্যবাদী ও ধৈর্যশীল বলে প্রশংসা করা হয়েছে এবং বলা হয়েছে, আল্লাহ তাঁকে উচ্চ মর্যাদায় উন্নীত করেছেন। বর্ণিত আছে যে, তিনি মানুষের মধ্যে লেখালেখি ও সেলাইয়ের কাজের প্রচলন করেন এবং জ্ঞান-বিজ্ঞানের প্রতি মানুষকে উৎসাহিত করেন। তিনি তাঁর সম্প্রদায়কে আল্লাহর ইবাদত, সততা ও ন্যায়ের পথে আহ্বান জানান এবং অন্যায়-অনাচার থেকে বিরত থাকতে বলেন। তাঁর জীবন ছিল ইবাদত, যিকির ও আল্লাহর স্মরণে পরিপূর্ণ। আল্লাহ তাআলা সূরা মারইয়াম ও সূরা আল-আম্বিয়ায় তাঁর স্মরণ করেছেন এবং তাঁকে সৎকর্মশীলদের অন্তর্ভুক্ত বলে ঘোষণা দিয়েছেন। তাঁর ধৈর্য ও সত্যবাদিতা মুমিনদের জন্য অনুকরণীয় আদর্শ হয়ে আছে।' },
-{ name:'হযরত নূহ (আ.)', arabic:'نُوح', era:'হযরত আদম (আ.)-এর বহু প্রজন্ম পরের যুগ', bio:'হযরত নূহ (আ.) ছিলেন মানবজাতির ইতিহাসে অন্যতম শ্রেষ্ঠ ও দৃঢ়প্রতিজ্ঞ রাসূল। তাঁর সম্প্রদায় মূর্তিপূজায় লিপ্ত হলে তিনি দীর্ঘকাল ধরে দিনরাত তাদের আল্লাহর একত্ববাদের দিকে আহ্বান জানান, কিন্তু অধিকাংশ মানুষ অহংকার করে তাঁকে প্রত্যাখ্যান করে ও উপহাস করে। মাত্র অল্পসংখ্যক লোক তাঁর প্রতি ঈমান আনে। অবশেষে আল্লাহর নির্দেশে তিনি বিশাল নৌকা তৈরি করেন। আল্লাহর আযাব হিসেবে মহাপ্লাবন এলে নূহ (আ.), তাঁর অনুসারী মুমিনগণ এবং প্রতিটি প্রাণীর এক এক জোড়া নৌকায় আরোহণ করে রক্ষা পায়, আর অস্বীকারকারীরা ডুবে মারা যায়। ঈমান না আনায় তাঁর এক পুত্রও প্লাবনে ধ্বংস হয়। প্লাবন শেষে নৌকা জুদি পাহাড়ে থামে এবং তাঁর অনুসারীদের মাধ্যমে পৃথিবীতে আবার মানববসতি গড়ে ওঠে।' },
-{ name:'হযরত হুদ (আ.)', arabic:'هُود', era:'আদ জাতির যুগ, নূহ (আ.)-এর পরবর্তীকাল', bio:'হযরত হুদ (আ.)-কে পাঠানো হয়েছিল শক্তিশালী ও সমৃদ্ধ আদ জাতির কাছে। আদ জাতি উঁচু উঁচু প্রাসাদ নির্মাণ করত, শারীরিক শক্তিতে ছিল অতুলনীয়, কিন্তু তারা আল্লাহকে ছেড়ে মূর্তিপূজা করত এবং দুর্বলদের ওপর জুলুম চালাত। হুদ (আ.) তাদের বললেন, তোমরা আল্লাহর ইবাদত করো, তিনি ছাড়া তোমাদের কোনো উপাস্য নেই; অহংকার ছেড়ে তওবা করলে আল্লাহ তোমাদের শক্তি আরও বাড়িয়ে দেবেন। কিন্তু জাতির নেতারা তাঁকে মিথ্যাবাদী বলে উপহাস করল এবং আযাবের চ্যালেঞ্জ ছুড়ে দিল। দীর্ঘ খরার পর অবশেষে প্রচণ্ড ঘূর্ণিঝড়ের আকারে আল্লাহর আযাব আসে, যা কয়েক দিন ধরে চলে সব অস্বীকারকারীকে ধ্বংস করে দেয়। হুদ (আ.) ও তাঁর সঙ্গে থাকা মুমিনগণ আল্লাহর রহমতে নিরাপদে রক্ষা পান।' },
-{ name:'হযরত সালিহ (আ.)', arabic:'صَالِح', era:'সামুদ জাতির যুগ, আদ জাতির পরবর্তীকাল', bio:'হযরত সালিহ (আ.)-কে পাঠানো হয়েছিল সামুদ জাতির কাছে, যারা পাহাড় খোদাই করে মজবুত ঘরবাড়ি বানাত এবং বিলাসী জীবন যাপন করত। তারা আল্লাহর নেয়ামতের শুকরিয়া না করে মূর্তিপূজা ও অহংকারে লিপ্ত ছিল। সালিহ (আ.) তাদের এক আল্লাহর ইবাদতের দাওয়াত দিলে তারা প্রমাণ হিসেবে পাহাড়ের পাথর থেকে জীবন্ত উটনী বের করে দেখাতে বলল। আল্লাহর কুদরতে সেই মুজিযা প্রকাশ পায় এবং উটনীটি তাদের জন্য পরীক্ষা হয়ে ওঠে; শর্ত ছিল, তারা যেন উটনীটিকে কষ্ট না দেয় এবং পানি পানের পালা মেনে চলে। কিন্তু দুষ্ট লোকেরা ষড়যন্ত্র করে উটনীটিকে হত্যা করে ফেলে। ফলে তিন দিনের সতর্কবার্তার পর প্রচণ্ড ভূমিকম্প ও বিকট শব্দের আযাবে গোটা জাতি ধ্বংস হয়ে যায়, আর সালিহ (আ.) ও মুমিনগণ রক্ষা পান।' },
-{ name:'হযরত ইবরাহিম (আ.)', arabic:'إِبْرَاهِيم', era:'প্রাচীন বাবিল ও কানআন অঞ্চলের যুগ', bio:'হযরত ইবরাহিম (আ.) হলেন মুসলিম জাতির পিতা ও খলিলুল্লাহ, অর্থাৎ আল্লাহর বন্ধু। মূর্তিপূজারী সম্প্রদায়ে জন্ম নিয়ে তিনি যুক্তি ও চিন্তার মাধ্যমে এক আল্লাহর সন্ধান পান এবং নিজ পিতা ও জাতিকে তাওহিদের দাওয়াত দেন। তিনি মূ
+const INTRO_NOBI = 'ঈমানের অন্যতম স্তম্ভ হলো সব নবী ও রাসূলের প্রতি ঈমান আনা। আল্লাহ তাআলা যুগে যুগে মানবজাতির হিদায়াতের জন্য নবী পাঠিয়েছেন, আর তাঁদের সবার প্রতি কোনো পার্থক্য না করে ঈমান আনা প্রতিটি মুসলিমের জন্য ফরজ। আল্লাহ তাআলা বলেন, রাসূল ও মুমিনগণ সবাই ঈমান এনেছেন এবং তাঁরা বলেন, আমরা আল্লা

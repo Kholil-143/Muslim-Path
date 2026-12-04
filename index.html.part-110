@@ -1,4 +1,188 @@
-ল). */
+অবশিষ্ট অংশ পাবেন।';
+    } else {
+      /* ---------- RADD: no residuary; surplus returns to fixed heirs ----------
+       * Hanafi position: radd does NOT go to spouses. */
+      var spouseSum = ZERO;
+      if (fixed.husband) spouseSum = mirasFracAdd(spouseSum, fixed.husband);
+      if (fixed.wives) spouseSum = mirasFracAdd(spouseSum, fixed.wives);
+      var nonSpouseSum = mirasFracSub(fixedSum, spouseSum);
+      if (nonSpouseSum.n > 0) {
+        raddApplied = true;
+        var available = mirasFracSub(ONE, spouseSum);
+        for (i = 0; i < MIRAS_ORDER.length; i++) {
+          key = MIRAS_ORDER[i];
+          if (!fixed[key]) continue;
+          if (key === 'husband' || key === 'wives') {
+            finalShares[key] = fixed[key]; /* spouse unchanged */
+          } else {
+            finalShares[key] = mirasFracDiv(mirasFracMul(fixed[key], available), nonSpouseSum);
+          }
+        }
+      } else {
+        /* Only a spouse survives: no radd for spouses in Hanafi fiqh;
+         * the remainder is left undistributed (goes to বাইতুল মাল). */
+        copyFixed();
+      }
+    }
+  } else {
+    /* Fixed shares exactly exhaust the estate; residuary gets nothing. */
+    copyFixed();
+  }
+
+  /* Fallback basis note for the father when he holds only his 1/6. */
+  if (finalShares.father && !notes.father) {
+    notes.father = hasSons
+      ? 'ছেলে থাকায় বাবার অংশ শুধু নির্ধারিত ১/৬।'
+      : 'বাবার নির্ধারিত অংশ ১/৬।';
+  }
+
+  /* ---- build rows ---- */
+  var rows = [];
+  for (i = 0; i < MIRAS_ORDER.length; i++) {
+    key = MIRAS_ORDER[i];
+    var f = finalShares[key];
+    if (!f || f.n <= 0) continue;
+    var perHead = null;
+    if (counts[key] > 1) perHead = mirasFrac(f.n, f.d * counts[key]);
+    rows.push({
+      key: key,
+      label: MIRAS_LABELS[key],
+      count: counts[key],
+      frac: f,
+      perHead: perHead,
+      note: notes[key] || ''
+    });
+  }
+
+  if (rows.length === 0) {
+    return mirasErrorResult('এই ওয়ারিশদের কেউ অংশ পাচ্ছেন না — অনুগ্রহ করে ওয়ারিশের তালিকা আবার দেখুন।');
+  }
+
+  return { rows: rows, awlApplied: awlApplied, raddApplied: raddApplied, error: null };
+}
+
+/* ============================ UI: HTML ============================== */
+function mirasHTML() {
+  function inputRow(label, id, max, extra) {
+    return '<label style="display:block;margin:8px 0;">' + label +
+      ' <input type="number" id="' + id + '" min="0"' +
+      (max !== null && max !== undefined ? ' max="' + max + '"' : '') +
+      ' step="1" value="0" inputmode="numeric"' + (extra || '') +
+      ' style="width:90px;padding:6px;margin-right:8px;text-align:center;"></label>';
+  }
+  return '' +
+  '<div class="miras-section">' +
+    '<h3>উত্তরাধিকার হিসাব (ফারায়েজ)</h3>' +
+    '<p>মৃত ব্যক্তির রেখে যাওয়া সম্পত্তি কুরআন-সুন্নাহর ফারায়েজ বিধান অনুযায়ী ওয়ারিশদের মধ্যে বণ্টনের সাধারণ হিসাব। ঋণ ও ওসিয়ত (সর্বোচ্চ ১/৩) আগে বাদ দিয়ে হিসাব করতে হয় — তাই মোট সম্পত্তির ঘরে ঋণ ও ওসিয়ত বাদ দেওয়ার পরের পরিমাণ বসান।</p>' +
+    '<label style="display:block;margin:8px 0;">মোট সম্পত্তির মূল্য (টাকা) — ঐচ্ছিক' +
+      ' <input type="number" id="mirasEstate" min="0" step="any" inputmode="decimal" placeholder="না দিলে শুধু অংশ ও শতকরা দেখাবে" style="width:200px;padding:6px;margin-right:8px;"></label>' +
+    inputRow('স্বামী (মৃত ব্যক্তি নারী হলে)', 'mirasHusband', 1) +
+    inputRow('স্ত্রী (মৃত ব্যক্তি পুরুষ হলে, সর্বোচ্চ ৪ জন)', 'mirasWives', 4) +
+    inputRow('বাবা', 'mirasFather', 1) +
+    inputRow('মা', 'mirasMother', 1) +
+    inputRow('ছেলে (কতজন)', 'mirasSons', null) +
+    inputRow('মেয়ে (কতজন)', 'mirasDaughters', null) +
+    inputRow('আপন ভাই (কতজন)', 'mirasBrothers', null) +
+    inputRow('আপন বোন (কতজন)', 'mirasSisters', null) +
+    '<button type="button" onclick="mirasRender()" style="padding:10px 22px;margin:10px 0;font-size:16px;cursor:pointer;">হিসাব করুন</button>' +
+    '<div id="mirasResult"></div>' +
+    '<p style="font-size:12px;color:#666;line-height:1.7;">এটি সাধারণ হিসাবের জন্য; জটিল ক্ষেত্রে (অন্যান্য ওয়ারিশ, ঋণ, ওসিয়ত, জীবিতকালে বণ্টন ইত্যাদি) একজন আলেম/মুফতির পরামর্শ নিন।</p>' +
+  '</div>';
+}
+
+/* =========================== UI: render ============================= */
+function mirasRender() {
+  var box = document.getElementById('mirasResult');
+  if (!box) return;
+
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var v = parseInt(el.value, 10);
+    return isNaN(v) ? 0 : v;
+  }
+  var estate = null;
+  var eEl = document.getElementById('mirasEstate');
+  if (eEl && eEl.value !== '' && eEl.value !== null) {
+    var ev = parseFloat(eEl.value);
+    if (!isNaN(ev) && ev > 0) estate = ev;
+  }
+
+  var state = {
+    estate: estate,
+    husband: val('mirasHusband'),
+    wives: val('mirasWives'),
+    father: val('mirasFather'),
+    mother: val('mirasMother'),
+    sons: val('mirasSons'),
+    daughters: val('mirasDaughters'),
+    brothers: val('mirasBrothers'),
+    sisters: val('mirasSisters')
+  };
+
+  var res = mirasCalc(state);
+  if (res.error) {
+    box.innerHTML = '<p style="color:#b00020;padding:10px;border:1px solid #b00020;border-radius:6px;">' +
+      res.error + '</p>';
+    return;
+  }
+
+  var hasPerHead = false;
+  var r;
+  for (var i = 0; i < res.rows.length; i++) { if (res.rows[i].perHead) { hasPerHead = true; break; } }
+
+  var html = '<h4>বণ্টনের ফলাফল</h4>';
+  if (res.awlApplied) {
+    html += '<p style="padding:8px;background:#fff8e1;border-radius:6px;">আওল প্রয়োগ করা হয়েছে: নির্ধারিত অংশগুলোর যোগফল পুরো সম্পত্তির চেয়ে বেশি হওয়ায় প্রতিটি অংশ আনুপাতিক হারে কমিয়ে দেওয়া হয়েছে।</p>';
+  }
+  if (res.raddApplied) {
+    html += '<p style="padding:8px;background:#e8f5e9;border-radius:6px;">রদ্দ প্রয়োগ করা হয়েছে: আসাবা (অবশিষ্টভোগী) না থাকায় বাকি অংশ স্বামী/স্ত্রী ছাড়া নির্ধারিত অংশের ওয়ারিশদের মধ্যে আনুপাতিক হারে ফেরত দেওয়া হয়েছে (হানাফি মত)।</p>';
+  }
+
+  html += '<table style="border-collapse:collapse;width:100%;margin:8px 0;">' +
+    '<tr>' +
+    '<th style="border:1px solid #ccc;padding:6px;text-align:right;">ওয়ারিশ</th>' +
+    '<th style="border:1px solid #ccc;padding:6px;">অংশ</th>' +
+    '<th style="border:1px solid #ccc;padding:6px;">শতকরা</th>' +
+    (hasPerHead ? '<th style="border:1px solid #ccc;padding:6px;">জনপ্রতি অংশ</th>' : '') +
+    (estate !== null ? '<th style="border:1px solid #ccc;padding:6px;">পরিমাণ (টাকা)</th>' : '') +
+    (estate !== null && hasPerHead ? '<th style="border:1px solid #ccc;padding:6px;">জনপ্রতি পরিমাণ (টাকা)</th>' : '') +
+    '</tr>';
+
+  var totalFrac = mirasFrac(0, 1);
+  for (i = 0; i < res.rows.length; i++) {
+    r = res.rows[i];
+    totalFrac = mirasFracAdd(totalFrac, r.frac);
+    var label = r.label + (r.count > 1 ? ' (' + mirasBn(r.count) + ' জন)' : '');
+    html += '<tr>' +
+      '<td style="border:1px solid #ccc;padding:6px;">' + label + '</td>' +
+      '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' + mirasFracStr(r.frac) + '</td>' +
+      '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' + mirasPctStr(r.frac) + '</td>' +
+      (hasPerHead ? '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' +
+        (r.perHead ? mirasFracStr(r.perHead) : '—') + '</td>' : '') +
+      (estate !== null ? '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' +
+        mirasMoneyStr(estate * r.frac.n / r.frac.d) + '</td>' : '') +
+      (estate !== null && hasPerHead ? '<td style="border:1px solid #ccc;padding:6px;text-align:center;">' +
+        (r.perHead ? mirasMoneyStr(estate * r.perHead.n / r.perHead.d) : '—') + '</td>' : '') +
+      '</tr>';
+  }
+  html += '</table>';
+
+  /* Basis notes */
+  html += '<ul style="line-height:1.8;">';
+  for (i = 0; i < res.rows.length; i++) {
+    r = res.rows[i];
+    if (r.note) html += '<li><b>' + r.label + ':</b> ' + r.note + '</li>';
+  }
+  html += '</ul>';
+
+  /* Blocked (mahjub) full siblings — they were entered but receive nothing. */
+  if ((state.brothers > 0 || state.sisters > 0) && (state.father > 0 || state.sons > 0)) {
+    html += '<p>বাবা অথবা ছেলে থাকায় আপন ভাই-বোন এই ক্ষেত্রে মাহজুব — তারা কোনো অংশ পাবেন না।</p>';
+  }
+
+  /* Undistributed remainder (e.g. only a spouse survives — Hanafi: no radd
+   * to spouses, the rest goes to বাইতুল মাল). */
   if (mirasFracCmp(totalFrac, mirasFrac(1, 1)) < 0) {
     var left = mirasFracSub(mirasFrac(1, 1), totalFrac);
     html += '<p>মোট বণ্টিত অংশ ' + mirasFracStr(totalFrac) + ' (' + mirasPctStr(totalFrac) +
