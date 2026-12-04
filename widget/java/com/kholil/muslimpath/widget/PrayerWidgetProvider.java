@@ -63,10 +63,10 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
 
     static final String[] PRAYER_NAMES = {"ফজর", "সূর্যোদয়", "যোহর", "আসর", "মাগরিব", "এশা"};
 
-    /** Display name for a waqt: on Fridays the Dhuhr slot (index 2) reads জুমা. */
+    /** Display name for a waqt: on Fridays the Dhuhr slot (index 2) reads জুম'আ. */
     static String prayerName(int i, Calendar now) {
         if (i == 2 && now != null && now.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) {
-            return "জুমা";
+            return "জুম'আ";
         }
         return PRAYER_NAMES[i];
     }

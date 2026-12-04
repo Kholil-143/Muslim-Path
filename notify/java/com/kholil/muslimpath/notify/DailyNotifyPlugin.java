@@ -112,7 +112,7 @@ public class DailyNotifyPlugin extends Plugin {
      * old settings UI's per-waqt defaults (fajr 25, dhuhr 20,
      * asr 15, maghrib 15, isha 20, jumuah 20 minutes) — in the
      * reminder-only world the duration is just the receiver's
-     * late-delivery guard window. Friday's window uses the জুমা
+     * late-delivery guard window. Friday's window uses the জুম'আ
      * time when one is set (see JamaatReminderScheduler).
      *
      * This is the only writer of the rules since the old settings

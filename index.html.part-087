@@ -1,4 +1,8 @@
-mk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
+   if (BOOKMARKS.length){
+      box.innerHTML += '<div class="card"><h3 style="margin:0 0 4px">আমার বুকমার্ক</h3>' +
+        '<p class="sub" style="margin:0 0 10px">গেস্ট হিসেবে এই সেশনে সংরক্ষিত — প্রোফাইল তৈরি করলেও এগুলো থাকবে।</p>' +
+        BOOKMARKS.map(function(b, i){
+          return '<button class="bmk" data-open-bmk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
         }).join('') + '</div>';
     }
     $('pfCreate').addEventListener('click', function(){
@@ -261,4 +265,4 @@ var KITAB_EXTRA = [
  { t:'সুনানে আবু দাউদ খণ্ড ৫', a:'ইমাম আবু দাউদ (রহ.)', d:'ফিকহি মাসআলার হাদিসের প্রধান সংকলন — সিহাহ সিত্তার অন্যতম।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-abu-dawood-bangla-vol-5.pdf' },
  { t:'সুনানে তিরমিযি খণ্ড ১', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-1.pdf' },
  { t:'সুনানে তিরমিযি খণ্ড ২', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-books-bangla/sunan-tirmizi-bangla-vol-2.pdf' },
- { t:'সুনানে তিরমিযি খণ্ড ৩', a:'ইমাম আবু ঈসা আত-তিরমিযি (রহ.)', d:'হাদিসের মান (সহিহ, হাসান, জয়িফ) উল্লেখসহ অনন্য সংকলন; শামায়েল অংশে রাসূলুল্লাহ ﷺ-এর আকৃতি ও স্বভাবের বর্ণনা।', pdf:'https://archive.org/download/hadith-book
+ { t:'সুনান

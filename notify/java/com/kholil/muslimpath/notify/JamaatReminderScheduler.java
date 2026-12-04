@@ -40,7 +40,7 @@ import org.json.JSONObject;
  * v3.6: the rules are now written by the "আমার মসজিদ" (My Mosque)
  * save via DailyNotifyPlugin.setMosqueJamaat, and may carry an
  * optional top-level "jumuah" entry ({on, time, dur}): on Fridays
- * the dhuhr slot runs at the জুমা time when one is set. Rules
+ * the dhuhr slot runs at the জুম'আ time when one is set. Rules
  * written before v3.6 have no "jumuah" entry and behave exactly
  * as they always did; nothing rewrites them until the user saves
  * in My Mosque.
@@ -280,7 +280,7 @@ public class JamaatReminderScheduler {
      * rules' "master" field in step with it (both copies), so the
      * pre-v4.0 master check inside regenerate() can never disagree
      * with the switch. The rest of the rules — the waqt times and
-     * durations and the জুমা entry — is rewritten unchanged. The
+     * durations and the জুম'আ entry — is rewritten unchanged. The
      * caller runs regenerate() afterwards to apply the new state.
      */
     public static void setEnabled(Context ctx, boolean on) {
@@ -309,7 +309,7 @@ public class JamaatReminderScheduler {
                     if (w != null && w.optBoolean("on", false)) return true;
                 }
             }
-            /* v3.6: a জুমা-only setup (যোহর off, জুমা set) counts too. */
+            /* v3.6: a জুম'আ-only setup (যোহর off, জুম'আ set) counts too. */
             JSONObject ju = rules.optJSONObject("jumuah");
             if (ju != null && ju.optBoolean("on", false)) return true;
         } catch (Exception ignored) {
@@ -323,8 +323,8 @@ public class JamaatReminderScheduler {
      * jamaat time (the reminder moment) and its endMs is start +
      * duration — kept only as the receiver's late-delivery guard;
      * nothing is silenced and no end alarm is registered. Friday's
-     * Dhuhr window is labelled জুমা, exactly as before — and since
-     * v3.6 it runs at the rules' separate জুমা time when one is set.
+     * Dhuhr window is labelled জুম'আ, exactly as before — and since
+     * v3.6 it runs at the rules' separate জুম'আ time when one is set.
      */
     private static JSONArray buildItems(JSONObject rules) throws Exception {
         JSONArray items = new JSONArray();
@@ -339,11 +339,11 @@ public class JamaatReminderScheduler {
                 for (int wi = 0; wi < WAQT_KEYS.length; wi++) {
                     JSONObject s = waqts.optJSONObject(WAQT_KEYS[wi]);
                     boolean friday = day.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY;
-                    /* v3.6: on Friday the যোহর slot runs at the জুমা
+                    /* v3.6: on Friday the যোহর slot runs at the জুম'আ
                        time when the rules carry one (the My Mosque
-                       form has a separate জুমা field); it replaces
+                       form has a separate জুম'আ field); it replaces
                        the যোহর entry for that day — even when যোহর
-                       itself is off — and is labelled জুমা below.
+                       itself is off — and is labelled জুম'আ below.
                        Rules without a "jumuah" entry are unaffected. */
                     if (wi == 1 && friday) {
                         JSONObject ju = rules.optJSONObject("jumuah");
@@ -366,7 +366,7 @@ public class JamaatReminderScheduler {
                     long start = jamaat - 5 * 60000L;
                     long end = start + dur * 60000L;
                     if (end <= now) continue;
-                    String wn = (wi == 1 && friday) ? "জুমা" : WAQT_NAMES[wi];
+                    String wn = (wi == 1 && friday) ? "জুম'আ" : WAQT_NAMES[wi];
                     JSONObject it = new JSONObject();
                     it.put("id", (int) ((dayNum % 100000) * 10 + wi));
                     it.put("startMs", start);
@@ -409,7 +409,7 @@ public class JamaatReminderScheduler {
     private static String possName(String n) {
         if ("ফজর".equals(n)) return "ফজরের";
         if ("যোহর".equals(n)) return "যোহরের";
-        if ("জুমা".equals(n)) return "জুমার";
+        if ("জুম'আ".equals(n)) return "জুম'আর";
         if ("আসর".equals(n)) return "আসরের";
         if ("মাগরিব".equals(n)) return "মাগরিবের";
         if ("এশা".equals(n)) return "এশার";

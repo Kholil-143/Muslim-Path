@@ -1,4 +1,12 @@
- waqt may carry its own azan (ALARMS[key].sound); an empty
+যায়নি — ইন্টারনেট সংযোগ দেখুন'); }); };
+  if (!('caches' in window)){ azanEl.src = url; go(); return; }
+  caches.open(AUDIO_CACHE).then(function(c){ return c.match(url); }).then(function(res){
+    if (res){ res.blob().then(function(b){ azanEl.src = URL.createObjectURL(b); go(); }); }
+    else { azanEl.src = url; go(); cacheAudio(url); }
+  }).catch(function(){ azanEl.src = url; go(); });
+}
+function playAlarmSound(key){
+  /* v2.6: each waqt may carry its own azan (ALARMS[key].sound); an empty
      per-waqt choice means the global default in $('alarmSound'). */
   var kind = (key && ALARMS[key] && ALARMS[key].sound) || $('alarmSound').value;
   /* v2.19: azan recordings only — the bell / melody / beep tones were
@@ -103,7 +111,7 @@ function syncAzanAlarmsNative(){
       var trigger = new Date(timeToDate(day, targets[k]).getTime() - (a.before || 0) * 60000);
       if (trigger.getTime() <= Date.now()) continue;
       var kind = azanKindFor(k);
-      items.push({ id: 810000 + d * 16 + idx[k], epochMs: trigger.getTime(), waqt: k, sound: AZAN_PARTS[kind][0], label: (k === 'dhuhr' && day.getDay() === 5) ? 'জুমা' : ALARM_NAMES[k] });
+      items.push({ id: 810000 + d * 16 + idx[k], epochMs: trigger.getTime(), waqt: k, sound: AZAN_PARTS[kind][0], label: (k === 'dhuhr' && day.getDay() === 5) ? 'জুম\'আ' : ALARM_NAMES[k] });
     }
   }
   azanDn('scheduleAzanAlarms', { items: items }).then(function(res){
@@ -498,4 +506,4 @@ const INTRO_NOBI = 'ঈমানের অন্যতম স্তম্ভ হ
 
 const NOBI_LIST = [
 { name:'হযরত আদম (আ.)', arabic:'آدَم', era:'মানবজাতির সূচনাকাল, প্রথম নবী', bio:'হযরত আদম (আ.) হলেন প্রথম মানুষ ও প্রথম নবী। আল্লাহ তাআলা তাঁকে নিজ কুদরতে মাটি থেকে সৃষ্টি করেন, তাঁর মধ্যে রূহ ফুঁকে দেন এবং ফেরেশতাদের তাঁকে সিজদা করার নির্দেশ দেন। ইবলিস অহংকার করে সিজদা করতে অস্বীকার করে অভিশপ্ত হয়। আল্লাহ আদম (আ.)-কে সব বস্তুর নাম শিক্ষা দেন এবং হাওয়া (আ.)-কে তাঁর সঙ্গিনী হিসেবে সৃষ্টি করে দুজনকে জান্নাতে বসবাসের সুযোগ দেন। শয়তানের প্ররোচনায় নিষিদ্ধ গাছের ফল খাওয়ার পর তাঁরা পৃথিবীতে অবতীর্ণ হন। আদম (আ.) আন্তরিকভাবে তওবা করেন এবং আল্লাহ তাঁর তওবা কবুল করেন। পৃথিবীতে তিনি সন্তানদের আল্লাহর একত্ববাদ ও সৎপথের শিক্ষা দেন। তাঁর মাধ্যমেই মানবজাতির বিস্তার ঘটে, তাই তাঁকে মানবজাতির পিতা বলা হয়।' },
-{ name:'হযরত ইদরিস (আ.)', arabic:'إِدْرِيس', era:'হযরত আদম (আ.)-এর পরবর্তী যুগ', bio:'হযরত ইদরিস (আ.) ছিলেন আদম (আ.)-এর পরবর্তী যুগের একজন সম্মানিত নবী। কুরআনে তাঁকে সত্যবাদী ও ধৈর্যশীল বলে প্রশংসা করা হয়েছে এবং বলা হয়েছে, আল্লাহ তাঁকে উচ্চ মর্যাদায় উন্নীত করেছেন। বর্ণিত আছে যে, তিনি মানুষের মধ্যে লেখালেখি ও সেলাইয়ের কাজের প্রচলন করেন এবং জ্ঞান-বিজ্ঞানের প্রতি মানুষকে উৎসাহিত করেন। তিনি তাঁর সম্প্রদায়কে আল্লাহর ইবাদত, সততা ও ন্যায়ের পথে আহ্বান জানান এবং অন্যায়-অনাচার থেকে বিরত থাকতে বলেন। তাঁর জীবন ছিল ইবাদত, যিকির ও আল্লাহর স্মরণে পরিপূর্ণ। আল্লাহ তা
+{ name:'হযরত ইদরিস (আ.)', arabic:'إِدْرِيس', era:'হযরত আদম (আ.)-এর পরবর্তী যুগ', bio:'হযরত ইদরিস (আ.) ছিলেন আদম (আ.)-এর পরবর্তী যুগের একজন সম্মানিত নবী। কুরআনে তাঁকে সত্যবাদী ও ধৈর্যশীল বলে প্রশংসা করা হয়েছে এবং বলা হয়েছে, আল্লাহ তাঁকে উচ্চ মর্যাদায় উন্নীত করেছেন। বর্ণিত আছে যে, তিনি মানুষের মধ্যে লেখালেখি ও সেলাইয়ের কাজের প্রচলন করেন এবং জ্ঞান-বিজ্ঞানের প্রতি মানুষকে উৎসা

@@ -145,7 +145,7 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
 
     private static String nameC(int i, Calendar now) {
         if (i == 2) {
-            return PrayerWidgetProvider.prayerName(2, now); // জুমা on Fridays
+            return PrayerWidgetProvider.prayerName(2, now); // জুম'আ on Fridays
         }
         return NAMES_C[i];
     }

@@ -73,7 +73,7 @@ public class JamaatReminder {
 
     /**
      * v2.9: maps a window's waqt name (as stored in the rules —
-     * ফজর / যোহর / জুমা / আসর / মাগরিব / এশা) to its spoken
+     * ফজর / যোহর / জুম'আ / আসর / মাগরিব / এশা) to its spoken
      * announcement asset. The five files live in assets/announce/
      * and are interchangeable: replacing a file (same name) changes
      * the announcement with no code change. Returns null when the
@@ -82,7 +82,7 @@ public class JamaatReminder {
     public static String announceAssetFor(String waqt) {
         if (waqt == null) return null;
         if (waqt.contains("ফজর")) return "announce/fajr.mp3";
-        if (waqt.contains("যোহর") || waqt.contains("জুমা")) return "announce/dhuhr.mp3";
+        if (waqt.contains("যোহর") || waqt.contains("জুম")) return "announce/dhuhr.mp3";
         if (waqt.contains("আসর")) return "announce/asr.mp3";
         if (waqt.contains("মাগরিব")) return "announce/maghrib.mp3";
         if (waqt.contains("এশা") || waqt.contains("ইশা")) return "announce/isha.mp3";
