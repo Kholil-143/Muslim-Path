@@ -1,210 +1,248 @@
-— বাংলা সংস্করণ (২ খণ্ড)।', pdf:'https://archive.org/download/kawmi/MT-shorhe-akaid-2%5BAlmodina.com%5D_text.pdf' },
- { t:'নুখবাতুল ফিকার', a:'হাফিজ ইবনে হাজার আসকালানি (রহ.)', d:'উসুলে হাদিসের সবচেয়ে প্রসিদ্ধ প্রাথমিক কিতাব — বাংলা শরহসহ (ইসলামিয়া কুতুবখানা)।', pdf:'https://archive.org/download/kawmi/MT-Nukhbatil-Fikar%5BAlmodina.com%5D_text.pdf' },
- { t:'মুয়াত্তা ইমাম মুহাম্মদ', a:'ইমাম মুহাম্মদ ইবনে হাসান আশ-শায়বানি (রহ.)', d:'ইমাম মালিকের মুয়াত্তার ইমাম মুহাম্মদের বর্ণনা — আরবি (৩ খণ্ড)।', pdf:'https://archive.org/download/AriyanrasikulUpdetPdf-muyatta-imam-muhammod/%E0%A6%AE%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE%20%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%AE%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%20updet%20pdf.pdf' },
- { t:'বেহেশতী গাওহার', a:'মাওলানা আশরাফ আলী থানভি (রহ.)', d:'বেহেশতি জেওরের লেখকের আরেকটি অমূল্য গ্রন্থ — বাংলা অনুবাদ: মাওলানা আহমদ মায়মূন (ইসলামিয়া কুতুবখানা, ঢাকা)।', pdf:'https://boisomogro.com/?bsg_dl=68021' },
- { t:'পাঞ্জেগঞ্জ', a:'ফার্সি ব্যাকরণের প্রসিদ্ধ সংকলন', d:'ফার্সি সরফ-নাহুর পাঁচটি প্রসিদ্ধ রিসালার সংকলন — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Panje-Ganj%5BAlmodina.com%5D_text.pdf' },
- { t:'ইলমুস সরফ', a:'মাওলানা মুশতাক আহমদ চরথাওলী (রহ.)', d:'আরবি সরফ (শব্দরূপবিদ্যা) শেখার প্রসিদ্ধ কিতাব — বাংলা সংস্করণ।', pdf:'https://archive.org/download/kawmi/N-Ilmus-sorof%5BAlmodina.com%5D_text.pdf' },
- { t:'মালাবুদ্দা মিনহু', a:'কাজী ছানাউল্লাহ পানিপথী (রহ.)', d:'প্রশ্নোত্তরে মা-লা-বুদ্দা মিনহু — হানাফি ফিকহের অপরিহার্য মাসআলার কিতাব (বাংলা অনুবাদ: মাওলানা আনোয়ার হোসাইন)।', pdf:'https://archive.org/download/kawmi/N-Mala-Buddah-minho%5BAlmodina.com%5D_text.pdf' },
- { t:'তারিখে মিল্লাত (২য় খণ্ড)', a:'কাজী জয়নুল আবেদীন সাজ্জাদ মিরাঠী (রহ.)', d:'ইসলামের ইতিহাস — ২য় খণ্ড: খেলাফতে রাশেদা (বাংলা অনুবাদ: মাওলানা লিয়াকত আলী, আল কাউসার প্রকাশনী)।', pdf:'https://archive.org/download/kawmi/H-Tarekhe-mellat-part-2%5BAlmodina.com%5D_text.pdf' },
- { t:'সিরাজী', a:'ইমাম সিরাজুদ্দিন আস-সাজাওয়ান্দি (রহ.)', d:'আল-ফারাইদ আস-সিরাজিয়্যা — ইলমুল ফারায়েজ (উত্তরাধিকার আইন) শাস্ত্রের প্রসিদ্ধ মতন (আরবি)।', pdf:'https://archive.org/download/kawmi/J-Kashfur-razi-fi-holle-siraji_text.pdf' },
- { t:'আল ফাউজুল কাবির', a:'শাহ ওয়ালিউল্লাহ দেহলভী (রহ.)', d:'"আল-ফাউজুল কাবির ফি উসুলিত তাফসির" — উসুলে তাফসিরের বিশ্ববিখ্যাত কিতাব (আরবি মূলপাঠ)।', pdf:'https://archive.org/download/kawmi/J-Al-faujul-kabir-fee-usolit-Tafsir%5BAlmodina.com%5D_text.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ১', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-1%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ২', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-2%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৩', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-3%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৪', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-4%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৫', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-5%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৬', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-6%29.pdf' },
- { t:'মিশকাতুল মাসাবিহ খণ্ড ৭', a:'খতিব তিবরিযি (রহ.)', d:'বিষয়ভিত্তিক হাদিসের বিখ্যাত সংকলন — মাদরাসার পাঠ্যক্রমের অন্যতম প্রধান কিতাব।', pdf:'https://archive.org/download/MishkatulMasabihBangla/Mishkatul%20Masabih%20Bangla%20%28Part-7%29.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ১', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। প্রথম খণ্ড: তাহারাত, সালাত, যাকাত, সাওম ও হজসহ মৌলিক ইবাদতের বিস্তারিত মাসআলা।', pdf:'https://archive.org/download/kawmi/J-Ashraful-hidayah-part-1%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ২', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। দ্বিতীয় খণ্ড: নিকাহ, তালাকসহ পারিবারিক আইন ও হুদূদ-দণ্ডবিধির বিস্তারিত আলোচনা।', pdf:'https://archive.org/download/kawmi/J-Ashraful-hidayah-part-2%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৩', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। তৃতীয় খণ্ড: ক্রয়-বিক্রয়সহ অর্থব্যবস্থা ও বিচারিক বিধানের বিস্তারিত মাসআলা।', pdf:'https://archive.org/download/kawmi/J-Ashraful-hidayah-part-3%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৪', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। চতুর্থ খণ্ড: মুয়ামালাত, অংশীদারি (শিরকত) ও ওয়াকফ সংক্রান্ত বিস্তারিত বিধান।', pdf:'https://drive.google.com/uc?export=download&id=1lnU3x8YmCjL1T4c_e-IE5fgyDCpyCKz7' },
- { t:'আশরাফুল হিদায়া খণ্ড ৫', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। পঞ্চম খণ্ড: বাণিজ্যিক আইন, বন্ধক (রাহন) ও সারফসহ মুয়ামালাতের বিস্তারিত মাসআলা।', pdf:'https://archive.org/download/kawmi/MT-Ashraful-hidayah-part-5%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৬', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। ষষ্ঠ খণ্ড: বিচারব্যবস্থা, মামলা (দাওয়া) ও সাক্ষ্য সংক্রান্ত বিস্তারিত বিধান।', pdf:'https://archive.org/download/kawmi/MT-Ashraful-hidayah-part-6%5BAlmodina.com%5D_text.pdf' },
- { t:'আশরাফুল হিদায়া খণ্ড ৯', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। নবম খণ্ড: জিনায়াত (অপরাধ), দিয়াত, ওসিয়ত ও ফারায়েজ (উত্তরাধিকার) সংক্রান্ত বিস্তারিত বিধান।', pdf:'https://archive.org/download/kawmi/MT-Ashraful-hidayah-part-9%5BAlmodina.com%5D_text.pdf' },
- { t:'নুরুল ইজাহ', a:'হাসান ইবনে আম্মার আশ-শুরুনবুলালি (রহ.)', d:'ইবাদতের মাসআলার সহজ ও সংক্ষিপ্ত কিতাব — ফিকহ শেখার শুরুতে পঠিত।', pdf:'https://archive.org/download/NurulIzahBangla/Nurul%20Izah%20Bangla.pdf' },
- { t:'আকীদাতুত তাহাবী', a:'ইমাম আবু জাফর আহমাদ আত-তাহাবি (রহ.)', d:'আহলে সুন্নাত ওয়াল জামাতের আকিদা — ইমাম তাহাবি (রহ.)-এর মূল মতন (আরবি মূলপাঠ ও বাংলা অনুবাদ); কোনো শরহ বা ব্যাখ্যা নয়। জালালাইন জামাতের পাঠ্য।', pdf:'https://archive.org/download/bn_imam_tahabi_likhito_ahle_sunnat_wal_jamater_akida/bn_imam_tahabi_likhito_ahle_sunnat_wal_jamater_akida.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ১', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-1%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ২', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-2%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৩', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-3%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৪', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-4%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৫', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-5%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৬', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-6%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৭', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-7%29.pdf' },
- { t:'হেদায়েতুন নাহু', a:'সরফ-নাহুর প্রসিদ্ধ কিতাব', d:'আরবি ব্যাকরণ (নাহু) শেখার প্রসিদ্ধ কিতাব — বাংলা ব্যাখ্যাসহ।', pdf:'https://archive.org/download/HedayatunNahuBangla/Hedayatun%20Nahu%20Bangla.pdf' },
- { t:'কাফিয়া', a:'ইবনে হাজিব (রহ.)', d:'ইবনে হাজিবের নাহুর বিখ্যাত মতন — ব্যাকরণের গভীর অধ্যয়নের ভিত্তি।', pdf:'https://archive.org/download/kawmi/K-Kafia%5BAlmodina.com%5D_text.pdf' },
- { t:'মিযানুস সরফ', a:'সরফের প্রাথমিক কিতাব', d:'আরবি সরফ (শব্দরূপ) শেখার প্রাথমিক কিতাব — প্রশ্নোত্তরে সাজানো।', pdf:'https://archive.org/download/proshnottore-mizanus-sorof-eleyas-salman/proshnottore-mizanus-sorof-eleyas-salman%20.pdf' },
- { t:'তালিমুল ইসলাম', a:'মুফতি কিফায়াতুল্লাহ (রহ.)', d:'ঈমান, ইবাদত ও আখলাকের প্রাথমিক শিক্ষার প্রসিদ্ধ বই — প্রশ্নোত্তর আকারে।', pdf:'https://archive.org/download/madrasah_201610/talimul%20islam.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ১', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part1.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ২', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part2.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৩', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part3.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৪', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part4.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৫', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part5.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৬', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part6.pdf' },
- { t:'মুনতাখাব হাদিস', a:'মাওলানা মুহাম্মদ ইউসুফ কান্ধলভি (রহ.)', d:'ঈমান, নামাজ, ইলম, যিকির, ইকরাম ও দাওয়াত — ছয় গুণের ওপর বাছাইকৃত হাদিসের সংকলন।', pdf:'https://archive.org/download/azharmea-www.eelm.weebly.com-skype-id-azharmea/Muntakhab%20Hadith.pdf' },
- { t:'নুরুল আনওয়ার (কিতাবুল্লাহ)', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — কিতাবুল্লাহ অংশ (বাংলা সংস্করণের ১ম খণ্ড)।', pdf:'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Alim%20Bnagla%20(Part-1).pdf' },
- { t:'নুরুল আনওয়ার (কিতাবুস সুন্নাহ)', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — কিতাবুস সুন্নাহ অংশ (বাংলা সংস্করণের ২য় খণ্ড)।', pdf:'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Fazil%20Bnagla%20(Part-2).pdf' },
- { t:'সহিহ হাদিসে কুদসি', a:'হাদিসে কুদসির সংকলন', d:'হাদিসে কুদসির বাংলা সংকলন — যেসব হাদিসে আল্লাহ নিজে বাণী দিয়েছেন।', pdf:'https://archive.org/download/0968-pdf-islam-translation-bengali-language-sahih-hadise-qudsi/0968%20pdf%20%20islam%20translation%20bengali%20language%20%20%20%20%20sahih_hadise_qudsi.pdf' },
- { t:'উর্দু কি তেসরি কিতাব', a:'মুফতি মাহমূদুল হাসান', d:'উর্দু শেখার তৃতীয় ধাপের পাঠ্যবই — পেহলি ও দোসরি কিতাবের পরের স্তর (আল-কাউসার প্রকাশনী); তাইসির জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/T-Urdo-ke-tesere-ketab%5BAlmodina.com%5D_text.pdf' },
- { t:'কারিমা', a:'শায়খ সাদী (রহ.)', d:'শেখ সাদীর বিখ্যাত ফার্সি নসিহত-কাব্য — অর্থ ও বঙ্গানুবাদসহ; মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Karima-1%5BAlmodina.com%5D_text.pdf' },
- { t:'সফওয়াতুল মাসাদির', a:'মাওলানা মুশতাক আহমদ চরথাওলী', d:'আরবি মাসদার (ধাতু) শেখার নির্ভরযোগ্য কিতাব — বাংলা অর্থসহ মাসদারের সুবিন্যস্ত তালিকা; মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Safwatul-Masader%5BAlmodina.com%5D_text.pdf' },
- { t:'বাকুরাতুল আদব', a:'মাওলানা সায়্যেদ আব্দুল আহাদ কাসেমী', d:'আরবি আদব (সাহিত্য) শেখার প্রাথমিক কিতাব — আরবী-উর্দূ-বাংলা (আল-আকসা লাইব্রেরী); মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Bakoratul-adab%5BAlmodina.com%5D_text.pdf' },
- { t:'জামালুল কুরআন', a:'মাওলানা আশরাফ আলী থানভী (রহ.)', d:'হাকীমুল উম্মত থানভী (রহ.)-এর তাজউইদ শিক্ষার সংক্ষিপ্ত ও সহজ কিতাব — "দশ মিনিটে তাজবীদ শিক্ষা"সহ; মিজান জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/M-Jamalul-Quran-10-munite%20a-tajweed-shikha_text.pdf' },
- { t:'আল ফিকহুল মুয়াসসার', a:'মাওলানা শফীকুর রহমান নদভী', d:'সহজ ও সরল ভাষায় ফিকহের প্রাথমিক মাসআলা-মাসায়েল — ভাষান্তর: মাওলানা আশরাফ হালিমী; নাহবেমির জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/N-Al-fiqahul-mooassar%5BAlmodina.com%5D_text.pdf' },
- { t:'সীরাতে খাতামুল আম্বিয়া', a:'মুফতি মুহাম্মদ শফী (রহ.)', d:'শেষ নবী হযরত মুহাম্মদ ﷺ-এর সংক্ষিপ্ত ও প্রামাণ্য জীবনী (এমদাদিয়া লাইব্রেরী, ঢাকা); নাহবেমির জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/N-Serate-khatabun-ambiya%5BAlmodina.com%5D_text.pdf' },
- { t:'যাদুত তালিবিন', a:'মাওলানা আশেক এলাহী বুলন্দশহরী (রহ.)', d:'মিশকাতুল মাসাবিহ থেকে সংকলিত নির্বাচিত হাদিসের সংকলন — তালিবে ইলমের পাথেয়; হেদায়াতুন্নাহু জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/H-Jadut-taleben%5BAlmodina.com%5D_text.pdf' },
- { t:'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ১)', a:'আবুল হাসান আহমদ ইবনে মুহাম্মদ আল-কুদূরী (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন মুখতাসারুল কুদুরির আরবি-বাংলা শরহ "মিসবাহুন নূরী" (ইসলামিয়া কুতুবখানা, ঢাকা) — ১ম খণ্ড; কাফিয়া জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/K-Al-misbahun-nuri-shorhe-mukhtasarul-kuduri-part-1_text.pdf' },
- { t:'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ২)', a:'আবুল হাসান আহমদ ইবনে মুহাম্মদ আল-কুদূরী (রহ.)', d:'হানাফি ফিকহের প্রসিদ্ধ মতন মুখতাসারুল কুদুরির আরবি-বাংলা শরহ "মিসবাহুন নূরী" (ইসলামিয়া কুতুবখানা, ঢাকা) — ২য় খণ্ড; কাফিয়া জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/K-Al-misbahun-nuri-shorhe-mukhtasarul-kuduri-part-2_text.pdf' },
- { t:'নাফহাতুল আরব', a:'শায়খুল আদব মাওলানা এজাজ আলী (রহ.)', d:'আরবি সাহিত্য ও রচনা শেখার প্রসিদ্ধ কিতাব (ইসলামিয়া কুতুবখানা); কাফিয়া জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/K-Nufhatul-Arab%5BAlmodina.com%5D_text.pdf' },
- { t:'আলফিয়াতুল হাদিস', a:'মাওলানা মনযূর নোমানী (রহ.)', d:'হাদিস ও উসুলে হাদিসের ওপর রচিত প্রসিদ্ধ গ্রন্থের আরবি-বাংলা সংস্করণ — অনুবাদ: মুফতী মোবারক উল্লাহ; শরহে জামি পর্যায়ের পাঠ্য (অ্যাপে কাফিয়া জামাতের তালিকায়)।', pdf:'https://archive.org/download/kawmi/S-Alfiyatul-hadith%5BAlmodina.com%5D_text.pdf' },
- { t:'তালিমুল মুতা’য়াল্লিম', a:'শায়খ বুরহানুদ্দিন আয-যারনুজি (রহ.)', d:'"শিক্ষার্থীর জন্য পথনির্দেশ" — ইলম অর্জনের আদব, নিয়ত ও পদ্ধতি নিয়ে যুগান্তকারী গ্রন্থ; জালালাইন জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/J-Talimul-motaallim%5BAlmodina.com%5D_text.pdf' },
- { t:'লামিয়াতুল মু’জিজাত', a:'মাওলানা হাবীবুর রহমান', d:'রাসূলুল্লাহ ﷺ-এর একশত মু’জিজা নিয়ে কবিতা আকারে রচিত প্রসিদ্ধ গ্রন্থ (ইসলামিয়া কুতুবখানা); জালালাইন জামাতের পাঠ্য।', pdf:'https://archive.org/download/kawmi/J-Lamiyatul-mojizat%5BAlmodina.com%5D_text.pdf' },
- { t:'তাফসিরে বাইজাবি', a:'কাজী নাসিরুদ্দিন আব্দুল্লাহ ইবনে উমর আল-বাইজাবি (রহ.)', d:'"আনওয়ারুত তানজিল ওয়া আসরারুত তাউইল" — সংক্ষিপ্ত অথচ গভীর এই তাফসিরের মিশকাত জামাতে পঠিত অংশ (মুকাদ্দিমাসহ)।', pdf:'https://archive.org/download/kawmi/MT-Tafsirul-Bayzabi%5BAlmodina.com%5D_text.pdf' },
- { t:'দেওবন্দ আন্দোলন: ইতিহাস, ঐতিহ্য, অবদান', a:'আবুল ফাতাহ মুহাম্মদ ইয়াহইয়া', d:'দেওবন্দ আন্দোলনের ইতিহাস, ঐতিহ্য ও অবদান নিয়ে গবেষণামূলক গ্রন্থ — বেফাক কর্তৃক ফযীলত (মিশকাত) জামাতের "তাহরীকে দেওবন্দ" বিষয়ের পাঠ্যপুস্তক হিসেবে অনুমোদিত।', pdf:'https://archive.org/download/kawmi/MT-Deoband-Andolon%5BAlmodina.com%5D_text.pdf' },
- { t:'আদাবুল মুফরাদ', a:'ইমাম বুখারি (রহ.)', d:'দৈনন্দিন জীবনের শিষ্টাচার ও চরিত্র গঠনের অনন্য হাদিস গ্রন্থ — পিতামাতা, আত্মীয়, প্রতিবেশী ও সমাজজীবনের আদব-কায়দার বিস্তারিত সংকলন (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/AlAdabulMufradBanglaByIslamicFoundation/Al-Adabul%20Mufrad%20%28Bangla%20by%20Islamic%20Foundation%29.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ১', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%201.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ২', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%20%202.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ৩', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%20%203.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ৪', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%20%204.pdf' },
- { t:'ইহইয়াউ উলুমিদ্দিন খণ্ড ৫', a:'ইমাম গাজ্জালি (রহ.)', d:'ইসলামি জ্ঞান ও আত্মশুদ্ধির জগদ্বিখ্যাত গ্রন্থ — ইবাদত, চরিত্র ও আত্মার রোগের চিকিৎসার বিস্তারিত আলোচনা (অনুবাদ: মাওলানা মুহিউদ্দীন খান, মদীনা পাবলিকেশন্স)।', pdf:'https://archive.org/download/ihiyaul-uloom-part-1/ihiyaul%20uloom%20part%205.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ১', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ২', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%A8%E0%A7%9F%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৩', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%A9%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৪', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%AA%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৫', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%AB%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মাআরিফুল হাদিস খণ্ড ৬', a:'মাওলানা মুহাম্মদ মানজুর নুমানি (রহ.)', d:'দৈনন্দিন জীবনের প্রতিটি ক্ষেত্রে হাদিসের নির্দেশনা — ঈমান, ইবাদত, আখলাক ও মুআমালাতের বিষয়ভিত্তিক হাদিস সংকলন ও ব্যাখ্যা (এমদাদিয়া লাইব্রেরী)।', pdf:'https://archive.org/download/hadithbanga/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8/%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%B0%E0%A6%BF%E0%A6%AB%E0%A7%81%E0%A6%B2%20%E0%A6%B9%E0%A6%BE%E0%A6%A6%E0%A7%80%E0%A6%B8%20%E0%A7%AC%E0%A6%B7%E0%A7%8D%E0%A6%A0%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1.pdf' },
- { t:'মুসনাদে আহমাদ খণ্ড ১', a:'ইমাম আহমদ ইবনে হাম্বল (রহ.)', d:'বিশাল হাদিস ভান্ডার মুসনাদে আহমাদের বাংলা অনুবাদ (ইসলামিক ফাউন্ডেশন) — বাংলায় প্রকাশিত দুই খণ্ড।', pdf:'https://archive.org/download/musnad-ahmad-bin-hanbal-bangla/Musnad_Ahmad_Part-1%20Bangla.pdf' },
- { t:'মুসনাদে আহমাদ খণ্ড ২', a:'ইমাম আহমদ ইবনে হাম্বল (রহ.)', d:'বিশাল হাদিস ভান্ডার মুসনাদে আহমাদের বাংলা অনুবাদ (ইসলামিক ফাউন্ডেশন) — বাংলায় প্রকাশিত দুই খণ্ড।', pdf:'https://archive.org/download/musnad-ahmad-bin-hanbal-bangla/Musnad_Ahmad_Part-2%20Bangla.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ১', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/1.%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%E0%A7%87%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ২', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%A8%E0%A7%9F%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%AE%E0%A6%B9%E0%A6%BF%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৩', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%A9%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%AE%E0%A6%B9%E0%A7%80%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A7%80%E0%A6%A8%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A7%80%E0%A6%B0%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৪', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%AA%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৫', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%AB%E0%A6%AE%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৬', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%AC%E0%A6%B7%E0%A7%8D%E0%A6%A0%20%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ম্যাসেজ', a:'ড. মিজানুর রহমান আজহারী', d:'আধুনিক মননে দ্বীনের ছোঁয়া — তরুণ প্রজন্মের জন্য কুরআন-সুন্নাহর আলোকে সাজানো ১২টি দিকনির্দেশনামূলক বার্তা; লেখকের প্রথম বই (গার্ডিয়ান পাবলিকেশন্স, ২০২১)।', pdf:'https://drive.google.com/uc?export=download&id=1MEtx-8tj1lOTN9ZxrWpyiWUXYLB6tjse' },
-];
-var KITAB_ALL = KITAB.concat(KITAB_EXTRA);
-
-/* v3.0: Kitab organised by madrasa class (জামাত). A book is filed under
-   a class ONLY when its own name/data places it there (owner's rule:
-   never guess); every other book stays under "আরো কিতাব" below the
-   class list. Classes with no books are not shown. */
-var KITAB_CLASSES = ['তাইসির জামাত', 'মিজান জামাত', 'নাহবেমির জামাত', 'হেদায়াতুন্নাহু জামাত', 'কাফিয়া জামাত', 'শরহে বেকায়া জামাত', 'জালালাইন জামাত', 'মিশকাত জামাত', 'দাওরায়ে হাদিস (তাকমিল)'];
-var KITAB_CLASS_OF = {
-  'বেহেশতি জেওর': ['তাইসির জামাত'],
-  'সহিহ বুখারি খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৬': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৬': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৬': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে ইবনে মাজাহ': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'ফার্সি কি পেহলি কিতাব': ['তাইসির জামাত'],
-  'উর্দু কি পেহলি কিতাব': ['তাইসির জামাত'],
-  'উর্দু কি দোসরি কিতাব': ['তাইসির জামাত'],
-  'সহজ নুজহাতুল কারী': ['তাইসির জামাত'],
-  'এসো আরবি শিখি (খণ্ড ১)': ['তাইসির জামাত'],
- 'এসো আরবি শিখি (খণ্ড ২)': ['তাইসির জামাত'],
- 'এসো আরবি শিখি (খণ্ড ৩)': ['তাইসির জামাত'],
- 'উর্দু কি তেসরি কিতাব': ['তাইসির জামাত'],
- 'কারিমা': ['মিজান জামাত'],
- 'সফওয়াতুল মাসাদির': ['মিজান জামাত'],
- 'বাকুরাতুল আদব': ['মিজান জামাত'],
- 'জামালুল কুরআন': ['মিজান জামাত'],
- 'আল ফিকহুল মুয়াসসার': ['নাহবেমির জামাত'],
- 'সীরাতে খাতামুল আম্বিয়া': ['নাহবেমির জামাত'],
- 'যাদুত তালিবিন': ['হেদায়াতুন্নাহু জামাত'],
- 'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ১)': ['কাফিয়া জামাত'],
- 'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ২)': ['কাফিয়া জামাত'],
- 'নাফহাতুল আরব': ['কাফিয়া জামাত'],
- 'আলফিয়াতুল হাদিস': ['কাফিয়া জামাত'],
- 'তালিমুল মুতা’য়াল্লিম': ['জালালাইন জামাত'],
- 'লামিয়াতুল মু’জিজাত': ['জালালাইন জামাত'],
- 'তাফসিরে বাইজাবি': ['মিশকাত জামাত'],
- 'দেওবন্দ আন্দোলন: ইতিহাস, ঐতিহ্য, অবদান': ['মিশকাত জামাত'],
-  'মিজান আত-তামরিন': ['মিজান জামাত'],
-  'পান্দেনামা': ['মিজান জামাত'],
-  'তারিখুল ইসলাম': ['মিজান জামাত'],
-  'শরহে মিয়াতে আমেল': ['নাহবেমির জামাত'],
-  'রাওজাতুল আদব': ['নাহবেমির জামাত'],
-  'গুলিস্তা': ['নাহবেমির জামাত'],
-  'ইলমুস সিগা': ['হেদায়াতুন্নাহু জামাত'],
-  'কায়লুবি': ['হেদায়াতুন্নাহু জামাত'],
-  'মান্তিক (তাইসিরুল মান্তিক)': ['হেদায়াতুন্নাহু জামাত'],
-  'শরহে জামি': ['কাফিয়া জামাত'],
-  'কানযুদ দাকায়েক খণ্ড ১': ['কাফিয়া জামাত'],
-  'কানযুদ দাকায়েক খণ্ড ২': ['কাফিয়া জামাত'],
-  'উসুলুশ শাশি': ['কাফিয়া জামাত'],
-  'শরহে তাহযিব': ['কাফিয়া জামাত'],
-  'দুরুসুল বালাগাত': ['কাফিয়া জামাত'],
-  'মুখতাসারুল মা\'আনি': ['শরহে বেকায়া জামাত'],
-  'শরহে বেকায়া খণ্ড ১': ['শরহে বেকায়া জামাত'],
-  'শরহে বেকায়া খণ্ড ২': ['শরহে বেকায়া জামাত'],
-  'মাকামাতে হারিরী': ['শরহে বেকায়া জামাত'],
-  'ইসলামী অর্থনীতি': ['জালালাইন জামাত'],
-  'শরহুল আকায়েদ খণ্ড ১': ['মিশকাত জামাত'],
-  'শরহুল আকায়েদ খণ্ড ২': ['মিশকাত জামাত'],
-  'নুখবাতুল ফিকার': ['মিশকাত জামাত'],
-  'মুয়াত্তা ইমাম মুহাম্মদ': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'বেহেশতী গাওহার': ['তাইসির জামাত', 'মিজান জামাত'],
-  'পাঞ্জেগঞ্জ': ['নাহবেমির জামাত'],
-  'ইলমুস সরফ': ['নাহবেমির জামাত'],
-  'মালাবুদ্দা মিনহু': ['নাহবেমির জামাত'],
-  'তারিখে মিল্লাত (২য় খণ্ড)': ['কাফিয়া জামাত'],
-  'সিরাজী': ['শরহে বেকায়া জামাত'],
-  'আল ফাউজুল কাবির': ['জালালাইন জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ১': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ২': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৩': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৪': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৫': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৬': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৭': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ১': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ২': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৩': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৪': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৫': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৬': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৯': ['মিশকাত জামাত'],
-  'নুরুল ইজাহ': ['হেদায়াতুন্নাহু জামাত'],
-  'আকীদাতুত তাহাবী': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ১': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ২': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৩': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৪': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৫': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৬': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৭': ['জালালাইন জামাত'],
-  'হেদায়েতুন নাহু': ['হেদায়াতুন্নাহু জামাত'],
-  'কাফিয়া': ['কাফিয়া জামাত'],
-  'মিযানুস সরফ': ['মিজান জামাত'],
-  'তালিমুল ইসলাম': ['তাইসির জামাত'],
-  'নুরুল আনওয়ার (কিতাবুল্লাহ)': ['শরহে বেকায়া জামাত'],
-  'নুরুল আনওয়ার (কিতাবুস সুন্নাহ)': ['জালালাইন জামাত'],
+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FFFFABRRRQAUUUUAFFFFABSEZpaKACiiigBMe5paKKACkxS0UAJgUtFFABSYpaKAExS0UUAFFFFABRRRQAmKMUtFACYApaKKAExRjilooAMCiiigAoxRRQAmKXFFFABSEZpaKAExS0UUAJgUYpaKACjFFFABRRRQAmKWiigAooooAKKKKAAjNJj3paKADFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB/9k=" alt="Muslim Path লোগো" style="width:76px; height:76px; border-radius:18px; border:2px solid var(--gold)" />' +
+      '<h3 style="margin:10px 0 4px; font-size:21px">Muslim Path-এ স্বাগতম</h3>' +
+      '<p class="sub" style="margin:0 auto 16px; max-width:430px">সাইন ইন করলে আপনার তাসবিহের হিসাব, নামাজ ট্র্যাকার ও বুকমার্ক আপনার প্রোফাইলের সঙ্গে যুক্ত থাকবে। সাইন ইন ছাড়াও গেস্ট হিসেবে অ্যাপের সব ফিচার ব্যবহার করা যাবে।</p>' +
+      '<div style="max-width:400px; margin:0 auto">' +
+      '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
+      '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: v4.2</p>' +
+      '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
+      '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
+      '<button class="btn gold" id="pfCreate" style="width:100%">প্রোফাইল তৈরি করুন</button>' +
+      '<p class="sub" style="margin:10px 0 0">প্রোফাইল ও হিসাব শুধু এই সেশনে থাকে — পেজ বন্ধ করলে মুছে যাবে।</p>' +
+      '</div></div>';
+    $('googleBtn').addEventListener('click', googleSignInFn);
+    if (BOOKMARKS.length){
+      box.innerHTML += '<div class="card"><h3 style="margin:0 0 4px">আমার বুকমার্ক</h3>' +
+        '<p class="sub" style="margin:0 0 10px">গেস্ট হিসেবে এই সেশনে সংরক্ষিত — প্রোফাইল তৈরি করলেও এগুলো থাকবে।</p>' +
+        BOOKMARKS.map(function(b, i){
+          return '<button class="bmk" data-open-bmk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
+        }).join('') + '</div>';
+    }
+    $('pfCreate').addEventListener('click', function(){
+      var name = $('pfName').value.trim();
+      if (!name){ toast('আগে আপনার নাম লিখুন'); $('pfName').focus(); return; }
+      PROFILE = { name: name };
+      try { localStorage.setItem('di_profile', JSON.stringify(PROFILE)); } catch(e){}
+      renderProfileChip(); renderProfile();
+      toast('স্বাগতম, ' + name + '! আপনার প্রোফাইল তৈরি হয়েছে');
+    });
+    return;
+  }
+  var initial = PROFILE.name.trim().charAt(0) || 'ম';
+  var bmkHtml = BOOKMARKS.length ? BOOKMARKS.map(function(b, i){
+    return '<button class="bmk" data-open-bmk="' + i + '"><span>🔖</span><span>' + esc(b.label) + '<small>' + esc(b.sub) + '</small></span><span class="del" data-del-bmk="' + i + '" role="button" aria-label="বুকমার্ক সরান">✕</span></button>';
+  }).join('') : '<p class="sub" style="margin:0">এখনো কোনো বুকমার্ক নেই। কুরআন পড়ার সময় "বুকমার্ক করুন" বা হাদিস কার্ডের "বুকমার্ক" বোতামে চাপ দিলে এখানে জমা হবে।</p>';
+  var avatarHtml = '<div class="avatar">' + esc(initial) + '</div>';
+  if (PROFILE.google && PROFILE.photo){
+    /* v3.8 (items 4+6): আসল Google প্রোফাইল ছবি (বড় =s256-c সংস্করণ), চারপাশে ধীরে ঘূর্ণায়মান হরেক-রঙের রিং; ছবি লোড না হলে নামের অক্ষরটাই থাকে */
+    avatarHtml = '<div class="pf-ring"><div class="avatar" style="border-color:transparent">' + esc(initial) + '<img src="' + esc(gpUrl(PROFILE.photo)) + '" alt="" referrerpolicy="no-referrer" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover" onerror="this.remove()" /></div></div>';
+  }
+  box.innerHTML = '<div class="card" style="text-align:center; padding:24px 20px">' +
+    avatarHtml +
+    '<h3 style="margin:10px 0 2px; font-size:22px">' + esc(PROFILE.name) + '</h3>' +
+    '<p class="sub" style="margin:0">' + (PROFILE.google ? ('Google অ্যাকাউন্ট' + (PROFILE.email ? ' • ' + esc(PROFILE.email) : '')) : 'সেশন প্রোফাইল • গেস্ট অ্যাকাউন্ট') + '</p>' +
+    (PROFILE.google ? '' : '<div style="max-width:400px; margin:14px auto 0"><button class="gbtn" id="googleBtn2">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button><p id="googleNote2" class="sub" style="margin:10px 0 0; display:none"></p></div>') +
+    '<div class="pstats">' +
+    '<div class="st"><b>' + bn(trackerDoneCount()) + '/৫</b><span>আজকের নামাজ</span></div>' +
+    '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
+    '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
+    '</div>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: v4.2</p>' +
+    '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
+    '</div>' +
+    '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">আমার বুকমার্ক</h3>' + bmkHtml + '</div>';
+  var gb2 = $('googleBtn2'); if (gb2) gb2.addEventListener('click', googleSignInFn);
+  $('pfOut').addEventListener('click', function(){
+      if (PROFILE && PROFILE.google && window.Capacitor){
+        faCall('signOut').catch(function(){});
+      }
+      try { localStorage.removeItem('di_profile'); } catch(e){}
+    PROFILE = null;
+    renderProfileChip(); renderProfile();
+    toast('আপনি গেস্ট হিসেবে আছেন');
+  });
+}
+var _pcb = $('profileChip'); if (_pcb) { _pcb.addEventListener('click', function(){ showView('profile'); renderProfile(); }); }
+renderProfileChip();
+renderProfile();
+if (window.Capacitor){
+  faCall('getCurrentUser').then(function(r){
+    var u = r && r.user;
+    if (u){
+      PROFILE = { name: u.displayName || (u.email ? u.email.split('@')[0] : 'ব্যবহারকারী'), email: u.email || '', photo: u.photoUrl || '', google: true };
+      try { localStorage.setItem('di_profile', JSON.stringify(PROFILE)); } catch(e){}
+      renderProfileChip(); renderProfile();
+    }
+  }).catch(function(){});
+}
+</script>
+<script>
+/* ================= Per-ayah tafsir ================= */
+var TAFSIR_AYAH = {
+ '1:1': 'প্রতিটি ভালো কাজ আল্লাহর নামে শুরু করাই সুন্নাত। "রহমান" অর্থ যাঁর দয়া দুনিয়ায় সব সৃষ্টিকে বেষ্টন করে আছে; "রহিম" অর্থ যিনি আখিরাতে বিশেষভাবে মুমিনদের প্রতি দয়ালু। (তাফসিরে ইবনে কাসির)',
+ '1:2': 'সব ধরনের প্রশংসা ও কৃতজ্ঞতা একমাত্র আল্লাহরই প্রাপ্য, কারণ তিনি সমগ্র বিশ্বজগতের সৃষ্টিকর্তা, মালিক ও প্রতিপালক — ধীরে ধীরে সবকিছুকে পূর্ণতার দিকে নিয়ে যান।',
+ '1:3': 'আল্লাহর রহমতের বিশালতা আবার স্মরণ করানো হয়েছে, যাতে বান্দা ভয়ের পাশাপাশি আশা নিয়েও তাঁর দিকে এগিয়ে যায়।',
+ '1:4': 'প্রতিদান দিবস (কিয়ামত) এর একচ্ছত্র মালিক আল্লাহ; সেদিন কারো কোনো কর্তৃত্ব থাকবে না। এই আয়াত মানুষকে জবাবদিহিতার ভয়ে সৎকর্মে উদ্বুদ্ধ করে।',
+ '1:5': 'তাওহিদের সারকথা: ইবাদত (নামাজ, রোজা, দোয়া, মানত ইত্যাদি) শুধু আল্লাহর জন্যই এবং সাহায্যও চাইতে হবে শুধু তাঁর কাছেই। প্রথমে ইবাদতের কথা, পরে সাহায্য চাওয়ার কথা — কারণ ইবাদতই উদ্দেশ্য, সাহায্য তার উপায়।',
+ '1:6': 'সিরাতুল মুস্তাকিম অর্থাৎ সরল পথ — যা আল্লাহর সন্তুষ্টি ও জান্নাত পর্যন্ত পৌঁছে দেয়। এটাই সূরা ফাতিহার প্রধান দোয়া; তাই এই সূরা ছাড়া নামাজ হয় না।',
+ '1:7': 'নেয়ামতপ্রাপ্তরা হলেন নবী, সিদ্দিক, শহীদ ও সালেহিন (সূরা আন-নিসা: ৬৯)। "মাগদুব" অর্থ যারা জেনে-বুঝে সত্য প্রত্যাখ্যান করে আল্লাহর গজবের পাত্র হয়েছে; "দাল্লিন" অর্থ যারা অজ্ঞতায় পথভ্রষ্ট হয়েছে। মুসলিম প্রতিদিন নামাজে এই দুই পথ থেকে বাঁচার দোয়া করে।',
+ '2:45': 'সবর (ধৈর্য) ও নামাজ — এই দুটিকে আল্লাহ সাহায্য লাভের মাধ্যম বানিয়েছেন। নামাজে মনোযোগী (খাশিয়িন) ছাড়া অন্যদের কাছে এটি ভারী মনে হয়।',
+ '2:152': 'আল্লাহকে স্মরণ (যিকির, নামাজ, কুরআন তিলাওয়াত) করলে আল্লাহও বান্দাকে স্মরণ করেন — অর্থাৎ রহমত ও মাগফিরাত দান করেন। নেয়ামতের কৃতজ্ঞতা করা ওয়াজিব; অকৃতজ্ঞতা গুনাহ।',
+ '2:153': 'বিপদে ধৈর্য ও নামাজের মাধ্যমে সাহায্য চাওয়ার নির্দেশ। "আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন" — অর্থাৎ তাঁর সাহায্য, তাওফিক ও রহমত তাদের সঙ্গে থাকে।',
+ '2:155': 'ভয়, ক্ষুধা, জান-মাল ও ফল-ফসলের ক্ষতি দিয়ে পরীক্ষা অবশ্যম্ভাবী — এটি মুমিনের জীবনের নিয়ম। সুসংবাদ কেবল ধৈর্যশীলদের জন্য।',
+ '2:156': 'ধৈর্যশীলদের পরিচয়: বিপদে তারা বলে "ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন" — আমরা আল্লাহরই এবং তাঁর দিকেই ফিরে যাব। এই বাক্যে তাওহিদ, আত্মসমর্পণ ও আখিরাতের বিশ্বাস নিহিত।',
+ '2:185': 'রমজান মাসেই কুরআন নাজিল শুরু হয়; এই মাসে রোজা ফরজ। অসুস্থ ও মুসাফিরের জন্য ছাড় রয়েছে — পরে কাজা করতে হবে। "আল্লাহ তোমাদের জন্য সহজতা চান, কঠিনতা চান না" — শরিয়তের একটি মৌলিক নীতি।',
+ '2:186': 'আল্লাহ বান্দার অতি নিকটে; দোয়াকারীর দোয়া তিনি কবুল করেন। শর্ত হলো তাঁর ডাকে সাড়া দেওয়া ও ঈমান রাখা — তাহলেই সঠিক পথ পাওয়া যায়।',
+ '2:201': 'এটি সবচেয়ে সর্বাঙ্গীণ দোয়া: দুনিয়ার কল্যাণ (সুস্থতা, হালাল রিজিক, নেক আমল), আখিরাতের কল্যাণ (জান্নাত) এবং জাহান্নাম থেকে মুক্তি — তিনটিই একসঙ্গে চাওয়া হয়েছে। রাসূলুল্লাহ ﷺ এই দোয়া বেশি পড়তেন।',
+ '2:255': 'আয়াতুল কুরসি — কুরআনের শ্রেষ্ঠ আয়াতগুলোর একটি। এতে আল্লাহর একত্ব, চিরঞ্জীবতা, সবকিছুর ধারণ-ক্ষমতা, ঘুম-তন্দ্রা থেকে পবিত্রতা, আসমান-জমিনের মালিকানা, তাঁর অনুমতি ছাড়া সুপারিশের অসম্ভবতা, সর্বব্যাপী জ্ঞান এবং কুরসির (তাঁর জ্ঞান ও কর্তৃত্বের) বিশালতা বর্ণিত হয়েছে। (তাফসিরে ইবনে কাসির)',
+ '2:256': 'ধর্মে কোনো জবরদস্তি নেই — হেদায়েত ও গোমরাহি স্পষ্ট হয়ে যাওয়ার পর ঈমান স্বেচ্ছায় গ্রহণের বিষয়। তাগুত (আল্লাহ ছাড়া যার ইবাদত করা হয়) কে অস্বীকার করে আল্লাহর প্রতি ঈমান আনলেই মজবুত হাতল ধরা হয়।',
+ '2:257': 'আল্লাহ মুমিনদের অভিভাবক (ওলি); তিনি তাদের কুফর ও অজ্ঞতার অন্ধকার থেকে ঈমানের আলোতে বের করে আনেন। বিপরীতে কাফেরদের অভিভাবক তাগুত, যারা তাদের আলো থেকে অন্ধকারে নিয়ে যায়।',
+ '2:285': 'রাসূল ﷺ ও মুমিনগণ আল্লাহ, ফেরেশতা, কিতাবসমূহ ও রাসূলগণের প্রতি ঈমান এনেছেন — রাসূলদের মধ্যে কোনো পার্থক্য (কাউকে মানা, কাউকে অস্বীকার) করেন না। "শুনলাম ও আনুগত্য করলাম" — এটাই মুমিনের জবাব।',
+ '2:286': 'আল্লাহ কাউকে তার সাধ্যের বাইরে দায়িত্ব দেন না। প্রত্যেকে নিজের অর্জিত পুণ্য ও পাপের ফল পাবে। আয়াতের শেষাংশের দোয়াগুলো আল্লাহ নিজে শিখিয়ে দিয়েছেন; হাদিসে এসেছে, রাতে এই দুই আয়াত (২৮৫–২৮৬) পড়লে তা যথেষ্ট হয়। (সহিহ বুখারি: ৫০০৯)',
+ '3:26': 'সব রাজত্ব ও ক্ষমতার প্রকৃত মালিক আল্লাহ; তিনি যাকে চান ক্ষমতা ও সম্মান দেন, যার থেকে চান ছিনিয়ে নেন। দুনিয়ার উত্থান-পতন তাঁর ইচ্ছার অধীন — তাই ক্ষমতাবানদের ভয়ে নয়, আল্লাহর ভয়েই চলতে হয়।',
+ '3:139': 'উহুদের পরাজয়ের পর মুসলিমদের সান্ত্বনা: দুর্বল হয়ো না, দুঃখ করো না — সত্যিকারের মুমিন হলে চূড়ান্ত বিজয় তোমাদেরই। পরাজয় সাময়িক পরীক্ষা মাত্র।',
+ '13:28': 'অন্তরের প্রকৃত প্রশান্তি (তুমানিনা) পাওয়া যায় আল্লাহর যিকিরে — দুনিয়ার সম্পদ ও ভোগে নয়। যিকির অর্থ নামাজ, কুরআন তিলাওয়াত ও আল্লাহর স্মরণের সব রূপ।',
+ '14:7': 'আল্লাহর ঘোষণা: নেয়ামতের কৃতজ্ঞতা (শুকর) করলে তিনি নেয়ামত আরও বাড়িয়ে দেন; আর অকৃতজ্ঞতা করলে তাঁর শাস্তি কঠিন। শুকর হয় অন্তরের স্বীকৃতি, মুখের প্রশংসা ও নেয়ামতকে সৎকাজে ব্যবহারের মাধ্যমে।',
+ '36:58': 'জান্নাতবাসীদের জন্য সবচেয়ে বড় সম্মান: পরম দয়ালু রবের পক্ষ থেকে সরাসরি "সালাম" — শান্তির অভিবাদন। সব নেয়ামতের ঊর্ধ্বে এই মর্যাদা।',
+ '40:60': 'আল্লাহ নিজে দোয়ার আহ্বান করে কবুলের প্রতিশ্রুতি দিয়েছেন। হাদিসে এসেছে, "দোয়াই ইবাদত" (তিরমিযি: ২৯৬৯)। যারা অহংকারে ইবাদত থেকে মুখ ফিরিয়ে নেয়, তাদের জন্য অপমানজনক জাহান্নামের হুশিয়ারি রয়েছে।',
+ '55:13': 'সূরা আর-রাহমানে এই আয়াতটি ৩১ বার এসেছে। প্রতিটি নেয়ামত বর্ণনার পর মানুষ ও জিন — উভয় সম্প্রদায়কে প্রশ্ন করা হচ্ছে: এত নেয়ামতের পরও কোনটি অস্বীকার করবে? এটি কৃতজ্ঞতার দিকে বারবার আহ্বান।',
+ '65:3': 'যে আল্লাহর ওপর তাওয়াক্কুল (ভরসা) করে, আল্লাহ তার জন্য যথেষ্ট হন এবং এমন উৎস থেকে রিজিক দেন যা সে কল্পনাও করেনি। তাওয়াক্কুল অর্থ চেষ্টা করে ফলাফল আল্লাহর হাতে ছেড়ে দেওয়া।',
+ '67:1': 'সার্বভৌম কর্তৃত্ব একমাত্র আল্লাহর হাতে; তিনি সবকিছুর ওপর ক্ষমতাবান। "তাবারাকা" অর্থ তাঁর কল্যাণ ও মাহাত্ম্য অপরিসীম।',
+ '67:2': 'মৃত্যু ও জীবন সৃষ্টির উদ্দেশ্য পরীক্ষা: কে সবচেয়ে উত্তম আমল করে — আমলের পরিমাণ নয়, মান (ইখলাস ও সুন্নাহ অনুযায়ী হওয়া) ই এখানে বিবেচ্য।',
+ '94:5': 'নিশ্চয় কষ্টের সঙ্গেই স্বস্তি রয়েছে — কষ্টের পরে নয়, সঙ্গে। অর্থাৎ প্রতিটি সংকটের ভেতরেই মুক্তির বীজ থাকে; একটি কষ্ট দুটি স্বস্তিকে হারাতে পারে না।',
+ '94:6': 'আগের আয়াতের বক্তব্য জোর দিয়ে পুনরাবৃত্তি করা হয়েছে, যাতে রাসূল ﷺ ও প্রতিটি মুমিন নিশ্চিত থাকে: কষ্ট স্থায়ী নয়, স্বস্তি অবশ্যম্ভাবী।',
+ '97:1': 'লাইলাতুল কদরে পুরো কুরআন লাওহে মাহফুজ থেকে প্রথম আসমানে নাজিল হয়; এরপর ২৩ বছরে ধাপে ধাপে রাসূল ﷺ-এর ওপর অবতীর্ণ হয়। (তাফসিরে ইবনে কাসির)',
+ '97:3': 'এই এক রাতের ইবাদত হাজার মাস (৮৩ বছর ৪ মাস) এর ইবাদতের চেয়ে উত্তম — এমন ব্যক্তির জন্যও সম্ভব যার পুরো জীবনই ৮৩ বছর নয়। এটি উম্মতে মুহাম্মদির জন্য বিশেষ অনুগ্রহ।',
+ '97:4': 'এই রাতে ফেরেশতাগণ ও "রূহ" (জিবরাইল আ.) আল্লাহর হুকুমে প্রতিটি নির্ধারিত বিষয় নিয়ে পৃথিবীতে অবতরণ করেন — তাই রাতটি বরকতময়।',
+ '97:5': 'ফজর উদয় পর্যন্ত পুরো রাতটাই শান্তি ও কল্যাণে ভরা; শয়তানের অনিষ্ট থেকে এটি সুরক্ষিত রাত।',
+ '103:1': 'আল্লাহ সময়ের শপথ করেছেন — সময় মানুষের জীবনের মূলধন; তা কাজে লাগানো বা নষ্ট করার ওপরই সাফল্য-ব্যর্থতা নির্ভর করে।',
+ '103:2': 'সমগ্র মানবজাতি ক্ষতির মধ্যে রয়েছে — কারণ জীবন নামের পুঁজি প্রতিদিন কমছে, অথচ অধিকাংশ মানুষ তা আখিরাতের কাজে লাগায় না।',
+ '103:3': 'ক্ষতি থেকে বাঁচার চার শর্ত: (১) ঈমান, (২) নেক আমল, (৩) পরস্পরকে সত্যের উপদেশ (দাওয়াত ও সৎকাজের আদেশ), (৪) পরস্পরকে ধৈর্যের উপদেশ। শুধু নিজে ভালো হওয়া যথেষ্ট নয় — অন্যকে ভালোর দিকে ডাকাও শর্ত।',
+ '108:1': 'কাউসার অর্থ প্রচুর কল্যাণ; বিশেষভাবে জান্নাতে রাসূলুল্লাহ ﷺ-কে দেওয়া হাউজ/নহরের নাম কাউসার। মক্কার কাফেররা তাঁকে "আবতার" (নির্বংশ) বলায় সান্ত্বনা হিসেবে এই সূরা নাজিল হয়।',
+ '108:2': 'নেয়ামতের শুকরিয়া: নামাজ শুধু আল্লাহর জন্য এবং কুরবানিও শুধু তাঁর নামে — ইবাদতে কাউকে শরিক করা যাবে না।',
+ '108:3': 'প্রকৃত নির্বংশ তারাই যারা রাসূল ﷺ-এর শত্রু; আর তাঁর নাম ও বাণী যুগে যুগে জীবিত থাকবে — ইতিহাসই এর প্রমাণ।',
+ '109:6': 'তাওহিদে কোনো আপস নেই: কাফেররা প্রস্তাব দিয়েছিল এক বছর একে অপরের উপাস্যের ইবাদত করার — তার জবাবে এই স্পষ্ট ঘোষণা। নিজের ধর্মে অবিচল থাকা ও অন্যের ধর্মে হস্তক্ষেপ না করা — দুটোই এখানে শিক্ষা।',
+ '112:1': 'আল্লাহ এক ও অদ্বিতীয় — তাঁর সত্তা, গুণাবলি ও ইবাদতে কোনো শরিক নেই। এই সূরা তাওহিদের বিশুদ্ধ ঘোষণা।',
+ '112:2': '"সামাদ" অর্থ: তিনি সবার প্রয়োজন পূরণকারী, সবাই তাঁর মুখাপেক্ষী; অথচ তিনি কারো মুখাপেক্ষী নন, তাঁর কোনো অভাব নেই।',
+ '112:3': 'আল্লাহ কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি — সন্তান ও পিতা-মাতার সম্পর্ক থেকে তিনি পবিত্র। এটি খ্রিস্টান ও মুশরিকদের ভ্রান্ত ধারণার জবাব।',
+ '112:4': 'তাঁর সমতুল্য, সমকক্ষ বা সদৃশ কেউ নেই — কোনো দিক থেকেই সৃষ্টির সঙ্গে তাঁর তুলনা চলে না।',
+ '113:1': 'ভোরের রবের কাছে আশ্রয় — যিনি অন্ধকার বিদীর্ণ করে আলো আনেন, তিনিই সব অনিষ্ট দূর করতে সক্ষম। এই সূরা ও সূরা আন-নাস মিলে "মুআওয়িযাতাইন"; সকাল-সন্ধ্যায় পড়া সুন্নাত।',
+ '114:1': 'মানুষের রব, বাদশাহ ও ইলাহ — এই তিনটি গুণ উল্লেখ করে আশ্রয় চাওয়া হয়েছে গোপনে কুমন্ত্রণাদাতা শয়তানের থেকে, যে মানুষের বুকে ওয়াসওয়াসা দিয়ে পিছিয়ে যায়। কুরআনের শেষ সূরাটি সুরক্ষার দোয়া দিয়ে শেষ হয়েছে।'
 };
-var kitabClass = null;
-var kitabOpenIdx = -1;
-window.kitabClassOpen = false;
-function kitabClassesOf(k
+$('readerBody').addEventListener('click', function(e){
+  var b = e.target.closest('[data-tafsir]'); if (!b) return;
+  var box = $('tfs-' + b.getAttribute('data-tafsir'));
+  if (!box) return;
+  box.classList.toggle('hidden');
+  b.textContent = box.classList.contains('hidden') ? 'তাফসির দেখুন' : 'তাফসির লুকান';
+});
+</script>
+<script>
+/* ================= New sections: tilawat, kitab, articles, quran shikkha, taleem, amal, roza, sunnah, mosque, bayan, fitra, hijri calendar, dua bookmarks, last read ================= */
+
+/* ---------- Tilawat (full-surah audio) ---------- */
+var tilSurah = null;
+var TIL_RECITER = 'ar.mahermuaiqly';
+/* Full-surah audio per reciter — every source HTTP-verified on 2026-11-28 (range checks, 206 audio/mpeg for surahs 1, 2, 36, 114).
+   Maher / Husary / Minshawi / Hani Ar-Rifai: mp3quran CDN Hafs-Murattal sets (114 surahs each).
+   Alafasy / Abdul Basit: Islamic Network full-surah endpoint. That endpoint returns 403 for
+   husary / minshawi / hanirifai, so those three use their verified mp3quran sets instead. */
+var TIL_MP3QURAN = { 'ar.mahermuaiqly': 'maher-muaiqly/r1', 'ar.husary': 'mahmoud-husary/r1', 'ar.minshawi': 'muhammad-minshawi/r1', 'ar.hanirifai': 'hani-rifai/r1' };
+function tilUrl(n){
+  var mq = TIL_MP3QURAN[TIL_RECITER];
+  if (mq) return 'https://cdn.mp3quran.net/audio/' + mq + '/' + ('00' + n).slice(-3) + '.mp3';
+  return 'https://cdn.islamic.network/quran/audio-surah/128/' + TIL_RECITER + '/' + n + '.mp3';
+}
+var tilCached = {}, tilDownloading = {};
+function tilRefreshCache(done){
+  if (!('caches' in window)){ if (done) done(); return; }
+  caches.open(AUDIO_CACHE).then(function(c){ return c.keys(); }).then(function(reqs){
+    var map = {};
+    reqs.forEach(function(r){ map[r.url] = true; });
+    tilCached = map;
+    if (done) done();
+  }).catch(function(){ if (done) done(); });
+}
+function buildTilawat(){
+  if (typeof QURAN === 'undefined' || !QURAN) return;
+  var q = ($('tilSearch').value || '').trim();
+  var html = '';
+  QURAN.surahs.forEach(function(s, i){
+    if (q && (SURA_BN[i] + ' ' + s.n).indexOf(q) === -1) return;
+    var playing = tilSurah === s.n && !player.paused;
+    var url = tilUrl(s.n);
+    var dl = tilDownloading[url]
+      ? '<button class="btn" data-til-dl="' + s.n + '" disabled style="padding:7px 11px; font-size:13.5px">ডাউনলোড হচ্ছে…</button>'
+      : tilCached[url]
+        ? '<button class="btn" data-til-dl="' + s.n + '" disabled style="padding:7px 11px; font-size:13.5px">✓ ডাউনলোড হয়েছে</button>'
+        : '<button class="btn" data-til-dl="' + s.n + '" style="padding:7px 11px; font-size:13.5px">⬇ ডাউনলোড</button>';
+    html += '<div class="sitem"><span class="no"><i>' + bn(s.n) + '</i></span><span class="tt"><b>সূরা ' + SURA_BN[i] + ' (' + s.ar + ')</b><span>' + bn(s.cnt) + ' আয়াত • ' + (s.rev === 'Makki' ? 'মাক্কী' : 'মাদানী') + '</span></span>' +
+      '<button class="btn gold" data-til-play="' + s.n + '" style="padding:7px 11px; font-size:13.5px">' + (playing ? '❚❚ চলছে' : '▶ শুনুন') + '</button>' + dl + '</div>';
+  });
+  $('tilList').innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
+}
+function tilDownload(n){
+  var url = tilUrl(n);
+  if (tilCached[url] || tilDownloading[url]) return;
+  if (!('caches' in window)){ toast('এই ডিভাইসে ডাউনলোড সুবিধা নেই'); return; }
+  tilDownloading[url] = true; buildTilawat();
+  function done(ok){
+    delete tilDownloading[url];
+    if (ok){ tilCached[url] = true; toast('✓ ডাউনলোড হয়েছে — এখন নেট ছাড়াই শোনা যাবে'); }
+    else toast('ডাউনলোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');
+    buildTilawat();
+  }
+  caches.open(AUDIO_CACHE).then(function(c){
+    c.match(url).then(function(m){
+      if (m){ done(true); return; }
+      c.add(url).then(function(){ done(true); }).catch(function(){ done(false); });
+    }).catch(function(){ done(false); });
+  }).catch(function(){ done(false); });
+}
+loadQuran(function(){ tilRefreshCache(function(){ buildTilawat(); }); });
+$('tilSearch').addEventListener('input', buildTilawat);
+$('tilReciter').addEventListener('change', function(){
+  TIL_RECITER = this.value;
+  if (tilSurah){ stopAudio(); tilSurah = null; }
+  tilRefreshCache(function(){ buildTilawat(); });
+  toast('ক্বারী পরিবর্তন করা হয়েছে');
+});
+$('tilList').addEventListener('click', function(e){
+  var dlb = e.target.closest('[data-til-dl]');
+  if (dlb){ tilDownload(+dlb.getAttribute('data-til-dl')); return; }
+  var b = e.target.closest('[data-til-play]'); if (!b) return;
+  var n = +b.getAttribute('data-til-play');
+  if (tilSurah === n && !player.paused){ player.pause(); }
+  else { stopAudio(); tilSurah = n; playAudioSmart(tilUrl(n)); }
+  setTimeout(buildTilawat, 80);
+});
+player.addEventListener('ended', function(){ if (tilSurah){ tilSurah = null; buildTilawat(); } });
+player.addEventListener('pause', function(){ if (tilSurah && currentView === 'tilawat') setTimeout(buildTilawat, 80); });
+
+
+/* ---------- Kitab ---------- */
+var KITAB = [
+ { t:'ফিকহুস সুন্নাহ', a:'সাইয়েদ সাবেক (রহ.)', d:'ইবাদতের ফিকহ — পবিত্রতা, নামাজ, রোজা, যাকাত ও হজের মাসআলা কুরআন-হাদিসের দলিলসহ সহজ ভাষায়। চার মাযহাবের মতামতের তুলনামূলক আলোচনাও রয়েছে।' },
+ { t:'বেহেশতি জেওর', a:'মাওলানা আশরাফ আলী থানভি (রহ.)', d:'মহিলাদের জন্য রচিত বিখ্যাত ফিকহের বই — ঈমান, ইবাদত, বিবাহ, পর্দা ও দৈনন্দিন জীবনের মাসআলা। উপমহাদেশের ঘরে ঘরে পঠিত।' },
+ { t:'আর-রাহিকুল মাখতুম (সীরাতে নববি)', a:'আল্লামা সফিউর রহমান মোবারকপুরি (রহ.)', d:'রাসূলুল্লাহ ﷺ-এর পূর্ণাঙ্গ জীবনী — জন্ম থেকে ওফাত পর্যন্ত ধারাবাহিক ও প্রামাণ্য বর্ণনা। মক্কা শরিফে অনুষ্ঠিত বিশ্ব সীরাত প্রতিযোগিতায় প্রথম পুরস্কারপ্রাপ্ত গ্রন্থ।' },
+ { t:'হিসনুল মুসলিম', a:'ড. সাইদ ইবন আলি আল-কাহতানি', d:'কুরআন ও সহিহ হাদিস থেকে সংকলিত দৈনন্দিন দোয়া ও যিকিরের ছোট্ট কিন্তু অমূল্য বই — সকাল-সন্ধ্যার আমল, ঘুম, খাবার, সফরসহ জীবনের প্রতিটি মুহূর্তের দোয়া।' },
+];
+var KITAB_PDF = {
+ 'ফিকহুস সুন্নাহ': { pdf: 'https://boisomogro.com/?bsg_dl=59356' },
+ 'বেহেশতি জেওর': { pdf: 'https://archive.org/download/kawmi/T-Beheshte-jewor%5BAlmodina.com%5D_text.pdf' },
+ 'আর-রাহিকুল মাখতুম (সীরাতে নববি)': { pdf: 'https://archive.org/download/ar-rahikul-makhtum-somokalin/%E0%A6%86%E0%A6%B0%20%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%95%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%96%E0%A6%A4%E0%A7%81%E0%A6%AE%20-%20%E0%A6%B8%E0%A6%AE%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%A8.pdf' },
+ 'হিসনুল মুসলিম': { pdf: 'https://archive.org/download/HisnulMuslimBangla/Hisnul%20Muslim%20%28Bangla%29.pdf' },
+};
+var KITAB_EXTRA = [
+ { t:'রিয়াদুস সালেহিন খণ্ড ১', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1444/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'রিয়াদুস সালেহিন খণ্ড ২', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1445/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%A8%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'রিয়াদুস সালেহিন খণ্ড ৩', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1701/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%A9%E0%A6%AF%E0%A6%BC%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'রিয়াদুস সালেহিন খণ্ড ৪', a:'ইমাম আবু যাকারিয়া আন-নববি (রহ.) (মৃ. ৬৭৬ হি.)', d:'কুরআনের আয়াত ও প্রায় ১,৯০০ হাদিসের অনন্য সংকলন — তাকওয়া, সবর, সত্যবাদিতা, পিতামাতার হক, প্রতিবেশীর হকসহ দৈনন্দিন জীবনের প্রায় সব বিষয়ে অধ্যায় সাজানো। ঘরের তালিম ও ব্যক্তিগত পাঠের জন্য সবচেয়ে উপযোগী বইগুলোর একটি।', pdf:'https://archive.org/download/20200723_20200723_1458/%E0%A6%B0%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B9%E0%A7%80%E0%A6%A8%20%E0%A7%AA%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%95%20%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A7%83%E0%A6%95%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A6%BF%E0%A6%A4.pdf' },
+ { t:'ফাজায়েলে আমল খণ্ড ১', a:'শায়খুল হাদিস মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'নামাজ, কুরআন তিলাওয়াত, যিকির, রমজান, হজ ও দাওয়াতের ফজিলত-বিষয়ক হাদিসের সংকলন — ফাজায়েলে কুরআন, ফাজায়েলে নামাজ, ফাজায়েলে রমজান ইত্যাদি খণ্ডে বিভক্ত; তালিমের মজলিসে বহুল পঠিত।', pdf:'https://archive.org/download/offlinedeeniapp_202107/fazail%20Amal%201.pdf' },
+ { t:'ফাজায়েলে আমল খণ্ড ২', a:'শায়খুল হাদিস মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'নামাজ, কুরআন তিলাওয়াত, যিকির, রমজান, হজ ও দাওয়াতের ফজিলত-বিষয়ক হাদিসের সংকলন — ফাজায়েলে কুরআন, ফাজায়েলে নামাজ, ফাজায়েলে রমজান ইত্যাদি খণ্ডে বিভক্ত; তালিমের মজলিসে বহুল পঠিত।', pdf:'https://archive.org/download/www.eelm.weebly.com_201512/Fazail-E-Amal2-Fazail-E-Darud-Hajj-sadakat%20MaulanaZakariah.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ১', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%201.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ২', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%202.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৩', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%203.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৪', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%204.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৫', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-%205.pdf' },
+ { t:'তাফসিরে মারফুল কুরআন খণ্ড ৬', a:'মুফতি মুহাম্মদ শাফি (রহ.)', d:'উর্দু ভাষায় রচিত সহজ ও নির্ভরযোগ্য তাফসির; বাংলা অনুবাদও বহুল প্রচলিত। প্রতি সূরার সারসংক্ষেপ ও আয়াতের ব্যাখ্যা সাধারণ পাঠকের উপযোগী করে লেখা।', pdf:'https://archive.org/download/maariful-quran-bangla-by-mufti-shafi-usmani/MaarifulQuran%20Bangla%20By%20Mufti%20Shafi%20Usmani-

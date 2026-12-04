@@ -1,79 +1,425 @@
-বব্যাপী'],['الْحَكِيمُ','আল-হাকিম','প্রজ্ঞাময়'],['الْوَدُودُ','আল-ওয়াদুদ','পরম প্রেমময়'],['الْمَجِيدُ','আল-মাজিদ','মহাগৌরবময়'],['الْبَاعِثُ','আল-বায়িস','পুনরুত্থানকারী'],['الشَّهِيدُ','আশ-শাহিদ','সর্বসাক্ষী'],['الْحَقُّ','আল-হাক্ক','পরম সত্য'],['الْوَكِيلُ','আল-ওয়াকিল','কর্মবিধায়ক ও নির্ভরযোগ্য'],['الْقَوِيُّ','আল-কাওয়িয়্যু','মহাশক্তিধর'],['الْمَتِينُ','আল-মাতিন','সুদৃঢ় শক্তির অধিকারী'],['الْوَلِيُّ','আল-ওয়ালিয়্যু','অভিভাবক ও বন্ধু'],['الْحَمِيدُ','আল-হামিদ','সর্বপ্রশংসিত'],['الْمُحْصِي','আল-মুহসি','সবকিছুর হিসাবরক্ষক'],['الْمُبْدِئُ','আল-মুবদি','প্রথম সৃষ্টিকারী'],['الْمُعِيدُ','আল-মুয়িদ','পুনঃসৃষ্টিকারী'],['الْمُحْيِي','আল-মুহয়ি','জীবনদাতা'],['الْمُمِيتُ','আল-মুমিত','মৃত্যুদাতা'],['الْحَيُّ','আল-হাইয়্যু','চিরঞ্জীব'],['الْقَيُّومُ','আল-কাইয়্যুম','সবকিছুর ধারক ও সংরক্ষক'],['الْوَاجِدُ','আল-ওয়াজিদ','সবকিছু লাভকারী'],['الْمَاجِدُ','আল-মাজিদ','মহিমান্বিত'],['الْوَاحِدُ','আল-ওয়াহিদ','এক ও অদ্বিতীয়'],['الصَّمَدُ','আস-সামাদ','অমুখাপেক্ষী, সবাই তাঁর মুখাপেক্ষী'],['الْقَادِرُ','আল-কাদির','সর্বশক্তিমান'],['الْمُقْتَدِرُ','আল-মুকতাদির','পূর্ণ ক্ষমতাবান'],['الْمُقَدِّمُ','আল-মুকাদ্দিম','অগ্রসরকারী'],['الْمُؤَخِّرُ','আল-মুআখখির','পেছনে সরিয়ে দেন যাকে ইচ্ছা'],['الْأَوَّلُ','আল-আউয়াল','সর্বপ্রথম'],['الْآخِرُ','আল-আখির','সর্বশেষ'],['الظَّاهِرُ','আজ-জাহির','সর্বপ্রকাশিত'],['الْبَاطِنُ','আল-বাতিন','সর্বগোপন'],['الْوَالِي','আল-ওয়ালি','সর্বকর্তৃত্বের অধিকারী'],['الْمُتَعَالِي','আল-মুতাআলি','সুউচ্চ মর্যাদাবান'],['الْبَرُّ','আল-বারর','পরম কল্যাণকারী'],['التَّوَّابُ','আত-তাওয়াব','তাওবা কবুলকারী'],['الْمُنْتَقِمُ','আল-মুনতাকিম','প্রতিশোধ গ্রহণকারী'],['الْعَفُوُّ','আল-আফুওয়ু','পরম মার্জনাকারী'],['الرَّؤُوفُ','আর-রাউফ','পরম স্নেহশীল'],['مَالِكُ الْمُلْكِ','মালিকুল মুলক','সার্বভৌমত্বের অধিপতি'],['ذُو الْجَلَالِ وَالْإِكْرَامِ','জুল জালালি ওয়াল ইকরাম','মহিমা ও সম্মানের অধিকারী'],['الْمُقْسِطُ','আল-মুকসিত','ন্যায়পরায়ণ'],['الْجَامِعُ','আল-জামি','একত্রকারী'],['الْغَنِيُّ','আল-গানিয়্যু','অভাবমুক্ত ধনী'],['الْمُغْنِي','আল-মুগনি','ধনী বানানকারী'],['الْمَانِعُ','আল-মানি','প্রতিরোধকারী'],['الضَّارُّ','আদ-দারর','ক্ষতি পৌঁছানোর ক্ষমতাবান'],['النَّافِعُ','আন-নাফি','উপকারকারী'],['النُّورُ','আন-নূর','আলো ও জ্যোতি'],['الْهَادِي','আল-হাদি','পথপ্রদর্শক'],['الْبَدِيعُ','আল-বাদি','অতুলনীয় উদ্ভাবক'],['الْبَاقِي','আল-বাকি','চিরস্থায়ী'],['الْوَارِثُ','আল-ওয়ারিস','সবকিছুর উত্তরাধিকারী'],['الرَّشِيدُ','আর-রাশিদ','সঠিক পথ নির্দেশক'],['الصَّبُورُ','আস-সাবুর','মহাধৈর্যশীল']
+p9mT2KHZj9mI2YbZjiIsIuCmr+CmvuCmsOCmviDgpqTgpr4g4Kay4KeH4Ka+4KaVLeCmpuCnh+CmluCmvuCmqOCnh+CmvuCmsCDgppzgpqjgp43gpq8g4KaV4Kaw4KeHIl0sWyLZiNmO2YrZjtmF2ZLZhtmO2LnZj9mI2YbZjiDZsdmE2ZLZhdmO2KfYudmP2YjZhtmOIiwi4KaP4Kas4KaCIOCmqOCmv+CmpOCnjeCmryDgpqzgp43gpq/gpqzgprngpr7gprDgp43gpq/gp43gpq8g4Kas4Ka44KeN4Kak4KeBIOCmheCmqOCnjeCmr+CmleCnhyDgpqbgp4fgp58g4Kao4Ka+4KWkIl1dfSx7Im4iOjEwOCwiYXIiOiLYp9mE2YPZjtmI26HYq9mO2LHZkCIsImVuIjoiQWwtS2F3dGhhciIsInJldiI6Ik1ha2tpIiwiY250IjozLCJqdXoiOltbMCwzMF1dLCJhIjpbWyLYqNmQ2LPZktmF2ZAg2bHZhNmE2ZHZjtmH2ZAg2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQINil2ZDZhtmR2Y7Yp9mTINij2Y7YudmS2LfZjtmK2ZLZhtmO2bDZg9mOINmx2YTZktmD2Y7ZiNmS2KvZjtix2Y4iLCLgpqjgpr/gprbgp43gpprgp58g4KaG4Kau4Ka/IOCmhuCmquCmqOCmvuCmleCnhyDgppXgpr7gppPgprjgpr7gprAg4Kam4Ka+4KaoIOCmleCmsOCnh+Cmm+Cmv+ClpCJdLFsi2YHZjti12Y7ZhNmR2ZAg2YTZkNix2Y7YqNmR2ZDZg9mOINmI2Y7ZsdmG2ZLYrdmO2LHZkiIsIuCmheCmpOCmj+CmrCDgpobgpqrgpqjgpr7gprAg4Kaq4Ka+4Kay4Kao4KaV4Kaw4KeN4Kak4Ka+4KawIOCmieCmpuCnjeCmpuCnh+CmtuCnjeCmr+CnhyDgpqjgpr7gpq7gpr7gpq8g4Kaq4Kec4KeB4KaoIOCmj+CmrOCmgiDgppXgp4fgpr7gprDgpqzgpr7gpqjgp4Ag4KaV4Kaw4KeB4Kao4KWkIl0sWyLYpdmQ2YbZkdmOINi02Y7Yp9mG2ZDYptmO2YPZjiDZh9mP2YjZjiDZsdmE2ZLYo9mO2KjZktiq2Y7YsdmPIiwi4Kav4KeHIOCmhuCmquCmqOCmvuCmsCDgprbgpqTgp43gprDgp4EsIOCmuOCnh+CmhyDgpqTgp4fgpr4g4Kay4KeH4Kac4KaV4Ka+4Kaf4Ka+LCDgpqjgpr/gprDgp43gpqzgpoLgprbgpaQiXV19LHsibiI6MTA5LCJhciI6Itin2YTZg9mO2KfZgdmQ2LHZj9mI2YbZjiIsImVuIjoiQWwtS2FhZmlyb29uIiwicmV2IjoiTWFra2kiLCJjbnQiOjYsImp1eiI6W1swLDMwXV0sImEiOltbItio2ZDYs9mS2YXZkCDZsdmE2YTZkdmO2YfZkCDZsdmE2LHZkdmO2K3ZktmF2Y7ZsNmG2ZAg2bHZhNix2ZHZjtit2ZDZitmF2ZAg2YLZj9mE2ZIg2YrZjtmw2ZPYo9mO2YrZkdmP2YfZjtinINmx2YTZktmD2Y7ZsNmB2ZDYsdmP2YjZhtmOIiwi4Kas4Kay4KeB4KaoLCDgprngp4cg4KaV4Ka+4Kar4KeH4Kaw4KaV4KeC4KayLCJdLFsi2YTZjtin2ZMg2KPZjti52ZLYqNmP2K/ZjyDZhdmO2Kcg2KrZjti52ZLYqNmP2K/Zj9mI2YbZjiIsIuCmhuCmruCmvyDgpo/gpqzgpr7gpqbgpqQg4KaV4Kaw4Ka/4Kao4Ka+LCDgpqTgp4fgpr7gpq7gprDgpr4g4Kav4Ka+4KawIOCmj+CmrOCmvuCmpuCmpCDgppXgprDgpaQiXSxbItmI2Y7ZhNmO2KfZkyDYo9mO2YbYqtmP2YXZkiDYudmO2bDYqNmQ2K/Zj9mI2YbZjiDZhdmO2KfZkyDYo9mO2LnZktio2Y/Yr9mPIiwi4KaP4Kas4KaCIOCmpOCnh+CmvuCmruCmsOCmvuCmkyDgpo/gpqzgpr7gpqbgpqTgppXgpr7gprDgp4Ag4Kao4KaTLCDgpq/gpr7gprAg4KaP4Kas4Ka+4Kam4KakIOCmhuCmruCmvyDgppXgprDgpr8iXSxbItmI2Y7ZhNmO2KfZkyDYo9mO2YbZjtin26Ag2LnZjtin2KjZkNiv2YzbrSDZhdmR2Y7YpyDYudmO2KjZjtiv2KrZkdmP2YXZkiIsIuCmj+CmrOCmgiDgpobgpq7gpr8g4KaP4Kas4Ka+4Kam4Kak4KaV4Ka+4Kaw4KeAIOCmqOCmhywg4Kav4Ka+4KawIOCmj+CmrOCmvuCmpuCmpCDgpqTgp4fgpr7gpq7gprDgpr4g4KaV4Kaw4KWkIl0sWyLZiNmO2YTZjtin2ZMg2KPZjtmG2KrZj9mF2ZIg2LnZjtmw2KjZkNiv2Y/ZiNmG2Y4g2YXZjtin2ZMg2KPZjti52ZLYqNmP2K/ZjyIsIuCmpOCnh+CmvuCmruCmsOCmviDgpo/gpqzgpr7gpqbgpqTgppXgpr7gprDgp4Ag4Kao4KaTLCDgpq/gpr7gprAg4KaP4Kas4Ka+4Kam4KakIOCmhuCmruCmvyDgppXgprDgpr/gpaQiXSxbItmE2Y7Zg9mP2YXZkiDYr9mQ2YrZhtmP2YPZj9mF2ZIg2YjZjtmE2ZDZidmOINiv2ZDZitmG2ZAiLCLgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4KaV4Kaw4KeN4KauIOCmkyDgppXgprDgp43gpq7gpqvgprIg4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4KawIOCmnOCmqOCnjeCmr+CnhyDgpo/gpqzgpoIg4KaG4Kau4Ka+4KawIOCmleCmsOCnjeCmriDgppMg4KaV4Kaw4KeN4Kau4Kar4KayIOCmhuCmruCmvuCmsCDgppzgpqjgp43gpq/gp4fgpaQiXV19LHsibiI6MTEwLCJhciI6Itin2YTZhtmR2Y7Ytduh2LHZkCIsImVuIjoiQW4tTmFzciIsInJldiI6Ik1hZGFuaSIsImNudCI6MywianV6IjpbWzAsMzBdXSwiYSI6W1si2KjZkNiz2ZLZhdmQINmx2YTZhNmR2Y7Zh9mQINmx2YTYsdmR2Y7YrdmS2YXZjtmw2YbZkCDZsdmE2LHZkdmO2K3ZkNmK2YXZkCDYpdmQ2LDZjtinINis2Y7Yp9mT2KHZjiDZhtmO2LXZktix2Y8g2bHZhNmE2ZHZjtmH2ZAg2YjZjtmx2YTZktmB2Y7YqtmS2K3ZjyIsIuCmr+CmluCmqCDgpobgprjgpqzgp4cg4KaG4Kay4KeN4Kay4Ka+4Ka54KawIOCmuOCmvuCmueCmvuCmr+CnjeCmryDgppMg4Kas4Ka/4Kac4KefIl0sWyLZiNmO2LHZjtij2Y7ZitmS2KrZjiDZsdmE2YbZkdmO2KfYs9mOINmK2Y7Yr9mS2K7Zj9mE2Y/ZiNmG2Y4g2YHZkNmJINiv2ZDZitmG2ZAg2bHZhNmE2ZHZjtmH2ZAg2KPZjtmB2ZLZiNmO2KfYrNmL263YpyIsIuCmj+CmrOCmgiDgpobgpqrgpqjgpr8g4Kau4Ka+4Kao4KeB4Ka34KaV4KeHIOCmpuCmsuCnhyDgpqbgprLgp4cg4KaG4Kay4KeN4Kay4Ka+4Ka54KawIOCmpuCnjeCmrOCngOCmqOCnhyDgpqrgp43gprDgpqzgp4fgprYg4KaV4Kaw4Kak4KeHIOCmpuCnh+CmluCmrOCnh+CmqCwiXSxbItmB2Y7Ys9mO2KjZkdmQ2K3ZkiDYqNmQ2K3ZjtmF2ZLYr9mQINix2Y7YqNmR2ZDZg9mOINmI2Y7Zsdiz2ZLYqtmO2LrZktmB2ZDYsdmS2YfZjyDbmiDYpdmQ2YbZkdmO2YfZj9ulINmD2Y7Yp9mG2Y4g2KrZjtmI2ZHZjtin2KjZi9ui2KciLCLgpqTgppbgpqgg4KaG4Kaq4Kao4Ka/IOCmhuCmquCmqOCmvuCmsCDgpqrgpr7gprLgpqjgppXgprDgp43gpqTgpr7gprAg4Kaq4Kas4Ka/4Kak4KeN4Kaw4Kak4Ka+IOCmrOCmsOCnjeCmo+CmqOCmviDgppXgprDgp4Hgpqgg4KaP4Kas4KaCIOCmpOCmvuCmgeCmsCDgppXgpr7gppvgp4cg4KaV4KeN4Ka34Kau4Ka+IOCmquCnjeCmsOCmvuCmsOCnjeCmpeCmqOCmviDgppXgprDgp4HgpqjgpaQg4Kao4Ka/4Ka24KeN4Kaa4KefIOCmpOCmv+CmqOCmvyDgppXgp43gprfgpq7gpr7gppXgpr7gprDgp4DgpaQiXV19LHsibiI6MTExLCJhciI6Itin2YTZhdmO2LPZjtiv2ZAiLCJlbiI6IkFsLU1hc2FkIiwicmV2IjoiTWFra2kiLCJjbnQiOjUsImp1eiI6W1swLDMwXV0sImEiOltbItio2ZDYs9mS2YXZkCDZsdmE2YTZkdmO2YfZkCDZsdmE2LHZkdmO2K3ZktmF2Y7ZsNmG2ZAg2bHZhNix2ZHZjtit2ZDZitmF2ZAg2KrZjtio2ZHZjtiq2ZIg2YrZjtiv2Y7Yp9mTINij2Y7YqNmQ2Ykg2YTZjtmH2Y7YqNmN26Ig2YjZjtiq2Y7YqNmR2Y4iLCLgpobgpqzgp4Eg4Kay4Ka+4Ka54Ka+4Kas4KeH4KawIOCmueCmuOCnjeCmpOCmpuCnjeCmrOCnnyDgpqfgp43gpqzgpoLgprgg4Ka54KeH4Ka+4KaVIOCmj+CmrOCmgiDgpqfgp43gpqzgpoLgprgg4Ka54KeH4Ka+4KaVIOCmuOCnhyDgpqjgpr/gppzgp4csIl0sWyLZhdmO2KfZkyDYo9mO2LrZktmG2Y7ZidmwINi52Y7ZhtmS2YfZjyDZhdmO2KfZhNmP2YfZj9ulINmI2Y7ZhdmO2Kcg2YPZjtiz2Y7YqNmOIiwi4KaV4KeH4Ka+4KaoIOCmleCmvuCmnOCnhyDgpobgprjgp4fgpqjgpr8g4Kak4Ka+4KawIOCmp+CmqC3gprjgpq7gp43gpqrgpqYg4KaTIOCmr+CmviDgprjgp4cg4KaJ4Kaq4Ka+4Kaw4KeN4Kac4KaoIOCmleCmsOCnh+Cmm+Cnh+ClpCJdLFsi2LPZjtmK2Y7YtdmS2YTZjtmJ2bAg2YbZjtin2LHZi9ut2Kcg2LDZjtin2KrZjiDZhNmO2YfZjtio2Y3boiIsIuCmuOCmpOCnjeCmrOCmsOCmhyDgprjgp4cg4Kaq4KeN4Kaw4Kas4KeH4Ka2IOCmleCmsOCmrOCnhyDgprLgp4fgprLgpr/gprngpr7gpqgg4KaF4KaX4KeN4Kao4Ka/4Kak4KeHIl0sWyLZiNmO2bHZhdmS2LHZjtij2Y7YqtmP2YfZj9ulINit2Y7ZhdmR2Y7Yp9mE2Y7YqdmOINmx2YTZktit2Y7Yt9mO2KjZkCIsIuCmj+CmrOCmgiDgpqTgpr7gprAg4Ka44KeN4Kak4KeN4Kaw4KeA4KaTLeCmr+CnhyDgpofgpqjgp43gpqfgpqgg4Kas4Ka54KaoIOCmleCmsOCnhywiXSxbItmB2ZDZiSDYrNmQ2YrYr9mQ2YfZjtinINit2Y7YqNmS2YTZjNutINmF2ZHZkNmGINmF2ZHZjtiz2Y7Yr9mN260iLCLgpqTgpr7gprAg4KaX4Kay4Kam4KeH4Ka24KeHIOCmluCmsOCnjeCmnOCngeCmsOCnh+CmsCDgprDgprbgpr8g4Kao4Ka/4Kef4KeH4KWkIl1dfSx7Im4iOjExMiwiYXIiOiLYp9mE2KXZkNiu26HZhNmO2KfYtdmQIiwiZW4iOiJBbC1Ja2hsYWFzIiwicmV2IjoiTWFra2kiLCJjbnQiOjQsImp1eiI6W1swLDMwXV0sImEiOltbItio2ZDYs9mS2YXZkCDZsdmE2YTZkdmO2YfZkCDZsdmE2LHZkdmO2K3ZktmF2Y7ZsNmG2ZAg2bHZhNix2ZHZjtit2ZDZitmF2ZAg2YLZj9mE2ZIg2YfZj9mI2Y4g2bHZhNmE2ZHZjtmH2Y8g2KPZjtit2Y7Yr9mMIiwi4Kas4Kay4KeB4KaoLCDgpqTgpr/gpqjgpr8g4KaG4Kay4KeN4Kay4Ka+4Ka5LCDgpo/gppUsIl0sWyLZsdmE2YTZkdmO2YfZjyDZsdmE2LXZkdmO2YXZjtiv2Y8iLCLgpobgprLgp43gprLgpr7gprkg4KaF4Kau4KeB4KaW4Ka+4Kaq4KeH4KaV4KeN4Ka34KeALCJdLFsi2YTZjtmF2ZIg2YrZjtmE2ZDYr9mSINmI2Y7ZhNmO2YXZkiDZitmP2YjZhNmO2K/ZkiIsIuCmpOCmv+CmqOCmvyDgppXgpr7gpongppXgp4cg4Kac4Kao4KeN4KauIOCmpuCnh+CmqOCmqOCmvyDgpo/gpqzgpoIg4KaV4KeH4KaJIOCmpOCmvuCmleCnhyDgppzgpqjgp43gpq4g4Kam4KeH4Kef4Kao4Ka/Il0sWyLZiNmO2YTZjtmF2ZIg2YrZjtmD2Y/ZhiDZhNmR2Y7Zh9mP26Ug2YPZj9mB2Y/ZiNmL2Kcg2KPZjtit2Y7Yr9mM26IiLCLgpo/gpqzgpoIg4Kak4Ka+4KawIOCmuOCmruCmpOCngeCmsuCnjeCmryDgppXgp4fgpokg4Kao4KeH4KaH4KWkIl1dfSx7Im4iOjExMywiYXIiOiLYp9mE2YHZjtmE2Y7ZgtmQIiwiZW4iOiJBbC1GYWxhcSIsInJldiI6Ik1ha2tpIiwiY250Ijo1LCJqdXoiOltbMCwzMF1dLCJhIjpbWyLYqNmQ2LPZktmF2ZAg2bHZhNmE2ZHZjtmH2ZAg2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQINmC2Y/ZhNmSINij2Y7YudmP2YjYsNmPINio2ZDYsdmO2KjZkdmQINmx2YTZktmB2Y7ZhNmO2YLZkCIsIuCmrOCmsuCngeCmqCwg4KaG4Kau4Ka/IOCmhuCmtuCnjeCmsOCnnyDgppfgp43gprDgprngpqMg4KaV4Kaw4Kab4Ka/IOCmquCnjeCmsOCmreCmvuCmpOCnh+CmsCDgpqrgpr7gprLgpqjgppXgprDgp43gpqTgpr7gprAsIl0sWyLZhdmQ2YYg2LTZjtix2ZHZkCDZhdmO2Kcg2K7ZjtmE2Y7ZgtmOIiwi4Kak4Ka/4Kao4Ka/IOCmr+CmviDgprjgp4Pgprfgp43gpp/gpr8g4KaV4Kaw4KeH4Kab4KeH4KaoLCDgpqTgpr7gprAg4KaF4Kao4Ka/4Ka34KeN4KafIOCmpeCnh+CmleCnhywiXSxbItmI2Y7ZhdmQ2YYg2LTZjtix2ZHZkCDYutmO2KfYs9mQ2YLZjSDYpdmQ2LDZjtinINmI2Y7ZgtmO2KjZjiIsIuCmheCmqOCnjeCmp+CmleCmvuCmsCDgprDgpr7gpqTgp43gprDgpr/gprAg4KaF4Kao4Ka/4Ka34KeN4KafIOCmpeCnh+CmleCnhywg4Kav4KaW4KaoIOCmpOCmviDgprjgpq7gpr7gppfgpqQg4Ka54KefLCJdLFsi2YjZjtmF2ZDZhiDYtNmO2LHZkdmQINmx2YTZhtmR2Y7ZgdmR2Y7ZsNir2Y7ZsNiq2ZAg2YHZkNmJINmx2YTZkti52Y/ZgtmO2K/ZkCIsIuCml+CnjeCmsOCmqOCnjeCmpeCmv+CmpOCnhyDgpqvgp4HgpoHgp47gppXgpr7gprAg4Kam4Ka/4Kef4KeHIOCmnOCmvuCmpuCngeCmleCmvuCmsOCmv+CmqOCngOCmpuCnh+CmsCDgpoXgpqjgpr/gprfgp43gpp8g4Kal4KeH4KaV4KeHIl0sWyLZiNmO2YXZkNmGINi02Y7YsdmR2ZAg2K3Zjtin2LPZkNiv2Y0g2KXZkNiw2Y7YpyDYrdmO2LPZjtiv2Y4iLCLgpo/gpqzgpoIg4Ka54Ka/4KaC4Ka44KeB4KaV4KeH4KawIOCmheCmqOCmv+Cmt+CnjeCmnyDgpqXgp4fgppXgp4cg4Kav4KaW4KaoIOCmuOCnhyDgprngpr/gpoLgprjgpr4g4KaV4Kaw4KeH4KWkIl1dfSx7Im4iOjExNCwiYXIiOiLYp9mE2YbZkdmO2KfYs9mQIiwiZW4iOiJBbi1OYWFzIiwicmV2IjoiTWFra2kiLCJjbnQiOjYsImp1eiI6W1swLDMwXV0sImEiOltbItio2ZDYs9mS2YXZkCDZsdmE2YTZkdmO2YfZkCDZsdmE2LHZkdmO2K3ZktmF2Y7ZsNmG2ZAg2bHZhNix2ZHZjtit2ZDZitmF2ZAg2YLZj9mE2ZIg2KPZjti52Y/ZiNiw2Y8g2KjZkNix2Y7YqNmR2ZAg2bHZhNmG2ZHZjtin2LPZkCIsIuCmrOCmsuCngeCmqCwg4KaG4Kau4Ka/IOCmhuCmtuCnjeCmsOCnnyDgppfgp43gprDgprngpqMg4KaV4Kaw4Ka/4Kak4KeH4Kab4Ka/IOCmruCmvuCmqOCngeCmt+Cnh+CmsCDgpqrgpr7gprLgpqjgppXgprDgp43gpqTgpr7gprAsIl0sWyLZhdmO2YTZkNmD2ZAg2bHZhNmG2ZHZjtin2LPZkCIsIuCmruCmvuCmqOCngeCmt+Cnh+CmsCDgpoXgpqfgpr/gpqrgpqTgpr/gprAsIl0sWyLYpdmQ2YTZjtmw2YfZkCDZsdmE2YbZkdmO2KfYs9mQIiwi4Kau4Ka+4Kao4KeB4Ka34KeH4KawIOCmruCmvuKAmeCmrOCngeCmpuCnh+CmsCJdLFsi2YXZkNmGINi02Y7YsdmR2ZAg2bHZhNmS2YjZjtiz2ZLZiNmO2KfYs9mQINmx2YTZktiu2Y7ZhtmR2Y7Yp9iz2ZAiLCLgpqTgpr7gprAg4KaF4Kao4Ka/4Ka34KeN4KafIOCmpeCnh+CmleCnhywg4Kav4KeHIOCmleCngeCmruCmqOCnjeCmpOCnjeCmsOCmo+CmviDgpqbgp4fgp58g4KaTIOCmhuCmpOCnjeCmqOCml+Cnh+CmvuCmquCmqCDgppXgprDgp4csIl0sWyLZsdmE2ZHZjtiw2ZDZiSDZitmP2YjZjtiz2ZLZiNmQ2LPZjyDZgdmQ2Ykg2LXZj9iv2Y/ZiNix2ZAg2bHZhNmG2ZHZjtin2LPZkCIsIuCmr+CnhyDgppXgp4Hgpq7gpqjgp43gpqTgp43gprDgpqPgpr4g4Kam4KeH4KefIOCmruCmvuCmqOCngeCmt+Cnh+CmsCDgpoXgpqjgp43gpqTgprDgp4ciXSxbItmF2ZDZhtmOINmx2YTZktis2ZDZhtmR2Y7YqdmQINmI2Y7ZsdmE2YbZkdmO2KfYs9mQIiwi4Kac4KeN4Kas4Ka/4Kao4KeH4KawIOCmruCmp+CnjeCmryDgpqXgp4fgppXgp4cg4KaF4Kal4Kas4Ka+IOCmruCmvuCmqOCngeCmt+Cnh+CmsCDgpq7gpqfgp43gpq8g4Kal4KeH4KaV4KeH4KWkIl1dfV19').then(function(r){ return r.json(); }).then(function(j){
+    QURAN = j;
+    /* v3.5: the daily ayah renders FIRST and every step is isolated
+       in its own try/catch — a failure in a list builder must never
+       leave the home আজকের আয়াত card silently blank again
+       (Khalilur's v3.4 report: title + menu only, no text). */
+    try { renderDailyAyah(); } catch(e){}
+    try { buildSurahList(); } catch(e){}
+    try { buildJuzList(); } catch(e){}
+    try { cb && cb(); } catch(e){}
+  }).catch(function(){
+    /* v3.5: retry the load once after ~1.5 s before giving up and
+       writing the error into the surah list. */
+    if (!isRetry){ setTimeout(function(){ loadQuran(cb, true); }, 1500); return; }
+    $('surahList').innerHTML = '<p class="loadmsg">কুরআনের তথ্য লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p>';
+  });
+}
+function globalAyah(surahIdx, ayahIdx){
+  var g = 1;
+  for (var i = 0; i < surahIdx; i++) g += QURAN.surahs[i].cnt;
+  return g + ayahIdx;
+}
+var SURA_MEAN = ['সূচনা','গাভী','ইমরানের পরিবার','নারীগণ','খাদ্যপূর্ণ দস্তরখান','গৃহপালিত পশু','উচ্চ স্থানসমূহ','যুদ্ধলব্ধ সম্পদ','অনুশোচনা','ইউনুস','হুদ','ইউসুফ','বজ্রপাত','ইব্রাহিম','পাথুরে উপত্যকা','মৌমাছি','রাতের যাত্রা','গুহা','মারইয়াম','ত্বা-হা','নবীগণ','হজ','মুমিনগণ','আলো','সত্য-মিথ্যার পার্থক্যকারী','কবিগণ','পিপীলিকা','কাহিনিসমূহ','মাকড়সা','রোমানগণ','লুকমান','সিজদা','সম্মিলিত বাহিনী','সাবা','স্রষ্টা','ইয়াসীন','সারিবদ্ধগণ','সোয়াদ','দলসমূহ','ক্ষমাকারী','বিশদ বর্ণিত','পরামর্শ','সোনার অলংকার','ধোঁয়া','হাঁটু গেড়ে বসা','বালির পাহাড়','মুহাম্মদ','বিজয়','কক্ষসমূহ','ক্বাফ','বিক্ষিপ্তকারী বায়ু','পর্বত','নক্ষত্র','চন্দ্র','পরম করুণাময়','অবশ্যম্ভাবী ঘটনা','লোহা','বিতর্ককারিণী','সমাবেশ','পরীক্ষিতা নারী','সারি','সমাবেশ (জুমা)','মুনাফিকগণ','পারস্পরিক ক্ষতি','তালাক','নিষিদ্ধকরণ','সার্বভৌমত্ব','কলম','অবশ্যম্ভাবী সত্য','সিঁড়িসমূহ','নূহ','জিন','বস্ত্রাচ্ছাদিত','চাদরাবৃত','পুনরুত্থান','মানুষ','প্রেরিত বায়ু','মহান সংবাদ','যারা টেনে বের করে','তিনি ভ্রুকুটি করলেন','গুটিয়ে নেওয়া','বিদীর্ণ হওয়া','ওজনে কম দেওয়া','খণ্ডিত হওয়া','বুরুজসমূহ','রাতের আগন্তুক','সর্বোচ্চ','আচ্ছাদনকারী','ঊষা','নগর','সূর্য','রাত','পূর্বাহ্ণ','প্রশস্ত করা','ডুমুর','জমাট রক্ত','মর্যাদার রাত','সুস্পষ্ট প্রমাণ','ভূমিকম্প','দ্রুতগামী অশ্ব','মহাপ্রলয়','প্রাচুর্যের প্রতিযোগিতা','সময়','নিন্দাকারী','হাতি','কুরাইশ','সাহায্য-সামগ্রী','প্রাচুর্য','অবিশ্বাসীগণ','সাহায্য','খেজুর পাতার দড়ি','একনিষ্ঠতা','ঊষা','মানুষ'];
+function buildSurahList(){
+  var html = '';
+  QURAN.surahs.forEach(function(s, i){
+    html += '<button class="sitem" data-surah="' + i + '"><span class="no"><i>' + bn(s.n) + '</i></span>' +
+      '<span class="tt"><b>সূরা ' + SURA_BN[i] + '</b><span>' + (SURA_MEAN[i] || '') + ' • ' + (s.rev === 'Makki' ? 'মাক্কী' : 'মাদানী') + ' • ' + bn(s.cnt) + ' আয়াত</span></span>' +
+      '<span class="arn">' + esc(s.ar) + '</span></button>';
+  });
+  $('surahList').innerHTML = html;
+}
+function juzSegments(){
+  var segs = [];
+  for (var j = 1; j <= 30; j++) segs.push([]);
+  QURAN.surahs.forEach(function(s, si){
+    for (var b = 0; b < s.juz.length; b++){
+      var start = s.juz[b][0], juz = s.juz[b][1];
+      var end = (b + 1 < s.juz.length) ? s.juz[b + 1][0] - 1 : s.cnt - 1;
+      segs[juz - 1].push({ s: si, from: start, to: end });
+    }
+  });
+  return segs;
+}
+var JUZ_SEGS = null;
+function buildJuzList(){
+  JUZ_SEGS = juzSegments();
+  var html = '';
+  JUZ_SEGS.forEach(function(seg, j){
+    var first = seg[0], fs = QURAN.surahs[first.s];
+    var cnt = 0; seg.forEach(function(x){ cnt += x.to - x.from + 1; });
+    html += '<button class="sitem" data-juzopen="' + j + '"><span class="no"><i>' + bn(j + 1) + '</i></span>' +
+      '<span class="tt"><b>পারা ' + bn(j + 1) + ' — ' + JUZ_NAMES[j] + '</b><span>শুরু: সূরা ' + SURA_BN[first.s] + ', আয়াত ' + bn(first.from + 1) + ' • মোট ' + bn(cnt) + ' আয়াত</span></span></button>';
+  });
+  $('juzList').innerHTML = html;
+}
+function switchQuranTab(tab){
+  quranTab = tab;
+  $('segSurah').setAttribute('aria-pressed', tab === 'surah' ? 'true' : 'false');
+  $('segJuz').setAttribute('aria-pressed', tab === 'juz' ? 'true' : 'false');
+  $('surahList').classList.toggle('hidden', tab !== 'surah');
+  $('juzList').classList.toggle('hidden', tab !== 'juz');
+  $('surahSearch').style.display = tab === 'surah' ? '' : 'none';
+  if (!QURAN) loadQuran();
+}
+$('segSurah').addEventListener('click', function(){ switchQuranTab('surah'); });
+$('segJuz').addEventListener('click', function(){ switchQuranTab('juz'); });
+$('surahSearch').addEventListener('input', function(){
+  var q = this.value.trim();
+  document.querySelectorAll('#surahList .sitem').forEach(function(el){
+    el.style.display = (!q || el.textContent.indexOf(q) > -1) ? '' : 'none';
+  });
+});
+$('surahList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-surah]'); if (b) openReader('surah', +b.getAttribute('data-surah'));
+});
+$('juzList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-juzopen]'); if (b) openReader('juz', +b.getAttribute('data-juzopen'));
+});
+/* v2.16: Quran landing shortcuts + quick links */
+document.querySelectorAll('[data-qsc]').forEach(function(b){ b.addEventListener('click', function(){
+  var k = b.getAttribute('data-qsc');
+  if (k === 'tilawat') showView('tilawat');
+  else if (k === 'search'){ switchQuranTab('surah'); var s = $('surahSearch'); if (s){ s.focus(); s.scrollIntoView({ block: 'center' }); } }
+  else if (k === 'tafsir'){
+    var ti = 0;
+    if (typeof TAFSIR !== 'undefined' && TAFSIR){ var ks = Object.keys(TAFSIR); if (ks.length && +ks[0] >= 0 && +ks[0] < 114) ti = +ks[0]; }
+    openReader('surah', ti);
+    toast('যেসব আয়াতের তাফসির আছে, অর্থের নিচে "তাফসির দেখুন" বোতাম পাবেন');
+  }
+  else if (k === 'bookmark'){
+    showView('profile');
+    setTimeout(function(){
+      var els = document.querySelectorAll('#view-profile h3, #view-profile h4, #view-profile b, #view-profile p');
+      for (var i = 0; i < els.length; i++){ if (els[i].textContent.indexOf('বুকমার্ক') > -1){ els[i].scrollIntoView({ block: 'start' }); break; } }
+    }, 150);
+  }
+}); });
+document.querySelectorAll('[data-qchip]').forEach(function(b){ b.addEventListener('click', function(){
+  var k = b.getAttribute('data-qchip');
+  if (k === 'yasin') openReader('surah', 35);
+  else if (k === 'kahf') openReader('surah', 17);
+  else if (k === 'rahman') openReader('surah', 54);
+  else if (k === 'waqiah') openReader('surah', 55);
+  else if (k === 'mulk') openReader('surah', 66);
+  else if (k === 'dukhan') openReader('surah', 43);
+  else if (k === 'sajdah') openReader('surah', 31);
+  else if (k === 'fath') openReader('surah', 47);
+  else if (k === 'naba') openReader('surah', 77);
+  else if (k === 'kursi'){
+    openReader('surah', 1);
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      var el = document.getElementById('ayah-' + globalAyah(1, 254));
+      if (el){ clearInterval(iv); el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--gold)'; el.style.borderRadius = '12px'; setTimeout(function(){ el.style.outline = ''; }, 4000); }
+      else if (tries > 40) clearInterval(iv);
+    }, 150);
+  }
+}); });
+function ayahHTML(si, ai){
+  var s = QURAN.surahs[si], a = s.a[ai];
+  var g = globalAyah(si, ai);
+  var tf = (typeof TAFSIR_AYAH !== 'undefined') ? TAFSIR_AYAH[(si + 1) + ':' + (ai + 1)] : null;
+  var tHtml = tf ? '<button class="play" data-tafsir="' + g + '">তাফসির দেখুন</button><div class="tfs hidden" id="tfs-' + g + '"><b>সংক্ষিপ্ত তাফসির:</b> ' + tf + '</div>' : '';
+  return '<div class="ayah" id="ayah-' + g + '"><div class="top"><span class="ano">' + bn(ai + 1) + '</span>' +
+    '<span><button class="play" data-lr="' + si + ':' + ai + '">থামার চিহ্ন</button> <button class="play" data-card-ayah="' + si + ':' + ai + '">ছবি কার্ড</button> <button class="play" data-play="' + g + '">▶ শুনুন</button></span></div>' +
+    '<p class="arabic">' + esc(a[0]) + ' ۝</p><p class="bangla">' + esc(a[1]) + '</p>' + tHtml + '</div>';
+}
+function openReader(mode, idx){
+  loadQuran(function(){
+    readerState = { mode: mode, idx: idx };
+    stopAudio();
+    $('quranListWrap').classList.add('hidden');
+    $('readerWrap').classList.remove('hidden');
+    var body = '', title = '', meta = '';
+    if (mode === 'surah'){
+      var s = QURAN.surahs[idx];
+      title = 'সূরা ' + SURA_BN[idx] + ' (' + s.ar + ')';
+      meta = 'সূরা নম্বর: ' + bn(s.n) + ' • ' + (s.rev === 'Makki' ? 'মাক্কী' : 'মাদানী') + ' • মোট ' + bn(s.cnt) + ' আয়াত';
+      if (idx !== 8 && idx !== 0) body += '<div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>';
+      if (idx === 0) body += '<p class="sub" style="text-align:center">সূরা আল-ফাতিহার প্রথম আয়াতটিই বিসমিল্লাহ।</p>';
+      if (typeof TAFSIR !== 'undefined' && TAFSIR[idx]) body += '<div class="quiz-exp" style="margin:12px 0"><b>সংক্ষিপ্ত তাফসির ও পরিচিতি:</b> ' + TAFSIR[idx] + '</div>';
+      for (var i = 0; i < s.cnt; i++) body += ayahHTML(idx, i);
+      body += '<div class="surah-end">صَدَقَ ٱللَّهُ ٱلْعَظِيم</div>';
+      playCtx = { mode: 'surah', list: [] };
+      for (var k = 0; k < s.cnt; k++) playCtx.list.push(globalAyah(idx, k));
+    } else {
+      var seg = JUZ_SEGS[idx];
+      title = 'পারা ' + bn(idx + 1) + ' — ' + JUZ_NAMES[idx];
+      meta = 'এই পারায় ' + bn(seg.length) + 'টি অংশ রয়েছে';
+      playCtx = { mode: 'juz', list: [] };
+      seg.forEach(function(part){
+        var s2 = QURAN.surahs[part.s];
+        body += '<h3 style="font-family:\'Noto Sans Bengali\',\'Hind Siliguri\',sans-serif; margin:18px 0 2px">সূরা ' + SURA_BN[part.s] + ' — আয়াত ' + bn(part.from + 1) + ' থেকে ' + bn(part.to + 1) + '</h3>';
+        if (part.from === 0 && part.s !== 8 && part.s !== 0) body += '<div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>';
+        for (var i2 = part.from; i2 <= part.to; i2++){ body += ayahHTML(part.s, i2); playCtx.list.push(globalAyah(part.s, i2)); }
+      });
+    }
+    $('readerTitle').textContent = title;
+    $('readerMeta').textContent = meta;
+    $('readerBody').innerHTML = body;
+    $('prevPartBtn').textContent = mode === 'surah' ? '← আগের সূরা' : '← আগের পারা';
+    $('nextPartBtn').textContent = mode === 'surah' ? 'পরের সূরা →' : 'পরের পারা →';
+    $('prevPartBtn').disabled = idx === 0;
+    if (typeof syncBookmarkBtn === 'function') syncBookmarkBtn();
+    if (typeof setLastRead === 'function'){
+      if (mode === 'surah') setLastRead(mode, idx, idx, 0);
+      else if (typeof JUZ_SEGS !== 'undefined' && JUZ_SEGS[idx] && JUZ_SEGS[idx][0]) setLastRead(mode, idx, JUZ_SEGS[idx][0].s, JUZ_SEGS[idx][0].from);
+    }
+    $('nextPartBtn').disabled = idx === (mode === 'surah' ? 113 : 29);
+    window.scrollTo({ top: 0 });
+  });
+}
+$('readerBack').addEventListener('click', function(){
+  stopAudio();
+  $('readerWrap').classList.add('hidden');
+  $('quranListWrap').classList.remove('hidden');
+});
+$('prevPartBtn').addEventListener('click', function(){ if (readerState.idx > 0) openReader(readerState.mode, readerState.idx - 1); });
+$('nextPartBtn').addEventListener('click', function(){
+  var max = readerState.mode === 'surah' ? 113 : 29;
+  if (readerState.idx < max) openReader(readerState.mode, readerState.idx + 1);
+});
+
+/* ---- audio ---- */
+var playingG = null, playAllOn = false;
+var AUDIO_CACHE = 'di-audio-v1';
+function cacheAudio(url){
+  if (!('caches' in window)) return;
+  caches.open(AUDIO_CACHE).then(function(c){
+    c.match(url).then(function(m){ if (!m) c.add(url).catch(function(){}); });
+  }).catch(function(){});
+}
+function playAudioSmart(url){
+  function go(){ var p = player.play(); if (p && p.catch) p.catch(function(){ toast('অডিও চালানো যায়নি — ইন্টারনেট সংযোগ দেখুন'); }); }
+  if (!('caches' in window)){ player.src = url; go(); return; }
+  caches.open(AUDIO_CACHE).then(function(c){ return c.match(url); }).then(function(res){
+    if (res){ res.blob().then(function(b){ player.src = URL.createObjectURL(b); go(); }); }
+    else { player.src = url; go(); cacheAudio(url); }
+  }).catch(function(){ player.src = url; go(); });
+}
+var RECITER = 'ar.alafasy';
+function audioUrl(g){ return 'https://cdn.islamic.network/quran/audio/128/' + RECITER + '/' + g + '.mp3'; }
+$('reciterSel').addEventListener('change', function(){
+  RECITER = this.value;
+  if (playingG !== null){ var g = playingG, all = playAllOn; playAyah(g, all); }
+  toast('ক্বারী পরিবর্তন করা হয়েছে');
+});
+function markPlaying(){
+  document.querySelectorAll('.ayah .play').forEach(function(b){
+    var on = +b.getAttribute('data-play') === playingG;
+    b.classList.toggle('playing', on);
+    b.innerHTML = on ? '⏸ চলছে…' : '▶ শুনুন';
+  });
+  $('playAllBtn').textContent = playAllOn ? '⏸ থামান' : '▶ পুরো অংশ শুনুন';
+}
+function playAyah(g, autoNext){
+  playingG = g; playAllOn = !!autoNext;
+  playAudioSmart(audioUrl(g));
+  if (playCtx && playCtx.list){ var ci = playCtx.list.indexOf(g); if (ci > -1){ for (var cj = ci + 1; cj < Math.min(ci + 4, playCtx.list.length); cj++) cacheAudio(audioUrl(playCtx.list[cj])); } }
+  markPlaying();
+  var el = $('ayah-' + g);
+  if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function stopAudio(){
+  player.pause(); playingG = null; playAllOn = false; markPlaying();
+}
+player.addEventListener('ended', function(){
+  if (playAllOn && playCtx && playingG){
+    var i = playCtx.list.indexOf(playingG);
+    if (i > -1 && i < playCtx.list.length - 1){ playAyah(playCtx.list[i + 1], true); return; }
+  }
+  playingG = null; playAllOn = false; markPlaying();
+});
+$('readerBody').addEventListener('click', function(e){
+  var b = e.target.closest('[data-play]'); if (!b) return;
+  var g = +b.getAttribute('data-play');
+  if (playingG === g && !player.paused){ stopAudio(); } else { playAyah(g, false); }
+});
+$('playAllBtn').addEventListener('click', function(){
+  if (playAllOn){ stopAudio(); return; }
+  if (playCtx && playCtx.list.length) playAyah(playCtx.list[0], true);
+});
+/* ---- daily ayah ---- */
+function dayIndex(){ var n = dhakaNow(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000); }
+function renderDailyAyah(){
+  if (!QURAN) return;
+  try {
+    var flat = [];
+    QURAN.surahs.forEach(function(s, si){ s.a.forEach(function(a, ai){ flat.push([si, ai]); }); });
+    var pick = flat[dayIndex() % flat.length];
+    var s = QURAN.surahs[pick[0]], a = s.a[pick[1]];
+    $('dailyAyahAr').textContent = a[0];
+    $('dailyAyahBn').textContent = a[1];
+    $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[pick[0]] + ', আয়াত ' + bn(pick[1] + 1);
+  } catch(e){
+    /* v3.5: never leave the card empty — fall back to flat[0],
+       the first ayah of the Quran (Al-Fatiha 1:1). */
+    try {
+      var fs = QURAN.surahs[0], fa = fs.a[0];
+      $('dailyAyahAr').textContent = fa[0];
+      $('dailyAyahBn').textContent = fa[1];
+      $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[0] + ', আয়াত ' + bn(1);
+    } catch(e2){}
+  }
+}
+loadQuran();
+</script>
+<script>
+/* ================= Hadith ================= */
+
+/* ---------- Big hadith collections (v2.7): thousands of hadith in Bengali ---------- */
+var hbCache = {}, hbCur = 'ben-bukhari', hbShown = 0, hbFiltered = [], hbStarted = false;
+function hbFetch(id){
+  if (hbCache[id]) return Promise.resolve(hbCache[id]);
+  var url = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/' + id + '.json';
+  /* v2.18: every collection is bundled inside the app (assets/hadith/),
+     so the books work fully offline from first install. The CDN + cache
+     path below remains only as a fallback. */
+  var p = fetch('assets/hadith/' + id + '.json').then(function(r){
+    if (!r.ok) throw new Error('bundled copy missing');
+    return r.json();
+  }).catch(function(){
+    /* The four largest collections are bundled as .json.part-NNN chunks
+       (joined here in order) because of snapshot push size limits. */
+    var parts = [], idx = 0;
+    function next(){
+      return fetch('assets/hadith/' + id + '.json.part-' + ('00' + idx).slice(-3)).then(function(r){
+        if (!r.ok){
+          if (!parts.length) throw new Error('bundled copy missing');
+          return JSON.parse(parts.join(''));
+        }
+        return r.text().then(function(t){ parts.push(t); idx++; return next(); });
+      });
+    }
+    return next();
+  }).catch(function(){
+    if ('caches' in window){
+      return caches.open('di-hadith-v1').then(function(c){
+        return c.match(url).then(function(m){
+          if (m) return m.json();
+          return fetch(url).then(function(r){ try { c.put(url, r.clone()); } catch(e){} return r.json(); });
+        });
+      });
+    }
+    return fetch(url).then(function(r){ return r.json(); });
+  });
+  return p.then(function(d){ hbCache[id] = d; return d; });
+}
+function hbSections(d){
+  var secs = (d.metadata && d.metadata.sections) || {};
+  var html = '<option value="">সব অধ্যায়</option>';
+  Object.keys(secs).forEach(function(k){ if (secs[k]) html += '<option value="' + k + '">' + esc(secs[k]) + '</option>'; });
+  $('hbSecSel').innerHTML = html;
+}
+function hbApply(){
+  var d = hbCache[hbCur]; if (!d) return;
+  var sec = $('hbSecSel').value, q = ($('hbSearch').value || '').trim();
+  hbFiltered = (d.hadiths || []).filter(function(h){
+    if (sec && String((h.reference || {}).book) !== sec) return false;
+    if (q && (h.text || '').indexOf(q) === -1) return false;
+    return true;
+  });
+  hbShown = 0; $('hbList').innerHTML = ''; hbRenderMore();
+  $('hbStatus').textContent = 'মোট ' + bn(hbFiltered.length) + 'টি হাদিস পাওয়া গেছে';
+}
+function hbRenderMore(){
+  var d = hbCache[hbCur]; if (!d) return;
+  var secs = (d.metadata && d.metadata.sections) || {};
+  var chunk = hbFiltered.slice(hbShown, hbShown + 30); hbShown += chunk.length;
+  var html = chunk.map(function(h){
+    var ref = h.reference || {};
+    var secName = secs[ref.book] || '';
+    return '<article class="hcard"><p style="margin:0 0 6px"><b>হাদিস নং ' + bn(h.hadithnumber) + '</b>' + (secName ? ' <span class="src">' + esc(secName) + '</span>' : '') + '</p><p style="margin:0">' + esc(h.text || '') + '</p></article>';
+  }).join('');
+  $('hbList').insertAdjacentHTML('beforeend', html);
+  $('hbMore').style.display = hbShown < hbFiltered.length ? 'block' : 'none';
+}
+function hbLoadBook(id){
+  hbCur = id;
+  $('hbStatus').textContent = 'কিতাব লোড হচ্ছে… (প্রথমবার একটু সময় লাগতে পারে)';
+  $('hbList').innerHTML = ''; $('hbMore').style.display = 'none';
+  hbFetch(id).then(function(d){ hbSections(d); hbApply(); })
+    .catch(function(){ $('hbStatus').textContent = 'লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'; });
+}
+$('hbBookSel').addEventListener('change', function(){ hbLoadBook(this.value); });
+$('hbSecSel').addEventListener('change', hbApply);
+$('hbSearch').addEventListener('input', hbApply);
+$('hbMore').addEventListener('click', hbRenderMore);
+setInterval(function(){ if (!hbStarted && currentView === 'hadith'){ hbStarted = true; hbLoadBook('ben-bukhari'); } }, 800);
+
+var HADITHS = [
+ { c:'ঈমান ও নিয়ত', t:'নিয়তের ওপর আমলের ভিত্তি', ar:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَىٰ', bn:'সব আমলের ফলাফল নিয়তের ওপর নির্ভরশীল, আর প্রত্যেক মানুষ তাই পাবে যার সে নিয়ত করেছে।', s:'সহিহ বুখারি: ১; সহিহ মুসলিম: ১৯০৭' },
+ { c:'ঈমান ও নিয়ত', t:'দ্বীনের ভিত্তি কল্যাণকামিতা', ar:'الدِّينُ النَّصِيحَةُ', bn:'দ্বীন হলো কল্যাণকামিতা — আল্লাহর জন্য, তাঁর কিতাবের জন্য, তাঁর রাসূলের জন্য, মুসলিম শাসকদের জন্য এবং সর্বসাধারণ মুসলিমের জন্য।', s:'সহিহ মুসলিম: ৫৫' },
+ { c:'চরিত্র ও আচরণ', t:'সেরা মুসলিম কে', ar:'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ', bn:'প্রকৃত মুসলিম সেই ব্যক্তি, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।', s:'সহিহ বুখারি: ১০; সহিহ মুসলিম: ৪০' },
+ { c:'চরিত্র ও আচরণ', t:'নিজের জন্য যা পছন্দ, ভাইয়ের জন্যও তাই', ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّىٰ يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ', bn:'তোমাদের কেউ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে নিজের জন্য যা পছন্দ করে, তার ভাইয়ের জন্যও তা-ই পছন্দ করে।', s:'সহিহ বুখারি: ১৩; সহিহ মুসলিম: ৪৫' },
+ { c:'চরিত্র ও আচরণ', t:'রাগ নিয়ন্ত্রণই প্রকৃত শক্তি', ar:'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ', bn:'কুস্তিতে জয়ী ব্যক্তি শক্তিশালী নয়; প্রকৃত শক্তিশালী সেই ব্যক্তি, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে।', s:'সহিহ বুখারি: ৬১১৪; সহিহ মুসলিম: ২৬০৯' },
+ { c:'চরিত্র ও আচরণ', t:'সত্য ও মিথ্যা', ar:'إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ، وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ', bn:'সত্য সৎকর্মের দিকে পথ দেখায়, আর সৎকর্ম জান্নাতের দিকে নিয়ে যায়। আর মিথ্যা পাপের দিকে পথ দেখায়, আর পাপ জাহান্নামের দিকে নিয়ে যায়।', s:'সহিহ বুখারি: ৬০৯৪; সহিহ মুসলিম: ২৬০৭' },
+ { c:'নামাজ', t:'নামাজ দ্বীনের স্তম্ভ', ar:'رَأْسُ الْأَمْرِ الْإِسْلَامُ، وَعَمُودُهُ الصَّلَاةُ، وَذِرْوَةُ سَنَامِهِ الْجِهَادُ', bn:'সবকিছুর মূল হলো ইসলাম, তার স্তম্ভ হলো নামাজ, আর তার সর্বোচ্চ শিখর হলো জিহাদ (আল্লাহর পথে সংগ্রাম)।', s:'সুনানে তিরমিযি: ২৬১৬ (সহিহ)' },
+ { c:'নামাজ', t:'প্রথম হিসাব হবে নামাজের', ar:'إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ', bn:'কিয়ামতের দিন বান্দার আমলের মধ্যে সর্বপ্রথম নামাজের হিসাব নেওয়া হবে।', s:'সুনানে তিরমিযি: ৪১৩; সুনানে আবু দাউদ: ৮৬৪' },
+ { c:'নামাজ', t:'জামাতে নামাজের ফজিলত', ar:'صَلَاةُ الْجَمَاعَةِ تَفْضُلُ صَلَاةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً', bn:'জামাতে নামাজ পড়া একাকী নামাজ পড়ার চেয়ে সাতাশ গুণ বেশি মর্যাদাপূর্ণ।', s:'সহিহ বুখারি: ৬৪৫; সহিহ মুসলিম: ৬৫০' },
+ { c:'কুরআন', t:'কুরআন শেখা ও শেখানো', ar:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ', bn:'তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে কুরআন শেখে এবং শেখায়।', s:'সহিহ বুখারি: ৫০২৭' },
+ { c:'কুরআন', t:'কুরআন পাঠের প্রতিদান', ar:'مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا', bn:'যে ব্যক্তি আল্লাহর কিতাব থেকে একটি হরফ পড়বে, তার জন্য একটি নেকি রয়েছে; আর প্রতিটি নেকি দশ গুণ বাড়িয়ে দেওয়া হয়।', s:'সুনানে তিরমিযি: ২৯১০ (সহিহ)' },
+ { c:'কুরআন', t:'দুই আয়াতের আমল', ar:'الآيَتَانِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ، مَنْ قَرَأَهُمَا فِي لَيْلَةٍ كَفَتَاهُ', bn:'সূরা আল-বাকারার শেষ দুই আয়াত — যে ব্যক্তি রাতে তা পড়বে, তা তার জন্য যথেষ্ট হবে।', s:'সহিহ বুখারি: ৫০০৯; সহিহ মুসলিম: ৮০৭' },
+ { c:'যিকির ও দোয়া', t:'সেরা যিকির', ar:'أَفْضَلُ الذِّكْرِ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَفْضَلُ الدُّعَاءِ الْحَمْدُ لِلَّهِ', bn:'সর্বোত্তম যিকির হলো "লা ইলাহা ইল্লাল্লাহ", আর সর্বোত্তম দোয়া হলো "আলহামদুলিল্লাহ"।', s:'সুনানে তিরমিযি: ৩৩৮৩' },
+ { c:'যিকির ও দোয়া', t:'হালকা অথচ ভারী দুটি বাক্য', ar:'كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَٰنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', bn:'দুটি বাক্য জিহ্বায় হালকা, মিজানে (পাল্লায়) ভারী এবং দয়াময়ের কাছে প্রিয়: "সুবহানাল্লাহি ওয়া বিহামদিহি" ও "সুবহানাল্লাহিল আজিম"।', s:'সহিহ বুখারি: ৬৬৮২; সহিহ মুসলিম: ২৬৯৪' },
+ { c:'যিকির ও দোয়া', t:'দোয়া কবুলের সময়', ar:'إِنَّ فِي اللَّيْلِ لَسَاعَةً لَا يُوَافِقُهَا رَجُلٌ مُسْلِمٌ يَسْأَلُ اللَّهَ خَيْرًا مِنْ أَمْرِ الدُّنْيَا وَالْآخِرَةِ إِلَّا أَعْطَاهُ إِيَّاهُ', bn:'রাতের মধ্যে এমন একটি মুহূর্ত আছে, কোনো মুসলিম দুনিয়া-আখিরাতের কল্যাণ চেয়ে দোয়া করলে আল্লাহ তাকে তা দান করেন।', s:'সহিহ মুসলিম: ৭৫৭' },
+ { c:'সদকা ও দান', t:'হাসিমুখও সদকা', ar:'كُلُّ مَعْرُوفٍ صَدَقَةٌ', bn:'প্রতিটি ভালো কাজই সদকা। (অন্য বর্ণনায়: ভাইয়ের সামনে হাসিমুখে থাকাও সদকা।)', s:'সহিহ বুখারি: ৬০২১; সহিহ মুসলিম: ১০০৫' },
+ { c:'সদকা ও দান', t:'সদকায় সম্পদ কমে না', ar:'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ', bn:'সদকা করলে সম্পদ কমে না।', s:'সহিহ মুসলিম: ২৫৮৮' },
+ { c:'পরিবার ও সমাজ', t:'মায়ের পায়ের নিচে জান্নাত', ar:'الْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ', bn:'জান্নাত মায়েদের পায়ের নিচে। (অর্থাৎ মায়ের সেবা ও সন্তুষ্টির মাধ্যমে জান্নাত লাভ হয়।)', s:'সুনানে নাসায়ি: ৩১০৪; মুসনাদে আহমাদ: ১৫৫৭৭' },
+ { c:'পরিবার ও সমাজ', t:'প্রতিবেশীর হক', ar:'مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ حَتَّىٰ ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ', bn:'জিবরাইল (আ.) আমাকে প্রতিবেশী সম্পর্কে এত বেশি উপদেশ দিতে থাকলেন যে, আমি মনে করলাম তিনি প্রতিবেশীকে উত্তরাধিকারী বানিয়ে দেবেন।', s:'সহিহ বুখারি: ৬০১৪; সহিহ মুসলিম: ২৬২৪'.replace(/ih/g,'হি') },
+ { c:'জ্ঞান', t:'জ্ঞান অন্বেষণ ফরজ', ar:'طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَىٰ كُلِّ مُسْلِمٍ', bn:'জ্ঞান অন্বেষণ করা প্রতিটি মুসলিমের ওপর ফরজ।', s:'সুনানে ইবনে মাজাহ: ২২৪ (সহিহ)' },
+ { c:'জ্ঞান', t:'জ্ঞানীর মর্যাদা', ar:'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ', bn:'যে ব্যক্তি জ্ঞান অন্বেষণের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।', s:'সহিহ মুসলিম: ২৬৯৯' },
+ { c:'তাওবা ও ক্ষমা', t:'আল্লাহর ক্ষমার হাত', ar:'إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ', bn:'আল্লাহ রাতে তাঁর হাত প্রসারিত করেন, যাতে দিনের পাপী তাওবা করে; আর দিনে হাত প্রসারিত করেন, যাতে রাতের পাপী তাওবা করে।', s:'সহিহ মুসলিম: ২৭৫৯'.replace(/ih/g,'হি') },
+ { c:'ধৈর্য ও কৃতজ্ঞতা', t:'মুমিনের অবস্থা বিস্ময়কর', ar:'عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ', bn:'মুমিনের অবস্থা বিস্ময়কর! তার সব অবস্থাই কল্যাণকর: সুখ এলে সে কৃতজ্ঞতা প্রকাশ করে — তা তার জন্য কল্যাণ; আর দুঃখ এলে সে ধৈর্য ধারণ করে — তাও তার জন্য কল্যাণ।', s:'সহিহ মুসলিম: ২৯৯৯'.replace(/ih/g,'হি') },
+ { c:'রোজা', t:'রোজাদারের জন্য বিশেষ দরজা', ar:'إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ', bn:'জান্নাতে "রাইয়ান" নামে একটি দরজা আছে; কিয়ামতের দিন সেই দরজা দিয়ে রোজাদাররা প্রবেশ করবে।', s:'সহিহ বুখারি: ১৮৯৬; সহিহ মুসলিম: ১১৫২' }
 ];
-$('namesGrid').innerHTML = NAMES99.map(function(n, i){
-  return '<div class="name-card"><div class="n">' + bn(i + 1) + '</div><div class="a">' + n[0] + '</div><div class="t">' + n[1] + '</div><div class="m">' + n[2] + '</div></div>';
-}).join('');
+function hadithCard(h){
+  var marked = (typeof isBookmarked === 'function') && isBookmarked('hadith:' + h.t);
+  return '<article class="hcard"><button class="bmkbtn" data-bmh="' + esc(h.t) + '">' + (marked ? '✓ বুকমার্ক করা' : 'বুকমার্ক') + '</button><span class="cat">' + h.c + '</span><h3>' + h.t + '</h3>' +
+    '<p class="ar">' + h.ar + '</p><p>' + h.bn + '</p><p class="src">সূত্র: ' + h.s + '</p><p style="margin:8px 0 0"><button class="play" data-card-hadith="' + esc(h.t) + '">ছবি কার্ড বানান</button></p></article>';
+}
+function renderHadiths(filter){
+  var list = HADITHS.filter(function(h){
+    return !filter || (h.t + h.bn + h.c).indexOf(filter) > -1;
+  });
+  $('hadithList').innerHTML = list.length ? list.map(hadithCard).join('') : '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
+}
+$('hadithSearch').addEventListener('input', function(){ renderHadiths(this.value.trim()); });
+renderHadiths('');
+(function dailyHadith(){
+  var h = HADITHS[dayIndex() % HADITHS.length];
+  $('dailyHadithAr').textContent = h.ar;
+  $('dailyHadithBn').textContent = h.bn;
+  $('dailyHadithSrc').textContent = '— ' + h.s;
+})();
 
-/* ================= Kalima ================= */
-var KALIMAS = [
- { t:'প্রথম কালিমা — তাইয়্যিবা', ar:'لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ', bn:'আল্লাহ ছাড়া কোনো ইলাহ (উপাস্য) নেই; মুহাম্মদ ﷺ আল্লাহর রাসূল।' },
- { t:'দ্বিতীয় কালিমা — শাহাদাত', ar:'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', bn:'আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো ইলাহ নেই; তিনি এক, তাঁর কোনো শরিক নেই। আর আমি সাক্ষ্য দিচ্ছি যে, মুহাম্মদ ﷺ তাঁর বান্দা ও রাসূল।' },
- { t:'তৃতীয় কালিমা — তামজিদ', ar:'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ', bn:'আল্লাহ পবিত্র, সব প্রশংসা আল্লাহর, আল্লাহ ছাড়া কোনো ইলাহ নেই, আল্লাহ সবচেয়ে বড়। মহান ও সুমহান আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই।' },
- { t:'চতুর্থ কালিমা — তাওহিদ', ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', bn:'আল্লাহ ছাড়া কোনো ইলাহ নেই; তিনি এক, তাঁর কোনো শরিক নেই। সব রাজত্ব তাঁরই, সব প্রশংসা তাঁরই। তিনি জীবন দেন ও মৃত্যু দেন; তিনি চিরঞ্জীব, কখনো মরবেন না। তিনি মহিমা ও সম্মানের অধিকারী; সব কল্যাণ তাঁর হাতে; তিনি সবকিছুর ওপর ক্ষমতাবান।' },
- { t:'পঞ্চম কালিমা — আস্তাগফার', ar:'أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمَدًا أَوْ خَطَأً، سِرًّا أَوْ عَلَانِيَةً، وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ', bn:'আমি আমার রব আল্লাহর কাছে ক্ষমা চাই প্রতিটি গুনাহ থেকে — যা আমি ইচ্ছাকৃত বা ভুলে, গোপনে বা প্রকাশ্যে করেছি। আমি তাওবা করছি সেই গুনাহ থেকে যা আমি জানি এবং যা জানি না। নিশ্চয় আপনিই অদৃশ্যের মহাজ্ঞানী, দোষ-ত্রুটি গোপনকারী ও গুনাহ ক্ষমাকারী। মহান আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই।' },
- { t:'ষষ্ঠ কালিমা — রাদ্দে কুফর', ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ، تُبْتُ عَنْهُ، وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكَذِبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا، وَأَسْلَمْتُ، وَأَقُولُ لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ', bn:'হে আল্লাহ! আমি আপনার কাছে আশ্রয় চাই এ থেকে যে, জেনে-শুনে আপনার সঙ্গে কিছু শরিক করি; আর যা আমি জানি না, তার জন্য আপনার কাছে ক্ষমা চাই। আমি তা থেকে তাওবা করলাম; কুফর, শিরক, মিথ্যা, গিবত, বিদআত, চুগলখোরি, অশ্লীলতা, অপবাদ ও সব ধরনের গুনাহ থেকে নিজেকে মুক্ত ঘোষণা করলাম। আমি ইসলাম গ্রহণ করলাম এবং বলছি: আল্লাহ ছাড়া কোনো ইলাহ নেই; মুহাম্মদ ﷺ আল্লাহর রাসূল।' }
-];
-$('kalimaList').innerHTML = KALIMAS.map(function(k){
-  return '<article class="hcard"><h3>' + k.t + '</h3><p class="ar">' + k.ar + '</p><p>' + k.bn + '</p></article>';
-}).join('');
-
-/* ================= Namaz Shikkha ================= */
-var SHIKKHA = '' +
- '<details class="acc" open><summary>ওযু করার নিয়ম (ধারাবাহিক ধাপ)</summary><div class="body">' +
- '<p>নিয়ত করে "বিসমিল্লাহ" বলে শুরু করুন। ওযুর ফরজ চারটি: পুরো মুখ ধোয়া, কনুইসহ দুই হাত ধোয়া, মাথার চারভাগের একভাগ মাসেহ করা এবং টাখনুসহ দুই পা ধোয়া। সুন্নাত তরিকা অনুযায়ী ধাপগুলো:</p>' +
- '<ol class="steps">' +
- '<li>দুই হাত কব্জি পর্যন্ত তিনবার ধুয়ে নিন।</li>' +
- '<li>তিনবার কুলি করুন ও নাকে পানি দিয়ে তিনবার ঝাড়ুন।</li>' +
- '<li>পুরো মুখ (কপালের চুলের গোড়া থেকে থুতনি, এক কান থেকে অপর কান) তিনবার ধুয়ে নিন।</li>' +
- '<li>প্রথমে ডান হাত, পরে বাম হাত কনুইসহ তিনবার ধুয়ে নিন।</li>' +
- '<li>ভেজা হাতে পুরো মাথা একবার মাসেহ করুন; কান ও ঘাড়ও মাসেহ করুন।</li>' +
- '<li>প্রথমে ডান পা, পরে বাম পা টাখনুসহ তিনবার ধুয়ে নিন।</li>' +
- '</ol>' +
- '<p class="ar">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ</p>' +
- '<p>ওযুর পরের এই দোয়া পড়া সুন্নাত (সহিহ মুসলিম: ২৩৪; সুনানে তিরমিযি: ৫৫)।</p></div></details>' +
-
- '<details class="acc"><summary>পাঁচ ওয়াক্ত নামাজের রাকাত সংখ্যা</summary><div class="body">' +
- '<table class="rakat"><thead><tr><th>ওয়াক্ত</th><th>সুন্নাত (আগে)</th><th>ফরজ</th><th>সুন্নাত (পরে)</th><th>নফল/বিতর</th></tr></thead><tbody>' +
- '<tr><th>ফজর</th><td>২</td><td>২</td><td>—</td><td>—</td></tr>' +
- '<tr><th>যোহর</th><td>৪</td><td>৪</td><td>২</td><td>২ নফল</td></tr>' +
- '<tr><th>আসর</th><td>৪ (গায়রে মুয়াক্কাদা)</td><td>৪</td><td>—</td><td>—</td></tr>' +
- '<tr><th>মাগরিব</th><td>—</td><td>৩</td><td>২</td><td>২ নফল</td></tr>' +
- '<tr><th>এশা</th><td>৪ (গায়রে মুয়াক্কাদা)</td><td>৪</td><td>২</td><td>২ নফল + ৩ বিতর (ওয়াজিব)</td></tr>' +
- '<tr><th>জুমা (শুক্রবার)</th><td>৪</td><td>২</td><td>৪ + ২</td><td>—</td></tr>' +
- '</tbody></table>' +
- '<p>দৈনিক ফরজ মোট ১৭ রাকাত। বিতর নামাজ হানাফি মাযহাবে ওয়াজিব।</p></div></details>' +
-
- '<details class="acc"><summary>নামাজ পড়ার ধারাবাহিক ধাপ (এক রাকাতের বিবরণ)</summary><div class="body">' +
- '<ol class="steps">' +
- '<li><b>নিয়ত ও তাকবিরে তাহরিমা:</b> কিবলামুখী হয়ে দাঁড়িয়ে নিয়ত করুন; দুই হাত কান/কাঁধ পর্যন্ত উঠিয়ে "আল্লাহু আকবার" বলে নামাজ শুরু করুন।</li>' +
- '<li><b>কিয়াম:</b> হাত বেঁধে সানা পড়ুন — <span class="ar" style="display:block">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ</span>এরপর আউযুবিল্লাহ ও বিসমিল্লাহ পড়ে সূরা আল-ফাতিহা এবং অন্য একটি সূরা/আয়াত পড়ুন।</li>' +
- '<li><b>রুকু:</b> "আল্লাহু আকবার" বলে রুকুতে যান; কমপক্ষে তিনবার বলুন — <span class="ar" style="display:block">سُبْحَانَ رَبِّيَ الْعَظِيمِ</span></li>' +
- '<li><b>কওমা:</b> "সামিআল্লাহু লিমান হামিদাহ" বলে সোজা হয়ে দাঁড়ান এবং বলুন — <span class="ar" style="display:block">رَبَّنَا لَكَ الْحَمْدُ</span></li>' +
- '<li><b>সিজদা:</b> "আল্লাহু আকবার" বলে দুটি সিজদা করুন; প্রতিটিতে কমপক্ষে তিনবার বলুন — <span class="ar" style="display:block">سُبْحَانَ رَبِّيَ الْأَعْلَىٰ</span>দুই সিজদার মাঝে কিছুক্ষণ বসুন।</li>' +
- '<li><b>দ্বিতীয় রাকাত:</b> একইভাবে দ্বিতীয় রাকাত আদায় করুন।</li>' +
- '<li><b>তাশাহহুদ:</b> দ্বিতীয় রাকাতে বসে আত্তাহিয়্যাতু পড়ুন — <span class="ar" style="display:block">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</span></li>' +
- '<li><b>দরুদ ও দোয়া মাসুরা (শেষ বৈঠকে):</b> দরুদে ইবরাহিম পড়ুন — <span class="ar" style="display:block">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ</span>এরপর দোয়া মাসুরা: <span class="ar" style="display:block">اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ</span></li>' +
- '<li><b>সালাম:</b> ডানে ও বামে "আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ" বলে নামাজ শেষ করুন।</li>' +
- '</ol>' +
- '<p>তিন ও চার রাকাতবিশিষ্ট নামাজে মাঝের বৈঠকে শুধু তাশাহহুদ পড়ে উঠে যান এবং শেষ বৈঠকে তাশাহহুদ, দরুদ ও দোয়া মাসুরা পড়ে সালাম ফেরান। বিস্তারিত শেখার জন্য নির্ভরযোগ্য আলেম বা সহিহ নামাজ শিক্ষার বই অনুসরণ করুন।</p></div></details>' +
-
- '<details class="acc"><summary>নামাজের ফরজ, ওয়াজিব ও কিছু জরুরি মাসআলা</summary><div class="body">' +
- '<p><b>নামাজের বাইরে ফরজ (শর্ত) ৭টি:</b> শরীর পবিত্র হওয়া, পোশাক পবিত্র হওয়া, নামাজের জায়গা পবিত্র হওয়া, সতর ঢাকা, কিবলামুখী হওয়া, ওয়াক্ত হওয়া ও নিয়ত করা।</p>' +
- '<p><b>নামাজের ভেতরে ফরজ (রুকন) ৬টি:</b> তাকবিরে তাহরিমা, কিয়াম (দাঁড়ানো), কিরাত (কুরআন পড়া), রুকু, দুই সিজদা ও শেষ বৈঠকে তাশাহহুদ পরিমাণ বসা।</p>' +
- '<p>ফরজ ছুটে গেলে নামাজ হবে না; ওয়াজিব ছুটে গেলে সাহু সিজদা দিতে হয়। মহিলাদের সতর: মুখ, হাত ও পা ছাড়া পুরো শরীর; পুরুষদের সতর: নাভি থেকে হাঁটু পর্যন্ত।</p></div></details>' +
- '<details class="acc"><summary>' + "ওজুর ফরজ, সুন্নাত, মাকরূহ ও ওজু ভঙ্গের কারণ" + '</summary><div class="body">' + "<p><b>ওজুর ফরজ ৪টি:</b></p><ol class=\"steps\"><li>সমস্ত মুখ একবার ধোয়া — কপালের চুলের গোড়া থেকে থুতনির নিচ ও এক কানের লতি থেকে অপর কান পর্যন্ত।</li><li>দুই হাত কনুইসহ একবার ধোয়া।</li><li>মাথার চার ভাগের এক ভাগ মাসেহ করা।</li><li>দুই পা টাখনুসহ একবার ধোয়া।</li></ol><p><b>প্রধান সুন্নাতসমূহ:</b> নিয়ত করা, বিসমিল্লাহ পড়া, কব্জি পর্যন্ত দুই হাত তিনবার ধোয়া, মিসওয়াক করা, তিনবার কুলি করা, তিনবার নাকে পানি দেওয়া, দাড়ি ও হাত-পায়ের আঙুল খিলাল করা, প্রত্যেক অঙ্গ তিনবার ধোয়া, একবার সমস্ত মাথা মাসেহ করা, কান মাসেহ করা, তারতিব রক্ষা করা ও বিরতি না দিয়ে ধারাবাহিকভাবে ওজু করা।</p><p><b>মাকরূহসমূহ:</b> প্রয়োজনের অতিরিক্ত পানি খরচ করা বা খুব কম পানি ব্যবহার করা, মুখে জোরে পানির ঝাপটা মারা, ওজুর সময় অপ্রয়োজনীয় দুনিয়াবি কথা বলা, অন্যের সাহায্য নেওয়া (অপারগতা ছাড়া)।</p><p><b>ওজু ভঙ্গের কারণসমূহ:</b></p><ul><li>পেশাব-পায়খানা বা বায়ু বের হওয়া।</li><li>শরীর থেকে রক্ত, পুঁজ বের হয়ে জায়গা ছেড়ে গড়িয়ে যাওয়া।</li><li>মুখ ভরে বমি করা।</li><li>চিত-কাত হয়ে বা হেলান দিয়ে ঘুমানো।</li><li>অজ্ঞান, পাগলামি বা নেশাগ্রস্ত হওয়া।</li><li>রুকু-সিজদাওয়ালা নামাজে অট্টহাসি দেওয়া।</li></ul>" + '</div></details>' +
- '<details class="acc"><summary>' + "তায়াম্মুম: কখন ও কিভাবে" + '</summary><div class="body">' + "<p>পবিত্র মাটি দিয়ে পবিত্রতা অর্জনের বিশেষ পদ্ধতির নাম তায়াম্মুম। পানি না পাওয়া গেলে বা পানি ব্যবহারে অক্ষম হলে এটি ওজু ও গোসলের বিকল্প।</p><p><b>কোন অবস্থায় জায়েজ:</b></p><ul><li>প্রায় এক মাইলের মধ্যে পানি না পাওয়া গেলে।</li><li>অসুস্থতার কারণে পানি ব্যবহারে রোগ বৃদ্ধি বা আরোগ্য বিলম্বের আশঙ্কা থাকলে।</li><li>পানি থাকলেও তা পান করা বা জরুরি প্রয়োজনের জন্য সংরক্ষণ করতে হলে।</li><li>শত্রু, হিংস্র প্রাণী বা অন্য বিপদের কারণে পানির কাছে যাওয়া সম্ভব না হলে।</li></ul><p><b>ধাপে ধাপে নিয়ম:</b></p><ol class=\"steps\"><li>তায়াম্মুমের নিয়ত করা ও বিসমিল্লাহ পড়া।</li><li>দুই হাতের তালু পবিত্র মাটি, মাটির ঢিলা বা ধুলাবালিযুক্ত জিনিসে মেরে ঝেড়ে নেওয়া।</li><li>দুই হাত দিয়ে সমস্ত মুখ মাসেহ করা।</li><li>পুনরায় মাটিতে হাত মেরে প্রথমে ডান হাত, তারপর বাম হাত কনুইসহ মাসেহ করা।</li></ol><p><b>তায়াম্মুম ভঙ্গের কারণ:</b> যেসব কারণে ওজু ভেঙে যায় সেসব কারণে তায়াম্মুমও ভেঙে যায়। এছাড়া পানি পাওয়া গেলে এবং পানি ব্যবহারের অক্ষমতা দূর হলে তায়াম্মুম ভেঙে যায়।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "গোসল: ফরজ হওয়ার কারণ ও নিয়ম" + '</summary><div class="body">' + "<p><b>গোসল ফরজ হওয়ার প্রধান কারণসমূহ:</b></p><ul><li>স্বপ্নদোষ বা অন্য কোনোভাবে উত্তেজনার সাথে বীর্যপাত হওয়া।</li><li>স্বামী-স্ত্রীর মিলন হওয়া (বীর্যপাত হোক বা না হোক)।</li><li>নারীদের হায়েজ (মাসিক) শেষ হওয়া।</li><li>নারীদের নিফাস (সন্তান প্রসবের পরের রক্ত) শেষ হওয়া।</li></ul><p>এছাড়া মৃত মুসলিমকে গোসল দেওয়া ফরজে কিফায়া এবং নও-মুসলিমের জন্য গোসল করা মুস্তাহাব। জুমা, দুই ঈদ ও হজের বিশেষ দিনগুলোতে গোসল করা সুন্নাত।</p><p><b>গোসলের ফরজ ৩টি:</b></p><ol class=\"steps\"><li>গড়গড়াসহ ভালোভাবে কুলি করা।</li><li>নাকের নরম অংশ পর্যন্ত পানি পৌঁছানো।</li><li>সমস্ত শরীরে পানি পৌঁছানো — শরীরের কোনো স্থান শুকনো না থাকা।</li></ol><p><b>সুন্নাত তরিকা সংক্ষেপে:</b> বিসমিল্লাহ পড়ে প্রথমে দুই হাত ধোয়া, লজ্জাস্থান ধুয়ে নেওয়া, শরীরে নাপাকি থাকলে তা দূর করা, তারপর পূর্ণ ওজু করা, এরপর মাথায় তিনবার পানি ঢালা এবং পর্যায়ক্রমে ডান কাঁধ ও বাম কাঁধে পানি ঢেলে সমস্ত শরীর ভালোভাবে ঘষে ধোয়া।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "আজান ও ইকামত" + '</summary><div class="body">' + "<p>নামাজের সময় হওয়ার ঘোষণাকে আজান এবং জামাত শুরুর ঠিক আগের ঘোষণাকে ইকামত বলে। আজানের বাক্যসমূহ:</p><p class=\"ar\">اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ — اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ</p><p>অর্থ: আল্লাহ সবচেয়ে বড় (৪ বার)।</p><p class=\"ar\">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ</p><p>অর্থ: আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো মাবুদ নেই (২ বার)।</p><p class=\"ar\">أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p><p>অর্থ: আমি সাক্ষ্য দিচ্ছি, মুহাম্মদ (সা.) আল্লাহর রাসূল (২ বার)।</p><p class=\"ar\">حَيَّ عَلَى الصَّلَاةِ — حَيَّ عَلَى الْفَلَاحِ</p><p>অর্থ: নামাজের দিকে এসো — কল্যাণের দিকে এসো (প্রতিটি ২ বার)।</p><p><b>ফজরের আজানে অতিরিক্ত:</b> ‘হাইয়া আলাল ফালাহ’-এর পর দুইবার বলা হয় —</p><p class=\"ar\">الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ</p><p>অর্থ: ঘুমের চেয়ে নামাজ উত্তম।</p><p>শেষে একবার ‘আল্লাহু আকবার, আল্লাহু আকবার’ এবং একবার ‘লা ইলাহা ইল্লাল্লাহ’।</p><p><b>আজানের জবাব:</b> মুয়াজ্জিন যা বলেন শ্রোতাও তাই বলবেন; তবে ‘হাইয়া আলাস সালাহ’ ও ‘হাইয়া আলাল ফালাহ’ শুনে বলবেন — <span class=\"ar\">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</span> আজান শেষে দরুদ ও আজানের দোয়া পড়া সুন্নাত।</p><p><b>ইকামতের পার্থক্য:</b> বাক্যগুলো আজানের মতোই, তবে দ্রুত ও অনুচ্চ স্বরে বলা হয় এবং ‘হাইয়া আলাল ফালাহ’-এর পর দুইবার যোগ করা হয় — <span class=\"ar\">قَدْ قَامَتِ الصَّلَاةُ</span> অর্থ: নামাজ দাঁড়িয়ে গেছে।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "নামাজের ওয়াজিবসমূহ" + '</summary><div class="body">' + "<p>ওয়াজিব ছুটে গেলে সাহু সিজদা দিতে হয়; ইচ্ছাকৃতভাবে ছাড়লে নামাজ পুনরায় পড়া ওয়াজিব। প্রধান ওয়াজিবসমূহ:</p><ul><li>প্রত্যেক রাকাতে সূরা ফাতিহা পড়া।</li><li>ফরজ নামাজের প্রথম দুই রাকাতে এবং সুন্নাত, নফল ও বিতরের সব রাকাতে ফাতিহার সাথে অন্য সূরা বা আয়াত মিলানো।</li><li>ফাতিহা সূরার আগে পড়া এবং কিরাত, রুকু, সিজদার ধারাবাহিকতা (তারতিব) রক্ষা করা।</li><li>রুকু থেকে সোজা হয়ে দাঁড়ানো (কওমা) ও দুই সিজদার মাঝে সোজা হয়ে বসায় (জলসা) স্থিরতা অবলম্বন করা এবং প্রতিটি রুকনে অন্তত এক তাসবিহ পরিমাণ স্থির থাকা।</li><li>তিন ও চার রাকাতবিশিষ্ট নামাজে প্রথম বৈঠক করা এবং সেখানে তাশাহহুদ পড়া।</li><li>প্রত্যেক বৈঠকে তাশাহহুদ পড়া।</li><li>‘আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ’ বলে নামাজ শেষ করা।</li><li>বিতর নামাজে দোয়া কুনুত পড়া ও অতিরিক্ত তাকবির দেওয়া।</li><li>দুই ঈদের নামাজে অতিরিক্ত তাকবিরসমূহ।</li><li>জেহরি নামাজে (ফজর, মাগরিব, এশা, জুমা ইত্যাদি) ইমামের উচ্চস্বরে এবং সিররি নামাজে (যোহর, আসর) অনুচ্চ স্বরে কিরাত পড়া।</li><li>সিজদার আয়াত তিলাওয়াত হলে সিজদা করা।</li></ul>" + '</div></details>' +
- '<details class="acc"><summary>' + "নামাজের সুন্নাতসমূহ (সংক্ষেপে)" + '</summary><div class="body">' + "<p>নামাজের প্রধান সুন্নাতসমূহের সংক্ষিপ্ত তালিকা:</p><ul><li>তাকবিরে তাহরিমার সময় দুই হাত কান পর্যন্ত ওঠানো (পুরুষের জন্য)।</li><li>নাভির নিচে ডান হাত বাম হাতের উপর রেখে হাত বাঁধা।</li><li>সানা, আউযুবিল্লাহ ও বিসমিল্লাহ অনুচ্চ স্বরে পড়া।</li><li>সূরা ফাতিহা শেষে অনুচ্চ স্বরে ‘আমিন’ বলা।</li><li>রুকুতে যাওয়া ও রুকু থেকে ওঠার সময়, সিজদায় যাওয়ার সময় ‘আল্লাহু আকবার’ বলা এবং রুকু থেকে ওঠার সময় ‘সামিআল্লাহু লিমান হামিদাহ’ ও ‘রাব্বানা লাকাল হামদ’ বলা।</li><li>রুকু ও সিজদায় কমপক্ষে তিনবার তাসবিহ পড়া।</li><li>রুকুতে দুই হাত দিয়ে হাঁটু ধরা, পিঠ সমান রাখা; সিজদায় নির্ধারিত তরিকায় সাত হাড়ের উপর সিজদা করা।</li><li>জলসা ও বৈঠকে সুন্নাত তরিকায় বসা এবং দৃষ্টি নির্দিষ্ট স্থানে (দাঁড়ানো অবস্থায় সিজদার জায়গায়, রুকুতে পায়ের দিকে, বৈঠকে কোলের দিকে) রাখা।</li><li>শেষ বৈঠকে তাশাহহুদের পর দরুদ শরীফ ও দোয়া মাসুরা পড়া।</li><li>ডান ও বাম — দুই দিকেই সালাম ফেরানো।</li><li>ইমামের জন্য তাকবিরসমূহ উচ্চস্বরে বলা।</li></ul><p>সুন্নাত ছুটে গেলে সাহু সিজদা লাগে না, তবে ইচ্ছাকৃতভাবে সুন্নাত ত্যাগ করা অনুচিত।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "নামাজ ভঙ্গের কারণসমূহ" + '</summary><div class="body">' + "<p>নিম্নোক্ত কারণগুলোর কোনোটি ঘটলে নামাজ ভেঙে যায় এবং নতুন করে নামাজ পড়তে হয়:</p><ul><li>নামাজের মধ্যে কথা বলা — ইচ্ছাকৃত হোক বা ভুলে হোক, কম হোক বা বেশি।</li><li>কাউকে সালাম দেওয়া বা সালামের জবাব দেওয়া।</li><li>ব্যথা-বেদনায় ‘উহ্-আহ্’ শব্দ করা বা বিপদে চিৎকার করা।</li><li>কুরআন দেখে দেখে পড়া, বা এমন ভুল পড়া যাতে অর্থ বিকৃত হয়ে যায়।</li><li>নামাজের মধ্যে কিছু খাওয়া বা পান করা।</li><li>আমলে কাসির — এমন বেশি নড়াচড়া করা, যা দেখে মনে হয় ব্যক্তি নামাজে নেই।</li><li>কিবলা থেকে সিনা ঘুরে যাওয়া।</li><li>সতর খুলে যাওয়া বা শরীরে নাপাকি লাগা অবস্থায় নামাজ চলতে থাকা।</li><li>ওজু ভেঙে যাওয়া।</li><li>নামাজের কোনো ফরজ ছুটে যাওয়া।</li><li>সময় শেষ হয়ে যাওয়া (যেমন সূর্য উঠে যাওয়ায় ফজরের নামাজ) বা অজ্ঞান হয়ে যাওয়া।</li></ul>" + '</div></details>' +
- '<details class="acc"><summary>' + "নামাজের মাকরূহ বিষয়সমূহ" + '</summary><div class="body">' + "<p>মাকরূহ কাজে নামাজ ভাঙে না, তবে নামাজের পূর্ণতা ও সওয়াব কমে যায়। প্রধান মাকরূহ বিষয়সমূহ:</p><ul><li>কাপড়, দাড়ি বা শরীর নিয়ে খেলা করা এবং অযথা নড়াচড়া করা।</li><li>আঙুল ফোটানো বা হাতের আঙুল একে অপরের মধ্যে ঢোকানো।</li><li>এদিক-ওদিক মুখ ফিরিয়ে তাকানো, আকাশের দিকে তাকানো।</li><li>কোমরে হাত রেখে দাঁড়ানো।</li><li>ছবিযুক্ত কাপড় পরে বা ছবির দিকে মুখ করে নামাজ পড়া।</li><li>পেশাব-পায়খানার চাপ নিয়ে নামাজ পড়া।</li><li>সিজদায় দুই বাহু মাটিতে বিছিয়ে দেওয়া (কুকুরের বসার মতো)।</li><li>রুকু-সিজদায় তাসবিহ তিনবারের কম পড়া, তাড়াহুড়া করে নামাজ পড়া।</li><li>চোখ বন্ধ করে নামাজ পড়া (মনোযোগের প্রয়োজনে হলে ভিন্ন কথা)।</li><li>খাবার উপস্থিত থাকা অবস্থায় সেদিকে মন টানলে আগে না খেয়ে নামাজে দাঁড়ানো।</li><li>নিষিদ্ধ সময়ে (সূর্যোদয়, সূর্যাস্ত ও ঠিক দ্বিপ্রহরে) নফল নামাজ পড়া — এটি মাকরূহে তাহরিমি।</li></ul>" + '</div></details>' +
- '<details class="acc"><summary>' + "সাহু সিজদা: কখন ও কিভাবে" + '</summary><div class="body">' + "<p>‘সাহু’ অর্থ ভুল। নামাজে ওয়াজিব সংক্রান্ত ভুল হলে তা পূরণের জন্য যে অতিরিক্ত দুই সিজদা দেওয়া হয়, তাকে সাহু সিজদা বলে।</p><p><b>কোন ভুলে লাগে:</b></p><ul><li>কোনো ওয়াজিব ছুটে গেলে — যেমন প্রথম বৈঠক ভুলে দাঁড়িয়ে যাওয়া, তাশাহহুদ ছুটে যাওয়া।</li><li>ওয়াজিব আদায়ে বিলম্ব হলে — যেমন সিজদায় বা বৈঠকে ভাবতে ভাবতে এক রুকন পরিমাণ দেরি করা।</li><li>সূরা ফাতিহা দুইবার পড়া বা ফাতিহার পর সূরা মিলাতে দেরি করা।</li><li>কিরাতে ভুলবশত পরিবর্তন আনা বা জেহরি-সিররি কিরাতে ভুল করা (ইমামের ক্ষেত্রে)।</li></ul><p><b>হানাফি পদ্ধতি:</b></p><ol class=\"steps\"><li>শেষ বৈঠকে তাশাহহুদ পড়া (দরুদ ও দোয়া না পড়ে)।</li><li>শুধু ডান দিকে একবার সালাম ফেরানো।</li><li>‘আল্লাহু আকবার’ বলে দুইটি সিজদা করা — প্রতিটি সিজদায় যথারীতি তাসবিহ পড়া।</li><li>এরপর আবার বৈঠকে বসে তাশাহহুদ, দরুদ শরীফ ও দোয়া মাসুরা পড়ে দুই দিকে সালাম ফিরিয়ে নামাজ শেষ করা।</li></ol><p>উল্লেখ্য: ফরজ ছুটে গেলে সাহু সিজদায় তা পূরণ হয় না — নামাজ পুনরায় পড়তে হয়। ইচ্ছাকৃতভাবে ওয়াজিব ছাড়লেও সাহু সিজদা যথেষ্ট নয়; নামাজ পুনরায় পড়া ওয়াজিব।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "জানাজার নামাজের নিয়ম" + '</summary><div class="body">' + "<p>মৃত মুসলিমের জন্য দোয়ার উদ্দেশ্যে পড়া এই নামাজ ফরজে কিফায়া — কিছু মুসলিম আদায় করলে সবার পক্ষ থেকে আদায় হয়ে যায়। এতে রুকু-সিজদা নেই; চার তাকবিরে দাঁড়িয়ে আদায় করা হয়।</p><p><b>ধাপে ধাপে নিয়ম:</b></p><ol class=\"steps\"><li>মৃতের খাট সামনে রেখে কাতারবদ্ধ হয়ে দাঁড়ানো এবং জানাজার নামাজের নিয়ত করা।</li><li><b>প্রথম তাকবির:</b> ‘আল্লাহু আকবার’ বলে হাত বেঁধে সানা পড়া (জানাজার সানায় ‘ওয়া জাল্লা সানাউকা’ অতিরিক্ত পড়া হয়)।</li><li><b>দ্বিতীয় তাকবির:</b> হাত না উঠিয়ে ‘আল্লাহু আকবার’ বলে দরুদে ইবরাহিম পড়া।</li><li><b>তৃতীয় তাকবির:</b> ‘আল্লাহু আকবার’ বলে মৃতের জন্য দোয়া করা। প্রাপ্তবয়স্ক মৃতের জন্য মাসনুন দোয়া:</li></ol><p class=\"ar\">اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا، اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ</p><p>অর্থ: হে আল্লাহ! আমাদের জীবিত ও মৃত, উপস্থিত ও অনুপস্থিত, ছোট ও বড়, পুরুষ ও নারী সবাইকে ক্ষমা করুন। হে আল্লাহ! আমাদের মধ্যে যাকে জীবিত রাখেন, ইসলামের উপর রাখুন; যাকে মৃত্যু দেন, ইমানের উপর মৃত্যু দিন। (সহিহ মুসলিম: ৯৬৩)</p><ol class=\"steps\"><li><b>চতুর্থ তাকবির:</b> ‘আল্লাহু আকবার’ বলে ডানে ও বামে সালাম ফিরিয়ে নামাজ শেষ করা।</li></ol><p>মৃত নাবালক হলে তৃতীয় তাকবিরের পর তার জন্য পৃথক মাসনুন দোয়া পড়া হয়। ইমাম পুরুষ মৃতের মাথা বরাবর এবং নারী মৃতের মাঝ বরাবর দাঁড়াবেন।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "ঈদের নামাজের নিয়ম (সংক্ষেপে)" + '</summary><div class="body">' + "<p>ঈদুল ফিতর ও ঈদুল আজহার নামাজ ওয়াজিব। দুই রাকাত নামাজে মোট ছয়টি অতিরিক্ত তাকবির দেওয়া হয় — এটিই হানাফি পদ্ধতি।</p><p><b>প্রথম রাকাত:</b></p><ol class=\"steps\"><li>নিয়ত করে তাকবিরে তাহরিমা বলে হাত বাঁধা ও সানা পড়া।</li><li>হাত কান পর্যন্ত উঠিয়ে তিনবার অতিরিক্ত তাকবির বলা — প্রতিবার হাত ছেড়ে দেওয়া, তৃতীয় তাকবিরের পর হাত বাঁধা।</li><li>এরপর আউযুবিল্লাহ-বিসমিল্লাহ পড়ে সূরা ফাতিহা ও অন্য সূরা পড়ে যথারীতি রুকু-সিজদা করে রাকাত শেষ করা।</li></ol><p><b>দ্বিতীয় রাকাত:</b></p><ol class=\"steps\"><li>প্রথমে সূরা ফাতিহা ও অন্য সূরা পড়া।</li><li>এরপর রুকুতে যাওয়ার আগে তিনবার অতিরিক্ত তাকবির বলা — প্রতিবার হাত উঠিয়ে ছেড়ে দেওয়া।</li><li>চতুর্থ তাকবির বলে রুকুতে যাওয়া এবং যথারীতি নামাজ শেষ করা।</li></ol><p><b>খুতবা:</b> নামাজের পর ইমাম দুইটি খুতবা দেবেন — জুমার বিপরীতে ঈদে খুতবা নামাজের পরে দেওয়া সুন্নাত এবং মনোযোগ দিয়ে শোনা উচিত। ঈদুল ফিতরে নামাজের আগে সদকাতুল ফিতর আদায় করা ওয়াজিব।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "বিভিন্ন নামাজ: সংক্ষিপ্ত পরিচিতি" + '</summary><div class="body">' + "<p><b>বিতর:</b> এশার পর পড়া তিন রাকাত নামাজ; হানাফি মতে ওয়াজিব। তৃতীয় রাকাতে সূরার পর তাকবির বলে দোয়া কুনুত পড়া হয়।</p><p><b>জুমা:</b> শুক্রবার যোহরের পরিবর্তে জামাতে পড়া দুই রাকাত ফরজ নামাজ; এর আগে দুই খুতবা ফরজের অংশ। প্রাপ্তবয়স্ক পুরুষের জন্য জুমা ফরজ।</p><p><b>তারাবীহ:</b> রমজান মাসে এশার পর পড়া বিশ রাকাত সুন্নাতে মুয়াক্কাদা নামাজ, দুই রাকাত করে বিরতিসহ পড়া হয়।</p><p><b>তাহাজ্জুদ:</b> গভীর রাতে ঘুম থেকে উঠে পড়া নফল নামাজ; কমপক্ষে দুই রাকাত, রাসূল (সা.) সাধারণত আট রাকাত পড়তেন। শেষ রাতের এই নামাজের ফজিলত অপরিসীম।</p><p><b>ইশরাক/চাশত:</b> সূর্য ওঠার কিছুক্ষণ পর পড়া নফল নামাজকে ইশরাক এবং সকাল গড়িয়ে (প্রায় ৯টা–১১টায়) পড়া নামাজকে চাশত বা সালাতুদ দুহা বলে; দুই থেকে আট রাকাত পর্যন্ত পড়া যায়।</p><p><b>সালাতুত তাসবীহ:</b> চার রাকাত বিশেষ নফল নামাজ; প্রতি রাকাতে ৭৫ বার করে মোট ৩০০ বার ‘সুবহানাল্লাহি ওয়াল হামদু লিল্লাহি ওয়া লা ইলাহা ইল্লাল্লাহু ওয়াল্লাহু আকবার’ পড়া হয়।</p><p><b>তাওবার নামাজ:</b> গুনাহের জন্য অনুতপ্ত হয়ে ওজু করে দুই রাকাত নামাজ পড়ে আন্তরিকভাবে ক্ষমা চাওয়া।</p><p><b>হাজতের নামাজ (সালাতুল হাজত):</b> কোনো বৈধ প্রয়োজন পূরণের আশায় দুই রাকাত নফল নামাজ পড়ে আল্লাহর কাছে দোয়া করা।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "নারীদের নামাজের পার্থক্য" + '</summary><div class="body">' + "<p>নারীদের নামাজের মূল কাঠামো পুরুষদের মতোই; তবে পর্দা ও বিনয়ের বিবেচনায় হানাফি মতে কিছু পদ্ধতিগত পার্থক্য রয়েছে:</p><ul><li><b>তাকবির:</b> তাকবিরে তাহরিমার সময় দুই হাত কাঁধ পর্যন্ত (কাপড়ের ভিতর থেকে) ওঠানো।</li><li><b>হাত বাঁধা:</b> নাভির নিচে নয় — বুকের উপর ডান হাত বাম হাতের উপর রেখে হাত বাঁধা।</li><li><b>রুকু:</b> পুরুষদের মতো পিঠ পুরোপুরি সমান না করে অপেক্ষাকৃত কম ঝুঁকা, হাঁটুতে হাতের আঙুল ফাঁক না করে রাখা এবং বাহু শরীরের সাথে মিলিয়ে রাখা।</li><li><b>সিজদা:</b> শরীর গুটিয়ে সিজদা করা — পেট রানের সাথে, বাহু পাঁজরের সাথে মিলিয়ে রাখা এবং কনুই মাটিতে রাখা।</li><li><b>বসা:</b> দুই পা ডান দিকে বের করে দিয়ে বাম নিতম্বের উপর বসা (ইফতিরাশের বিপরীত পদ্ধতি)।</li><li><b>কিরাত:</b> সব নামাজেই অনুচ্চ স্বরে কিরাত পড়া — জেহরি নামাজেও উচ্চস্বরে নয়।</li></ul><p>এছাড়া নারীদের জন্য ঘরে নামাজ পড়াই উত্তম এবং তাদের জামাতে উপস্থিতির ক্ষেত্রে পূর্ণ পর্দা রক্ষা করা জরুরি।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "জামাত ও ইমামতের মূল বিধান" + '</summary><div class="body">' + "<p><b>জামাতের গুরুত্ব:</b> পাঁচ ওয়াক্ত ফরজ নামাজ জামাতের সাথে আদায় করা পুরুষদের জন্য সুন্নাতে মুয়াক্কাদা (একদল আলেমের মতে ওয়াজিবের কাছাকাছি)। জামাতে নামাজের সওয়াব একাকী নামাজের চেয়ে সাতাশ গুণ বেশি (সহিহ বুখারি)। বিনা ওজরে জামাত ত্যাগ করা অনুচিত।</p><p><b>ইমাম হওয়ার যোগ্যতা:</b> ইমামতি পাওয়ার ক্ষেত্রে ক্রমানুসারে প্রাধান্য — যিনি নামাজের মাসআলা সবচেয়ে ভালো জানেন ও কিরাত সবচেয়ে শুদ্ধ পড়েন, তারপর যিনি বেশি পরহেজগার, তারপর বয়সে বড়। ইমামের জন্য আকিদা সহিহ হওয়া ও ফাসেক না হওয়া শর্ত।</p><p><b>মুক্তাদির করণীয়:</b></p><ul><li>ইমামের তাকবিরের পরপরই তাকবির বলে নামাজ শুরু করা।</li><li>ইমামের আগে কোনো রুকন আদায় না করা এবং ইমামের অনুসরণ করা।</li><li>জেহরি নামাজে ইমামের পেছনে কিরাত না পড়া; সিররি নামাজেও মুক্তাদি কিরাত পড়বেন না — হানাফি মতে মুক্তাদির জন্য ইমামের কিরাতই যথেষ্ট, তবে সানা পড়তে হয়।</li></ul><p><b>মাসবুকের নিয়ম সংক্ষেপে:</b> যিনি ইমামের সাথে এক বা একাধিক রাকাত পাননি, তিনি মাসবুক। তিনি ইমামের দুই দিকে সালাম শেষ হওয়ার পর দাঁড়িয়ে ছুটে যাওয়া রাকাতগুলো নিজে পূরণ করবেন — কিরাতের হিসেবে প্রথম রাকাত থেকে ধরে পড়বেন, তবে বৈঠকের হিসেবে ইমামের সাথে পাওয়া রাকাতগুলো গণনায় থাকবে।</p>" + '</div></details>' +
- '<details class="acc"><summary>' + "কাযা নামাজের ধারণা" + '</summary><div class="body">' + "<p>নির্ধারিত ওয়াক্তে নামাজ আদায় না করে ওয়াক্ত শেষ হওয়ার পর পড়াকে কাযা বলে। ইচ্ছাকৃতভাবে নামাজ ওয়াক্ত থেকে বের করে দেওয়া কবিরা গুনাহ; ভুলে যাওয়া বা ঘুমের কারণে ছুটে গেলে স্মরণ হওয়ামাত্রই পড়ে নেওয়া ওয়াজিব।</p><p><b>মূল বিধানসমূহ:</b></p><ul><li>পাঁচ ওয়াক্ত ফরজ নামাজের কাযা করা ফরজ এবং বিতর নামাজের কাযা করা ওয়াজিব। সুন্নাত নামাজের সাধারণত কাযা নেই; তবে ফজরের সুন্নাত ফরজের সাথে ছুটে গেলে সূর্য ওঠার পর যোহরের আগে পর্যন্ত ফরজসহ কাযা করা যায়।</li><li>কাযা নামাজ যত তাড়াতাড়ি সম্ভব আদায় করা উচিত — অযথা বিলম্ব করা ঠিক নয়। তবে নিষিদ্ধ তিন সময়ে (সূর্যোদয়, সূর্যাস্ত ও ঠিক দ্বিপ্রহর) কাযা পড়া যাবে না।</li><li>অনেক দিনের কাযা জমে গেলে প্রতিদিন নিয়মিত অতিরিক্ত কাযা পড়ে ধীরে ধীরে শেষ করা উচিত; একে উমরি কাযা বলা হয়। হিসাবের জন্য ছুটে যাওয়া নামাজের তালিকা রাখা ভালো।</li><li>কাযা পড়ার সময় সংশ্লিষ্ট ওয়াক্তের নামাজের নিয়ত করতে হয়, যেমন ‘ফজরের ফরজের কাযা পড়ছি’।</li><li>সফরে ছুটে যাওয়া নামাজ কাযা পড়তে হবে মুসাফিরের নিয়মে (কসর), আর মুকিম অবস্থায় ছুটে যাওয়া নামাজ সফরেও পূর্ণ পড়তে হবে।</li></ul>" + '</div></details>' +
- '<details class="acc"><summary>' + "নামাজের দোয়াসমূহের বাংলা অর্থ" + '</summary><div class="body">' + "<p>নামাজে পঠিত প্রধান দোয়াগুলোর অর্থ জানলে নামাজে মনোযোগ ও খুশু বাড়ে। (আরবি পাঠ আগের অংশে দেওয়া আছে; এখানে শুধু অর্থ দেওয়া হলো।)</p><p><b>সানার অর্থ:</b> হে আল্লাহ! আমি আপনার পবিত্রতা বর্ণনা করছি আপনার প্রশংসাসহ। আপনার নাম বরকতময়, আপনার মর্যাদা সর্বোচ্চ এবং আপনি ছাড়া কোনো মাবুদ নেই।</p><p><b>তাশাহহুদের অর্থ:</b> সমস্ত মৌখিক, শারীরিক ও আর্থিক ইবাদত আল্লাহর জন্য। হে নবী! আপনার উপর শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক। আমাদের উপর এবং আল্লাহর নেক বান্দাদের উপর শান্তি বর্ষিত হোক। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো মাবুদ নেই এবং আমি সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সা.) তাঁর বান্দা ও রাসূল।</p><p><b>দরুদে ইবরাহিমের অর্থ:</b> হে আল্লাহ! মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের উপর রহমত বর্ষণ করুন, যেমন ইবরাহিম (আ.) ও তাঁর পরিবারবর্গের উপর রহমত বর্ষণ করেছেন। নিশ্চয় আপনি প্রশংসিত ও মহিমান্বিত। হে আল্লাহ! মুহাম্মদ (সা.) ও তাঁর পরিবারবর্গের উপর বরকত দান করুন, যেমন ইবরাহিম (আ.) ও তাঁর পরিবারবর্গের উপর বরকত দান করেছেন। নিশ্চয় আপনি প্রশংসিত ও মহিমান্বিত।</p><p><b>দোয়া মাসুরার অর্থ:</b> হে আল্লাহ! আমি নিজের উপর অনেক জুলুম করেছি এবং আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না। অতএব আপনার পক্ষ থেকে আমাকে ক্ষ
+/* ================= Duas ================= */
+var DUAS = [
+ { t:'ঘুমানোর দোয়া', ar:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', bn:'হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি (ঘুমাই) এবং জীবিত হই (জাগি)।', s:'সহিহ বুখারি: ৬৩২৪', n:'' },
+ { t:'ঘুম থেকে জাগার দোয়া', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', bn:'সব প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবন দান করেছেন; আর তাঁর দিকেই পুনরুত্থান।', s:'সহিহ বুখারি: ৬৩২৫', n:'' },
+ { t:'খাবার শুরুর দোয়া', ar:'بِسْمِ اللَّهِ وَعَلَىٰ بَرَكَةِ اللَّهِ', bn:'আল্লাহর নামে এবং আল্লাহর বরকতের ওপর (শুরু করছি)। শুরুতে ভুলে গেলে মাঝে বলুন: "বিসমিল্লাহি আওয়ালাহু ওয়া আখিরাহু"।', s:'সুনানে আবু দাউদ: ৩৭৬৭; সুনানে তিরমিযি: ১৮৫৮', n:'' },
+ { t:'খাবার শেষের দোয়া', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ', bn:'সব প্রশংসা আল্লাহর, যিনি আমাদের খাইয়েছেন, পান করিয়েছেন এবং মুসলিম বানিয়েছেন।', s:'সুনানে আবু দাউদ: ৩৮৫০; সুনানে তিরমিযি: ৩৪৫৭', n:'' },
+ { t:'ঘর থেকে বের হওয়ার দোয়া', ar:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', bn:'আল্লাহর নামে (বের হচ্ছি), আল্লাহর ওপর ভরসা করলাম; আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই।', s:'সুনানে আবু দাউদ: ৫০৯৫; সুনানে তিরমিযি: ৩৪২৬', n:'' },
+ { t:'ঘরে প্রবেশের দোয়া', ar:'بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَىٰ رَبِّنَا تَوَكَّلْنَا', bn:'আল্লাহর নামে আমরা প্রবেশ করলাম, আল্লাহর নামে আমরা বের হয়েছিলাম এবং আমাদের রবের ওপরই আমরা ভরসা করি। এরপর পরিবারের লোকদের সালাম দেবে।', s:'সুনানে আবু দাউদ: ৫০৯৬', n:'' },
+ { t:'মসজিদে প্রবেশের দোয়া', ar:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ', bn:'হে আল্লাহ! আমার জন্য আপনার রহমতের দরজাগুলো খুলে দিন।', s:'সহিহ মুসলিম: ৭১৩', n:'' },
+ { t:'মসজিদ থেকে বের হওয়ার দোয়া', ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ', bn:'হে আল্লাহ! আমি আপনার অনুগ্রহ প্রার্থনা করছি।', s:'সহিহ মুসলিম: ৭১৩', n:'' },
+ { t:'বাথরুমে প্রবেশের দোয়া', ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', bn:'হে আল্লাহ! আমি আপনার কাছে আশ্রয় চাই দুষ্ট জিন ও জিন্নী থেকে।', s:'সহিহ বুখারি: ১৪২; সহিহ মুসলিম: ৩৭৫', n:'' },
+ { t:'বাথরুম থেকে বের হওয়ার দোয়া', ar:'غُفْرَانَكَ', bn:'(হে আল্লাহ!) আপনার ক্ষমা প্রার্থনা করছি।', s:'সুনানে আবু দাউদ: ৩০; সুনানে তিরমিযি: ৭', n:'' },
+ { t:'পোশাক পরার দোয়া', ar:'الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ', bn:'সব প্রশংসা আল্লাহর, যিনি আমাকে এই পোশাক পরিয়েছেন এবং আমার কোনো শক্তি-সামর্থ্য ছাড়াই তা রিজিক হিসেবে দিয়েছেন।', s:'সুনানে আবু দাউদ: ৪০২৩ (হাসান)', n:'' },
+ { t:'আয়নায় দেখার দোয়া', ar:'اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي', bn:'হে আল্লাহ! আপনি যেমন আমার গঠন সুন্দর করেছেন, তেমনি আমার চরিত্রও সুন্দর করুন।', s:'মুসনাদে আহমাদ: ২৪৩৯২ (সহিহ)', n:'' },
+ { t:'সফরের দোয়া', ar:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ', bn:'পবিত্র তিনি, যিনি এটিকে আমাদের অধীন করে দিয়েছেন, অথচ আমরা তা করতে সক্ষম ছিলাম না; আর নিশ্চয় আমরা আমাদের রবের দিকে ফিরে যাব।', s:'সূরা আয-যুখরুফ: ১৩–১৪; সহিহ মুসলিম: ১৩৪২', n:'' },
+ { t:'বিপদ ও দুশ্চিন্তার দোয়া', ar:'لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', bn:'আপনি ছাড়া কোনো ইলাহ নেই; আপনি পবিত্র; নিশ্চয় আমি জালিমদের অন্তর্ভুক্ত হয়েছি। (হযরত ইউনুস আ.-এর দোয়া)', s:'সূরা আল-আম্বিয়া: ৮৭; সুনানে তিরমিযি: ৩৫০৫', n:'' },
+ { t:'দুঃখ ও ঋণ থেকে মুক্তির দোয়া', ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ', bn:'হে আল্লাহ! আমি আপনার কাছে আশ্রয় চাই দুশ্চিন্তা ও দুঃখ থেকে, অক্ষমতা ও অলসতা থেকে, কৃপণতা ও ভীরুতা থেকে, ঋণের বোঝা ও মানুষের জুলুম থেকে।', s:'সহিহ বুখারি: ৬৩৬৯', n:'' },
+ { t:'পিতা-মাতার জন্য দোয়া', ar:'رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', bn:'হে আমার রব! তাঁদের (পিতা-মাতা) প্রতি দয়া করুন, যেমন তাঁরা শৈশবে আমাকে লালন-পালন করেছেন।', s:'সূরা আল-ইসরা: ২৪', n:'' },
+ { t:'দুনিয়া ও আখিরাতের কল্যাণের দোয়া', ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', bn:'হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং জাহান্নামের আগুন থেকে রক্ষা করুন।', s:'সূরা আল-বাকারা: ২০১', n:'' },
+ { t:'রোগমুক্তির দোয়া', ar:'اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَاسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا', bn:'হে আল্লাহ, মানুষের রব! কষ্ট দূর করুন, আরোগ্য দিন — আপনিই আরোগ্যদাতা; আপনার আরোগ্য ছাড়া কোনো আরোগ্য নেই; এমন আরোগ্য দিন যাতে কোনো রোগ বাকি না থাকে। (রোগীর গায়ে হাত রেখে পড়ুন)', s:'সহিহ বুখারি: ৫৬৭৫; সহিহ মুসলিম: ২১৯১', n:'৭ বার' },
+ { t:'বৃষ্টির দোয়া', ar:'اللَّهُمَّ صَيِّبًا نَافِعًا', bn:'হে আল্লাহ! (এই বৃষ্টিকে) উপকারী বৃষ্টি করুন।', s:'সহিহ বুখারি: ১০৩২', n:'' },
+ { t:'ইফতারের দোয়া', ar:'اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ', bn:'হে আল্লাহ! আমি আপনার জন্যই রোজা রেখেছি এবং আপনার দেওয়া রিজিক দিয়েই ইফতার করছি।', s:'সুনানে আবু দাউদ: ২৩৫৮', n:'' },
+ { t:'সেহরির দোয়া (নিয়ত)', ar:'نَوَيْتُ أَنْ أَصُومَ غَدًا لِلَّهِ تَعَالَىٰ مِنْ فَرْضِ رَمَضَانَ', bn:'আমি আল্লাহ তাআলার জন্য আগামীকাল রমজানের ফরজ রোজা রাখার নিয়ত করলাম। (নিয়ত মূলত অন্তরের সংকল্প; মুখে বলা জরুরি নয়।)', s:'রোজার নিয়ত অন্তরে করাই যথেষ্ট — ফিকহের কিতাবসমূহ', n:'' },
+ { t:'সাইয়্যিদুল ইস্তিগফার', ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', bn:'হে আল্লাহ! আপনিই আমার রব, আপনি ছাড়া কোনো ইলাহ নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা; আমি সাধ্যমতো আপনার অঙ্গীকার ও প্রতিশ্রুতির ওপর আছি। আমার কৃতকর্মের অনিষ্ট থেকে আপনার আশ্রয় চাই। আমার প্রতি আপনার নেয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি — আমাকে ক্ষমা করুন; কারণ আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না। সকালে বা সন্ধ্যায় পড়লে বিশেষ ফজিলত রয়েছে।', s:'সহিহ বুখারি: ৬৩০৬', n:'সকাল-সন্ধ্যা ১ বার' },
+ { t:'আয়াতুল কুরসি', ar:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ', bn:'আল্লাহ — তিনি ছাড়া কোনো ইলাহ নেই; তিনি চিরঞ্জীব, সবকিছুর ধারক। তাঁকে তন্দ্রা বা ঘুম স্পর্শ করে না। আসমান-জমিনে যা কিছু আছে সব তাঁরই। তাঁর অনুমতি ছাড়া তাঁর কাছে সুপারিশ করবে কে? তিনি জানেন তাদের সামনে ও পেছনে যা আছে; তাঁর জ্ঞান থেকে তারা কিছুই আয়ত্ত করতে পারে না, তিনি যা চান তা ছাড়া। তাঁর কুরসি আসমান-জমিন ব্যাপী; এ দুটির রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না। তিনি সুউচ্চ, মহান। প্রতি ফরজ নামাজের পর পড়ার ফজিলত হাদিসে এসেছে।', s:'সূরা আল-বাকারা: ২৫৫; সুনানে নাসায়ি, আমালুল ইয়াওম: ১০০', n:'প্রতি নামাজের পর ১ বার' },
+ { t:'ঘুমানোর আগে সুরক্ষার দোয়া', ar:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', bn:'আল্লাহর নামে (শুরু করছি), যাঁর নামের বরকতে আসমান-জমিনের কোনো কিছুই ক্ষতি করতে পারে না; তিনি সর্বশ্রোতা, সর্বজ্ঞ।', s:'সুনানে আবু দাউদ: ৫০৮৮; সুনানে তিরমিযি: ৩৩৮৮', n:'সকাল-সন্ধ্যা ৩ বার' },
+ { t:'হাসবুনাল্লাহ', ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', bn:'আল্লাহই আমাদের জন্য যথেষ্ট, এবং তি
