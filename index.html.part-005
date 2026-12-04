@@ -1,4 +1,4 @@
-। (সহিহ মুসলিম)</p>
+লিমকে দিয়ে জবাই করানো যায়, তবে জবাইয়ের সময় উপস্থিত থাকা ভালো। পশুকে কিবলামুখী করে বাম কাতে শোয়াতে হয়। ছুরি আগে থেকে ভালোভাবে ধার দিয়ে রাখতে হবে এবং পশুর সামনে ছুরি ধার দেওয়া যাবে না। পশুর সঙ্গে সদয় আচরণ করতে হবে — টানাহেঁচড়া, মারধর বা কষ্ট দেওয়া গুনাহ। হাদিসে এসেছে, আল্লাহ তাআলা প্রতিটি বিষয়ে সদাচরণকে ফরজ করেছেন; তাই জবাই করলে উত্তমভাবে জবাই করো, ছুরি ধারালো করো এবং পশুকে কষ্ট থেকে স্বস্তি দাও। (সহিহ মুসলিম)</p>
 <p>জবাইয়ের সময় শ্বাসনালি, খাদ্যনালি ও পাশের প্রধান দুটি রগ কাটতে হয়। জবাইয়ের শুরুতে ‘বিসমিল্লাহি আল্লাহু আকবার’ বলা ওয়াজিব। ইচ্ছা করে বিসমিল্লাহ ছেড়ে দিলে সেই পশুর গোশত খাওয়া হালাল হবে না।</p>
 <p>জবাইয়ের দোয়া:</p>
 <p class="ar" style="font-size:21px; line-height:2.1">إِنِّيْ وَجَّهْتُ وَجْهِيَ لِلَّذِيْ فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيْفًا وَّمَا أَنَا مِنَ الْمُشْرِكِيْنَ، إِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلَّهِ رَبِّ الْعَالَمِيْنَ، لَا شَرِيْكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِيْنَ، بِسْمِ اللهِ وَاللهُ أَكْبَرُ، اَللَّهُمَّ مِنْكَ وَلَكَ، اَللَّهُمَّ تَقَبَّلْ مِنِّيْ</p>
@@ -811,16 +811,4 @@ function updateWaqtCard(){
     }
   }
   var nfEl = $('wqNafl');
-  if (nfEl) nfEl.textContent = 'নফল: ইশরাক ' + fmtClockOf(ishS) + ' – ' + fmtClockOf(ishE) + ' • চাশত ' + fmtClockOf(chaS) + ' – ' + fmtClockOf(chaE) + ' • আওয়াবিন ' + fmtClockOf(dM) + ' – ' + fmtClockOf(dI);
-  if (nfWin){
-    nameEl.textContent = nfWin.name;
-    $('wqEnd').textContent = 'সময়: ' + fmtClockOf(nfWin.start) + ' – ' + fmtClockOf(nfWin.end);
-    var nrem = Math.max(0, Math.floor((nfWin.end - now) / 1000));
-    $('wqCd').textContent = bn(Math.floor(nrem / 3600)) + ' ঘণ্টা ' + bn(Math.floor((nrem % 3600) / 60)) + ' মিনিট ' + bn(nrem % 60) + ' সেকেন্ড বাকি';
-    $('wqProg').style.width = ((now - nfWin.start) / (nfWin.end - nfWin.start) * 100).toFixed(1) + '%';
-  }
-}
-function refreshLocation(){
-  renderPrayer(); updateQiblaInfo(); if (typeof renderTracker === 'function') renderTracker(); if (typeof renderAmal === 'function') renderAmal(); tickRamadan(); if (typeof renderRamadanDashboard === 'function') renderRamadanDashboard(); if (typeof syncAzanAlarmsNative === 'function') syncAzanAlarmsNative();
-}
-function re
+  if (nfEl) nfEl.textContent = 'নফল: ইশরাক ' + fm
