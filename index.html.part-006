@@ -339,7 +339,10 @@ var ICONS = {
      eight-point star medallion, bookmark ribbon) — he rejected the
      sample's book-with-crescent for this tile, and a first rehal
      (open book on an X-stand) attempt was likewise rejected for
-     looking like a face. FEATURES
+     looking like a face. আসমাউল হুসনা: the word الله as filled
+     vector paths (real Naskh calligraphy outlines, font-independent)
+     centred in the medallion circle — replacing the sample's star
+     medallion at his order. FEATURES
      below points at these keys; the older keys above stay untouched
      for their non-home usages (data-ic rows, ICONS.book lists). */
   mushaf: svgIcon('<rect x="5.2" y="2.8" width="13.6" height="16.8" rx="1.6"/><rect x="8.6" y="5.2" width="8.6" height="12" rx="0.8"/><rect x="10.6" y="8.9" width="4.6" height="4.6"/><path d="M12.9 8L16.1 11.2 12.9 14.4 9.7 11.2z"/><circle cx="12.9" cy="11.2" r="0.65" fill="currentColor" stroke="none"/><path d="M14.6 19.6v2.8l.9-.8.9.8v-2.8"/>'),
@@ -363,7 +366,7 @@ var ICONS = {
   pinmosque: svgIcon('<path d="M12 21.2S5.8 15.6 5.8 10.6a6.2 6.2 0 0 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><path d="M12 7.3c.7.7 1.5 1.6 1.5 2.8h-3c0-1.2.8-2.1 1.5-2.8z"/><path d="M9.3 13.7v-3.6h5.4v3.6"/>'),
   compass: svgIcon('<circle cx="12" cy="12" r="8.8"/><path d="M12 3.7v1.7M12 18.6v1.7M3.7 12h1.7M18.6 12h1.7"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/><circle cx="12" cy="12" r="0.7" fill="currentColor" stroke="none"/>'),
   janamaz: svgIcon('<rect x="5.5" y="3.5" width="13" height="16" rx="1.5"/><path d="M12 6.1l.55 1.18 1.18.55-1.18.55L12 9.56l-.55-1.18-1.18-.55 1.18-.55z"/><path d="M9 17.6v-4.9a3 3 0 0 1 6 0v4.9"/><path d="M7.6 19.5v1.6M12 19.5v1.6M16.4 19.5v1.6"/>'),
-  starmedal: svgIcon('<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4l1.4 2.85 3.14.46-2.27 2.21.54 3.13-2.81-1.48-2.81 1.48.54-3.13-2.27-2.21 3.14-.46z"/>'),
+  allah: svgIcon('<circle cx="12" cy="12" r="8.6"/><path d="M10.02 16.21Q9.34 16.19 8.92 15.95Q8.5 15.71 8.41 15.31L8.3 14.87L7.81 15.86Q7.44 15.82 7.12 15.77Q6.8 15.73 6.52 15.63Q6.22 15.52 5.91 15.34Q5.61 15.16 5.41 14.96Q5.2 14.77 5.2 14.64Q5.2 14.54 5.28 14.28Q5.36 14.02 5.47 13.73Q5.58 13.44 5.66 13.29Q5.76 13.1 5.99 12.87Q6.23 12.64 6.53 12.42Q6.83 12.2 7.12 12.03Q7.41 11.85 7.63 11.76L7.57 11.27Q7.92 11.01 8.14 10.85Q8.36 10.69 8.52 10.59Q8.67 10.49 8.83 10.39V14.45Q9.39 14.76 10.08 14.78Q10.63 14.76 11.14 14.55Q11.01 13.46 10.92 12.76Q10.83 12.06 10.76 11.62Q10.69 11.19 10.64 10.9Q10.6 10.62 10.55 10.37Q11.03 10.06 11.33 9.89Q11.62 9.72 11.83 9.6L11.75 14.44Q12.29 14.78 13.04 14.78Q13.21 14.78 13.55 14.7Q13.9 14.62 14.25 14.5Q14.2 14.15 14.16 13.8Q14.12 13.44 14.06 13.09Q14.01 12.74 13.81 11.69Q13.62 10.64 13.31 8.89Q13.66 8.68 14.01 8.48Q14.37 8.28 14.73 8.09Q14.76 8.84 14.78 9.69Q14.81 10.55 14.83 11.39Q14.86 12.24 14.87 12.99Q14.89 13.74 14.89 14.3Q14.89 15.12 14.42 15.83Q14.18 16.17 13.1 16.21Q12.54 16.19 12.19 16.09Q11.84 16 11.6 15.79Q11.25 15.96 11.01 16.05Q10.77 16.15 10.54 16.18Q10.32 16.21 10.02 16.21ZM8.18 14.42Q8.1 14.13 8.02 13.74Q7.93 13.34 7.83 12.85Q6.7 13.22 6.06 13.83Q6.52 14.14 7.03 14.27Q7.55 14.39 8.18 14.42Z M17.54 16.21Q17.48 14.96 17.42 14.02Q17.36 13.08 17.3 12.28Q17.24 11.49 17.17 10.74Q17.09 9.99 17.01 9.12Q16.97 8.82 17.15 8.59Q17.32 8.36 17.63 8.22Q17.94 8.09 18.3 8.09Q18.4 8.47 18.53 8.84Q18.65 9.22 18.8 9.58L18.38 9.89Q18.4 10.9 18.39 12.47Q18.38 14.04 18.32 16.11Z" fill="currentColor" stroke="none"/>'),
   moonstar: svgIcon('<path d="M19.8 14.5A8.4 8.4 0 1 1 9.5 4.2a6.7 6.7 0 0 0 10.3 10.3z"/><path d="M17.7 3.4l.68 1.77 1.77.68-1.77.68-.68 1.77-.68-1.77-1.77-.68 1.77-.68z"/>'),
   heartcheck: svgIcon('<path d="M12 20.3S4.3 15.4 4.3 9.9A4.35 4.35 0 0 1 12 7a4.35 4.35 0 0 1 7.7 2.9c0 5.5-7.7 10.4-7.7 10.4z"/><path d="M9.2 11.7l2 2 3.5-3.9"/>'),
   babyface: svgIcon('<circle cx="12" cy="13.2" r="7.4"/><path d="M12 5.8c-.3-1.5.7-2.7 2.1-2.8.2 1.3-.5 2.3-1.5 2.8"/><circle cx="9.4" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><path d="M9.8 15.9c.7.8 1.4 1.1 2.2 1.1s1.5-.3 2.2-1.1"/>'),
@@ -402,7 +405,7 @@ var FEATURES = [
   { sec:'bibidh', view:'findmosque', ic:'pinmosque', t:'মসজিদ খুঁজি', col:4 },
   { sec:'bibidh', view:'qibla', ic:'compass', t:'কিবলা', col:5 },
   { sec:'bibidh', view:'prayer', ic:'janamaz', t:'নামাজ', col:6 },
-  { sec:'bibidh', sub:'names', ic:'starmedal', t:'আসমাউল হুসনা', col:7 },
+  { sec:'bibidh', sub:'names', ic:'allah', t:'আসমাউল হুসনা', col:7 },
   { sec:'bibidh', view:'ramadan', ic:'moonstar', t:'রমজান ও রোজা', col:8 },
   { sec:'bibidh', view:'sunnah', ic:'heartcheck', t:'সুন্নাহ', col:1 },
   { sec:'bibidh', sub:'baby', ic:'babyface', t:'ইসলামিক নাম', col:3 },
@@ -894,29 +897,4 @@ function reverseGeocodeGps(){
     .then(function(res){
       if (!res || !res.address || !gpsLoc || gpsLoc.lat !== la || gpsLoc.lng !== ln) return;
       var a = res.address;
-      /* v4.4 FIX 1 — Khalilur's label priority: VILLAGE first; if there
-         is no village, the UNION name; then upazila; then district.
-         (In Nominatim's Bangladesh results the union usually arrives
-         as suburb/neighbourhood/quarter, or only as a display_name
-         part containing "ইউনিয়ন"/"Union".) */
-      var small = a.village || a.hamlet || '';
-      if (!small){
-        small = a.suburb || a.neighbourhood || a.quarter || a.residential || '';
-        if (!small && res.display_name){
-          var dn = String(res.display_name).split(',').map(function(x){ return x.trim(); });
-          for (var di = 0; di < dn.length; di++){ if (/ইউনিয়ন|Union/.test(dn[di])){ small = dn[di]; break; } }
-        }
-      }
-      var mid = a.town || a.county || a.municipality || a.city_district || '';
-      var big = a.state_district || a.district || a.city || a.state || '';
-      /* v4.5 FIX 9 — DISTRICT SANITY CHECK (general, all districts):
-         Bhanga sits on the Faridpur–Madaripur border, so the
-         geocoder's district field can name the neighbouring district.
-         Compare the geocoded district against the app's own CITIES
-         table: distance from this fix to that district's centre vs
-         to the NEAREST centre in the table. Only when the nearest
-         district is a DIFFERENT one and closer by a clear margin
-         (>= 20 km) is the district part of the label replaced with
-         the nearest district's name. Village/union and upazila parts
-         stay exactly as geocoded; the prayer-time coordinates are
-         never touched — only th
+  
