@@ -22,6 +22,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -432,13 +433,87 @@ public class AppUpdatePlugin extends Plugin {
         for (String n : want) {
             File pf = new File(privDir, n);
             boolean ok = pf.exists() && pf.length() > 0;
-            if (!ok) ok = done.containsKey(n);
-            if (!ok && dlDir != null) ok = new File(dlDir, n).exists();
+            if (!ok) {
+                /* v4.7 (owner's rule): a Kitab book may live ONLY in
+                   app-private storage. A copy left in the public Downloads
+                   folder by an older app version still counts as
+                   downloaded, and is migrated into the private kitab dir
+                   in the background (public original removed). */
+                File pub = (dlDir != null) ? new File(dlDir, n) : null;
+                Long dlId = done.get(n);
+                if ((pub != null && pub.exists()) || dlId != null) {
+                    ok = true;
+                    migrateKitabToPrivate(n, pub, dlId);
+                }
+            }
             results.put(n, ok);
         }
         JSObject ret = new JSObject();
         ret.put("results", results);
         call.resolve(ret);
+    }
+
+
+    /* v4.7: copy a legacy public-Downloads kitab file into the private
+       kitab dir, then delete the public original (and its DownloadManager
+       record, so it also leaves the system Downloads list). Background
+       thread; if the copy fails or is incomplete nothing changes — the
+       public copy stays and the book keeps working exactly as before. */
+    private void migrateKitabToPrivate(final String safe, final File pub,
+                                       final Long dlId) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                File tmp = null;
+                try {
+                    File dir = kitabDir();
+                    File dest = new File(dir, safe);
+                    if (dest.exists() && dest.length() > 0) return;
+                    InputStream in = null;
+                    long expected = -1;
+                    if (pub != null && pub.exists()) {
+                        in = new FileInputStream(pub);
+                        expected = pub.length();
+                    } else if (dlId != null) {
+                        DownloadManager dm = (DownloadManager) getContext()
+                                .getSystemService(Context.DOWNLOAD_SERVICE);
+                        Uri u = (dm != null)
+                                ? dm.getUriForDownloadedFile(dlId) : null;
+                        if (u != null) {
+                            in = getContext().getContentResolver()
+                                    .openInputStream(u);
+                        }
+                    }
+                    if (in == null) return;
+                    tmp = new File(dir, safe + ".migrating");
+                    FileOutputStream out = new FileOutputStream(tmp);
+                    byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+                    out.close();
+                    in.close();
+                    if (expected > 0 && tmp.length() != expected) {
+                        tmp.delete();
+                        return;
+                    }
+                    if (!tmp.renameTo(dest)) { tmp.delete(); return; }
+                    if (pub != null) {
+                        try { pub.delete(); } catch (Exception ignored) {}
+                    }
+                    if (dlId != null) {
+                        try {
+                            DownloadManager dm = (DownloadManager) getContext()
+                                    .getSystemService(Context.DOWNLOAD_SERVICE);
+                            if (dm != null) dm.remove(dlId);
+                        } catch (Exception ignored) {}
+                    }
+                } catch (Exception e) {
+                    if (tmp != null) {
+                        try { tmp.delete(); } catch (Exception ignored) {}
+                    }
+                }
+            }
+        }).start();
     }
 
     @PluginMethod
