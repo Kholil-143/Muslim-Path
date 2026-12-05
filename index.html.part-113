@@ -1,0 +1,51 @@
+(e){
+  var b = e.target.closest('[data-nobi]');
+  if (!b || typeof NOBI_LIST === 'undefined') return;
+  var p = NOBI_LIST[+b.getAttribute('data-nobi')];
+  if (!p) return;
+  var d = $('nobiDetail'), list = $('nobiList');
+  if (!d || !list) return;
+  d.innerHTML = '<div class="card" style="margin-bottom:12px"><p class="ar" style="font-size:30px; text-align:center; margin:0; line-height:1.9">' + p.arabic + '</p>' +
+    '<h3 style="text-align:center; margin:6px 0 2px">' + p.name + '</h3>' +
+    '<p class="sub" style="text-align:center">' + p.era + '</p>' +
+    '<p style="line-height:1.85">' + p.bio + '</p>' +
+    '<p style="text-align:center; margin-bottom:0"><button class="btn" id="nobiBack" type="button">← তালিকায় ফিরুন</button></p></div>';
+  list.classList.add('hidden');
+  window.scrollTo({ top: 0 });
+  $('nobiBack').addEventListener('click', function(){
+    d.innerHTML = '';
+    list.classList.remove('hidden');
+  });
+});
+renderNobiList();
+
+/* ---------- Share the app (v4.2, Profile list item) ---------- */
+function shareApp42(){
+  var link = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
+  var text = 'Muslim Path — কুরআন, হাদিস, দোয়া ও নামাজের সময়ের পূর্ণাঙ্গ ইসলামিক অ্যাপ। ডাউনলোড করুন: ' + link;
+  function copyFallback(){
+    function done(){ toast('অ্যাপের ডাউনলোড লিংক কপি হয়েছে'); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ toast('লিংক: ' + link); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('লিংক: ' + link); }
+      ta.remove();
+    }
+  }
+  if (window.Capacitor && Capacitor.nativePromise){
+    Capacitor.nativePromise('Share', 'share', { title: 'Muslim Path', text: text, url: link })
+      .then(function(){}, function(){
+        if (navigator.share) navigator.share({ title: 'Muslim Path', text: text, url: link }).catch(function(){});
+        else copyFallback();
+      });
+    return;
+  }
+  if (navigator.share){ navigator.share({ title: 'Muslim Path', text: text, url: link }).catch(function(){}); return; }
+  copyFallback();
+}
+var _sab = $('shareAppBtn'); if (_sab) _sab.addEventListener('click', shareApp42);
+</script>
+</body>
+</html>
