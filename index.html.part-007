@@ -1,3 +1,49 @@
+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" alt="Muslim Path লোগো" style="width:min(320px,88%); height:auto; border-radius:16px; border:2px solid var(--gold)" />
+      <h3 style="margin:10px 0 2px; font-size:20px">Muslim Path</h3>
+      <p class="sub" style="margin:0">অ্যাপ সম্পর্কে যেকোনো মতামত, ভুল ধরিয়ে দেওয়া বা পরামর্শের জন্য যোগাযোগ করুন।</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">সাধারণ জিজ্ঞাসা</h3>
+      <details class="acc"><summary>নামাজের সময় কিভাবে হিসাব করা হয়?</summary><div class="body"><p>আপনার বেছে নেওয়া জেলা বা GPS লোকেশনের অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী জ্যোতির্বিজ্ঞানের সূত্রে হিসাব করা হয় — ফজর ও এশায় সূর্যের ১৮° কোণ এবং আসরে হানাফি মাযহাব (ছায়া দ্বিগুণ) ধরা হয়। স্থানীয় মসজিদের আজানের সঙ্গে ২–৩ মিনিট পার্থক্য থাকতে পারে।</p></div></details>
+      <details class="acc"><summary>কুরআনের অডিও চলছে না কেন?</summary><div class="body"><p>অডিও ইন্টারনেট থেকে স্ট্রিম হয় — সংযোগ ঠিক আছে কিনা দেখুন। অন্য ক্বারী বেছে আবার চেষ্টা করুন।</p></div></details>
+      <details class="acc"><summary>কোনো ভুল তথ্য দেখলে কী করব?</summary><div class="body"><p>উপরের ইমেইল বা ফোনে জানালে যাচাই করে ঠিক করে দেওয়া হবে, ইনশাআল্লাহ। দ্বীনি বিষয়ে ভুল ধরিয়ে দেওয়া সদকায়ে জারিয়ার কাজ।</p></div></details>
+    </div>
+  </section>
+
+  <!-- ================= MIRAS / FARAYEZ (v4.2 NEW) ================= -->
+  <section class="view" id="view-miras">
+    <h2 class="sec">উত্তরাধিকার হিসাব</h2>
+    <p class="sub">কুরআনে বর্ণিত ফারায়েজ অনুযায়ী মৃত ব্যক্তির সম্পত্তিতে ওয়ারিশদের অংশের হিসাব। প্রথমে মৃতের ঋণ পরিশোধ ও ওসিয়ত (সর্বোচ্চ এক-তৃতীয়াংশ) বাদ দিয়ে যা থাকে, সেই পরিমাণটাই এখানে লিখুন।</p>
+    <div id="mirasWrap"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 4px">সম্পত্তি বণ্টনের মাসআলা — প্রশ্নোত্তর</h3>
+      <p class="sub" style="margin:0 0 12px">হানাফি মাজহাব অনুযায়ী মিরাস (উত্তরাধিকার) সম্পর্কে সাধারণ জিজ্ঞাসার উত্তর — প্রতিটির সঙ্গে কুরআন-হাদিসের দলিল দেওয়া হয়েছে। জটিল বা বিতর্কিত ক্ষেত্রে অবশ্যই একজন যোগ্য আলেম/মুফতির সঙ্গে পরামর্শ করুন।</p>
+      <p>প্রশ্ন: মৃত ব্যক্তির সম্পত্তি বণ্টনের আগে কোন কোন খরচ ও দায় বাদ দিতে হয়?</p>
+      <p>উত্তর: ক্রমানুসারে — প্রথমে কাফন-দাফনের স্বাভাবিক খরচ, তারপর মৃতের সব ঋণ পরিশোধ, এরপর বৈধ ওসিয়ত কার্যকর করা (সর্বোচ্চ এক-তৃতীয়াংশ পর্যন্ত), সবশেষে অবশিষ্ট সম্পত্তি ওয়ারিসদের মধ্যে বণ্টন হয়। আল্লাহ তাআলা বলেন, বণ্টন হবে "ওসিয়ত যা সে করে গেছে তা কার্যকর করার পর এবং ঋণ পরিশোধের পর" (সূরা আন-নিসা: ১১)।</p>
+      <p>প্রশ্ন: ছেলে ও মেয়ের অংশের অনুপাত কত?</p>
+      <p>উত্তর: ছেলে পাবে মেয়ের দ্বিগুণ — অর্থাৎ ছেলে দুই অংশ, মেয়ে এক অংশ। আল্লাহ তাআলা বলেন: "তোমাদের সন্তানদের সম্পর্কে আল্লাহ তোমাদের নির্দেশ দিচ্ছেন: পুরুষের জন্য দুই নারীর অংশের সমান" (সূরা আন-নিসা: ১১)।</p>
+      <p>প্রশ্ন: মৃত স্বামীর সম্পত্তিতে স্ত্রীর অংশ কত?</p>
+      <p>উত্তর: মৃতের সন্তান (বা ছেলের সন্তান) থাকলে স্ত্রী পাবেন মোট সম্পত্তির আট ভাগের এক ভাগ (১/৮); সন্তান না থাকলে চার ভাগের এক ভাগ (১/৪)। একাধিক স্ত্রী থাকলে এই অংশ তারা সকলে মিলে সমানভাবে ভাগ করে নেবেন (সূরা আন-নিসা: ১২)।</p>
+      <p>প্রশ্ন: মৃত স্ত্রীর সম্পত্তিতে স্বামীর অংশ কত?</p>
+      <p>উত্তর: স্ত্রীর সন্তান থাকলে স্বামী পাবেন চার ভাগের এক ভাগ (১/৪); সন্তান না থাকলে অর্ধেক (১/২) (সূরা আন-নিসা: ১২)।</p>
+      <p>প্রশ্ন: বাবা ও মায়ের অংশ কত?</p>
+      <p>উত্তর: মৃতের সন্তান থাকলে বাবা ও মা প্রত্যেকে পাবেন ছয় ভাগের এক ভাগ (১/৬ করে)। সন্তান না থাকলে মা পাবেন তিন ভাগের এক ভাগ (১/৩) — তবে মৃতের দুই বা ততোধিক ভাইবোন থাকলে মা পাবেন ১/৬। বাবা ক্ষেত্রবিশেষে অবশিষ্ট সম্পত্তিরও হকদার হন (সূরা আন-নিসা: ১১)।</p>
+      <p>প্রশ্ন: শুধু মেয়েরাই থাকলে (কোনো ছেলে না থাকলে) তাদের অংশ কত?</p>
+      <p>উত্তর: একমাত্র মেয়ে থাকলে সে পাবে অর্ধেক (১/২); দুই বা ততোধিক মেয়ে থাকলে তারা সকলে মিলে পাবে তিন ভাগের দুই ভাগ (২/৩) (সূরা আন-নিসা: ১১)। ভাইহীন বোনদের ক্ষেত্রেও একই ধরনের বিধান এসেছে (সূরা আন-নিসা: ১৭৬)।</p>
+      <p>প্রশ্ন: ওসিয়ত সর্বোচ্চ কতটুকু সম্পত্তির করা যায়?</p>
+      <p>উত্তর: সর্বোচ্চ এক-তৃতীয়াংশ (১/৩) সম্পত্তির ওসিয়ত করা যায়; এর বেশি করলে অতিরিক্ত অংশ ওয়ারিসদের সম্মতি ছাড়া কার্যকর হবে না। আর কোনো ওয়ারিসের পক্ষে ওসিয়ত করলে তা অন্য ওয়ারিসদের সম্মতি ছাড়া কার্যকর হয় না। সা'দ ইবনে আবি ওয়াক্কাস (রা.)-কে রাসূলুল্লাহ ﷺ বলেছিলেন: "এক-তৃতীয়াংশ (ওসিয়ত করো), আর এক-তৃতীয়াংশই অনেক" (সহিহ বুখারি: ২৭৪২)। তিনি আরও বলেছেন: "কোনো ওয়ারিসের জন্য ওসিয়ত নেই" (সুনানে তিরমিজি: ২১২০)।</p>
+      <p>প্রশ্ন: কোনো ওয়ারিসকে কি সম্পত্তি থেকে বঞ্চিত করা যায়?</p>
+      <p>উত্তর: না। মিরাসের অংশ আল্লাহ নিজে নির্ধারণ করে দিয়েছেন; কারো হক নষ্ট করা বা কাউকে বঞ্চিত করা গুরুতর গুনাহ। আল্লাহ বলেন: "পুরুষদের জন্য পিতামাতা ও নিকটাত্মীয়দের রেখে যাওয়া সম্পত্তিতে অংশ রয়েছে, এবং নারীদের জন্যও ... অংশ রয়েছে" (সূরা আন-নিসা: ৭)। এই নির্ধারিত সীমা লঙ্ঘনের কঠিন পরিণতির কথা বলা হয়েছে (সূরা আন-নিসা: ১৩-১৪)। উল্লেখ্য, হত্যাকারী নিহত ব্যক্তির মিরাস পায় না — রাসূলুল্লাহ ﷺ বলেছেন: "হত্যাকারীর জন্য মিরাসে কোনো অংশ নেই" (সুনানে ইবনে মাজাহ: ২৬৪৫)।</p>
+      <p>প্রশ্ন: জীবিত অবস্থায় সন্তানদের সম্পত্তি দিয়ে দেওয়া (হিবা) আর মিরাসের মধ্যে পার্থক্য কী?</p>
+      <p>উত্তর: হিবা হলো জীবিত অবস্থায় কাউকে উপহারস্বরূপ সম্পত্তি দিয়ে দেওয়া — দখল (কবজা) বুঝিয়ে দিলে তা পূর্ণ হয় এবং সাধারণত দাতা তা ফেরত নিতে পারেন না। আর মিরাস মৃত্যুর পরই কার্যকর হয় এবং আল্লাহর নির্ধারিত অংশ অনুযায়ী বণ্টিত হয়; জীবিত অবস্থায় মিরাস বণ্টন করা যায় না। হিবার ক্ষেত্রে সন্তানদের মধ্যে সমতা রক্ষা করা উচিত — নু'মান ইবনে বাশির (রা.)-এর পিতাকে রাসূলুল্লাহ ﷺ বলেছিলেন: "তুমি কি তোমার সব সন্তানকেই এমন (উপহার) দিয়েছ? ... আল্লাহকে ভয় করো এবং সন্তানদের মধ্যে ন্যায় করো" (সহিহ বুখারি: ২৫৮৭)।</p>
+      <p>প্রশ্ন: জমি বা বাড়ি ভাগ না করে সব ওয়ারিস মিলে যৌথভাবে রাখা যাবে কি?</p>
+      <p>উত্তর: সব ওয়ারিস প্রাপ্তবয়স্ক ও সম্মত থাকলে সম্পত্তি যৌথভাবে রাখা যায়। তবে কোনো ওয়ারিস নিজের অংশ আলাদা করে নিতে চাইলে তাকে তার অংশ বুঝিয়ে দিতে হবে — জমি মেপে আলাদা করা যায়; বাড়ির মতো অবিভাজ্য সম্পত্তির ক্ষেত্রে সবার সম্মতিতে মূল্য নির্ধারণ করে একজন নিয়ে বাকিদের অংশের মূল্য দিয়ে দেওয়া যায়। কাউকে তার হক থেকে জোর করে আটকে রাখা জায়েজ নয় (সূরা আন-নিসা: ৭; ফতোয়ায়ে আলমগিরি, কিতাবুল ফারায়েজ)।</p>
+      <p>প্রশ্ন: কোনো ওয়ারিস কি নিজের অংশ বিক্রি করতে পারে?</p>
+      <p>উত্তর: হ্যাঁ। নিজের নির্ধারিত অংশের পূর্ণ মালিক হিসেবে সে তা বিক্রি করতে পারে। তবে অবিভক্ত (যৌথ) সম্পত্তিতে কোনো অংশীদার নিজের অংশ বাইরের কারো কাছে বিক্রি করলে অন্য অংশীদারদের শুফআর (অগ্রক্রয়ের) হক জন্মে — হানাফি মাজহাব অনুযায়ী অংশীদার ও সম্পত্তিসংশ্লিষ্ট ব্যক্তি এই হকের দাবিদার হতে পারে। রাসূলুল্লাহ ﷺ বলেছেন: "যে সম্পত্তি এখনো ভাগ হয়নি, তাতে শুফআ প্রযোজ্য" (সহিহ বুখারি: ২২১৩)।</p>
+      <p>প্রশ্ন: মৃতের ঋণ সম্পত্তির চেয়ে বেশি হলে ওয়ারিসরা কী পাবে?</p>
+      <p style="margin-bottom:0">উত্তর: ঋণ পরিশোধ মিরাস বণ্টনের আগে ফরজ। সম্পত্তি দিয়ে সব ঋণ শোধ হয়ে যা বাঁচবে তাই বণ্টন হবে; ঋণ বেশি হলে ওয়ারিসরা কিছুই পাবে না — তবে মৃতের ঋণ নিজেদের পকেট থেকে শোধ করা তাদের ওপর ফরজ নয় (স্বেচ্ছায় শোধ করা সওয়াবের কাজ)। ঋণের গুরুত্ব সম্পর্কে রাসূলুল্লাহ ﷺ বলেছেন: "শহীদের সব গুনাহ ক্ষমা করা হয়, কিন্তু ঋণ নয়" (সহিহ মুসলিম: ১৮৮৬)।</p>
+    </div>
+  </section>
 
   <!-- ================= QURBANI GUIDE (v4.2 NEW) ================= -->
   <section class="view" id="view-qurbani">
@@ -94,375 +140,4 @@
 <p>প্রশ্ন: কুরবানির জন্য কেনা পশু জবাইয়ের আগে বাচ্চা দিলে কী করতে হবে?</p>
 <p>উত্তর: কেনার পর পশু বাচ্চা প্রসব করলে সেই বাচ্চাটিও মায়ের সঙ্গে কুরবানি করে দেওয়া উত্তম; কেউ চাইলে জীবিত অবস্থায় সদকাও করে দিতে পারে, তবে নিজে পালন বা বিক্রি করা যাবে না। আর কুরবানির পশুর দুধ নিজে পান করা মাকরূহ; দুধ দোহন করলে তা গরিবদের সদকা করে দিতে হবে। (ফতোয়ায়ে আলমগিরি)</p>
 <p>প্রশ্ন: মহিলা কি নিজে পশু জবাই করতে পারবেন?</p>
-<p>উত্তর: হ্যাঁ, পারবেন। প্রাপ্তবয়স্ক মুসলিম নারী সঠিক নিয়মে বিসমিল্লাহ বলে জবাই করলে সেই পশুর গোশত সম্পূর্ণ হালাল। হজরত কাব ইবনে মালিক রাদিয়াল্লাহু আনহুর এক দাসী পাথর দিয়ে ছাগল জবাই করেছিলেন, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তা খেতে অনুমতি দিয়েছিলেন। (সহিহ বুখারি: ৫৫০৫) তবে কষ্টসাধ্য মনে হলে অন্য কাউকে দিয়ে জবাই করানোই স্বাভাবিক পদ্ধতি।</p>
-<p>প্রশ্ন: ঈদুল আজহার দিন কুরবানির গোশত দিয়ে প্রথম খাবার খাওয়া কি সুন্নাত?</p>
-<p>উত্তর: হ্যাঁ, এটি একটি সুন্দর সুন্নাতি আমল। হজরত বুরাইদা রাদিয়াল্লাহু আনহু বর্ণনা করেন, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম ঈদুল ফিতরের দিন কিছু না খেয়ে (নামাজে) বের হতেন না, আর ঈদুল আজহার দিন কুরবানি না করা পর্যন্ত কিছু খেতেন না — অর্থাৎ নিজের কুরবানির গোশত দিয়েই প্রথম আহার করতেন। (সুনানে তিরমিজি: ৫৪২) তবে এটি ওয়াজিব নয়; কারো পক্ষে অপেক্ষা করা কষ্টকর হলে আগে খেয়ে নিলেও কোনো গুনাহ নেই।</p>
-<p>পরিশেষে, কুরবানির আসল উদ্দেশ্য গোশত খাওয়া নয়, বরং আল্লাহর হুকুমের সামনে নিজের ইচ্ছাকে বিসর্জন দেওয়া ও তাকওয়া অর্জন করা। আল্লাহ তাআলা আমাদের সবার কুরবানি কবুল করুন। আমিন।</p>
-    </div>
-  </section>
-
-  <!-- ================= NOBIDER JIBONI (v4.2 NEW) ================= -->
-  <section class="view" id="view-nobi">
-    <h2 class="sec">নবীদের জীবনী</h2>
-    <p class="sub" id="nobiIntro"></p>
-    <div id="nobiDetail"></div>
-    <div class="slist" id="nobiList"></div>
-  </section>
-</main>
-<nav class="bottomnav" aria-label="নিচের মেনু">
-  <button data-view="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>হোম</span></button>
-  <button data-view="prayer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>নামাযের সময়</span></button>
-  <button data-view="quran" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 7l.9 1.8 2 .3-1.45 1.4.35 2L12 11.6l-1.8.95.35-2L9.1 9.1l2-.3z" fill="currentColor" stroke="none"/></svg><span>কুরআন</span></button>
-  <button data-view="profile" aria-selected="false" id="bnProfileBtn"><span class="bn-pic" id="bnProfilePic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span>প্রোফাইল</span></button>
-</nav>
-<div id="alarmBanner" class="hidden" role="alert" style="position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:999; width:min(94vw,480px); background:#171410; color:#fff; border:1.5px solid var(--gold); border-radius:16px; padding:16px 18px; box-shadow:0 14px 44px rgba(0,0,0,.45); text-align:center">
-  <div style="font-size:19px; font-weight:700" id="alarmBannerTxt"></div>
-  <p style="margin:12px 0 0"><button class="btn gold" id="alarmBannerStop">বন্ধ করুন</button></p>
-</div>
-<div id="cardModal" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.68); align-items:center; justify-content:center; padding:16px">
-  <div style="background:var(--card); border-radius:18px; padding:16px; max-width:430px; width:100%; text-align:center; max-height:92vh; overflow:auto">
-    <h3 style="margin:0 0 10px">ছবির কার্ড — শেয়ার করুন</h3>
-    <img id="cardImg" alt="আয়াত/হাদিসের ছবির কার্ড" style="width:100%; border-radius:12px; border:1px solid var(--line)" />
-    <p style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0 0">
-      <a class="btn gold" id="cardDownload" download="daily-islam-card.png" style="text-decoration:none">ডাউনলোড করুন</a>
-      <button class="btn" id="cardClose">বন্ধ করুন</button>
-    </p>
-    <p class="sub" style="margin:10px 0 0">ডাউনলোড করা ছবিটি Facebook, WhatsApp বা যেকোনো জায়গায় শেয়ার করতে পারবেন।</p>
-  </div>
-</div>
-
-<footer>
-  <div class="in">
-    <div class="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
-    <p class="ftag"><b>Muslim Path</b> — কুরআন, হাদিস, দোয়া ও নামাজের সময়ের বিশ্বস্ত সঙ্গী।</p>
-    <p>কুরআনের বাংলা অনুবাদ: মুহিউদ্দীন খান • তিলাওয়াত: মিশারি রাশিদ আল-আফাসি • নামাজের সময়: আপনার বেছে নেওয়া লোকেশনের স্থানাঙ্ক অনুযায়ী জ্যোতির্বিজ্ঞানের হিসাব (ডিফল্ট: ভাঙা, ফরিদপুর; ইসলামিক ফাউন্ডেশন বাংলাদেশের সময়ের কাছাকাছি; স্থানীয় মসজিদের ঘোষণা অনুসরণ করুন)।</p>
-    <p>আল্লাহ আমাদের সবাইকে কুরআন-সুন্নাহ অনুযায়ী জীবন গড়ার তাওফিক দিন। আমিন।</p>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status"></div>
-<audio id="player" preload="none"></audio>
-<script>
-/* ================= Helpers ================= */
-var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
-function $(id){ return document.getElementById(id); }
-function pad2(n){ return (n<10?'0':'')+n; }
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-var toastTimer = null;
-function toast(msg){
-  var t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
-}
-function dhakaNow(){ return new Date(new Date().toLocaleString('en-US', { timeZone:'Asia/Dhaka' })); }
-
-/* ================= Bengali calendar (Bangladesh) ================= */
-var BN_MONTHS = ['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
-function bengaliDate(d){
-  var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
-  var startYear = (m > 3 || (m === 3 && day >= 14)) ? y : y - 1;
-  var start = new Date(startYear, 3, 14);
-  var offset = Math.round((new Date(y, m, day) - start) / 86400000);
-  var febYear = startYear + 1;
-  var leap = (febYear % 4 === 0 && febYear % 100 !== 0) || febYear % 400 === 0;
-  var lens = [31,31,31,31,31,31,30,30,30,30, leap ? 30 : 29, 30];
-  var mi = 0; while (offset >= lens[mi]){ offset -= lens[mi]; mi++; }
-  return { day: offset + 1, month: BN_MONTHS[mi], year: startYear - 593 };
-}
-
-var EN_MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-var HIJRI_MONTHS_BD = ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
-/* Hijri date by Bangladesh local moon sighting: Umm al-Qura minus one day (same method as his blog) */
-function hijriBD(d){
-  try {
-    var prev = new Date(d.getTime() - 86400000);
-    var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' }).formatToParts(prev);
-    var o = {}; parts.forEach(function(p){ o[p.type] = +p.value; });
-    if (!o.month || o.month < 1 || o.month > 12) return null;
-    return { day: o.day, month: HIJRI_MONTHS_BD[o.month - 1], monthNum: o.month, year: o.year };
-  } catch(e){ return null; }
-}
-/* Maghrib-rule Hijri display (Khalilur's design): the Hijri day begins at
-   Maghrib. From Maghrib to midnight the OLD day number is shown struck
-   through in red with the NEW day number beside it, and the month/year are
-   the NEW date's; from midnight to the next Maghrib the date shows plain.
-   Maghrib comes from the same prayerTimes() used everywhere else. */
-var _hjEveCache = null;
-function hijriDateHTML(now){
-  var info = null;
-  try {
-    var c = curLoc();
-    var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate() + '|' + c.lat + '|' + c.lng + '|' + c.tz;
-    if (!_hjEveCache || _hjEveCache.key !== key){
-      var t = prayerTimes(now, c.lat, c.lng, c.tz);
-      var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-      _hjEveCache = { key: key, magMs: timeToDate(now, t.maghrib).getTime(), oldH: hijriBD(now), newH: hijriBD(tom) };
-    }
-    info = _hjEveCache;
-  } catch(e){ info = null; }
-  var oldH = info ? info.oldH : hijriBD(now);
-  if (!oldH) return '';
-  if (info && info.newH && now.getTime() >= info.magMs){
-    return '<span style="color:#d32f2f;text-decoration:line-through;text-decoration-color:#d32f2f">' + bn(oldH.day) + '</span> ' + bn(info.newH.day) + ' ' + info.newH.month + ' ' + bn(info.newH.year) + ' হিজরি';
-  }
-  return bn(oldH.day) + ' ' + oldH.month + ' ' + bn(oldH.year) + ' হিজরি';
-}
-
-/* ================= Clock & dates ================= */
-function periodWord(h){
-  if (h < 4) return 'রাত';
-  if (h < 6) return 'ভোর';
-  if (h < 11) return 'সকাল';
-  if (h < 15) return 'দুপুর';
-  if (h < 17) return 'বিকেল';
-  if (h < 19) return 'সন্ধ্যা';
-  return 'রাত';
-}
-function fmtClock(d){
-  var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
-  var h12 = h % 12; if (h12 === 0) h12 = 12;
-  /* v4.6 (Khalilur): seconds shown the SAME size as hours:minutes —
-     the .wq-sec span is sized 1em by the v4.6 clock CSS block. */
-  return bn(h12) + ':' + bn(pad2(m)) + '<small class="wq-sec">:' + bn(pad2(s)) + '</small> <small>' + periodWord(h) + '</small>';
-}
-function bnSeason(monthName){
-  var map = { 'বৈশাখ':'গ্রীষ্মকাল', 'জ্যৈষ্ঠ':'গ্রীষ্মকাল', 'আষাঢ়':'বর্ষাকাল', 'শ্রাবণ':'বর্ষাকাল', 'ভাদ্র':'শরৎকাল', 'আশ্বিন':'শরৎকাল', 'কার্তিক':'হেমন্তকাল', 'অগ্রহায়ণ':'হেমন্তকাল', 'পৌষ':'শীতকাল', 'মাঘ':'শীতকাল', 'ফাল্গুন':'বসন্তকাল', 'চৈত্র':'বসন্তকাল' };
-  return map[monthName] || '';
-}
-function updateClock(){
-  var now = dhakaNow();
-  var clockEl = $('clock'); if (clockEl) clockEl.innerHTML = fmtClock(now);
-  var bd = bengaliDate(now);
-  var wd = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][now.getDay()];
-  var chip = $('topDateChip');
-  if (chip) chip.textContent = EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getDate());
-  var hb = $('hijriBig'), hs = $('hijriSub');
-  if (hb) hb.innerHTML = hijriDateHTML(now);
-  if (hs) hs.textContent = 'বাংলা: ' + bn(bd.day) + ' ' + bd.month + ' ' + bn(bd.year) + ' • ' + wd + ' • ' + bnSeason(bd.month) + ' • ইংরেজি: ' + bn(now.getDate()) + ' ' + EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getFullYear());
-  updateCountdown(now);
-  if (typeof updateWaqtCard === 'function') updateWaqtCard();
-}
-
-/* ================= Navigation ================= */
-var currentView = 'home';
-/* v4 in-app back navigation: a view-history stack + history.pushState, so the
-   Android back button steps back one screen at a time (option -> previous
-   view -> home) and only leaves the app from Home. Capacitor's backButton
-   event is hooked too when the native bridge is present. */
-var navStack = ['home'];
-var navFromBack = false;
-function navPush(v){
-  if (navFromBack) return;
-  if (navStack[navStack.length - 1] !== v) navStack.push(v);
-  try { history.pushState({ diView: v }, ''); } catch (e) {}
-}
-/* v2.19: per-view scroll memory. Leaving a view saves its scroll position;
-   returning to it via Back restores that position (e.g. Home returns to the
-   spot where the user tapped a section) instead of jumping to the top. */
-var viewScrollPos = {};
-function applyView(v){
-  if (currentView !== v){
-    viewScrollPos[currentView] = window.scrollY || (document.documentElement ? document.documentElement.scrollTop : 0) || 0;
-  }
-  currentView = v;
-  var secs = document.querySelectorAll('main section.view');
-  for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].id === 'view-' + v);
-  /* v2.8: the eleven feature blocks (sub-*) are top-level blocks now, no
-     longer nested inside #view-more. A subview is visible only while it
-     IS the current view (openSub passes v = its own 'sub-<name>' id);
-     every other view change hides them all, so a feature can never
-     linger above or below a section view. */
-  var subBlocks = document.querySelectorAll('.subview');
-  for (var k = 0; k < subBlocks.length; k++) subBlocks[k].classList.toggle('hidden', subBlocks[k].id !== v);
-  var tabs = document.querySelectorAll('.bottomnav button');
-  for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-view') === v ? 'true' : 'false');
-  if (v !== 'quran'){ stopAudio(); $('readerWrap').classList.add('hidden'); $('quranListWrap').classList.remove('hidden'); }
-  /* v4: waqt / prayer-time hero interface is Home-only */
-  if (document.body) document.body.classList.toggle('not-home', v !== 'home');
-  /* v2.16: every section opens like its own page — the home header stack
-     (hero) is shown ONLY on Home. */
-  var heroEl = document.querySelector('header.hero');
-  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
-  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
-  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
-  /* v4.4: the Qibla compass starts listening when its page opens and
-     stops when the user leaves it (functions live in the Qibla block). */
-  if (v === 'qibla' && typeof compassAutoStart === 'function') compassAutoStart();
-  if (v !== 'qibla' && typeof stopCompass === 'function') stopCompass();
-  /* v4.4 FIX 10 (Khalilur): নবীদের জীবনী always opens at the prophets
-     LIST — a previously opened bio detail must not linger when the
-     section is re-entered via the bottom nav / back. Same pattern in
-     Kitab: an open reader is closed back to the book list on entry
-     (the Quran reader already self-resets above). */
-  if (v === 'nobi'){
-    var ndx = $('nobiDetail'), nlx = $('nobiList');
-    if (ndx) ndx.innerHTML = '';
-    if (nlx) nlx.classList.remove('hidden');
-  }
-  if (v === 'kitab' && window.kitabReaderOpen && typeof closeKitabReader === 'function') closeKitabReader();
-  /* v3.5: arriving Home re-renders the daily ayah when the Quran
-     data is loaded, and retries the load when it never arrived —
-     the আজকের আয়াত card must not stay blank. */
-  if (v === 'home' && typeof renderDailyAyah === 'function'){ if (QURAN) renderDailyAyah(); else loadQuran(); }
-  /* v2.19: arriving via Back restores the view's saved scroll position;
-     forward navigation still opens the view at the top. The restore is
-     repeated after layout settles so late-rendered content cannot push
-     the restored position away. */
-  var restoreY = (navFromBack && viewScrollPos[v]) ? viewScrollPos[v] : 0;
-  window.scrollTo({ top: restoreY });
-  if (restoreY > 0){
-    requestAnimationFrame(function(){ window.scrollTo({ top: restoreY }); });
-    setTimeout(function(){ window.scrollTo({ top: restoreY }); }, 60);
-  }
-}
-function showView(v){
-  applyView(v);
-  navPush(v);
-}
-function goBackOne(){
-  /* Kitab reader open? Back first returns to the book list. */
-  if (window.kitabReaderOpen){ window.closeKitabReader(); return true; }
-  /* v3.0: inside a Kitab class list? Back returns to the class list. */
-  if (window.kitabClassOpen && currentView === 'kitab' && typeof window.kitabCloseClass === 'function'){ window.kitabCloseClass(); return true; }
-  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
-     own (#view-settings) — Back from Settings returns DIRECTLY to
-     Home. The "আরও জানুন" (More) page never appears in the Settings
-     back path, no matter which screen Settings was opened from. */
-  if (currentView === 'settings'){
-    navStack = ['home'];
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    return true;
-  }
-  /* v2.8 (Khalilur, 2026-11-30): a feature block is open (currentView is
-     its 'sub-<name>' id — the blocks are top-level since v2.8). Back
-     returns DIRECTLY to Home, the same rule as Settings above: the
-     "আরও জানুন" (More) page never appears in a feature's back path, and
-     applyView('home') hides the block again and restores Home's saved
-     scroll position via navFromBack. */
-  if (currentView && currentView.indexOf('sub-') === 0){
-    navStack = ['home'];
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    return true;
-  }
-  /* v2.7 (Khalilur, 2026-11-30): a feature subview inside More open?
-     Back returns DIRECTLY to Home — the "আরও জানুন" (More) menu never
-     appears in the back path of ANY feature, the same rule as Settings
-     above. The subviews are hidden again and the More block restored,
-     so the More menu stays intact when the user opens it deliberately
-     from its own entry point. */
-  if (currentView === 'more'){
-    var subs = document.querySelectorAll('.subview');
-    var anyOpen = false;
-    for (var si = 0; si < subs.length; si++){
-      if (!subs[si].classList.contains('hidden')) anyOpen = true;
-    }
-    if (anyOpen){
-      for (var sj = 0; sj < subs.length; sj++) subs[sj].classList.add('hidden');
-      var mhB = $('moreHead'), mgB = $('moreGrid');
-      if (mhB) mhB.style.display = '';
-      if (mgB) mgB.style.display = '';
-      navStack = ['home'];
-      navFromBack = true;
-      applyView('home');
-      navFromBack = false;
-      return true;
-    }
-  }
-  /* Quran reader open? Back first returns to the surah/juz list. */
-  var rw = $('readerWrap');
-  if (currentView === 'quran' && rw && !rw.classList.contains('hidden')){
-    stopAudio(); rw.classList.add('hidden'); $('quranListWrap').classList.remove('hidden');
-    return true;
-  }
-  if (navStack.length > 1){
-    navStack.pop();
-    /* v2.7: Back never lands on the More menu — skip past any 'more'
-       entry left in the stack (e.g. a top-level feature that was
-       opened from the More grid). */
-    while (navStack.length > 1 && (navStack[navStack.length - 1] === 'more' || navStack[navStack.length - 1].indexOf('sub-') === 0)) navStack.pop();
-    navFromBack = true;
-    applyView(navStack[navStack.length - 1]);
-    navFromBack = false;
-    return true;
-  }
-  if (currentView !== 'home'){
-    navFromBack = true;
-    applyView('home');
-    navFromBack = false;
-    navStack = ['home'];
-    return true;
-  }
-  return false; /* already Home: let the system exit the app */
-}
-window.addEventListener('popstate', function(){
-  if (goBackOne()){
-    /* re-arm one history entry so the next back press is also delivered here */
-    try { history.pushState({ diView: currentView }, ''); } catch (e) {}
-  }
-});
-try { history.replaceState({ diView: 'home' }, ''); history.pushState({ diView: 'home' }, ''); } catch (e) {}
-/* v2.1: real Android back handling via the Capacitor App plugin.
-   With a backButton listener registered, Android does NOT close the app;
-   goBackOne() decides each step, and the app exits only from Home. */
-/* v2.2: this app ships without a JS bundler, and the injected Capacitor
-   bridge here has NO registerPlugin / Capacitor.Plugins — plugin listeners
-   must be registered through nativeCallback, which is exactly what the
-   plugin JS itself does under the hood. */
-try {
-  if (window.Capacitor && Capacitor.nativeCallback){
-    Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, function(){
-      if (!goBackOne()){
-        try { Capacitor.nativePromise('App', 'exitApp', {}); } catch (e) {}
-      }
-    });
-  }
-} catch (e) {}
-function openSub(name){
-  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
-     own now (#view-settings, moved out of the More section) — it
-     never opens inside More, so the "আরও জানুন" heading/grid can
-     never render inside or above it, and its Back goes straight
-     Home (see goBackOne). The v2.4 display-hiding workaround that
-     used to live here is gone because the nesting that required it
-     is gone. */
-  if (name === 'settings'){ showView('settings'); window.scrollTo({ top: 0 }); return; }
-  /* v2.8 (Khalilur, 2026-11-30): the eleven feature blocks were moved
-     OUT of #view-more into top-level blocks of their own — inside More,
-     its "আরও জানুন" heading + feature grid rendered above the opened
-     feature. A feature now opens as its own view, exactly like Settings:
-     applyView switches every section off, unhides only this block (see
-     the v2.8 subview line in applyView) and hides the hero, so ONLY the
-     feature shows. Back returns DIRECTLY to Home (see goBackOne). */
-  showView('sub-' + name);
-  window.scrollTo({ top: 0 });
-}
-document.querySelector('.bottomnav').addEventListener('click', function(e){
-  var b = e.target.closest('button[data-view]'); if (!b) return;
-  var v = b.getAttribute('data-view');
-  showView(v);
-  if (v === 'profile' && typeof renderProfile === 'function') renderProfile();
-});
-document.addEventListener('click', function(e){
-  var g = e.target.closest('[data-goto]'); if (g){ showView(g.getAttribute('data-goto')); return; }
-  var s = e.target.closest('[data-sub]'); if (s){ openSub(s.getAttribute('data-sub')); }
-});
-
-/* ================= Icons & feature grid ================= */
-function svgIcon(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
-var ICONS = {
-  clock: svgIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
-  quran: svgIcon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/><path d="M12 6.4l.85 1.75 1.95.3-1.4 1.4.35 1.95L12 10.85l-1.75.95.35-1.95-1.4-1.4 1.95-.3z"/>'),
-  hadith: svgIcon('<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
-  dua: svgIcon('<path d="M12 20.5c-4.5-1.2-7.5-4-7.5-8.2 0-1 .8-1.6 1.6-1.3 1.5.6 2.4 2 2.9 3.5V6.8c0-1 .7-1.8 1.5-1.8.4 0 .8.2 1 .5.2-.3.6-.5 1-.5.8 0 1.5.8 1.5 1.8v7.7c.5-1.5 1.4-2.9 2.9-3.5.8-.3 1.6.3 1.6 1.3 0 4.2-3 7-7.5 8.2z"/>'),
-  qibla: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9z"/><circle cx="12" cy="12" r=".6"/>'),
-  tasbih: svgIcon('<circle cx="12" cy="10" r="6.5" stroke-dasharray="0.1 3.05"/><path d="M12 16.5v1.8"/><path d="M10.9 21.2l1.1-2.6 1.1 2.6"/>'),
-  quiz: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3A2.7 2.7 0 1 1 12 12.2v.9"/><path d="M12 16.8h.01"/>'),
-  names: svgIcon('<path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/>'),
-  settings: svgIcon('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.02-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34 1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>'),
-  zakat: svgIcon('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>'),
-  kalima: svgIcon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>'),
-  book: svgIcon(
+<p>উত্তর: হ্যাঁ, পারবেন। প্রাপ্তবয়স্ক মুসলিম নারী সঠিক নিয়মে বিসমিল্লাহ বলে জবাই করলে সেই পশুর গোশত সম্পূর্ণ হালাল। হজরত কাব ইবনে মালিক রাদিয়াল্লাহু আনহুর এক দাসী পাথর দিয়ে ছাগল জবাই করেছিলেন, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া
