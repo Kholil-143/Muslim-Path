@@ -1,4 +1,356 @@
-য়া ও সদকা।' },
+Pages)); } catch (e) {}
+        return count;
+      });
+    });
+  });
+}
+function kitabRowHtml(x){
+  var k = x.k, i = x.i, srcs = kitabSrc(k);
+  var item = srcs ? kitabItemOf(srcs[0]) : null;
+  var got = kitabLocalReady && kitabAllLocal(k);
+  var dlSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4.5 20h15"/></svg>';
+  var openSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.3 4.7 7.9 4.1 4.5 4.3v13.4c3.4-.2 5.8.4 7.5 1.9 1.7-1.5 4.1-2.1 7.5-1.9V4.3c-3.4-.2-5.8.4-7.5 1.9z"/><path d="M12 6.2v13.4"/></svg>';
+  var html = '<div class="krow' + (got ? ' gotdl' : '') + '" data-krow="' + i + '">' +
+    '<span class="kcov">' + ICONS.book + '<img src="assets/kitab-cover-' + i + '.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'" />' + '</span>' +
+    '<span class="kname">' + k.t + '</span>' +
+    (srcs ? '<button type="button" class="kdl' + (got ? ' got' : '') + '" data-kdl="' + i + '" aria-label="' + (got ? 'ডাউনলোড করা আছে — খুলুন' : 'ডাউনলোড') + '">' + (got ? openSvg + '<span>পড়ুন</span>' : dlSvg) + '</button>' : '') +
+    '</div>';
+  if (got && srcs && srcs.length > 1 && kitabOpenIdx === i){
+    html += '<div class="kvols">' + srcs.map(function(u, vi){
+      return '<button type="button" class="btn gold" style="padding:7px 13px; font-size:13.5px" data-kvol="' + i + ':' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>';
+    }).join('') + '</div>';
+  }
+  return html;
+}
+function renderKitab(){
+  var q = (($('kitabSearch') || {}).value || '').trim();
+  var all = KITAB_ALL.map(function(k, i){ return { k: k, i: i }; });
+  var list = all.filter(function(x){
+    if (kitabTab === 'offline' && !kitabDl[x.i] && !(kitabLocalReady && kitabAllLocal(x.k))) return false;
+    if (kitabAuthor && x.k.a !== kitabAuthor) return false;
+    return !q || (x.k.t + ' ' + x.k.a).indexOf(q) > -1;
+  });
+  var box = $('kitabList');
+  var browsing = (kitabTab === 'all' && !kitabAuthor && !q);
+  if (browsing && kitabClass === null){
+    var html = '';
+    KITAB_CLASSES.forEach(function(cn){
+      var members = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(cn) > -1; });
+      if (!members.length) return;
+      html += '<div class="krow" data-kclass="' + cn + '" role="button" tabindex="0">' +
+        '<span class="kcov">' + ICONS.book + '</span>' +
+        '<span class="kname">' + cn + '<small>' + bn(members.length) + 'টি কিতাব</small></span>' +
+        '<span class="kchev">›</span></div>';
+    });
+    var rest = all.filter(function(x){ return !kitabClassesOf(x.k).length; });
+    if (rest.length) html += '<h3 class="ksec-head">আরো কিতাব</h3>' + rest.map(kitabRowHtml).join('');
+    box.innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
+    return;
+  }
+  if (browsing && kitabClass){
+    var members2 = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(kitabClass) > -1; });
+    box.innerHTML = '<div class="krow" data-kback="1" role="button" tabindex="0"><span class="kname">← সব জামাত</span></div>' +
+      '<h3 class="ksec-head">' + kitabClass + '</h3>' +
+      (members2.length ? members2.map(kitabRowHtml).join('') : '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>');
+    return;
+  }
+  box.innerHTML = list.length ? list.map(kitabRowHtml).join('') : '<p class="loadmsg">' + (kitabTab === 'offline' ? 'এখনো কোনো বই ডাউনলোড করা হয়নি — "সকল" তালিকা থেকে ডাউনলোড করুন।' : 'কিছু পাওয়া যায়নি।') + '</p>';
+}
+$('kitabSearch').addEventListener('input', renderKitab);
+document.querySelectorAll('[data-ktab]').forEach(function(b){ b.addEventListener('click', function(){
+  kitabTab = b.getAttribute('data-ktab');
+  kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1;
+  document.querySelectorAll('[data-ktab]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  renderKitab();
+}); });
+(function(){
+  var sel = $('kitabAuthor'); if (!sel) return;
+  var seen = {}, opts = '<option value="">সকল লেখক</option>';
+  KITAB_ALL.forEach(function(k){ if (!seen[k.a]){ seen[k.a] = 1; opts += '<option value="' + esc(k.a) + '">' + esc(k.a) + '</option>'; } });
+  sel.innerHTML = opts;
+  sel.addEventListener('change', function(){ kitabAuthor = sel.value; kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); });
+})();
+$('kitabList').addEventListener('click', function(e){
+  var volBtn = e.target.closest('[data-kvol]');
+  if (volBtn){
+    var vp = volBtn.getAttribute('data-kvol').split(':');
+    kitabOpenFile(+vp[0], +vp[1]);
+    return;
+  }
+  var crow = e.target.closest('[data-kclass]');
+  if (crow){
+    kitabClass = crow.getAttribute('data-kclass');
+    window.kitabClassOpen = true;
+    kitabOpenIdx = -1;
+    renderKitab();
+    window.scrollTo({ top: 0 });
+    return;
+  }
+  if (e.target.closest('[data-kback]')){ window.kitabCloseClass(); return; }
+  var row = e.target.closest('[data-krow]');
+  if (!row) return;
+  var idx = +row.getAttribute('data-krow');
+  var k = KITAB_ALL[idx]; if (!k) return;
+  /* v3.1 (owner's rule): tapping a book's NAME never starts a download —
+     only the download button beside the name downloads. A downloaded
+     book opens from the row / its পড়ুন button. */
+  /* v3.2 (owner's rule, tightened): tapping the book NAME does nothing
+     at all — no toast, no ripple, no action. Only the download icon
+     downloads, and only the পড়ুন button (once downloaded) opens. */
+  var dlBtn = e.target.closest('[data-kdl]');
+  if (!dlBtn) return;
+  if (kitabLocalReady && kitabAllLocal(k)){ kitabOpenLocal(idx); return; }
+  kitabNativeDownload(idx);
+});
+/* v3.0: downloaded-PDF state. The local filename rule is exactly the
+   one v2.9 already saved under (book title + " - খণ্ড N" for
+   multi-volume books, then the native sanitize step), so a book
+   downloaded once can be found again after any restart. The state
+   itself lives in the system DownloadManager / Downloads folder
+   (checked natively), never in localStorage, so it cannot go stale. */
+var kitabLocalState = {};
+var kitabLocalReady = false;
+function kitabFileName(k, vi, n){
+  var raw = k.t + (n > 1 ? ' - খণ্ড ' + bn(vi + 1) : '') + '.pdf';
+  return raw.replace(/[\/:*?"<>|]/g, '_');
+}
+function kitabAllLocal(k){
+  var s2 = kitabSrc(k); if (!s2 || !s2.length) return false;
+  for (var i = 0; i < s2.length; i++){ if (!kitabLocalState[kitabFileName(k, i, s2.length)]) return false; }
+  return true;
+}
+function kitabRefreshLocal(rerender){
+  if (!(window.Capacitor && Capacitor.nativePromise)){ kitabLocalReady = true; return Promise.resolve(); }
+  var names = [];
+  KITAB_ALL.forEach(function(k){ var sx = kitabSrc(k); if (sx) sx.forEach(function(u, i){ names.push(kitabFileName(k, i, sx.length)); }); });
+  return Capacitor.nativePromise('AppUpdate', 'kitabStatus', { names: names }).then(function(r){
+    kitabLocalState = (r && r.results) || {};
+    kitabLocalReady = true;
+    if (rerender) renderKitab();
+  }).catch(function(){ kitabLocalReady = true; });
+}
+function kitabWatchDl(idx){
+  var k = KITAB_ALL[idx]; if (!k) return;
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    kitabRefreshLocal(false).then(function(){
+      if (kitabAllLocal(k)){
+        clearInterval(iv);
+        renderKitab();
+        toast('✓ ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
+      } else if (tries >= 45){ clearInterval(iv); }
+    });
+  }, 4000);
+}
+function kitabOpenLocal(idx){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
+  if (srcs.length > 1){
+    kitabOpenIdx = (kitabOpenIdx === idx) ? -1 : idx;
+    renderKitab();
+    if (kitabOpenIdx === idx) toast('যে খণ্ডটি পড়তে চান সেটিতে চাপ দিন');
+    return;
+  }
+  kitabOpenFile(idx, 0);
+}
+function kitabOpenFile(idx, vi){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs || !srcs[vi]) return;
+  try {
+    Capacitor.nativePromise('AppUpdate', 'kitabOpenInApp', { name: kitabFileName(k, vi, srcs.length), title: k.t }).catch(function(){
+      toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন');
+    });
+  } catch (err){ toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন'); }
+}
+window.kitabOnShow = function(){ kitabRefreshLocal(true); };
+function kitabNativeDownload(idx){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k);
+  if (!srcs || !srcs.length){ toast('এই বইয়ের পিডিএফ পাওয়া যায়নি'); return; }
+  var started = false;
+  srcs.forEach(function(u, vi){
+    var fname = kitabFileName(k, vi, srcs.length);
+    try {
+      Capacitor.nativePromise('AppUpdate', 'downloadFile', { url: u, fileName: fname, title: k.t }).then(function(){
+        if (!started){ started = true; toast('ডাউনলোড শুরু হয়েছে — নোটিফিকেশনে অগ্রগতি দেখুন'); kitabWatchDl(idx); }
+      }).catch(function(){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); });
+    } catch (err){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); }
+  });
+}
+function kitabDownload(idx){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
+  if (kitabProg[idx] != null || kitabDl[idx]) return;
+  kitabProg[idx] = 0; renderKitab();
+  var counts = [], totalPages = 0, donePages = 0;
+  var chain = Promise.resolve();
+  srcs.forEach(function(u, vi){
+    chain = chain.then(function(){ return kitabPageCount(kitabItemOf(u), kitabStemOf(u)).then(function(c){ counts[vi] = c; totalPages += c; }); });
+  });
+  chain.then(function(){
+    if (!totalPages){ delete kitabProg[idx]; renderKitab(); toast('এই বইয়ের পৃষ্ঠা পাওয়া যায়নি — কার্ডে চাপ দিয়ে ব্রাউজারে খুলে পড়ুন'); return null; }
+    if (!confirm('"' + k.t + '" ডাউনলোড হবে — মোট ' + bn(totalPages) + ' পৃষ্ঠা। পৃষ্ঠার ছবি ডাউনলোড হওয়ায় আকার বড় হতে পারে। চালিয়ে যাবেন?')){ delete kitabProg[idx]; renderKitab(); return null; }
+    return caches.open(KITAB_CACHE).then(function(cache){
+      var seq = Promise.resolve();
+      srcs.forEach(function(u, vi){
+        if (!counts[vi]) return;
+        var item = kitabItemOf(u), stem = kitabStemOf(u);
+        seq = seq.then(function(){ return kitabGetMeta(item); }).then(function(meta){
+          var pseq = Promise.resolve();
+          for (var leaf = 0; leaf < counts[vi]; leaf++){
+            (function(lf){
+              pseq = pseq.then(function(){
+                var pu = kitabPageUrl(meta, item, stem, lf);
+                return cache.match(pu).then(function(hit){
+                  if (hit){ donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages); return; }
+                  return fetch(pu, { mode: 'no-cors' }).then(function(resp){ return cache.put(pu, resp); }).then(function(){
+                    donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages);
+                    if (donePages % 5 === 0 || donePages === totalPages) renderKitab();
+                  });
+                });
+              });
+            })(leaf);
+          }
+          return pseq;
+        });
+      });
+      return seq.then(function(){ return cache.put(kitabMarker(idx), new Response('ok')); });
+    }).then(function(){
+      delete kitabProg[idx]; kitabDl[idx] = true; kitabSaveDl();
+      toast('ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
+      renderKitab();
+    });
+  }).catch(function(){
+    delete kitabProg[idx]; renderKitab();
+    toast('ডাউনলোড ব্যর্থ হয়েছে — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');
+  });
+}
+/* ----- in-app reader ----- */
+var kitabReader = null, kitabObjUrl = null;
+window.kitabReaderOpen = false;
+function openKitabReader(idx, vol){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
+  vol = vol || 0;
+  var item = kitabItemOf(srcs[vol]), stem = kitabStemOf(srcs[vol]);
+  kitabReader = { idx: idx, vol: vol, page: 0, count: 0, item: item, stem: stem, meta: null };
+  window.kitabReaderOpen = true;
+  $('kitabListWrap').classList.add('hidden');
+  $('kitabReader').classList.remove('hidden');
+  window.scrollTo({ top: 0 });
+  renderKitabReaderHead();
+  $('kitabPageMsg').classList.remove('hidden');
+  $('kitabPageImg').removeAttribute('src');
+  kitabPageCount(item, stem).then(function(c){
+    if (!kitabReader || kitabReader.idx !== idx || kitabReader.vol !== vol) return null;
+    kitabReader.count = c;
+    return kitabGetMeta(item);
+  }).then(function(meta){
+    if (!kitabReader) return;
+    kitabReader.meta = meta;
+    if (!kitabReader.count){ showKitabReaderFallback(); return; }
+    try { var lp = JSON.parse(localStorage.getItem('di_kitab_last_v2') || '{}'); if (lp.idx === idx && lp.vol === vol && lp.page > 0 && lp.page < kitabReader.count) kitabReader.page = lp.page; } catch (e) {}
+    showKitabPage();
+  }).catch(function(){ showKitabReaderFallback(); });
+}
+function renderKitabReaderHead(){
+  var R = kitabReader; if (!R) return;
+  var k = KITAB_ALL[R.idx]; var srcs = kitabSrc(k);
+  $('kitabReaderTitle').textContent = k.t;
+  $('kitabVolChips').innerHTML = srcs.length > 1 ? srcs.map(function(u, vi){ return '<button type="button" class="btn' + (vi === R.vol ? ' gold' : ' ghost') + '" data-kvol="' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>'; }).join('') : '';
+}
+function showKitabPage(){
+  var R = kitabReader; if (!R || !R.meta || !R.count) return;
+  var url = kitabPageUrl(R.meta, R.item, R.stem, R.page);
+  $('kitabPageInfo').textContent = 'পৃষ্ঠা ' + bn(R.page + 1) + ' / ' + bn(R.count);
+  $('kitabFallback').classList.add('hidden');
+  var img = $('kitabPageImg'), msg = $('kitabPageMsg');
+  msg.classList.remove('hidden'); img.style.opacity = '.35';
+  try { localStorage.setItem('di_kitab_last_v2', JSON.stringify({ idx: R.idx, vol: R.vol, page: R.page })); } catch (e) {}
+  img.onload = function(){ msg.classList.add('hidden'); img.style.opacity = ''; };
+  img.onerror = function(){ msg.classList.add('hidden'); img.style.opacity = ''; showKitabReaderFallback(); };
+  if (kitabDl[R.idx] && 'caches' in window){
+    caches.open(KITAB_CACHE).then(function(c){ return c.match(url); }).then(function(m){
+      if (!kitabReader) return;
+      if (m) m.blob().then(function(b){ if (!kitabReader) return; if (kitabObjUrl) URL.revokeObjectURL(kitabObjUrl); kitabObjUrl = URL.createObjectURL(b); img.src = kitabObjUrl; });
+      else img.src = url;
+    }).catch(function(){ img.src = url; });
+  } else img.src = url;
+}
+function showKitabReaderFallback(){
+  var fb = $('kitabFallback'); if (!fb) return;
+  fb.classList.remove('hidden');
+  $('kitabPageMsg').classList.add('hidden');
+  var R = kitabReader;
+  if (R){ var srcs = kitabSrc(KITAB_ALL[R.idx]); $('kitabExtLink').href = srcs[R.vol]; }
+}
+function closeKitabReader(){
+  kitabReader = null; window.kitabReaderOpen = false;
+  if (kitabObjUrl){ URL.revokeObjectURL(kitabObjUrl); kitabObjUrl = null; }
+  $('kitabReader').classList.add('hidden');
+  $('kitabListWrap').classList.remove('hidden');
+  window.scrollTo({ top: 0 });
+}
+window.closeKitabReader = closeKitabReader;
+$('kitabBackBtn').addEventListener('click', closeKitabReader);
+$('kitabVolChips').addEventListener('click', function(e){ var b = e.target.closest('[data-kvol]'); if (b && kitabReader) openKitabReader(kitabReader.idx, +b.getAttribute('data-kvol')); });
+$('kitabJumpBtn').addEventListener('click', function(){
+  if (!kitabReader) return;
+  var v = parseInt($('kitabJump').value, 10);
+  if (isNaN(v) || v < 1 || v > kitabReader.count){ toast('সঠিক পৃষ্ঠা নম্বর লিখুন (১ – ' + bn(kitabReader.count) + ')'); return; }
+  kitabReader.page = v - 1; showKitabPage();
+});
+renderKitab();
+/* Verify download markers against the real cache (cache is the truth). */
+if ('caches' in window){
+  caches.open(KITAB_CACHE).then(function(cache){
+    return Promise.all(KITAB_ALL.map(function(k, i){
+      if (!kitabSrc(k)) return null;
+      return cache.match(kitabMarker(i)).then(function(m){ if (m) kitabDl[i] = true; else if (kitabDl[i]) delete kitabDl[i]; });
+    }));
+  }).then(function(){ kitabSaveDl(); renderKitab(); }).catch(function(){});
+}
+
+
+/* ----- Settings (v2.16): Arabic font size + clear downloads ----- */
+function applyAfont(v){
+  document.documentElement.setAttribute('data-afont', v);
+  document.querySelectorAll('#afontPick [data-afont]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-afont') === v ? 'true' : 'false'); });
+}
+(function(){
+  var v = 'm';
+  try { v = localStorage.getItem('di_afont') || 'm'; } catch (e) {}
+  if (['s', 'm', 'l'].indexOf(v) < 0) v = 'm';
+  applyAfont(v);
+  var pk = $('afontPick');
+  if (pk) pk.addEventListener('click', function(e){
+    var b = e.target.closest('[data-afont]'); if (!b) return;
+    var nv = b.getAttribute('data-afont');
+    try { localStorage.setItem('di_afont', nv); } catch (e) {}
+    applyAfont(nv);
+    toast('আরবি হরফের আকার বদলানো হয়েছে');
+  });
+  var cb = $('clearDlBtn');
+  if (cb) cb.addEventListener('click', function(){
+    if (!confirm('ডাউনলোড করা সব অডিও ও কিতাবের পৃষ্ঠা মুছে ফেলবেন?')) return;
+    var jobs = [];
+    if ('caches' in window){
+      jobs.push(caches.open(AUDIO_CACHE).then(function(c){ return c.keys(); }).then(function(ks){ var n = ks.length; return caches.delete(AUDIO_CACHE).then(function(){ return n; }); }).catch(function(){ return 0; }));
+      jobs.push(caches.open(KITAB_CACHE).then(function(c){ return c.keys(); }).then(function(ks){ var n = ks.length; return caches.delete(KITAB_CACHE).then(function(){ return n; }); }).catch(function(){ return 0; }));
+    }
+    Promise.all(jobs).then(function(ns){
+      var total = 0; ns.forEach(function(n){ total += n; });
+      kitabDl = {}; kitabSaveDl();
+      tilRefreshCache(function(){ if (currentView === 'tilawat') buildTilawat(); });
+      renderKitab();
+      toast(total > 0 ? bn(total) + 'টি ডাউনলোড করা ফাইল মোছা হয়েছে' : 'মোছা হয়েছে — কোনো ডাউনলোড করা ফাইল ছিল না');
+    });
+  });
+})();
+
+/* ---------- Articles ---------- */
+var ARTICLES = [
+ { t:'তাওহিদ: ঈমানের ভিত্তি', b:'তাওহিদ অর্থ আল্লাহকে তাঁর সত্তা, গুণাবলি, কাজ ও ইবাদতে এক ও অদ্বিতীয় মানা। সব নবী-রাসূলের দাওয়াতের মূল কথাই ছিল এটি: "তোমরা আল্লাহর ইবাদত করো, তিনি ছাড়া তোমাদের কোনো ইলাহ নেই।" (সূরা আল-আরাফ: ৫৯)\nতাওহিদ শুধু মুখের স্বীকৃতি নয় — ইবাদতের প্রতিটি কাজ (নামাজ, রোজা, দোয়া, কুরবানি, মানত) শুধু আল্লাহর জন্য নির্দিষ্ট করা এবং সাহায্য ও ভরসা একমাত্র তাঁর ওপর রাখাই এর প্রাণ। যে অন্তরে তাওহিদ প্রতিষ্ঠিত, সে অন্তরে সৃষ্টির ভয় ও লোভ জায়গা পায় না।' },
+ { t:'নামাজ: মুমিনের মিরাজ', b:'পাঁচ ওয়াক্ত নামাজ ইসলামের দ্বিতীয় স্তম্ভ এবং মিরাজের রাতে উম্মতকে দেওয়া আল্লাহর বিশেষ উপহার। আল্লাহ বলেন, "নিশ্চয় নামাজ অশ্লীল ও মন্দ কাজ থেকে বিরত রাখে।" (সূরা আল-আনকাবুত: ৪৫)\nনামাজ শুধু একটি আচার নয় — এটি দিনে পাঁচবার আল্লাহর সামনে দাঁড়িয়ে নিজের হিসাব নেওয়ার সুযোগ। যে নামাজ খুশু-খুযুসহ আদায় করা হয়, তা মানুষের চরিত্র বদলে দেয়: সময়নিষ্ঠা, পবিত্রতা, ধৈর্য ও বিনয় — সব গুণই নামাজ থেকে জন্ম নেয়। তাই হাদিসে এসেছে, কিয়ামতের দিন সর্বপ্রথম নামাজের হিসাব নেওয়া হবে। (সুনানে তিরমিযি: ৪১৩)' },
+ { t:'পিতামাতার হক ও খেদমত', b:'আল্লাহ তাঁর নিজের ইবাদতের নির্দেশের ঠিক পরেই পিতামাতার প্রতি সদ্ব্যবহারের নির্দেশ দিয়েছেন (সূরা আল-ইসরা: ২৩) — এ থেকেই বোঝা যায় এই হকের মর্যাদা কত উচ্চ। এমনকি তাঁদের কোনো কথায় "উফ" শব্দটুকুও বলতে নিষেধ করা হয়েছে।\nরাসূলুল্লাহ ﷺ বলেছেন, "পিতা-মাতার সন্তুষ্টিতেই আল্লাহর সন্তুষ্টি, আর তাঁদের অসন্তুষ্টিতে আল্লাহর অসন্তুষ্টি।" (সুনানে তিরমিযি: ১৮৯৯) বৃদ্ধ বয়সে তাঁদের খেদমত জান্নাত লাভের সবচেয়ে সহজ পথগুলোর একটি — যে পিতামাতা উভয়কে বা একজনকে বৃদ্ধ অবস্থায় পেয়েও জান্নাত অর্জন করতে পারল না, তার জন্য হাদিসে দুঃখ প্রকাশ করা হয়েছে। (সহিহ মুসলিম: ২৫৫১)' },
+ { t:'সদকা: যে দানে সম্পদ বাড়ে', b:'সদকা শুধু টাকা দেওয়া নয় — প্রতিটি ভালো কাজই সদকা: মুখের হাসি, পথ থেকে কষ্টদায়ক জিনিস সরানো, ভালো কথা বলা — সবই সদকার অন্তর্ভুক্ত। (সহিহ মুসলিম: ১০০৯) আল্লাহ প্রতিশ্রুতি দিয়েছেন, সদকার বিনিময়ে তিনি বহুগুণ বাড়িয়ে দেবেন (সূরা আল-বাকারা: ২৬১)।\nরাসূলুল্লাহ ﷺ বলেছেন, "সদকা করলে সম্পদ কমে না।" (সহিহ মুসলিম: ২৫৮৮) গোপনে দান করা সর্বোত্তম, কারণ তা রিয়া থেকে মুক্ত; আর নিয়মিত ছোট দান আল্লাহর কাছে প্রিয় — "আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা কম হয়।" (সহিহ বুখারি: ৬৪৬৪)' },
+ { t:'রমজান: আত্মশুদ্ধির প্রশিক্ষণের মাস', b:'রমজান কেবল না-খেয়ে থাকার মাস নয় — এটি তাকওয়া অর্জনের প্রশিক্ষণকাল। আল্লাহ বলেন, "তোমাদের ওপর রোজা ফরজ করা হয়েছে, যেমন ফরজ করা হয়েছিল তোমাদের পূর্ববর্তীদের ওপর — যাতে তোমরা তাকওয়া অর্জন করতে পারো।" (সূরা আল-বাকারা: ১৮৩)\nএই মাসে কুরআন নাজিল হয়েছে, এই মাসেই লাইলাতুল কদর — হাজার মাসের চেয়ে উত্তম এক রাত। রোজাদারের জন্য জান্নাতে রয়েছে বিশেষ দরজা "রাইয়ান" (সহিহ বুখারি: ১৮৯৬)। রমজানকে কাজে লাগানোর উপায়: পাঁচ ওয়াক্ত নামাজ জামাতে, প্রতিদিন কুরআন তিলাওয়াত, তারাবি, শেষ দশকে ইতিকাফ ও কদর অন্বেষণ, বেশি বেশি দোয়া ও সদকা।' },
  { t:"তাওবার মর্যাদা ও গ্রহণযোগ্যতা", b:"মানুষ ভুলের ঊর্ধ্বে নয়। গুনাহ হয়ে গেলেই হতাশ হওয়া মুমিনের কাজ নয়, বরং সঙ্গে সঙ্গে আল্লাহর দিকে ফিরে আসাই ঈমানের দাবি। আল্লাহ তাআলা বলেন, হে আমার বান্দারা, যারা নিজেদের ওপর জুলুম করেছ, তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয় আল্লাহ সব গুনাহ ক্ষমা করে দেন (সূরা আয-যুমার: ৫৩)। এই আয়াত তাওবার দরজা যে কত প্রশস্ত, তার সবচেয়ে বড় সান্ত্বনা। গুনাহ যত বড়ই হোক, আন্তরিক তাওবার কাছে তা তুচ্ছ।\nখাঁটি তাওবার শর্ত হলো গুনাহ ছেড়ে দেওয়া, অতীতের জন্য অনুতপ্ত হওয়া এবং ভবিষ্যতে আর না করার দৃঢ় সংকল্প করা। কারো হক নষ্ট হয়ে থাকলে তা ফিরিয়ে দেওয়াও জরুরি। আল্লাহ তাআলা নির্দেশ দিয়েছেন, হে মুমিনগণ, তোমরা সবাই আল্লাহর কাছে খাঁটি তাওবা করো, যাতে তোমরা সফল হতে পারো (সূরা আত-তাহরিম: ৮)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, বান্দা তাওবা করলে আল্লাহ এত বেশি খুশি হন, যা বর্ণনা করা যায় না (সহিহ মুসলিম)।\nতাই তাওবায় দেরি করা উচিত নয়। মৃত্যুর ফেরেশতা আসার আগেই, সূর্য পশ্চিম দিক থেকে ওঠার আগেই এই সুযোগ কাজে লাগাতে হবে। প্রতিদিনের ছোট ছোট গুনাহের জন্যও নিয়মিত ইস্তিগফার করা নবীজির সুন্নত। যে ব্যক্তি সকালে ও সন্ধ্যায় মন থেকে ক্ষমা চায়, আল্লাহ তার জন্য মুক্তির পথ খুলে দেন। আসুন, আজই আমরা আন্তরিক তাওবার মাধ্যমে নতুন জীবন শুরু করি।" },
  { t:"সবর ও শুকরিয়া: মুমিনের দুই ডানা", b:"মুমিনের জীবন দুই অবস্থার মধ্যে ঘোরে — কখনো নেয়ামত, কখনো পরীক্ষা। নেয়ামতের সময় শুকরিয়া আর বিপদের সময় সবর — এই দুই গুণই তাকে আল্লাহর প্রিয় বান্দায় পরিণত করে। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, মুমিনের অবস্থা সত্যিই বিস্ময়কর; তার সব অবস্থাই কল্যাণকর। সুখ এলে সে শুকরিয়া আদায় করে, তা তার জন্য কল্যাণ হয়; কষ্ট এলে সে সবর করে, তাও তার জন্য কল্যাণ হয় (সহিহ মুসলিম: ২৯৯৯)।\nআল্লাহ তাআলা ধৈর্যশীলদের বিশেষ মর্যাদা দিয়েছেন। তিনি বলেন, হে মুমিনগণ, তোমরা সবর ও নামাজের মাধ্যমে সাহায্য চাও; নিশ্চয় আল্লাহ সবরকারীদের সঙ্গে আছেন (সূরা আল-বাকারা: ১৫৩)। অপরদিকে শুকরিয়া নেয়ামত বাড়িয়ে দেয়। আল্লাহর ঘোষণা, তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব (সূরা ইবরাহিম: ৭)। অকৃতজ্ঞতা নেয়ামত ছিনিয়ে নেয়, আর কৃতজ্ঞতা সাধারণ জীবনকেও বরকতময় করে তোলে।\nবাস্তব জীবনে সবর মানে শুধু চুপ থাকা নয়, বরং গুনাহ থেকে বেঁচে থাকা, ইবাদতে অটল থাকা এবং বিপদে অভিযোগ না করে আল্লাহর ফয়সালায় সন্তুষ্ট থাকা। আর শুকরিয়া শুধু মুখের কথা নয়, নেয়ামতকে আল্লাহর পথে ব্যবহার করাই প্রকৃত কৃতজ্ঞতা। এই দুই ডানায় ভর করে মুমিন দুনিয়ার আকাশে শান্তিতে উড়তে পারে এবং আখিরাতে পায় মহা পুরস্কার।" },
  { t:"প্রতিবেশীর হক ও সদাচার", b:"ইসলাম শুধু মসজিদের ইবাদতের ধর্ম নয়, এটি মানুষের সঙ্গে সুন্দর আচরণেরও ধর্ম। প্রতিবেশীর হক তার বড় প্রমাণ। আল্লাহ তাআলা বলেন, তোমরা আল্লাহর ইবাদত করো, তাঁর সঙ্গে কাউকে শরিক করো না এবং পিতামাতা, আত্মীয়, এতিম, মিসকিন, নিকট প্রতিবেশী ও দূর প্রতিবেশীর সঙ্গে সদাচরণ করো (সূরা আন-নিসা: ৩৬)। ধর্ম, বর্ণ বা ধনী-গরিব নির্বিশেষে সব প্রতিবেশীই এই হকের অন্তর্ভুক্ত।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম প্রতিবেশীর বিষয়ে এত গুরুত্ব দিয়েছেন যে সাহাবিগণ মনে করেছিলেন, হয়তো তাকে ওয়ারিশ বানিয়ে দেওয়া হবে (সহিহ বুখারি)। তিনি আরও বলেছেন, যে ব্যক্তি আল্লাহ ও শেষ দিবসের প্রতি ঈমান রাখে, সে যেন প্রতিবেশীকে কষ্ট না দেয় (সহিহ বুখারি: ৬০১৮)। প্রতিবেশীকে কষ্ট দেওয়া, তার অনুপস্থিতিতে গীবত করা, জোরে শব্দে বিরক্ত করা কিংবা বিপদে পাশে না দাঁড়ানো ঈমানের দুর্বলতার লক্ষণ।\nভালো প্রতিবেশী হওয়ার সহজ উপায় হলো সালাম দেওয়া, খাবার রান্না হলে সামান্য পাঠিয়ে দেওয়া, অসুস্থ হলে খোঁজ নেওয়া এবং আনন্দ-বেদনায় শরিক হওয়া। আমাদের সমাজে আজ প্রতিবেশীর সঙ্গে দূরত্ব বাড়ছে; পাশের বাসার মানুষের খবরই অনেকে রাখে না। আসুন, নবীজির শিক্ষা অনুযায়ী প্রতিবেশীর হক আদায় করি, তাহলে পরিবার ও সমাজে শান্তি, ভালোবাসা ও নিরাপত্তা ফিরে আসবে ইনশাআল্লাহ।" },
@@ -66,35 +418,4 @@ var TALEEM = [
  { t:'আজকের তালিম: প্রতিবেশীর হক', b:'জিবরাইল (আ.) রাসূলুল্লাহ ﷺ-কে প্রতিবেশী সম্পর্কে এত বেশি উপদেশ দিতেন যে তিনি ভেবেছিলেন প্রতিবেশীকে উত্তরাধিকারী বানানো হবে। প্রতিবেশী ক্ষুধার্ত থাকতে নিজে পেট ভরে খাওয়া পূর্ণ ঈমানের পরিচয় নয়।', s:'সহিহ বুখারি: ৬০১৪; সহিহ মুসলিম: ৪৭' },
  { t:'আজকের তালিম: সময়ের মূল্য', b:'দুটি নেয়ামতের ব্যাপারে অধিকাংশ মানুষ প্রতারিত: সুস্থতা ও অবসর সময়। সময় একবার গেলে আর ফিরে আসে না। প্রতিদিন অন্তত কিছু সময় কুরআন, যিকির ও দ্বীন শেখার জন্য নির্দিষ্ট করুন — ছোট কিন্তু নিয়মিত আমলই আল্লাহর প্রিয়।', s:'সহিহ বুখারি: ৬৪১২, ৬৪৬৪' },
  { t:'আজকের তালিম: গীবত থেকে বাঁচা', b:'গীবত হলো ভাইয়ের এমন দোষ তার অনুপস্থিতিতে বলা, যা শুনলে সে কষ্ট পায় — তা সত্য হলেও গীবত; মিথ্যা হলে তা বুহতান (অপবাদ), আরও বড় গুনাহ। কুরআনে গীবতকে মৃত ভাইয়ের মাংস খাওয়ার সঙ্গে তুলনা করা হয়েছে।', s:'সহিহ মুসলিম: ২৫৮৯; সূরা আল-হুজুরাত: ১২' },
- { t:'আজকের তালিম: কৃতজ্ঞতা', b:'যে মানুষের প্রতি কৃতজ্ঞতা প্রকাশ করে না, সে আল্লাহর প্রতিও কৃতজ্ঞ হয় না। আল্লাহ প্রতিশ্রুতি দিয়েছেন: "তোমরা কৃতজ্ঞতা প্রকাশ করলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব।" প্রতিদিন ঘুমানোর আগে দিনের তিনটি নেয়ামতের কথা মনে করে শুকরিয়া আদায় করুন।', s:'সুনানে তিরমিযি: ১৯৫৪; সূরা ইবরাহিম: ৭' },
- { t:'আজকের তালিম: সদকা ও হাসিমুখ', b:'প্রতিটি ভালো কাজই সদকা। ভাইয়ের সঙ্গে হাসিমুখে সাক্ষাৎ করাও সদকা। পথ থেকে কষ্টদায়ক জিনিস সরিয়ে দেওয়াও সদকা। অর্থ না থাকলেও সদকার দরজা বন্ধ নয় — প্রতিদিন অন্তত একটি ভালো কাজ সদকার নিয়তে করুন।', s:'সহিহ মুসলিম: ১০০৯' },
- { t:'আজকের তালিম: সবর (ধৈর্য)', b:'আল্লাহ বলেন: "হে ঈমানদারগণ! ধৈর্য ও নামাজের মাধ্যমে সাহায্য প্রার্থনা করো; নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।" বিপদ, কষ্ট বা প্ররোচনা — প্রতিটি মুহূর্তে ধৈর্যই মুমিনের ঢাল। আজ কোনো কষ্টের মুখোমুখি হলে অভিযোগের আগে একবার বলুন: ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন।', s:'সূরা আল-বাকারা: ১৫৩; সহিহ মুসলিম: ২৯৯৯' },
- { t:'আজকের তালিম: তাওয়াক্কুল', b:'যে আল্লাহর ওপর ভরসা করে, আল্লাহই তার জন্য যথেষ্ট। তবে তাওয়াক্কুল মানে হাত গুটিয়ে বসা নয় — রাসূলুল্লাহ ﷺ বলেছেন, তোমরা যথার্থ তাওয়াক্কুল করলে আল্লাহ পাখিদের মতো রিজিক দিতেন: তারা সকালে খালি পেটে বের হয়, সন্ধ্যায় ভরা পেটে ফেরে। চেষ্টা করুন, ফলাফল আল্লাহর হাতে ছেড়ে দিন।', s:'সূরা আত-তালাক: ৩; সুনানে তিরমিযি: ২৩৪৪' },
- { t:'আজকের তালিম: পিতামাতার খেদমত', b:'আল্লাহ নির্দেশ দিয়েছেন পিতামাতার সঙ্গে সদ্ব্যবহার করতে — তাদের সামনে "উফ" শব্দটিও বলা যাবে না। এক সাহাবি জিজ্ঞেস করলেন, সদ্ব্যবহারের সবচেয়ে বেশি হকদার কে? রাসূলুল্লাহ ﷺ তিনবার বললেন: তোমার মা, তারপর তোমার বাবা। আজই মা-বাবাকে ফোন করুন বা তাদের কোনো প্রয়োজন মিটিয়ে দিন।', s:'সূরা আল-ইসরা: ২৩; সহিহ বুখারি: ৫৯৭১; সহিহ মুসলিম: ২৫৪৮' },
- { t:'আজকের তালিম: সালামের প্রসার', b:'রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা ঈমান না আনা পর্যন্ত জান্নাতে প্রবেশ করতে পারবে না, আর পরস্পরকে ভালো না বাসলে ঈমানদার হতে পারবে না। আমি কি তোমাদের এমন কাজ বলব যা করলে পরস্পরকে ভালোবাসবে? তোমাদের মধ্যে সালামের প্রসার ঘটাও।" পরিচিত-অপরিচিত সবাইকে আগে সালাম দেওয়ার অভ্যাস করুন।', s:'সহিহ মুসলিম: ৫৪' },
- { t:'আজকের তালিম: ইলম অর্জন', b:'যে ব্যক্তি ইলম অন্বেষণের পথে বের হয়, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন। দ্বীনি ইলম শুধু আলেমদের জন্য নয় — প্রতিটি মুসলিমের জন্য ফরজ পরিমাণ ইলম শেখা জরুরি। প্রতিদিন অন্তত দশ মিনিট কোনো নির্ভরযোগ্য কিতাব বা পাঠ থেকে দ্বীন শিখুন।', s:'সহিহ মুসলিম: ২৬৯৯' },
- { t:'আজকের তালিম: আমানত ও ওয়াদা রক্ষা', b:'মুনাফিকের আলামত তিনটি: কথা বললে মিথ্যা বলে, ওয়াদা করলে ভঙ্গ করে, আমানত রাখলে খিয়ানত করে। অন্যের গোপন কথা, ধার নেওয়া জিনিস, দায়িত্বের কাজ — সবই আমানত। আজ নিজের কাছে থাকা একটি আমানত যথাসময়ে ফেরত দেওয়ার ব্যবস্থা করুন।', s:'সহিহ বুখারি: ৩৩; সহিহ মুসলিম: ৫৯' },
- { t:'আজকের তালিম: ক্ষমাশীলতা', b:'ক্ষমা করা দুর্বলতা নয় — রাসূলুল্লাহ ﷺ বলেছেন, ক্ষমার কারণে আল্লাহ বান্দার সম্মানই বাড়িয়ে দেন। যে আপনাকে কষ্ট দিয়েছে, আল্লাহর সন্তুষ্টির জন্য তাকে মন থেকে ক্ষমা করে দিন; দেখবেন নিজের মনটাই হালকা হয়ে গেছে। আজ অন্তত একটি পুরনো মনোমালিন্য ভুলে যান।', s:'সহিহ মুসলিম: ২৫৮৮' },
- { t:'আজকের তালিম: অহংকার ত্যাগ', b:'যার অন্তরে সরিষার দানা পরিমাণ অহংকার থাকবে, সে জান্নাতে প্রবেশ করবে না। অহংকার হলো সত্যকে প্রত্যাখ্যান করা ও মানুষকে তুচ্ছ করা। সুন্দর পোশাক পরা অহংকার নয় — অহংকার হলো নিজেকে অন্যের চেয়ে বড় মনে করা। আজ নিজের একটি ভুল স্বীকার করে নেওয়ার সাহস করুন।', s:'সহিহ মুসলিম: ৯১' },
- { t:'আজকের তালিম: হিংসা থেকে বাঁচা', b:'রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা হিংসা করো না, পরস্পর বিদ্বেষ পোষণ করো না... আর তোমরা আল্লাহর বান্দা হিসেবে ভাই ভাই হয়ে যাও।" হিংসা নেক আমলকে এমনভাবে খেয়ে ফেলে, যেভাবে আগুন কাঠ খায়। অন্যের সাফল্য দেখলে মন থেকে তার জন্য বরকতের দোয়া করুন — এটাই হিংসার চিকিৎসা।', s:'সহিহ মুসলিম: ২৫৫৯' },
- { t:'আজকের তালিম: দোয়ার গুরুত্ব', b:'রাসূলুল্লাহ ﷺ বলেছেন: "দোয়াই ইবাদত।" আল্লাহ নিজে বলেছেন: "তোমরা আমাকে ডাকো, আমি তোমাদের ডাকে সাড়া দেব।" দোয়া কবুলের তিনটি রূপের যেকোনো একটি অবশ্যই ঘটে — চাওয়া জিনিসটি পাওয়া, কোনো বিপদ দূর হওয়া, অথবা আখিরাতে সওয়াব জমা হওয়া। তাই দোয়া কখনো ছাড়বেন না; আজ মন খুলে দীর্ঘ দোয়া করুন।', s:'সুনানে তিরমিযি: ৩৩৭২; সূরা গাফির: ৬০' },
- { t:'আজকের তালিম: তওবা ও ইস্তিগফার', b:'আল্লাহ বলেন: "হে আমার বান্দাগণ, যারা নিজেদের ওপর সীমালঙ্ঘন করেছ! তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না; নিশ্চয়ই আল্লাহ সব গুনাহ মাফ করে দেন।" আল্লাহ প্রতি রাতে তাঁর বান্দার তওবার জন্য রহমতের হাত প্রসারিত করেন। গুনাহ যত বড়ই হোক, আজই খাঁটি মনে তওবা করুন — শর্ত তিনটি: গুনাহ ছাড়া, অনুতপ্ত হওয়া, আর না করার দৃঢ় সংকল্প।', s:'সূরা আয-যুমার: ৫৩; সহিহ মুসলিম: ২৭৫৯' },
- { t:'আজকের তালিম: হায়া (লজ্জাশীলতা)', b:'হায়া ঈমানের একটি শাখা। হায়া মানুষকে অশ্লীলতা ও গুনাহ থেকে আটকে রাখে — যার হায়া আছে, সে একা থাকলেও আল্লাহকে লজ্জা পায়। হায়া কখনো কল্যাণ ছাড়া অন্য কিছু আনে না। আজ চোখ ও কানকে একটি হারাম জিনিস থেকে বাঁচানোর চেষ্টা করুন।', s:'সহিহ বুখারি: ৯; সহিহ মুসলিম: ৩৫' },
- { t:'আজকের তালিম: সুন্দর আখলাক', b:'কিয়ামতের দিন মুমিনের পাল্লায় সুন্দর আখলাকের চেয়ে ভারী কিছু হবে না। সুন্দর আখলাক মানে শুধু বাইরের ভদ্রতা নয় — ঘরের মানুষ, অধীনস্থ ও অসহায়দের সঙ্গেও উত্তম ব্যবহার। আজ পরিবারের কারো সঙ্গে এমন আচরণ করুন, যেন সে আপনার আচরণে খুশি হয়।', s:'সুনানে তিরমিযি: ২০০২; সুনানে আবু দাউদ: ৪৭৯৯' },
- { t:'আজকের তালিম: মিতব্যয়িতা ও অপচয় বর্জন', b:'আল্লাহ বলেন: "তোমরা খাও ও পান করো, কিন্তু অপচয় করো না; নিশ্চয়ই তিনি অপচয়কারীদের পছন্দ করেন না।" অপচয় শুধু খাবারে নয় — সময়, পানি, বিদ্যুৎ ও সম্পদ সবকিছুতেই হতে পারে। আজ খাবারের প্লেটে প্রয়োজনের বেশি না নেওয়া থেকে শুরু করুন।', s:'সূরা আল-আরাফ: ৩১; সূরা আল-ইসরা: ২৭' },
- { t:'আজকের তালিম: নামাজের গুরুত্ব', b:'রাসূলুল্লাহ ﷺ বলেছেন: "বান্দা ও কুফর-শিরকের মধ্যে পার্থক্য হলো নামাজ ত্যাগ করা।" নামাজই দ্বীনের খুঁটি — পাঁচ ওয়াক্ত নামাজ সময়মতো আদায় করা প্রতিটি মুসলিমের প্রথম দায়িত্ব। আজ থেকে কোনো ওয়াক্তের নামাজ কাজা না করার সংকল্প করুন; প্রয়োজনে প্রতিটি কাজ নামাজের সময় অনুযায়ী সাজান।', s:'সহিহ মুসলিম: ৮২' },
- { t:'আজকের তালিম: জামাতে নামাজ', b:'জামাতের সঙ্গে নামাজ পড়া একাকী পড়ার চেয়ে সাতাশ গুণ বেশি সওয়াবের। মসজিদে যাওয়ার প্রতিটি কদমে একটি করে গুনাহ মাফ ও একটি করে মর্যাদা বাড়ে। আজ অন্তত একটি ওয়াক্তের নামাজ মসজিদে জামাতের সঙ্গে আদায় করুন।', s:'সহিহ বুখারি: ৬৪৫; সহিহ মুসলিম: ৬৫০' },
- { t:'আজকের তালিম: কুরআন তিলাওয়াত', b:'রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা কুরআন পড়ো, কেননা কিয়ামতের দিন তা তার পাঠকারীর জন্য সুপারিশকারী হয়ে আসবে।" প্রতিদিন অল্প হলেও তিলাওয়াতের অভ্যাস জান্নাতের পথে সবচেয়ে বড় সম্পদ। আজ অন্তত এক পৃষ্ঠা অর্থসহ তিলাওয়াত করুন।', s:'সহিহ মুসলিম: ৮০৪' },
- { t:'আজকের তালিম: জিকিরের ফজিলত', b:'যে ব্যক্তি "সুবহানাল্লাহি ওয়া বিহামদিহি" দিনে একশ বার পড়বে, তার গুনাহসমূহ মাফ করে দেওয়া হবে — যদিও তা সমুদ্রের ফেনার পরিমাণ হয়। জিকিরে অন্তর প্রশান্ত হয়, গুনাহ ঝরে পড়ে। আজ যেকোনো একশ বার এই জিকিরটি মনোযোগ দিয়ে পড়ুন।', s:'সহিহ বুখারি: ৬৪০৫; সহিহ মুসলিম: ২৬৯১; সূরা আর-রাদ: ২৮' },
- { t:'আজকের তালিম: রোজার ফজিলত', b:'জান্নাতে "রাইয়ান" নামে একটি দরজা আছে — কিয়ামতের দিন সেখান দিয়ে শুধু রোজাদাররাই প্রবেশ করবে। নফল রোজার মধ্যে সোমবার ও বৃহস্পতিবারের রোজা এবং আইয়ামে বীজ (প্রতি মাসের ১৩, ১৪, ১৫ তারিখ) বিশেষ ফজিলতের। এই সপ্তাহে একটি নফল রোজা রাখার পরিকল্পনা করুন।', s:'সহিহ বুখারি: ১৮৯৬; সহিহ মুসলিম: ১১৫২' },
- { t:'আজকের তালিম: জাকাতের গুরুত্ব', b:'জাকাত সম্পদকে পবিত্র করে ও বাড়িয়ে দেয় — জাকাত দেওয়ায় সম্পদ কমে না। আল্লাহ জাকাতের খাতগুলো নিজেই নির্ধারণ করে দিয়েছেন: ফকির, মিসকিন, জাকাত আদায়কারী, ঋণগ্রস্ত, আল্লাহর পথে ও মুসাফির। নিজের সম্পদের হিসাব করে দেখুন জাকাত ফরজ হয়েছে কিনা; হয়ে থাকলে দেরি না করে আদায় করুন।', s:'সূরা আত-তাওবা: ৬০, ১০৩' },
- { t:'আজকের তালিম: আত্মীয়তার সম্পর্ক', b:'যে চায় তার রিজিক প্রশস্ত হোক ও আয়ু বাড়ুক, সে যেন আত্মীয়তার সম্পর্ক বজায় রাখে। সম্পর্ক ছিন্নকারী জান্নাতে প্রবেশ করবে না — তাই কেউ সম্পর্ক ছিন্ন করলেও নিজের দিক থেকে জোড়া লাগানোর চেষ্টা করুন। আজ দূরের কোনো আত্মীয়ের খোঁজ নিন, অন্তত একটি ফোনকলে।', s:'সহিহ মুসলিম: ২৫৫৭; সহিহ বুখারি: ৫৯৮৪' },
- { t:'আজকের তালিম: মুসলিম ভাইয়ের সাহায্য', b:'মুসলিম মুসলিমের ভাই — সে তার ওপর জুলুম করে না, তাকে অসহায় অবস্থায় ছেড়েও দেয় না। যে তার ভাইয়ের প্রয়োজনে থাকে, আল্লাহ তার প্রয়োজনে থাকেন। আজ কারো একটি ছোট্ট প্রয়োজন মিটিয়ে দিন — পরামর্শ, সময় বা শ্রম দিয়েও সাহায্য হয়।', s:'সহিহ বুখারি: ২৪৪২; সহিহ মুসলিম: ২৫৮০' },
- { t:'আজকের তালিম: ভালো কথা অথবা নীরবতা', b:'রাসূলুল্লাহ ﷺ বলেছেন: "যে আল্লাহ ও শেষ দিনে ঈমান রাখে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।" জিহ্বাই মানুষের সবচেয়ে বেশি আমল নষ্ট করে। কথা বলার আগে এক মুহূর্ত ভাবুন: এটা সত্য তো? উপকারী তো? কাউকে কষ্ট দেবে না তো? আজ অপ্রয়োজনীয় কথা কমানোর অনুশীলন করুন।', s:'সহিহ বুখারি: ৬০১৮; সহিহ মুসলিম: ৪৭' },
- { t:'আজকের তালিম: পবিত্রতা', b:'রাসূলুল্লাহ ﷺ বলেছেন: "পবিত্রতা ঈমানের অর্ধেক।" শরীর, পোশাক ও পরিবেশ পরিষ্কার রাখা শুধু স্বাস্থ্যের বিষয় নয় — এটি ইবাদতের অংশ। ওযু ভেঙে গেলে সঙ্গে সঙ্গে ওযু করার অভ্যাস করুন; দেখবেন দিনভর ইবাদতের মনোযোগ বেড়ে গেছে।', s:'সহিহ মুসলিম: ২২৩' },
- { t:'আজকের তালিম: বিপদে প্রথম ধাক্কায় সবর', b:'এক মহিলা কবরের পাশে কাঁদছিলেন; রাসূলুল্লাহ ﷺ তাকে ধৈর্য ধরতে বললে তিনি চিনতে পারেননি। পরে তিনি ক্ষমা চাইতে এলে রাসূলুল্লাহ ﷺ বললেন: "প্রকৃত সবর হলো বিপদের প্রথম ধাক্কার সময়ের সবর।" বিপদ এলে প্রথম মুহূর্তেই জিহ্বা ও মনকে অভিযোগ থেকে আটকানোই আসল পরীক্ষা। আজ ছোট কোনো অসুবিধায় অভিযোগ না করে সবরের অনুশীলন করুন।', s:'সহিহ বুখারি: ১৩০২' },
- { t:'আজকের তালিম: তাকওয়া (আল্লাহভীতি)', b:'আল্লাহ বলেন: "যে আল্লাহকে ভয় করে (তাকওয়া অবলম্বন করে), আল্লাহ তার জন্য উত্তরণের পথ বের করে দেন এবং এমন জায়গা থেকে রিজিক দেন যা সে ধারণাও করে না।" তাকওয়া মানে প্রতিটি কাজে এই সচেতনতা — আল্লাহ আমাকে দেখছেন। আজ একা থাকা অবস্থায় একটি গুনাহ থেকে শুধু আল্লাহর ভয়ে বিরত থাকুন।', s:'সূরা আত-তালাক: ২-৩' },
- { t:'আজকের তালিম: রিয়া (লোকদেখানো আমল) থেকে বাঁচা', b:'কিয়ামতের দিন সর্বপ্রথম বিচার হবে এমন তিন ব্যক্তির — যাদের একজন শহীদ, একজন আলেম-কারী ও একজন দানশীল; কিন্তু তাদের আমল ছিল মানুষের প্রশংসার জন্য, তাই তা প্রত্যাখ্যাত হবে। লোকদেখানো আমল সব নেকী নষ্ট করে দেয়। আজ একটি ভালো কাজ সম্পূর্ণ গোপনে করুন — কেউ জানবে না, শুধু আল্লাহ।', s:'সহিহ মুসলিম: ১৯০৫' },
- { t:'আজকের তালিম: মৃত্যু স্মরণ', b:'রাসূলুল্লাহ ﷺ বলেছেন: "স্বাদ ধ্বংসকারী (মৃত্যু)-কে বেশি বেশি স্মরণ করো।" মৃত্যুর স্মরণ অন্তরকে নরম করে, দুনিয়ার মোহ কমায় ও আমলের প্রতি আগ্রহ বাড়ায়। প্রতিদিন কিছুক্ষণ মৃত্যু ও কবরের কথা ভাবুন — আজকের কোন কাজটি নিয়ে আপনি আল্লাহর সামনে দাঁড়াতে চান?', s:'সুনানে তিরমিযি: ২৩০৭; সুনানে নাসায়ি: ১৮২৪' },
- { t:'আজকের তালিম: দুনিয়ার মোহ', b:'রাসূলুল্লাহ ﷺ বলেছেন: "দুনিয়া মুমিনের জন্য কারাগার ও কাফিরের জন্য জান্নাত।" এর অর্থ দুনিয়াকে অবহেলা করা নয় — বরং দুনিয়াকে আখিরাতের খেত মনে করা। সম্পদ জমানো দোষের নয়, সম্পদের গোলাম হয়ে যাওয়াই দোষের। আজ একটি অপ্রয়োজনীয় খরচ বাদ দিয়ে তা সদকা করে দিন।', s:'সহিহ মুসলিম: ২৯৫৬' },
- { t:'আজকের তালিম: ভাইয়ের দোষ গোপন করা', b:'যে ব্যক্তি কোনো মুসলিমের দোষ গোপন করবে, আল্লাহ কিয়ামতের দিন তার দোষ গোপন করবেন। অন্যের ভুল প্রচার করা সহজ, ঢেকে রাখা কঠিন — কিন্তু তাতেই সওয়াব। তবে সাবধান: কেউ কারো ক্ষতি করছে জানলে সংশ্লিষ্টকে সতর্ক করা গোপনীয়তার বিরোধী নয়। আজ কারো একটি দোষ জেনেও তা অন্যের কাছে না বলার সংকল্প করুন।', s:'সহিহ 
+ { t:'আজকের তালিম: কৃতজ্ঞতা', b:'যে মানুষের প্রতি কৃতজ্ঞতা প্রকা
