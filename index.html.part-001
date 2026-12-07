@@ -86,6 +86,13 @@ o-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not
 .qurbani-body p{ margin:0 0 10px; }
 .qurbani-body ul{ margin:0 0 10px; padding-left:22px; }
 .qurbani-body li{ margin-bottom:4px; }
+/* Qurbani guide part headers (v4.9) */
+.qpart{ margin:20px 2px 10px; font-size:18px; font-weight:800; color:var(--green-800); display:flex; align-items:center; gap:9px; }
+.qpart::after{ content:""; flex:1; height:2px; background:linear-gradient(90deg, var(--gold), transparent); border-radius:2px; }
+.qpart .qp-no{ flex:0 0 auto; width:27px; height:27px; border-radius:50%; background:linear-gradient(180deg, var(--green-600), var(--green-800)); color:#f7efcd; display:grid; place-items:center; font-size:14.5px; font-weight:700; }
+:root:not([data-theme="dark"]):not([data-theme="purple"]) .qpart{ color:#000000; }
+:root:not([data-theme="dark"]):not([data-theme="purple"]) .qpart .qp-no{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root:not([data-theme="dark"]):not([data-theme="purple"]) .qpart::after{ background:linear-gradient(90deg, #111111, transparent); }
 
 /* ---- Part B: light theme design system ---- */
 :root[data-theme="light"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]){
@@ -599,14 +606,4 @@ o-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not
   :root[data-theme="maroon"] .hijri-banner{ border-color:#C9A24B; }
 
   /* ---- hero (waqt card) ---- */
-  .waqt-card{
-    position:relative; overflow:hidden; text-align:left;
-    margin:10px auto 0; padding:18px 18px 44px; border:0; border-radius:28px;
-    background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%);
-    box-shadow:0 14px 30px rgba(8,26,62,.35);
-    backdrop-filter:none;
-  }
-  :root[data-theme="light"] .waqt-card{ background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%); }
-  :root[data-theme="dark"] .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); } }
-  :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box
+  .w
