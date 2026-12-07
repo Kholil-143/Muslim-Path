@@ -1,25 +1,31 @@
--color:#000000; }
-:root[data-theme="light"] .ptable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ptable thead th, :root[data-theme="light"] .rakat thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]) .rakat thead th{ background:#ffffff; color:#000000; border-bottom:1px solid #000000; }
-:root[data-theme="light"] .htile, :root:not([data-theme="dark"]):not([data-theme="purple"]) .htile{ background:#ffffff; border:1px solid #000000; color:#000000; box-shadow:0 2px 8px rgba(20,17,12,.10); }
-:root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="purple"]) .card, :root[data-theme="light"] .hcard, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hcard, :root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="purple"]) .sitem, :root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="purple"]) .name-card, :root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="purple"]) details.acc, :root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="purple"]) .steps li, :root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="purple"]) .krow{ border-color:#000000; }
-:root[data-theme="light"] .krow .kdl, :root:not([data-theme="dark"]):not([data-theme="purple"]) .krow .kdl{ border-color:#000000; }
-:root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="purple"]) .btn{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
-:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) .seg button[aria-pressed="true"], :root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) .chips button[aria-pressed="true"], :root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tk.done{ background:#ffffff; color:#000000; border-color:#000000; }
-:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hcard .cat{ background:#ffffff; color:#000000; border:1px solid #000000; }
-:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="purple"]) .steps li::before{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
-:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="purple"]) .toast{ background:#ffffff; color:#000000; border:1px solid #000000; }
-:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .date-chip, :root[data-theme="light"] .dates span, :root:not([data-theme="dark"]):not([data-theme="purple"]) .dates span, :root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .profile-chip, :root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]) .loc-pill, :root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]) .theme-mini, :root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]) .refresh-btn{ background:#ffffff; color:#000000; border:1px solid #000000; }
-:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]) .loc-pill select{ color:#000000; }
-:root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="purple"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #000000; box-shadow:none; }
-:root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="purple"]) nav.tabs button{ color:#000000; }
-:root[data-theme="light"] nav.tabs button#themeBtn, :root:not([data-theme="dark"]):not([data-theme="purple"]) nav.tabs button#themeBtn{ color:#000000; border-color:#000000; }
-:root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="purple"]) .bottomnav{ background:#ffffff; border-top:1px solid #000000; }
-:root[data-theme="light"] .bottomnav button, :root:not([data-theme="dark"]):not([data-theme="purple"]) .bottomnav button{ color:#000000; }
-:root[data-theme="light"] .bottomnav button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) .bottomnav button[aria-selected="true"]{ color:#000000; background:rgba(0,0,0,.08); }
-:root[data-theme="light"] footer, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer{ background:#ffffff; color:#000000; border-top:1px solid #000000; }
-:root[data-theme="light"] footer p, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer p, :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer .ar{ color:#000000; }
-:root[data-theme="light"] .owner-block, :root:not([data-theme="dark"]):not([data-theme="purple"]) .owner-block{ background:#ffffff !important; }
-:root[data-theme="light"] .owner-btns a.btn:not(.gold), :root:not([data-theme="dark"]):not([data-theme="purple"]) .owner-btns a.btn:not(.gold){ background:#e9e9e9 !important; color:#000000 !important; border:1px solid #000000 !important; box-shadow:none !important; }
+o-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 #000000; }
+:root[data-theme="light"] .hero-prayer .ptable td.time, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable td.time, :root[data-theme="light"] .hero-prayer .ptable td.end, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable td.end{ color:#000000; }
+:root[data-theme="light"] .hero-prayer .hp-foot button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-foot button{ border-color:#000000; color:#000000; background:#ffffff; }
+:root[data-theme="light"] .hero-prayer .hp-loc, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc{ border-top-color:rgba(0,0,0,.18); }
+:root[data-theme="light"] .hero-prayer .hp-loc label, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc label{ color:#000000; }
+:root[data-theme="light"] .hero-prayer .hp-loc select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc select{ border-color:#000000; }
+:root[data-theme="light"] .hero-prayer .hp-loc button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc button{ background:#ffffff; color:#000000; border-color:#000000; }
+:root[data-theme="light"] .ptable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ptable thead th, :root[data-theme="light"] .rakat thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .rakat thead th{ background:#ffffff; color:#000000; border-bottom:1px solid #000000; }
+:root[data-theme="light"] .htile, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .htile{ background:#ffffff; border:1px solid #000000; color:#000000; box-shadow:0 2px 8px rgba(20,17,12,.10); }
+:root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .card, :root[data-theme="light"] .hcard, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hcard, :root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .sitem, :root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .name-card, :root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) details.acc, :root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .steps li, :root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .krow{ border-color:#000000; }
+:root[data-theme="light"] .krow .kdl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .krow .kdl{ border-color:#000000; }
+:root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .btn{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .seg button[aria-pressed="true"], :root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .chips button[aria-pressed="true"], :root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tk.done{ background:#ffffff; color:#000000; border-color:#000000; }
+:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hcard .cat{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .steps li::before{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .toast{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .date-chip, :root[data-theme="light"] .dates span, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .dates span, :root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .profile-chip, :root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .loc-pill, :root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .theme-mini, :root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .refresh-btn{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .loc-pill select{ color:#000000; }
+:root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) nav.tabs button{ color:#000000; }
+:root[data-theme="light"] nav.tabs button#themeBtn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) nav.tabs button#themeBtn{ color:#000000; border-color:#000000; }
+:root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .bottomnav{ background:#ffffff; border-top:1px solid #000000; }
+:root[data-theme="light"] .bottomnav button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .bottomnav button{ color:#000000; }
+:root[data-theme="light"] .bottomnav button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .bottomnav button[aria-selected="true"]{ color:#000000; background:rgba(0,0,0,.08); }
+:root[data-theme="light"] footer, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer{ background:#ffffff; color:#000000; border-top:1px solid #000000; }
+:root[data-theme="light"] footer p, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer p, :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer .ar{ color:#000000; }
+:root[data-theme="light"] .owner-block, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .owner-block{ background:#ffffff !important; }
+:root[data-theme="light"] .owner-btns a.btn:not(.gold), :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .owner-btns a.btn:not(.gold){ background:#e9e9e9 !important; color:#000000 !important; border:1px solid #000000 !important; box-shadow:none !important; }
 </style>
 <style>
 /* ==== v3.8 theme fixes (owner's orders 2026-12-02) ====
@@ -27,21 +33,21 @@
    waqt-card sun/moon arc black on the white card.
    BLUE: waqt-card / hero-prayer / nextp and the hero loc-pill +
    date chips take the app's royal-blue surfaces, not near-black. */
-:root[data-theme="light"] .owner-name, :root:not([data-theme="dark"]):not([data-theme="purple"]) .owner-name{ background:none; -webkit-background-clip:initial; background-clip:initial; -webkit-text-fill-color:#000000; color:#000000; }
-:root[data-theme="light"] .owner-block p, :root:not([data-theme="dark"]):not([data-theme="purple"]) .owner-block p{ color:#000000 !important; }
-:root[data-theme="light"] .owner-block a:not(.btn), :root:not([data-theme="dark"]):not([data-theme="purple"]) .owner-block a:not(.btn){ color:#000000 !important; }
-:root[data-theme="light"] #arcSunC, :root:not([data-theme="dark"]):not([data-theme="purple"]) #arcSunC{ fill:#000000; stroke:#000000; }
-:root[data-theme="light"] #arcSunRays, :root:not([data-theme="dark"]):not([data-theme="purple"]) #arcSunRays{ stroke:#000000; }
-:root[data-theme="light"] #arcMoonP, :root:not([data-theme="dark"]):not([data-theme="purple"]) #arcMoonP{ fill:#000000; stroke:#000000; }
-:root[data-theme="light"] .arcwrap svg > path, :root:not([data-theme="dark"]):not([data-theme="purple"]) .arcwrap svg > path{ stroke:rgba(0,0,0,.35); }
-:root[data-theme="light"] .arcwrap svg > line, :root:not([data-theme="dark"]):not([data-theme="purple"]) .arcwrap svg > line{ stroke:rgba(0,0,0,.5); }
+:root[data-theme="light"] .owner-name, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .owner-name{ background:none; -webkit-background-clip:initial; background-clip:initial; -webkit-text-fill-color:#000000; color:#000000; }
+:root[data-theme="light"] .owner-block p, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .owner-block p{ color:#000000 !important; }
+:root[data-theme="light"] .owner-block a:not(.btn), :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .owner-block a:not(.btn){ color:#000000 !important; }
+:root[data-theme="light"] #arcSunC, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #arcSunC{ fill:#000000; stroke:#000000; }
+:root[data-theme="light"] #arcSunRays, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #arcSunRays{ stroke:#000000; }
+:root[data-theme="light"] #arcMoonP, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #arcMoonP{ fill:#000000; stroke:#000000; }
+:root[data-theme="light"] .arcwrap svg > path, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .arcwrap svg > path{ stroke:rgba(0,0,0,.35); }
+:root[data-theme="light"] .arcwrap svg > line, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .arcwrap svg > line{ stroke:rgba(0,0,0,.5); }
 :root[data-theme="purple"] .waqt-card, :root[data-theme="purple"] .hero-prayer{ background:linear-gradient(165deg, #542084, #220A42); }
 :root[data-theme="purple"] .nextp{ background:linear-gradient(180deg, #542084, #34125e); }
 :root[data-theme="purple"] .loc-pill, :root[data-theme="purple"] .date-chip, :root[data-theme="purple"] .dates span{ background:linear-gradient(180deg, #542084, #34125e); }
 /* v4.1: email icon chip — in the light theme the ✉ glyph is white-on-white;
    give it a black border + white chip so it stands out (owner's order). */
 .mail-ico{ display:inline-block; line-height:1.25; padding:0 5px; border-radius:7px; border:1.5px solid transparent; }
-:root[data-theme="light"] .mail-ico, :root:not([data-theme="dark"]):not([data-theme="purple"]) .mail-ico{ border-color:#000000; background:#ffffff; }
+:root[data-theme="light"] .mail-ico, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .mail-ico{ border-color:#000000; background:#ffffff; }
 </style>
 <style>
 /* ================= v4.2 — Bright Vivid Light (Khalilur-approved design) =================
@@ -82,7 +88,7 @@
 .qurbani-body li{ margin-bottom:4px; }
 
 /* ---- Part B: light theme design system ---- */
-:root[data-theme="light"], :root:not([data-theme="dark"]):not([data-theme="purple"]){
+:root[data-theme="light"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]){
   --bg:#ffffff; --surface:#ffffff; --surface-2:#f4f4f4;
   --ink:#000000; --ink-2:#333333; --line:#dcdcdc; --linkc:#000000;
   --gold:#111111; --gold-2:#000000; --gold-soft:#f0f0f0;
@@ -91,178 +97,178 @@
   --card-shadow:0 2px 8px rgba(0,0,0,.07), 0 10px 26px rgba(0,0,0,.07);
   --danger:#b3372f; --ok:#1a1a1a;
 }
-:root[data-theme="light"] .hero, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero{
+:root[data-theme="light"] .hero, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero{
   background:#ffffff;
   border-bottom:0; color:#000000;
 }
-:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .date-chip,
-:root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]) .theme-mini,
-:root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]) .loc-pill,
-:root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .profile-chip{
+:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .date-chip,
+:root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .theme-mini,
+:root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .loc-pill,
+:root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .profile-chip{
   background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.45); color:#ffffff;
   backdrop-filter:blur(2px); box-shadow:none;
 }
-:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]) .loc-pill select{ color:#ffffff; }
-:root[data-theme="light"] .hijri-banner, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hijri-banner{
+:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .loc-pill select{ color:#ffffff; }
+:root[data-theme="light"] .hijri-banner, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hijri-banner{
   border:1.5px solid rgba(255,255,255,.5); background:rgba(255,255,255,.10); border-radius:16px;
 }
-:root[data-theme="light"] .hb-main, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hb-main{ color:#000000; text-shadow:none; }
-:root[data-theme="light"] .hb-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hb-sub{ color:#000000; }
-:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]) .waqt-card{
+:root[data-theme="light"] .hb-main, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hb-main{ color:#000000; text-shadow:none; }
+:root[data-theme="light"] .hb-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hb-sub{ color:#000000; }
+:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .waqt-card{
   background:#ffffff; border:1px solid #dcdcdc; color:#000000;
   box-shadow:0 12px 30px rgba(0,0,0,.20); backdrop-filter:none; overflow:hidden;
 }
-:root[data-theme="light"] .waqt-card::before, :root:not([data-theme="dark"]):not([data-theme="purple"]) .waqt-card::before{
+:root[data-theme="light"] .waqt-card::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .waqt-card::before{
   content:""; position:absolute; top:0; left:0; right:0; height:4px;
   background:linear-gradient(90deg, #111111, #f59e0b);
 }
-:root[data-theme="light"] .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-live{ background:#ffffff; color:#000000; }
-:root[data-theme="light"] .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-live .dot{ background:#ffffff; }
-:root[data-theme="light"] .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-clock{ color:#000000; }
-:root[data-theme="light"] .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-clock small{ color:#000000; }
-:root[data-theme="light"] .wq-name, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-name{ color:#000000; }
-:root[data-theme="light"] .wq-end, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-end,
-:root[data-theme="light"] .wq-ends, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-ends,
-:root[data-theme="light"] .wq-ends b, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-ends b,
-:root[data-theme="light"] .wq-nafl, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-nafl{ color:#444444; }
-:root[data-theme="light"] .wq-next, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-next{ color:#000000; }
-:root[data-theme="light"] .wq-next b, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-next b{ color:#000000; }
-:root[data-theme="light"] .wq-cd, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-cd{ color:#000000; }
-:root[data-theme="light"] .wq-bar, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-bar{ background:#f2f2f2; }
-:root[data-theme="light"] .wq-bar i, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-bar i{ background:linear-gradient(90deg, #111111, #f59e0b); }
-:root[data-theme="light"] #arcSunC, :root:not([data-theme="dark"]):not([data-theme="purple"]) #arcSunC{ fill:#f59e0b; stroke:#f59e0b; }
-:root[data-theme="light"] #arcSunRays, :root:not([data-theme="dark"]):not([data-theme="purple"]) #arcSunRays{ stroke:#f59e0b; }
-:root[data-theme="light"] #arcMoonP, :root:not([data-theme="dark"]):not([data-theme="purple"]) #arcMoonP{ fill:#000000; stroke:#000000; }
-:root[data-theme="light"] .arcwrap svg > path, :root:not([data-theme="dark"]):not([data-theme="purple"]) .arcwrap svg > path{ stroke:rgba(0,0,0,.35); }
-:root[data-theme="light"] .arcwrap svg > line, :root:not([data-theme="dark"]):not([data-theme="purple"]) .arcwrap svg > line{ stroke:rgba(0,0,0,.45); }
-:root[data-theme="light"] .hero-prayer, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer{
+:root[data-theme="light"] .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-live{ background:#ffffff; color:#000000; }
+:root[data-theme="light"] .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-live .dot{ background:#ffffff; }
+:root[data-theme="light"] .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-clock{ color:#000000; }
+:root[data-theme="light"] .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-clock small{ color:#000000; }
+:root[data-theme="light"] .wq-name, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-name{ color:#000000; }
+:root[data-theme="light"] .wq-end, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-end,
+:root[data-theme="light"] .wq-ends, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-ends,
+:root[data-theme="light"] .wq-ends b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-ends b,
+:root[data-theme="light"] .wq-nafl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-nafl{ color:#444444; }
+:root[data-theme="light"] .wq-next, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-next{ color:#000000; }
+:root[data-theme="light"] .wq-next b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-next b{ color:#000000; }
+:root[data-theme="light"] .wq-cd, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-cd{ color:#000000; }
+:root[data-theme="light"] .wq-bar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-bar{ background:#f2f2f2; }
+:root[data-theme="light"] .wq-bar i, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-bar i{ background:linear-gradient(90deg, #111111, #f59e0b); }
+:root[data-theme="light"] #arcSunC, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #arcSunC{ fill:#f59e0b; stroke:#f59e0b; }
+:root[data-theme="light"] #arcSunRays, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #arcSunRays{ stroke:#f59e0b; }
+:root[data-theme="light"] #arcMoonP, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #arcMoonP{ fill:#000000; stroke:#000000; }
+:root[data-theme="light"] .arcwrap svg > path, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .arcwrap svg > path{ stroke:rgba(0,0,0,.35); }
+:root[data-theme="light"] .arcwrap svg > line, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .arcwrap svg > line{ stroke:rgba(0,0,0,.45); }
+:root[data-theme="light"] .hero-prayer, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer{
   background:#ffffff; border:1px solid #dcdcdc; color:#000000;
   box-shadow:0 12px 30px rgba(0,0,0,.18); backdrop-filter:none;
 }
-:root[data-theme="light"] .hero-prayer .hp-city, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-city{ color:#444444; }
-:root[data-theme="light"] .hero-prayer .hp-cur, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-cur{ color:#000000; }
-:root[data-theme="light"] .hero-prayer .hp-cur b, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-cur b{ color:#000000; }
-:root[data-theme="light"] .hero-prayer .ptable tbody tr, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable tbody tr{ color:#000000; border-top:1px solid #dcdcdc; background:transparent; }
-:root[data-theme="light"] .hero-prayer .ptable tbody tr.now, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable tbody tr.now{
+:root[data-theme="light"] .hero-prayer .hp-city, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-city{ color:#444444; }
+:root[data-theme="light"] .hero-prayer .hp-cur, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-cur{ color:#000000; }
+:root[data-theme="light"] .hero-prayer .hp-cur b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-cur b{ color:#000000; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr{ color:#000000; border-top:1px solid #dcdcdc; background:transparent; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now{
   background:#ffffff; color:#000000; font-weight:700;
 }
-:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable tbody tr.now td,
-:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td.time, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable tbody tr.now td.time{ color:#000000; }
-:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:none; }
-:root[data-theme="light"] .hero-prayer .ptable tbody tr.now .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable tbody tr.now .badge{ background:#ffffff; color:#000000; }
-:root[data-theme="light"] .hero-prayer .ptable tbody tr.next, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable tbody tr.next{ background:#f2f2f2; }
-:root[data-theme="light"] .hero-prayer .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable .badge{ background:#ffffff; color:#000000; }
-:root[data-theme="light"] .hero-prayer .ptable td.time, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .ptable td.time{ color:#000000; }
-:root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]) .refresh-btn{ background:#ffffff; border:1px solid #dcdcdc; color:#000000; }
-:root[data-theme="light"] .hero-prayer .hp-foot button, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-foot button{ border-color:#1a1a1a; color:#000000; background:#ffffff; }
-:root[data-theme="light"] .hero-prayer .hp-loc, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-loc{ border-top-color:#dcdcdc; }
-:root[data-theme="light"] .hero-prayer .hp-loc label, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-loc label{ color:#444444; }
-:root[data-theme="light"] .hero-prayer .hp-loc select, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-loc select{ border-color:#dcdcdc; }
-:root[data-theme="light"] .hero-prayer .hp-loc button, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero-prayer .hp-loc button{ background:#f2f2f2; color:#000000; border-color:#1a1a1a; }
-:root[data-theme="light"] .nextp, :root:not([data-theme="dark"]):not([data-theme="purple"]) .nextp{ background:#ffffff; border-color:#dcdcdc; box-shadow:0 10px 26px rgba(0,0,0,.14); backdrop-filter:none; }
-:root[data-theme="light"] .nextp .lbl, :root:not([data-theme="dark"]):not([data-theme="purple"]) .nextp .lbl{ color:#444444; }
-:root[data-theme="light"] .nextp .nm, :root:not([data-theme="dark"]):not([data-theme="purple"]) .nextp .nm{ color:#000000; }
-:root[data-theme="light"] .nextp .cd, :root:not([data-theme="dark"]):not([data-theme="purple"]) .nextp .cd{ color:#000000; }
-:root[data-theme="light"] .htile, :root:not([data-theme="dark"]):not([data-theme="purple"]) .htile{
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now td,
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td.time, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now td.time{ color:#000000; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:none; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now .badge{ background:#ffffff; color:#000000; }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.next, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.next{ background:#f2f2f2; }
+:root[data-theme="light"] .hero-prayer .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable .badge{ background:#ffffff; color:#000000; }
+:root[data-theme="light"] .hero-prayer .ptable td.time, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable td.time{ color:#000000; }
+:root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .refresh-btn{ background:#ffffff; border:1px solid #dcdcdc; color:#000000; }
+:root[data-theme="light"] .hero-prayer .hp-foot button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-foot button{ border-color:#1a1a1a; color:#000000; background:#ffffff; }
+:root[data-theme="light"] .hero-prayer .hp-loc, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc{ border-top-color:#dcdcdc; }
+:root[data-theme="light"] .hero-prayer .hp-loc label, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc label{ color:#444444; }
+:root[data-theme="light"] .hero-prayer .hp-loc select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc select{ border-color:#dcdcdc; }
+:root[data-theme="light"] .hero-prayer .hp-loc button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc button{ background:#f2f2f2; color:#000000; border-color:#1a1a1a; }
+:root[data-theme="light"] .nextp, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .nextp{ background:#ffffff; border-color:#dcdcdc; box-shadow:0 10px 26px rgba(0,0,0,.14); backdrop-filter:none; }
+:root[data-theme="light"] .nextp .lbl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .nextp .lbl{ color:#444444; }
+:root[data-theme="light"] .nextp .nm, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .nextp .nm{ color:#000000; }
+:root[data-theme="light"] .nextp .cd, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .nextp .cd{ color:#000000; }
+:root[data-theme="light"] .htile, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .htile{
   background:#ffffff; border:1px solid #dcdcdc; color:#000000;
   box-shadow:0 3px 10px rgba(0,0,0,.08);
 }
-:root[data-theme="light"] .htile .hic, :root:not([data-theme="dark"]):not([data-theme="purple"]) .htile .hic{ border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.18); }
-:root[data-theme="light"] .hic.c1, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c1{ background:#059669; }
-:root[data-theme="light"] .hic.c2, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c2{ background:#0d9488; }
-:root[data-theme="light"] .hic.c3, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c3{ background:#2563eb; }
-:root[data-theme="light"] .hic.c4, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c4{ background:#0284c7; }
-:root[data-theme="light"] .hic.c5, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c5{ background:#f59e0b; }
-:root[data-theme="light"] .hic.c6, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c6{ background:#ea580c; }
-:root[data-theme="light"] .hic.c7, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c7{ background:#e11d48; }
-:root[data-theme="light"] .hic.c8, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hic.c8{ background:#7c3aed; }
-:root[data-theme="light"] .hsec, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hsec{ color:#000000; }
-:root[data-theme="light"] .hsec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hsec::before{ background:#ffffff; border-color:transparent; }
-:root[data-theme="light"] .hsec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hsec::after{ background:#ffffff; }
-:root[data-theme="light"] .hchip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hchip{ background:#ffffff; color:#000000; }
-:root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="purple"]) .card,
-:root[data-theme="light"] .hcard, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hcard,
-:root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="purple"]) .sitem,
-:root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="purple"]) .name-card,
-:root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="purple"]) details.acc,
-:root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="purple"]) .steps li,
-:root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="purple"]) .krow,
-:root[data-theme="light"] .tile, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tile{
+:root[data-theme="light"] .htile .hic, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .htile .hic{ border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.18); }
+:root[data-theme="light"] .hic.c1, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c1{ background:#059669; }
+:root[data-theme="light"] .hic.c2, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c2{ background:#0d9488; }
+:root[data-theme="light"] .hic.c3, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c3{ background:#2563eb; }
+:root[data-theme="light"] .hic.c4, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c4{ background:#0284c7; }
+:root[data-theme="light"] .hic.c5, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c5{ background:#f59e0b; }
+:root[data-theme="light"] .hic.c6, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c6{ background:#ea580c; }
+:root[data-theme="light"] .hic.c7, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c7{ background:#e11d48; }
+:root[data-theme="light"] .hic.c8, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hic.c8{ background:#7c3aed; }
+:root[data-theme="light"] .hsec, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hsec{ color:#000000; }
+:root[data-theme="light"] .hsec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hsec::before{ background:#ffffff; border-color:transparent; }
+:root[data-theme="light"] .hsec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hsec::after{ background:#ffffff; }
+:root[data-theme="light"] .hchip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hchip{ background:#ffffff; color:#000000; }
+:root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .card,
+:root[data-theme="light"] .hcard, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hcard,
+:root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .sitem,
+:root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .name-card,
+:root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) details.acc,
+:root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .steps li,
+:root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .krow,
+:root[data-theme="light"] .tile, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tile{
   background:#ffffff; border-color:#dcdcdc; box-shadow:0 3px 10px rgba(0,0,0,.07);
 }
-:root[data-theme="light"] .tile, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tile{ color:#000000; }
-:root[data-theme="light"] .tile .ic, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tile .ic{ background:#f2f2f2; border:2px solid #1a1a1a; color:#000000; border-radius:16px; }
-:root[data-theme="light"] .tile:hover, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tile:hover,
-:root[data-theme="light"] .sitem:hover, :root:not([data-theme="dark"]):not([data-theme="purple"]) .sitem:hover{ border-color:#1a1a1a; }
-:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="purple"]) h2.sec{ color:#000000; }
-:root[data-theme="light"] h2.sec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]) h2.sec::before{ background:#ffffff; border-color:transparent; }
-:root[data-theme="light"] h2.sec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]) h2.sec::after{ background:#ffffff; }
-:root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="purple"]) .btn{
+:root[data-theme="light"] .tile, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tile{ color:#000000; }
+:root[data-theme="light"] .tile .ic, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tile .ic{ background:#f2f2f2; border:2px solid #1a1a1a; color:#000000; border-radius:16px; }
+:root[data-theme="light"] .tile:hover, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tile:hover,
+:root[data-theme="light"] .sitem:hover, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .sitem:hover{ border-color:#1a1a1a; }
+:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) h2.sec{ color:#000000; }
+:root[data-theme="light"] h2.sec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) h2.sec::before{ background:#ffffff; border-color:transparent; }
+:root[data-theme="light"] h2.sec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) h2.sec::after{ background:#ffffff; }
+:root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .btn{
   background:#ffffff; border-color:#1a1a1a; color:#000000;
   box-shadow:0 4px 12px rgba(0,0,0,.25);
 }
-:root[data-theme="light"] .btn.gold, :root:not([data-theme="dark"]):not([data-theme="purple"]) .btn.gold{
+:root[data-theme="light"] .btn.gold, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .btn.gold{
   background:linear-gradient(180deg, #fbbf24, #f59e0b); border-color:#f59e0b; color:#3a2503;
   box-shadow:0 4px 12px rgba(245,158,11,.25);
 }
-:root[data-theme="light"] .btn.ghost, :root:not([data-theme="dark"]):not([data-theme="purple"]) .btn.ghost{ background:transparent; color:#000000; border-color:#1a1a1a; box-shadow:none; }
-:root[data-theme="light"] .ptable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ptable thead th,
-:root[data-theme="light"] .rakat thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]) .rakat thead th,
-:root[data-theme="light"] .caltable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]) .caltable thead th,
-:root[data-theme="light"] .qs-table thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]) .qs-table thead th{
+:root[data-theme="light"] .btn.ghost, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .btn.ghost{ background:transparent; color:#000000; border-color:#1a1a1a; box-shadow:none; }
+:root[data-theme="light"] .ptable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ptable thead th,
+:root[data-theme="light"] .rakat thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .rakat thead th,
+:root[data-theme="light"] .caltable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .caltable thead th,
+:root[data-theme="light"] .qs-table thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .qs-table thead th{
   background:#ffffff; color:#000000; border-bottom:0;
 }
-:root[data-theme="light"] .ptable tbody tr.now, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ptable tbody tr.now{ background:#f2f2f2; }
-:root[data-theme="light"] .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 #000000; }
-:root[data-theme="light"] .ptable tbody tr.next, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ptable tbody tr.next{ background:#f2f2f2; }
-:root[data-theme="light"] .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ptable .badge{ background:#ffffff; color:#000000; }
-:root[data-theme="light"] .tk, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tk{ border:1px solid #dcdcdc; background:#ffffff; color:#444444; border-radius:999px; padding:3px 10px; font-weight:700; }
-:root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tk.done{ background:#ffffff; color:#000000; border-color:#1a1a1a; }
-:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) .seg button[aria-pressed="true"],
-:root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) .chips button[aria-pressed="true"]{ background:#ffffff; color:#000000; border-color:#1a1a1a; }
-:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hcard .cat{ background:#ffffff; color:#000000; border:0; }
-:root[data-theme="light"] .hcard .cnt, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hcard .cnt{ background:#f2f2f2; border-color:#1a1a1a; color:#000000; }
-:root[data-theme="light"] .hcard .bmkbtn, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hcard .bmkbtn{ border-color:#1a1a1a; color:#000000; }
-:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="purple"]) .steps li::before{ background:#ffffff; color:#000000; border:0; box-shadow:0 3px 8px rgba(0,0,0,.3); }
-:root[data-theme="light"] .sitem .no, :root:not([data-theme="dark"]):not([data-theme="purple"]) .sitem .no{ background:#f2f2f2; border-color:#1a1a1a; color:#000000; }
-:root[data-theme="light"] .sitem .arn, :root:not([data-theme="dark"]):not([data-theme="purple"]) .sitem .arn{ color:#000000; }
-:root[data-theme="light"] .ayah .ano, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ayah .ano{ border-color:#1a1a1a; background:#f2f2f2; color:#000000; }
-:root[data-theme="light"] .ayah .play, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ayah .play{ border-color:#1a1a1a; color:#000000; }
-:root[data-theme="light"] .ayah .play.playing, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ayah .play.playing{ background:#ffffff; color:#000000; }
-:root[data-theme="light"] .tfs, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tfs{ border-color:#1a1a1a; background:#f2f2f2; }
-:root[data-theme="light"] .tfs b, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tfs b,
-:root[data-theme="light"] .bismillah, :root:not([data-theme="dark"]):not([data-theme="purple"]) .bismillah,
-:root[data-theme="light"] .tasbih .big, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tasbih .big,
-:root[data-theme="light"] .name-card .a, :root:not([data-theme="dark"]):not([data-theme="purple"]) .name-card .a,
-:root[data-theme="light"] .zresult .amt, :root:not([data-theme="dark"]):not([data-theme="purple"]) .zresult .amt,
-:root[data-theme="light"] .daily .card h3, :root:not([data-theme="dark"]):not([data-theme="purple"]) .daily .card h3{ color:#000000; }
-:root[data-theme="light"] .zresult, :root:not([data-theme="dark"]):not([data-theme="purple"]) .zresult{ border-color:#1a1a1a; background:#f2f2f2; }
-:root[data-theme="light"] .quiz-opt.right, :root:not([data-theme="dark"]):not([data-theme="purple"]) .quiz-opt.right{ border-color:#1a1a1a; background:#f2f2f2; }
-:root[data-theme="light"] .quiz-exp, :root:not([data-theme="dark"]):not([data-theme="purple"]) .quiz-exp{ border-color:#1a1a1a; background:#f2f2f2; }
-:root[data-theme="light"] #view-home .daily .card, :root:not([data-theme="dark"]):not([data-theme="purple"]) #view-home .daily .card{ border-top:3px solid #1a1a1a; }
-:root[data-theme="light"] #view-home .daily .card:nth-child(2), :root:not([data-theme="dark"]):not([data-theme="purple"]) #view-home .daily .card:nth-child(2){ border-top-color:#f59e0b; }
-:root[data-theme="light"] .tapbtn, :root:not([data-theme="dark"]):not([data-theme="purple"]) .tapbtn{ background:#ffffff; border-color:#f59e0b; }
-:root[data-theme="light"] .compass .ring, :root:not([data-theme="dark"]):not([data-theme="purple"]) .compass .ring{ border-color:#1a1a1a; }
-:root[data-theme="light"] .compass .pin, :root:not([data-theme="dark"]):not([data-theme="purple"]) .compass .pin{ background:#ffffff; border-color:#f59e0b; }
-:root[data-theme="light"] .compass .needle, :root:not([data-theme="dark"]):not([data-theme="purple"]) .compass .needle{ background:linear-gradient(#f59e0b, #111111); }
-:root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="purple"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #dcdcdc; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-:root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="purple"]) nav.tabs button{ color:#444444; }
-:root[data-theme="light"] nav.tabs button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) nav.tabs button[aria-selected="true"]{ background:#ffffff; color:#000000; box-shadow:none; }
-:root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="purple"]) .bottomnav{ background:#ffffff; border-top:1px solid #dcdcdc; box-shadow:0 -4px 14px rgba(0,0,0,.08); }
-:root[data-theme="light"] .bottomnav button, :root:not([data-theme="dark"]):not([data-theme="purple"]) .bottomnav button{ color:#444444; }
-:root[data-theme="light"] .bottomnav button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) .bottomnav button[aria-selected="true"]{ color:#000000; background:#f2f2f2; }
-:root[data-theme="light"] footer, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer{ background:#ffffff; color:#000000; border-top:0; }
-:root[data-theme="light"] footer p, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer p{ color:#000000; }
-:root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer .ar{ color:#fbbf24; }
-:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="purple"]) .toast{ background:#ffffff; color:#000000; border-color:#1a1a1a; }
-:root[data-theme="light"] details.acc summary::after, :root:not([data-theme="dark"]):not([data-theme="purple"]) details.acc summary::after{ color:#000000; }
-:root[data-theme="light"] .dayrow .away, :root:not([data-theme="dark"]):not([data-theme="purple"]) .dayrow .away{ color:#000000; }
-:root[data-theme="light"] .qurbani-body h4, :root:not([data-theme="dark"]):not([data-theme="purple"]) .qurbani-body h4{ color:#000000; }
-:root[data-theme="light"] body, :root:not([data-theme="dark"]):not([data-theme="purple"]) body{ font-weight:500; }
-:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="purple"]) h2.sec{ font-weight:800; }
-:root[data-theme="light"] input:focus-visible, :root:not([data-theme="dark"]):not([data-theme="purple"]) input:focus-visible,
-:root[data-theme="light"] select:focus-visible, :root:not([data-theme="dark"]):not([data-theme="purple"]) select:focus-visible,
-:root[data-theme="light"] button:focus-visible, :root:not([data-theme="dark"]):not([data-theme="purple"]) button:focus-visible{ outline-color:#111111; }
+:root[data-theme="light"] .ptable tbody tr.now, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ptable tbody tr.now{ background:#f2f2f2; }
+:root[data-theme="light"] .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 #000000; }
+:root[data-theme="light"] .ptable tbody tr.next, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ptable tbody tr.next{ background:#f2f2f2; }
+:root[data-theme="light"] .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ptable .badge{ background:#ffffff; color:#000000; }
+:root[data-theme="light"] .tk, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tk{ border:1px solid #dcdcdc; background:#ffffff; color:#444444; border-radius:999px; padding:3px 10px; font-weight:700; }
+:root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tk.done{ background:#ffffff; color:#000000; border-color:#1a1a1a; }
+:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .seg button[aria-pressed="true"],
+:root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .chips button[aria-pressed="true"]{ background:#ffffff; color:#000000; border-color:#1a1a1a; }
+:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hcard .cat{ background:#ffffff; color:#000000; border:0; }
+:root[data-theme="light"] .hcard .cnt, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hcard .cnt{ background:#f2f2f2; border-color:#1a1a1a; color:#000000; }
+:root[data-theme="light"] .hcard .bmkbtn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hcard .bmkbtn{ border-color:#1a1a1a; color:#000000; }
+:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .steps li::before{ background:#ffffff; color:#000000; border:0; box-shadow:0 3px 8px rgba(0,0,0,.3); }
+:root[data-theme="light"] .sitem .no, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .sitem .no{ background:#f2f2f2; border-color:#1a1a1a; color:#000000; }
+:root[data-theme="light"] .sitem .arn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .sitem .arn{ color:#000000; }
+:root[data-theme="light"] .ayah .ano, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ayah .ano{ border-color:#1a1a1a; background:#f2f2f2; color:#000000; }
+:root[data-theme="light"] .ayah .play, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ayah .play{ border-color:#1a1a1a; color:#000000; }
+:root[data-theme="light"] .ayah .play.playing, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ayah .play.playing{ background:#ffffff; color:#000000; }
+:root[data-theme="light"] .tfs, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tfs{ border-color:#1a1a1a; background:#f2f2f2; }
+:root[data-theme="light"] .tfs b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tfs b,
+:root[data-theme="light"] .bismillah, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .bismillah,
+:root[data-theme="light"] .tasbih .big, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tasbih .big,
+:root[data-theme="light"] .name-card .a, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .name-card .a,
+:root[data-theme="light"] .zresult .amt, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .zresult .amt,
+:root[data-theme="light"] .daily .card h3, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .daily .card h3{ color:#000000; }
+:root[data-theme="light"] .zresult, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .zresult{ border-color:#1a1a1a; background:#f2f2f2; }
+:root[data-theme="light"] .quiz-opt.right, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .quiz-opt.right{ border-color:#1a1a1a; background:#f2f2f2; }
+:root[data-theme="light"] .quiz-exp, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .quiz-exp{ border-color:#1a1a1a; background:#f2f2f2; }
+:root[data-theme="light"] #view-home .daily .card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #view-home .daily .card{ border-top:3px solid #1a1a1a; }
+:root[data-theme="light"] #view-home .daily .card:nth-child(2), :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #view-home .daily .card:nth-child(2){ border-top-color:#f59e0b; }
+:root[data-theme="light"] .tapbtn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .tapbtn{ background:#ffffff; border-color:#f59e0b; }
+:root[data-theme="light"] .compass .ring, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .compass .ring{ border-color:#1a1a1a; }
+:root[data-theme="light"] .compass .pin, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .compass .pin{ background:#ffffff; border-color:#f59e0b; }
+:root[data-theme="light"] .compass .needle, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .compass .needle{ background:linear-gradient(#f59e0b, #111111); }
+:root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #dcdcdc; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+:root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) nav.tabs button{ color:#444444; }
+:root[data-theme="light"] nav.tabs button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) nav.tabs button[aria-selected="true"]{ background:#ffffff; color:#000000; box-shadow:none; }
+:root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .bottomnav{ background:#ffffff; border-top:1px solid #dcdcdc; box-shadow:0 -4px 14px rgba(0,0,0,.08); }
+:root[data-theme="light"] .bottomnav button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .bottomnav button{ color:#444444; }
+:root[data-theme="light"] .bottomnav button[aria-selected="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .bottomnav button[aria-selected="true"]{ color:#000000; background:#f2f2f2; }
+:root[data-theme="light"] footer, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer{ background:#ffffff; color:#000000; border-top:0; }
+:root[data-theme="light"] footer p, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer p{ color:#000000; }
+:root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer .ar{ color:#fbbf24; }
+:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .toast{ background:#ffffff; color:#000000; border-color:#1a1a1a; }
+:root[data-theme="light"] details.acc summary::after, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) details.acc summary::after{ color:#000000; }
+:root[data-theme="light"] .dayrow .away, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .dayrow .away{ color:#000000; }
+:root[data-theme="light"] .qurbani-body h4, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .qurbani-body h4{ color:#000000; }
+:root[data-theme="light"] body, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) body{ font-weight:500; }
+:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) h2.sec{ font-weight:800; }
+:root[data-theme="light"] input:focus-visible, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) input:focus-visible,
+:root[data-theme="light"] select:focus-visible, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) select:focus-visible,
+:root[data-theme="light"] button:focus-visible, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) button:focus-visible{ outline-color:#111111; }
 /* ================= v4.3 (Khalilur, 2026-12-04) =================
    Part A2 (ALL themes): চলমান card + waqt schedule rows even more
    compact than v4.2 Part A — less padding, flatter sun arc, tighter
@@ -290,34 +296,34 @@
    Ramadan countdown card becomes a white card with black text so
    nothing on the রমজান ও রোজা page is pale-on-white or green.
    Dark and blue themes are untouched. */
-:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="purple"]) h2.sec{ color:#000000; }
-:root[data-theme="light"] h2.sec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]) h2.sec::before{ background:#111111; border-color:#111111; }
-:root[data-theme="light"] h2.sec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]) h2.sec::after{ background:linear-gradient(90deg, #111111, transparent); }
-:root[data-theme="light"] .hsec, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hsec{ color:#000000; }
-:root[data-theme="light"] .hsec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hsec::before{ background:#111111; border-color:#111111; }
-:root[data-theme="light"] .hsec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hsec::after{ background:linear-gradient(90deg, #111111, transparent); }
-:root[data-theme="light"] .ramcd, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ramcd{ background:#ffffff; color:#000000; border:1px solid #1a1a1a; box-shadow:0 3px 10px rgba(0,0,0,.07); }
-:root[data-theme="light"] .ramcd .ramcd-lbl, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ramcd .ramcd-lbl{ color:#000000; }
-:root[data-theme="light"] .ramcd .ramcd-big, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ramcd .ramcd-big{ color:#000000; }
-:root[data-theme="light"] .ramcd .ramcd-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ramcd .ramcd-sub{ color:#000000; }
-:root[data-theme="light"] #view-ramadan #ramadanCd, :root:not([data-theme="dark"]):not([data-theme="purple"]) #view-ramadan #ramadanCd{ color:#000000 !important; }
-:root[data-theme="light"] #view-ramadan .iftarbox, :root:not([data-theme="dark"]):not([data-theme="purple"]) #view-ramadan .iftarbox{ border-color:#1a1a1a !important; }
-:root[data-theme="light"] #view-ramadan .ramtable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]) #view-ramadan .ramtable thead th{ background:#1a1a1a; color:#ffffff; }
-:root[data-theme="light"] #view-ramadan .rtog.on, :root:not([data-theme="dark"]):not([data-theme="purple"]) #view-ramadan .rtog.on{ background:#111111; border-color:#111111; color:#ffffff; }
-:root[data-theme="light"] #view-ramadan #ramadanTable th, :root:not([data-theme="dark"]):not([data-theme="purple"]) #view-ramadan #ramadanTable th{ border-bottom:2px solid #1a1a1a !important; }
+:root[data-theme="light"] h2.sec, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) h2.sec{ color:#000000; }
+:root[data-theme="light"] h2.sec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) h2.sec::before{ background:#111111; border-color:#111111; }
+:root[data-theme="light"] h2.sec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) h2.sec::after{ background:linear-gradient(90deg, #111111, transparent); }
+:root[data-theme="light"] .hsec, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hsec{ color:#000000; }
+:root[data-theme="light"] .hsec::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hsec::before{ background:#111111; border-color:#111111; }
+:root[data-theme="light"] .hsec::after, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hsec::after{ background:linear-gradient(90deg, #111111, transparent); }
+:root[data-theme="light"] .ramcd, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ramcd{ background:#ffffff; color:#000000; border:1px solid #1a1a1a; box-shadow:0 3px 10px rgba(0,0,0,.07); }
+:root[data-theme="light"] .ramcd .ramcd-lbl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ramcd .ramcd-lbl{ color:#000000; }
+:root[data-theme="light"] .ramcd .ramcd-big, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ramcd .ramcd-big{ color:#000000; }
+:root[data-theme="light"] .ramcd .ramcd-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ramcd .ramcd-sub{ color:#000000; }
+:root[data-theme="light"] #view-ramadan #ramadanCd, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #view-ramadan #ramadanCd{ color:#000000 !important; }
+:root[data-theme="light"] #view-ramadan .iftarbox, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #view-ramadan .iftarbox{ border-color:#1a1a1a !important; }
+:root[data-theme="light"] #view-ramadan .ramtable thead th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #view-ramadan .ramtable thead th{ background:#1a1a1a; color:#ffffff; }
+:root[data-theme="light"] #view-ramadan .rtog.on, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #view-ramadan .rtog.on{ background:#111111; border-color:#111111; color:#ffffff; }
+:root[data-theme="light"] #view-ramadan #ramadanTable th, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) #view-ramadan #ramadanTable th{ border-bottom:2px solid #1a1a1a !important; }
 
 /* ==== v4.3: LIGHT theme — full monochrome consolidation (his order: no green in the white theme) ==== */
-:root[data-theme="light"] .hero, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hero{ background:#ffffff; color:#000000; border-bottom:2px solid #1a1a1a; }
-:root[data-theme="light"] .hb-main, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hb-main{ color:#000000; text-shadow:none; }
-:root[data-theme="light"] .hb-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hb-sub{ color:#000000; text-shadow:none; }
-:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .date-chip, :root[data-theme="light"] .dates span, :root:not([data-theme="dark"]):not([data-theme="purple"]) .dates span, :root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .profile-chip{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
-:root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]) .loc-pill{ background:#ffffff; color:#000000; border:1px solid #000000; }
-:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]) .loc-pill select{ color:#000000; }
-:root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]) .theme-mini{ background:#ffffff; color:#000000; border:1px solid #000000; }
-:root[data-theme="light"] .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-live{ border:1px solid #1a1a1a; }
-:root[data-theme="light"] .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]) .wq-live .dot{ background:#000000; }
-:root[data-theme="light"] .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]) .ptable .badge{ border:1px solid #1a1a1a; }
-:root[data-theme="light"] .hchip, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hchip{ background:#ffffff; color:#000000; border:1px solid #1a1a1a; }
+:root[data-theme="light"] .hero, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero{ background:#ffffff; color:#000000; border-bottom:2px solid #1a1a1a; }
+:root[data-theme="light"] .hb-main, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hb-main{ color:#000000; text-shadow:none; }
+:root[data-theme="light"] .hb-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hb-sub{ color:#000000; text-shadow:none; }
+:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .date-chip, :root[data-theme="light"] .dates span, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .dates span, :root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .profile-chip{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .loc-pill{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .loc-pill select{ color:#000000; }
+:root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .theme-mini{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-live{ border:1px solid #1a1a1a; }
+:root[data-theme="light"] .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .wq-live .dot{ background:#000000; }
+:root[data-theme="light"] .ptable .badge, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .ptable .badge{ border:1px solid #1a1a1a; }
+:root[data-theme="light"] .hchip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hchip{ background:#ffffff; color:#000000; border:1px solid #1a1a1a; }
   /* ==== v4.4: চলমান card + prayer schedules made smaller (his repeat order, borders included) ==== */
   .waqt-card{ padding:2px 6px 3px; border-radius:13px; margin-top:6px; }
   .wq-live{ font-size:11.5px; padding:2px 10px; gap:5px; }
@@ -393,10 +399,10 @@
      white theme (a v4.3 rule had turned it gold #fbbf24); dark/green
      themes keep their gold. (b) The tagline sits on ONE centred line;
      the bold app name is white on dark/green, black on white. */
-  :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer .ar{ color:#000000; }
+  :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer .ar{ color:#000000; }
   footer p.ftag{ white-space:nowrap; font-size:11px; letter-spacing:-.2px; }
   footer p.ftag b{ color:#ffffff; }
-  :root[data-theme="light"] footer p.ftag b, :root:not([data-theme="dark"]):not([data-theme="purple"]) footer p.ftag b{ color:#000000; }
+  :root[data-theme="light"] footer p.ftag b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) footer p.ftag b{ color:#000000; }
   /* v4.4 FIX 3 PRO (Khalilur: "আরেকটু প্রফেশনাল"): degree ring with
      ticks every 15° (long at cardinals) + degree numbers, a needle
      with a counterweight tail gliding on cumulative rotation, the
@@ -445,13 +451,13 @@
      each already has an explicit light-theme override; the theme
      picker's pressed button did NOT, so it is fixed here too.) ==== */
   .hj-today{ background:#c9a24b; color:#231a04; font-weight:700; }
-  :root[data-theme="light"] .hj-today, :root:not([data-theme="dark"]):not([data-theme="purple"]) .hj-today{ background:#ffe9a8; color:#000000; }
+  :root[data-theme="light"] .hj-today, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hj-today{ background:#ffe9a8; color:#000000; }
   /* Ramadan calendar's today row was rgba(255,255,255,.14) — invisible
      on white; same light gold tint in the light theme. (The permanent
      calendar's tr.today is rgba(201,162,75,.22) — already a visible
      gold tint on white with dark text; verified, left unchanged.) */
-  :root[data-theme="light"] tr.ramtoday td, :root:not([data-theme="dark"]):not([data-theme="purple"]) tr.ramtoday td{ background:#ffe9a8; }
-  :root[data-theme="light"] .themepick button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]) .themepick button[aria-pressed="true"]{ background:linear-gradient(180deg, #fbbf24, #f59e0b); border-color:#f59e0b; color:#3a2503; }
+  :root[data-theme="light"] tr.ramtoday td, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) tr.ramtoday td{ background:#ffe9a8; }
+  :root[data-theme="light"] .themepick button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .themepick button[aria-pressed="true"]{ background:linear-gradient(180deg, #fbbf24, #f59e0b); border-color:#f59e0b; color:#3a2503; }
   /* ==== v4.5 FIX 4 (Khalilur): HOME চলমান card — the TEXTS get a
      clear step bigger while the card keeps its v4.4 compact
      footprint (padding grows only slightly). The .waqt-card lives
@@ -526,162 +532,81 @@
      themes keep the violet chip. ==== */
   :root[data-theme="purple"] .ramcd{ background:linear-gradient(135deg, #6a35ad, #421a75 45%, #220A42); }
   :root[data-theme="purple"] .htile .hic.c8{ background:linear-gradient(180deg, #e3c878, #c9a24b); }
-</style>
-</head>
-<body>
+  /* ============================================================
+     v4.9 PROFESSIONAL POLISH — one presentation pass over every
+     section: consistent headers, card geometry, typography rhythm,
+     buttons, lists and tables. Presentation only — no content or
+     feature changes; colours come from the theme variables so all
+     four themes inherit it. (Original design, in this app's own
+     style — not copied from any other app.)
+     ============================================================ */
+  h2.sec{ font-size:21px; font-weight:800; letter-spacing:.2px; margin:6px 2px 8px; line-height:1.45; }
+  .sub{ font-size:13.5px; line-height:1.75; }
+  .view p{ line-height:1.8; }
+  .view li{ line-height:1.8; margin-bottom:5px; }
+  .card, .sub-card, .more-card, .section-card, .kitab-card{ border-radius:18px; }
+  .card h3, .sub-card h3, .section-card h3{ font-size:16.5px; font-weight:800; line-height:1.5; margin:0 0 8px; }
+  .btn{ border-radius:999px; font-weight:700; letter-spacing:.2px; padding:10px 18px; }
+  .chip{ border-radius:999px; }
+  .seg{ border-radius:14px; }
+  .seg button{ border-radius:10px; font-weight:700; }
+  input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], select, textarea{ border-radius:12px; padding:10px 12px; }
+  .ptable th, .ptable td{ padding:9px 10px; }
+  details{ border-radius:14px; }
+  details summary{ font-weight:700; line-height:1.6; padding:4px 0; cursor:pointer; }
+  .view > .card, .view > .sub-card, .view > .section-card{ margin-bottom:12px; }
+  .katha{ border-radius:16px; line-height:1.85; }
 
-<header class="hero">
-  <div class="hero-in">
-    <div class="topbar">
-      <span class="date-chip" id="topDateChip">…</span>
-      <span class="top-right">
-        <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / বেগুনি"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
-        <span class="loc-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
-          <select id="homeCitySel" aria-label="লোকেশন বেছে নিন — জায়গা বদলালে সময়সূচি বদলে যাবে"></select>
-        </span>
-      </span>
-    </div>
-    <div class="hijri-banner">
-      <div class="hb-main" id="hijriBig">…</div>
-      <div class="hb-sub" id="hijriSub">…</div>
-      
-    </div>
-    <div class="waqt-card">
-      <div class="wq-top">
-        <span class="wq-live"><span class="dot"></span>চলমান</span>
-        <span class="wq-clock" id="clock">--:--:--</span>
-      </div>
-      <div class="arcwrap" aria-hidden="true">
-        <svg viewBox="0 0 300 132">
-          <path d="M25 122 A 125 125 0 0 1 275 122" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
-          <line x1="8" y1="122" x2="292" y2="122" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/>
-          <g id="arcSun">
-            <circle id="arcSunC" cx="45" cy="122" r="13" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
-            <g id="arcSunRays" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
-              <line x1="45" y1="100" x2="45" y2="93"/><line x1="45" y1="151" x2="45" y2="144" transform="rotate(180 45 122)"/>
-            </g>
-          </g>
-          <g id="arcMoon" style="display:none">
-            <path id="arcMoonP" d="M52 108 a15 15 0 1 0 10 22 a11.5 11.5 0 1 1 -10 -22z" fill="#ffffff" stroke="#ffffff" stroke-width="1.6"/>
-          </g>
-        </svg>
-      </div>
-      <div class="wq-ends"><span>সূর্যোদয় <b id="arcSunrise">—</b></span><span>সূর্যাস্ত <b id="arcSunset">—</b></span></div>
-      <div class="wq-name" id="wqName">—</div>
-      <div class="wq-end" id="wqEnd"></div>
-      <div class="wq-bar"><i id="wqProg"></i></div>
-      <div class="wq-next" id="wqNext"></div>
-      <div class="wq-nafl" id="wqNafl"></div>
-      <div class="wq-cd" id="wqCd">--:--:--</div>
-      <span id="nextPrayerName" hidden></span><span id="nextPrayerCd" hidden></span>
-    </div>
-    <div class="hero-prayer">
-      <button class="refresh-btn" id="refreshBtn" aria-label="সময় ও তারিখ রিফ্রেশ করুন" title="রিফ্রেশ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
-      <div class="hp-head" style="padding-right:44px">
-        <span class="hp-city" id="homePrayerCity"></span>
-      </div>
-      <div id="homePrayerList"></div>
-      <div class="hp-loc">
-        <button type="button" id="homeGpsBtn">GPS দিয়ে আমার লোকেশন নিন</button>
-        <button type="button" id="homeSearchBtn">অন্য জায়গা খুঁজুন</button>
-      </div>
-      <p class="hp-foot"><button data-goto="prayer">তারিখ অনুযায়ী পূর্ণ সময়সূচি →</button></p>
-    </div>
-  </div>
-</header>
+  /* ================= v4.9 — NEW HOME UI + FOUR THEMES =================
+     Approved samples: sample-home-v3 (design), sample-home-v3-white-navy
+     (white theme hero), sample-home-v3-black (dark = TRUE neutral
+     black), sample-home-v3-dark (purple), sample-home-v3-theme4
+     (রাজকীয় মেরুন — Royal Maroon & Gold). The waqt card becomes the
+     hero: next waqt in large type + gold countdown ring; the home
+     prayer list becomes the 7-cell strip (ফজর, সূর্যোদয়, যোহর, আসর,
+     সূর্যাস্ত, মাগরিব, এশা) overlapping the hero; the daily ayat card
+     takes the gold card; home tiles take the v3 gradient chips. */
 
+  /* ---- dark = true neutral black (app-wide variables) ---- */
+  :root[data-theme="dark"]{
+    --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
+    --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
+    --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
+    --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme]){
+      --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
+      --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
+      --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
+      --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
+    }
+  }
 
+  /* ---- রাজকীয় মেরুন (Royal Maroon & Gold) variables ---- */
+  :root[data-theme="maroon"]{
+    color-scheme:light;
+    --bg:#F6EDDA; --surface:#FFFDF6; --surface-2:#FAF1DC;
+    --ink:#401019; --ink-2:#8A6A52; --line:#EDDCB8; --linkc:#7A1E2B;
+    --gold:#8C6D1F; --gold-2:#57182A; --gold-soft:#F6DC96;
+    --green-950:#2A040B; --green-900:#38060F; --green-800:#4A0A18;
+    --green-700:#5E1220; --green-600:#7A1E2B; --green-500:#8C2434;
+    --card-shadow:0 2px 8px rgba(87,24,42,.08), 0 10px 26px rgba(87,24,42,.08);
+    --danger:#b3372f; --ok:#14663c;
+  }
+  :root[data-theme="maroon"] .hb-main{ color:#57182A; text-shadow:none; }
+  :root[data-theme="maroon"] .hb-sub{ color:#8A6A52; text-shadow:none; }
+  :root[data-theme="maroon"] .hijri-banner{ border-color:#C9A24B; }
 
-<main class="wrap">
-
-  <!-- ================= HOME ================= -->
-  <section class="view on" id="view-home">
-    <div class="card" style="padding:14px 16px; margin-bottom:14px">
-      <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
-      <div id="globalResults"></div>
-    </div>
-    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">৮টি</span></h2>
-    <div class="hgrid" id="featureGridIlm"></div>
-    <h2 class="hsec hsec-seba">সেবা <span class="hchip">৮টি</span></h2>
-    <div class="hgrid" id="featureGridSeba"></div>
-    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১২টি</span></h2>
-    <div class="hgrid" id="featureGridBibidh"></div>
-
-    <div class="daily">
-      <div class="card">
-        <h3>আজকের আয়াত</h3>
-        <p class="ar" id="dailyAyahAr">…</p>
-        <p id="dailyAyahBn"></p>
-        <p class="src" id="dailyAyahSrc"></p>
-      </div>
-      <div class="card">
-        <h3>আজকের হাদিস</h3>
-        <p class="ar" id="dailyHadithAr">…</p>
-        <p id="dailyHadithBn"></p>
-        <p class="src" id="dailyHadithSrc"></p>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ================= PRAYER ================= -->
-  <section class="view" id="view-prayer">
-    <h2 class="sec">নামাজের সময়সূচি</h2>
-    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সাহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
-    <div class="controls">
-      <label>জেলা / শহর
-        <select id="citySel"></select>
-      </label>
-      <label>তারিখ
-        <input type="date" id="prayerDate" />
-      </label>
-      <button class="btn" id="todayBtn">আজকের তারিখ</button>
-      <button class="btn gold" id="gpsBtn" type="button">আমার লোকেশন (GPS)</button>
-      <span id="locStatus" style="font-weight:600; align-self:center"></span>
-    </div>
-    <div class="controls" style="margin-top:2px">
-      <label style="flex:1 1 240px">যেকোনো জায়গা খুঁজুন — শুধু নাম লিখলেই ওই জায়গার সময়
-        <input type="text" id="placeSearch" placeholder="যেমন: ভাঙা, নগরকান্দা, কুমিল্লা, Makkah, Dubai…" aria-label="যেকোনো জায়গার নাম লিখে খুঁজুন" />
-      </label>
-      <button class="btn gold" id="placeSearchBtn" type="button">এই জায়গার সময় দেখুন</button>
-      <span id="placeStatus" style="font-weight:600; align-self:center"></span>
-    </div>
-    <details style="margin:0 0 14px">
-      <summary style="font-weight:600; cursor:pointer">জায়গা খুঁজে না পেলে — অক্ষাংশ / দ্রাঘিমাংশ দিয়ে সেট করুন</summary>
-      <div class="controls" style="margin-top:10px">
-        <label>জায়গার নাম
-          <input type="text" id="customName" placeholder="যেমন: আমার গ্রাম" />
-        </label>
-        <label>অক্ষাংশ (Latitude)
-          <input type="number" step="any" id="customLat" placeholder="যেমন: 23.3736" />
-        </label>
-        <label>দ্রাঘিমাংশ (Longitude)
-          <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
-        </label>
-        <button class="btn" id="customApply" type="button">এই লোকেশন ব্যবহার করুন</button>
-      </div>
-      <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
-    </details>
-    <div class="card" style="padding:6px 0; overflow:hidden">
-      <table class="ptable sched">
-        <thead><tr><th>নামাজ</th><th>শুরু</th><th>শেষ</th></tr></thead>
-        <tbody id="prayerBody"></tbody>
-      </table>
-    </div>
-    <div class="card" style="padding:12px 14px; margin-top:14px; text-align:center">
-      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজ ও সাহরি-ইফতারের সময়সূচি</button>
-      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময়, সঙ্গে সাহরি ও ইফতার — বেছে নেওয়া জেলা অনুযায়ী।</p>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:14px">
-      <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
-      <table class="ptable"><tbody id="nafalBody"></tbody></table>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:12px; border-color:var(--danger)">
-      <h3 style="margin:0 0 6px; color:var(--danger)">⚠ নামাজের নিষিদ্ধ সময়</h3>
-      <p class="sub" style="margin:0 0 8px">এই সময়গুলোতে নামাজ পড়া নিষিদ্ধ/মাকরুহে তাহরিমি — সূর্যোদয়ের সময়, সূর্য ঠিক মাথার ওপরে থাকার সময় (জাওয়াল) এবং সূর্যাস্তের সময়। (সহিহ মুসলিম: ৮৩১)</p>
-      <table class="ptable"><tbody id="forbidBody"></tbody></table>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
-      <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
-      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সাহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম এখন অ্যাপ বন্ধ থাকলেও ঠিক ওয়াক্তের সময় বাজবে — ফোন ঘুমন্ত থাকলেও আজান শোনা যাবে। আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললে
+  /* ---- hero (waqt card) ---- */
+  .waqt-card{
+    position:relative; overflow:hidden; text-align:left;
+    margin:10px auto 0; padding:18px 18px 44px; border:0; border-radius:28px;
+    background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%);
+    box-shadow:0 14px 30px rgba(8,26,62,.35);
+    backdrop-filter:none;
+  }
+  :root[data-theme="light"] .waqt-card{ background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%); }
+  :root[data-theme="dark"] .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); } }
+  :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box

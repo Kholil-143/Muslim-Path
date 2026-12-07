@@ -1,274 +1,732 @@
- prayerTimes(now, curLoc().lat, curLoc().lng, curLoc().tz);
-  var srEl = $('arcSunrise'), ssEl = $('arcSunset');
-  if (srEl) srEl.textContent = fmtTime(tt.sunrise);
-  if (ssEl) ssEl.textContent = fmtTime(tt.sunset);
-  var dS = timeToDate(now, tt.sunrise), dD = timeToDate(now, tt.dhuhr), dM = timeToDate(now, tt.maghrib), dI = timeToDate(now, tt.isha);
-  var ishS = new Date(dS.getTime() + 20 * 60000), ishE = new Date(dS.getTime() + 45 * 60000);
-  var chaS = new Date(dS.getTime() + 60 * 60000), chaE = new Date(dD.getTime() - 10 * 60000);
-  var nfWin = null;
-  if (now >= ishS && now < ishE) nfWin = { name: 'ইশরাক', start: ishS, end: ishE };
-  else if (now >= chaS && now < chaE) nfWin = { name: 'চাশত (দুহা)', start: chaS, end: chaE };
-  var total = seg.end - seg.start, done = now - seg.start;
-  var frac = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
-  nameEl.textContent = seg.name;
-  $('wqEnd').textContent = 'শেষ সময়: ' + fmtClockOf(seg.end);
-  $('wqNext').innerHTML = 'পরের ওয়াক্ত: <b>' + seg.nextName + '</b> — ' + fmtClockOf(seg.end);
-  var rem = Math.max(0, Math.floor((seg.end - now) / 1000));
-  var rh = Math.floor(rem / 3600), rm = Math.floor((rem % 3600) / 60), rs = rem % 60;
-  $('wqCd').textContent = bn(rh) + ' ঘণ্টা ' + bn(rm) + ' মিনিট ' + bn(rs) + ' সেকেন্ড বাকি';
-  $('wqProg').style.width = (frac * 100).toFixed(1) + '%';
-  var arcFrac;
-  if (seg.isDay){ arcFrac = (now - dS) / (timeToDate(now, tt.sunset) - dS); }
-  else if (now >= dM){ var tomD = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1); arcFrac = (now - dM) / (timeToDate(tomD, prayerTimes(tomD, curLoc().lat, curLoc().lng, curLoc().tz).fajr) - dM); }
-  else { var yesD = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); var mgY = timeToDate(yesD, prayerTimes(yesD, curLoc().lat, curLoc().lng, curLoc().tz).maghrib); arcFrac = (now - mgY) / (timeToDate(now, tt.fajr) - mgY); }
-  arcFrac = Math.max(0, Math.min(1, arcFrac || 0));
-  var ang = Math.PI * (1 - arcFrac);
-  var x = 150 + 125 * Math.cos(ang), y = 122 - 125 * Math.sin(ang);
-  var sun = $('arcSun'), moon = $('arcMoon');
-  if (sun && moon){
-    if (seg.isDay){
-      sun.style.display = ''; moon.style.display = 'none';
-      var sc = $('arcSunC'); sc.setAttribute('cx', x.toFixed(1)); sc.setAttribute('cy', y.toFixed(1));
-      var rays = $('arcSunRays');
-      rays.innerHTML =
-        '<line x1="' + x.toFixed(1) + '" y1="' + (y - 22).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 17).toFixed(1) + '"/>' +
-        '<line x1="' + (x - 22).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x - 17).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' +
-        '<line x1="' + (x + 17).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + 22).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' +
-        '<line x1="' + (x - 15).toFixed(1) + '" y1="' + (y - 15).toFixed(1) + '" x2="' + (x - 11.5).toFixed(1) + '" y2="' + (y - 11.5).toFixed(1) + '"/>' +
-        '<line x1="' + (x + 11.5).toFixed(1) + '" y1="' + (y - 11.5).toFixed(1) + '" x2="' + (x + 15).toFixed(1) + '" y2="' + (y - 15).toFixed(1) + '"/>';
-    } else {
-      sun.style.display = 'none'; moon.style.display = '';
-      var mp = $('arcMoonP');
-      mp.setAttribute('transform', 'translate(' + (x - 47).toFixed(1) + ' ' + (y - 115).toFixed(1) + ')');
+ে, তাকে একটি কুরবানির উপযুক্ত পশুর মূল্য সদকা করে দিতে হবে এবং তওবা করতে হবে। (বাহারে শরিয়ত, ফতোয়ায়ে আলমগিরি)</p>
+<p>প্রশ্ন: পরিবারের পক্ষ থেকে একটি ছাগল কুরবানি করলেই কি সবার হয়ে যাবে?</p>
+<p>উত্তর: একটি ছাগল বা ভেড়া কেবল একজনের পক্ষ থেকেই কুরবানি হয়। পরিবারের কর্তা নিজের পক্ষ থেকে করলে শুধু তার নিজের ওয়াজিব আদায় হবে; পরিবারের অন্য কোনো প্রাপ্তবয়স্ক সদস্য (যেমন স্ত্রী বা উপার্জনক্ষম সন্তান) নিজে নিসাবের মালিক হলে তার ওপর আলাদা কুরবানি ওয়াজিব হবে। তবে পরিবারের সবাইকে সওয়াবের নিয়তে শরিক করা যায়, যা নফল সওয়াব হিসেবে গণ্য হবে। (ফতোয়ায়ে আলমগিরি)</p>
+<p>প্রশ্ন: কুরবানির গোশত অমুসলিম আত্মীয় বা প্রতিবেশীকে দেওয়া যাবে কি?</p>
+<p>উত্তর: হ্যাঁ, যাবে। কুরবানির গোশত অমুসলিম আত্মীয়, প্রতিবেশী বা পরিচিতজনকে হাদিয়া হিসেবে দেওয়া জায়েজ আছে; এতে সম্পর্ক ভালো হয় ও ইসলামের সৌন্দর্য প্রকাশ পায়। তবে যাকাত বা ওয়াজিব সদকার টাকা দেওয়ার বিধান আলাদা, তা শুধু মুসলিম অভাবীদেরই দেওয়া যায়। (বাহারে শরিয়ত)</p>
+<p>প্রশ্ন: পশু কেনার পর বড় কোনো ত্রুটি দেখা দিলে কী করণীয়?</p>
+<p>উত্তর: কেনার সময় পশু সুস্থ ছিল, পরে ক্রেতার কোনো দোষ ছাড়াই বড় ত্রুটি (যেমন খোঁড়া হয়ে যাওয়া বা চোখ নষ্ট হওয়া) দেখা দিলে — যার ওপর কুরবানি ওয়াজিব, তাকে সেই পশু বদলে আরেকটি সুস্থ পশু কিনতে হবে। আর যিনি নফল কুরবানি করছেন (ওয়াজিব নয়), তিনি ওই পশু দিয়েই কুরবানি করতে পারবেন। আর কেনার সময়ই ত্রুটি বিদ্যমান থাকলে বিক্রেতার কাছ থেকে পশু ফেরত বা বদলি নেওয়ার অধিকার থাকে। (বাহারে শরিয়ত, ফতোয়ায়ে আলমগিরি)</p>
+<p>প্রশ্ন: কুরবানির জন্য কেনা পশু জবাইয়ের আগে বাচ্চা দিলে কী করতে হবে?</p>
+<p>উত্তর: কেনার পর পশু বাচ্চা প্রসব করলে সেই বাচ্চাটিও মায়ের সঙ্গে কুরবানি করে দেওয়া উত্তম; কেউ চাইলে জীবিত অবস্থায় সদকাও করে দিতে পারে, তবে নিজে পালন বা বিক্রি করা যাবে না। আর কুরবানির পশুর দুধ নিজে পান করা মাকরূহ; দুধ দোহন করলে তা গরিবদের সদকা করে দিতে হবে। (ফতোয়ায়ে আলমগিরি)</p>
+<p>প্রশ্ন: মহিলা কি নিজে পশু জবাই করতে পারবেন?</p>
+<p>উত্তর: হ্যাঁ, পারবেন। প্রাপ্তবয়স্ক মুসলিম নারী সঠিক নিয়মে বিসমিল্লাহ বলে জবাই করলে সেই পশুর গোশত সম্পূর্ণ হালাল। হজরত কাব ইবনে মালিক রাদিয়াল্লাহু আনহুর এক দাসী পাথর দিয়ে ছাগল জবাই করেছিলেন, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তা খেতে অনুমতি দিয়েছিলেন। (সহিহ বুখারি: ৫৫০৫) তবে কষ্টসাধ্য মনে হলে অন্য কাউকে দিয়ে জবাই করানোই স্বাভাবিক পদ্ধতি।</p>
+<p>প্রশ্ন: ঈদুল আজহার দিন কুরবানির গোশত দিয়ে প্রথম খাবার খাওয়া কি সুন্নাত?</p>
+<p>উত্তর: হ্যাঁ, এটি একটি সুন্দর সুন্নাতি আমল। হজরত বুরাইদা রাদিয়াল্লাহু আনহু বর্ণনা করেন, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম ঈদুল ফিতরের দিন কিছু না খেয়ে (নামাজে) বের হতেন না, আর ঈদুল আজহার দিন কুরবানি না করা পর্যন্ত কিছু খেতেন না — অর্থাৎ নিজের কুরবানির গোশত দিয়েই প্রথম আহার করতেন। (সুনানে তিরমিজি: ৫৪২) তবে এটি ওয়াজিব নয়; কারো পক্ষে অপেক্ষা করা কষ্টকর হলে আগে খেয়ে নিলেও কোনো গুনাহ নেই।</p>
+<p>পরিশেষে, কুরবানির আসল উদ্দেশ্য গোশত খাওয়া নয়, বরং আল্লাহর হুকুমের সামনে নিজের ইচ্ছাকে বিসর্জন দেওয়া ও তাকওয়া অর্জন করা। আল্লাহ তাআলা আমাদের সবার কুরবানি কবুল করুন। আমিন।</p>
+    </div>
+  </section>
+
+  <!-- ================= NOBIDER JIBONI (v4.2 NEW) ================= -->
+  <section class="view" id="view-nobi">
+    <h2 class="sec">নবীদের জীবনী</h2>
+    <p class="sub" id="nobiIntro"></p>
+    <div id="nobiDetail"></div>
+    <div class="slist" id="nobiList"></div>
+  </section>
+</main>
+<nav class="bottomnav" aria-label="নিচের মেনু">
+  <button data-view="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>হোম</span></button>
+  <button data-view="prayer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>নামাযের সময়</span></button>
+  <button data-view="quran" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 7l.9 1.8 2 .3-1.45 1.4.35 2L12 11.6l-1.8.95.35-2L9.1 9.1l2-.3z" fill="currentColor" stroke="none"/></svg><span>কুরআন</span></button>
+  <button data-view="qibla" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.3 4.7-4.7 2.3 2.3-4.7z"/></svg><span>কিবলা</span></button>
+  <button data-view="profile" aria-selected="false" id="bnProfileBtn"><span class="bn-pic" id="bnProfilePic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span>প্রোফাইল</span></button>
+</nav>
+<div id="alarmBanner" class="hidden" role="alert" style="position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:999; width:min(94vw,480px); background:#171410; color:#fff; border:1.5px solid var(--gold); border-radius:16px; padding:16px 18px; box-shadow:0 14px 44px rgba(0,0,0,.45); text-align:center">
+  <div style="font-size:19px; font-weight:700" id="alarmBannerTxt"></div>
+  <p style="margin:12px 0 0"><button class="btn gold" id="alarmBannerStop">বন্ধ করুন</button></p>
+</div>
+<div id="cardModal" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.68); align-items:center; justify-content:center; padding:16px">
+  <div style="background:var(--card); border-radius:18px; padding:16px; max-width:430px; width:100%; text-align:center; max-height:92vh; overflow:auto">
+    <h3 style="margin:0 0 10px">ছবির কার্ড — শেয়ার করুন</h3>
+    <img id="cardImg" alt="আয়াত/হাদিসের ছবির কার্ড" style="width:100%; border-radius:12px; border:1px solid var(--line)" />
+    <p style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0 0">
+      <a class="btn gold" id="cardDownload" download="daily-islam-card.png" style="text-decoration:none">ডাউনলোড করুন</a>
+      <button class="btn" id="cardClose">বন্ধ করুন</button>
+    </p>
+    <p class="sub" style="margin:10px 0 0">ডাউনলোড করা ছবিটি Facebook, WhatsApp বা যেকোনো জায়গায় শেয়ার করতে পারবেন।</p>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <div class="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+    <p class="ftag"><b>Muslim Path</b> — কুরআন, হাদিস, দোয়া ও নামাজের সময়ের বিশ্বস্ত সঙ্গী।</p>
+    <p>কুরআনের বাংলা অনুবাদ: মুহিউদ্দীন খান • তিলাওয়াত: মিশারি রাশিদ আল-আফাসি • নামাজের সময়: আপনার বেছে নেওয়া লোকেশনের স্থানাঙ্ক অনুযায়ী জ্যোতির্বিজ্ঞানের হিসাব (ডিফল্ট: ভাঙা, ফরিদপুর; ইসলামিক ফাউন্ডেশন বাংলাদেশের সময়ের কাছাকাছি; স্থানীয় মসজিদের ঘোষণা অনুসরণ করুন)।</p>
+    <p>আল্লাহ আমাদের সবাইকে কুরআন-সুন্নাহ অনুযায়ী জীবন গড়ার তাওফিক দিন। আমিন।</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<audio id="player" preload="none"></audio>
+<script>
+/* ================= Helpers ================= */
+var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
+function $(id){ return document.getElementById(id); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function dhakaNow(){ return new Date(new Date().toLocaleString('en-US', { timeZone:'Asia/Dhaka' })); }
+
+/* ================= Bengali calendar (Bangladesh) ================= */
+var BN_MONTHS = ['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+function bengaliDate(d){
+  var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  var startYear = (m > 3 || (m === 3 && day >= 14)) ? y : y - 1;
+  var start = new Date(startYear, 3, 14);
+  var offset = Math.round((new Date(y, m, day) - start) / 86400000);
+  var febYear = startYear + 1;
+  var leap = (febYear % 4 === 0 && febYear % 100 !== 0) || febYear % 400 === 0;
+  var lens = [31,31,31,31,31,31,30,30,30,30, leap ? 30 : 29, 30];
+  var mi = 0; while (offset >= lens[mi]){ offset -= lens[mi]; mi++; }
+  return { day: offset + 1, month: BN_MONTHS[mi], year: startYear - 593 };
+}
+
+var EN_MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var HIJRI_MONTHS_BD = ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+/* Hijri date by Bangladesh local moon sighting: Umm al-Qura minus one day (same method as his blog) */
+function hijriBD(d){
+  try {
+    var prev = new Date(d.getTime() - 86400000);
+    var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' }).formatToParts(prev);
+    var o = {}; parts.forEach(function(p){ o[p.type] = +p.value; });
+    if (!o.month || o.month < 1 || o.month > 12) return null;
+    return { day: o.day, month: HIJRI_MONTHS_BD[o.month - 1], monthNum: o.month, year: o.year };
+  } catch(e){ return null; }
+}
+/* Maghrib-rule Hijri display (Khalilur's design): the Hijri day begins at
+   Maghrib. From Maghrib to midnight the OLD day number is shown struck
+   through in red with the NEW day number beside it, and the month/year are
+   the NEW date's; from midnight to the next Maghrib the date shows plain.
+   Maghrib comes from the same prayerTimes() used everywhere else. */
+var _hjEveCache = null;
+function hijriDateHTML(now){
+  var info = null;
+  try {
+    var c = curLoc();
+    var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate() + '|' + c.lat + '|' + c.lng + '|' + c.tz;
+    if (!_hjEveCache || _hjEveCache.key !== key){
+      var t = prayerTimes(now, c.lat, c.lng, c.tz);
+      var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      _hjEveCache = { key: key, magMs: timeToDate(now, t.maghrib).getTime(), oldH: hijriBD(now), newH: hijriBD(tom) };
+    }
+    info = _hjEveCache;
+  } catch(e){ info = null; }
+  var oldH = info ? info.oldH : hijriBD(now);
+  if (!oldH) return '';
+  if (info && info.newH && now.getTime() >= info.magMs){
+    return '<span style="color:#d32f2f;text-decoration:line-through;text-decoration-color:#d32f2f">' + bn(oldH.day) + '</span> ' + bn(info.newH.day) + ' ' + info.newH.month + ' ' + bn(info.newH.year) + ' হিজরি';
+  }
+  return bn(oldH.day) + ' ' + oldH.month + ' ' + bn(oldH.year) + ' হিজরি';
+}
+
+/* ================= Clock & dates ================= */
+function periodWord(h){
+  if (h < 4) return 'রাত';
+  if (h < 6) return 'ভোর';
+  if (h < 11) return 'সকাল';
+  if (h < 15) return 'দুপুর';
+  if (h < 17) return 'বিকেল';
+  if (h < 19) return 'সন্ধ্যা';
+  return 'রাত';
+}
+function fmtClock(d){
+  var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  /* v4.6 (Khalilur): seconds shown the SAME size as hours:minutes —
+     the .wq-sec span is sized 1em by the v4.6 clock CSS block. */
+  return bn(h12) + ':' + bn(pad2(m)) + '<small class="wq-sec">:' + bn(pad2(s)) + '</small> <small>' + periodWord(h) + '</small>';
+}
+function bnSeason(monthName){
+  var map = { 'বৈশাখ':'গ্রীষ্মকাল', 'জ্যৈষ্ঠ':'গ্রীষ্মকাল', 'আষাঢ়':'বর্ষাকাল', 'শ্রাবণ':'বর্ষাকাল', 'ভাদ্র':'শরৎকাল', 'আশ্বিন':'শরৎকাল', 'কার্তিক':'হেমন্তকাল', 'অগ্রহায়ণ':'হেমন্তকাল', 'পৌষ':'শীতকাল', 'মাঘ':'শীতকাল', 'ফাল্গুন':'বসন্তকাল', 'চৈত্র':'বসন্তকাল' };
+  return map[monthName] || '';
+}
+function updateClock(){
+  var now = dhakaNow();
+  var clockEl = $('clock'); if (clockEl) clockEl.innerHTML = fmtClock(now);
+  var bd = bengaliDate(now);
+  var wd = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][now.getDay()];
+  var chip = $('topDateChip');
+  if (chip) chip.textContent = EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getDate());
+  var hb = $('hijriBig'), hs = $('hijriSub');
+  if (hb) hb.innerHTML = hijriDateHTML(now);
+  if (hs) hs.textContent = 'বাংলা: ' + bn(bd.day) + ' ' + bd.month + ' ' + bn(bd.year) + ' • ' + wd + ' • ' + bnSeason(bd.month) + ' • ইংরেজি: ' + bn(now.getDate()) + ' ' + EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getFullYear());
+  updateCountdown(now);
+  if (typeof updateWaqtCard === 'function') updateWaqtCard();
+}
+
+/* ================= Navigation ================= */
+var currentView = 'home';
+/* v4 in-app back navigation: a view-history stack + history.pushState, so the
+   Android back button steps back one screen at a time (option -> previous
+   view -> home) and only leaves the app from Home. Capacitor's backButton
+   event is hooked too when the native bridge is present. */
+var navStack = ['home'];
+var navFromBack = false;
+function navPush(v){
+  if (navFromBack) return;
+  if (navStack[navStack.length - 1] !== v) navStack.push(v);
+  try { history.pushState({ diView: v }, ''); } catch (e) {}
+}
+/* v2.19: per-view scroll memory. Leaving a view saves its scroll position;
+   returning to it via Back restores that position (e.g. Home returns to the
+   spot where the user tapped a section) instead of jumping to the top. */
+var viewScrollPos = {};
+function applyView(v){
+  if (currentView !== v){
+    viewScrollPos[currentView] = window.scrollY || (document.documentElement ? document.documentElement.scrollTop : 0) || 0;
+  }
+  currentView = v;
+  var secs = document.querySelectorAll('main section.view');
+  for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].id === 'view-' + v);
+  /* v2.8: the eleven feature blocks (sub-*) are top-level blocks now, no
+     longer nested inside #view-more. A subview is visible only while it
+     IS the current view (openSub passes v = its own 'sub-<name>' id);
+     every other view change hides them all, so a feature can never
+     linger above or below a section view. */
+  var subBlocks = document.querySelectorAll('.subview');
+  for (var k = 0; k < subBlocks.length; k++) subBlocks[k].classList.toggle('hidden', subBlocks[k].id !== v);
+  var tabs = document.querySelectorAll('.bottomnav button');
+  for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-view') === v ? 'true' : 'false');
+  if (v !== 'quran'){ stopAudio(); $('readerWrap').classList.add('hidden'); $('quranListWrap').classList.remove('hidden'); }
+  /* v4: waqt / prayer-time hero interface is Home-only */
+  if (document.body) document.body.classList.toggle('not-home', v !== 'home');
+  /* v2.16: every section opens like its own page — the home header stack
+     (hero) is shown ONLY on Home. */
+  var heroEl = document.querySelector('header.hero');
+  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
+  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
+  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
+  /* v4.4: the Qibla compass starts listening when its page opens and
+     stops when the user leaves it (functions live in the Qibla block). */
+  if (v === 'qibla' && typeof compassAutoStart === 'function') compassAutoStart();
+  if (v !== 'qibla' && typeof stopCompass === 'function') stopCompass();
+  /* v4.4 FIX 10 (Khalilur): নবীদের জীবনী always opens at the prophets
+     LIST — a previously opened bio detail must not linger when the
+     section is re-entered via the bottom nav / back. Same pattern in
+     Kitab: an open reader is closed back to the book list on entry
+     (the Quran reader already self-resets above). */
+  if (v === 'nobi'){
+    var ndx = $('nobiDetail'), nlx = $('nobiList');
+    if (ndx) ndx.innerHTML = '';
+    if (nlx) nlx.classList.remove('hidden');
+  }
+  if (v === 'kitab' && window.kitabReaderOpen && typeof closeKitabReader === 'function') closeKitabReader();
+  /* v3.5: arriving Home re-renders the daily ayah when the Quran
+     data is loaded, and retries the load when it never arrived —
+     the আজকের আয়াত card must not stay blank. */
+  if (v === 'home' && typeof renderDailyAyah === 'function'){ if (QURAN) renderDailyAyah(); else loadQuran(); }
+  /* v2.19: arriving via Back restores the view's saved scroll position;
+     forward navigation still opens the view at the top. The restore is
+     repeated after layout settles so late-rendered content cannot push
+     the restored position away. */
+  var restoreY = (navFromBack && viewScrollPos[v]) ? viewScrollPos[v] : 0;
+  window.scrollTo({ top: restoreY });
+  if (restoreY > 0){
+    requestAnimationFrame(function(){ window.scrollTo({ top: restoreY }); });
+    setTimeout(function(){ window.scrollTo({ top: restoreY }); }, 60);
+  }
+}
+function showView(v){
+  applyView(v);
+  navPush(v);
+}
+function goBackOne(){
+  /* Kitab reader open? Back first returns to the book list. */
+  if (window.kitabReaderOpen){ window.closeKitabReader(); return true; }
+  /* v3.0: inside a Kitab class list? Back returns to the class list. */
+  if (window.kitabClassOpen && currentView === 'kitab' && typeof window.kitabCloseClass === 'function'){ window.kitabCloseClass(); return true; }
+  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
+     own (#view-settings) — Back from Settings returns DIRECTLY to
+     Home. The "আরও জানুন" (More) page never appears in the Settings
+     back path, no matter which screen Settings was opened from. */
+  if (currentView === 'settings'){
+    navStack = ['home'];
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    return true;
+  }
+  /* v2.8 (Khalilur, 2026-11-30): a feature block is open (currentView is
+     its 'sub-<name>' id — the blocks are top-level since v2.8). Back
+     returns DIRECTLY to Home, the same rule as Settings above: the
+     "আরও জানুন" (More) page never appears in a feature's back path, and
+     applyView('home') hides the block again and restores Home's saved
+     scroll position via navFromBack. */
+  if (currentView && currentView.indexOf('sub-') === 0){
+    navStack = ['home'];
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    return true;
+  }
+  /* v2.7 (Khalilur, 2026-11-30): a feature subview inside More open?
+     Back returns DIRECTLY to Home — the "আরও জানুন" (More) menu never
+     appears in the back path of ANY feature, the same rule as Settings
+     above. The subviews are hidden again and the More block restored,
+     so the More menu stays intact when the user opens it deliberately
+     from its own entry point. */
+  if (currentView === 'more'){
+    var subs = document.querySelectorAll('.subview');
+    var anyOpen = false;
+    for (var si = 0; si < subs.length; si++){
+      if (!subs[si].classList.contains('hidden')) anyOpen = true;
+    }
+    if (anyOpen){
+      for (var sj = 0; sj < subs.length; sj++) subs[sj].classList.add('hidden');
+      var mhB = $('moreHead'), mgB = $('moreGrid');
+      if (mhB) mhB.style.display = '';
+      if (mgB) mgB.style.display = '';
+      navStack = ['home'];
+      navFromBack = true;
+      applyView('home');
+      navFromBack = false;
+      return true;
     }
   }
-  var nfEl = $('wqNafl');
-  if (nfEl) nfEl.textContent = 'নফল: ইশরাক ' + fmtClockOf(ishS) + ' – ' + fmtClockOf(ishE) + ' • চাশত ' + fmtClockOf(chaS) + ' – ' + fmtClockOf(chaE) + ' • আওয়াবিন ' + fmtClockOf(dM) + ' – ' + fmtClockOf(dI);
-  if (nfWin){
-    nameEl.textContent = nfWin.name;
-    $('wqEnd').textContent = 'সময়: ' + fmtClockOf(nfWin.start) + ' – ' + fmtClockOf(nfWin.end);
-    var nrem = Math.max(0, Math.floor((nfWin.end - now) / 1000));
-    $('wqCd').textContent = bn(Math.floor(nrem / 3600)) + ' ঘণ্টা ' + bn(Math.floor((nrem % 3600) / 60)) + ' মিনিট ' + bn(nrem % 60) + ' সেকেন্ড বাকি';
-    $('wqProg').style.width = ((now - nfWin.start) / (nfWin.end - nfWin.start) * 100).toFixed(1) + '%';
+  /* Quran reader open? Back first returns to the surah/juz list. */
+  var rw = $('readerWrap');
+  if (currentView === 'quran' && rw && !rw.classList.contains('hidden')){
+    stopAudio(); rw.classList.add('hidden'); $('quranListWrap').classList.remove('hidden');
+    return true;
   }
+  if (navStack.length > 1){
+    navStack.pop();
+    /* v2.7: Back never lands on the More menu — skip past any 'more'
+       entry left in the stack (e.g. a top-level feature that was
+       opened from the More grid). */
+    while (navStack.length > 1 && (navStack[navStack.length - 1] === 'more' || navStack[navStack.length - 1].indexOf('sub-') === 0)) navStack.pop();
+    navFromBack = true;
+    applyView(navStack[navStack.length - 1]);
+    navFromBack = false;
+    return true;
+  }
+  if (currentView !== 'home'){
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    navStack = ['home'];
+    return true;
+  }
+  return false; /* already Home: let the system exit the app */
 }
-/* v4.5: the home-screen widgets keep their OWN location in native
-   prefs ("daily_islam_widget", set by the widget district picker) and
-   had no link to the app's location, so they kept showing the picker's
-   district even while the app ran on GPS. Push the CURRENT location —
-   exactly what curLoc() returns (GPS fix / searched place / saved
-   district) — to the DailyNotify plugin, which writes the widget
-   prefs and refreshes every widget. No-op on the website (no plugin). */
-function pushWidgetLocation(){
+window.addEventListener('popstate', function(){
+  if (goBackOne()){
+    /* re-arm one history entry so the next back press is also delivered here */
+    try { history.pushState({ diView: currentView }, ''); } catch (e) {}
+  }
+});
+try { history.replaceState({ diView: 'home' }, ''); history.pushState({ diView: 'home' }, ''); } catch (e) {}
+/* v2.1: real Android back handling via the Capacitor App plugin.
+   With a backButton listener registered, Android does NOT close the app;
+   goBackOne() decides each step, and the app exits only from Home. */
+/* v2.2: this app ships without a JS bundler, and the injected Capacitor
+   bridge here has NO registerPlugin / Capacitor.Plugins — plugin listeners
+   must be registered through nativeCallback, which is exactly what the
+   plugin JS itself does under the hood. */
+try {
+  if (window.Capacitor && Capacitor.nativeCallback){
+    Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, function(){
+      if (!goBackOne()){
+        try { Capacitor.nativePromise('App', 'exitApp', {}); } catch (e) {}
+      }
+    });
+  }
+} catch (e) {}
+function openSub(name){
+  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
+     own now (#view-settings, moved out of the More section) — it
+     never opens inside More, so the "আরও জানুন" heading/grid can
+     never render inside or above it, and its Back goes straight
+     Home (see goBackOne). The v2.4 display-hiding workaround that
+     used to live here is gone because the nesting that required it
+     is gone. */
+  if (name === 'settings'){ showView('settings'); window.scrollTo({ top: 0 }); return; }
+  /* v2.8 (Khalilur, 2026-11-30): the eleven feature blocks were moved
+     OUT of #view-more into top-level blocks of their own — inside More,
+     its "আরও জানুন" heading + feature grid rendered above the opened
+     feature. A feature now opens as its own view, exactly like Settings:
+     applyView switches every section off, unhides only this block (see
+     the v2.8 subview line in applyView) and hides the hero, so ONLY the
+     feature shows. Back returns DIRECTLY to Home (see goBackOne). */
+  showView('sub-' + name);
+  window.scrollTo({ top: 0 });
+}
+document.querySelector('.bottomnav').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-view]'); if (!b) return;
+  var v = b.getAttribute('data-view');
+  showView(v);
+  if (v === 'profile' && typeof renderProfile === 'function') renderProfile();
+});
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-goto]'); if (g){ showView(g.getAttribute('data-goto')); return; }
+  var s = e.target.closest('[data-sub]'); if (s){ openSub(s.getAttribute('data-sub')); }
+});
+
+/* ================= Icons & feature grid ================= */
+function svgIcon(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
+var ICONS = {
+  clock: svgIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  quran: svgIcon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/><path d="M12 6.4l.85 1.75 1.95.3-1.4 1.4.35 1.95L12 10.85l-1.75.95.35-1.95-1.4-1.4 1.95-.3z"/>'),
+  hadith: svgIcon('<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+  dua: svgIcon('<path d="M12 20.5c-4.5-1.2-7.5-4-7.5-8.2 0-1 .8-1.6 1.6-1.3 1.5.6 2.4 2 2.9 3.5V6.8c0-1 .7-1.8 1.5-1.8.4 0 .8.2 1 .5.2-.3.6-.5 1-.5.8 0 1.5.8 1.5 1.8v7.7c.5-1.5 1.4-2.9 2.9-3.5.8-.3 1.6.3 1.6 1.3 0 4.2-3 7-7.5 8.2z"/>'),
+  qibla: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9z"/><circle cx="12" cy="12" r=".6"/>'),
+  tasbih: svgIcon('<circle cx="12" cy="10" r="6.5" stroke-dasharray="0.1 3.05"/><path d="M12 16.5v1.8"/><path d="M10.9 21.2l1.1-2.6 1.1 2.6"/>'),
+  quiz: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3A2.7 2.7 0 1 1 12 12.2v.9"/><path d="M12 16.8h.01"/>'),
+  names: svgIcon('<path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/>'),
+  settings: svgIcon('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.02-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34 1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>'),
+  zakat: svgIcon('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>'),
+  kalima: svgIcon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>'),
+  book: svgIcon('<path d="M12 6.5C10 4.8 7.2 4.2 4 4.5v13.6c3.2-.3 6 .3 8 2 2-1.7 4.8-2.3 8-2V4.5c-3.2-.3-6 .3-8 2z"/><path d="M12 6.5v13.6"/>'),
+  moon: svgIcon('<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5z"/>'),
+  play: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>'),
+  check: svgIcon('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/>'),
+  mic: svgIcon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>'),
+  pin: svgIcon('<path d="M12 21s-6.5-5.3-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>'),
+  help: svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.8 5.8l3.6 3.6M18.2 5.8l-3.6 3.6M5.8 18.2l3.6-3.6M18.2 18.2l-3.6-3.6"/>'),
+  scale: svgIcon('<path d="M12 4v12"/><path d="M12 4H6.5M12 4h5.5"/><path d="M6.5 4L4 9.2a2.9 2.9 0 0 0 5 0L6.5 4z"/><path d="M17.5 4L15 9.2a2.9 2.9 0 0 0 5 0L17.5 4z"/><path d="M12 16v2.2"/><path d="M8.2 20.5h7.6"/><circle cx="12" cy="4" r=".7"/>'),
+  cow: svgIcon('<path d="M5.2 6.2C4.4 4.6 3.2 3.9 2.2 4.2c.1 1.9 1 3.2 2.3 3.9"/><path d="M18.8 6.2c.8-1.6 2-2.3 3-2-.1 1.9-1 3.2-2.3 3.9"/><rect x="5.2" y="6" width="13.6" height="11.5" rx="5.4"/><circle cx="9.4" cy="11" r=".5"/><circle cx="14.6" cy="11" r=".5"/><path d="M10 14.4c.6.5 1.3.7 2 .7s1.4-.2 2-.7"/>'),
+  scroll: svgIcon('<path d="M8 5h10.5a2 2 0 0 1 2 2v9.5"/><path d="M8 5a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M8 19h10.5a2 2 0 0 0 2-2"/><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>'),
+  /* v4.6 (Khalilur): NEW professional home-tile icon set — the exact
+     line icons from the sample he approved (icon-sample.png), ported
+     tile for tile. কুরআন gets a brand-new design of its own: a
+     CLOSED mushaf with an ornamented cover (double-line frame,
+     eight-point star medallion, bookmark ribbon) — he rejected the
+     sample's book-with-crescent for this tile, and a first rehal
+     (open book on an X-stand) attempt was likewise rejected for
+     looking like a face. আসমাউল হুসনা: the word الله as filled
+     vector paths (real Naskh calligraphy outlines, font-independent)
+     centred in the medallion circle — replacing the sample's star
+     medallion at his order. FEATURES
+     below points at these keys; the older keys above stay untouched
+     for their non-home usages (data-ic rows, ICONS.book lists). */
+  mushaf: svgIcon('<rect x="5.2" y="2.8" width="13.6" height="16.8" rx="1.6"/><rect x="8.6" y="5.2" width="8.6" height="12" rx="0.8"/><rect x="10.6" y="8.9" width="4.6" height="4.6"/><path d="M12.9 8L16.1 11.2 12.9 14.4 9.7 11.2z"/><circle cx="12.9" cy="11.2" r="0.65" fill="currentColor" stroke="none"/><path d="M14.6 19.6v2.8l.9-.8.9.8v-2.8"/>'),
+  openbook: svgIcon('<path d="M12 6.2C10.1 4.7 7.4 4.2 4.5 4.5v13.4c2.9-.3 5.6.2 7.5 1.7 1.9-1.5 4.6-2 7.5-1.7V4.5c-2.9-.3-5.6.2-7.5 1.7z"/><path d="M12 6.2v13.4"/><path d="M7 8.3c1.2-.1 2.3 0 3.3.4M7 11.3c1.2-.1 2.3 0 3.3.4M13.7 8.7c1-.4 2.1-.5 3.3-.4M13.7 11.7c1-.4 2.1-.5 3.3-.4"/>'),
+  taleem: svgIcon('<circle cx="12" cy="4.9" r="2.2"/><path d="M4.5 20.4v-8.4c2.6-.3 5.2.3 7.5 1.9 2.3-1.6 4.9-2.2 7.5-1.9v8.4c-2.6-.3-5.2.3-7.5 1.9-2.3-1.6-4.9-2.2-7.5-1.9z"/><path d="M12 13.9v8.4"/>'),
+  headphone: svgIcon('<path d="M4.5 15.2v-2.6a7.5 7.5 0 0 1 15 0v2.6"/><rect x="3.4" y="14.4" width="3.6" height="5.4" rx="1.7"/><rect x="17" y="14.4" width="3.6" height="5.4" rx="1.7"/><path d="M20.6 19.8c0 1.7-1.4 2.4-3.2 2.4h-3.2"/>'),
+  shelf: svgIcon('<rect x="4" y="6.5" width="3.8" height="13.5" rx="1"/><rect x="9.1" y="4.5" width="3.8" height="15.5" rx="1"/><path d="M15.6 4.9l3.4 1.2-3.5 13.7-3.4-1.2z"/><path d="M3.2 20.8h17.6"/>'),
+  article: svgIcon('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7.5 8h4.3"/><rect x="13.9" y="6.2" width="3.2" height="3.2" rx="0.6"/><path d="M7.5 12.2h9M7.5 15.7h9"/>'),
+  gradcap: svgIcon('<path d="M12 4L3.9 7.4 12 10.8l8.1-3.4z"/><path d="M20.1 7.4v3.8"/><path d="M5 13.2c2.3-.6 4.7-.4 7 .8 2.3-1.2 4.7-1.4 7-.8v6.4c-2.3-.6-4.7-.4-7 .8-2.3-1.2-4.7-1.4-7-.8z"/><path d="M12 14v6.4"/>'),
+  palm: svgIcon('<path d="M8.5 20.8v-5.2C7 14.7 6.1 13.2 6.1 11.3V8.7C6.1 5.8 8.7 3.4 12 3.4s5.9 2.4 5.9 5.3v2.6c0 1.9-.9 3.4-2.4 4.3v5.2"/><path d="M8.5 20.8h7"/><path d="M9.6 4.3v3.2M12 3.9v3.6M14.4 4.3v3.2"/>'),
+  quizq: svgIcon('<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.5c.3-1.3 1.3-2.1 2.5-2.1 1.4 0 2.5 1 2.5 2.3 0 1.7-2.3 2-2.3 3.6"/><circle cx="12.3" cy="16.8" r="0.6" fill="currentColor" stroke="none"/>'),
+  clipboard: svgIcon('<rect x="5.5" y="5" width="13" height="15.5" rx="2"/><rect x="9.2" y="3" width="5.6" height="3.4" rx="1.2"/><path d="M8.2 11l1.3 1.3 2.1-2.3"/><path d="M13.6 10.9h3.1"/><path d="M8.2 16.6l1.3 1.3 2.1-2.3"/><path d="M13.6 16.5h3.1"/>'),
+  chatq: svgIcon('<path d="M12 4.3c4.7 0 8.5 3.2 8.5 7.1 0 2.2-1.2 4.2-3.1 5.4-.3 1.2-1 2.5-2.1 3.4.2-1.2.2-2.3 0-3.3-.9.3-2 .5-3.2.5-4.7 0-8.5-3.2-8.5-7.1S7.3 4.3 12 4.3z"/><path d="M9.9 9.7c.2-1.1 1.1-1.8 2.2-1.8 1.2 0 2.1.8 2.1 1.9 0 1.4-2 1.7-2 3"/><circle cx="12.2" cy="15.5" r="0.6" fill="currentColor" stroke="none"/>'),
+  moneybag: svgIcon('<path d="M9.3 3.2h5.4l-1.1 3.1h-3.2z"/><path d="M12 6.3c3.9 0 6.7 3 6.7 6.8 0 4.1-3 7.7-6.7 7.7s-6.7-3.6-6.7-7.7c0-3.8 2.8-6.8 6.7-6.8z"/><path d="M13.9 11.2a2.9 2.9 0 1 0 1.4 4.7 2.3 2.3 0 0 1-1.4-4.7z"/>'),
+  kaaba: svgIcon('<path d="M4.8 7.2L7.4 4.8h12.3l-2.6 2.4"/><path d="M17.1 7.2l2.6-2.4v12l-2.6 2.4"/><rect x="4.8" y="7.2" width="12.3" height="12"/><path d="M4.8 10.6h12.3M17.1 10.6l2.6-2.4"/><path d="M13.2 19.2v-4.4a1.1 1.1 0 0 1 1.1-1.1h.6a1.1 1.1 0 0 1 1.1 1.1v4.4"/>'),
+  mosque: svgIcon('<path d="M12 2.6v1.3"/><circle cx="12" cy="2.2" r="0.5" fill="currentColor" stroke="none"/><path d="M12 3.9c1 1.1 2.7 2.6 2.7 4.8H9.3c0-2.2 1.7-3.7 2.7-4.8z"/><path d="M6.6 20.5v-8.6h10.8v8.6"/><path d="M10.2 20.5v-3.5a1.8 1.8 0 0 1 3.6 0v3.5"/><path d="M4.7 20.5V10M19.3 20.5V10"/><path d="M3.5 10c.4-.9.8-1.5 1.2-2.1.4.6.8 1.2 1.2 2.1zM18.1 10c.4-.9.8-1.5 1.2-2.1.4.6.8 1.2 1.2 2.1z"/><path d="M3.6 20.5h16.8"/>'),
+  justice: svgIcon('<circle cx="12" cy="3.3" r="0.9"/><path d="M12 4.2v13"/><path d="M12 4.6H6.8M12 4.6h5.2"/><path d="M6.8 4.6L4.4 9.9a3.1 3.1 0 0 0 4.8 0L6.8 4.6z"/><path d="M17.2 4.6l-2.4 5.3a3.1 3.1 0 0 0 4.8 0L17.2 4.6z"/><path d="M12 17.2v1.5"/><path d="M7.8 20.5h8.4"/>'),
+  cowhead: svgIcon('<path d="M8.1 6.7C7.7 5.3 6.9 4.4 5.8 4M15.9 6.7c.4-1.4 1.2-2.3 2.3-2.7"/><path d="M7 9.6C5.4 9.4 4.2 8.5 3.8 7.1c1.4-.2 2.6.3 3.4 1.2M17 9.6c1.6-.2 2.8-1.1 3.2-2.5-1.4-.2-2.6.3-3.4 1.2"/><path d="M7 8.6c0-1 .8-1.9 1.9-1.9h6.2c1.1 0 1.9.9 1.9 1.9v5c0 2.9-2.2 5.2-5 5.2s-5-2.3-5-5.2z"/><circle cx="9.6" cy="11.3" r="0.55" fill="currentColor" stroke="none"/><circle cx="14.4" cy="11.3" r="0.55" fill="currentColor" stroke="none"/><rect x="8.7" y="14.5" width="6.6" height="3.2" rx="1.6"/><circle cx="10.4" cy="16.1" r="0.5" fill="currentColor" stroke="none"/><circle cx="13.6" cy="16.1" r="0.5" fill="currentColor" stroke="none"/>'),
+  beads: svgIcon('<circle cx="12" cy="9.8" r="6.6" stroke-width="2.7" stroke-dasharray="0.1 3.04"/><path d="M12 16.4v1.5" stroke-width="1.9"/><path d="M10.9 21.5l1.1-3.6 1.1 3.6" stroke-width="1.9"/>'),
+  micpro: svgIcon('<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M9.2 6.8h5.6M9.2 9.9h5.6"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.4v3.3"/><path d="M8.8 20.7h6.4"/>'),
+  pinmosque: svgIcon('<path d="M12 21.2S5.8 15.6 5.8 10.6a6.2 6.2 0 0 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><path d="M12 7.3c.7.7 1.5 1.6 1.5 2.8h-3c0-1.2.8-2.1 1.5-2.8z"/><path d="M9.3 13.7v-3.6h5.4v3.6"/>'),
+  compass: svgIcon('<circle cx="12" cy="12" r="8.8"/><path d="M12 3.7v1.7M12 18.6v1.7M3.7 12h1.7M18.6 12h1.7"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/><circle cx="12" cy="12" r="0.7" fill="currentColor" stroke="none"/>'),
+  janamaz: svgIcon('<rect x="5.5" y="3.5" width="13" height="16" rx="1.5"/><path d="M12 6.1l.55 1.18 1.18.55-1.18.55L12 9.56l-.55-1.18-1.18-.55 1.18-.55z"/><path d="M9 17.6v-4.9a3 3 0 0 1 6 0v4.9"/><path d="M7.6 19.5v1.6M12 19.5v1.6M16.4 19.5v1.6"/>'),
+  allah: svgIcon('<circle cx="12" cy="12" r="8.6"/><path d="M10.02 16.21Q9.34 16.19 8.92 15.95Q8.5 15.71 8.41 15.31L8.3 14.87L7.81 15.86Q7.44 15.82 7.12 15.77Q6.8 15.73 6.52 15.63Q6.22 15.52 5.91 15.34Q5.61 15.16 5.41 14.96Q5.2 14.77 5.2 14.64Q5.2 14.54 5.28 14.28Q5.36 14.02 5.47 13.73Q5.58 13.44 5.66 13.29Q5.76 13.1 5.99 12.87Q6.23 12.64 6.53 12.42Q6.83 12.2 7.12 12.03Q7.41 11.85 7.63 11.76L7.57 11.27Q7.92 11.01 8.14 10.85Q8.36 10.69 8.52 10.59Q8.67 10.49 8.83 10.39V14.45Q9.39 14.76 10.08 14.78Q10.63 14.76 11.14 14.55Q11.01 13.46 10.92 12.76Q10.83 12.06 10.76 11.62Q10.69 11.19 10.64 10.9Q10.6 10.62 10.55 10.37Q11.03 10.06 11.33 9.89Q11.62 9.72 11.83 9.6L11.75 14.44Q12.29 14.78 13.04 14.78Q13.21 14.78 13.55 14.7Q13.9 14.62 14.25 14.5Q14.2 14.15 14.16 13.8Q14.12 13.44 14.06 13.09Q14.01 12.74 13.81 11.69Q13.62 10.64 13.31 8.89Q13.66 8.68 14.01 8.48Q14.37 8.28 14.73 8.09Q14.76 8.84 14.78 9.69Q14.81 10.55 14.83 11.39Q14.86 12.24 14.87 12.99Q14.89 13.74 14.89 14.3Q14.89 15.12 14.42 15.83Q14.18 16.17 13.1 16.21Q12.54 16.19 12.19 16.09Q11.84 16 11.6 15.79Q11.25 15.96 11.01 16.05Q10.77 16.15 10.54 16.18Q10.32 16.21 10.02 16.21ZM8.18 14.42Q8.1 14.13 8.02 13.74Q7.93 13.34 7.83 12.85Q6.7 13.22 6.06 13.83Q6.52 14.14 7.03 14.27Q7.55 14.39 8.18 14.42Z M17.54 16.21Q17.48 14.96 17.42 14.02Q17.36 13.08 17.3 12.28Q17.24 11.49 17.17 10.74Q17.09 9.99 17.01 9.12Q16.97 8.82 17.15 8.59Q17.32 8.36 17.63 8.22Q17.94 8.09 18.3 8.09Q18.4 8.47 18.53 8.84Q18.65 9.22 18.8 9.58L18.38 9.89Q18.4 10.9 18.39 12.47Q18.38 14.04 18.32 16.11Z" fill="currentColor" stroke="none"/>'),
+  moonstar: svgIcon('<path d="M19.8 14.5A8.4 8.4 0 1 1 9.5 4.2a6.7 6.7 0 0 0 10.3 10.3z"/><path d="M17.7 3.4l.68 1.77 1.77.68-1.77.68-.68 1.77-.68-1.77-1.77-.68 1.77-.68z"/>'),
+  heartcheck: svgIcon('<path d="M12 20.3S4.3 15.4 4.3 9.9A4.35 4.35 0 0 1 12 7a4.35 4.35 0 0 1 7.7 2.9c0 5.5-7.7 10.4-7.7 10.4z"/><path d="M9.2 11.7l2 2 3.5-3.9"/>'),
+  babyface: svgIcon('<circle cx="12" cy="13.2" r="7.4"/><path d="M12 5.8c-.3-1.5.7-2.7 2.1-2.8.2 1.3-.5 2.3-1.5 2.8"/><circle cx="9.4" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><path d="M9.8 15.9c.7.8 1.4 1.1 2.2 1.1s1.5-.3 2.2-1.1"/>'),
+  calmoon: svgIcon('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v4M15.5 3.5v4"/><path d="M13.9 13a3.1 3.1 0 1 0 1.5 5.3 2.5 2.5 0 0 1-1.5-5.3z"/>'),
+  calstar: svgIcon('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v4M15.5 3.5v4"/><path d="M12 12.1l1.05 2.13 2.35.34-1.7 1.66.4 2.34-2.1-1.1-2.1 1.1.4-2.34-1.7-1.66 2.35-.34z"/>'),
+  scrollpro: svgIcon('<path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/><path d="M13.5 8h4M13.5 11.5h4"/>'),
+  v3quran: svgIcon('<g stroke="#5B2A86"><path d="M12 6.2C10.3 4.6 8 3.9 4 3.9v14.2c4 0 6.3.7 8 2.3 1.7-1.6 4-2.3 8-2.3V3.9c-4 0-6.3.7-8 2.3z" fill="#5B2A86" fill-opacity=".13"/><path d="M12 6.2v14.2"/><path d="M7 8.4c1.2.1 2.2.4 3 .9M7 11.9c1.2.1 2.2.4 3 .9M14 9.3c.8-.5 1.8-.8 3-.9M14 12.8c.8-.5 1.8-.8 3-.9" stroke-width="1.4"/></g>'),
+  v3hadith: svgIcon('<g stroke="#A8741A"><path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H19v18H6.5A1.5 1.5 0 0 0 5 21.5z" fill="#A8741A" fill-opacity=".13"/><path d="M5 18.5V3.5"/><path d="M15.4 2v5.6l-2.1-1.7-2.1 1.7V2z" fill="#E8B84B" stroke="#C79A2E" stroke-width="1.1"/></g>'),
+  v3dua: svgIcon('<g stroke="#1E7A4C" fill="#1E7A4C" fill-opacity=".14"><path d="M7.5 11.5V6.8a1.6 1.6 0 0 1 3.2 0V10m0-4.7v-1a1.6 1.6 0 0 1 3.2 0V10m0-5.2a1.6 1.6 0 0 1 3.2 0V11m0-3.5a1.6 1.6 0 0 1 3.1.6l-.8 5.4c-.5 3.4-2.6 6-6.4 6-3.2 0-4.9-1.4-6.8-4.2L3.9 13a1.7 1.7 0 0 1 2.7-1.9l.9 1z"/></g>'),
+  v3tasbih: svgIcon('<g stroke="#B03A5B"><circle cx="12" cy="5.4" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="16.4" cy="7.2" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="18.2" cy="11.6" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="16.4" cy="16" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="7.6" cy="16" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="5.8" cy="11.6" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="7.6" cy="7.2" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="12" cy="17.9" r="1.7" fill="#E8B84B" stroke="none"/><path d="M12 19.7v1.5M10.8 22.4 12 21.2l1.2 1.2" stroke="#C79A2E" stroke-width="1.4"/></g>'),
+  v3qibla: svgIcon('<g stroke="#2563A8"><circle cx="12" cy="12" r="8.6" fill="#2563A8" fill-opacity=".12"/><circle cx="12" cy="12" r="8.6"/><path d="M15.8 8.2 13.4 13.4 12 12 10.6 10.6z" fill="#2563A8" stroke="none"/><path d="M8.2 15.8 10.6 10.6 12 12 13.4 13.4z" fill="#DFA92E" stroke="none"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6z"/><circle cx="12" cy="12" r="1.05" fill="#ffffff" stroke="none"/></g>'),
+  v3cal: svgIcon('<g stroke="#5B2A86"><rect x="3.6" y="5" width="16.8" height="15.6" rx="3" fill="#5B2A86" fill-opacity=".10"/><path d="M3.6 10V8a3 3 0 0 1 3-3h10.8a3 3 0 0 1 3 3v2z" fill="#5B2A86" stroke="none"/><path d="M8 2.8V6.2M16 2.8V6.2"/><g fill="#5B2A86" stroke="none"><circle cx="8" cy="13.9" r="1.15"/><circle cx="12" cy="13.9" r="1.15"/><circle cx="16" cy="13.9" r="1.15"/><circle cx="8" cy="17.4" r="1.15"/><circle cx="12" cy="17.4" r="1.15"/></g></g>'),
+  v3kitab: svgIcon('<g stroke="#B25B16"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z" fill="#B25B16" fill-opacity=".13"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8.6 8h7.8M8.6 11.5h5.2" stroke-width="1.4"/></g>'),
+  v3tilawat: svgIcon('<g stroke="#0E7C74"><path d="M7 16v-7.5a5 5 0 0 1 10 0V16"/><rect x="3.3" y="13.6" width="3.9" height="6.2" rx="1.95" fill="#0E7C74" fill-opacity=".92" stroke="none"/><rect x="16.8" y="13.6" width="3.9" height="6.2" rx="1.95" fill="#0E7C74" fill-opacity=".92" stroke="none"/></g>'),
+};
+/* v4.2: home restructured into Khalilur's three approved sections —
+   এলেম ও আমল (৮) / সেবা (৮) / বিবিধ (১২). Tiles removed from Home
+   (ছয় কালিমা, নামাজ শিক্ষা, যিকির ও আমল, নফল রোজা, সাপোর্ট, সেটিংস)
+   still live in the app and stay reachable from the আরও page and
+   Profile; only the Home grid changed. NEW in v4.2: উত্তরাধিকার
+   হিসাব (miras), কুরবানি গাইড (qurbani), নবীদের জীবনী (nobi).
+   v4.3 (Khalilur, 2026-12-04): রমজান merged into বিবিধ as the single
+   "রমজান ও রোজা" tile -> view-ramadan; the সেবা রমজান tile and
+   view-roza are gone; নফল রোজা lives inside view-ramadan. */
+var FEATURES = [
+  { sec:'ilm', view:'quran', ic:'v3quran', t:'কুরআন', col:1 },
+  { sec:'ilm', view:'hadith', ic:'v3hadith', t:'হাদীস', col:2 },
+  { sec:'ilm', view:'taleem', ic:'taleem', t:'তালিম', col:3 },
+  { sec:'ilm', view:'tilawat', ic:'v3tilawat', t:'তিলাওয়াত', col:8 },
+  { sec:'ilm', view:'kitab', ic:'v3kitab', t:'কিতাব', col:7 },
+  { sec:'ilm', view:'probondho', ic:'article', t:'প্রবন্ধ', col:6 },
+  { sec:'ilm', view:'qshikkha', ic:'gradcap', t:'কুরআন শিক্ষা', col:7 },
+  { sec:'ilm', view:'dua', ic:'v3dua', t:'দুআ', col:3 },
+  { sec:'seba', view:'quiz', ic:'quizq', t:'ইসলামিক কুইজ', col:3 },
+  { sec:'seba', view:'amal', ic:'clipboard', t:'আমল ট্র্যাকার', col:4 },
+  { sec:'seba', sub:'masala', ic:'chatq', t:'দ্বীনি জিজ্ঞাসা', col:5 },
+  { sec:'seba', sub:'zakat', ic:'moneybag', t:'যাকাত ফিতরা ও সদকা', col:6 },
+  { sec:'seba', sub:'hajj', ic:'kaaba', t:'হজ ও ওমরা', col:7 },
+  { sec:'seba', view:'mymosque', ic:'mosque', t:'আমার মসজিদ', col:8 },
+  { sec:'seba', view:'miras', ic:'justice', t:'উত্তরাধিকার হিসাব', col:1 },
+  { sec:'seba', view:'qurbani', ic:'cowhead', t:'কুরবানি গাইড', col:2 },
+  { sec:'bibidh', view:'tasbih', ic:'v3tasbih', t:'তাসবিহ', col:4 },
+  { sec:'bibidh', view:'bayan', ic:'micpro', t:'বয়ান', col:3 },
+  { sec:'bibidh', view:'findmosque', ic:'pinmosque', t:'মসজিদ খুঁজি', col:4 },
+  { sec:'bibidh', view:'qibla', ic:'v3qibla', t:'কিবলা', col:5 },
+  { sec:'bibidh', view:'prayer', ic:'janamaz', t:'নামাজ', col:6 },
+  { sec:'bibidh', sub:'names', ic:'allah', t:'আসমাউল হুসনা', col:7 },
+  { sec:'bibidh', view:'ramadan', ic:'moonstar', t:'রমজান ও রোজা', col:8 },
+  { sec:'bibidh', view:'sunnah', ic:'heartcheck', t:'সুন্নাহ', col:1 },
+  { sec:'bibidh', sub:'baby', ic:'babyface', t:'ইসলামিক নাম', col:3 },
+  { sec:'bibidh', sub:'days', ic:'v3cal', t:'ক্যালেন্ডার', col:6 },
+  { sec:'bibidh', sub:'impdays', ic:'calstar', t:'গুরুত্বপূর্ণ দিন', col:5 },
+  { sec:'bibidh', view:'nobi', ic:'scrollpro', t:'নবীদের জীবনী', col:6 }
+];
+(function buildGrid(){
+  var ilm = '', seba = '', bibidh = '';
+  FEATURES.forEach(function(f){
+    var attr = f.sub ? 'data-sub="' + f.sub + '"' : 'data-goto="' + f.view + '"';
+    var h = '<button class="htile" ' + attr + '><span class="hic c' + f.col + '">' + ICONS[f.ic] + '</span><span>' + f.t + '</span></button>';
+    if (f.sec === 'ilm') ilm += h; else if (f.sec === 'seba') seba += h; else bibidh += h;
+  });
+  $('featureGridIlm').innerHTML = ilm;
+  $('featureGridSeba').innerHTML = seba;
+  var bg = $('featureGridBibidh'); if (bg) bg.innerHTML = bibidh;
+  document.querySelectorAll('[data-ic]').forEach(function(el){ el.innerHTML = ICONS[el.getAttribute('data-ic')] || ''; });
+  document.addEventListener('click', function(e){
+    var j = e.target.closest('[data-juz]'); if (j){ showView('quran'); switchQuranTab('juz'); }
+  });
+})();
+
+/* ================= Prayer time engine ================= */
+function dtr(d){ return d * Math.PI / 180; }
+function rtd(r){ return r * 180 / Math.PI; }
+function pSin(d){ return Math.sin(dtr(d)); }
+function pCos(d){ return Math.cos(dtr(d)); }
+function pTan(d){ return Math.tan(dtr(d)); }
+function pAsin(x){ return rtd(Math.asin(x)); }
+function pAcos(x){ return rtd(Math.acos(x)); }
+function pAtan2(y, x){ return rtd(Math.atan2(y, x)); }
+function pAcot(x){ return rtd(Math.atan(1 / x)); }
+function fixA(a){ a = a - 360 * Math.floor(a / 360); return a < 0 ? a + 360 : a; }
+function fixH(a){ a = a - 24 * Math.floor(a / 24); return a < 0 ? a + 24 : a; }
+function julian(y, m, d){
+  if (m <= 2){ y -= 1; m += 12; }
+  var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+function sunPos(jd){
+  var D = jd - 2451545.0;
+  var g = fixA(357.529 + 0.98560028 * D);
+  var q = fixA(280.459 + 0.98564736 * D);
+  var L = fixA(q + 1.915 * pSin(g) + 0.020 * pSin(2 * g));
+  var e = 23.439 - 0.00000036 * D;
+  var RA = fixH(pAtan2(pCos(e) * pSin(L), pCos(L)) / 15);
+  return { decl: pAsin(pSin(e) * pSin(L)), eq: q / 15 - RA };
+}
+function prayerTimes(date, lat, lng, tz){
+  var jd = julian(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lng / (15 * 24);
+  function noon(t){ return fixH(12 - sunPos(jd + t).eq); }
+  function angleTime(angle, t, ccw){
+    var D = sunPos(jd + t).decl, Z = noon(t);
+    var V = pAcos((-pSin(angle) - pSin(D) * pSin(lat)) / (pCos(D) * pCos(lat))) / 15;
+    return Z + (ccw ? -V : V);
+  }
+  function asrTime(factor, t){
+    var D = sunPos(jd + t).decl;
+    var G = -pAcot(factor + pTan(Math.abs(lat - D)));
+    return angleTime(G, t, false);
+  }
+  var t = {
+    fajr: angleTime(18, 5/24, true),
+    sunrise: angleTime(0.833, 6/24, true),
+    dhuhr: noon(12/24),
+    asr: asrTime(2, 13/24, false),
+    maghrib: angleTime(0.833, 18/24, false),
+    sunset: angleTime(0.833, 18/24, false),
+    isha: angleTime(18, 18/24, false)
+  };
+  var ADJ = { fajr: 1/60, dhuhr: 3/60, maghrib: 3/60, isha: 1/60 };
+  for (var k in t) t[k] = fixH(t[k] + tz - lng / 15 + (ADJ[k] || 0));
+  return t;
+}
+var CITIES = [
+  ['ভাঙা, ফরিদপুর', 23.3736, 90.0272],
+  ['ঢাকা', 23.8103, 90.4125], ['গাজীপুর', 24.0023, 90.4264], ['নারায়ণগঞ্জ', 23.6238, 90.5000],
+  ['নরসিংদী', 23.9322, 90.7151], ['মুন্সীগঞ্জ', 23.5422, 90.5305], ['মানিকগঞ্জ', 23.8617, 90.0003],
+  ['টাঙ্গাইল', 24.2513, 89.9167], ['কিশোরগঞ্জ', 24.4260, 90.9821], ['ফরিদপুর', 23.6070, 89.8429],
+  ['গোপালগঞ্জ', 23.0488, 89.8879], ['মাদারীপুর', 23.1641, 90.1897], ['শরীয়তপুর', 23.2423, 90.4348],
+  ['রাজবাড়ী', 23.7574, 89.6445], ['ময়মনসিংহ', 24.7471, 90.4203], ['জামালপুর', 24.9375, 89.9463],
+  ['নেত্রকোনা', 24.8703, 90.7310], ['শেরপুর', 25.0205, 90.2137], ['চট্টগ্রাম', 22.3569, 91.7832],
+  ['কক্সবাজার', 21.4397, 92.0096], ['কুমিল্লা', 23.4683, 91.1788], ['ব্রাহ্মণবাড়িয়া', 23.9571, 91.1119],
+  ['চাঁদপুর', 23.2321, 90.6655], ['ফেনী', 23.0159, 91.3976], ['লক্ষ্মীপুর', 22.9447, 90.8252],
+  ['নোয়াখালী', 22.8696, 91.0990], ['খাগড়াছড়ি', 23.1193, 91.9847], ['রাঙ্গামাটি', 22.6574, 92.1564],
+  ['বান্দরবান', 22.1953, 92.1865], ['খুলনা', 22.8456, 89.5403], ['যশোর', 23.1697, 89.2137],
+  ['সাতক্ষীরা', 22.7234, 89.0751], ['বাগেরহাট', 22.6517, 89.7859], ['ঝিনাইদহ', 23.5450, 89.1839],
+  ['মাগুরা', 23.4853, 89.4198], ['নড়াইল', 23.1725, 89.5127], ['কুষ্টিয়া', 23.9013, 89.1200],
+  ['চুয়াডাঙ্গা', 23.6401, 88.8412], ['মেহেরপুর', 23.7623, 88.6318], ['রাজশাহী', 24.3745, 88.6042],
+  ['চাঁপাইনবাবগঞ্জ', 24.5965, 88.2775], ['নওগাঁ', 24.7936, 88.9318], ['নাটোর', 24.4102, 89.0076],
+  ['পাবনা', 23.9984, 89.2337], ['সিরাজগঞ্জ', 24.4534, 89.7006], ['বগুড়া', 24.8510, 89.3711],
+  ['জয়পুরহাট', 25.0968, 89.0225], ['রংপুর', 25.7439, 89.2752], ['দিনাজপুর', 25.6217, 88.6380],
+  ['গাইবান্ধা', 25.3257, 89.5432], ['কুড়িগ্রাম', 25.8072, 89.6295], ['লালমনিরহাট', 25.9166, 89.4500],
+  ['নীলফামারী', 25.9318, 88.8560], ['পঞ্চগড়', 26.3354, 88.5541], ['ঠাকুরগাঁও', 26.0335, 88.4617],
+  ['বরিশাল', 22.7010, 90.3535], ['পটুয়াখালী', 22.3596, 90.3299], ['পিরোজপুর', 22.5841, 89.9720],
+  ['ঝালকাঠি', 22.6437, 90.2000], ['বরগুনা', 22.0953, 90.1268], ['ভোলা', 22.6859, 90.6482],
+  ['সিলেট', 24.9045, 91.8611], ['মৌলভীবাজার', 24.4829, 91.7777], ['হবিগঞ্জ', 24.3749, 91.4155],
+  ['সুনামগঞ্জ', 25.0715, 91.3992]
+];
+var PRAYERS = [
+  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'],
+  ['asr', 'আসর'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
+];
+var PRAYER_ROWS = [
+  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'],
+  ['asr', 'আসর'], ['sunset', 'সূর্যাস্ত'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
+];
+/* On Fridays the Dhuhr slot is displayed as জুম'আ (time and key unchanged). */
+function waqtLbl(key, name, d){ return (key === 'dhuhr' && d && d.getDay() === 5) ? 'জুম\'আ' : name; }
+var cityIdx = 0;
+/* v2.16: restore the saved district so it survives a full app restart. */
+try { var _sci = parseInt(localStorage.getItem('di_city'), 10); if (!isNaN(_sci) && _sci >= 0 && _sci < CITIES.length) cityIdx = _sci; } catch (e) {}
+var gpsLoc = null, useGps = false;
+var customLoc = null, useCustom = false;
+/* v4.4 (GPS fix): the chosen location MODE is persisted. Before this,
+   gpsLoc/useGps lived only in memory while only di_city was saved, so
+   every app restart silently dropped a GPS fix and fell back to the
+   saved district — the user saw Bhanga times again and concluded GPS
+   did not work. The GPS coords (and a searched custom place) are now
+   saved and restored BEFORE the first render. */
+var locMode = 'city';
+try {
+  var _gm = localStorage.getItem('di_loc_mode');
+  if (_gm === 'gps' || _gm === 'custom' || _gm === 'city') locMode = _gm;
+  var _gp = JSON.parse(localStorage.getItem('di_gps') || 'null');
+  if (_gp && typeof _gp.lat === 'number' && typeof _gp.lng === 'number') gpsLoc = _gp;
+  var _cu = JSON.parse(localStorage.getItem('di_custom') || 'null');
+  if (_cu && typeof _cu.lat === 'number' && typeof _cu.lng === 'number') customLoc = _cu;
+  if (locMode === 'gps' && gpsLoc) useGps = true;
+  else if (locMode === 'custom' && customLoc) useCustom = true;
+} catch (e) {}
+function saveLocState(){
   try {
-    if (!window.Capacitor || !Capacitor.nativePromise) return;
-    var c = curLoc();
-    if (!c || typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
-    Capacitor.nativePromise('DailyNotify', 'setWidgetLocation', { name: c.name, lat: c.lat, lng: c.lng }).catch(function(){});
+    localStorage.setItem('di_loc_mode', locMode);
+    if (gpsLoc) localStorage.setItem('di_gps', JSON.stringify(gpsLoc));
+    if (customLoc) localStorage.setItem('di_custom', JSON.stringify(customLoc));
   } catch (e) {}
 }
-function refreshLocation(){
-  renderPrayer(); updateQiblaInfo(); if (typeof renderTracker === 'function') renderTracker(); if (typeof renderAmal === 'function') renderAmal(); tickRamadan(); if (typeof renderRamadanDashboard === 'function') renderRamadanDashboard(); if (typeof syncAzanAlarmsNative === 'function') syncAzanAlarmsNative(); pushWidgetLocation();
+function curLoc(){
+  if (useCustom && customLoc) return customLoc;
+  if (useGps && gpsLoc) return gpsLoc;
+  var c = CITIES[cityIdx];
+  return { name: c[0], lat: c[1], lng: c[2], tz: 6 };
 }
-function applyGpsPos(pos){
-  var la = pos.coords.latitude, ln = pos.coords.longitude;
-  gpsLoc = { name: 'আমার বর্তমান অবস্থান', lat: la, lng: ln, tz: tzForCoords(la, ln) };
-  useGps = true; useCustom = false; locMode = 'gps';
+function tzForCoords(lat, lng){
+  if (lat >= 20.5 && lat <= 26.7 && lng >= 88 && lng <= 92.7) return 6;
+  var tz = Math.round(lng / 15);
+  return Math.max(-12, Math.min(14, tz));
+}
+function nowInTz(tz){
+  var d = new Date();
+  var utc = d.getTime() + d.getTimezoneOffset() * 60000;
+  return new Date(utc + tz * 3600000);
+}
+function nowFrame(){ return nowInTz(curLoc().tz); }
+function setCustomLoc(name, lat, lng){
+  customLoc = { name: name, lat: lat, lng: lng, tz: tzForCoords(lat, lng) };
+  useCustom = true; useGps = false; locMode = 'custom';
   saveLocState();
   syncLocSelects();
   refreshLocation();
-  reverseGeocodeGps();
 }
-/* v4.4: turn the GPS coordinates into a readable place name — smallest
-   area first (village / union), then upazila, then district — so the
-   user sees WHICH place the prayer times belong to, e.g.
-   "লাহুড়িয়া, লোহাগাড়া, নড়াইল". Offline/failure keeps the generic
-   name; the coordinates are applied either way. */
-function reverseGeocodeGps(){
-  if (!gpsLoc) return;
-  var la = gpsLoc.lat, ln = gpsLoc.lng;
-  fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(la) + '&lon=' + encodeURIComponent(ln) + '&accept-language=bn')
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (!res || !res.address || !gpsLoc || gpsLoc.lat !== la || gpsLoc.lng !== ln) return;
-      var a = res.address;
-      /* v4.4 FIX 1 — Khalilur's label priority: VILLAGE first; if there
-         is no village, the UNION name; then upazila; then district.
-         (In Nominatim's Bangladesh results the union usually arrives
-         as suburb/neighbourhood/quarter, or only as a display_name
-         part containing "ইউনিয়ন"/"Union".) */
-      var small = a.village || a.hamlet || '';
-      if (!small){
-        small = a.suburb || a.neighbourhood || a.quarter || a.residential || '';
-        if (!small && res.display_name){
-          var dn = String(res.display_name).split(',').map(function(x){ return x.trim(); });
-          for (var di = 0; di < dn.length; di++){ if (/ইউনিয়ন|Union/.test(dn[di])){ small = dn[di]; break; } }
-        }
-      }
-      var mid = a.town || a.county || a.municipality || a.city_district || '';
-      var big = a.state_district || a.district || a.city || a.state || '';
-      /* v4.5 FIX 9 — DISTRICT SANITY CHECK (general, all districts):
-         Bhanga sits on the Faridpur–Madaripur border, so the
-         geocoder's district field can name the neighbouring district.
-         Compare the geocoded district against the app's own CITIES
-         table: distance from this fix to that district's centre vs
-         to the NEAREST centre in the table. Only when the nearest
-         district is a DIFFERENT one and closer by a clear margin
-         (>= 20 km) is the district part of the label replaced with
-         the nearest district's name. Village/union and upazila parts
-         stay exactly as geocoded; the prayer-time coordinates are
-         never touched — only the displayed district label. */
-      var farFromBD = false;
-      {
-        var normD = function(x){ return String(x || '').replace(/\s*জেলা\s*/g, '').replace(/ী/g, 'ি').replace(/়/g, '').trim(); };
-        var distOf = function(nm){ var pp = String(nm).split(','); return pp[pp.length - 1].trim(); };
-        var kmTo = function(la2, ln2){ var dLa = (la2 - la) * Math.PI / 180, dLn = (ln2 - ln) * Math.PI / 180; var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la * Math.PI / 180) * Math.cos(la2 * Math.PI / 180) * Math.sin(dLn / 2) * Math.sin(dLn / 2); return 2 * 6371 * Math.asin(Math.sqrt(h)); };
-        var wantD = normD(big), dGeo = null, dNear = null, nearDist = '';
-        for (var ci = 0; ci < CITIES.length; ci++){
-          var cdName = distOf(CITIES[ci][0]), ddKm = kmTo(CITIES[ci][1], CITIES[ci][2]);
-          if (normD(cdName) === wantD) dGeo = (dGeo === null ? ddKm : Math.min(dGeo, ddKm));
-          if (dNear === null || ddKm < dNear){ dNear = ddKm; nearDist = cdName; }
-        }
-        if (big && dGeo !== null && nearDist && normD(nearDist) !== wantD && (dGeo - dNear) >= 20) big = nearDist;
-        /* v4.5 FIX 9 (extension): WORLDWIDE naming. The district
-           table check above can only match inside Bangladesh (a
-           foreign region name never equals a table district, so no
-           Bangladeshi name is ever forced abroad). Far from every
-           table centre (>150 km), the label keeps the geocoder's own
-           hierarchy and gains the COUNTRY as its last part, e.g.
-           "locality, city, country". Names are used exactly as the
-           geocoder returns them — no translation. */
-        farFromBD = (dNear !== null && dNear > 150);
-      }
-      var parts = [];
-      [small, mid, big].forEach(function(p){ if (p && parts.indexOf(p) === -1) parts.push(p); });
-      if (!parts.length && res.display_name) parts = [String(res.display_name).split(',').slice(0, 2).join(', ')];
-      if (farFromBD && a.country && parts.join(', ').indexOf(a.country) === -1) parts.push(a.country);
-      if (parts.length){
-        gpsLoc.name = parts.join(', ');
-        saveLocState();
-        syncLocSelects();
-        refreshLocation();
-      }
-    })
-    .catch(function(){});
-}
-function gpsErrorToast(err){
-  if (err && err.code === 1) toast('লোকেশন পাওয়া যায়নি — অনুমতি দিন: সেটিংস → অ্যাপ → Muslim Path → Permissions → Location চালু করুন');
-  else toast('লোকেশন পাওয়া যায়নি — ফোনের GPS/লোকেশন চালু করে আবার চেষ্টা করুন');
-}
-/* v4.4: high-accuracy first attempt; on TIMEOUT / POSITION_UNAVAILABLE
-   one retry with network location and a longer window. `silent` is the
-   background refresh at app start (saved coords stay if it fails). */
-function requestGps(silent){
-  if (!navigator.geolocation){ if (!silent) toast('এই ডিভাইসে লোকেশন (GPS) সুবিধা নেই'); syncLocSelects(); return; }
-  if (!silent) toast('লোকেশন খোঁজা হচ্ছে… অনুমতি দিন');
-  /* v4.5 FIX 9: accuracy gate — a coarse first fix (cell/wifi can be
-     hundreds of metres off, enough to cross a district border like
-     Bhanga/Faridpur–Madaripur) is NOT accepted at once: one more
-     fresh high-accuracy attempt is made and the BEST fix wins.
-     Fresh fixes only (maximumAge 0). The error fallback is the
-     v4.4 network retry, unchanged. */
-  var bestPos = null, tries = 0;
-  function gotPos(pos){
-    if (!bestPos || (pos.coords.accuracy || 99999) < (bestPos.coords.accuracy || 99999)) bestPos = pos;
-    var acc = pos.coords.accuracy || 99999;
-    if (acc <= 100 || tries >= 2){ applyGpsPos(bestPos); if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে'); return; }
-    tries++;
-    navigator.geolocation.getCurrentPosition(gotPos, gotErr, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
-  }
-  function gotErr(err){
-    if (bestPos){ applyGpsPos(bestPos); if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে'); return; }
-    if (err && (err.code === 2 || err.code === 3)){
-      navigator.geolocation.getCurrentPosition(function(pos){
-        applyGpsPos(pos);
-        if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে');
-      }, function(err2){
-        if (!silent) gpsErrorToast(err2);
-        syncLocSelects();
-      }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 300000 });
-    } else {
-      if (!silent) gpsErrorToast(err);
-      syncLocSelects();
+function syncLocSelects(){
+  var val, label;
+  if (useCustom && customLoc){ val = '-2'; label = customLoc.name; }
+  else if (useGps && gpsLoc){ val = '-1'; label = gpsLoc.name; }
+  else { val = String(cityIdx); label = null; }
+  ['citySel', 'homeCitySel', 'setCitySel'].forEach(function(id){
+    var sel = $(id); if (!sel) return;
+    var co = null, go = null;
+    for (var i = 0; i < sel.options.length; i++){
+      if (sel.options[i].value === '-2') co = sel.options[i];
+      if (sel.options[i].value === '-1') go = sel.options[i];
     }
+    if (co && label && val === '-2') co.textContent = 'খোঁজা জায়গা: ' + label;
+    /* v4.4: the GPS option shows the detected place name, not a generic label. */
+    if (go) go.textContent = gpsLoc ? ('GPS: ' + gpsLoc.name) : 'আমার বর্তমান অবস্থান (GPS)';
+    sel.value = val;
+  });
+}
+function onLocSelect(sel){
+  if (sel.value === '-1'){ useCustom = false; requestGps(); return; }
+  if (sel.value === '-2'){
+    if (customLoc){ useCustom = true; useGps = false; locMode = 'custom'; saveLocState(); syncLocSelects(); refreshLocation(); toast(customLoc.name + ' — এই জায়গার সময় দেখানো হচ্ছে'); }
+    else { syncLocSelects(); toast('আগে "অন্য জায়গা খুঁজুন" দিয়ে যেকোনো জায়গার নাম লিখে খুঁজুন'); showView('prayer'); var ps = $('placeSearch'); if (ps) ps.focus(); }
+    return;
   }
-  tries = 1;
-  navigator.geolocation.getCurrentPosition(gotPos, gotErr, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-}
-function searchPlace(){
-  var q = $('placeSearch').value.trim();
-  var st = $('placeStatus');
-  if (!q){ toast('আগে জায়গার নাম লিখুন'); $('placeSearch').focus(); return; }
-  st.textContent = 'খোঁজা হচ্ছে…';
-  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q=' + encodeURIComponent(q))
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (!res || !res.length){ st.textContent = 'পাওয়া যায়নি — নামটি ইংরেজিতে লিখে আবার চেষ্টা করুন, অথবা নিচে অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; return; }
-      var p = res[0];
-      var lat = parseFloat(p.lat), lng = parseFloat(p.lon);
-      var nm = String(p.display_name || q).split(',').slice(0, 2).join(', ');
-      st.textContent = '';
-      setCustomLoc(nm, lat, lng);
-      toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
-    })
-    .catch(function(){ st.textContent = 'খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখুন, অথবা অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; });
-}
-function buildLocSelect(sel){
-  var og = document.createElement('option'); og.value = '-1'; og.textContent = 'আমার বর্তমান অবস্থান (GPS)'; sel.appendChild(og);
-  var oc = document.createElement('option'); oc.value = '-2'; oc.textContent = 'খোঁজা জায়গা (নাম লিখে খুঁজুন)'; sel.appendChild(oc);
-  CITIES.forEach(function(c, i){ var o = document.createElement('option'); o.value = i; o.textContent = c[0]; sel.appendChild(o); });
-  sel.value = String(cityIdx);
-  sel.addEventListener('change', function(){ onLocSelect(sel); });
-}
-(function initPrayer(){
-  buildLocSelect($('citySel'));
-  buildLocSelect($('homeCitySel'));
-  buildLocSelect($('setCitySel'));
-  $('gpsBtn').addEventListener('click', requestGps);
-  $('homeGpsBtn').addEventListener('click', requestGps);
-  $('homeSearchBtn').addEventListener('click', function(){
-    showView('prayer');
-    setTimeout(function(){ var ps = $('placeSearch'); if (ps){ ps.focus(); ps.scrollIntoView({ block: 'center' }); } }, 60);
-  });
-  $('placeSearchBtn').addEventListener('click', searchPlace);
-  $('placeSearch').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); searchPlace(); } });
-  $('customApply').addEventListener('click', function(){
-    var lat = parseFloat($('customLat').value), lng = parseFloat($('customLng').value);
-    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ toast('সঠিক অক্ষাংশ ও দ্রাঘিমাংশ লিখুন'); return; }
-    var nm = $('customName').value.trim() || 'কাস্টম লোকেশন';
-    setCustomLoc(nm, lat, lng);
-    toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
-  });
-  var now = nowFrame();
-  $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
-  $('prayerDate').addEventListener('change', renderPrayer);
-  $('todayBtn').addEventListener('click', function(){
-    var n = nowFrame();
-    $('prayerDate').value = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
-    renderPrayer();
-  });
+  useGps = false; useCustom = false; locMode = 'city'; cityIdx = +sel.value;
+  try { localStorage.setItem('di_city', String(cityIdx)); } catch (e) {}
+  saveLocState();
   syncLocSelects();
-  renderPrayer();
-  /* v4.5: location state was restored before this init ran — push it to
-     the widgets once at start so they match the app from the outset. */
-  pushWidgetLocation();
-  /* v4.4: GPS mode was on at last use — refresh the position quietly in
-     the background; the saved coords keep showing if the refresh fails. */
-  if (locMode === 'gps' && gpsLoc) setTimeout(function(){ requestGps(true); }, 1500);
-})();
-setInterval(updateClock, 1000);
-updateClock();
-setInterval(function(){ renderPrayer(); }, 60000);
-</script>
-<script>
-/* ================= Quran ================= */
-var SURA_BN = ['আল-ফাতিহা','আল-বাকারা','আলে-ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হুদ','ইউসুফ','আর-রাদ','ইবরাহিম','আল-হিজর','আন-নাহল','আল-ইসরা','আল-কাহফ','মারইয়াম','ত্ব-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কলম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত-তাকভীর','আল-ইনফিতার','আল-মুতাফফিফিন','আল-ইনশিকাক','আল-বুরুজ','আত-তারিক','আল-আলা','আল-গাশিয়া','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আশ-শারহ','আত-তীন','আল-আলাক','আল-কদর','আল-বাইয়্যিনা','আয-যালযালা','আল-আদিয়াত','আল-কারিয়া','আত-তাকাসুর','আল-আসর','আল-হুমাযা','আল-ফীল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরুন','আন-নাসর','আল-মাসাদ','আল-ইখলাস','আল-ফালাক','আন-নাস'];
-var JUZ_NAMES = ['আলিফ লাম মীম','সায়াকুল','তিলকার রুসুল','লান তানালু','ওয়াল মুহসানাত','লা ইউহিব্বুল্লাহ','ওয়া ইযা সামিউ','ওয়া লাও আন্নানা','কালাল মালা','ওয়ালামু','ইয়া আয়্যুহা','ওয়া মা মিন দাব্বা','ওয়া মা উবাররি','রুবামা','সুবহানাল্লাযি','কালাল্লাযি','ইকতারাবা','কাদ আফলাহা','ওয়া কালাল্লাযিনা','আম্মান খালাকা','উতলু মা উহিয়া','ওয়া মান ইয়াকনুত','ওয়া মা লিয়া','ফামান আজলাম','ইলাইহি ইউরাদ্দু','হা মীম','কালা ফামা খাতবুকুম','কাদ সামিউল্লাহ','তাবারাকাল্লাযি','আম্মা ইয়াতাসাআলুন'];
-var QURAN = null, quranTab = 'surah';
-var readerState = { mode: 'surah', idx: 0 };
-var player = $('player');
-var playCtx = null;
-
-function loadQuran(cb, isRetry){
-  if (QURAN){ cb(); return; }
-  fetch('data:application/json;base64,eyJzdXJhaHMiOlt7Im4iOjEsImFyIjoi2bHZhNmS2YHZjtin2KrZkNit2Y7YqdmQIiwiZW4iOiJBbC1GYWF0aWhhIiwicmV2IjoiTWFra2kiLCJjbnQiOjcsImp1eiI6W1swLDFdXSwiYSI6W1si2KjZkNiz2ZLZhdmQINmx2YTZhNmR2Y7Zh9mQINmx2YTYsdmR2Y7YrdmS2YXZjtmw2YbZkCDZsdmE2LHZkdmO2K3ZkNmK2YXZkCIsIuCmtuCngeCmsOCngSDgppXgprDgppvgpr8g4KaG4Kay4KeN4Kay4Ka+4Ka54KawIOCmqOCmvuCmruCnhyDgpq/gpr/gpqjgpr8g4Kaq4Kaw4KauIOCmleCmsOCngeCmo+CmvuCmruCnnywg4KaF4Kak4Ka/IOCmpuCnn+CmvuCmsuCngeClpCJdLFsi2bHZhNmS2K3ZjtmF2ZLYr9mPINmE2ZDZhNmR2Y7Zh9mQINix2Y7YqNmR2ZAg2bHZhNmS2LnZjtmw2YTZjtmF2ZDZitmG2Y4iLCLgpq/gpr7gpqzgpqTgp4Dgp58g4Kaq4KeN4Kaw4Ka24KaC4Ka44Ka+IOCmhuCmsuCnjeCmsuCmvuCmuSDgpqTgpr7gpobgprLgpr7gprAg4Kav4Ka/4Kao4Ka/IOCmuOCmleCmsiDgprjgp4Pgprfgp43gpp/gpr8g4Kac4KaX4Kak4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuClpCJdLFsi2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQIiwi4Kav4Ka/4Kao4Ka/IOCmqOCmv+CmpOCmvuCmqOCnjeCmpCDgpq7gp4fgprngp4fgprDgpqzgpr7gpqgg4KaTIOCmpuCnn+CmvuCmsuCngeClpCJdLFsi2YXZjtmw2YTZkNmD2ZAg2YrZjtmI2ZLZhdmQINmx2YTYr9mR2ZDZitmG2ZAiLCLgpq/gpr/gpqjgpr8g4Kas4Ka/4Kaa4Ka+4KawIOCmpuCmv+CmqOCnh+CmsCDgpq7gpr7gprLgpr/gppXgpaQiXSxbItil2ZDZitmR2Y7Yp9mD2Y4g2YbZjti52ZLYqNmP2K/ZjyDZiNmO2KXZkNmK2ZHZjtin2YPZjiDZhtmO2LPZktiq2Y7YudmQ2YrZhtmPIiwi4KaG4Kau4Kaw4Ka+IOCmj+CmleCmruCmvuCmpOCnjeCmsCDgpqTgp4fgpr7gpq7gpr7gprDgpocg4KaH4Kas4Ka+4Kam4KakIOCmleCmsOCmvyDgpo/gpqzgpoIg4Ka24KeB4Kan4KeB4Kau4Ka+4Kak4KeN4KawIOCmpOCnh+CmvuCmruCmvuCmsOCmhyDgprjgpr7gprngpr7gpq/gp43gpq8g4Kaq4KeN4Kaw4Ka+4Kaw4KeN4Kal4Kao4Ka+IOCmleCmsOCmv+ClpCJdLFsi2bHZh9mS2K/ZkNmG2Y7YpyDZsdmE2LXZkdmQ2LHZjtmw2LfZjiDZsdmE2ZLZhdmP2LPZktiq2Y7ZgtmQ2YrZhdmOIiwi4KaG4Kau4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmuOCmsOCmsiDgpqrgpqUg4Kam4KeH4KaW4Ka+4KaTLCJdLFsi2LXZkNix2Y7ZsNi32Y4g2bHZhNmR2Y7YsNmQ2YrZhtmOINij2Y7ZhtmS2LnZjtmF2ZLYqtmOINi52Y7ZhNmO2YrZktmH2ZDZhdmSINi62Y7ZitmS2LHZkCDZsdmE2ZLZhdmO2LrZkti22Y/ZiNio2ZAg2LnZjtmE2Y7ZitmS2YfZkNmF2ZIg2YjZjtmE2Y7YpyDZsdmE2LbZkdmO2KfZk9mE2ZHZkNmK2YbZjiIsIuCmuOCnhyDgprjgpq7gprjgp43gpqQg4Kay4KeH4Ka+4KaV4KeH4KawIOCmquCmpSwg4Kav4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmpOCngeCmruCmvyDgpqjgp4fgp5/gpr7gpq7gpqQg4Kam4Ka+4KaoIOCmleCmsOCnh+Cmm+ClpCDgpqTgpr7gpqbgp4fgprAg4Kaq4KalIOCmqOCnnywg4Kav4Ka+4Kam4KeH4KawIOCmquCnjeCmsOCmpOCmvyDgpqTgp4fgpr7gpq7gpr7gprAg4KaX4Kac4KasIOCmqOCmvuCmr+Cmv+CmsiDgprngp5/gp4fgppvgp4cg4KaP4Kas4KaCIOCmr+CmvuCmsOCmviDgpqrgpqXgpq3gp43gprDgprfgp43gpp8g4Ka54Kef4KeH4Kab4KeH4KWkIl1dfSx7Im4iOjIsImFyIjoi2KfZhNio2Y7ZgtmO2LHZjtip2ZAiLCJlbiI6IkFsLUJhcWFyYSIsInJldiI6Ik1hZGFuaSIsImNudCI6Mjg2LCJqdXoiOltbMCwxXSxbMTQxLDJdLFsyNTIsM11dLCJhIjpbWyLYqNmQ2LPZktmF2ZAg2bHZhNmE2ZHZjtmH2ZAg2bHZhNix2ZHZjtit2ZLZhdmO2bDZhtmQINmx2YTYsdmR2Y7YrdmQ2YrZhdmQINin2YTZk9mF2ZMiLCLgpobgprLgpr/gpqsg4Kay4Ka+4KauIOCmruCngOCmruClpCJdLFsi2LDZjtmw2YTZkNmD2Y4g2bHZhNmS2YPZkNiq2Y7ZsNio2Y8g2YTZjtinINix2Y7ZitmS2KjZjiDbmyDZgdmQ2YrZh9mQINubINmH2Y/Yr9mL263ZiSDZhNmR2ZDZhNmS2YXZj9iq2ZHZjtmC2ZDZitmG2Y4iLCLgpo8g4Ka44KeH4KaHIOCmleCmv+CmpOCmvuCmrCDgpq/gpr7gpqTgp4cg4KaV4KeH4Ka+4Kao4KaHIOCmuOCmqOCnjeCmpuCnh+CmuSDgpqjgp4fgpofgpaQg4Kaq4KalIOCmquCnjeCmsOCmpuCmsOCnjeCmtuCmqOCmleCmvuCmsOCngCDgpqrgprDgprngp4fgpq/gppfgpr7gprDgpqbgp4fgprAg4Kac4Kao4KeN4KavLCJdLFsi2bHZhNmR2Y7YsNmQ2YrZhtmOINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4g2KjZkNmx2YTZkti62Y7ZitmS2KjZkCDZiNmO2YrZj9mC2ZDZitmF2Y/ZiNmG2Y4g2bHZhNi12ZHZjtmE2Y7ZiNmw2KnZjiDZiNmO2YXZkNmF2ZHZjtinINix2Y7YstmO2YLZktmG2Y7ZsNmH2Y/ZhdmSINmK2Y/ZhtmB2ZDZgtmP2YjZhtmOIiwi4Kav4Ka+4Kaw4Ka+IOCmheCmpuCnh+CmluCmviDgpqzgpr/gprfgp5/gp4fgprAg4KaJ4Kaq4KawIOCmrOCmv+CmtuCnjeCmrOCmvuCmuCDgprjgp43gpqXgpr7gpqrgpqgg4KaV4Kaw4KeHIOCmj+CmrOCmgiDgpqjgpr7gpq7gpr7gpq8g4Kaq4KeN4Kaw4Kak4Ka/4Ka34KeN4Kag4Ka+IOCmleCmsOCnh+ClpCDgpobgprAg4KaG4Kau4Ka/IOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpq/gp4cg4Kaw4KeB4Kav4KeAIOCmpuCmvuCmqCDgppXgprDgp4fgppvgpr8g4Kak4Ka+IOCmpeCnh+CmleCnhyDgpqzgp43gpq/gp58g4KaV4Kaw4KeHIl0sWyLZiNmO2bHZhNmR2Y7YsNmQ2YrZhtmOINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4g2KjZkNmF2Y7Yp9mTINij2Y/Zhtiy2ZDZhNmOINil2ZDZhNmO2YrZktmD2Y4g2YjZjtmF2Y7Yp9mTINij2Y/Zhtiy2ZDZhNmOINmF2ZDZhiDZgtmO2KjZktmE2ZDZg9mOINmI2Y7YqNmQ2bHZhNmS2KHZjtin2K7ZkNix2Y7YqdmQINmH2Y/ZhdmSINmK2Y/ZiNmC2ZDZhtmP2YjZhtmOIiwi4KaP4Kas4KaCIOCmr+CmvuCmsOCmviDgpqzgpr/gprbgp43gpqzgpr7gprgg4Ka44KeN4Kal4Ka+4Kaq4KaoIOCmleCmsOCnh+Cmm+CnhyDgprjgp4fgprjgpqwg4Kas4Ka/4Ka34Kef4KeH4KawIOCmieCmquCmsCDgpq/gpr4g4KaV4Ka/4Kab4KeBIOCmpOCnh+CmvuCmruCmvuCmsCDgpqrgp43gprDgpqTgpr8g4KaF4Kas4Kak4KeA4Kaw4KeN4KajIOCmueCnn+Cnh+Cmm+CnhyDgpo/gpqzgpoIg4Ka44KeH4Ka44KasIOCmrOCmv+Cmt+Cnn+Cnh+CmsCDgpongpqrgprAg4Kav4Ka+IOCmpOCnh+CmvuCmruCmvuCmsCDgpqrgp4LgprDgp43gpqzgpqzgprDgp43gpqTgp4Dgpqbgp4fgprAg4Kaq4KeN4Kaw4Kak4Ka/IOCmheCmrOCmpOCngOCmsOCnjeCmoyDgprngp5/gp4fgppvgp4fgpaQg4KaG4KawIOCmhuCmluCnh+CmsOCmvuCmpOCmleCnhyDgpq/gpr7gprDgpr4g4Kao4Ka/4Ka24KeN4Kaa4Ka/4KakIOCmrOCmsuCnhyDgpqzgpr/gprbgp43gpqzgpr7gprgg4KaV4Kaw4KeH4KWkIl0sWyLYo9mP2Yjbn9mE2Y7ZsNmT2KbZkNmD2Y4g2LnZjtmE2Y7ZidmwINmH2Y/Yr9mL263ZiSDZhdmR2ZDZhiDYsdmR2Y7YqNmR2ZDZh9mQ2YXZkiDbliDZiNmO2KPZj9mI25/ZhNmO2bDZk9im2ZDZg9mOINmH2Y/ZhdmPINmx2YTZktmF2Y/ZgdmS2YTZkNit2Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr7gpocg4Kao4Ka/4Kac4KeH4Kam4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuCmsCDgpqrgppXgp43gprcg4Kal4KeH4KaV4KeHIOCmuOCngeCmquCmpSDgpqrgp43gprDgpr7gpqrgp43gpqQsIOCmhuCmsCDgpqTgpr7gprDgpr7gpocg4Kav4Kal4Ka+4Kaw4KeN4KalIOCmuOCmq+CmsuCmleCmvuCmruClpCJdLFsi2KXZkNmG2ZHZjiDZsdmE2ZHZjtiw2ZDZitmG2Y4g2YPZjtmB2Y7YsdmP2YjYp9ufINiz2Y7ZiNmO2KfZk9ih2Ywg2LnZjtmE2Y7ZitmS2YfZkNmF2ZIg2KHZjtij2Y7Zhtiw2Y7YsdmS2KrZjtmH2Y/ZhdmSINij2Y7ZhdmSINmE2Y7ZhdmSINiq2Y/Zhtiw2ZDYsdmS2YfZj9mF2ZIg2YTZjtinINmK2Y/YpNmS2YXZkNmG2Y/ZiNmG2Y4iLCLgpqjgpr/gprbgp43gpprgpr/gpqTgpocg4Kav4Ka+4Kaw4Ka+IOCmleCmvuCmq+Cnh+CmsCDgprngp5/gp4fgppvgp4cg4Kak4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmhuCmquCmqOCmvyDgpq3gp58g4Kaq4KeN4Kaw4Kam4Kaw4KeN4Ka24KaoIOCmleCmsOCngeCmqCDgpobgprAg4Kao4Ka+4KaHIOCmleCmsOCngeCmqCDgpqTgpr7gpqTgp4cg4KaV4Ka/4Kab4KeB4KaHIOCmhuCmuOCnhyDgpq/gpr7gp58g4Kao4Ka+LCDgpqTgpr7gprDgpr4g4KaI4Kau4Ka+4KaoIOCmhuCmqOCmrOCnhyDgpqjgpr7gpaQiXSxbItiu2Y7YqtmO2YXZjiDZsdmE2YTZkdmO2YfZjyDYudmO2YTZjtmJ2bAg2YLZj9mE2Y/ZiNio2ZDZh9mQ2YXZkiDZiNmO2LnZjtmE2Y7ZidmwINiz2Y7ZhdmS2LnZkNmH2ZDZhdmSINuWINmI2Y7YudmO2YTZjtmJ2bDZkyDYo9mO2KjZkti12Y7ZsNix2ZDZh9mQ2YXZkiDYutmQ2LTZjtmw2YjZjtip2YzbrSDbliDZiNmO2YTZjtmH2Y/ZhdmSINi52Y7YsNmO2KfYqNmMINi52Y7YuNmQ2YrZhdmM260iLCLgpobgprLgp43gprLgpr7gprkg4Kak4Ka+4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmleCmsOCmoyDgpo/gpqzgpoIg4Kak4Ka+4Kam4KeH4KawIOCmleCmvuCmqOCmuOCmruCnguCmuSDgpqzgpqjgp43gpqcg4KaV4Kaw4KeHIOCmpuCmv+Cnn+Cnh+Cmm+Cnh+CmqCwg4KaG4KawIOCmpOCmvuCmpuCnh+CmsCDgpprgp4fgpr7gppbgprjgpq7gp4Lgprkg4Kaq4Kaw4KeN4Kam4Ka+4KefIOCmouCnh+CmleCnhyDgpqbgpr/gp5/gp4fgppvgp4fgpqjgpaQg4KaG4KawIOCmpOCmvuCmpuCnh+CmsCDgppzgpqjgp43gpq8g4Kaw4Kef4KeH4Kab4KeHIOCmleCmoOCnh+CmvuCmsCDgprbgpr7gprjgp43gpqTgpr/gpaQiXSxbItmI2Y7ZhdmQ2YbZjiDZsdmE2YbZkdmO2KfYs9mQINmF2Y7ZhiDZitmO2YLZj9mI2YTZjyDYodmO2KfZhdmO2YbZkdmO2Kcg2KjZkNmx2YTZhNmR2Y7Zh9mQINmI2Y7YqNmQ2bHZhNmS2YrZjtmI2ZLZhdmQINmx2YTZktih2Y7Yp9iu2ZDYsdmQINmI2Y7ZhdmO2Kcg2YfZj9mFINio2ZDZhdmP2KTZktmF2ZDZhtmQ2YrZhtmOIiwi4KaG4KawIOCmruCmvuCmqOCngeCmt+Cnh+CmsCDgpq7gpqfgp43gpq/gp4cg4KaV4Ka/4Kab4KeBIOCmsuCnh+CmvuCmlSDgpo/gpq7gpqgg4Kaw4Kef4KeH4Kab4KeHIOCmr+CmvuCmsOCmviDgpqzgprLgp4csIOCmhuCmruCmsOCmviDgpobgprLgp43gprLgpr7gprkg4KaTIOCmquCmsOCmleCmvuCmsuCnh+CmsCDgpqrgp43gprDgpqTgpr8g4KaI4Kau4Ka+4KaoIOCmj+CmqOCnh+Cmm+CmvyDgpoXgpqXgppog4KaG4Kam4KeH4KeXIOCmpOCmvuCmsOCmviDgpojgpq7gpr7gpqjgpqbgpr7gprAg4Kao4Kef4KWkIl0sWyLZitmP2K7Zjtmw2K/ZkNi52Y/ZiNmG2Y4g2bHZhNmE2ZHZjtmH2Y4g2YjZjtmx2YTZkdmO2LDZkNmK2YbZjiDYodmO2KfZhdmO2YbZj9mI2KfbnyDZiNmO2YXZjtinINmK2Y7YrtmS2K/Zjti52Y/ZiNmG2Y4g2KXZkNmE2ZHZjtin2ZMg2KPZjtmG2YHZj9iz2Y7Zh9mP2YXZkiDZiNmO2YXZjtinINmK2Y7YtNmS2LnZj9ix2Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr4g4KaG4Kay4KeN4Kay4Ka+4Ka5IOCmj+CmrOCmgiDgpojgpq7gpr7gpqjgpqbgpr7gprDgppfgpqPgppXgp4cg4Kan4KeH4Ka+4KaB4KaV4Ka+IOCmpuCnh+Cnn+ClpCDgpoXgpqXgppog4KaP4Kak4KeHIOCmpOCmvuCmsOCmviDgpqjgpr/gppzgp4fgpqbgp4fgprDgppXgp4cg4Kab4Ka+4Kec4Ka+IOCmheCmqOCnjeCmryDgppXgpr7gpongppXgp4cg4Kan4KeH4Ka+4KaB4KaV4Ka+IOCmpuCnh+CnnyDgpqjgpr4g4KaF4Kal4KaaIOCmpOCmvuCmsOCmviDgpqTgpr4g4KaF4Kao4KeB4Kat4KasIOCmleCmsOCmpOCnhyDgpqrgpr7gprDgp4cg4Kao4Ka+4KWkIl0sWyLZgdmQ2Ykg2YLZj9mE2Y/ZiNio2ZDZh9mQ2YUg2YXZkdmO2LHZjti22YzbrSDZgdmO2LLZjtin2K/ZjtmH2Y/ZhdmPINmx2YTZhNmR2Y7Zh9mPINmF2Y7YsdmO2LbZi9ut2Kcg25Yg2YjZjtmE2Y7Zh9mP2YXZkiDYudmO2LDZjtin2KjZjCDYo9mO2YTZkNmK2YXZjNuiINio2ZDZhdmO2Kcg2YPZjtin2YbZj9mI2KfbnyDZitmO2YPZktiw2ZDYqNmP2YjZhtmOIiwi4Kak4Ka+4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmg+CmleCmsOCmoyDgpqzgp43gpq/gpqfgpr/gppfgp43gprDgprjgp43gpqQg4KaG4KawIOCmhuCmsuCnjeCmsuCmvuCmuSDgpqTgpr7gpqbgp4fgprAg4Kas4KeN4Kav4Kan4Ka/IOCmhuCmsOCnh+CmviDgpqzgpr7gp5zgpr/gp5/gp4cg4Kam4Ka/4Kef4KeH4Kab4KeH4Kao4KWkIOCmrOCmuOCnjeCmpOCngeCmpOCmgyDgpqTgpr7gpqbgp4fgprAg4Kac4Kao4KeN4KavIOCmqOCmv+CmsOCnjeCmp+CmvuCmsOCmv+CmpCDgprDgp5/gp4fgppvgp4cg4Kat4Kef4Ka+4Kas4Ka5IOCmhuCmr+CmvuCmrCwg4Kak4Ka+4Kam4KeH4KawIOCmruCmv+CmpeCnjeCmr+CmvuCmmuCmvuCmsOCnh+CmsCDgpqbgprDgp4HgpqjgpaQiXSxbItmI2Y7YpdmQ2LDZjtinINmC2ZDZitmE2Y4g2YTZjtmH2Y/ZhdmSINmE2Y7YpyDYqtmP2YHZktiz2ZDYr9mP2YjYp9ufINmB2ZDZiSDZsdmE2ZLYo9mO2LHZkti22ZAg2YLZjtin2YTZj9mI2ZPYp9ufINil2ZDZhtmR2Y7ZhdmO2Kcg2YbZjtit2ZLZhtmPINmF2Y/YtdmS2YTZkNit2Y/ZiNmG2Y4iLCLgpobgprAg4Kav4KaW4KaoIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqzgprLgpr4g4Ka54KefIOCmr+Cnhywg4Kam4KeB4Kao4Ka/4Kef4Ka+4KawIOCmrOCngeCmleCnhyDgpqbgpr7gppngp43gppfgpr4t4Ka54Ka+4KaZ4KeN4KaX4Ka+4Kau4Ka+IOCmuOCng+Cmt+CnjeCmn+CmvyDgppXgprDgp4fgpr4g4Kao4Ka+LCDgpqTgppbgpqgg4Kak4Ka+4Kaw4Ka+IOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmpOCnh+CmviDgpq7gp4Dgpq7gpr7gpoLgprjgpr7gprAg4Kaq4KalIOCmheCmrOCmsuCmruCnjeCmrOCmqCDgppXgprDgp4fgppvgpr/gpaQiXSxbItij2Y7ZhNmO2KfZkyDYpdmQ2YbZkdmO2YfZj9mF2ZIg2YfZj9mF2Y8g2bHZhNmS2YXZj9mB2ZLYs9mQ2K/Zj9mI2YbZjiDZiNmO2YTZjtmw2YPZkNmGINmE2ZHZjtinINmK2Y7YtNmS2LnZj9ix2Y/ZiNmG2Y4iLCLgpq7gpqjgp4cg4Kaw4KeH4KaW4KeH4Ka+LCDgpqTgpr7gprDgpr7gpocg4Ka54Ka+4KaZ4KeN4KaX4Ka+4Kau4Ka+IOCmuOCng+Cmt+CnjeCmn+Cmv+CmleCmvuCmsOCngCwg4KaV4Ka/4Kao4KeN4Kak4KeBIOCmpOCmvuCmsOCmviDgpqTgpr4g4KaJ4Kaq4Kay4Kas4KeN4Kan4Ka/IOCmleCmsOCnhyDgpqjgpr7gpaQiXSxbItmI2Y7YpdmQ2LDZjtinINmC2ZDZitmE2Y4g2YTZjtmH2Y/ZhdmSINih2Y7Yp9mF2ZDZhtmP2YjYp9ufINmD2Y7ZhdmO2KfZkyDYodmO2KfZhdmO2YbZjiDZsdmE2YbZkdmO2KfYs9mPINmC2Y7Yp9mE2Y/ZiNmT2KfbnyDYo9mO2YbZj9ik2ZLZhdmQ2YbZjyDZg9mO2YXZjtin2ZMg2KHZjtin2YXZjtmG2Y4g2bHZhNiz2ZHZj9mB2Y7Zh9mO2KfZk9ih2Y8g25cg2KPZjtmE2Y7Yp9mTINil2ZDZhtmR2Y7Zh9mP2YXZkiDZh9mP2YXZjyDZsdmE2LPZkdmP2YHZjtmH2Y7Yp9mT2KHZjyDZiNmO2YTZjtmw2YPZkNmGINmE2ZHZjtinINmK2Y7YudmS2YTZjtmF2Y/ZiNmG2Y4iLCLgpobgprAg4Kav4KaW4KaoIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqzgprLgpr4g4Ka54KefLCDgpoXgpqjgp43gpq/gpr7gpqjgp43gpq/gprDgpr4g4Kav4KeH4Kat4Ka+4Kas4KeHIOCmiOCmruCmvuCmqCDgpo/gpqjgp4fgppvgp4cg4Kak4KeH4Ka+4Kau4Kaw4Ka+4KaTIOCmuOCnh+CmreCmvuCmrOCnhyDgpojgpq7gpr7gpqgg4KaG4KaoLCDgpqTgppbgpqgg4Kak4Ka+4Kaw4Ka+IOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+4KaTIOCmleCmvyDgpojgpq7gpr7gpqgg4KaG4Kao4KasIOCmrOCnh+CmvuCmleCmvuCmpuCnh+CmsOCmhyDgpq7gpqQhIOCmruCmqOCnhyDgprDgp4fgppbgp4fgpr4sIOCmquCnjeCmsOCmleCng+CmpOCmquCmleCnjeCmt+CnhyDgpqTgpr7gprDgpr7gpocg4Kas4KeH4Ka+4KaV4Ka+LCDgppXgpr/gpqjgp43gpqTgp4Eg4Kak4Ka+4Kaw4Ka+IOCmpOCmviDgpqzgp4fgpr7gpp3gp4cg4Kao4Ka+4KWkIl0sWyLZiNmO2KXZkNiw2Y7YpyDZhNmO2YLZj9mI2KfbnyDZsdmE2ZHZjtiw2ZDZitmG2Y4g2KHZjtin2YXZjtmG2Y/ZiNin258g2YLZjtin2YTZj9mI2ZPYp9ufINih2Y7Yp9mF2Y7ZhtmR2Y7YpyDZiNmO2KXZkNiw2Y7YpyDYrtmO2YTZjtmI2ZLYp9ufINil2ZDZhNmO2YnZsCDYtNmO2YrZjtmw2LfZkNmK2YbZkNmH2ZDZhdmSINmC2Y7Yp9mE2Y/ZiNmT2KfbnyDYpdmQ2YbZkdmO2Kcg2YXZjti52Y7Zg9mP2YXZkiDYpdmQ2YbZkdmO2YXZjtinINmG2Y7YrdmS2YbZjyDZhdmP2LPZktiq2Y7Zh9mS2LLZkNih2Y/ZiNmG2Y4iLCLgpobgprAg4Kak4Ka+4Kaw4Ka+IOCmr+CmluCmqCDgpojgpq7gpr7gpqjgpqbgpr7gprDgpqbgp4fgprAg4Ka44Ka+4Kal4KeHIOCmruCmv+CmtuCnhywg4Kak4KaW4KaoIOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmiOCmruCmvuCmqCDgpo/gpqjgp4fgppvgpr/gpaQg4KaG4Kas4Ka+4KawIOCmr+CmluCmqCDgpqTgpr7gpqbgp4fgprAg4Ka24Kef4Kak4Ka+4Kao4Kam4KeH4KawIOCmuOCmvuCmpeCnhyDgpo/gppXgpr7gpqjgp43gpqTgp4cg4Ka44Ka+4KaV4KeN4Ka34Ka+4KeOIOCmleCmsOCnhywg4Kak4KaW4KaoIOCmrOCmsuCnhywg4KaG4Kau4Kaw4Ka+IOCmpOCnh+CmvuCmruCmvuCmpuCnh+CmsCDgprjgpr7gpqXgp4cg4Kaw4Kef4KeH4Kab4Ka/4KWkIOCmhuCmruCmsOCmviDgpqTgp4fgpr4gKOCmruCngeCmuOCmsuCmruCmvuCmqOCmpuCnh+CmsCDgprjgpr7gpqXgp4cpIOCmieCmquCmueCmvuCmuCDgppXgprDgpr8g4Kau4Ka+4Kak4KeN4Kaw4Ka+4KWkIl0sWyLZsdmE2YTZkdmO2YfZjyDZitmO2LPZktiq2Y7Zh9mS2LLZkNim2Y8g2KjZkNmH2ZDZhdmSINmI2Y7ZitmO2YXZj9iv2ZHZj9mH2Y/ZhdmSINmB2ZDZiSDYt9mP2LrZktmK2Y7ZsNmG2ZDZh9mQ2YXZkiDZitmO2LnZktmF2Y7Zh9mP2YjZhtmOIiwi4Kas4Kaw4KaCIOCmhuCmsuCnjeCmsuCmvuCmueCmhyDgpqTgpr7gpqbgp4fgprAg4Ka44Ka+4Kal4KeHIOCmieCmquCmueCmvuCmuCDgppXgprDgp4fgpqjgpaQg4KaG4KawIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpqTgpr/gpqjgpr8g4Kab4KeH4Kec4KeHIOCmpuCmv+Cnn+Cnh+Cmm+Cnh+CmqCDgpq/gp4fgpqgg4Kak4Ka+4Kaw4Ka+IOCmqOCmv+CmnOCnh+CmpuCnh+CmsCDgpoXgprngpoLgppXgpr7gprAg4KaTIOCmleCngeCmruCmpOCmsuCmrOCnhyDgprngp5/gprDgpr7gpqgg4KaTIOCmquCnh+CmsOCnh+CmtuCmvuCmqCDgpqXgpr7gppXgp4fgpaQiXSxbItij2Y/ZiNuf2YTZjtmw2ZPYptmQ2YPZjiDZsdmE2ZHZjtiw2ZDZitmG2Y4g2bHYtNmS2KrZjtix2Y7ZiNmP2KfbnyDZsdmE2LbZkdmO2YTZjtmw2YTZjtip2Y4g2KjZkNmx2YTZktmH2Y/Yr9mO2YnZsCDZgdmO2YXZjtinINix2Y7YqNmQ2K3ZjtiqINiq2ZHZkNis2Y7ZsNix2Y7YqtmP2YfZj9mF2ZIg2YjZjtmF2Y7YpyDZg9mO2KfZhtmP2YjYp9ufINmF2Y/Zh9mS2KrZjtiv2ZDZitmG2Y4iLCLgpqTgpr7gprDgpr4g4Ka44KeHIOCmuOCmruCmuOCnjeCmpCDgprLgp4fgpr7gppUsIOCmr+CmvuCmsOCmviDgprngp4fgpqbgpr7gp5/gp4fgpqTgp4fgprAg4Kas4Ka/4Kao4Ka/4Kau4Kef4KeHIOCml+Cnh+CmvuCmruCmsOCmvuCmueCngCDgppbgprDgpr/gpqYg4KaV4Kaw4KeH4KWkIOCmrOCmuOCnjeCmpOCngeCmpOCmgyDgpqTgpr7gprDgpr4g4Kak4Ka+4Kam4KeH4KawIOCmjyDgpqzgp43gpq/gpqzgprjgpr7gp58g4Kay4Ka+4Kat4Kas4Ka+4KaoIOCmueCmpOCnhyDgpqrgpr7gprDgp4fgpqjgpr8g4KaP4Kas4KaCIOCmpOCmvuCmsOCmviDgprngp4fgpqbgpr7gp5/gp4fgpqTgppMg4Kay4Ka+4KatIOCmleCmsOCmpOCnhyDgpqrgpr7gprDgp4fgpqjgpr/gpaQiXSxbItmF2Y7Yq9mO2YTZj9mH2Y/ZhdmSINmD2Y7ZhdmO2KvZjtmE2ZAg2bHZhNmR2Y7YsNmQ2Ykg2bHYs9mS2KrZjtmI2ZLZgtmO2K/ZjiDZhtmO2KfYsdmL263YpyDZgdmO2YTZjtmF2ZHZjtin2ZMg2KPZjti22Y7Yp9mT2KHZjtiq2ZIg2YXZjtinINit2Y7ZiNmS2YTZjtmH2Y/bpSDYsNmO2YfZjtio2Y4g2bHZhNmE2ZHZjtmH2Y8g2KjZkNmG2Y/ZiNix2ZDZh9mQ2YXZkiDZiNmO2KrZjtix2Y7Zg9mO2YfZj9mF2ZIg2YHZkNmJINi42Y/ZhNmP2YXZjtmw2KrZjduiINmE2ZHZjtinINmK2Y/YqNmS2LXZkNix2Y/ZiNmG2Y4iLCLgpqTgpr7gpqbgp4fgprAg4KaF4Kas4Ka44KeN4Kal4Ka+IOCmuOCnhyDgpqzgp43gpq/gppXgp43gpqTgpr/gprAg4Kau4KakLCDgpq/gp4cg4Kay4KeH4Ka+4KaVIOCmleCnh+CmvuCmpeCmvuCmkyDgpobgppfgp4Hgpqgg4Kac4KeN4Kas4Ka+4Kay4Ka+4Kay4KeH4Ka+IOCmj+CmrOCmgiDgpqTgpr7gprAg4Kaa4Ka+4Kaw4Kam4Ka/4KaV4KaV4Ka+4KawIOCmuOCmrOCmleCmv+Cmm+CngeCmleCnhyDgpq/gppbgpqgg4KaG4KaX4KeB4KaoIOCmuOCnjeCmquCmt+CnjeCmnyDgppXgprDgp4cg4Kak4KeB4Kay4Kay4KeH4Ka+LCDgpqDgpr/gppUg4KaP4Kau4Kao4Ka/IOCmuOCmruCnnyDgpobgprLgp43gprLgpr7gprkg4Kak4Ka+4KawIOCmmuCmvuCmsOCmpuCmv+CmleCnh+CmsCDgpobgprLgp4fgpr7gppXgp4cg4KaJ4Kag4Ka/4Kef4KeHIOCmqOCmv+CmsuCnh+CmqCDgpo/gpqzgpoIg4Kak4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmheCmqOCnjeCmp+CmleCmvuCmsOCnhyDgppvgp4fgp5zgp4cg4Kam4Ka/4Kay4KeH4Kao4KWkIOCmq+CmsuCnhywg4Kak4Ka+4Kaw4Ka+IOCmleCmv+Cmm+CngeCmhyDgpqbgp4fgppbgpqTgp4cg4Kaq4Ka+4KefIOCmqOCmvuClpCJdLFsi2LXZj9mF2ZHZjNuiINio2Y/Zg9mS2YXZjCDYudmP2YXZktmJ2YzbrSDZgdmO2YfZj9mF2ZIg2YTZjtinINmK2Y7YsdmS2KzZkNi52Y/ZiNmG2Y4iLCLgpqTgpr7gprDgpr4g4Kas4Kan4Ka/4KawLCDgpq7gp4LgppUg4KaTIOCmheCmqOCnjeCmp+ClpCDgprjgp4HgpqTgprDgpr7gpoIg4Kak4Ka+4Kaw4Ka+IOCmq+Cmv+CmsOCnhyDgpobgprjgpqzgp4cg4Kao4Ka+4KWkIl0sWyLYo9mO2YjZkiDZg9mO2LXZjtmK2ZHZkNio2Y3boiDZhdmR2ZDZhtmOINmx2YTYs9mR2Y7ZhdmO2KfZk9ih2ZAg2YHZkNmK2YfZkCDYuNmP2YTZj9mF2Y7ZsNiq2YzbrSDZiNmO2LHZjti52ZLYr9mM260g2YjZjtio2Y7YsdmS2YLZjNutINmK2Y7YrNmS2LnZjtmE2Y/ZiNmG2Y4g2KPZjti12Y7ZsNio2ZDYudmO2YfZj9mF2ZIg2YHZkNmJ2ZMg2KHZjtin2LDZjtin2YbZkNmH2ZDZhSDZhdmR2ZDZhtmOINmx2YTYtdmR2Y7ZiNmO2bDYudmQ2YLZkCDYrdmO2LDZjtix2Y4g2bHZhNmS2YXZjtmI2ZLYqtmQINuaINmI2Y7ZsdmE2YTZkdmO2YfZjyDZhdmP2K3ZkNmK2LfZjNuiINio2ZDZsdmE2ZLZg9mO2bDZgdmQ2LHZkNmK2YbZjiIsIuCmhuCmsCDgpqTgpr7gpqbgp4fgprAg4KaJ4Kam4Ka+4Ka54Kaw4KajIOCmuOCnh+CmuOCmrCDgprLgp4fgpr7gppXgp4fgprAg4Kau4KakIOCmr+CmvuCmsOCmviDgpqbgp4HgprDgp43gpq/gp4fgpr7gppfgpqrgp4LgprDgp43gpqMg4Kad4Kec4KeH4Ka+IOCmsOCmvuCmpOCnhyDgpqrgpqUg4Kaa4Kay4KeHLCDgpq/gpr7gpqTgp4cg4Kal4Ka+4KaV4KeHIOCmhuCmgeCmp+CmvuCmsCwg4KaX4Kaw4KeN4Kac4KaoIOCmkyDgpqzgpr/gpqbgp43gpq/gp4Hgp47gpprgpq7gppXgpaQg4Kau4KeD4Kak4KeN4Kav4KeB4KawIOCmreCnn+CnhyDgppfgprDgp43gppzgpqjgp4fgprAg4Ka44Kau4KefIOCmleCmvuCmqOCnhyDgpobgppngp43gppfgp4HgprIg4Kam4Ka/4Kef4KeHIOCmsOCmleCnjeCmt+CmviDgpqrgp4fgpqTgp4cg4Kaa4Ka+4Kef4KWkIOCmheCmpeCmmiDgprjgpq7gprjgp43gpqQg4KaV4Ka+4Kar4KeH4Kaw4KaHIOCmhuCmsuCnjeCmsuCmvuCmuSDgppXgprDgp43gpqTgp4PgppUg4Kaq4Kaw4Ka/4Kas4KeH4Ka34KeN4Kag4Ka/4Kak4KWkIl0sWyLZitmO2YPZjtin2K/ZjyDZsdmE2ZLYqNmO2LHZktmC2Y8g2YrZjtiu2ZLYt9mO2YHZjyDYo9mO2KjZkti12Y7ZsNix2Y7Zh9mP2YXZkiDbliDZg9mP2YTZkdmO2YXZjtin2ZMg2KPZjti22Y7Yp9mT2KHZjiDZhNmO2YfZj9mFINmF2ZHZjti02Y7ZiNmS2KfbnyDZgdmQ2YrZh9mQINmI2Y7YpdmQ2LDZjtin2ZMg2KPZjti42ZLZhNmO2YXZjiDYudmO2YTZjtmK2ZLZh9mQ2YXZkiDZgtmO2KfZhdmP2YjYp9ufINuaINmI2Y7ZhNmO2YjZkiDYtNmO2KfZk9ih2Y4g2bHZhNmE2ZHZjtmH2Y8g2YTZjtiw2Y7Zh9mO2KjZjiDYqNmQ2LPZjtmF2ZLYudmQ2YfZkNmF2ZIg2YjZjtij2Y7YqNmS2LXZjtmw2LHZkNmH2ZDZhdmSINuaINil2ZDZhtmR2Y4g2bHZhNmE2ZHZjtmH2Y4g2LnZjtmE2Y7ZidmwINmD2Y/ZhNmR2ZAg2LTZjtmJ2ZLYodmN26Ig2YLZjtiv2ZDZitix2YzbrSIsIuCmrOCmv+CmpuCnjeCmr+CngeCmpOCmvuCmsuCnh+CmvuCmleCnhyDgpq/gppbgpqgg4Ka44Ka+4Kau4Ka+4Kao4KeN4KavIOCmhuCmsuCnh+CmvuCmleCmv+CmpCDgprngp58sIOCmpOCmluCmqCDgppXgpr/gppvgp4Hgpp/gpr4g4Kaq4KalIOCmmuCmsuCnh+ClpCDgpobgpqzgpr7gprAg4Kav4KaW4KaoIOCmheCmqOCnjeCmp+CmleCmvuCmsCDgprngp5/gp4cg4Kav4Ka+4KefLCDgpqTgppbgpqgg4Kag4Ka+4KaB4KefIOCmpuCmvuCmgeCnnOCmv+Cnn+CnhyDgpqXgpr7gppXgp4fgpaQg4Kav4Kam4Ka/IOCmhuCmsuCnjeCmsuCmvuCmuSDgpofgpprgp43gppvgpr4g4KaV4Kaw4KeH4KaoLCDgpqTgpr7gprngprLgp4cg4Kak4Ka+4Kam4KeH4KawIOCmtuCnjeCmsOCmrOCmo+CmtuCmleCnjeCmpOCmvyDgppMg4Kam4KeD4Ka34KeN4Kaf4Ka/4Ka24KaV4KeN4Kak4Ka/IOCmm+Cmv+CmqOCmv+Cnn+CnhyDgpqjgpr/gpqTgp4cg4Kaq4Ka+4Kaw4KeH4Kao4KWkIOCmhuCmsuCnjeCmsuCmvuCmuSDgpq/gpr7gpqzgpqTgp4Dgp58g4Kas4Ka/4Ka34Kef4KeH4KawIOCmieCmquCmsCDgprjgprDgp43gpqzgpq7gp58g4KaV4KeN4Ka34Kau4Kak4Ka+4Ka24KeA4Kay4KWkIl0sWyLZitmO2bDZk9ij2Y7ZitmR2Y/Zh9mO2Kcg2bHZhNmG2ZHZjtin2LPZjyDZsdi52ZLYqNmP2K/Zj9mI2KfbnyDYsdmO2KjZkdmO2YPZj9mF2Y8g2bHZhNmR2Y7YsNmQ2Ykg2K7ZjtmE2Y7ZgtmO2YPZj9mF2ZIg2YjZjtmx2YTZkdmO2LDZkNmK2YbZjiDZhdmQ2YYg2YLZjtio2ZLZhNmQ2YPZj9mF2ZIg2YTZjti52Y7ZhNmR2Y7Zg9mP2YXZkiDYqtmO2KrZkdmO2YLZj9mI2YbZjiIsIuCmueCnhyDgpq7gpr7gpqjgpqwg4Ka44Kau4Ka+4KacISDgpqTgp4fgpr7gpq7gprDgpr4g4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmvuCmsCDgpo/gpqzgpr7gpqbgpqQg4KaV4KawLCDgpq/gpr/gpqjgpr8g4Kak4KeH4Ka+4Kau4Ka+4Kam4Ka/4KaX4KaV4KeHIOCmj+CmrOCmgiDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4Kaq4KeC4Kaw4KeN4Kas4Kas4Kaw4KeN4Kak4KeA4Kam4Ka/4KaX4KaV4KeHIOCmuOCng+Cmt+CnjeCmn+CmvyDgppXgprDgp4fgppvgp4fgpqjgpaQg4Kak4Ka+4Kak4KeHIOCmhuCmtuCmviDgppXgprDgpr4g4Kav4Ka+4KefLCDgpqTgp4fgpr7gpq7gprDgpr4g4Kaq4Kaw4Ka54KeH4Kav4KaX4Ka+4Kaw4KeAIOCmheCmsOCnjeCmnOCmqCDgppXgprDgpqTgp4cg4Kaq4Ka+4Kaw4Kas4KeH4KWkIl0sWyLZsdmE2ZHZjtiw2ZDZiSDYrNmO2LnZjtmE2Y4g2YTZjtmD2Y/ZhdmPINmx2YTZktij2Y7YsdmS2LbZjiDZgdmQ2LHZjtmw2LTZi9ut2Kcg2YjZjtmx2YTYs9mR2Y7ZhdmO2KfZk9ih2Y4g2KjZkNmG2Y7Yp9mT2KHZi9utINmI2Y7Yo9mO2YbYstmO2YTZjiDZhdmQ2YbZjiDZsdmE2LPZkdmO2YXZjtin2ZPYodmQINmF2Y7Yp9mT2KHZi9utINmB2Y7Yo9mO2K7Zktix2Y7YrNmOINio2ZDZh9mQ26Yg2YXZkNmG2Y4g2bHZhNir2ZHZjtmF2Y7YsdmO2bDYqtmQINix2ZDYstmS2YLZi9ut2Kcg2YTZkdmO2YPZj9mF2ZIg25Yg2YHZjtmE2Y7YpyDYqtmO2KzZkti52Y7ZhNmP2YjYp9ufINmE2ZDZhNmR2Y7Zh9mQINij2Y7Zhtiv2Y7Yp9iv2YvbrdinINmI2Y7Yo9mO2YbYqtmP2YXZkiDYqtmO2LnZktmE2Y7ZhdmP2YjZhtmOIiwi4Kav4KeHIOCmquCmrOCmv+CmpOCnjeCmsOCmuOCmpOCnjeCmpOCmviDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4Kac4Kao4KeN4KavIOCmreCnguCmruCmv+CmleCnhyDgpqzgpr/gppvgpr7gpqjgpr4g4KaP4Kas4KaCIOCmhuCmleCmvuCmtuCmleCnhyDgppvgpr7gpqYg4Ka44KeN4Kas4Kaw4KeC4KaqIOCmuOCnjeCmpeCmvuCmquCmqCDgppXgprDgp4cg4Kam4Ka/4Kef4KeH4Kab4KeH4KaoLCDgpobgprAg4KaG4KaV4Ka+4Ka2IOCmpeCnh+CmleCnhyDgpqrgpr7gpqjgpr8g4Kas4Kaw4KeN4Ka34KajIOCmleCmsOCnhyDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4Kac4Kao4KeN4KavIOCmq+Cmsi3gpqvgprjgprIg4KaJ4KeO4Kaq4Ka+4Kam4KaoIOCmleCmsOCnh+Cmm+Cnh+CmqCDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprAg4KaW4Ka+4Kam4KeN4KavIOCmueCmv+CmuOCmvuCmrOCnh+ClpCDgpoXgpqTgpo/gpqwsIOCmhuCmsuCnjeCmsuCmvuCmueCmsCDgprjgpr7gpqXgp4cg4Kak4KeH4Ka+4Kau4Kaw4Ka+IOCmheCmqOCnjeCmryDgppXgpr7gppXgp4fgppMg4Ka44Kau4KaV4KaV4KeN4Ka3IOCmleCmsOCnh+CmviDgpqjgpr7gpaQg4Kas4Ka44KeN4Kak4KeB4Kak4KaDIOCmj+CmuOCmrCDgpqTgp4fgpr7gpq7gprDgpr4g4Kac4Ka+4Kao4KWkIl0sWyLZiNmO2KXZkNmGINmD2Y/Zhtiq2Y/ZhdmSINmB2ZDZiSDYsdmO2YrZktio2Y3boiDZhdmR2ZDZhdmR2Y7YpyDZhtmO2LLZkdmO2YTZktmG2Y7YpyDYudmO2YTZjtmJ2bAg2LnZjtio2ZLYr9mQ2YbZjtinINmB2Y7Yo9mS2KrZj9mI2KfbnyDYqNmQ2LPZj9mI2LHZjtip2Y3boiDZhdmR2ZDZhiDZhdmR2ZDYq9mS2YTZkNmH2ZDbpiDZiNmO2bHYr9mS2LnZj9mI2KfbnyDYtNmP2YfZjtiv2Y7Yp9mT2KHZjtmD2Y/ZhSDZhdmR2ZDZhiDYr9mP2YjZhtmQINmx2YTZhNmR2Y7Zh9mQINil2ZDZhiDZg9mP2YbYqtmP2YXZkiDYtdmO2bDYr9mQ2YLZkNmK2YbZjiIsIuCmj+CmpOCmpuCmuOCmruCnjeCmquCmsOCnjeCmleCnhyDgpq/gpqbgpr8g4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4KawIOCmleCnh+CmvuCmqCDgprjgpqjgp43gpqbgp4fgprkg4Kal4Ka+4KaV4KeHIOCmr+CmviDgpobgpq7gpr8g4KaG4Kau4Ka+4KawIOCmrOCmvuCmqOCnjeCmpuCmvuCmsCDgpqrgp43gprDgpqTgpr8g4KaF4Kas4Kak4KeA4Kaw4KeN4KajIOCmleCmsOCnh+Cmm+Cmvywg4Kak4Ka+4Ka54Kay4KeHIOCmj+CmsCDgpq7gpqQg4KaP4KaV4Kaf4Ka/IOCmuOCnguCmsOCmviDgprDgpprgpqjgpr4g4KaV4Kaw4KeHIOCmqOCmv+Cnn+CnhyDgpo/gprjgpaQg4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4KawIOCmuOCnh+CmuOCmrCDgprjgpr7gprngpr7gpq/gp43gpq/gppXgpr7gprDgp4Dgpqbgp4fgprDgppXgp4cg4Ka44KaZ4KeN4KaX4KeHIOCmqOCmvuCmky3gpo/gppUg4KaG4Kay4KeN4Kay4Ka+4Ka54KaV4KeHIOCmm+CmvuCnnOCmviwg4Kav4Kam4Ka/IOCmpOCnh+CmvuCmruCmsOCmviDgprjgpqTgp43gpq/gpqzgpr7gpqbgp4Ag4Ka54Kef4KeHIOCmpeCmvuCmleCnh+CmvuClpCJdLFsi2YHZjtil2ZDZhiDZhNmR2Y7ZhdmSINiq2Y7ZgdmS2LnZjtmE2Y/ZiNin258g2YjZjtmE2Y7ZhiDYqtmO2YHZkti52Y7ZhNmP2YjYp9ufINmB2Y7Zsdiq2ZHZjtmC2Y/ZiNin258g2bHZhNmG2ZHZjtin2LHZjiDZsdmE2ZHZjtiq2ZDZiSDZiNmO2YLZj9mI2K/Zj9mH2Y7YpyDZsdmE2YbZkdmO2KfYs9mPINmI2Y7ZsdmE2ZLYrdmQ2KzZjtin2LHZjtip2Y8g25Yg2KPZj9i52ZDYr9mR2Y7YqtmSINmE2ZDZhNmS2YPZjtmw2YHZkNix2ZDZitmG2Y4iLCLgpobgprAg4Kav4Kam4Ka/IOCmpOCmviDgpqjgpr4g4Kaq4Ka+4KawLeCmheCmrOCmtuCnjeCmryDgpqTgpr4g4Kak4KeH4Ka+4Kau4Kaw4Ka+IOCmleCmluCmqOCmkyDgpqrgpr7gprDgpqzgp4cg4Kao4Ka+LCDgpqTgpr7gprngprLgp4cg4Ka44KeHIOCmpuCnh+CmvuCmr+CmluCnh+CmsCDgpobgppfgp4Hgpqgg4Kal4KeH4KaV4KeHIOCmsOCmleCnjeCmt+CmviDgpqrgpr7gppPgp5/gpr7gprAg4Kaa4KeH4Ka34KeN4Kaf4Ka+IOCmleCmsCwg4Kav4Ka+4KawIOCmnOCnjeCmrOCmvuCmsuCmvuCmqOCngCDgprngpqzgp4cg4Kau4Ka+4Kao4KeB4Ka3IOCmkyDgpqrgpr7gpqXgprDgpaQg4Kav4Ka+IOCmquCnjeCmsOCmuOCnjeCmpOCngeCmpCDgppXgprDgpr4g4Ka54Kef4KeH4Kab4KeHIOCmleCmvuCmq+Cnh+CmsOCmpuCnh+CmsCDgppzgpqjgp43gpq/gpaQiXSxbItmI2Y7YqNmO2LTZkdmQ2LHZkCDZsdmE2ZHZjtiw2ZDZitmG2Y4g2KHZjtin2YXZjtmG2Y/ZiNin258g2YjZjti52Y7ZhdmQ2YTZj9mI2KfbnyDZsdmE2LXZkdmO2bDZhNmQ2K3Zjtmw2KrZkCDYo9mO2YbZkdmOINmE2Y7Zh9mP2YXZkiDYrNmO2YbZkdmO2bDYqtmN26Ig2KrZjtis2ZLYsdmQ2Ykg2YXZkNmGINiq2Y7YrdmS2KrZkNmH2Y7YpyDZsdmE2ZLYo9mO2YbZktmH2Y7ZsNix2Y8g25Yg2YPZj9mE2ZHZjtmF2Y7YpyDYsdmP2LLZkNmC2Y/ZiNin258g2YXZkNmG2ZLZh9mO2Kcg2YXZkNmGINir2Y7ZhdmO2LHZjtip2Y3boiDYsdmR2ZDYstmS2YLZi9ut2Kcg25kg2YLZjtin2YTZj9mI2KfbnyDZh9mO2bDYsNmO2Kcg2bHZhNmR2Y7YsNmQ2Ykg2LHZj9iy2ZDZgtmS2YbZjtinINmF2ZDZhiDZgtmO2KjZktmE2Y8g25Yg2YjZjtij2Y/YqtmP2YjYp9ufINio2ZDZh9mQ26Yg2YXZj9iq2Y7YtNmO2bDYqNmQ2YfZi9ut2Kcg25Yg2YjZjtmE2Y7Zh9mP2YXZkiDZgdmQ2YrZh9mO2KfZkyDYo9mO2LLZktmI2Y7ZsNis2YzbrSDZhdmR2Y/Yt9mO2YfZkdmO2LHZjtip2YzbrSDbliDZiNmO2YfZj9mF2ZIg2YHZkNmK2YfZjtinINiu2Y7ZsNmE2ZDYr9mP2YjZhtmOIiwi4KaG4KawIOCmueCnhyDgpqjgpqzgp4AgKOCmuOCmvuCmgyksIOCmr+CmvuCmsOCmviDgpojgpq7gpr7gpqgg4KaP4Kao4KeH4Kab4KeHIOCmj+CmrOCmgiDgprjgp47gppXgpr7gppzgprjgpq7gp4Lgprkg4KaV4Kaw4KeH4Kab4KeHLCDgpobgpqrgpqjgpr8g4Kak4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmj+CmruCmqCDgpqzgp4fgprngp4fgprbgpqTgp4fgprAg4Ka44KeB4Ka44KaC4Kas4Ka+4KamIOCmpuCmv+CmqCwg4Kav4Ka+4KawIOCmquCmvuCmpuCmpuCnh+CmtuCnhyDgpqjgprngprDgprjgpq7gp4Lgprkg4Kaq4KeN4Kaw4Kas4Ka+4Ka54Kau4Ka+4KaoIOCmpeCmvuCmleCmrOCnh+ClpCDgpq/gppbgpqjgpocg4Kak4Ka+4Kaw4Ka+IOCmluCmvuCmrOCmvuCmsCDgprngpr/gprjgp4fgpqzgp4cg4KaV4KeH4Ka+4KaoIOCmq+CmsiDgpqrgp43gprDgpr7gpqrgp43gpqQg4Ka54Kas4KeHLCDgpqTgppbgpqjgpocg4Kak4Ka+4Kaw4Ka+IOCmrOCmsuCmrOCnhywg4KaP4Kak4KeH4Ka+IOCmheCmrOCmv+CmleCmsiDgprjgp4cg4Kar4Kay4KaHIOCmr+CmviDgpobgpq7gprDgpr4g4KaH4Kak4Ka/4Kaq4KeC4Kaw4KeN4Kas4KeH4KaTIOCmsuCmvuCmrSDgppXgprDgp4fgppvgpr/gprLgpr7gpq7gpaQg4Kas4Ka44KeN4Kak4KeB4Kak4KaDIOCmpOCmvuCmpuCnh+CmsOCmleCnhyDgpo/gppXgpocg4Kaq4KeN4Kaw4KaV4KeD4Kak4Ka/4KawIOCmq+CmsiDgpqrgp43gprDgpqbgpr7gpqgg4KaV4Kaw4Ka+IOCmueCmrOCnh+ClpCDgpo/gpqzgpoIg4Ka44KeH4KaW4Ka+4Kao4KeHIOCmpOCmvuCmpuCnh+CmsCDgppzgpqjgp43gpq8g4Ka24KeB4Kam4KeN4Kan4Kaa4Ka+4Kaw4Ka/4Kao4KeAIOCmsOCmruCmo+CngOCmleCnguCmsiDgpqXgpr7gppXgpqzgp4fgpaQg4KaG4KawIOCmuOCnh+CmluCmvuCmqOCnhyDgpqTgpr7gprDgpr4g4KaF4Kao4Kao4KeN4Kak4KaV4Ka+4KayIOCmheCmrOCmuOCnjeCmpeCmvuCmqCDgppXgprDgpqzgp4fgpaQiXSxbItueINil2ZDZhtmR2Y4g2bHZhNmE2ZHZjtmH2Y4g2YTZjtinINmK2Y7Ys9mS2KrZjtit2ZLZidmQ26bZkyDYo9mO2YYg2YrZjti22ZLYsdmQ2KjZjiDZhdmO2KvZjtmE2YvbrdinINmF2ZHZjtinINio2Y7YudmP2YjYttmO2KnZi9utINmB2Y7ZhdmO2Kcg2YHZjtmI2ZLZgtmO2YfZjtinINuaINmB2Y7Yo9mO2YXZkdmO2Kcg2bHZhNmR2Y7YsNmQ2YrZhtmOINih2Y7Yp9mF2Y7ZhtmP2YjYp9ufINmB2Y7ZitmO2LnZktmE2Y7ZhdmP2YjZhtmOINij2Y7ZhtmR2Y7Zh9mPINmx2YTZktit2Y7ZgtmR2Y8g2YXZkNmGINix2ZHZjtio2ZHZkNmH2ZDZhdmSINuWINmI2Y7Yo9mO2YXZkdmO2Kcg2bHZhNmR2Y7YsNmQ2YrZhtmOINmD2Y7ZgdmO2LHZj9mI2KfbnyDZgdmO2YrZjtmC2Y/ZiNmE2Y/ZiNmG2Y4g2YXZjtin2LDZjtin2ZMg2KPZjtix2Y7Yp9iv2Y4g2bHZhNmE2ZHZjtmH2Y8g2KjZkNmH2Y7ZsNiw2Y7YpyDZhdmO2KvZjtmE2YvbrdinINuYINmK2Y/YttmQ2YTZkdmPINio2ZDZh9mQ26Yg2YPZjtir2ZDZitix2YvbrdinINmI2Y7ZitmO2YfZktiv2ZDZiSDYqNmQ2YfZkNumINmD2Y7Yq9mQ2YrYsdmL263YpyDbmiDZiNmO2YXZjtinINmK2Y/YttmQ2YTZkdmPINio2ZDZh9mQ26bZkyDYpdmQ2YTZkdmO2Kcg2bHZhNmS2YHZjtmw2LPZkNmC2ZDZitmG2Y4iLCLgpobgprLgp43gprLgpr7gprkg4Kaq4Ka+4KaVIOCmqOCmv+Cmg+CmuOCmqOCnjeCmpuCnh+CmueCnhyDgpq7gprbgpr4g4Kas4Ka+IOCmpOCmpuCngeCmsOCnjeCmp+CnjeCmrCDgpqzgprjgp43gpqTgp4Eg4Kam4KeN4Kas4Ka+4Kaw4Ka+IOCmieCmquCmruCmviDgpqrgp4fgprYg4KaV4Kaw4Kak4KeHIOCmsuCmnOCnjeCmnOCmvuCmrOCnh+CmvuCmpyDgppXgprDgp4fgpqgg4Kao4Ka+4KWkIOCmrOCmuOCnjeCmpOCngeCmpOCmgyDgpq/gpr7gprDgpr4g4Kau4KeB4Kau4Ka/4KaoIOCmpOCmvuCmsOCmviDgpqjgpr/gprbgp43gpprgpr/gpqTgpq3gpr7gpqzgp4cg4Kas4Ka/4Ka24KeN4Kas4Ka+4Ka4IOCmleCmsOCnhyDgpq/gp4csIOCmpOCmvuCmpuCnh+CmsCDgpqrgpr7gprLgpqjgppXgprDgp43gpqTgpr4g4KaV4Kaw4KeN4Kak4KeD4KaVIOCmieCmquCmuOCnjeCmpeCmvuCmquCmv+CmpCDgpo8g4KaJ4Kaq4Kau4Ka+IOCmuOCmruCnjeCmquCnguCmsOCnjeCmoyDgpqjgpr/gprDgp43gpq3gp4LgprIg4KaTIOCmuOCmoOCmv+CmleClpCDgpobgprAg4Kav4Ka+4Kaw4Ka+IOCmleCmvuCmq+Cnh+CmsCDgpqTgpr7gprDgpr4g4Kas4Kay4KeHLCDgpo/gprDgp4Lgpqog4KaJ4Kaq4Kau4Ka+IOCmieCmquCmuOCnjeCmpeCmvuCmquCmqOCnhyDgpobgprLgp43gprLgpr7gprngprAg4Kau4Kak4Kay4Kas4KaHIOCmrOCmviDgppXgpr8g4Kab4Ka/4Kay4KWkIOCmjyDgpqbgp43gpqzgpr7gprDgpr4g4KaG4Kay4KeN4Kay4Ka+4Ka5IOCmpOCmvuKAmeCmhuCmsuCmviDgpoXgpqjgp4fgppXgppXgp4cg4Kas4Ka/4Kaq4Kal4KaX4Ka+4Kau4KeAIOCmleCmsOCnh+CmqCwg4KaG4Kas4Ka+4KawIOCmheCmqOCnh+CmleCmleCnhyDgprjgpqDgpr/gppUg4Kaq4Kal4KaTIOCmquCnjeCmsOCmpuCmsOCnjeCmtuCmqCDgppXgprDgp4fgpqjgpaQg4Kak4Ka/4Kao4Ka/IOCmheCmqOCngeCmsOCnguCmqiDgpongpqrgpq7gpr4g4Kam4KeN4Kas4Ka+4Kaw4Ka+IOCmheCmuOCnjiDgpqzgp43gpq/gppXgp43gpqTgpr/gpqzgprDgp43gppcg4Kat4Ka/4Kao4KeN4KaoIOCmleCmvuCmleCnh+CmkyDgpqzgpr/gpqrgpqXgppfgpr7gpq7gp4Ag4KaV4Kaw4KeH4KaoIOCmqOCmvuClpCJdLFsi2bHZhNmR2Y7YsNmQ2YrZhtmOINmK2Y7ZhtmC2Y/YttmP2YjZhtmOINi52Y7Zh9mS2K/ZjiDZsdmE2YTZkdmO2YfZkCDZhdmQ2YbboiDYqNmO2LnZktiv2ZAg2YXZkNmK2KvZjtmw2YLZkNmH2ZDbpiDZiNmO2YrZjtmC2ZLYt9mO2LnZj9mI2YbZjiDZhdmO2KfZkyDYo9mO2YXZjtix2Y4g2bHZhNmE2ZHZjtmH2Y8g2KjZkNmH2ZDbptmTINij2Y7ZhiDZitmP2YjYtdmO2YTZjiDZiNmO2YrZj9mB2ZLYs9mQ2K/Zj9mI2YbZjiDZgdmQ2Ykg2bHZhNmS2KPZjtix2ZLYttmQINuaINij2Y/ZiNuf2YTZjtmw2ZPYptmQ2YPZjiDZh9mP2YXZjyDZsdmE2ZLYrtmO2bDYs9mQ2LHZj9mI2YbZjiIsIijgpqzgpr/gpqrgpqXgppfgpr7gpq7gp4Ag4KaT4Kaw4Ka+4KaHKSDgpq/gpr7gprDgpr4g4KaG4Kay4KeN4Kay4Ka+4Ka54KawIOCmuOCmmeCnjeCml+CnhyDgpoXgppngp43gppfgp4DgppXgpr7gprDgpr7gpqzgpqbgp43gpqcg4Ka54KaT4Kef4Ka+4KawIOCmquCmsCDgpqTgpr4g4Kat4KaZ4KeN4KaXIOCmleCmsOCnhyDgpo/gpqzgpoIg4KaG4Kay4KeN4Kay4Ka+4Ka5IOCmquCmvuCmlSDgpq/gpr4g4KaF4Kas4Ka/4Kaa4KeN4Kab4Ka/4Kao4KeN4KaoIOCmsOCmvuCmluCmpOCnhyDgpqjgpr/gprDgp43gpqbgp4fgprYg4Kam4Ka/4Kef4KeH4Kab4KeH4KaoLCDgpqTgpr4g4Kab4Ka/4Kao4KeN4KaoIOCmleCmsOCnhywg4KaG4KawIOCmquCng+CmpeCmv+CmrOCngOCmsCDgpqzgp4HgppXgp4cg4KaF4Ka24Ka+4Kao4KeN4Kak4Ka/IOCmuOCng+Cmt+CnjeCmn+CmvyDgppXgprDgp4fgpaQg4KaT4Kaw4Ka+IOCmr+CmpeCmvuCmsOCnjeCmpeCmhyDgppXgp43gprfgpqTgpr/gppfgp43gprDgprjgp43gpqTgpaQiXSxbItmD2Y7ZitmS2YHZjiDYqtmO2YPZktmB2Y/YsdmP2YjZhtmOINio2ZDZsdmE2YTZkdmO2YfZkCDZiNmO2YPZj9mG2KrZj9mF2ZIg2KPZjtmF2ZLZiNmO2bDYqtmL263YpyDZgdmO2KPZjtit2ZLZitmO2bDZg9mP2YXZkiDbliDYq9mP2YXZkdmOINmK2Y/ZhdmQ2YrYqtmP2YPZj9mF2ZIg2KvZj9mF2ZHZjiDZitmP2K3ZktmK2ZDZitmD2Y/ZhdmSINir2Y/ZhdmR2Y4g2KXZkNmE2Y7ZitmS2YfZkCDYqtmP2LHZktis2Y7YudmP2YjZhtmOIiwi4KaV4KeH4Kau4KaoIOCmleCmsOCnhyDgpqTgp4fgpr7gpq7gprDgpr4g4KaG4Kay4KeN4Kay4Ka+4Ka54KawIOCmrOCnjeCmr+CmvuCmquCmvuCmsOCnhyDgppXgp4HgpqvgprDgp4Ag4KaF4Kas4Kay4Kau4KeN4Kas4KaoIOCmleCmsOCmmz8g4KaF4Kal4KaaIOCmpOCnh+CmvuCmruCmsOCmviDgppvgpr/gprLgp4cg4Kao4Ka/4Ka34KeN4Kaq4KeN4Kaw4Ka+4Kaj4KWkIOCmheCmpOCmg+CmquCmsCDgpqTgpr/gpqjgpr/gpocg4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmquCnjeCmsOCmvuCmoyDgpqbgpr7gpqgg4KaV4Kaw4KeH4Kab4KeH4KaoLCDgpobgpqzgpr7gprAg4Kau4KeD4Kak4KeN4Kav4KeBIOCmpuCmvuCmqCDgppXgprDgpqzgp4fgpqjgpaQg4Kaq4KeB4Kao4Kaw4Ka+4KefIOCmpOCnh+CmvuCmruCmvuCmpuCnh+CmsOCmleCnhyDgppzgp4Dgpqzgpqjgpqbgpr7gpqgg4KaV4Kaw4Kas4KeH4Kao4KWkIOCmheCmpOCmg+CmquCmsCDgpqTgpr7gprDgpocg4Kaq4KeN4Kaw4Kak4Ka/IOCmquCnjeCmsOCmpOCnjeCmr+CmvuCmrOCmsOCnjeCmpOCmqCDgppXgprDgpqzgp4fgpaQiXSxbItmH2Y/ZiNmOINmx2YTZkdmO2LDZkNmJINiu2Y7ZhNmO2YLZjiDZhNmO2YPZj9mFINmF2ZHZjtinINmB2ZDZiSDZsdmE2ZLYo9mO2LHZkti22ZAg2KzZjtmF2ZDZiti52YvbrdinINir2Y/ZhdmR2Y4g2bHYs9mS2KrZjtmI2Y7Zidmw2ZMg2KXZkNmE2Y7ZiSDZsdmE2LPZkdmO2YXZjtin2ZPYodmQINmB2Y7Ys9mO2YjZkdmO2YnZsNmH2Y/ZhtmR2Y4g2LPZjtio2ZLYudmOINiz2Y7ZhdmO2bDZiNmO2bDYqtmN26Ig25og2YjZjtmH2Y/ZiNmOINio2ZDZg9mP2YTZkdmQINi02Y7ZidmS2KHZjSDYudmO2YTZkNmK2YXZjNutIiwi4Kak4Ka/4Kao4Ka/4KaHIOCmuOCnhyDgprjgpqTgp43gpqTgp43gpqzgpr4g4Kav4Ka/4Kao4Ka/IOCmuOCng+Cmt+CnjeCmn+CmvyDgppXgprDgp4fgppvgp4fgpqgg4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4KawIOCmnOCmqOCnjeCmryDgpq/gpr4g4KaV4Ka/4Kab4KeBIOCmnOCmruCngOCmqOCnhyDgprDgp5/gp4fgppvgp4cg4Ka44KeHIOCmuOCmruCmuOCnjeCmpOClpCDgpqTgpr7gprDgpqrgprAg4Kak4Ka/4Kao4Ka/IOCmruCmqOCnh+CmvuCmuOCmguCmr+Cnh+CmvuCmlyDgppXgprDgp4fgppvgp4fgpqgg4KaG4KaV4Ka+4Ka24KeH4KawIOCmquCnjeCmsOCmpOCmv+ClpCDgpqzgprjgp43gpqTgp4HgpqTgpoMg4Kak4Ka/4Kao4Ka/IOCmpOCniOCmsOCngCDgppXgprDgp4fgppvgp4fgpqgg4Ka44Ka+4KakIOCmhuCmuOCmruCmvuCmqOClpCDgpobgprAg4KaG4Kay4KeN4Kay4Ka+4Ka5IOCmuOCmsOCnjeCmrOCmrOCmv+Cmt+Cnn+CnhyDgpoXgpqzgprngpr/gpqTgpaQiXSxbItmI2Y7YpdmQ2LDZkiDZgtmO2KfZhNmOINix2Y7YqNmR2Y/Zg9mOINmE2ZDZhNmS2YXZjtmE2Y7ZsNmT2KbZkNmD2Y7YqdmQINil2ZDZhtmR2ZDZiSDYrNmO2KfYudmQ2YTZjNutINmB2ZDZiSDZsdmE2ZLYo9mO2LHZkti22ZAg2K7ZjtmE2ZDZitmB2Y7YqdmL260g25Yg2YLZjtin2YTZj9mI2ZPYp9ufINij2Y7YqtmO2KzZkti52Y7ZhNmPINmB2ZDZitmH2Y7YpyDZhdmO2YYg2YrZj9mB2ZLYs9mQ2K/ZjyDZgdmQ2YrZh9mO2Kcg2YjZjtmK2Y7Ys9mS2YHZkNmD2Y8g2bHZhNiv2ZHZkNmF2Y7Yp9mT2KHZjiDZiNmO2YbZjtit2ZLZhtmPINmG2Y/Ys9mO2KjZkdmQ2K3ZjyDYqNmQ2K3ZjtmF2ZLYr9mQ2YPZjiDZiNmO2YbZj9mC2Y7Yr9mR2ZDYs9mPINmE2Y7Zg9mOINuWINmC2Y7Yp9mE2Y4g2KXZkNmG2ZHZkNmJ2ZMg2KPZjti52ZLZhNmO2YXZjyDZhdmO2Kcg2YTZjtinINiq2Y7YudmS2YTZjtmF2Y/ZiNmG2Y4iLCLgpobgprAg4Kak4KeH4Ka+4Kau4Ka+4KawIOCmquCmvuCmsuCmqOCmleCmsOCnjeCmpOCmviDgpq/gppbgpqgg4Kar4KeH4Kaw4KeH4Ka24Kak4Ka+4Kam4Ka/4KaX4KaV4KeHIOCmrOCmsuCmsuCnh+CmqOCmgyDgpobgpq7gpr8g4Kaq4KeD4Kal4Ka/4Kas4KeA4Kak4KeHIOCmj+CmleCmnOCmqCDgpqrgp43gprDgpqTgpr/gpqjgpr/gpqfgpr8g4Kas4Ka+4Kao4Ka+4Kak4KeHIOCmr+CmvuCmmuCnjeCmm+Cmvywg4Kak4KaW4KaoIOCmq+Cnh+CmsOCnh+CmtuCmpOCmvuCml+CmoyDgpqzgprLgprIsIOCmpOCngeCmruCmvyDgppXgpr8g4Kaq4KeD4Kal4Ka/4Kas4KeA4Kak4KeHIOCmj+CmruCmqCDgppXgpr7gpongppXgp4cg4Ka44KeD4Ka34KeN4Kaf4Ka/IOCmleCmsOCmrOCnhyDgpq/gp4cg4Kam4Ka+4KaZ4KeN4KaX4Ka+LeCmueCmvuCmmeCnjeCml+CmvuCmruCmvuCmsCDgprjgp4Pgprfgp43gpp/gpr8g4KaV4Kaw4Kas4KeHIOCmj+CmrOCmgiDgprDgppXgp43gpqTgpqrgpr7gpqQg4KaY4Kaf4Ka+4Kas4KeHPyDgpoXgpqXgppog4KaG4Kau4Kaw4Ka+IOCmqOCmv+Cnn+CmpCDgpqTgp4fgpr7gpq7gpr7gprAg4KaX4KeB4Kaj4KaV4KeA4Kaw4KeN4Kak4KaoIOCmleCmsOCmm+CmvyDgpo/gpqzgpoIg4Kak4KeH4Ka+4Kau4Ka+4KawIOCmquCmrOCmv+CmpOCnjeCmsCDgprjgpqTgp43gpqTgpr7gppXgp4cg4Ka44KeN4Kau4Kaw4KajIOCmleCmsOCmm+Cmv+ClpCDgpqTgpr/gpqjgpr8g4Kas4Kay4Kay4KeH4KaoLCDgpqjgpr/gpoPgprjgpqjgp43gpqbgp4fgprngp4cg4KaG4Kau4Ka/IOCmnOCmvuCmqOCmvywg4Kav4Ka+IOCmpOCnh+CmvuCmruCmsOCmviDgppzgpr7gpqgg4Kao4Ka+4KWkIl0sWyLZiNmO2LnZjtmE2ZHZjtmF2Y4g2KHZjtin2K/ZjtmF2Y4g2bHZhNmS2KPZjtiz2ZLZhdmO2KfZk9ih2Y4g2YPZj9mE2ZHZjtmH2Y7YpyDYq9mP2YXZkdmOINi52Y7YsdmO2LbZjtmH2Y/ZhdmSINi52Y7ZhNmO2Ykg2bHZhNmS2YXZjtmE2Y7ZsNmT2KbZkNmD2Y7YqdmQINmB2Y7ZgtmO2KfZhNmOINij2Y7Zhtui2KjZkNmA2ZTZj9mI2YbZkNmJINio2ZDYo9mO2LPZktmF2Y7Yp9mT2KHZkCDZh9mO2bDZk9ik2Y/ZhNmO2KfZk9ih2ZAg2KXZkNmGINmD2Y/Zhtiq2Y/ZhdmSINi12Y7ZsNiv2ZDZgtmQ2YrZhtmOIiwi4KaG4KawIOCmhuCmsuCnjeCmsuCmvuCmuSDgpqTgpr7igJngpobgprLgpr4g4Ka24Ka/4KaW4Ka+4Kay4KeH4KaoIOCmhuCmpuCmruCmleCnhyDgprjgpq7gprjgp43gpqQg4Kas4Ka44KeN4Kak4KeBLeCmuOCmvuCmruCml+CnjeCmsOCngOCmsCDgpqjgpr7gpq7gpaQg4Kak4Ka+4Kaw4Kaq4KawIOCmuOCnhyDgprjgpq7gprjgp43gpqQg4Kas4Ka44KeN4Kak4KeBLeCmuOCmvuCmruCml+CnjeCmsOCngOCmleCnhyDgpqvgp4fgprDgp4fgprbgpqTgpr7gpqbgp4fgprAg4Ka44Ka+4Kau4Kao4KeHIOCmieCmquCmuOCnjeCmpeCmvuCmquCmqCDgppXgprDgprLgp4fgpqjgpaQg4KaF4Kak4KaD4Kaq4KawIOCmrOCmsuCmsuCnh+CmqCwg4KaG4Kau4Ka+4KaV4KeHIOCmpOCnh+CmvuCmruCmsOCmviDgpo/gppfgp4HgprLgp4fgpr7gprAg4Kao4Ka+4KauIOCmrOCmsuCnhyDgpqbgpr7gppMsIOCmr+CmpuCmvyDgpqTgp4fgpr7gpq7gprDgpr4g4Ka44Kak4KeN4KavIOCmueCnn+CnhyDgpqXgpr7gppXgpaQiXSxbItmC2Y7Yp9mE2Y/ZiNin258g2LPZj9io2ZLYrdmO2bDZhtmO2YPZjiDZhNmO2Kcg2LnZkNmE2ZLZhdmOINmE2Y7ZhtmO2KfZkyDYpdmQ2YTZkdmO2Kcg2YXZjtinINi52Y7ZhNmR2Y7ZhdmS2KrZjtmG2Y7Yp9mTINuWINil2ZDZhtmR2Y7Zg9mOINij2Y7Zhtiq2Y4g2bHZhNmS2LnZjtmE2ZDZitmF2Y8g2bHZhNmS2K3ZjtmD2ZDZitmF2Y8iLCLgpqTgpr7gprDgpr4g4Kas4Kay4KayLCDgpqTgp4Hgpq7gpr8g4Kaq4Kas4Ka/4Kak4KeN4KawISDgpobgpq7gprDgpr4g4KaV4KeH4Ka+4KaoIOCmleCmv+Cmm+CngeCmhyDgppzgpr7gpqjgpr8g4Kao4Ka+LCDgpqTgpqzgp4cg4Kak4KeB4Kau4Ka/IOCmr+CmviDgpobgpq7gpr7gpqbgpr/gppfgppXgp4cg4Ka24Ka/4KaW4Ka/4Kef4KeH4KabICjgprjgp4fgppfgp4HgprLgp4fgpr4g4Kas4KeN4Kav4Kak4KeA4KakKSDgpqjgpr/gprbgp43gpprgp58g4Kak4KeB4Kau4Ka/4KaHIOCmquCnjeCmsOCmleCng+CmpCDgppzgp43gpp7gpr7gpqjgprjgpq7gp43gpqrgpqjgp43gpqgsIOCmueCnh+CmleCmruCmpOCmk+Cnn+CmvuCmsuCmvuClpCJdLFsi2YLZjtin2YTZjiDZitmO2bDZk9mA2ZTZjtin2K/ZjtmF2Y8g2KPZjtmG26LYqNmQ2KbZktmH2Y/ZhSDYqNmQ2KPZjtiz2ZLZhdmO2KfZk9im2ZDZh9mQ2YXZkiDbliDZgdmO2YTZjtmF2ZHZjtin2ZMg2KPZjtmG26LYqNmO2KPZjtmH2Y/ZhSDYqNmQ2KPZjtiz2ZLZhdmO2KfZk9im2ZDZh9mQ2YXZkiDZgtmO2KfZhNmOINij2Y7ZhNmO2YXZkiDYo9mO2YLZj9mEINmE2ZHZjtmD2Y/ZhdmSINil2ZDZhtmR2ZDZidmTINij2Y7YudmS2YTZjtmF2Y8g2LrZjtmK2ZLYqNmOINmx2YTYs9mR2Y7ZhdmO2bDZiNmO2bDYqtmQINmI2Y7ZsdmE2ZLYo9mO2LHZkti22ZAg2YjZjtij2Y7YudmS2YTZjtmF2Y8g2YXZjtinINiq2Y/YqNmS2K/Zj9mI2YbZjiDZiNmO2YXZjtinINmD2Y/Zhtiq2Y/ZhdmSINiq2Y7Zg9mS2KrZj9mF2Y/ZiNmG2Y4iLCLgpqTgpr/gpqjgpr8g4Kas4Kay4Kay4KeH4KaoLCDgprngp4cg4KaG4Kam4KauLCDgpqvgp4fgprDgp4fgprbgpqTgpr7gpqbgp4fgprDgppXgp4cg4Kas4Kay4KeHIOCmpuCmvuCmkyDgpo/gprjgpqzgp4fgprAg4Kao4Ka+4Kau4KWkIOCmpOCmvuCmsOCmquCmsCDgpq/gppbgpqgg4Kak4Ka/4Kao4Ka/IOCmrOCmsuCnhyDgpqbgpr/gprLgp4fgpqgg4Ka44KeHIOCmuOCmrOCnh+CmsCDgpqjgpr7gpq4sIOCmpOCmluCmqCDgpqTgpr/gpqjgpr8g4Kas4Kay4Kay4KeH4KaoLCDgpobgpq7gpr8g4KaV4Ka/IOCmpOCnh+CmvuCmruCmvuCmpuCnh+CmsOCmleCnhyDgpqzgprLgpr/gpqjgpr8g4Kav4KeHLCDgpobgpq7gpr8g4KaG4Ka44Kau4Ka+4KaoIOCmkyDgpq/gpq7gp4Dgpqjgp4fgprAg4Kav4Ka+4Kas4Kak4KeA4KefIOCml+Cnh+CmvuCmquCmqCDgpqzgpr/gprfgp58g4Ka44Kau4KeN4Kaq4Kaw4KeN4KaV4KeHIOCmluCngeCmrCDgpq3gpr7gprIg4KaV4Kaw4KeH4KaHIOCmheCmrOCml+CmpCDgprDgp5/gp4fgppvgpr8/IOCmj+CmrOCmgiDgprjgp4fgprjgpqwg4Kas4Ka/4Ka34Kef4KaTIOCmnOCmvuCmqOCmvyDgpq/gpr4g4Kak4KeH4Ka+4Kau4Kaw4Ka+IOCmquCnjeCmsOCmleCmvuCmtiDgppXgprAsIOCmhuCmsCDgpq/gpr4g4Kak4KeH4Ka+4Kau4Kaw4Ka+IOCml+Cnh+CmvuCmquCmqCDgppXgprAhIl0sWyLZiNmO2KXZkNiw2ZIg2YLZj9mE2ZLZhtmO2Kcg2YTZkNmE2ZLZhdmO2YTZjtmw2ZPYptmQ2YPZjtip2ZAg2bHYs9mS2KzZj9iv2Y/ZiNin258g2YTZkNih2Y7Yp9iv2Y7ZhdmOINmB2Y7Ys9mO2KzZjtiv2Y/ZiNmT2KfbnyDYpdmQ2YTZkdmO2KfZkyDYpdmQ2KjZktmE2ZDZitiz2Y4g2KPZjtio2Y7ZidmwINmI2Y7Zsdiz2ZLYqtmO2YPZktio2Y7YsdmOINmI2Y7Zg9mO2KfZhtmOINmF2ZDZhtmOINmx2YTZktmD2Y7ZsNmB2ZDYsdmQ2YrZhtmOIiwi4KaP4Kas4KaCIOCmr+CmluCmqCDgpobgpq7gpr8g4Ka54Kav4Kaw4KakIOCmhuCmpuCmriAo4KaG4KaDKS3gppXgp4cg4Ka44KeH4Kac4Kam4Ka+IOCmleCmsOCmvuCmsCDgppzgpqjgp43gpq8g4Kar4KeH4Kaw4KeH4Ka24Kak4Ka+4KaX4Kaj4KaV4KeHIOCmqOCmv+CmsOCnjeCmpuCnh+CmtiDgpqbgpr/gprLgpr7gpq4sIOCmpOCmluCmqOCmhyDgpofgpqzgprLgp4Dgprgg4Kas4KeN4Kav4Kak4KeA4KakIOCmuOCmrOCmvuCmhyDgprjgpr/gppzgpqbgpr4g4KaV4Kaw4Kay4KeH4Ka+4KWkIOCmuOCnhyAo4Kao4Ka/4Kaw4KeN4Kam4KeH4Ka2KSDgpqrgpr7gprLgpqgg4KaV4Kaw4Kak4KeHIOCmheCmuOCnjeCmrOCngOCmleCmvuCmsCDgppXgprDgprIg4KaP4Kas4KaCIOCmheCmueCmguCmleCmvuCmsCDgpqrgp43gprDgpqbgprDgp43gprbgpqgg4KaV4Kaw4Kay4KWkIOCmq+CmsuCnhyDgprjgp4cg4KaV4Ka+4Kar4KeH4Kaw4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmsOCnjeCmreCnguCmleCnjeCmpCDgprngp5/gp4cg4KaX4KeH4Kay4KWkIl0sWyLZiNmO2YLZj9mE2ZLZhtmO2Kcg2YrZjtmw2ZPZgNmU2Y7Yp9iv2Y7ZhdmPINmx2LPZktmD2Y/ZhtmSINij2Y7Zhtiq2Y4g2YjZjtiy2Y7ZiNmS2KzZj9mD2Y4g2bHZhNmS2KzZjtmG2ZHZjtip2Y4g2YjZjtmD2Y/ZhNmO2Kcg2YXZkNmG2ZLZh9mO2Kcg2LHZjti62Y7Yr9mL2Kcg2K3ZjtmK2ZLYq9mPINi02ZDYptmS2KrZj9mF2Y7YpyDZiNmO2YTZjtinINiq2Y7ZgtmS2LHZjtio2Y7YpyDZh9mO2bDYsNmQ2YfZkCDZsdmE2LTZkdmO2KzZjtix2Y7YqdmOINmB2Y7YqtmO2YPZj9mI2YbZjtinINmF2ZDZhtmOINmx2YTYuNmR2Y7ZsNmE2ZDZhdmQ2YrZhtmOIiwi4KaP4Kas4KaCIOCmhuCmruCmvyDgpobgpqbgpq7gppXgp4cg4Ka54KeB4KaV4KeB4KauIOCmleCmsOCmsuCmvuCmriDgpq/gp4csIOCmpOCngeCmruCmvyDgppMg4Kak4KeH4Ka+4Kau4Ka+4KawIOCmuOCnjeCmpOCnjeCmsOCngCDgppzgpr7gpqjgp43gpqjgpr7gpqTgp4cg4Kas4Ka44Kas4Ka+4Ka4IOCmleCmsOCmpOCnhyDgpqXgpr7gppUg4KaP4Kas4KaCIOCmk+CmluCmvuCmqOCnhyDgpq/gpr4g4Kaa4Ka+4KaTLCDgpq/gp4fgppbgpr7gpqgg4Kal4KeH4KaV4KeHIOCmmuCmvuCmkywg4Kaq4Kaw4Ka/4Kak4KeD4Kaq4KeN4Kak4Ka/4Ka44Ka5IOCmluCnh+CmpOCnhyDgpqXgpr7gppUsIOCmleCmv+CmqOCnjeCmpOCngSDgpo8g4KaX4Ka+4Kab4KeH4KawIOCmqOCmv+CmleCmn+CmrOCmsOCnjeCmpOCngCDgprngp5/gp4fgpr4g4Kao4Ka+4KWkIOCmheCmqOCnjeCmr+CmpeCmvuCnnyDgpqTgp4fgpr7gpq7gprDgpr4g4Kav4Ka+4Kay4Ka/4Kau4Kam4KeH4KawIOCmheCmqOCnjeCmpOCmsOCnjeCmreCnguCmleCnjeCmpCDgprngp5/gp4cg4Kaq4Kec4Kas4KeH4KWkIl0sWyLZgdmO2KPZjtiy2Y7ZhNmR2Y7Zh9mP2YXZjtinINmx2YTYtNmR2Y7ZitmS2LfZjtmw2YbZjyDYudmO2YbZktmH2Y7YpyDZgdmO2KPZjtiu2ZLYsdmO2KzZjtmH2Y/ZhdmO2Kcg2YXZkNmF2ZHZjtinINmD2Y7Yp9mG2Y7YpyDZgdmQ2YrZh9mQINuWINmI2Y7ZgtmP2YTZktmG2Y7YpyDZsdmH2ZLYqNmQ2LfZj9mI2KfbnyDYqNmO2LnZkti22Y/Zg9mP2YXZkiDZhNmQ2KjZjti52ZLYttmNINi52Y7Yr9mP2YjZkdmM260g25Yg2YjZjtmE2Y7Zg9mP2YXZkiDZgdmQ2Ykg2bHZhNmS2KPZjtix2ZLYttmQINmF2Y/Ys9mS2KrZjtmC2Y7YsdmR2YzbrSDZiNmO2YXZjtiq2Y7ZsNi52Ywg2KXZkNmE2Y7ZidmwINit2ZDZitmG2Y3boiIsIuCmheCmqOCmqOCnjeCmpOCmsCDgprbgp5/gpqTgpr7gpqgg4Kak4Ka+4Kam4KeH4KawIOCmieCmreCnn+CmleCnhyDgppPgppbgpr7gpqgg4Kal4KeH4KaV4KeHIOCmquCmpuCmuOCnjeCmluCmsuCmv+CmpCDgppXgprDgp4fgppvgpr/gprLgpaQg4Kaq4Kaw4KeHIOCmpOCmvuCmsOCmviDgpq/gp4cg4Ka44KeB4KaWLeCmuOCnjeCmrOCmvuCmmuCnjeCmm+CmqOCnjeCmpuCnjeCmr+CnhyDgppvgpr/gprIg4Kak4Ka+IOCmpeCnh+CmleCnhyDgpqTgpr7gpqbgp4fgprDgppXgp4cg4Kas4KeH4KawIOCmleCmsOCnhyDgpqbgpr/gprIg4KaP4Kas4KaCIOCmhuCmruCmvyDgpqzgprLgprLgpr7gpq4sIOCmpOCnh+CmvuCmruCmsOCmviDgpqjgp4fgpq7gp4cg4Kav4Ka+4KaT4KWkIOCmpOCnh+CmvuCmruCmsOCmviDgpqrgprDgprjgp43gpqrgprAg4KaP4KaV4KeHIOCmheCmquCmsOCnh+CmsCDgprbgppXgp43gprAg4Ka54Kas4KeHIOCmj+CmrOCmgiDgpqTgp4fgpr7gpq7gpr7gpqbgp4fgprDgppXgp4cg4Ka44KeH4KaW4Ka+4Kao4KeHIOCmleCmv+Cmm+CngeCmleCmvuCmsiDgpoXgpqzgprjgp43gpqXgpr7gpqgg4KaV4Kaw4Kak4KeHIOCmueCmrOCnhyDgppMg4Kay4Ka+4KatIOCmuOCmguCml+CnjeCmsOCmuSDgppXgprDgpqTgp4cg4Ka54Kas4KeH4KWkIl0sWyLZgdmO2KrZjtmE2Y7ZgtmR2Y7Zidmw2ZMg2KHZjtin2K/ZjtmF2Y8g2YXZkNmGINix2ZHZjtio2ZHZkNmH2ZDbpiDZg9mO2YTZkNmF2Y7ZsNiq2Y3boiDZgdmO2KrZjtin2KjZjiDYudmO2YTZjtmK2ZLZh9mQINuaINil2ZDZhtmR2Y7Zh9mP26Ug2YfZj9mI2Y4g2bHZhNiq2ZHZjtmI2ZHZjtin2KjZjyDZsdmE2LHZkdmO2K3ZkNmK2YXZjyIsIuCmheCmpOCmg+CmquCmsCDgprngpq/gprDgpqQg4KaG4Kam4KauICjgpobgpoMpIOCmuOCnjeCmrOCngOCnnyDgpqrgpr7gprLgpqjgppXgprDgp43gpqTgpr7gprAg4KaV4Ka+4KabIOCmpeCnh+CmleCnhyDgppXgp5/gp4fgppXgpp/gpr8g4KaV4Kal4Ka+IOCmtuCmv+CmluCnhyDgpqjgpr/gprLgp4fgpqgsIOCmheCmpOCmg+CmquCmsCDgpobgprLgp43gprLgpr7gprkg4Kaq4Ka+4KaVIOCmpOCmvuCmgeCmsCDgpqrgp43gprDgpqTgpr8gKOCmleCmsOCngeCmo+CmvuCmreCmsOCnhykg4Kay4KaV4KeN4Ka34KeN4KavIOCmleCmsOCmsuCnh+CmqOClpCDgpqjgpr/gprbgp43gpprgp5/gpocg4Kak4Ka/4Kao4Ka/IOCmruCmueCmvi3gppXgp43gprfgpq7gpr7gprbgp4DgprIg4KaTIOCmheCmuOCngOCmriDgpqbgp5/gpr7gprLgp4HgpaQiXSxbItmC2Y/ZhNmS2YbZjtinINmx2YfZktio2ZDYt9mP2YjYp9ufINmF2ZDZhtmS2YfZjtinINis2Y7ZhdmQ2YrYudmL263YpyDbliDZgdmO2KXZkNmF2ZHZjtinINmK2Y7Yo9mS2KrZkNmK2Y7ZhtmR2Y7Zg9mP2YUg2YXZkdmQ2YbZkdmQ2Ykg2YfZj9iv2YvbrdmJINmB2Y7ZhdmO2YYg2KrZjtio2ZDYudmOINmH2Y/Yr9mO2KfZidmOINmB2Y7ZhNmO2Kcg2K7ZjtmI2ZLZgdmMINi52Y7ZhNmO2YrZktmH2ZDZhdmSINmI2Y7ZhNmO2Kcg2YfZj9mF2ZIg2YrZjtit2ZLYstmO2YbZj9mI2YbZjiIsIuCmhuCmruCmvyDgprngp4HgppXgp4Hgpq4g4KaV4Kaw4Kay4Ka+4KauLCDgpqTgp4fgpr7gpq7gprDgpr4g4Ka44Kas4Ka+4KaHIOCmqOCngOCmmuCnhyDgpqjgp4fgpq7gp4cg4Kav4Ka+4KaT4KWkIOCmheCmpOCmg+CmquCmsCDgpq/gpqbgpr8g4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4KawIOCmqOCmv+CmleCmnyDgpobgpq7gpr7gprAg4Kaq4KaV4KeN4Ka3IOCmpeCnh+CmleCnhyDgppXgp4fgpr7gpqgg4Ka54KeH4Kam4Ka+4Kef4KeH4KakIOCmquCnjOCmgeCmm+Cnhywg4Kak4Kas4KeHIOCmr+CnhyDgpqzgp43gpq/gppXgp43gpqTgpr8g4KaG4Kau4Ka+4KawIOCmuOCnhyDgprngp4fgpqbgpr7gp5/gp4fgpqQg4KaF4Kao4KeB4Ka44Ka+4Kaw4KeHIOCmmuCmsuCmrOCnhywg4Kak4Ka+4KawIOCmieCmquCmsCDgpqjgpr4g4KaV4KeH4Ka+4KaoIOCmreCnnyDgpobgprjgpqzgp4csIOCmqOCmviAo4KaV4KeH4Ka+4KaoIOCmleCmvuCmsOCmo+Cnhykg4Kak4Ka+4Kaw4Ka+IOCmmuCmv+CmqOCnjeCmpOCmvuCml+CnjeCmsOCmuOCnjeCmpCDgppMg4Ka44Kao4KeN4Kak4Kaq4KeN4KakIOCmueCmrOCnh+ClpCJdLFsi2YjZjtmx2YTZkdmO2LDZkNmK2YbZjiDZg9mO2YHZjtix2Y/ZiNin258g2YjZjtmD2Y7YsNmR2Y7YqNmP2YjYp9ufINio2ZDZgNmU2Y7Yp9mK2Y7ZsNiq2ZDZhtmO2KfZkyDYo9mP2Yjbn9mE2Y7ZsNmT2KbZkNmD2Y4g2KPZjti12ZLYrdmO2bDYqNmPINmx2YTZhtmR2Y7Yp9ix2ZAg25Yg2YfZj9mF2ZIg2YHZkNmK2YfZjtinINiu2Y7ZsNmE2ZDYr9mP2YjZhtmOIiwi4KaG4KawIOCmr+CnhyDgprLgp4fgpr7gppUg4Kak4Ka+IOCmheCmuOCnjeCmrOCngOCmleCmvuCmsCDgppXgprDgpqzgp4cg4KaP4Kas4KaCIOCmhuCmruCmvuCmsCDgpqjgpr/gpqbgprDgp43gprbgpqjgppfgp4HgprLgp4fgpr7gppXgp4cg4Kau4Ka/4Kal4KeN4Kav4Ka+IOCmquCnjeCmsOCmpOCmv+CmquCmqOCnjeCmqCDgppXgprDgpr7gprAg4Kaq4KeN4Kaw4Kef4Ka+4Ka4IOCmquCmvuCmrOCnhywg4Kak4Ka+4Kaw4Ka+4KaHIOCmueCmrOCnhyDgppzgpr7gprngpr7gpqjgp43gpqjgpr7gpq7gpqzgpr7gprjgp4A7IOCmheCmqOCnjeCmpOCmleCmvuCmsiDgprjgp4fgppbgpr7gpqjgp4cg4Kal4Ka+4KaV4Kas4KeH4KWkIl0sWyLZitmO2bDYqNmO2YbZkNmJ2ZMg2KXZkNiz2ZLYsdmO2bDZk9ih2ZDZitmE2Y4g2bHYsNmS2YPZj9ix2Y/ZiNin258g2YbZkNi52ZLZhdmO2KrZkNmJ2Y4g2bHZhNmR2Y7YqtmQ2YnZkyDYo9mO2YbZkti52Y7ZhdmS2KrZjyDYudmO2YTZjtmK2ZLZg9mP2YXZkiDZiNmO2KPZjtmI2ZLZgdmP2YjYp9ufINio2ZDYudmO2YfZktiv2ZDZidmTINij2Y/ZiNmB2ZAg2KjZkNi52Y7Zh9mS2K/ZkNmD2Y/ZhdmSINmI2Y7YpdmQ2YrZkdmO2bDZidmOINmB2Y7Zsdix2ZLZh9mO2KjZj9mI2YbZkCIsIuCmueCnhyDgpqzgpqjgp4At4KaH4Ka44Kaw4Ka+4KaI4Kay4KaX4KajLCDgpqTgp4fgpr7gpq7gprDgpr4g4Ka44KeN4Kau4Kaw4KajIOCmleCmsCDgpobgpq7gpr7gprAg4Ka44KeHIOCmheCmqOCngeCml+CnjeCmsOCmuSDgpq/gpr4g4KaG4Kau4Ka/IOCmpOCnh+CmvuCmruCmvuCmpuCnh+CmsCDgpqrgp43gprDgpqTgpr8g4KaV4Kaw4KeH4Kab4Ka/IOCmj+CmrOCmgiDgpqTgp4fgpr7gpq7gprDgpr4g4Kaq4KeC4Kaw4KajIOCmleCmsCDgpobgpq7gpr7gprAg4Ka44Ka+4Kal4KeHIOCmleCng+CmpCDgpqrgp43gprDgpqTgpr/gppzgp43gpp7gpr4sIOCmpOCmvuCmueCmsuCnhyDgpobgpq7gpr8g4Kak4KeH4Ka+4Kau4Ka+4Kam4KeH4Kaw4KaV4KeHIOCmquCnjeCmsOCmpuCmpOCnjeCmpCDgpqrgp43gprDgpqTgpr/gprbgp43gprDgp4HgpqTgpr8g4Kaq4KeC4Kaw4KajIOCmleCmsOCmrOClpCDgpobgprAg4Kat4KefIOCmleCmsCDgpobgpq7gpr7gppXgp4fgpofgpaQiXSxbItmI2Y7YodmO2KfZhdmQ2YbZj9mI2KfbnyDYqNmQ2YXZjtin2ZMg2KPZjtmG2LLZjtmE2ZLYqtmPINmF2Y/YtdmO2K/ZkdmQ2YLZi9ut2Kcg2YTZkdmQ2YXZjtinINmF2Y7YudmO2YPZj9mF2ZIg2YjZjtmE2Y7YpyDYqtmO2YPZj9mI2YbZj9mI2ZPYp9ufINij2Y7ZiNmR2Y7ZhNmOINmD2
+  refreshLocation();
+  toast(CITIES[cityIdx][0] + ' — এই জায়গার সময় দেখানো হচ্ছে');
+}
+function fmtTime(hoursFloat){
+  var mins = Math.round(hoursFloat * 60);
+  var h = Math.floor(mins / 60) % 24, m = mins % 60;
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return periodWord(h) + ' ' + bn(h12) + ':' + bn(pad2(m));
+}
+function timeToDate(base, hoursFloat){
+  var mins = Math.round(hoursFloat * 60);
+  var d = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, mins);
+  return d;
+}
+function nextEvent(now){
+  var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  for (var i = 0; i < PRAYERS.length; i++){
+    var dt = timeToDate(now, t[PRAYERS[i][0]]);
+    if (dt > now) return { name: waqtLbl(PRAYERS[i][0], PRAYERS[i][1], now), at: dt, key: PRAYERS[i][0] };
+  }
+  var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  var t2 = prayerTimes(tom, c.lat, c.lng, c.tz);
+  return { name: 'ফজর', at: timeToDate(tom, t2.fajr), key: 'fajr' };
+}
+function currentEventKey(now){
+  var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  var key = 'isha';
+  for (var i = 0; i < PRAYERS.length; i++){
+    if (timeToDate(now, t[PRAYERS[i][0]]) <= now) key = PRAYERS[i][0];
+  }
+  return key;
+}
+function updateCountdown(now){
+  now = nowFrame();
+  var nx = nextEvent(now);
+  var diff = Math.max(0, Math.floor((nx.at - now) / 1000));
+  var h = Math.floor(diff / 3600), m = Math.floor((diff % 3600) / 60), s = diff % 60;
+  $('nextPrayerName').textContent = nx.name + ' — ' + fmtTime(nx.at.getHours() + nx.at.getMinutes() / 60);
+  $('nextPrayerCd').textContent = bn(pad2(h)) + ':' + bn(pad2(m)) + ':' + bn(pad2(s));
+}
+function renderPrayer(){
+  var c = curLoc();
+  var inp = $('prayerDate').value;
+  var base = inp ? new Date(inp + 'T12:00:00') : nowFrame();
+  var t = prayerTimes(base, c.lat, c.lng, c.tz);
+  var today = nowFrame();
+  var ls = $('locStatus'); if (ls) ls.textContent = 'সক্রিয় লোকেশন: ' + c.name;
+  var isToday = base.getFullYear() === today.getFullYear() && base.getMonth() === today.getMonth() && base.getDate() === today.getDate();
+  var curKey = isToday ? currentEventKey(today) : null;
+  var nxKey = isToday ? nextEvent(today).key : null;
+  var ends = { fajr: t.sunrise, sunrise: t.sunrise + 20/60, dhuhr: t.asr, asr: t.maghrib, sunset: t.maghrib, maghrib: t.isha, isha: t.fajr + 24 };
+  var html = '';
+  PRAYER_ROWS.forEach(function(p){
+    var lbl = waqtLbl(p[0], p[1], base);
+    var cls = (p[0] === curKey) ? ' class="now"' : ((p[0] === nxKey) ? ' class="next"' : '');
+    var badge = (p[0] === nxKey) ? ' <span class="badge">পরবর্তী</span>' : (p[0] === curKey ? ' <span class="badge">চলমান ওয়াক্ত</span>' : '');
+    var endLbl = p[0] === 'isha' ? ' <small>(পরদিন ফজর)</small>' : (p[0] === 'sunrise' ? ' <small>(ইশরাক শুরু)</small>' : '');
+    html += '<tr' + cls + '><td>' + lbl + badge + '</td><td class="time">' + fmtTime(t[p[0]]) + '</td><td class="end">' + fmtTime(ends[p[0]]) + endLbl + '</td></tr>';
+  });
+  $('prayerBody').innerHTML = html;
+  /* নফল নামাজের সময় */
+  var tom2 = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+  var tTom = prayerTimes(tom2, c.lat, c.lng, c.tz);
+  var nightSpan = (tTom.fajr + 24) - t
