@@ -89,11 +89,18 @@
         </LinearLayout>
     </LinearLayout>
 
-    <View
+    <!-- Hairline divider: an empty LinearLayout, NOT a plain <View>.
+         android.view.View is not in the RemoteViews-supported class
+         list; in v5.1 this divider was a plain <View> and the
+         launcher rejected the WHOLE layout at preview/bind time
+         ("Couldn't add widget") — the widget could not be added at
+         all. Identical 1dp translucent hairline, safe element. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="5dp"
-        android:background="#26FFFFFF" />
+        android:background="#26FFFFFF"
+        android:orientation="horizontal" />
 
     <!-- Middle: ring | hero | crescent + sun pills -->
     <LinearLayout
