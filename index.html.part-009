@@ -1,4 +1,8 @@
-n(94vw,480px); background:#171410; color:#fff; border:1.5px solid var(--gold); border-radius:16px; padding:16px 18px; box-shadow:0 14px 44px rgba(0,0,0,.45); text-align:center">
+/></svg><span>কুরআন</span></button>
+  <button data-view="qibla" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.3 4.7-4.7 2.3 2.3-4.7z"/></svg><span>কিবলা</span></button>
+  <button data-view="profile" aria-selected="false" id="bnProfileBtn"><span class="bn-pic" id="bnProfilePic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span>প্রোফাইল</span></button>
+</nav>
+<div id="alarmBanner" class="hidden" role="alert" style="position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:999; width:min(94vw,480px); background:#171410; color:#fff; border:1.5px solid var(--gold); border-radius:16px; padding:16px 18px; box-shadow:0 14px 44px rgba(0,0,0,.45); text-align:center">
   <div style="font-size:19px; font-weight:700" id="alarmBannerTxt"></div>
   <p style="margin:12px 0 0"><button class="btn gold" id="alarmBannerStop">বন্ধ করুন</button></p>
 </div>
@@ -826,21 +830,4 @@ function currentSegment(now){
   /* তাহাজ্জুদ: রাতের শেষ তৃতীয়াংশ (মাগরিব থেকে পরের ফজর) */
   var nightStart, fajrNext;
   if (now >= timeToDate(now, t.maghrib)){ nightStart = timeToDate(now, t.maghrib); fajrNext = timeToDate(tom, tT.fajr); }
-  else { nightStart = timeToDate(yest, tY.maghrib); fajrNext = timeToDate(now, t.fajr); }
-  var tStart = new Date(nightStart.getTime() + (fajrNext - nightStart) * 2 / 3);
-  if (now >= tStart && now < fajrNext){
-    seg = { name: 'তাহাজ্জুদ', key: 'tahajjud', start: tStart, end: fajrNext, nextName: 'ফজর' };
-  }
-  seg.isDay = now >= timeToDate(now, t.sunrise) && now < timeToDate(now, t.maghrib);
-  return seg;
-}
-function fmtClockOf(d){ return fmtTime(d.getHours() + d.getMinutes() / 60); }
-function updateWaqtCard(){
-  var nameEl = $('wqName'); if (!nameEl) return;
-  var now = nowFrame();
-  var seg = currentSegment(now);
-  var tt = prayerTimes(now, curLoc().lat, curLoc().lng, curLoc().tz);
-  var srEl = $('arcSunrise'), ssEl = $('arcSunset');
-  if (srEl) srEl.textContent = fmtTime(tt.sunrise);
-  if (ssEl) ssEl.textContent = fmtTime(tt.sunset);
-  var dS = timeToDate(now, tt.sunrise), dD = timeToDate(now, tt.dhuhr), dM = timeToDat
+  else { nightStart = timeToDate(yest, tY.maghri
