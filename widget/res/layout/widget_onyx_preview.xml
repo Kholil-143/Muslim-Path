@@ -78,11 +78,16 @@
         </LinearLayout>
     </LinearLayout>
 
-    <View
+    <!-- Hairline divider: an empty LinearLayout, NOT a plain <View>
+         (android.view.View is not RemoteViews-supported; the plain
+         <View> here in v5.1 made the picker fail this preview with
+         "Couldn't add widget"). Same 1dp translucent hairline. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="5dp"
-        android:background="#26FFFFFF" />
+        android:background="#26FFFFFF"
+        android:orientation="horizontal" />
 
     <LinearLayout
         android:layout_width="match_parent"
