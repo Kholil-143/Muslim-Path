@@ -4,29 +4,25 @@ on:
   push:
     branches:
       - main
-      
+
 permissions:
   contents: write
-  
 jobs:
   build:
     runs-on: ubuntu-latest
-    
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-          
+
       - name: Reassemble split files and restore icons
         run: |
           cat assets/icon-512.png.b64.part-* > assets/icon-512.png.b64
@@ -35,41 +31,34 @@ jobs:
             base64 --decode "$f" > "${f%.b64}"
           done
           ls -la assets/
-          
       - name: Prepare web folder for Capacitor
         run: |
           mkdir -p www
           cat index.html.part-* > www/index.html
           cp -r assets www/assets
           rm -f www/assets/*.b64 www/assets/*.part-*
-          
       - name: Install Capacitor and add Android platform
         run: |
           npm install
           npx cap add android
           npx cap sync android
-          
       - name: Install home-screen widget into the Android project
         run: |
           bash widget/install-widget.sh
-
       - name: Build release APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
-          
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Muslim-Path-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
-          
-
       - name: Publish v5.1 release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp "android/app/build/outputs/apk/release/app-release.apk" Muslim-Path.apk
-          gh release create v5.1 Muslim-Path.apk --title "Muslim Path v5.1" --notes "Muslim Path v5.1" --latest
+          gh release upload v5.1 Muslim-Path.apk --clobber
