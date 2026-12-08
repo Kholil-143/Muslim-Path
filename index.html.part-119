@@ -1,4 +1,161 @@
- undefined })
+��র আয়াত',
+        body: src + ' \u2014 ' + snippet(p[2][1], 80),
+        bigText: p[2][1] + '\n\u2014 ' + src });
+      var h = HADITHS[N % HADITHS.length];
+      var th = t + 43200000;
+      if (th > now + 60000) items.push({ id: (N % 100000) * 2 + 1, epochMs: th, title: 'আজকের হাদিস',
+        body: h.s + ' \u2014 ' + snippet(h.bn, 80),
+        bigText: h.bn + '\n\u2014 ' + h.s });
+    }
+    return items;
+  }
+  var done = false;
+  function schedule(){
+    if (done || !enabled()) return;
+    var items = buildItems();
+    if (!items) return;
+    done = true;
+    /* v2.3: check on every schedule run and ask until granted. The old
+       one-shot localStorage flag meant a single dismissed dialog disabled
+       the daily notification forever, with no way to ask again. */
+    native('checkPermission', {}).then(function(r){
+      if (!r || !r.granted) native('requestPermission', {}).catch(function(){});
+    }).catch(function(){});
+    native('schedule', { items: items }).catch(function(){ done = false; });
+  }
+  function syncBtn(){
+    var b = document.getElementById('dailyNotifBtn');
+    if (!b) return;
+    var on = enabled();
+    b.textContent = 'নোটিফিকেশন: ' + (on ? 'অন' : 'অফ');
+    b.className = on ? 'btn gold' : 'btn ghost';
+  }
+  var btn = document.getElementById('dailyNotifBtn');
+  if (btn) btn.addEventListener('click', function(){
+    var on = !enabled();
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch(e){}
+    syncBtn();
+    if (on){
+      native('requestPermission', {}).catch(function(){}).then(function(){ done = false; schedule(); });
+      toast('প্রতিদিনের আয়াত ও হাদিসের নোটিফিকেশন অন');
+    } else {
+      native('cancelAll', {}).catch(function(){});
+      toast('নোটিফিকেশন অফ করা হয়েছে');
+    }
+  });
+  syncBtn();
+  schedule();
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    if (done || tries > 40){ clearInterval(iv); return; }
+    schedule();
+  }, 1500);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden){ done = false; schedule(); }
+  });
+})();
+</script>
+
+
+
+<div id="updModal" style="display:none; position:fixed; inset:0; z-index:1200; background:rgba(6,10,8,.62); align-items:center; justify-content:center; padding:20px">
+  <div style="background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:18px; max-width:420px; width:100%; padding:22px 20px 16px; box-shadow:0 18px 50px rgba(0,0,0,.45)">
+    <h3 style="margin:0 0 8px; font-size:20px">নতুন আপডেট এসেছে</h3>
+    <p id="updMsg" style="margin:0 0 6px; font-size:15.5px; line-height:1.55"></p>
+    <p id="updProg" style="margin:0; font-size:14px; min-height:20px"></p>
+    <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px">
+      <button id="updLater" style="background:transparent; border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Later</button>
+      <button id="updDl" style="background:#ffffff; border:1.5px solid var(--ink); color:#14231b; border-radius:12px; padding:11px 20px; font:inherit; font-weight:700; cursor:pointer">Download Now</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var CURRENT = '5.2';
+  var APK_URL = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
+  var shown = false, timer = null;
+  function $(id){ return document.getElementById(id); }
+  function parseV(t){ return String(t || '').replace(/^v/i, '').split('.').map(function(x){ return parseInt(x, 10) || 0; }); }
+  function isNewer(a, b){ var x = parseV(a), y = parseV(b); for (var i = 0; i < Math.max(x.length, y.length); i++){ var d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; }
+  function stopPoll(){ if (timer){ clearInterval(timer); timer = null; } }
+  function hide(){ var m = $('updModal'); if (m) m.style.display = 'none'; stopPoll(); }
+  function show(tag){
+    if (shown) return;
+    try { if (localStorage.getItem('di_upd_dismissed') === tag) return; } catch(e){}
+    shown = true;
+    var m = $('updModal'); if (!m) return;
+    $('updMsg').textContent = 'Muslim Path-এর নতুন সংস্করণ ' + tag + ' এসেছে। নতুন সুবিধা ও উন্নতি পেতে এখনই আপডেট করুন।';
+    m.style.display = 'flex';
+    $('updLater').onclick = function(){ try { localStorage.setItem('di_upd_dismissed', tag); } catch(e){} hide(); };
+    $('updDl').onclick = startDownload;
+  }
+  function startDownload(){
+    var btn = $('updDl'), prog = $('updProg');
+    btn.disabled = true; btn.textContent = 'Downloading\u2026';
+    prog.textContent = 'ডাউনলোড শুরু হচ্ছে\u2026';
+    function fallback(){
+      try { window.open(APK_URL, '_system'); } catch(e){}
+      btn.disabled = false; btn.textContent = 'Download Now'; prog.textContent = '';
+    }
+    var p;
+    try { p = Capacitor.nativePromise('AppUpdate', 'downloadUpdate', {}); }
+    catch(e){ fallback(); return; }
+    Promise.resolve(p).then(function(){
+      timer = setInterval(function(){
+        Capacitor.nativePromise('AppUpdate', 'downloadStatus', {}).then(function(s){
+          if (!s) return;
+          if (s.state === 'downloading'){
+            var pct = s.total > 0 ? Math.floor(s.bytes * 100 / s.total) : 0;
+            prog.textContent = 'ডাউনলোড হচ্ছে\u2026 ' + pct + '%';
+          } else if (s.state === 'successful'){
+            stopPoll();
+            prog.textContent = 'ডাউনলোড সম্পূর্ণ হয়েছে।';
+            btn.disabled = false; btn.textContent = 'Install Now';
+            btn.onclick = function(){
+              Capacitor.nativePromise('AppUpdate', 'installUpdate', {}).then(function(r){
+                if (r && r.needsPermission) prog.textContent = 'ইনস্টলের অনুমতি দিন, তারপর আবার Install Now চাপুন।';
+              }).catch(function(){});
+            };
+          } else if (s.state === 'failed'){
+            stopPoll();
+            prog.textContent = 'ডাউনলোড ব্যর্থ হয়েছে। আবার চেষ্টা করুন।';
+            btn.disabled = false; btn.textContent = 'Download Now';
+          }
+        }).catch(function(){});
+      }, 1200);
+    }).catch(function(){ fallback(); });
+  }
+  /* v3.3 (FIX 20): the check no longer depends on the unauthenticated
+     GitHub API alone — that API is rate-limited to 60 requests/hour/IP,
+     and when the limit is hit r.ok is false and the old check failed
+     SILENTLY, so the update popup never appeared. Now: API failure
+     falls back to the /releases/latest web page (its redirect lands on
+     /tag/vX.Y and response.url carries the tag), a failed round is
+     retried up to 3 times with pauses, and the check runs again when
+     the app returns to the foreground (throttled to once per 5 min). */
+  var LATEST_PAGE = 'https://github.com/Kholil-143/Muslim-Path/releases/latest';
+  var tries = 0, lastRun = 0;
+  function found(tag){ if (tag && isNewer(tag, CURRENT)) show(tag); }
+  function checkViaPage(){
+    return fetch(LATEST_PAGE, { credentials: 'omit' }).then(function(r){
+      var m = /\/tag\/(v[0-9][^/?#]*)/.exec(r.url || '');
+      if (m) return decodeURIComponent(m[1]);
+      throw new Error('notag');
+    });
+  }
+  function scheduleRetry(){
+    if (shown || tries >= 3) return;
+    setTimeout(check, tries === 1 ? 20000 : 60000);
+  }
+  function check(){
+    if (shown) return;
+    lastRun = Date.now(); tries++;
+    try {
+      if (!window.fetch) return;
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var to = ctl ? setTimeout(function(){ try { ctl.abort(); } catch(e){} }, 10000) : null;
+      fetch('https://api.github.com/repos/Kholil-143/Muslim-Path/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined })
         .then(function(r){ if (to) clearTimeout(to); if (!r.ok) throw new Error('bad'); return r.json(); })
         .then(function(j){ var tag = j && j.tag_name; if (tag) found(tag); else throw new Error('notag'); })
         .catch(function(){ checkViaPage().then(found).catch(function(){ scheduleRetry(); }); });
@@ -51,6 +208,4 @@ const NOBI_LIST = [
 { name:'হযরত শুআইব (আ.)', arabic:'شُعَيْب', era:'মাদইয়ান অঞ্চলের যুগ', bio:'হযরত শুআইব (আ.)-কে পাঠানো হয়েছিল মাদইয়ান অঞ্চলের অধিবাসীদের কাছে। সেই জাতি আল্লাহর সঙ্গে শিরক করত এবং ব্যবসা-বাণিজ্যে ওজন ও মাপে কম দিয়ে মানুষকে ঠকাত। শুআইব (আ.) তাদের বললেন, তোমরা এক আল্লাহর ইবাদত করো, মাপ ও ওজন পূর্ণ করো, মানুষের সম্পদ অন্যায়ভাবে কম দিয়ো না এবং পৃথিবীতে বিশৃঙ্খলা ছড়িয়ো না। তাঁর বাগ্মিতা ও সুন্দর উপদেশের জন্য তিনি নবীদের বক্তা হিসেবে খ্যাত। কিন্তু জাতির অহংকারী নেতারা তাঁকে ও তাঁর অনুসারীদের এলাকা থেকে তাড়িয়ে দেওয়ার হুমকি দেয় এবং আযাবের চ্যালেঞ্জ জানায়। অবশেষে প্রচণ্ড ভূমিকম্পের আযাবে তারা নিজ ঘরেই উপুড় হয়ে ধ্বংস হয়। শুআইব (আ.) ও মুমিনগণ আল্লাহর রহমতে রক্ষা পান। পরবর্তীকালে মূসা (আ.) মাদইয়ানে এসে তাঁর কাছে আশ্রয় নেন।<br><br>সূরা আশ-শুআরায় আইকাবাসীদের কাছেও তাঁর দাওয়াতের বর্ণনা এসেছে; তারাও তাঁকে মিথ্যাবাদী আখ্যা দিয়ে আকাশের টুকরো ফেলে দেখানোর চ্যালেঞ্জ জানায়। অবশেষে তাদের ওপর মেঘের ছায়ার দিনের আযাব আসে, যা ছিল এক ভয়াবহ শাস্তি। মাদইয়ানের লোকেরা তাঁকে হয় তাদের ধর্মে ফিরে আসতে, নয়তো শহর থেকে বেরিয়ে যেতে বাধ্য করার হুমকি দিলে শুআইব (আ.) জবাব দেন, আল্লাহ আমাদের সেই পথ থেকে মুক্তি দেওয়ার পর আমরা সেখানে ফিরে যেতে পারি না। <br><br>শিক্ষা: ব্যবসা-বাণিজ্যে সততা ও মাপে পূর্ণ দেওয়া দ্বীনের অবিচ্ছেদ্য অংশ। বহিষ্কারের হুমকিতেও সত্যের পথ ছাড়া যায় না। অর্থনৈতিক অন্যায়ও জাতির ধ্বংসের কারণ হতে পারে, তাই উপার্জনে হালাল-হারামের প্রশ্নে সজাগ থাকা জরুরি।' },
 { name:'হযরত মূসা (আ.)', arabic:'مُوسَىٰ', era:'ফেরাউনের আমল, প্রাচীন মিসরের যুগ', bio:'হযরত মূসা (আ.) ছিলেন বনী ইসরাইলের মহান রাসূল, যাঁর ওপর তাওরাত নাযিল হয়। ফেরাউনের জুলুমের যুগে জন্ম নিয়ে আল্লাহর কুদরতে তিনি ফেরাউনের প্রাসাদেই লালিত হন। যৌবনে মাদইয়ানে অবস্থানের পর তূর পাহাড়ে আল্লাহ তাঁর সঙ্গে কথা বলেন এবং তাঁকে নবুওয়াত দান করেন। ভাই হারুন (আ.)-কে সঙ্গে নিয়ে তিনি ফেরাউনের কাছে তাওহিদের দাওয়াত দেন এবং লাঠির সাপ হওয়াসহ একাধিক মুজিযা প্রদর্শন করেন। ফেরাউন অহংকার করে দাবি অস্বীকার করে এবং বনী ইসরাইলকে দাসত্ব থেকে মুক্তি দিতে রাজি হয় না। অবশেষে আল্লাহর হুকুমে সাগর দ্বিখণ্ডিত হয়ে বনী ইসরাইল পার হয়ে যায় এবং পিছু ধাওয়া করা ফেরাউন ও তার বাহিনী ডুবে মারা যায়। এরপর সিনাইয়ে তিনি আল্লাহর কাছ থেকে তাওরাতের ফলক লাভ করেন।<br><br>জন্মের পর আল্লাহ তাঁর মায়ের অন্তরে ইলহাম করেন, শিশুটিকে সিন্দুকে রেখে নদীতে ভাসিয়ে দাও, ভয় পেয়ো না, আমি তাকে তোমার কাছেই ফিরিয়ে দেব। ফেরাউনের ঘরেই তাঁর লালন-পালন হয় এবং শিশু অন্য ধাত্রীর দুধ গ্রহণ না করায় মায়ের কাছেই তাঁকে ফিরিয়ে দেওয়া হয়। নবুওয়াতের দায়িত্ব পেয়ে তিনি আল্লাহর কাছে বুক প্রশস্ত করা ও কাজ সহজ করার দোয়া করেন। ফেরাউনের জাদুকররা তাঁর মুজিযা দেখে সিজদায় লুটিয়ে পড়ে ঈমান আনে এবং ফেরাউনের হুমকির মুখেও ঈমান থেকে সরে আসেনি। <br><br>শিক্ষা: অত্যাচারীর সব ষড়যন্ত্রের ওপরে আল্লাহর পরিকল্পনাই বিজয়ী হয়। দায়িত্ব পেলে আল্লাহর কাছে যোগ্যতা ও সহজতার দোয়া করা উচিত। ' },
 { name:'হযরত হারুন (আ.)', arabic:'هَارُون', era:'হযরত মূসা (আ.)-এর ভাই ও সহযোগী', bio:'হযরত হারুন (আ.) ছিলেন হযরত মূসা (আ.)-এর বড় ভাই এবং আল্লাহর মনোনীত নবী। মূসা (আ.) আল্লাহর কাছে দোয়া করেছিলেন, যেন তাঁর ভাই হারুনকে তাঁর সাহায্যকারী ও সহযোগী করা হয়, কারণ তিনি ছিলেন সুন্দরভাষী ও বাকপটু। আল্লাহ সেই দোয়া কবুল করেন এবং দুই ভাই মিলে ফেরাউনের দরবারে গিয়ে তাওহিদের দাবি পেশ করেন ও বনী ইসরাইলের মুক্তি দাবি করেন। বনী ইসরাইলের মুক্তির পরের দীর্ঘ যাত্রায় হারুন (আ.) সবসময় মূসা (আ.)-এর পাশে থেকে দায়িত্ব পালন করেন। মূসা (আ.) তূর পাহাড়ে গেলে তিনি জাতির দায়িত্বে থাকেন এবং তাদের বাছুর পূজার মতো ভয়াবহ শিরক থেকে ফেরাতে সর্বোচ্চ চেষ্টা করেন। কুরআনে আল্লাহ তাঁকে ও মূসা (আ.)-কে বিশেষ অনুগ্রহ ও হিদায়াতপ্রাপ্ত বলে স্মরণ করেছেন।<br><br>সূরা মারইয়ামে আল্লাহ বলেন, তিনি নিজ অনুগ্রহে মূসা (আ.)-এর জন্য তাঁর ভাই হারুনকে নবী হিসেবে দান করেন। তূর পাহাড় থেকে ফিরে মূসা (আ.) রাগে তাঁর দাড়ি ও মাথার চুল ধরে টানলে হারুন (আ.) নম্রভাবে বলেন, হে আমার মায়ের পুত্র, জাতির লোকেরা আমাকে দুর্বল ভেবেছিল এবং প্রায় মেরেই ফেলেছিল; আমি আশঙ্কা করেছিলাম, তুমি বলবে, আমি বনী ইসরাইলের মধ্যে বিভেদ সৃষ্টি করেছি। মূসা (আ.) তখন নিজের ও ভাইয়ের জন্য আল্লাহর কাছে ক্ষমা প্রার্থনা করেন।<br><br>শিক্ষা: দ্বীনের কাজে একে অপরের সহযোগী হওয়া আল্লাহর বড় অনুগ্রহ। ভুল বোঝাবুঝি হলে নম্রভাবে ব্যাখ্যা দেওয়া এবং ফিতনা এড়িয়ে চলা বিচক্ষণতার পরিচয়। ' },
-{ name:'হযরত যুলকিফল (আ.)', arabic:'ذُو الْكِفْل', era:'বনী ইসরাইলের যুগের নবী', bio:'হযরত যুলকিফল (আ.)-এর নাম কুরআনে ইসমাইল, ইদরিস ও অন্যান্য নবীর সঙ্গে সম্মানের সঙ্গে উল্লেখ করা হয়েছে। আল্লাহ তাআলা তাঁকে ধৈর্যশীল ও সৎকর্মশীলদের অন্তর্ভুক্ত বলে বর্ণনা করেছেন। তাঁর জীবনের বিস্তারিত ঘটনা কুরআনে বর্ণনা করা হয়নি, তবে তিনি যে আল্লাহর মনোনীত নবী ছিলেন, তা কুরআনের বক্তব্য থেকেই স্পষ্ট। বর্ণিত আছে যে, তিনি নিজের ওপর অর্পিত দায়িত্ব ও অঙ্গীকার যথাযথভাবে পালন করতেন বলেই এই উপাধিতে ভূষিত হন। তিনি মানুষকে আল্লাহর ইবাদত, ন্যায়বিচার ও ধৈর্যের শিক্ষা দিতেন। তাঁর ধৈর্য ও দায়িত্বশীলতা মুমিনদের জন্য শিক্ষণীয়। আল্লাহ বলেন, তাঁরা সবাই ছিলেন ধৈর্যশীল এবং আল্লাহর রহমতের অন্তর্ভুক্ত। তাই অন্যান্য নবীর মতো তাঁর প্রতিও ঈমান আনা ও সম্মান প্রদর্শন করা প্রতিটি মুসলিমের কর্তব্য।<br><br>সূরা সাদে আল্লাহ তাঁকে ইসমাইল ও আল-ইয়াসা (আ.)-এর সঙ্গে স্মরণ করে বলেছেন, তাঁরা সবাই ছিলেন উত্তমদের অন্তর্ভুক্ত। সূরা আল-আম্বিয়ায় তিনি ধৈর্যশীলদের কাতারে স্মরণিত, যাদের আল্লাহ নিজ রহমতের মধ্যে প্রবেশ করিয়েছেন। বর্ণিত আছে, তিনি সম্প্রদায়ের ন্যায়বিচার ও দায়িত্বের ভার কাঁধে তুলে নিয়ে ধৈর্য ও নিষ্ঠার সঙ্গে তা পালন করেন; রাতে ইবাদত ও দিনে মানুষের সেবায় তাঁর জীবন কাটত। কুরআনে তাঁর নাম দুই জায়গায় এসেছে, তবু আল্লাহর দেওয়া এই সাক্ষ্যই তাঁর মর্যাদার সবচেয়ে বড় প্রমাণ।<br><br>শিক্ষা: খ্যাতি বা দীর্ঘ জীবনী নয়, আল্লাহর কাছে মর্যাদার মাপকাঠি হলো দায়িত্বে নিষ্ঠা ও ধৈর্য। অর্পিত দায়িত্ব নীরবে ও যথাযথভাবে পালন করা মহান ইবাদত।' },
-{ name:'হযরত দাউদ (আ.)', arabic:'دَاوُود', era:'বনী ইসরাইলের রাজত্বের যুগ', bio:'হযরত দাউদ (আ.) ছিলেন আল্লাহর নবী ও বনী ইসরাইলের ন্যায়পরায়ণ বাদশাহ। তাঁর ওপর যাবুর কিতাব নাযিল হয়। যৌবনে তিনি আল্লাহর হুকুমে বিশালদেহী জালুতকে পরাজিত করেন, যার মাধ্যমে বনী ইসরাইল বিজয় লাভ করে। আল্লাহ তাঁকে রাজত্ব, প্রজ্ঞা ও সঠিক ফয়সালার ক্ষমতা দান করেন। তাঁর সুমধুর কণ্ঠে যাবুর তিলাওয়াতের সময় পাহাড় ও পাখিরাও তাঁর সঙ্গে আল্লাহর তাসবিহ পাঠ করত বলে কুরআনে বর্ণিত আছে। আল্লাহ তাঁর জন্য লোহাকে নরম করে দেন, ফলে তিনি মজবুত বর্ম তৈরি করতে পারতেন; তিনি নিজ হাতে উপার্জন করে জীবিকা নির্বাহ করতেন। তিনি ছিলেন প্রচুর ইবাদতকারী; তাঁর রোযা ও রাতের নামাযের প্রশংসা হাদিসে এসেছে। ন্যায়বিচারের ক্ষেত্রে তিনি ছিলেন অতুলনীয় আদর্শ।<br><br>হাদিসে এসেছে, আল্লাহর কাছে সবচেয়ে প্রিয় রোযা হলো দাউদ (আ.)-এর রোযা; তিনি একদিন রোযা রাখতেন, একদিন ছাড়তেন। সবচেয়ে প্রিয় নামাজও তাঁর নামাজ; তিনি রাতের অর্ধেক ঘুমাতেন, এক-তৃতীয়াংশ নামাজে দাঁড়াতেন এবং শেষভাগে আবার ঘুমাতেন। সূরা সাদে দুই বিবাদীর মামলার ঘটনায় দেখা যায়, নিজের ভুল অনুভব করা মাত্র তিনি সিজদায় লুটিয়ে পড়ে আল্লাহর কাছে ক্ষমা চান, আল্লাহ তাঁকে ক্ষমা করেন। <br><br>শিক্ষা: ক্ষমতা পেলে ন্যায়বিচারে কঠোর এবং ব্যক্তিজীবনে ইবাদতে নিমগ্ন থাকা যায়, দাউদ (আ.) তার প্রমাণ। ভুল বুঝতে পারলেই দেরি না করে তওবা করা উচিত। রাজত্ব ও ব্যস্ততা কখনো আল্লাহর ইবাদতের পথে বাধা হওয়া উচিত নয়।' },
-{ name:'হযরত সুলাইমান (আ.)', arabic:'سُلَيْمَان', era:'হযরত দাউদ (আ.)-এর পুত্র ও উত্তরসূরি', bio:'হযরত সুলাইমান (আ.) ছিলেন হযরত দাউদ (আ.)-এর পুত্র, নবী ও মহাপরাক্রমশালী বাদশাহ। তিনি আল্লাহর কাছে এমন রাজত্বের দোয়া করেছিলেন, যা তাঁর পরে আর কাউকে দেওয়া হবে না; আল্লাহ তা কবুল করেন। তাঁকে পশুপাখির ভাষা বোঝার জ্ঞান দেওয়া হয়, বাতাসকে তাঁর অধীন করে দেওয়া হয় এবং জিনেরা তাঁর নির্দেশে বড় বড় নির্মাণকাজ সম্পন্ন করত। সাবা রাজ্যের রানি বিলকিসের কাছে তিনি তাওহিদের দাওয়াত পাঠান এবং রানি তাঁর দরবারে এসে ইসলাম গ্রহণ করেন। হুদহুদ পাখির সংবাদ ও পিপীলিকার কথা বোঝার ঘটনা তাঁর প্রজ্ঞা ও আল্লাহর বিশেষ অনুগ্রহের নিদর্শন। এত বিশাল ক্ষমতা ও সম্পদের মালিক হয়েও তিনি ছিলেন বিনয়ী, কৃতজ্ঞ ও আল্লাহর ইবাদতে নিমগ্ন একজন নবী।<br><br>একবার তিনি পাখিদের পরিদর্শন করে হুদহুদের অনুপস্থিতি লক্ষ করেন; হুদহুদ ফিরে এসে সাবা রাজ্যের এমন খবর দেয়, যা তাঁর জানা ছিল না। তাঁর মৃত্যুও বিস্ময়কর; তিনি লাঠিতে ভর দেওয়া অবস্থায় মারা যান, কিন্তু জিনেরা তা বুঝতে না পেরে কাজ চালিয়ে যায়; অবশেষে উইপোকা লাঠি খেয়ে ফেললে তিনি পড়ে যান এবং প্রমাণিত হয়, গায়েবের খবর আল্লাহ ছাড়া কেউ জানে না।<br><br>শিক্ষা: ক্ষমতা ও সম্পদ পেয়ে অহংকার না করে তা আল্লাহর পরীক্ষা মনে করে কৃতজ্ঞ থাকা উচিত। গায়েবের জ্ঞান শুধু আ�
+{ name:'হযরত যুলকিফল (আ.)', arabic:'ذُو الْكِفْل', era:'বনী ইসরাইলের যুগের নবী', bio:'হযরত যুলকিফল (আ.)-এর নাম কুরআনে ইসমাইল, ইদরিস ও অন্যান্য নবীর সঙ্গে সম্মানের সঙ্গে উল্লেখ করা হয়েছে। আল্লাহ তাআলা তাঁকে ধৈর্যশীল ও সৎকর্মশীলদের অন্তর্ভুক্ত বলে বর্ণনা করেছেন। তাঁর জীবনের বিস্তারিত ঘটনা কুরআনে বর্ণনা করা হয়নি, তবে তিনি যে আল্লাহর মনোনীত নবী ছিলেন, তা কুরআনের বক্তব্য থেকেই স্পষ্ট। বর্ণিত আছে যে, তিনি নিজের ওপর অর্পিত দায়িত্ব ও অঙ্গীকার যথাযথভাবে পালন করতেন বলেই এই উপাধিতে ভূষিত হন। তিনি মানুষকে আল্লাহর ইবাদত, ন্যায়বিচার ও ধৈর্যের শিক্ষা দিতেন। তাঁর ধৈর্য ও দায়িত্বশীলতা মুমিনদের জন্য শিক্ষণীয়। আল্লাহ বলেন, তাঁরা সবাই ছিলেন ধৈর্যশীল এবং আল্লাহর রহমতের অন্তর্ভুক্ত। তাই অন্যান্য নবী�
