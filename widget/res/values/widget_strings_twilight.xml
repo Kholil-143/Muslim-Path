@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fifth (Twilight) widget strings — v5.1. Kept in its own values
+     file so install-widget.sh's existing `cp widget/res/values/*.xml`
+     step picks it up with no script change. -->
+<resources>
+    <string name="widget_name_twilight">Muslim Path — গোধূলি টাইমলাইন উইজেট</string>
+    <string name="widget_description_twilight">সূর্যের সঙ্গে বদলে যাওয়া আকাশে নামাজের সময়: ভোর থেকে রাত ছয় রূপের দৃশ্য, টাইমলাইনে পাঁচ ওয়াক্ত, পরের ওয়াক্তের কাউন্টডাউন, হিজরি ও বাংলা তারিখ</string>
+</resources>

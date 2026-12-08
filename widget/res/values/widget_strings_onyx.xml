@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fourth (Onyx) widget strings — v5.1. Kept in its own values file
+     so install-widget.sh's existing `cp widget/res/values/*.xml` step
+     picks it up with no script change. -->
+<resources>
+    <string name="widget_name_onyx">Muslim Path — কালো সোনালি উইজেট</string>
+    <string name="widget_description_onyx">কালো-সোনালি প্রিমিয়াম ডিজাইনে নামাজের সময়: কাউন্টডাউন রিংয়ে পরের ওয়াক্ত, হিজরি ও বাংলা তারিখ, সূর্যোদয়-সূর্যাস্ত</string>
+</resources>
