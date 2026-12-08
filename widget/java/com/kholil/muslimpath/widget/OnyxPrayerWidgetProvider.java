@@ -156,6 +156,23 @@ public class OnyxPrayerWidgetProvider extends AppWidgetProvider {
     }
 
     static void updateWidget(Context context, AppWidgetManager manager, int appWidgetId) {
+        // v5.2 hardening (Khalilur's order): no exception in an update
+        // may ever kill the widget — a provider that throws during its
+        // first update can get the widget dropped by the launcher.
+        // (The actual v5.1 add-failure was the plain <View> divider in
+        // widget_onyx.xml / widget_onyx_preview.xml — android.view.View
+        // is not a RemoteViews-supported class, so the launcher
+        // rejected the whole layout with "Couldn't add widget". The
+        // layouts now use an empty LinearLayout hairline instead;
+        // this guard is the belt-and-braces half of the fix.)
+        try {
+            updateWidgetInner(context, manager, appWidgetId);
+        } catch (Exception e) {
+            // Stay silent: the 30-minute system update retries.
+        }
+    }
+
+    private static void updateWidgetInner(Context context, AppWidgetManager manager, int appWidgetId) {
         SharedPreferences prefs = context.getSharedPreferences(
                 PrayerWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
         String district = prefs.getString(PrayerWidgetProvider.KEY_DISTRICT,
