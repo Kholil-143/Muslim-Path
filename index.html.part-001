@@ -1,4 +1,5 @@
-o-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 #000000; }
+ound:rgba(0,0,0,.07); }
+:root[data-theme="light"] .hero-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable tbody tr.now td:first-child{ box-shadow:inset 4px 0 0 #000000; }
 :root[data-theme="light"] .hero-prayer .ptable td.time, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable td.time, :root[data-theme="light"] .hero-prayer .ptable td.end, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .ptable td.end{ color:#000000; }
 :root[data-theme="light"] .hero-prayer .hp-foot button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-foot button{ border-color:#000000; color:#000000; background:#ffffff; }
 :root[data-theme="light"] .hero-prayer .hp-loc, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]) .hero-prayer .hp-loc{ border-top-color:rgba(0,0,0,.18); }
@@ -603,7 +604,4 @@ o-prayer .ptable tbody tr.now td:first-child, :root:not([data-theme="dark"]):not
   }
   :root[data-theme="maroon"] .hb-main{ color:#57182A; text-shadow:none; }
   :root[data-theme="maroon"] .hb-sub{ color:#8A6A52; text-shadow:none; }
-  :root[data-theme="maroon"] .hijri-banner{ border-color:#C9A24B; }
-
-  /* ---- hero (waqt card) ---- */
-  .w
+  :root[data-theme="maroon"] .hijri-banner{ border-col
