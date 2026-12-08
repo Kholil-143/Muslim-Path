@@ -1,4 +1,80 @@
-oast('কুরআন লোড হয়নি — আবার চেষ্টা করুন'); return; }
+                /* v4.9 NEW */
+  ctx.strokeStyle = CB.frame; ctx.lineWidth = 5; ctx.strokeRect(34, 34, W - 68, H - 68);   /* v4.9 NEW: CB.frame */
+  ctx.lineWidth = 1.6; ctx.strokeRect(52, 52, W - 104, H - 104);
+  ctx.textAlign = 'center';
+  if (cardLogoImg.complete && cardLogoImg.naturalWidth){
+    ctx.save();
+    ctx.beginPath(); ctx.arc(W/2, 148, 62, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(cardLogoImg, W/2 - 62, 86, 124, 124);
+    ctx.restore();
+    ctx.strokeStyle = CB.frame; ctx.lineWidth = 3;                  /* v4.9 NEW: CB.frame */
+    ctx.beginPath(); ctx.arc(W/2, 148, 62, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.fillStyle = CB.title; ctx.font = '700 36px "Hind Siliguri", sans-serif';   /* v4.9 NEW: CB.title */
+  ctx.fillText('Muslim Path', W/2, 268);
+  var maxW = 880, arSize = 62, bnSize = 43, arLines = [], bnLines = [], total = 0;
+  function measure(){
+    ctx.font = arSize + 'px Amiri, serif'; arLines = wrapLines(ctx, opts.ar, maxW);
+    ctx.font = bnSize + 'px "Hind Siliguri", sans-serif'; bnLines = wrapLines(ctx, opts.bnText, maxW);
+    total = arLines.length * arSize * 1.95 + 34 + bnLines.length * bnSize * 1.62 + 30 + 40;
+    return total;
+  }
+  measure();
+  while (total > 560 && arSize > 28){ arSize -= 4; bnSize = Math.max(25, bnSize - 2); measure(); }
+  var y = 330 + Math.max(0, (580 - total) / 2) + arSize;
+  ctx.fillStyle = CB.ar; ctx.font = arSize + 'px Amiri, serif';     /* v4.9 NEW: CB.ar */
+  arLines.forEach(function(ln){ ctx.fillText(ln, W/2, y); y += arSize * 1.95; });
+  y += 34 - arSize * 0.4;
+  ctx.fillStyle = CB.bn; ctx.font = bnSize + 'px "Hind Siliguri", sans-serif';   /* v4.9 NEW: CB.bn */
+  bnLines.forEach(function(ln){ ctx.fillText(ln, W/2, y); y += bnSize * 1.62; });
+  y += 30;
+  ctx.fillStyle = CB.sub; ctx.font = '600 33px "Hind Siliguri", sans-serif';     /* v4.9 NEW: CB.sub */
+  ctx.fillText(opts.src, W/2, y);
+  ctx.fillStyle = CB.sub; ctx.font = '28px "Hind Siliguri", sans-serif';         /* v4.9 NEW: CB.sub */
+  ctx.fillText('কুরআন ও সুন্নাহর আলোকে জীবন গড়ুন', W/2, 992);
+  var url = cv.toDataURL('image/png');
+  $('cardImg').src = url;
+  $('cardDownload').href = url;
+  $('cardModal').style.display = 'flex';
+}
+function openCard(opts){
+  lastCardOpts = opts;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ makeCard(opts); });
+  else makeCard(opts);
+}
+$('cardClose').addEventListener('click', function(){ $('cardModal').style.display = 'none'; });
+$('cardModal').addEventListener('click', function(e){ if (e.target === this) this.style.display = 'none'; });
+function renderCardBgRow(){
+  var row = $('cardBgRow');
+  if (!row) return;
+  row.innerHTML = '';
+  CARD_BGS.forEach(function(bg, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.title = bg.name;
+    b.setAttribute('aria-label', bg.name);
+    b.setAttribute('aria-pressed', i === cardBgIndex ? 'true' : 'false');
+    var first = bg.stops[0][1], mid = bg.stops[Math.floor(bg.stops.length / 2)][1], last = bg.stops[bg.stops.length - 1][1];
+    b.style.cssText = 'width:36px;height:36px;border-radius:50%;cursor:pointer;padding:0;flex:0 0 auto;' +
+      'background:linear-gradient(135deg,' + first + ',' + mid + ' 55%,' + last + ');' +
+      'border:2px solid ' + (i === cardBgIndex ? '#c9a24b' : 'rgba(128,128,128,.5)') + ';' +
+      (i === cardBgIndex ? 'box-shadow:0 0 0 3px rgba(201,162,75,.35);' : '');
+    b.addEventListener('click', function(){
+      if (i === cardBgIndex) return;
+      cardBgIndex = i;
+      try { localStorage.setItem('di_card_bg', String(i)); } catch(e){}
+      renderCardBgRow();
+      if (lastCardOpts) makeCard(lastCardOpts);
+    });
+    row.appendChild(b);
+  });
+}
+renderCardBgRow();
+document.addEventListener('click', function(e){
+  var ca = e.target.closest('[data-card-ayah]');
+  if (ca){
+    var p = ca.getAttribute('data-card-ayah').split(':'); var si = +p[0], ai = +p[1];
+    if (typeof QURAN === 'undefined' || !QURAN){ toast('কুরআন লোড হয়নি — আবার চেষ্টা করুন'); return; }
     var a = QURAN.surahs[si].a[ai];
     openCard({ ar: a[0], bnText: a[1], src: 'সূরা ' + SURA_BN[si] + ' — আয়াত ' + bn(ai + 1) });
     return;
@@ -120,7 +196,7 @@ $('refreshBtn').addEventListener('click', function(){
 </div>
 <script>
 (function(){
-  var CURRENT = '4.9';
+  var CURRENT = '5.0';
   var APK_URL = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
   var shown = false, timer = null;
   function $(id){ return document.getElementById(id); }
@@ -265,60 +341,4 @@ const NOBI_LIST = [
 { name:'হযরত জাকারিয়া (আ.)', arabic:'زَكَرِيَّا', era:'হযরত ঈসা (আ.)-এর পূর্ববর্তী যুগ', bio:'হযরত জাকারিয়া (আ.) ছিলেন বনী ইসরাইলের একজন নবী ও বাইতুল মুকাদ্দাসের সেবক। তিনি হযরত মারইয়াম (আ.)-এর অভিভাবক ছিলেন এবং তাঁর কক্ষে গিয়ে অসময়ে টাটকা ফলমূল দেখে আল্লাহর কুদরতের প্রত্যক্ষ নিদর্শন লাভ করেন। বৃদ্ধ বয়সে নিঃসন্তান অবস্থায় তিনি গোপনে আল্লাহর কাছে সৎ সন্তানের জন্য দোয়া করেন, যেন তাঁর পরে দ্বীনের দায়িত্ব বহন করার মতো উত্তরসূরি থাকে। আল্লাহ ফেরেশতাদের মাধ্যমে তাঁকে পুত্র ইয়াহইয়া (আ.)-এর সুসংবাদ দেন, যদিও তিনি ছিলেন বৃদ্ধ এবং তাঁর স্ত্রী ছিলেন বন্ধ্যা। তিনি বিস্মিত হলেও আল্লাহর কুদরতে পূর্ণ আস্থা রাখেন। তাঁর দোয়া কবুলের ঘটনা প্রমাণ করে, আল্লাহর রহমত থেকে কখনো নিরাশ হতে নেই। কুরআনে তাঁকে দ্রুত সৎকর্মে অগ্রসর ও বিনয়ী বান্দা বলে প্রশংসা করা হয়েছে।' },
 { name:'হযরত ইয়াহইয়া (আ.)', arabic:'يَحْيَىٰ', era:'হযরত জাকারিয়া (আ.)-এর পুত্র, ঈসা (আ.)-এর সমসাময়িক', bio:'হযরত ইয়াহইয়া (আ.) ছিলেন হযরত জাকারিয়া (আ.)-এর পুত্র। তাঁর নামটি আল্লাহ নিজে রেখেছিলেন, যা তাঁর আগে আর কারো জন্য ব্যবহার করা হয়নি। শৈশবেই আল্লাহ তাঁকে প্রজ্ঞা দান করেন এবং তাওরাতের বিধান দৃঢ়ভাবে ধারণ করার নির্দেশ দেন। তিনি ছিলেন অত্যন্ত পরহেজগার, পিতামাতার প্রতি সদ্ব্যবহারকারী এবং কোমল হৃদয়ের অধিকারী; তিনি কখনো অবাধ্য বা অহংকারী ছিলেন না। কুরআনে তাঁকে সত্যতা প্রমাণকারী, নেতা, পবিত্র চরিত্রের অধিকারী ও সৎকর্মশীল নবী বলে বর্ণনা করা হয়েছে। তিনি মানুষকে আল্লাহর পথে আহ্বান জানাতেন এবং আসন্ন নবী ঈসা (আ.)-এর সত্যায়ন করেন। তাঁর জন্ম, জীবন ও মৃত্যুর দিনে আল্লাহর পক্ষ থেকে শান্তির ঘোষণা দেওয়া হয়েছে, যা তাঁর বিশেষ মর্যাদার প্রমাণ।' },
 { name:'হযরত ঈসা (আ.)', arabic:'عِيسَىٰ', era:'হযরত মুহাম্মদ (সা.)-এর আগের শেষ নবীগণের অন্যতম', bio:'হযরত ঈসা (আ.) ছিলেন বনী ইসরাইলের কাছে প্রেরিত আল্লাহর মহান রাসূল, যাঁর ওপর ইনজিল নাযিল হয়। তিনি আল্লাহর হুকুমে পিতা ছাড়াই মাতা মারইয়াম (আ.)-এর গর্ভে অলৌকিকভাবে জন্মগ্রহণ করেন এবং দোলনায় থাকা অবস্থায় কথা বলে মায়ের পবিত্রতার সাক্ষ্য দেন। আল্লাহ তাঁকে অনেক মুজিযা দান করেন; তাঁর হাতে অন্ধ ও কুষ্ঠরোগী সুস্থ হতো এবং আল্লাহর হুকুমে মৃত ব্যক্তি জীবিত হতো। তিনি তাওরাতের সত্যায়ন করেন এবং মানুষকে এক আল্লাহর ইবাদতের দাওয়াত দেন। শত্রুরা তাঁকে হত্যার ষড়যন্ত্র করলে আল্লাহ তাঁকে জীবিত অবস্থায় আসমানে উঠিয়ে নেন; তাঁকে শূলে বিদ্ধ করা হয়নি। কিয়ামতের আগে তিনি আবার পৃথিবীতে অবতরণ করবেন। তিনি নিজে কখনো নিজেকে আল্লাহ বা আল্লাহর পুত্র বলে দাবি করেননি; তিনি ছিলেন আল্লাহর বান্দা ও রাসূল।' },
-{ name:'হযরত মুহাম্মদ <span class="ar">صلى الله عليه وسلم</span>', arabic:'مُحَمَّد', era:'সর্বশেষ নবী, মক্কা ও মদিনার যুগ', bio:'হযরত মুহাম্মদ (সা.) হলেন আল্লাহর সর্বশেষ নবী ও রাসূল এবং খাতামুন নাবিয়্যিন, অর্থাৎ নবীদের সিলমোহর; তাঁর পরে আর কোনো নবী আসবেন না। তিনি মক্কায় কুরাইশ বংশে জন্মগ্রহণ করেন। জন্মের আগেই পিতা এবং শৈশবে মাতা ও দাদাকে হারিয়ে তিনি এতিম অবস্থায় বড় হন। সততা ও বিশ্বস্ততার জন্য যৌবনেই তিনি আল-আমিন উপাধিতে পরিচিত হন এবং হযরত খাদিজা (রা.)-এর সঙ্গে বিবাহবন্ধনে আবদ্ধ হন। চল্লিশ বছর বয়সে হেরা গুহায় তাঁর ওপর প্রথম ওহি নাযিল হয় এবং কুরআন নাযিলের সূচনা ঘটে। মক্কায় তেরো বছর তিনি কঠিন নির্যাতনের মাঝে তাওহিদের দাওয়াত দেন। এরপর আল্লাহর নির্দেশে তিনি মদিনায় হিজরত করেন, যেখানে ইসলামি সমাজ ও রাষ্ট্রের ভিত্তি স্থাপিত হয়। মদিনার দশ বছরে দ্বীন পূর্ণতা লাভ করে এবং আরব উপদ্বীপে ইসলাম বিস্তৃত হয়। তিনি ছিলেন রহমাতুল্লিল আলামিন, অর্থাৎ বিশ্বজগতের জন্য রহমত। মদিনায় তিনি মসজিদে নববী প্রতিষ্ঠা করেন, মুহাজির ও আনসারদের মাঝে ভ্রাতৃত্ব গড়ে তোলেন এবং ন্যায়ভিত্তিক সমাজ প্রতিষ্ঠা করেন। ইসরা ও মিরাজের মহান ঘটনা এবং হুদায়বিয়ার সন্ধি তাঁর জীবনের উল্লেখযোগ্য অধ্যায়। বিদায় হজে তিনি মানবতার জন্য চূড়ান্ত দিকনির্দেশনা দেন। তেষট্টি বছর বয়সে তিনি মদিনায় ইন্তেকাল করেন। তাঁর আনীত কুরআন ও সুন্নাহ কিয়ামত পর্যন্ত মানবজাতির হিদায়াতের চূড়ান্ত উৎস।' }
-];
-
-/* =====================================================================
- * উত্তরাধিকার হিসাব (ফারায়েজ / মিরাস) — Muslim Path app section
- * Self-contained vanilla JS block (no <script> tags, no bundler, ES5-style
- * for old Android WebView safety).
- *
- * Integration:
- *   1) Paste this whole block inside the app's existing <script> area.
- *   2) Put an empty container where the section should appear, e.g.
- *        <div id="mirasSection"></div>
- *      and on page build do:
- *        document.getElementById('mirasSection').innerHTML = mirasHTML();
- *      (mirasHTML() returns the section inner HTML, including the
- *       <div id="mirasResult"></div> that mirasRender() writes into.)
- *   3) The হিসাব করুন button inside mirasHTML() calls mirasRender().
- *
- * Public API:
- *   mirasCalc(state)  — pure logic, unit-testable.
- *       state = { estate:Number|null (optional, ignored by the maths),
- *                 husband:0/1, wives:0..4, father:0/1, mother:0/1,
- *                 sons:n, daughters:n, brothers:n, sisters:n }
- *       returns { rows:[{key,label,count,frac:{n,d},perHead:{n,d}|null,note}],
- *                 awlApplied:bool, raddApplied:bool, error:string|null }
- *       frac is the GROUP total for that heir type; perHead is the
- *       per-person fraction when count > 1, otherwise null.
- *   mirasRender()     — reads the miras* inputs, writes the result table.
- *   mirasHTML()       — returns the section's inner HTML string.
- *
- * Method: classical Sunni (Hanafi) faraid for the listed heirs only,
- * exact rational arithmetic (numerator/denominator pairs, gcd-reduced).
- * Floating point is used ONLY for display (percentages and টাকা amounts).
- * 'Awl (আওল) and Hanafi radd (রদ্দ — spouses excluded) are implemented,
- * as is the gharrawain / umariyyah case (mother = 1/3 of the remainder
- * after the spouse's share when heirs are only spouse + mother + father).
- * ===================================================================== */
-
-/* ------------------------- Bengali digits ------------------------- */
-var MIRAS_BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-
-function mirasBn(x) {
-  return String(x).replace(/[0-9]/g, function (c) { return MIRAS_BN_DIGITS[+c]; });
-}
-
-/* --------------------- Exact rational arithmetic ------------------- */
-function mirasGcd(a, b) {
-  a = Math.abs(a); b = Math.abs(b);
-  while (b) { var t = a % b; a = b; b = t; }
-  return a || 1;
-}
-
-/* Always returns a reduced fraction {n, d} with d > 0. */
-function mirasFrac(n, d) {
-  if (d === undefined || d === null) d = 1;
-  if (d < 0) { n = -n; d = -d; }
-  if (n === 0) return { n: 0, d: 
+{ name:'হযরত মুহাম্মদ <span class="ar">صلى الله عليه وسلم</span>', arabic:'مُحَمَّد', era:'সর্বশেষ নবী, মক্কা ও মদিনার যুগ', bio:'হযরত মুহাম্মদ (সা.) হলেন আল্লাহর সর্বশেষ নবী ও রাসূল এবং খাতামুন নাবিয়্যিন, অর্থাৎ নবীদের সিলমোহর; তাঁর পরে আর কোনো নবী আসবেন না। তিনি মক্কায় কুরাইশ বংশে জন্মগ্রহণ করেন। জন্মের আগেই পিতা এবং শৈশবে মাতা ও দাদাকে হারিয়ে তিনি এতিম অবস্থায় বড় হন। সততা ও বিশ্বস্ততার জন্য যৌবনেই তিনি আল-আমিন উপাধিতে পরিচিত হন এবং হযরত খাদিজা (রা.)-এর সঙ্গে বিবাহবন্ধনে আবদ্ধ হন। চল্লিশ বছর বয়সে হেরা গুহায় তাঁর ওপর প্রথম ওহি নাযিল হয় এবং কুরআন নাযিলের সূচনা ঘটে। মক্কায় তেরো বছর তিনি কঠিন নির্যাতনের মাঝে তাওহিদের দাওয়াত দেন। এরপর আল্লাহর নির্দেশে তিনি মদিনায় হিজরত করেন, যেখানে ইসলামি সমাজ ও রাষ্ট্রের ভিত্তি স্থাপিত হয়। মদিনার দশ বছরে দ্বীন পূর্ণতা লাভ করে এবং আরব উপদ্বীপে ই
