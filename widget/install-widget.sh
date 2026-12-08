@@ -247,17 +247,17 @@ fi
 # The Capacitor template defaults to versionCode 1 / versionName "1.0", which
 # is what Settings > App info showed for every release so far. Set the real
 # release version here (this script runs after `cap sync`, before the build).
-echo "Setting app version (versionName 5.0, versionCode 70)..."
+echo "Setting app version (versionName 5.2, versionCode 71)..."
 python3 - "$ROOT/android/app/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 70', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "5.1"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 71', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "5.2"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 70, versionName "5.1"')
+print('app/build.gradle: versionCode 71, versionName "5.2"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
