@@ -104,6 +104,34 @@ snippet = """
                 android:name="android.appwidget.provider"
                 android:resource="@xml/colorful_widget_info" />
         </receiver>
+        <!-- Fourth, black-and-gold "Onyx" widget design (v5.1): no
+             configure activity either, so it also places immediately
+             with the default district. -->
+        <receiver
+            android:name=".widget.OnyxPrayerWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_name_onyx">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/onyx_widget_info" />
+        </receiver>
+        <!-- Fifth, dynamic-sky "Twilight" timeline widget design
+             (v5.1): no configure activity either, so it also places
+             immediately with the default district. -->
+        <receiver
+            android:name=".widget.TwilightWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_name_twilight">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/twilight_widget_info" />
+        </receiver>
 """
 
 anchor = "</application>"
@@ -119,6 +147,8 @@ PYEOF
 grep -q "PrayerWidgetProvider" "$MANIFEST"
 grep -q "CompactPrayerWidgetProvider" "$MANIFEST"
 grep -q "ColorfulPrayerWidgetProvider" "$MANIFEST"
+grep -q "OnyxPrayerWidgetProvider" "$MANIFEST"
+grep -q "TwilightWidgetProvider" "$MANIFEST"
 
 echo "Ensuring INTERNET permission (the widgets fetch the rain forecast)..."
 python3 - "$MANIFEST" <<'PYEOF'
@@ -217,17 +247,17 @@ fi
 # The Capacitor template defaults to versionCode 1 / versionName "1.0", which
 # is what Settings > App info showed for every release so far. Set the real
 # release version here (this script runs after `cap sync`, before the build).
-echo "Setting app version (versionName 5.0, versionCode 69)..."
+echo "Setting app version (versionName 5.0, versionCode 70)..."
 python3 - "$ROOT/android/app/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 69', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "5.0"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 70', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "5.1"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 69, versionName "5.0"')
+print('app/build.gradle: versionCode 70, versionName "5.1"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
