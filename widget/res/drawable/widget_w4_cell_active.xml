@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onyx widget waqt cell for the NEXT waqt: solid gold fill (dark
+     text is set by the provider) with a pale-gold border. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="9dp" />
+    <solid android:color="#E8BE54" />
+    <stroke
+        android:width="1dp"
+        android:color="#FFEEBE" />
+</shape>

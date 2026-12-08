@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker-preview placeholder for the Twilight timeline strip.
+     The live widget draws the real strip (proportional waqt dots,
+     gold elapsed line, sunrise / sunset markers, Bengali labels) as
+     a bitmap in TwilightWidgetProvider; a static preview cannot, so
+     this layer-list approximates it: a pale base line across the
+     middle, a gold elapsed segment over its first two-thirds, and
+     one gold dot where the next waqt (এশা, at the strip's right end
+     in the dusk preview) sits. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:bottom="22dp"
+        android:top="21dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#59FFFFFF" />
+        </shape>
+    </item>
+
+    <item
+        android:bottom="22dp"
+        android:right="110dp"
+        android:top="21dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#F0C75E" />
+        </shape>
+    </item>
+
+    <item
+        android:bottom="16dp"
+        android:gravity="end|center_vertical"
+        android:height="14dp"
+        android:right="6dp"
+        android:width="14dp">
+        <shape android:shape="oval">
+            <solid android:color="#F0C75E" />
+            <stroke
+                android:width="2dp"
+                android:color="#FFF4CD" />
+        </shape>
+    </item>
+</layer-list>

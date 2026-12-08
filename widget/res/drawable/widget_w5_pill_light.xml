@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Twilight widget countdown pill for the BRIGHT phases (সকাল /
+     দুপুর): light glass fill with a dark-amber border, so the pill
+     stays readable on the blue sky. The provider swaps this with
+     widget_w5_pill_dark on the dark phases. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="20dp" />
+    <solid android:color="#59FFFFFF" />
+    <stroke
+        android:width="1dp"
+        android:color="#BFB0760C" />
+</shape>

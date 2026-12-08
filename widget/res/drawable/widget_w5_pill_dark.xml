@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Twilight widget countdown pill for the DARK phases (ভোর /
+     বিকেল / সন্ধ্যা / রাত): dark glass fill with a gold border —
+     the approved samples' pill. The provider swaps this with
+     widget_w5_pill_light on the two bright phases. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="20dp" />
+    <solid android:color="#73140A22" />
+    <stroke
+        android:width="1dp"
+        android:color="#CCF0C75E" />
+</shape>

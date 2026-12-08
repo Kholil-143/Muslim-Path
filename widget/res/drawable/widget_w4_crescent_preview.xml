@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker-preview placeholder for the Onyx crescent. The live widget
+     draws the real crescent as a bitmap in OnyxPrayerWidgetProvider
+     (two overlapping circles, even-odd fill); a static preview layout
+     cannot subtract shapes, so the preview shows this gold disc in
+     its place. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#E8BE54" />
+</shape>

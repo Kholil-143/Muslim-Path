@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onyx widget "পরবর্তী" chip inside the gold (next-waqt) cell:
+     a small dark pill; the provider sets gold text on it. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="8dp" />
+    <solid android:color="#211D17" />
+</shape>
