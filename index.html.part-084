@@ -1,4 +1,23 @@
-lectorAll('[data-qsc]').forEach(function(b){ b.addEventListener('click', function(){
+e('hidden', tab !== 'juz');
+  $('surahSearch').style.display = tab === 'surah' ? '' : 'none';
+  if (!QURAN) loadQuran();
+}
+$('segSurah').addEventListener('click', function(){ switchQuranTab('surah'); });
+$('segJuz').addEventListener('click', function(){ switchQuranTab('juz'); });
+$('surahSearch').addEventListener('input', function(){
+  var q = this.value.trim();
+  document.querySelectorAll('#surahList .sitem').forEach(function(el){
+    el.style.display = (!q || el.textContent.indexOf(q) > -1) ? '' : 'none';
+  });
+});
+$('surahList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-surah]'); if (b) openReader('surah', +b.getAttribute('data-surah'));
+});
+$('juzList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-juzopen]'); if (b) openReader('juz', +b.getAttribute('data-juzopen'));
+});
+/* v2.16: Quran landing shortcuts + quick links */
+document.querySelectorAll('[data-qsc]').forEach(function(b){ b.addEventListener('click', function(){
   var k = b.getAttribute('data-qsc');
   if (k === 'tilawat') showView('tilawat');
   else if (k === 'search'){ switchQuranTab('surah'); var s = $('surahSearch'); if (s){ s.focus(); s.scrollIntoView({ block: 'center' }); } }
@@ -345,6 +364,4 @@ var HADITHS = [
  { c:'রোজা', t:'রোজাদারের দোয়া ফেরত যায় না', ar:'ثَلَاثَةٌ لَا تُرَدُّ دَعْوَتُهُمْ: الْإِمَامُ الْعَادِلُ، وَالصَّائِمُ حَتَّىٰ يُفْطِرَ، وَدَعْوَةُ الْمَظْلُومِ', bn:'তিন ব্যক্তির দোয়া ফেরত দেওয়া হয় না: ন্যায়পরায়ণ শাসক, রোজাদার — ইফতার না করা পর্যন্ত, এবং মজলুমের দোয়া।', s:'সুনানে তিরমিযি: ২৫২৬' },
  { c:'সদকা ও দান', t:'গোপন দানের মর্যাদা', ar:'رَجُلٌ تَصَدَّقَ بِصَدَقَةٍ فَأَخْفَاهَا حَتَّىٰ لَا تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ', bn:'(কিয়ামতে আরশের ছায়া পাওয়া সাত শ্রেণির একজন হলেন) সেই ব্যক্তি, যিনি এত গোপনে দান করেন যে, তাঁর বাম হাত জানে না ডান হাত কী খরচ করল।', s:'সহিহ বুখারি: ১৪২৩' },
  { c:'সদকা ও দান', t:'প্রতিদিন প্রতিটি জোড়ার সদকা', ar:'كُلُّ سُلَامَىٰ مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ', bn:'প্রতিদিন সূর্য ওঠার সঙ্গে সঙ্গে মানুষের প্রতিটি জোড়ার (হাড়ের সংযোগের) জন্য সদকা ওয়াজিব হয় (অর্থাৎ নেক কাজ করে তা আদায় করতে হয়)।', s:'সহিহ বুখারি: ২৭০৭' },
- { c:'সদকা ও দান', t:'অর্ধেক খেজুর হলেও দান', ar:'اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ', bn:'তোমরা জাহান্নামের আগুন থেকে বাঁচো, যদিও তা অর্ধেক খেজুর দান করার মাধ্যমেই হয়।', s:'সহিহ বুখারি: ১৪১৭' },
- { c:'সদকা ও দান', t:'সুস্থ অবস্থার দান উত্তম', ar:'أَنْ تَصَدَّقَ وَأَنْتَ صَحِيحٌ شَحِيحٌ تَخْشَى الْفَقْرَ وَتَأْمُلُ الْغِنَىٰ', bn:'(সর্বোত্তম সদকা হলো) তুমি সুস্থ অবস্থায়, সম্পদের প্রতি আকর্ষণ থাকা অবস্থায় দান করবে — যখন তুমি দারিদ্র্যের ভয় করো এবং ধনী হওয়ার আশা রাখো।', s:'সহিহ বুখারি: ১৪১৯' },
- { c:'সদকা ও দান', t:'�
+ { c:'সদকা ও দান', t:'অর্ধেক খেজুর হলেও দান', ar:'اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ', bn:'তোমরা জাহান্নামের আগুন থেকে বা
