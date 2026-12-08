@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fourth (Onyx) widget: NO android:configure attribute, so it
+     places immediately with the default district — the v2.13 lesson,
+     same as the compact and colourful widgets. previewLayout shows
+     the black-and-gold design in the picker. Footprint is 4x2 like
+     the other three widgets; minHeight sits between the compact
+     (90dp) and the main widget (110dp) because the Onyx layout has
+     three rows (header / ring+hero / five cells). updatePeriodMillis
+     matches the other widgets (1800000 = 30 min); the provider's
+     per-minute alarm chain keeps the countdown live between system
+     updates, exactly like the other three providers. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description_onyx"
+    android:initialLayout="@layout/widget_onyx"
+    android:previewLayout="@layout/widget_onyx_preview"
+    android:minHeight="104dp"
+    android:minWidth="250dp"
+    android:minResizeHeight="80dp"
+    android:minResizeWidth="170dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fifth (Twilight) widget: NO android:configure attribute, so it
+     places immediately with the default district — the v2.13 lesson,
+     same as the compact, colourful and onyx widgets. previewLayout
+     shows the সন্ধ্যা (dusk) phase in the picker. Footprint is 4x2
+     like the other four widgets; minHeight matches the onyx widget
+     (104dp) — the Twilight layout also has three rows (header /
+     clock+hero / timeline strip). updatePeriodMillis matches the
+     other widgets (1800000 = 30 min); the provider's per-minute
+     alarm chain keeps the clock, countdown and sky phase live
+     between system updates, exactly like the other providers. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description_twilight"
+    android:initialLayout="@layout/widget_twilight"
+    android:previewLayout="@layout/widget_twilight_preview"
+    android:minHeight="104dp"
+    android:minWidth="250dp"
+    android:minResizeHeight="80dp"
+    android:minResizeWidth="170dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />
