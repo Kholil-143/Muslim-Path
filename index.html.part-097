@@ -1,558 +1,76 @@
-বাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%AA%E0%A6%B0%E0%A7%8D%E0%A6%A5%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৫', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%AB%E0%A6%AE%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ফতোয়ায়ে আলমগিরি খণ্ড ৬', a:'আলিম পরিষদ (বাদশাহ আওরঙ্গজেবের নির্দেশে সংকলিত)', d:'হানাফি ফিকহের বিশ্ববিখ্যাত ফতোয়া সংকলন — ইবাদত, বিবাহ, ব্যবসাসহ নানা মাসায়েলের বিস্তারিত বিধান (ইসলামিক ফাউন্ডেশন অনুবাদ)।', pdf:'https://archive.org/download/20210207_20210207_0542/%E0%A6%AB%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A7%9F%20%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A7%80%20%E0%A7%AC%E0%A6%B7%E0%A7%8D%E0%A6%A0%20%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%20%E0%A6%AC%E0%A6%BE%E0%A6%A6%E0%A6%B6%E0%A6%BE%E0%A6%B9%20%E0%A6%86%E0%A6%AC%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BE%E0%A6%AB%E0%A6%AB%E0%A6%B0%20%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%86%E0%A6%93%E0%A6%B0%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%AF%E0%A7%87%E0%A6%AC%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87.pdf' },
- { t:'ম্যাসেজ', a:'ড. মিজানুর রহমান আজহারী', d:'আধুনিক মননে দ্বীনের ছোঁয়া — তরুণ প্রজন্মের জন্য কুরআন-সুন্নাহর আলোকে সাজানো ১২টি দিকনির্দেশনামূলক বার্তা; লেখকের প্রথম বই (গার্ডিয়ান পাবলিকেশন্স, ২০২১)।', pdf:'https://drive.google.com/uc?export=download&id=1MEtx-8tj1lOTN9ZxrWpyiWUXYLB6tjse' },
-];
-var KITAB_ALL = KITAB.concat(KITAB_EXTRA);
+শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-06.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ৭', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-07.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ৮', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/TafsireJilalil/%E0%A6%A4%E0%A6%BE%E0%A6%AB%E0%A6%B8%E0%A7%80%E0%A6%B0%20%E0%A6%AB%E0%A7%80%20%E0%A6%AF%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%B2%28%E0%A7%AE%E0%A6%AE%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1%29.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ৯', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-09.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১০', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-10.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১১', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-11.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১২', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-12.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১৩', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-13.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১৪', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-14.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১৫', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-15.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১৬', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-16.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১৭', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-17.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১৮', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-18.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ১৯', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-19.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ২০', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-20.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ২১', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-21.pdf' },
+ { t:'ফি যিলালিল কুরআন খণ্ড ২২', a:'সাইয়েদ কুতুব (রহ.)', d:'বিংশ শতকের সবচেয়ে প্রভাবশালী তাফসিরগুলোর একটি — কুরআনের সাহিত্যিক সৌন্দর্য, সামাজিক ও আন্দোলনমুখী ব্যাখ্যার অনন্য সমন্বয় (আল কোরআন একাডেমী লন্ডনের বাংলা অনুবাদ, মোট ২২ খণ্ড)।', pdf:'https://archive.org/download/Banglakitab/Tr__tafsirFeejilalilPart-22.pdf' },
+ { t:'আশ-শিফা খণ্ড ১', a:'কাযী ইয়ায আন্দলুসী (রহ.) (মৃ. ৫৪৪ হি.)', d:'রাসূলুল্লাহ ﷺ-এর মর্যাদা, অধিকার ও শামায়েল বিষয়ক কালজয়ী গ্রন্থ — নবীজির প্রতি ভালোবাসা ও আদবের বিশ্বকোষ; শত শত বছর ধরে মুসলিম বিশ্বে বহুল পঠিত (বাংলা অনুবাদ, দুই খণ্ড)।', pdf:'https://archive.org/download/1stPart_201707/%E0%A6%86%E0%A6%B6-%E0%A6%B6%E0%A6%BF%E0%A6%AB%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%A4%E0%A6%BE%E2%80%99%E0%A6%B0%E0%A7%80%E0%A6%AB%E0%A7%87%20%E0%A6%B9%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AB%E0%A6%BE%20%EF%B7%BA%20%5B%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AB%E0%A6%BE%20%EF%B7%BA%E2%80%99%E0%A6%B0%20%E0%A6%85%E0%A6%A7%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%B0%20%E0%A6%93%20%E0%A6%AE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A6%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A3%E0%A6%A8%E0%A6%BE%E0%A7%9F%20%E0%A6%B9%E0%A7%83%E0%A6%A6%E0%A7%9F%E0%A7%87%E0%A6%B0%20%E0%A6%86%E0%A6%B0%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%AF%5D1st%20Part.pdf' },
+ { t:'আশ-শিফা খণ্ড ২', a:'কাযী ইয়ায আন্দলুসী (রহ.) (মৃ. ৫৪৪ হি.)', d:'রাসূলুল্লাহ ﷺ-এর মর্যাদা, অধিকার ও শামায়েল বিষয়ক কালজয়ী গ্রন্থ — নবীজির প্রতি ভালোবাসা ও আদবের বিশ্বকোষ; শত শত বছর ধরে মুসলিম বিশ্বে বহুল পঠিত (বাংলা অনুবাদ, দুই খণ্ড)।', pdf:'https://archive.org/download/2ndPart_201707/%E0%A6%86%E0%A6%B6-%E0%A6%B6%E0%A6%BF%E0%A6%AB%E0%A6%BE%20%E0%A6%AC%E0%A6%BF%E0%A6%A4%E0%A6%BE%E2%80%99%E0%A6%B0%E0%A7%80%E0%A6%AB%E0%A7%87%20%E0%A6%B9%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%B2%20%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AB%E0%A6%BE%20%EF%B7%BA%20%5B%E0%A6%AE%E0%A7%81%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AB%E0%A6%BE%20%EF%B7%BA%E2%80%99%E0%A6%B0%20%E0%A6%85%E0%A6%A7%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%B0%20%E0%A6%93%20%E0%A6%AE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A6%E0%A6%BE%20%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A3%E0%A6%A8%E0%A6%BE%E0%A7%9F%20%E0%A6%B9%E0%A7%83%E0%A6%A6%E0%A7%9F%E0%A7%87%E0%A6%B0%20%E0%A6%86%E0%A6%B0%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%AF%5D%202nd%20Part.pdf' },
+ { t:'তাফসিরে সাদি (তাইসিরুল কারিমির রহমান)', a:'শায়খ আব্দুর রহমান ইবনে নাসির আস-সাদি (রহ.) (মৃ. ১৩৭৬ হি.)', d:'তাইসিরুল কারিমির রহমান — সহজ-সরল ও সুস্পষ্ট ভাষায় রচিত পূর্ণাঙ্গ তাফসির; জটিল আলোচনা এড়িয়ে সাধারণ পাঠকের জন্য কুরআনের অর্থ ও শিক্ষা সহজবোধ্য করে উপস্থাপন করা হয়েছে (আরবি মূলপাঠ, এক খণ্ডে সম্পূর্ণ)।', pdf:'https://archive.org/download/quran-tafsir-saadi-pdf/tafsir-saadi-tafsir.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ১', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-1.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ২', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-2.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ৩', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-3.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ৪', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-4.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ৫', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-5.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ৬', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-6.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ৭', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-7.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ৮', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-8.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ৯', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-9.pdf' },
+ { t:'আল-বিদায়া ওয়ান নিহায়া খণ্ড ১০', a:'হাফিজ ইবনে কাসির (রহ.) (মৃ. ৭৭৪ হি.)', d:'সৃষ্টির শুরু থেকে অষ্টম হিজরি শতক পর্যন্ত বিশ্ব ইতিহাসের মহাগ্রন্থ — নবীদের জীবনী, সীরাতে নববি, খুলাফায়ে রাশেদিন ও পরবর্তী যুগের ইতিহাস ধারাবাহিকভাবে বর্ণিত (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ)।', pdf:'https://archive.org/download/albidaya/Al-Bidaya-Wan-Nihaya-10.pdf' },
+ { t:'তারিখুল খুলাফা', a:'জালালুদ্দিন আস-সুয়ুতি (রহ.) (মৃ. ৯১১ হি.)', d:'খুলাফায়ে রাশেদিন থেকে আব্বাসীয় যুগ পর্যন্ত মুসলিম খলিফাদের ধারাবাহিক ইতিহাস — প্রতিটি খলিফার জীবনী, শাসনকাল ও উল্লেখযোগ্য ঘটনাবলি সংক্ষেপে সাজানো (আরবি মূলপাঠ)।', pdf:'https://archive.org/download/tareekh-ul-khulafa-arabic/Tareekh%20ul%20Khulafa%20Arabic%2C%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%20%D8%A7%D9%84%D8%AE%D9%84%D9%81%D8%A7%D8%A1%20%D8%B9%D8%B1%D8%A8%DB%8C%20.pdf' },
+ { t:'উমদাতুল আহকাম', a:'হাফিজ আব্দুল গনি আল-মাকদিসি (রহ.) (মৃ. ৬০০ হি.)', d:'বুখারি ও মুসলিমে বর্ণিত আহকাম-সংক্রান্ত প্রায় ৪২০টি হাদিসের প্রসিদ্ধ সংকলন — ফিকহ শিক্ষার্থীদের জন্য মৌলিক পাঠ্য; তাহকিকসহ আরবি মূলপাঠ (মুতুনে তালিবুল ইলম সংস্করণ)।', pdf:'https://archive.org/download/umdatul-ahkam-alqasim/umdatul-ahkam-alqasim.pdf' },
+ { t:'কুরআন-সুন্নাহর আলোকে ইসলামী আকীদা', a:'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)', d:'কুরআন ও সহিহ হাদিসের দলিলের ভিত্তিতে ইসলামী আকীদার পূর্ণাঙ্গ আলোচনা — তাওহীদ ও তার প্রকারভেদ, রিসালাত, আরকানুল ঈমান, শিরক, কুফর, নিফাক ও বিভিন্ন ফিরকা সম্পর্কে বিস্তারিত পর্যালোচনা। সঠিক আকীদা জানা ও বিভ্রান্তি থেকে বাঁচতে সাধারণ পাঠকের জন্য প্রামাণ্য গ্রন্থ।', pdf:'https://archive.org/download/20210727_20210727_0828/%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%80%20%E0%A6%86%E0%A6%95%E0%A7%80%E0%A6%A6%E0%A6%BE%20%E2%80%93%20%E0%A6%A1.%20%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%95%E0%A6%BE%E0%A6%B0%20%E0%A6%86%E0%A6%AC%E0%A7%8D%E0%A6%A6%E0%A7%81%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9%20%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%E0%A6%B0.pdf' },
+ { t:'রাহে বেলায়েত', a:'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)', d:'বইটির পুরো নাম "রাহে বেলায়েত ও রাসূলুল্লাহ (ﷺ)-এর যিকির-ওযীফা" — আল্লাহর বেলায়েত ও নৈকট্য লাভের পথে রাসূলুল্লাহ (ﷺ)-এর শেখানো যিকির, দোয়া ও ওযীফার প্রামাণ্য সংকলন। কোন যিকির-ওযীফা সহিহ আর কোনটি ভিত্তিহীন, তা দলিলসহ যাচাই করে সাজানো; মাসনুন আমলের জন্য দেশের সবচেয়ে জনপ্রিয় বইগুলোর একটি।', pdf:'https://archive.org/download/IslamicOthersBooks5/RAHE-BELAYAT-.pdf' },
+ { t:'আহকামে জিন্দেগী', a:'মাওলানা মুহাম্মদ হেমায়েত উদ্দীন', d:'একজন মুসলমানের দৈনন্দিন জীবনের যাবতীয় মাসলা-মাসায়েল এক খণ্ডে — ঈমান-আকীদা, ইবাদত, মুআমালাত, মুআশারাত ও আখলাকিয়াত, এই পাঁচ অধ্যায়ে ব্যক্তিগত, পারিবারিক ও সামাজিক জীবনের বিধি-বিধান সহজ ভাষায় সাজানো। প্রকাশনায় মাকতাবাতুল আবরার, ঢাকা।', pdf:'https://archive.org/download/ahkame-jindegi-pdf/Ahkame%20jindegi.pdf' },
+ { t:'হতাশ হবেন না (লা-তাহযান)', a:'ড. আয়িদ আল-কারনী', d:'সৌদি আরবের প্রখ্যাত আলেম ও দাঈ ড. আয়িদ আল-কারনীর বিশ্ববিখ্যাত আরবি গ্রন্থ "লা তাহযান" (দুঃখ করো না)-এর বাংলা অনুবাদ; অনুবাদক ডা. হাফেজ মাওলানা মোহাম্মদ নূর হোচাইন, প্রকাশনায় পিস পাবলিকেশন, ঢাকা। দুঃখ-দুশ্চিন্তা, ব্যর্থতা ও হতাশা কাটিয়ে আল্লাহর ওপর ভরসা রেখে প্রশান্ত ও সফল জীবন গড়ার প্রেরণাদায়ী আলোচনা।', pdf:'https://archive.org/download/20210630_20210630_1512/%E0%A6%B2%E0%A6%BE-%E0%A6%A4%E0%A6%BE%E0%A6%B9%E0%A6%AF%E0%A6%BE%E0%A6%A8.%20%E0%A6%B9%E0%A6%A4%E0%A6%BE%E0%A6%B6%20%E0%A6%B9%E0%A6%AC%E0%A7%87%E0%A6%A8%20%E0%A6%A8%E0%A6%BE%20-%20%E0%A6%A1.%20%E0%A6%86%E0%A6%87%E0%A6%A6%20%E0%A6%86%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A6%A3%E0%A7%80.pdf' },
+ { t:'জীবনকে উপভোগ করুন', a:'ড. মুহাম্মদ ইবনে আবদুর রহমান আল-আরিফী', d:'সৌদি আরবের জনপ্রিয় দাঈ ড. মুহাম্মদ আল-আরিফীর বিশ্ববিখ্যাত আরবি গ্রন্থ "ইসতামতি বি-হায়াতিক" (তোমার জীবনকে উপভোগ করো)-এর বাংলা অনুবাদ; অনুবাদক কাজী মুহাম্মদ হানিফ, পরিবেশনায় পিস পাবলিকেশন, ঢাকা। রাসূলুল্লাহ (ﷺ)-এর জীবনাদর্শের আলোকে মানুষের মন জয়, সুন্দর আচরণ ও সুখী-সফল জীবনের বাস্তব কৌশল নিয়ে রচিত।', pdf:'https://archive.org/download/EnjoyYourLifeBangla/Enjoy_Your_Life_Bangla.pdf' },
 
-/* v3.0: Kitab organised by madrasa class (জামাত). A book is filed under
-   a class ONLY when its own name/data places it there (owner's rule:
-   never guess); every other book stays under "আরো কিতাব" below the
-   class list. Classes with no books are not shown. */
-var KITAB_CLASSES = ['তাইসির জামাত', 'মিজান জামাত', 'নাহবেমির জামাত', 'হেদায়াতুন্নাহু জামাত', 'কাফিয়া জামাত', 'শরহে বেকায়া জামাত', 'জালালাইন জামাত', 'মিশকাত জামাত', 'দাওরায়ে হাদিস (তাকমিল)'];
-var KITAB_CLASS_OF = {
-  'বেহেশতি জেওর': ['তাইসির জামাত'],
-  'সহিহ বুখারি খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ বুখারি খণ্ড ৬': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সহিহ মুসলিম খণ্ড ৬': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে আবু দাউদ খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে তিরমিযি খণ্ড ৬': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে নাসায়ি খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'সুনানে ইবনে মাজাহ': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'ফার্সি কি পেহলি কিতাব': ['তাইসির জামাত'],
-  'উর্দু কি পেহলি কিতাব': ['তাইসির জামাত'],
-  'উর্দু কি দোসরি কিতাব': ['তাইসির জামাত'],
-  'সহজ নুজহাতুল কারী': ['তাইসির জামাত'],
-  'এসো আরবি শিখি (খণ্ড ১)': ['তাইসির জামাত'],
- 'এসো আরবি শিখি (খণ্ড ২)': ['তাইসির জামাত'],
- 'এসো আরবি শিখি (খণ্ড ৩)': ['তাইসির জামাত'],
- 'উর্দু কি তেসরি কিতাব': ['তাইসির জামাত'],
- 'কারিমা': ['মিজান জামাত'],
- 'সফওয়াতুল মাসাদির': ['মিজান জামাত'],
- 'বাকুরাতুল আদব': ['মিজান জামাত'],
- 'জামালুল কুরআন': ['মিজান জামাত'],
- 'আল ফিকহুল মুয়াসসার': ['নাহবেমির জামাত'],
- 'সীরাতে খাতামুল আম্বিয়া': ['নাহবেমির জামাত'],
- 'যাদুত তালিবিন': ['হেদায়াতুন্নাহু জামাত'],
- 'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ১)': ['কাফিয়া জামাত'],
- 'মিসবাহুন নূরী শরহে মুখতাসারুল কুদুরি (খণ্ড ২)': ['কাফিয়া জামাত'],
- 'নাফহাতুল আরব': ['কাফিয়া জামাত'],
- 'আলফিয়াতুল হাদিস': ['কাফিয়া জামাত'],
- 'তালিমুল মুতা’য়াল্লিম': ['জালালাইন জামাত'],
- 'লামিয়াতুল মু’জিজাত': ['জালালাইন জামাত'],
- 'তাফসিরে বাইজাবি': ['মিশকাত জামাত'],
- 'দেওবন্দ আন্দোলন: ইতিহাস, ঐতিহ্য, অবদান': ['মিশকাত জামাত'],
-  'মিজান আত-তামরিন': ['মিজান জামাত'],
-  'পান্দেনামা': ['মিজান জামাত'],
-  'তারিখুল ইসলাম': ['মিজান জামাত'],
-  'শরহে মিয়াতে আমেল': ['নাহবেমির জামাত'],
-  'রাওজাতুল আদব': ['নাহবেমির জামাত'],
-  'গুলিস্তা': ['নাহবেমির জামাত'],
-  'ইলমুস সিগা': ['হেদায়াতুন্নাহু জামাত'],
-  'কায়লুবি': ['হেদায়াতুন্নাহু জামাত'],
-  'মান্তিক (তাইসিরুল মান্তিক)': ['হেদায়াতুন্নাহু জামাত'],
-  'শরহে জামি': ['কাফিয়া জামাত'],
-  'কানযুদ দাকায়েক খণ্ড ১': ['কাফিয়া জামাত'],
-  'কানযুদ দাকায়েক খণ্ড ২': ['কাফিয়া জামাত'],
-  'উসুলুশ শাশি': ['কাফিয়া জামাত'],
-  'শরহে তাহযিব': ['কাফিয়া জামাত'],
-  'দুরুসুল বালাগাত': ['কাফিয়া জামাত'],
-  'মুখতাসারুল মা\'আনি': ['শরহে বেকায়া জামাত'],
-  'শরহে বেকায়া খণ্ড ১': ['শরহে বেকায়া জামাত'],
-  'শরহে বেকায়া খণ্ড ২': ['শরহে বেকায়া জামাত'],
-  'মাকামাতে হারিরী': ['শরহে বেকায়া জামাত'],
-  'ইসলামী অর্থনীতি': ['জালালাইন জামাত'],
-  'শরহুল আকায়েদ খণ্ড ১': ['মিশকাত জামাত'],
-  'শরহুল আকায়েদ খণ্ড ২': ['মিশকাত জামাত'],
-  'নুখবাতুল ফিকার': ['মিশকাত জামাত'],
-  'মুয়াত্তা ইমাম মুহাম্মদ': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'বেহেশতী গাওহার': ['তাইসির জামাত', 'মিজান জামাত'],
-  'পাঞ্জেগঞ্জ': ['নাহবেমির জামাত'],
-  'ইলমুস সরফ': ['নাহবেমির জামাত'],
-  'মালাবুদ্দা মিনহু': ['নাহবেমির জামাত'],
-  'তারিখে মিল্লাত (২য় খণ্ড)': ['কাফিয়া জামাত'],
-  'সিরাজী': ['শরহে বেকায়া জামাত'],
-  'আল ফাউজুল কাবির': ['জালালাইন জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ১': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ২': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৩': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৪': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৫': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৬': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৭': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ১': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ২': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৩': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৪': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৫': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৬': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৯': ['মিশকাত জামাত'],
-  'নুরুল ইজাহ': ['হেদায়াতুন্নাহু জামাত'],
-  'আকীদাতুত তাহাবী': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ১': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ২': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৩': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৪': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৫': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৬': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৭': ['জালালাইন জামাত'],
-  'হেদায়েতুন নাহু': ['হেদায়াতুন্নাহু জামাত'],
-  'কাফিয়া': ['কাফিয়া জামাত'],
-  'মিযানুস সরফ': ['মিজান জামাত'],
-  'তালিমুল ইসলাম': ['তাইসির জামাত'],
-  'নুরুল আনওয়ার (কিতাবুল্লাহ)': ['শরহে বেকায়া জামাত'],
-  'নুরুল আনওয়ার (কিতাবুস সুন্নাহ)': ['জালালাইন জামাত'],
-};
-var kitabClass = null;
-var kitabOpenIdx = -1;
-window.kitabClassOpen = false;
-function kitabClassesOf(k){ var c = KITAB_CLASS_OF[k.t]; return c ? c.slice() : []; }
-function kitabClassOf(k){ var c = kitabClassesOf(k); return c.length ? c[0] : null; }
-window.kitabCloseClass = function(){ kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); };
-kitabRefreshLocal(false);
-/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
-   archive.org does NOT send CORS headers for its PDF files, so the PDFs
-   themselves cannot be fetched into the app. The reader therefore uses
-   archive.org's BookReader page images (the same scans the PDFs were
-   made from): page images load as plain <img> (no CORS needed) and, for
-   offline use, are stored in Cache Storage ('di-kitab-v2') through
-   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
-   whose page images archive.org does not provide. */
-var KITAB_CACHE = 'di-kitab-v2';
-var kitabTab = 'all', kitabAuthor = '';
-var kitabDl = {}, kitabProg = {}, kitabBmk = {};
-try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk_v2') || '{}'); } catch (e) { kitabBmk = {}; }
-try { kitabDl = JSON.parse(localStorage.getItem('di_kitab_dl_v2') || '{}'); } catch (e) { kitabDl = {}; }
-function kitabSaveDl(){ try { localStorage.setItem('di_kitab_dl_v2', JSON.stringify(kitabDl)); } catch (e) {} }
-function kitabSaveBmk(){ try { localStorage.setItem('di_kitab_bmk_v2', JSON.stringify(kitabBmk)); } catch (e) {} }
-function kitabSrc(k){
-  if (k.pdfs) return k.pdfs.slice();
-  if (k.pdf) return [k.pdf];
-  var p = KITAB_PDF[k.t];
-  if (!p) return null;
-  return p.pdfs ? p.pdfs.slice() : [p.pdf];
-}
-function kitabItemOf(url){ var m = /archive\.org\/download\/([^\/]+)\//.exec(url || ''); return m ? m[1] : null; }
-function kitabStemOf(url){ var f = (url || '').split('/').pop(); try { f = decodeURIComponent(f); } catch (e) {} return f.replace(/\.pdf$/i, ''); }
-function kitabMarker(idx){ return 'https://muslimpath.kitab/book-' + idx; }
-var kitabMeta = {};
-try { kitabMeta = JSON.parse(localStorage.getItem('di_kitab_meta') || '{}'); } catch (e) { kitabMeta = {}; }
-function kitabGetMeta(item){
-  if (kitabMeta[item] && kitabMeta[item].server) return Promise.resolve(kitabMeta[item]);
-  return fetch('https://archive.org/metadata/' + item).then(function(r){ return r.json(); }).then(function(d){
-    var m = { server: d.server, dir: d.dir };
-    kitabMeta[item] = m;
-    try { localStorage.setItem('di_kitab_meta', JSON.stringify(kitabMeta)); } catch (e) {}
-    return m;
-  });
-}
-function kitabPageUrl(meta, item, stem, leaf){
-  var p = ('0000' + leaf).slice(-4);
-  return 'https://' + meta.server + '/BookReader/BookReaderImages.php?zip=' + meta.dir + '/' + encodeURIComponent(stem) + '_jp2.zip&file=' + encodeURIComponent(stem) + '_jp2/' + encodeURIComponent(stem) + '_' + p + '.jp2&id=' + item + '&scale=4&rotate=0';
-}
-var kitabPages = {};
-try { kitabPages = JSON.parse(localStorage.getItem('di_kitab_pages') || '{}'); } catch (e) { kitabPages = {}; }
-function kitabLeafOk(url){ return fetch(url).then(function(r){ return r.ok; }).catch(function(){ return false; }); }
-function kitabPageCount(item, stem){
-  var key = item + '/' + stem;
-  if (kitabPages[key]) return Promise.resolve(kitabPages[key]);
-  return kitabGetMeta(item).then(function(meta){
-    function url(l){ return kitabPageUrl(meta, item, stem, l); }
-    return kitabLeafOk(url(0)).then(function(ok0){
-      if (!ok0) { kitabPages[key] = 0; return 0; }
-      var lo = 0, hi = 1;
-      function grow(){
-        return kitabLeafOk(url(hi)).then(function(ok){
-          if (ok){ lo = hi; hi *= 2; if (hi > 8192) return lo + 1; return grow(); }
-          return null;
-        });
-      }
-      return grow().then(function(){
-        function bs(){
-          if (hi - lo <= 1) return lo + 1;
-          var mid = Math.floor((lo + hi) / 2);
-          return kitabLeafOk(url(mid)).then(function(ok){ if (ok) lo = mid; else hi = mid; return bs(); });
-        }
-        return bs();
-      }).then(function(count){
-        kitabPages[key] = count;
-        try { localStorage.setItem('di_kitab_pages', JSON.stringify(kitabPages)); } catch (e) {}
-        return count;
-      });
-    });
-  });
-}
-function kitabRowHtml(x){
-  var k = x.k, i = x.i, srcs = kitabSrc(k);
-  var item = srcs ? kitabItemOf(srcs[0]) : null;
-  var got = kitabLocalReady && kitabAllLocal(k);
-  var dlSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4.5 20h15"/></svg>';
-  var openSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.3 4.7 7.9 4.1 4.5 4.3v13.4c3.4-.2 5.8.4 7.5 1.9 1.7-1.5 4.1-2.1 7.5-1.9V4.3c-3.4-.2-5.8.4-7.5 1.9z"/><path d="M12 6.2v13.4"/></svg>';
-  var html = '<div class="krow' + (got ? ' gotdl' : '') + '" data-krow="' + i + '">' +
-    '<span class="kcov">' + ICONS.book + '<img src="assets/kitab-cover-' + i + '.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'" />' + '</span>' +
-    '<span class="kname">' + k.t + '</span>' +
-    (srcs ? '<button type="button" class="kdl' + (got ? ' got' : '') + '" data-kdl="' + i + '" aria-label="' + (got ? 'ডাউনলোড করা আছে — খুলুন' : 'ডাউনলোড') + '">' + (got ? openSvg + '<span>পড়ুন</span>' : dlSvg) + '</button>' : '') +
-    '</div>';
-  if (got && srcs && srcs.length > 1 && kitabOpenIdx === i){
-    html += '<div class="kvols">' + srcs.map(function(u, vi){
-      return '<button type="button" class="btn gold" style="padding:7px 13px; font-size:13.5px" data-kvol="' + i + ':' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>';
-    }).join('') + '</div>';
-  }
-  return html;
-}
-function renderKitab(){
-  var q = (($('kitabSearch') || {}).value || '').trim();
-  var all = KITAB_ALL.map(function(k, i){ return { k: k, i: i }; });
-  var list = all.filter(function(x){
-    if (kitabTab === 'offline' && !kitabDl[x.i] && !(kitabLocalReady && kitabAllLocal(x.k))) return false;
-    if (kitabAuthor && x.k.a !== kitabAuthor) return false;
-    return !q || (x.k.t + ' ' + x.k.a).indexOf(q) > -1;
-  });
-  var box = $('kitabList');
-  var browsing = (kitabTab === 'all' && !kitabAuthor && !q);
-  if (browsing && kitabClass === null){
-    var html = '';
-    KITAB_CLASSES.forEach(function(cn){
-      var members = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(cn) > -1; });
-      if (!members.length) return;
-      html += '<div class="krow" data-kclass="' + cn + '" role="button" tabindex="0">' +
-        '<span class="kcov">' + ICONS.book + '</span>' +
-        '<span class="kname">' + cn + '<small>' + bn(members.length) + 'টি কিতাব</small></span>' +
-        '<span class="kchev">›</span></div>';
-    });
-    var rest = all.filter(function(x){ return !kitabClassesOf(x.k).length; });
-    if (rest.length) html += '<h3 class="ksec-head">আরো কিতাব</h3>' + rest.map(kitabRowHtml).join('');
-    box.innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
-    return;
-  }
-  if (browsing && kitabClass){
-    var members2 = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(kitabClass) > -1; });
-    box.innerHTML = '<div class="krow" data-kback="1" role="button" tabindex="0"><span class="kname">← সব জামাত</span></div>' +
-      '<h3 class="ksec-head">' + kitabClass + '</h3>' +
-      (members2.length ? members2.map(kitabRowHtml).join('') : '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>');
-    return;
-  }
-  box.innerHTML = list.length ? list.map(kitabRowHtml).join('') : '<p class="loadmsg">' + (kitabTab === 'offline' ? 'এখনো কোনো বই ডাউনলোড করা হয়নি — "সকল" তালিকা থেকে ডাউনলোড করুন।' : 'কিছু পাওয়া যায়নি।') + '</p>';
-}
-$('kitabSearch').addEventListener('input', renderKitab);
-document.querySelectorAll('[data-ktab]').forEach(function(b){ b.addEventListener('click', function(){
-  kitabTab = b.getAttribute('data-ktab');
-  kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1;
-  document.querySelectorAll('[data-ktab]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-  renderKitab();
-}); });
-(function(){
-  var sel = $('kitabAuthor'); if (!sel) return;
-  var seen = {}, opts = '<option value="">সকল লেখক</option>';
-  KITAB_ALL.forEach(function(k){ if (!seen[k.a]){ seen[k.a] = 1; opts += '<option value="' + esc(k.a) + '">' + esc(k.a) + '</option>'; } });
-  sel.innerHTML = opts;
-  sel.addEventListener('change', function(){ kitabAuthor = sel.value; kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); });
-})();
-$('kitabList').addEventListener('click', function(e){
-  var volBtn = e.target.closest('[data-kvol]');
-  if (volBtn){
-    var vp = volBtn.getAttribute('data-kvol').split(':');
-    kitabOpenFile(+vp[0], +vp[1]);
-    return;
-  }
-  var crow = e.target.closest('[data-kclass]');
-  if (crow){
-    kitabClass = crow.getAttribute('data-kclass');
-    window.kitabClassOpen = true;
-    kitabOpenIdx = -1;
-    renderKitab();
-    window.scrollTo({ top: 0 });
-    return;
-  }
-  if (e.target.closest('[data-kback]')){ window.kitabCloseClass(); return; }
-  var row = e.target.closest('[data-krow]');
-  if (!row) return;
-  var idx = +row.getAttribute('data-krow');
-  var k = KITAB_ALL[idx]; if (!k) return;
-  /* v3.1 (owner's rule): tapping a book's NAME never starts a download —
-     only the download button beside the name downloads. A downloaded
-     book opens from the row / its পড়ুন button. */
-  /* v3.2 (owner's rule, tightened): tapping the book NAME does nothing
-     at all — no toast, no ripple, no action. Only the download icon
-     downloads, and only the পড়ুন button (once downloaded) opens. */
-  var dlBtn = e.target.closest('[data-kdl]');
-  if (!dlBtn) return;
-  if (kitabLocalReady && kitabAllLocal(k)){ kitabOpenLocal(idx); return; }
-  kitabNativeDownload(idx);
-});
-/* v3.0: downloaded-PDF state. The local filename rule is exactly the
-   one v2.9 already saved under (book title + " - খণ্ড N" for
-   multi-volume books, then the native sanitize step), so a book
-   downloaded once can be found again after any restart. The state
-   itself lives in the system DownloadManager / Downloads folder
-   (checked natively), never in localStorage, so it cannot go stale. */
-var kitabLocalState = {};
-var kitabLocalReady = false;
-function kitabFileName(k, vi, n){
-  var raw = k.t + (n > 1 ? ' - খণ্ড ' + bn(vi + 1) : '') + '.pdf';
-  return raw.replace(/[\/:*?"<>|]/g, '_');
-}
-function kitabAllLocal(k){
-  var s2 = kitabSrc(k); if (!s2 || !s2.length) return false;
-  for (var i = 0; i < s2.length; i++){ if (!kitabLocalState[kitabFileName(k, i, s2.length)]) return false; }
-  return true;
-}
-function kitabRefreshLocal(rerender){
-  if (!(window.Capacitor && Capacitor.nativePromise)){ kitabLocalReady = true; return Promise.resolve(); }
-  var names = [];
-  KITAB_ALL.forEach(function(k){ var sx = kitabSrc(k); if (sx) sx.forEach(function(u, i){ names.push(kitabFileName(k, i, sx.length)); }); });
-  return Capacitor.nativePromise('AppUpdate', 'kitabStatus', { names: names }).then(function(r){
-    kitabLocalState = (r && r.results) || {};
-    kitabLocalReady = true;
-    if (rerender) renderKitab();
-  }).catch(function(){ kitabLocalReady = true; });
-}
-function kitabWatchDl(idx){
-  var k = KITAB_ALL[idx]; if (!k) return;
-  var tries = 0;
-  var iv = setInterval(function(){
-    tries++;
-    kitabRefreshLocal(false).then(function(){
-      if (kitabAllLocal(k)){
-        clearInterval(iv);
-        renderKitab();
-        toast('✓ ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
-      } else if (tries >= 45){ clearInterval(iv); }
-    });
-  }, 4000);
-}
-function kitabOpenLocal(idx){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
-  if (srcs.length > 1){
-    kitabOpenIdx = (kitabOpenIdx === idx) ? -1 : idx;
-    renderKitab();
-    if (kitabOpenIdx === idx) toast('যে খণ্ডটি পড়তে চান সেটিতে চাপ দিন');
-    return;
-  }
-  kitabOpenFile(idx, 0);
-}
-function kitabOpenFile(idx, vi){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs || !srcs[vi]) return;
-  try {
-    Capacitor.nativePromise('AppUpdate', 'kitabOpenInApp', { name: kitabFileName(k, vi, srcs.length), title: k.t }).catch(function(){
-      toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন');
-    });
-  } catch (err){ toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন'); }
-}
-window.kitabOnShow = function(){ kitabRefreshLocal(true); };
-function kitabNativeDownload(idx){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k);
-  if (!srcs || !srcs.length){ toast('এই বইয়ের পিডিএফ পাওয়া যায়নি'); return; }
-  var started = false;
-  srcs.forEach(function(u, vi){
-    var fname = kitabFileName(k, vi, srcs.length);
-    try {
-      Capacitor.nativePromise('AppUpdate', 'downloadFile', { url: u, fileName: fname, title: k.t }).then(function(){
-        if (!started){ started = true; toast('ডাউনলোড শুরু হয়েছে — নোটিফিকেশনে অগ্রগতি দেখুন'); kitabWatchDl(idx); }
-      }).catch(function(){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); });
-    } catch (err){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); }
-  });
-}
-function kitabDownload(idx){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
-  if (kitabProg[idx] != null || kitabDl[idx]) return;
-  kitabProg[idx] = 0; renderKitab();
-  var counts = [], totalPages = 0, donePages = 0;
-  var chain = Promise.resolve();
-  srcs.forEach(function(u, vi){
-    chain = chain.then(function(){ return kitabPageCount(kitabItemOf(u), kitabStemOf(u)).then(function(c){ counts[vi] = c; totalPages += c; }); });
-  });
-  chain.then(function(){
-    if (!totalPages){ delete kitabProg[idx]; renderKitab(); toast('এই বইয়ের পৃষ্ঠা পাওয়া যায়নি — কার্ডে চাপ দিয়ে ব্রাউজারে খুলে পড়ুন'); return null; }
-    if (!confirm('"' + k.t + '" ডাউনলোড হবে — মোট ' + bn(totalPages) + ' পৃষ্ঠা। পৃষ্ঠার ছবি ডাউনলোড হওয়ায় আকার বড় হতে পারে। চালিয়ে যাবেন?')){ delete kitabProg[idx]; renderKitab(); return null; }
-    return caches.open(KITAB_CACHE).then(function(cache){
-      var seq = Promise.resolve();
-      srcs.forEach(function(u, vi){
-        if (!counts[vi]) return;
-        var item = kitabItemOf(u), stem = kitabStemOf(u);
-        seq = seq.then(function(){ return kitabGetMeta(item); }).then(function(meta){
-          var pseq = Promise.resolve();
-          for (var leaf = 0; leaf < counts[vi]; leaf++){
-            (function(lf){
-              pseq = pseq.then(function(){
-                var pu = kitabPageUrl(meta, item, stem, lf);
-                return cache.match(pu).then(function(hit){
-                  if (hit){ donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages); return; }
-                  return fetch(pu, { mode: 'no-cors' }).then(function(resp){ return cache.put(pu, resp); }).then(function(){
-                    donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages);
-                    if (donePages % 5 === 0 || donePages === totalPages) renderKitab();
-                  });
-                });
-              });
-            })(leaf);
-          }
-          return pseq;
-        });
-      });
-      return seq.then(function(){ return cache.put(kitabMarker(idx), new Response('ok')); });
-    }).then(function(){
-      delete kitabProg[idx]; kitabDl[idx] = true; kitabSaveDl();
-      toast('ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
-      renderKitab();
-    });
-  }).catch(function(){
-    delete kitabProg[idx]; renderKitab();
-    toast('ডাউনলোড ব্যর্থ হয়েছে — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');
-  });
-}
-/* ----- in-app reader ----- */
-var kitabReader = null, kitabObjUrl = null;
-window.kitabReaderOpen = false;
-function openKitabReader(idx, vol){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
-  vol = vol || 0;
-  var item = kitabItemOf(srcs[vol]), stem = kitabStemOf(srcs[vol]);
-  kitabReader = { idx: idx, vol: vol, page: 0, count: 0, item: item, stem: stem, meta: null };
-  window.kitabReaderOpen = true;
-  $('kitabListWrap').classList.add('hidden');
-  $('kitabReader').classList.remove('hidden');
-  window.scrollTo({ top: 0 });
-  renderKitabReaderHead();
-  $('kitabPageMsg').classList.remove('hidden');
-  $('kitabPageImg').removeAttribute('src');
-  kitabPageCount(item, stem).then(function(c){
-    if (!kitabReader || kitabReader.idx !== idx || kitabReader.vol !== vol) return null;
-    kitabReader.count = c;
-    return kitabGetMeta(item);
-  }).then(function(meta){
-    if (!kitabReader) return;
-    kitabReader.meta = meta;
-    if (!kitabReader.count){ showKitabReaderFallback(); return; }
-    try { var lp = JSON.parse(localStorage.getItem('di_kitab_last_v2') || '{}'); if (lp.idx === idx && lp.vol === vol && lp.page > 0 && lp.page < kitabReader.count) kitabReader.page = lp.page; } catch (e) {}
-    showKitabPage();
-  }).catch(function(){ showKitabReaderFallback(); });
-}
-function renderKitabReaderHead(){
-  var R = kitabReader; if (!R) return;
-  var k = KITAB_ALL[R.idx]; var srcs = kitabSrc(k);
-  $('kitabReaderTitle').textContent = k.t;
-  $('kitabVolChips').innerHTML = srcs.length > 1 ? srcs.map(function(u, vi){ return '<button type="button" class="btn' + (vi === R.vol ? ' gold' : ' ghost') + '" data-kvol="' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>'; }).join('') : '';
-}
-function showKitabPage(){
-  var R = kitabReader; if (!R || !R.meta || !R.count) return;
-  var url = kitabPageUrl(R.meta, R.item, R.stem, R.page);
-  $('kitabPageInfo').textContent = 'পৃষ্ঠা ' + bn(R.page + 1) + ' / ' + bn(R.count);
-  $('kitabFallback').classList.add('hidden');
-  var img = $('kitabPageImg'), msg = $('kitabPageMsg');
-  msg.classList.remove('hidden'); img.style.opacity = '.35';
-  try { localStorage.setItem('di_kitab_last_v2', JSON.stringify({ idx: R.idx, vol: R.vol, page: R.page })); } catch (e) {}
-  img.onload = function(){ msg.classList.add('hidden'); img.style.opacity = ''; };
-  img.onerror = function(){ msg.classList.add('hidden'); img.style.opacity = ''; showKitabReaderFallback(); };
-  if (kitabDl[R.idx] && 'caches' in window){
-    caches.open(KITAB_CACHE).then(function(c){ return c.match(url); }).then(function(m){
-      if (!kitabReader) return;
-      if (m) m.blob().then(function(b){ if (!kitabReader) return; if (kitabObjUrl) URL.revokeObjectURL(kitabObjUrl); kitabObjUrl = URL.createObjectURL(b); img.src = kitabObjUrl; });
-      else img.src = url;
-    }).catch(function(){ img.src = url; });
-  } else img.src = url;
-}
-function showKitabReaderFallback(){
-  var fb = $('kitabFallback'); if (!fb) return;
-  fb.classList.remove('hidden');
-  $('kitabPageMsg').classList.add('hidden');
-  var R = kitabReader;
-  if (R){ var srcs = kitabSrc(KITAB_ALL[R.idx]); $('kitabExtLink').href = srcs[R.vol]; }
-}
-function closeKitabReader(){
-  kitabReader = null; window.kitabReaderOpen = false;
-  if (kitabObjUrl){ URL.revokeObjectURL(kitabObjUrl); kitabObjUrl = null; }
-  $('kitabReader').classList.add('hidden');
-  $('kitabListWrap').classList.remove('hidden');
-  window.scrollTo({ top: 0 });
-}
-window.closeKitabReader = closeKitabReader;
-$('kitabBackBtn').addEventListener('click', closeKitabReader);
-$('kitabVolChips').addEventListener('click', function(e){ var b = e.target.closest('[data-kvol]'); if (b && kitabReader) openKitabReader(kitabReader.idx, +b.getAttribute('data-kvol')); });
-$('kitabJumpBtn').addEventListener('click', function(){
-  if (!kitabReader) return;
-  var v = parseInt($('kitabJump').value, 10);
-  if (isNaN(v) || v < 1 || v > kitabReader.count){ toast('সঠিক পৃষ্ঠা নম্বর লিখুন (১ – ' + bn(kitabReader.count) + ')'); return; }
-  kitabReader.page = v - 1; showKitabPage();
-});
-renderKitab();
-/* Verify download markers against the real cache (cache is the truth). */
-if ('caches' in window){
-  caches.open(KITAB_CACHE).then(function(cache){
-    return Promise.all(KITAB_ALL.map(function(k, i){
-      if (!kitabSrc(k)) return null;
-      return cache.match(kitabMarker(i)).then(function(m){ if (m) kitabDl[i] = true; else if (kitabDl[i]) delete kitabDl[i]; });
-    }));
-  }).then(function(){ kitabSaveDl(); renderKitab(); }).catch(function(){});
-}
-
-
-/* ----- Settings (v2.16): Arabic font size + clear downloads ----- */
-function applyAfont(v){
-  document.documentElement.setAttribute('data-afont', v);
-  document.querySelectorAll('#afontPick [data-afont]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-afont') === v ? 'true' : 'false'); });
-}
-(function(){
-  var v = 'm';
-  try { v = localStorage.getItem('di_afont') || 'm'; } catch (e) {}
-  if (['s', 'm', 'l'].indexOf(v) < 0) v = 'm';
-  applyAfont(v);
-  var pk = $('afontPick');
-  if (pk) pk.addEventListener('click', function(e){
-    var b = e.target.closest('[data-afont]'); if (!b) return;
-    var nv = b.getAttribute('data-afont');
-    try { localStorage.setItem('di_afont', nv); } catch (e) {}
-    applyAfont(nv);
-    toast('আরবি হরফের আকার বদলানো হয়েছে');
-  });
-  var cb = $('clearDlBtn');
-  if (cb) cb.addEventListener('click', function(){
-    if (!confirm('ডাউনলোড করা সব অডিও ও কিতাবের পৃষ্ঠা মুছে ফেলবেন?')) return;
-    var jobs = [];
-    if ('caches' in window){
-      jobs.push(caches.open(AUDIO_CACHE).then(function(c){ return c.keys(); }).then(function(ks){ var n = ks.length; return caches.delete(AUDIO_CACHE).then(function(){ return n; }); }).catch(function(){ return 0; }));
-      jobs.push(caches.open(KITAB_CACHE).then(function(c){ return c.keys(); }).then(function(ks){ var n = ks.length; return caches.delete(KITAB_CACHE).then(function(){ return n; }); }).catch(function(){ return 0; }));
-    }
-    Promise.all(jobs).then(function(ns){
-      var total = 0; ns.forEach(function(n){ total += n; });
-      kitabDl = {}; kitabSaveDl();
-      tilRefreshCache(function(){ if (currentView === 'tilawat') buildTilawat(); });
-      renderKitab();
-      toast(total > 0 ? bn(total) + 'টি ডাউনলোড করা ফাইল মোছা হয়েছে' : 'মোছা হয়েছে — কোনো ডাউনলোড করা ফাইল ছিল না');
-    });
-  });
-})();
-
-/* ---------- Articles ---------- */
-var ARTICLES = [
- { t:'তাওহিদ: ঈমানের ভিত্তি', b:'তাওহিদ অর্থ আল্লাহকে তাঁর সত্তা, গুণাবলি, কাজ ও ইবাদতে এক ও অদ্বিতীয় মানা। সব নবী-রাসূলের দাওয়াতের মূল কথাই ছিল এটি: "তোমরা আল্লাহর ইবাদত করো, তিনি ছাড়া তোমাদের কোনো ইলাহ নেই।" (সূরা আল-আরাফ: ৫৯)\nতাওহিদ শুধু মুখের স্বীকৃতি নয় — ইবাদতের প্রতিটি কাজ (নামাজ, রোজা, দোয়া, কুরবানি, মানত) শুধু আল্লাহর জন্য নির্দিষ্ট করা এবং সাহায্য ও ভরসা একমাত্র তাঁর ওপর রাখাই এর প্রাণ। যে অন্তরে তাওহিদ প্রতিষ্ঠিত, সে অন্তরে সৃষ্টির ভয় ও লোভ জায়গা পায় না।' },
- { t:'নামাজ: মুমিনের মিরাজ', b:'পাঁচ ওয়াক্ত নামাজ ইসলামের দ্বিতীয় স্তম্ভ এবং মিরাজের রাতে উম্মতকে দেওয়া আল্লাহর বিশেষ উপহার। আল্লাহ বলেন, "নিশ্চয় নামাজ অশ্লীল ও মন্দ কাজ থেকে বিরত রাখে।" (সূরা আল-আনকাবুত: ৪৫)\nনামাজ শুধু একটি আচার নয় — এটি দিনে পাঁচবার আল্লাহর সামনে দাঁড়িয়ে নিজের হিসাব নেওয়ার সুযোগ। যে নামাজ খুশু-খুযুসহ আদায় করা হয়, তা মানুষের চরিত্র বদলে দেয়: সময়নিষ্ঠা, পবিত্রতা, ধৈর্য ও বিনয় — সব গুণই নামাজ থেকে জন্ম নেয়। তাই হাদিসে এসেছে, কিয়ামতের দিন সর্বপ্রথম নামাজের হিসাব নেওয়া হবে। (সুনানে তিরমিযি: ৪১৩)' },
- { t:'পিতামাতার হক ও খেদমত', b:'আল্লাহ তাঁর নিজের ইবাদতের নির্দেশের ঠিক পরেই পিতামাতার প্রতি সদ্ব্যবহারের নির্দেশ দিয়েছেন (সূরা আল-ইসরা: ২৩) — এ থেকেই বোঝা যায় এই হকের মর্যাদা কত উচ্চ। এমনকি তাঁদের কোনো কথায় "উফ" শব্দটুকুও বলতে নিষেধ করা হয়েছে।\nরাসূলুল্লাহ ﷺ বলেছেন, "পিতা-মাতার সন্তুষ্টিতেই আল্লাহর সন্তুষ্টি, আর তাঁদের অসন্তুষ্টিতে আল্লাহর অসন্তুষ্টি।" (সুনানে তিরমিযি: ১৮৯৯) বৃদ্ধ বয়সে তাঁদের খেদমত জান্নাত লাভের সবচেয়ে সহজ পথগুলোর একটি — যে পিতামাতা উভয়কে বা একজনকে বৃদ্ধ অবস্থায় পেয়েও জান্নাত অর্জন করতে পারল না, তার জন্য হাদিসে দুঃখ প্রকাশ করা হয়েছে। (সহিহ মুসলিম: ২৫৫১)' },
- { t:'সদকা: যে দানে সম্পদ বাড়ে', b:'সদকা শুধু টাকা দেওয়া নয় — প্রতিটি ভালো কাজই সদকা: মুখের হাসি, পথ থেকে কষ্টদায়ক জিনিস সরানো, ভালো কথা বলা — সবই সদকার অন্তর্ভুক্ত। (সহিহ মুসলিম: ১০০৯) আল্লাহ প্রতিশ্রুতি দিয়েছেন, সদকার বিনিময়ে তিনি বহুগুণ বাড়িয়ে দেবেন (সূরা আল-বাকারা: ২৬১)।\nরাসূলুল্লাহ ﷺ বলেছেন, "সদকা করলে সম্পদ কমে না।" (সহিহ মুসলিম: ২৫৮৮) গোপনে দান করা সর্বোত্তম, কারণ তা রিয়া থেকে মুক্ত; আর নিয়মিত ছোট দান আল্লাহর কাছে প্রিয় — "আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা কম হয়।" (সহিহ বুখারি: ৬৪৬৪)' },
- { t:'রমজান: আত্মশুদ্ধির প্রশিক্ষণের মাস', b:'রমজান কেবল না-খেয়ে থাকার মাস নয় — এটি তাকওয়া অর্জনের প্রশিক্ষণকাল। আল্লাহ বলেন, "তোমাদের ওপর রোজা ফরজ করা হয়েছে, যেমন ফরজ করা হয়েছিল তোমাদের পূর্ববর্তীদের ওপর — যাতে তোমরা তাকওয়া অর্জন করতে পারো।" (সূরা আল-বাকারা: ১৮৩)\nএই মাসে কুরআন নাজিল হয়েছে, এই মাসেই লাইলাতুল কদর — হাজার মাসের চেয়ে উত্তম এক রাত। রোজাদারের জন্য জান্নাতে রয়েছে বিশেষ দরজা "রাইয়ান" (সহিহ বুখারি: ১৮৯৬)। রমজানকে কাজে লাগানোর উপায়: পাঁচ ওয়াক্ত নামাজ জামাতে, প্রতিদিন কুরআন তিলাওয়াত, তারাবি, শেষ দশকে ইতিকাফ ও কদর অন্বেষণ, বেশি বেশি দোয়া ও সদকা।' },
- { t:"তাওবার মর্যাদা ও গ্রহণযোগ্যতা", b:"মানুষ ভুলের ঊর্ধ্বে নয়। গুনাহ হয়ে গেলেই হতাশ হওয়া মুমিনের কাজ নয়, বরং সঙ্গে সঙ্গে আল্লাহর দিকে ফিরে আসাই ঈমানের দাবি। আল্লাহ তাআলা বলেন, হে আমার বান্দারা, যারা নিজেদের ওপর জুলুম করেছ, তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয় আল্লাহ সব গুনাহ ক্ষমা করে দেন (সূরা আয-যুমার: ৫৩)। এই আয়াত তাওবার দরজা যে কত প্রশস্ত, তার সবচেয়ে বড় সান্ত্বনা। গুনাহ যত বড়ই হোক, আন্তরিক তাওবার কাছে তা তুচ্ছ।\nখাঁটি তাওবার শর্ত হলো গুনাহ ছেড়ে দেওয়া, অতীতের জন্য অনুতপ্ত হওয়া এবং ভবিষ্যতে আর না করার দৃঢ় সংকল্প করা। কারো হক নষ্ট হয়ে থাকলে তা ফিরিয়ে দেওয়াও জরুরি। আল্লাহ তাআলা নির্দেশ দিয়েছেন, হে মুমিনগণ, তোমরা সবাই আল্লাহর কাছে খাঁটি তাওবা করো, যাতে তোমরা সফল হতে পারো (সূরা আত-তাহরিম: ৮)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, বান্দা তাওবা করলে আল্লাহ এত বেশি খুশি হন, যা বর্ণনা করা যায় না (সহিহ মুসলিম)।\nতাই তাওবায় দেরি করা উচিত নয়। মৃত্যুর ফেরেশতা আসার আগেই, সূর্য পশ্চিম দিক থেকে ওঠার আগেই এই সুযোগ কাজে লাগাতে হবে। প্রতিদিনের ছোট ছোট গুনাহের জন্যও নিয়মিত ইস্তিগফার করা নবীজির সুন্নত। যে ব্যক্তি সকালে ও সন্ধ্যায় মন থেকে ক্ষমা চায়, আল্লাহ তার জন্য মুক্তির পথ খুলে দেন। আসুন, আজই আমরা আন্তরিক তাওবার মাধ্যমে নতুন জীবন শুরু করি।" },
- { t:"সবর ও শুকরিয়া: মুমিনের দুই ডানা", b:"মুমিনের জীবন দুই অবস্থার মধ্যে ঘোরে — কখনো নেয়ামত, কখনো পরীক্ষা। নেয়ামতের সময় শুকরিয়া আর বিপদের সময় সবর — এই দুই গুণই তাকে আল্লাহর প্রিয় বান্দায় পরিণত করে। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, মুমিনের অবস্থা সত্যিই বিস্ময়কর; তার সব অবস্থাই কল্যাণকর। সুখ এলে সে শুকরিয়া আদায় করে, তা তার জন্য কল্যাণ হয়; কষ্ট এলে সে সবর করে, তাও তার জন্য কল্যাণ হয় (সহিহ মুসলিম: ২৯৯৯)।\nআল্লাহ তাআলা ধৈর্যশীলদের বিশেষ মর্যাদা দিয়েছেন। তিনি বলেন, হে মুমিনগণ, তোমরা সবর ও নামাজের মাধ্যমে সাহায্য চাও; নিশ্চয় আল্লাহ সবরকারীদের সঙ্গে আছেন (সূরা আল-বাকারা: ১৫৩)। অপরদিকে শুকরিয়া নেয়ামত বাড়িয়ে দেয়। আল্লাহর ঘোষণা, তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব (সূরা ইবরাহিম: ৭)। অকৃতজ্ঞতা নেয়ামত ছিনিয়ে নেয়, আর কৃতজ্ঞতা সাধারণ জীবনকেও বরকতময় করে তোলে।\nবাস্তব জীবনে সবর মানে শুধু চুপ থাকা নয়, বরং গুনাহ থেকে বেঁচে থাকা, ইবাদতে অটল থাকা এবং বিপদে অভিযোগ না করে আল্লাহর ফয়সালায় সন্তুষ্ট থাকা। আর শুকরিয়া শুধু মুখের কথা নয়, নেয়ামতকে আল্লাহর পথে ব্যবহার করাই প্রকৃত কৃতজ্ঞতা। এই দুই ডানায় ভর করে মুমিন দুনিয়ার আকাশে শান্তিতে উড়তে পারে এবং আখিরাতে পায় মহা পুরস্কার।" },
- { t:"প্রতিবেশীর হক ও সদাচার", b:"ইসলাম শুধু মসজিদের ইবাদতের ধর্ম নয়, এটি মানুষের সঙ্গে সুন্দর আচরণেরও ধর্ম। প্রতিবেশীর হক তার বড় প্রমাণ। আল্লাহ তাআলা বলেন, তোমরা আল্লাহর ইবাদত করো, তাঁর সঙ্গে কাউকে শরিক করো না এবং পিতামাতা, আত্মীয়, এতিম, মিসকিন, নিকট প্রতিবেশী ও দূর প্রতিবেশীর সঙ্গে সদাচরণ করো (সূরা আন-নিসা: ৩৬)। ধর্ম, বর্ণ বা ধনী-গরিব নির্বিশেষে সব প্রতিবেশীই এই হকের অন্তর্ভুক্ত।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম প্রতিবেশীর বিষয়ে এত গুরুত্ব দিয়েছেন যে সাহাবিগণ মনে করেছিলেন, হয়তো তাকে ওয়ারিশ বানিয়ে দেওয়া হবে (সহিহ বুখারি)। তিনি আরও বলেছেন, যে ব্যক্তি আল্লাহ ও শেষ দিবসের প্রতি ঈমান রাখে, সে যেন প্রতিবেশীকে কষ্ট না দেয় (সহিহ বুখারি: ৬০১৮)। প্রতিবেশীকে কষ্ট দেওয়া, তার অনুপস্থিতিতে গীবত করা, জোরে শব্দে বিরক্ত করা কিংবা বিপদে পাশে না দাঁড়ানো ঈমানের দুর্বলতার লক্ষণ।\nভালো প্রতিবেশী হওয়ার সহজ উপায় হলো সালাম দেওয়া, খাবার রান্না হলে সামান্য পাঠিয়ে দেওয়া, অসুস্থ হলে খোঁজ নেওয়া এবং আনন্দ-বেদনায় শরিক হওয়া। আমাদের সমাজে আজ প্রতিবেশীর সঙ্গে দূরত্ব বাড়ছে; পাশের বাসার মানুষের খবরই অনেকে রাখে না। আসুন, নবীজির শিক্ষা অনুযায়ী প্রতিবেশীর হক আদায় করি, তাহলে পরিবার ও সমাজে শান্তি, ভালোবাসা ও নিরাপত্তা ফিরে আসবে ইনশাআল্লাহ।" },
- { t:"সময়ের মূল্য: জীবনের আসল পুঁজি", b:"মানুষের আসল পুঁজি টাকা-পয়সা নয়, তার সময়। টাকা হারালে আবার উপার্জন করা যায়, কিন্তু চলে যাওয়া একটি মুহূর্তও আর ফিরে আসে না। এজন্যই আল্লাহ তাআলা সময়ের শপথ করে বলেছেন, সময়ের শপথ! নিশ্চয় মানুষ ক্ষতির মধ্যে রয়েছে; তারা ছাড়া যারা ঈমান এনেছে, সৎকাজ করেছে, পরস্পরকে হকের উপদেশ দিয়েছে ও সবরের উপদেশ দিয়েছে (সূরা আল-আসর: ১-৩)। এই ছোট সূরাটি সময় কাজে লাগানোর পূর্ণাঙ্গ দিকনির্দেশনা।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম সতর্ক করে বলেছেন, দুটি নেয়ামতের ব্যাপারে অনেক মানুষ ধোঁকায় পড়ে আছে — সুস্থতা ও অবসর সময় (সহিহ বুখারি: ৬৪১২)। কিয়ামতের দিন বান্দাকে তার জীবন ও যৌবন কীভাবে কাটিয়েছে, সে সম্পর্কেও প্রশ্ন করা হবে (তিরমিজি)। অর্থাৎ প্রতিটি ঘণ্টার হিসাব দিতে হবে। অথচ আমরা ঘণ্টার পর ঘণ্টা মোবাইল, আড্ডা আর অনর্থক কাজে সময় নষ্ট করি, পরে আফসোস করি।\nসময়ের মূল্য বুঝতে হলে প্রতিদিনের একটি রুটিন করা জরুরি। ফজর থেকে দিন শুরু করা, ইবাদত, পড়াশোনা, কাজ ও পরিবারের জন্য নির্দিষ্ট সময় রাখা এবং ঘুমানোর আগে সারাদিনের হিসাব নেওয়া উপকারী অভ্যাস। মৃত্যুর সময় মানুষ আরেকটু সময় চাইবে, কিন্তু তখন সুযোগ থাকবে না। তাই আজকের এই মুহূর্তটাই আমাদের সম্পদ; একে নেক আমলে কাজে লাগাই।" },
- { t:"যুবকদের প্রতি নসিহত", b:"যৌবন আল্লাহর দেওয়া সবচেয়ে মূল্যবান সময়। এই সময়ে শক্তি, মেধা ও উদ্যম সবই থাকে পূর্ণমাত্রায়। যে যুবক এই বয়সে আল্লাহর পথে চলে, তার মর্যাদা অনেক উঁচু। কিয়ামতের দিন আল্লাহর আরশের ছায়া পাবে এমন সাত শ্রেণির এক শ্রেণি হলো সেই যুবক, যে যৌবনকাল আল্লাহর ইবাদতে কাটিয়েছে (সহিহ বুখারি: ৬৬০)। আসহাবে কাহফের যুবকদের প্রশংসা করে আল্লাহ বলেন, তারা ছিল কয়েকজন যুবক, তারা তাদের রবের প্রতি ঈমান এনেছিল (সূরা আল-কাহফ: ১৩)।\nআজ যুবসমাজের সামনে ফিতনা অনেক। মোবাইল, ইন্টারনেট, মাদক, খারাপ বন্ধু ও হতাশা অনেককে ধ্বংসের দিকে টেনে নিচ্ছে। এসব থেকে বাঁচার উপায় হলো পাঁচ ওয়াক্ত নামাজে যত্নবান হওয়া, কুরআনের সঙ্গে সম্পর্ক রাখা, নেককার বন্ধু বেছে নেওয়া এবং বাবা-মায়ের দোয়া নেওয়া। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, পাঁচটি জিনিসকে পাঁচটির আগে গনিমত মনে করো, তার একটি হলো বার্ধক্যের আগে যৌবনকে (তিরমিজি)।\nপ্রিয় যুবক ভাই, তোমার সময় ও শক্তিকে পড়াশোনা, হালাল উপার্জনের প্রস্তুতি, দ্বীন শেখা ও মানুষের সেবায় কাজে লাগাও। গুনাহের আনন্দ ক্ষণিকের, কিন্তু তার অনুশোচনা দীর্ঘদিনের। আর নেক আমলের কষ্টও ক্ষণিকের, কিন্তু তার সুখ চিরস্থায়ী। আজ থেকে একটি ভালো অভ্যাস শুরু করো, একটি খারাপ অভ্যাস ছেড়ে দাও — এভাবেই বদলে যাবে তোমার জীবন।" },
- { t:"রিজিক ও তাওয়াক্কুল", b:"রিজিক নিয়ে দুশ্চিন্তা মানুষের স্বভাব, অথচ রিজিকের মালিক আল্লাহ নিজেই। তিনি বলেন, ভূপৃষ্ঠে বিচরণকারী এমন কোনো প্রাণী নেই, যার রিজিকের দায়িত্ব আল্লাহর ওপর নয় (সূরা হুদ: ৬)। পাখি সকালে খালি পেটে বের হয়, সন্ধ্যায় ভরা পেটে ফেরে; গাছের ফল, মায়ের বুকের দুধ — সবই তাঁর নিখুঁত ব্যবস্থাপনার প্রমাণ। বান্দার কাজ হলো হালাল পথে চেষ্টা করা, ফলাফল আল্লাহর হাতে ছেড়ে দেওয়া।\nএই বিশ্বাসের নাম তাওয়াক্কুল। আল্লাহ তাআলা বলেন, যে ব্যক্তি আল্লাহর ওপর ভরসা করে, আল্লাহই তার জন্য যথেষ্ট (সূরা আত-তালাক: ৩)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াস
+ { t:'সীরাতে মুস্তফা খণ্ড ১', a:'মাওলানা মুহাম্মদ ইদরিস কান্ধলভি (রহ.)', d:'দারুল উলূম দেওবন্দের শাইখুত তাফসিরের লেখা উর্দু ভাষার সর্বাধিক প্রামাণ্য ও বিস্তারিত সীরাতগ্রন্থগুলোর একটি — রাসূলুল্লাহ ﷺ-এর জীবনের প্রতিটি অধ্যায় হাদিস ও ইতিহাসের সূত্র ধরে বিশ্লেষণসহ বর্ণিত (উর্দু মূল সংস্করণ, আলতাফ অ্যান্ড সন্স, করাচি)।', pdf:'https://archive.org/download/Seerat-ul-MustafasallallahuAlaihiWasallam3-volumesByShaykhMuhammad/Seerat-ul-MustafasallallahuAlaihiWasallamVol-1ByShaykhIdreesKandhelvir.a.pdf' },
+ { t:'সীরাতে মুস্তফা খণ্ড ২', a:'মাওলানা মুহাম্মদ ইদরিস কান্ধলভি (রহ.)', d:'দারুল উলূম দেওবন্দের শাইখুত তাফসিরের লেখা উর্দু ভাষার সর্বাধিক প্রামাণ্য ও বিস্তারিত সীরাতগ্রন্থগুলোর একটি — রাসূলুল্লাহ ﷺ-এর জীবনের প্রতিটি অধ্যায় হাদিস ও ইতিহাসের সূত্র ধরে বিশ্লেষণসহ বর্ণিত (উর্দু মূল সংস্করণ, আলতাফ অ্যান্ড সন্স, করাচি)।', pdf:'https://archive.org/download/Seerat-ul-MustafasallallahuAlaihiWasallam3-volumesByShaykhMuhammad/Seerat-ul-MustafasallallahuAlaihiWasallamVol-2ByShaykhIdreesKandhelvir.a.pdf' },
+ { t:'সীরাতে মুস্তফা খণ্ড ৩', a:'মাওলানা মুহাম্মদ ইদরিস কান্ধলভি (রহ.)', d:'দারুল উলূম দেওবন্দের শাইখুত তাফসিরের লেখা উর্দু ভাষার সর্বাধিক প্রামাণ্য ও বিস্তারিত সীরাতগ্রন্থগুলোর একটি — রাসূলুল্লাহ ﷺ-এর জীবনের প্রতিটি অধ্যায় হাদিস ও ইতিহাসের সূত্র ধরে বিশ্লেষণসহ বর্ণিত (উর্দু মূল সংস্করণ, আলতাফ অ্যান্ড সন্স, করাচি)।', pdf:'https://archive.org/download/Seerat-ul-MustafasallallahuAlaihiWasallam3-volumesByShaykhMuhammad/Seerat-ul-MustafasallallahuAlaihiWasallamVol-3ByShaykhIdreesKandhelvir.a.pdf' },
+ { t:'ফিকহুস সীরাহ (আল-বুতি)', a:'ড. মুহাম্মদ সাঈদ রমাদান আল-বুতি (রহ.)', d:'সীরাতের ঘটনাবলি থেকে ফিকহি মাসআলা, শিক্ষা ও দাওয়াতি দিকনির্দেশনা আহরণের বিশ্ববিখ্যাত গবেষণামূলক গ্রন্থ — দুই খণ্ড একত্রে (বাংলা অনুবাদ)। একই নামের আল-গাজালির বইটি থেকে এটি আলাদা গ্রন্থ।', pdf:'https://archive.org/download/3-compressed_20260916/%E0%A6%AB%E0%A6%BF%E0%A6%95%E0%A6%B9%E0%A7%81%E0%A6%B8%20%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%B9%20%28%E0%A6%A1.%20%E0%A6%B6%E0%A6%BE%E0%A6%87%E0%A6%96%20%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%B8%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BF%E0%A6%A6%20%E0%A6%B0%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%A8%20%E0%A6%AC%E0%A7%81%E0%A6%A4%E0%A6%BF%29_compress-1_compressed_text.pdf' },
+ { t:'ফিকহুস সীরাহ (আল-গাজালি)', a:'শায়খ মুহাম্মদ আল-গাজালি (রহ.)', d:'মিশরের প্রখ্যাত আলেমের লেখা সীরাতের অন্তর্দৃষ্টিমূলক বিশ্লেষণ — ঘটনার পাশাপাশি চরিত্র গঠন ও আধুনিক যুগের প্রশ্নের জবাব (IIPH-এর ইংরেজি অনুবাদ)। একই নামের আল-বুতির বইটি থেকে এটি আলাদা গ্রন্থ।', pdf:'https://archive.org/download/FiqhUsSeerah/Fiqh%20us%20seerah.pdf' },
+ { t:'সীরাতুন নবী খণ্ড ১', a:'আল্লামা শিবলী নোমানী ও সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উপমহাদেশের সর্বশ্রেষ্ঠ গবেষণামূলক সীরাতগ্রন্থ — শিবলী নোমানীর শুরু করা কাজ সুলাইমান নদভী সম্পূর্ণ করেন; ঐতিহাসিক সমালোচনা ও প্রামাণ্য সূত্রের ভিত্তিতে রচিত (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/SeeratUnNabisallallahuAlaihiWasallamByShaykhShibliNomanir.a/Seerat-un-nabisallallahuAlaihiWasallam-1-ByShaykhShibliNomanir.aShaykhSyedSulaimanNadvir.a.pdf' },
+ { t:'সীরাতুন নবী খণ্ড ২', a:'আল্লামা শিবলী নোমানী ও সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উপমহাদেশের সর্বশ্রেষ্ঠ গবেষণামূলক সীরাতগ্রন্থ — শিবলী নোমানীর শুরু করা কাজ সুলাইমান নদভী সম্পূর্ণ করেন; ঐতিহাসিক সমালোচনা ও প্রামাণ্য সূত্রের ভিত্তিতে রচিত (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/SeeratUnNabisallallahuAlaihiWasallamByShaykhShibliNomanir.a/Seerat-un-nabisallallahuAlaihiWasallam-2-ByShaykhShibliNomanir.aShaykhSyedSulaimanNadvir.a.pdf' },
+ { t:'সীরাতুন নবী খণ্ড ৩', a:'আল্লামা শিবলী নোমানী ও সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উপমহাদেশের সর্বশ্রেষ্ঠ গবেষণামূলক সীরাতগ্রন্থ — শিবলী নোমানীর শুরু করা কাজ সুলাইমান নদভী সম্পূর্ণ করেন; ঐতিহাসিক সমালোচনা ও প্রামাণ্য সূত্রের ভিত্তিতে রচিত (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/SeeratUnNabisallallahuAlaihiWasallamByShaykhShibliNomanir.a/Seerat-un-nabisallallahuAlaihiWasallam-3-ByShaykhShibliNomanir.aShaykhSyedSulaimanNadvir.a.pdf' },
+ { t:'সীরাতুন নবী খণ্ড ৪', a:'আল্লামা শিবলী নোমানী ও সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উপমহাদেশের সর্বশ্রেষ্ঠ গবেষণামূলক সীরাতগ্রন্থ — শিবলী নোমানীর শুরু করা কাজ সুলাইমান নদভী সম্পূর্ণ করেন; ঐতিহাসিক সমালোচনা ও প্রামাণ্য সূত্রের ভিত্তিতে রচিত (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/SeeratUnNabisallallahuAlaihiWasallamByShaykhShibliNomanir.a/Seerat-un-nabisallallahuAlaihiWasallam-4-ByShaykhShibliNomanir.aShaykhSyedSulaimanNadvir.a.pdf' },
+ { t:'সীরাতুন নবী খণ্ড ৫', a:'আল্লামা শিবলী নোমানী ও সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উপমহাদেশের সর্বশ্রেষ্ঠ গবেষণামূলক সীরাতগ্রন্থ — শিবলী নোমানীর শুরু করা কাজ সুলাইমান নদভী সম্পূর্ণ করেন; ঐতিহাসিক সমালোচনা ও প্রামাণ্য সূত্রের ভিত্তিতে রচিত (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/SeeratUnNabisallallahuAlaihiWasallamByShaykhShibliNomanir.a/Seerat-un-nabisallallahuAlaihiWasallam-5-ByShaykhShibliNomanir.aShaykhSyedSulaimanNadvir.a.pdf' },
+ { t:'সীরাতুন নবী খণ্ড ৬', a:'আল্লামা শিবলী নোমানী ও সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উপমহাদেশের সর্বশ্রেষ্ঠ গবেষণামূলক সীরাতগ্রন্থ — শিবলী নোমানীর শুরু করা কাজ সুলাইমান নদভী সম্পূর্ণ করেন; ঐতিহাসিক সমালোচনা ও প্রামাণ্য সূত্রের ভিত্তিতে রচিত (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/SeeratUnNabisallallahuAlaihiWasallamByShaykhShibliNomanir.a/Seerat-un-nabisallallahuAlaihiWasallam-6-ByShaykhShibliNomanir.aShaykhSyedSulaimanNadvir.a.pdf' },
+ { t:'সীরাতুন নবী খণ্ড ৭', a:'আল্লামা শিবলী নোমানী ও সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উপমহাদেশের সর্বশ্রেষ্ঠ গবেষণামূলক সীরাতগ্রন্থ — শিবলী নোমানীর শুরু করা কাজ সুলাইমান নদভী সম্পূর্ণ করেন; ঐতিহাসিক সমালোচনা ও প্রামাণ্য সূত্রের ভিত্তিতে রচিত (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/SeeratUnNabisallallahuAlaihiWasallamByShaykhShibliNomanir.a/Seerat-un-nabisallallahuAlaihiWasallam-7-ByShaykhShibliNomanir.aShaykhSyedSulaimanNadvir.a.pdf' },
+ { t:'নবীয়ে রহমত', a:'সাইয়্যেদ আবুল হাসান আলী নদভী (রহ.)', d:'‘আস-সীরাতুন নববিয়্যাহ’-এর বাংলা অনুবাদ — হৃদয়ছোঁয়া ভাষায় রাসূলুল্লাহ ﷺ-এর জীবনী ও তাঁর দাওয়াতের বিশ্বজনীন প্রভাবের বর্ণনা (ইসলামিক ফাউন্ডেশন বাংলাদেশ; অনুবাদ: আবু সাঈদ মুহাম্মদ ওমর আলী)।', pdf:'https://archive.org/download/20211004_20211004_2357/%E0%A6%A8%E0%A6%AC%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%B0%E0%A6%B9%E0%A6%AE%E0%A6%A4.pdf' },
+ { t:'মুহাম্মদ ﷺ (মার্টিন লিংস)', a:'মার্টিন লিংস', d:'‘Muhammad: His Life Based on the Earliest Sources’ — প্রাচীনতম আরবি সূত্রগুলোর ভিত্তিতে লেখা ইংরেজি ভাষার সর্বাধিক প্রশংসিত সীরাতগ্রন্থ; পাশ্চাত্যে বহুল পঠিত (ইংরেজি মূল সংস্করণ)।', pdf:'https://archive.org/download/muhammad_martin_Lings/muhammad_martin_Lings.pdf' },
+ { t:'সীরাতে হালাবিয়া (ইনসানুল উয়ুন) খণ্ড ১', a:'আলী ইবনে বুরহানউদ্দিন আল-হালাবি (রহ.)', d:'আরবি সীরাত সাহিত্যের বিশাল ভান্ডার ‘ইনসানুল উয়ুন’ — পূর্ববর্তী সীরাতগ্রন্থগুলোর সারসংগ্রহ ও বিস্তারিত বর্ণনার জন্য শতাব্দী ধরে প্রসিদ্ধ (আরবি মূল সংস্করণ; এই স্ক্যান সেটে ৩য় খণ্ড পাওয়া যায়নি)।', pdf:'https://archive.org/download/AAlexandrina-138099/138099_%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%8A%D8%A9_%D9%81%D9%89_%D8%B3%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D8%A7%D9%85%D9%8A%D9%86_%D9%88%D8%A7%D9%84%D9%85%D8%A3%D9%85%D9%88%D9%86_%D8%A7%D9%86%D8%B3%D8%A7%D9%86_%D8%A7%D9%84%D8%B9%D9%8A%D9%88%D9%86.pdf' },
+ { t:'সীরাতে হালাবিয়া (ইনসানুল উয়ুন) খণ্ড ২', a:'আলী ইবনে বুরহানউদ্দিন আল-হালাবি (রহ.)', d:'আরবি সীরাত সাহিত্যের বিশাল ভান্ডার ‘ইনসানুল উয়ুন’ — পূর্ববর্তী সীরাতগ্রন্থগুলোর সারসংগ্রহ ও বিস্তারিত বর্ণনার জন্য শতাব্দী ধরে প্রসিদ্ধ (আরবি মূল সংস্করণ; এই স্ক্যান সেটে ৩য় খণ্ড পাওয়া যায়নি)।', pdf:'https://archive.org/download/AAlexandrina-138100/138100_%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%8A%D8%A9_%D9%81%D9%89_%D8%B3%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D8%A7%D9%85%D9%8A%D9%86_%D9%88%D8%A7%D9%84%D9%85%D8%A3%D9%85%D9%88%D9%86_%D8%A7%D9%86%D8%B3%D8%A7%D9%86_%D8%A7%D9%84%D8%B9%D9%8A%D9%88%D9%86.pdf' },
+ { t:'জাদুল মাআদ (পরকালের পাথেয়) ১ম খণ্ড', a:'ইমাম ইবনে কাইয়িম আল-জাওযিয়্যাহ (রহ.)', d:'রাসূলুল্লাহ ﷺ-এর সীরাত, সুন্নাহ ও দৈনন্দিন আমলের বিশ্ববিখ্যাত বিশ্বকোষধর্মী গ্রন্থ — ইবাদত, চিকিৎসা, যুদ্ধনীতি ও চরিত্রের পূর্ণাঙ্গ দিকনির্দেশনা (ইসলামিক ফাউন্ডেশন বাংলাদেশের বাংলা অনুবাদ; অনুবাদক: অধ্যাপক আখতার ফারুক)।', pdf:'https://archive.org/download/20210108_20210108_1900/%E0%A6%AF%E0%A6%BE%E0%A6%A6%E0%A7%81%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%86%E0%A6%A6%20%28%E0%A6%AA%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BE%E0%A6%A5%E0%A7%87%E0%A7%9F%29%20%E0%A7%A7%E0%A6%AE%20%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1%20-%20%E0%A6%87%E0%A6%AE%E0%A6%BE%E0%A6%AE%20%E0%A6%87%E0%A6%AC%E0%A6%A8%E0%A7%81%E0%A6%B2%20%E0%A6%95%E0%A6%BE%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A7%8D%E0%A6%AF%E0%A6%BF%E0%A6%AE%20%28%E0%A6%B0%E0%A6%B9%E0%A6%83%29.pdf' },
+ { t:'সীরাতে আয়েশা (রা.)', a:'সাইয়্যেদ সুলাইমান নদভী (রহ.)', d:'উম্মুল মুমিনিন হযরত আয়েশা (রা.)-এর জীবনী — তাঁর জ্ঞান, ফিকহ ও হাদিস বর্ণনায় অবদানের গবেষণামূলক আলোচনা (উর্দু মূল সংস্করণ, লাহোর)।', pdf:'https://archive.org/download/seerat-aisha-ra/seerat-aisha-ra_text.pdf' },
+ { t:'দালাইলুন নুবুওয়াহ খণ্ড ১', a:'ইমাম আবু বকর আহমদ আল-বায়হাকি (রহ.)', d:'নবুওয়াতের প্রমাণ, মুজিযা ও রাসূলুল্লাহ ﷺ-এর বিশেষ বৈশিষ্ট্য নিয়ে হাদিসের বিশাল সংকলন — সনদসহ বর্ণিত (উর্দু অনুবাদ, দারুল ইশাআত, করাচি)।', pdf:'https://archive.org/download/DalailUnNubuwwah-3Volumes-ByShaykhImamAbiBakrAhmadAlBayhaqir.a/DALAIL_UN_NUBOWAH_VOL_1_text.pdf' },
+ { t:'দালাইলুন নুবুওয়াহ খণ্ড ২', a:'ইমাম আবু বকর আহমদ আল-বায়হাকি (রহ.)', d:'নবুওয়াতের প্রমাণ, মুজিযা ও রাসূলুল্লাহ ﷺ-এর বিশেষ বৈশিষ্ট্য নিয়ে হাদিসের বিশাল সংকলন — সনদসহ বর্ণিত (উর্দু অনুবাদ, দারুল ইশাআত, করাচি)।', pdf:'https://archive.org/download/DalailUnNubuwwah-3Volumes-ByShaykhImamAbiBakrAhmadAlBayhaqir.a/DALAIL_UN_NUBOWAH_VOL_2_text.pdf' },
+ { t:'দালাইলুন নুবুওয়াহ খণ্ড ৩', a:'ইমাম আবু বকর আহমদ আল-বায়হাকি (রহ.)', d:'নবুওয়াতের প্রমাণ, মুজিযা ও রাসূলুল্লাহ ﷺ-এর বিশেষ বৈশিষ্ট্য নিয়ে হাদিসের বিশাল সংকলন — সনদসহ বর্ণিত (উর্দু অনুবাদ, দারুল ইশাআত, করাচি)।', pdf:'https://archive.org/download/DalailUnNubuwwah-3Volumes-ByShaykhImamAbiBakrAhmadAlBayhaqir.a/DALAIL_UN_NUBOWAH_VOL_3_text.pdf' },
+ { t:'আঁধার রাতের বন্দিনী খণ্ড ১', a:'আমীরুল ইসলাম', d:'স্পেনের মুসলিম শাসনের শেষ অধ্যায় ও গ্রানাডার পতনের পটভূমিতে রচিত আমীরুল ইসলামের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাস-সিরিজের এই খণ্ডে আন্দালুসের মুসলমানদের সংগ্রাম, ত্যাগ, ষড়যন্ত্র ও বীরত্বের রোমাঞ্চকর কাহিনি বিধৃত হয়েছে (নাঈমা প্রকাশনী, ঢাকা)।', pdf:'https://archive.org/download/20250531_20250531_0554/%E0%A6%86%E0%A6%81%E0%A6%A7%E0%A6%BE%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A7%80_%E0%A7%A7%E0%A6%AE_%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1_text.pdf' },
+ { t:'আঁধার রাতের বন্দিনী খণ্ড ২', a:'আমীরুল ইসলাম', d:'স্পেনের মুসলিম শাসনের শেষ অধ্যায় ও গ্রানাডার পতনের পটভূমিতে রচিত আমীরুল ইসলামের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাস-সিরিজের এই খণ্ডে আন্দালুসের মুসলমানদের সংগ্রাম, ত্যাগ, ষড়যন্ত্র ও বীরত্বের রোমাঞ্চকর কাহিনি বিধৃত হয়েছে (নাঈমা প্রকাশনী, ঢাকা)।', pdf:'https://archive.org/download/20250601_20250601_0553/%E0%A6%86%E0%A6%81%E0%A6%A7%E0%A6%BE%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A7%80_%E0%A7%A8%E0%A6%AF%E0%A6%BC_%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1.pdf' },
+ { t:'আঁধার রাতের বন্দিনী খণ্ড ৩', a:'আমীরুল ইসলাম', d:'স্পেনের মুসলিম শাসনের শেষ অধ্যায় ও গ্রানাডার পতনের পটভূমিতে রচিত আমীরুল ইসলামের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাস-সিরিজের এই খণ্ডে আন্দালুসের মুসলমানদের সংগ্রাম, ত্যাগ, ষড়যন্ত্র ও বীরত্বের রোমাঞ্চকর কাহিনি বিধৃত হয়েছে (নাঈমা প্রকাশনী, ঢাকা)।', pdf:'https://archive.org/download/20250601_20250601_0538/%E0%A6%86%E0%A6%81%E0%A6%A7%E0%A6%BE%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A7%80_%E0%A7%A9%E0%A6%AF%E0%A6%BC_%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1_text.pdf' },
+ { t:'আঁধার রাতের বন্দিনী খণ্ড ৪', a:'আমীরুল ইসলাম', d:'স্পেনের মুসলিম শাসনের শেষ অধ্যায় ও গ্রানাডার পতনের পটভূমিতে রচিত আমীরুল ইসলামের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাস-সিরিজের এই খণ্ডে আন্দালুসের মুসলমানদের সংগ্রাম, ত্যাগ, ষড়যন্ত্র ও বীরত্বের রোমাঞ্চকর কাহিনি বিধৃত হয়েছে (নাঈমা প্রকাশনী, ঢাকা)।', pdf:'https://archive.org/download/20250531_20250531_0513/%E0%A6%86%E0%A6%81%E0%A6%A7%E0%A6%BE%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A7%80_%E0%A7%AA%E0%A6%B0%E0%A7%8D%E0%A6%A5_%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1_text.pdf' },
+ { t:'আঁধার রাতের বন্দিনী খণ্ড ৫', a:'আমীরুল ইসলাম', d:'স্পেনের মুসলিম শাসনের শেষ অধ্যায় ও গ্রানাডার পতনের পটভূমিতে রচিত আমীরুল ইসলামের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাস-সিরিজের এই খণ্ডে আন্দালুসের মুসলমানদের সংগ্রাম, ত্যাগ, ষড়যন্ত্র ও বীরত্বের রোমাঞ্চকর কাহিনি বিধৃত হয়েছে (নাঈমা প্রকাশনী, ঢাকা)।', pdf:'https://archive.org/download/20250531_20250531_0458/%E0%A6%86%E0%A6%81%E0%A6%A7%E0%A6%BE%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%A4%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8%E0%A7%80_%E0%A7%AB%E0%A6%AE_%E0%A6%96%E0%A6%A8%E0%A7%8D%E0%A6%A1_text.pdf' },
+ { t:'সীমান্ত ঈগল', a:'নসীম হিজাযী (অনুবাদ: আবদুল হক)', d:'নসীম হিজাযীর বিশ্ববিখ্যাত উর্দু উপন্যাস "শাহীন"-এর বাংলা অনুবাদ — মুসলিম স্পেনের পটভূমিতে বীরত্ব, প্রেম ও ত্যাগের অনন্য কাহিনি। অনুবাদ করেছেন আবদুল হক, সম্পাদনা আসাদ বিন হাফিজ (প্রীতি প্রকাশন, ঢাকা)।', pdf:'https://archive.org/download/by_20241127_202411/%E0%A6%B8%E0%A7%80%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%20%E0%A6%88%E0%A6%97%E0%A6%B2%20by%20%E0%A6%A8%E0%A6%B8%E0%A7%80%E0%A6%AE%20%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A7%80.pdf' },
+ { t:'হেজাযের কাফেলা', a:'নসীম হিজাযী (অনুবাদ: আবদুল হক)', d:'ইসলামের সূচনালগ্নের পটভূমিতে রচিত নসীম হিজাযীর বিখ্যাত উর্দু উপন্যাস "কাফেলা-এ-হিজাজ"-এর বাংলা অনুবাদ। অনুবাদ করেছেন আবদুল হক, সম্পাদনা আসাদ বিন হাফিজ (প্রীতি প্রকাশন, ঢাকা)।', pdf:'https://archive.org/download/by_20241109_20241109/%E0%A6%B9%E0%A7%87%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A6%BE%E0%A6%AB%E0%A7%87%E0%A6%B2%E0%A6%BE%20by%20%E0%A6%A8%E0%A6%B8%E0%A7%80%E0%A6%AE%20%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A7%80.pdf' },
+ { t:'কায়সার ও কিসরা', a:'নসীম হিজাযী (অনুবাদ: আবদুল হক)', d:'ইসলামের প্রথম যুগে রোমান (কায়সার) ও পারস্য (কিসরা) সাম্রাজ্যের পতনের পটভূমিতে রচিত নসীম হিজাযীর বিখ্যাত ঐতিহাসিক উপন্যাসের বাংলা অনুবাদ। অনুবাদ করেছেন আবদুল হক, সম্পাদনা আসাদ বিন হাফিজ (প্রীতি প্রকাশন, ঢাকা)।', pdf:'https://archive.org/download/by_20241109_20241109_0413/%E0%A6%95%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B8%E0%A6%BE%E0%A6%B0%20%E0%A6%93%20%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A6%B0%E0%A6%BE%20by%20%E0%A6%A8%E0%A6%B8%E0%A7%80%E0%A6%AE%20%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A7%80.pdf' },
+ { t:'মুহম্মদ ইবন কাসিম', a:'নসীম হিজাযী (অনুবাদ: আ.ফ.ম. আবদুল হক)', d:'সিন্ধু বিজয়ী তরুণ সেনাপতি মুহম্মদ বিন কাসিমের জীবন ও অভিযান নিয়ে রচিত নসীম হিজাযীর বিখ্যাত ঐতিহাসিক উপন্যাসের বাংলা অনুবাদ। অনুবাদ করেছেন আ.ফ.ম. আবদুল হক (বাংলাদেশ কো-অপারেটিভ বুক সোসাইটি লিঃ, ঢাকা)।', pdf:'https://archive.org/download/by_20241109_202411/%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6%20%E0%A6%AC%E0%A6%BF%E0%A6%A8%20%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%AE%20by%20%E0%A6%A8%E0%A6%B8%E0%A7%80%E0%A6%AE%20%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A7%80.pdf' },
+ { t:'ভেঙে গেল তলোয়ার', a:'নসীম হিজাযী (অনুবাদ: সৈয়দ আবদুল মান্নান)', d:'ভারতে মুসলিম শক্তির অবক্ষয়ের যুগের পটভূমিতে রচিত নসীম হিজাযীর বিখ্যাত উর্দু উপন্যাস "তালওয়ার টুট গয়ি"-এর বাংলা অনুবাদ। অনুবাদ করেছেন সৈয়দ আবদুল মান্নান (বাংলাদেশ কো-অপারেটিভ বুক সোসাইটি লিঃ, ঢাকা)।', pdf:'https://archive.org/download/by_20241109_20241109_0415/%E0%A6%AD%E0%A7%87%E0%A6%99%E0%A7%87%20%E0%A6%97%E0%A7%87%E0%A6%B2%20%E0%A6%A4%E0%A6%B2%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%20by%20%E0%A6%A8%E0%A6%B8%E0%A7%80%E0%A6%AE%20%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A7%80.pdf' },
+ { t:'খুন রাঙা পথ', a:'নসীম হিজাযী (অনুবাদ: সৈয়দ আবদুল মান্নান)', d:'১৯৪৭ সালের দেশভাগ ও পাঞ্জাবের রক্তক্ষয়ী দাঙ্গার পটভূমিতে রচিত নসীম হিজাযীর বিশ্ববিখ্যাত উর্দু উপন্যাস "খাক ঔর খুন"-এর বাংলা অনুবাদ। অনুবাদ করেছেন সৈয়দ আবদুল মান্নান (বাংলাদেশ কো-অপারেটিভ বুক সোসাইটি লিঃ, ঢাকা)।', pdf:'https://archive.org/download/by_20241109_20241109_0414/%E0%A6%96%E0%A7%81%E0%A6%A8%20%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A6%BE%20%E0%A6%AA%E0%A6%A5%20by%20%E0%A6%A8%E0%A6%B8%E0%A7%80%E0%A6%AE%20%E0%A6%B9%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%AF%E0%A7%80.pdf' },
+ { t:'ইউসুফ বিন তাশফিন', a:'নসীম হিজাযী', d:'মরক্কো ও আন্দালুসের আলমোরাবিদ সুলতান ইউসুফ বিন তাশফিনের জীবন ও জিহাদ নিয়ে রচিত নসীম হিজাযীর বিখ্যাত ঐতিহাসিক উপন্যাসের বাংলা অনুবাদ।', pdf:'https://archive.org/download/YusufBinTashfinByNasimHijazi/Yusuf%20Bin%20Tashfin%20By%20Nasim%20Hijazi.pdf' },
+ { t:'আখেরি চটান', a:'নসীম হিজাযী', d:'মোঙ্গল আক্রমণের যুগের পটভূমিতে রচিত নসীম হিজাযীর বিখ্যাত ঐতিহাসিক উপন্যাস (উর্দু মূলপাঠ; প্রথম ও দ্বিতীয় — উভয় অংশ একই পিডিএফে)। যাচাইযোগ্য বাংলা অনুবাদ পাওয়া যায়নি।', pdf:'https://archive.org/download/AkhriChatan/Akhri%20Chatan.pdf' },
+ { t:'দাস্তানে মুজাহিদ', a:'নসীম হিজাযী', d:'ইসলামের প্রথম যুগের বিজয় অভিযানের পটভূমিতে রচিত নসীম হিজাযীর বিখ্যাত ঐতিহাসিক উপন্যাস (উর্দু মূলপাঠ)। যাচাইযোগ্য বাংলা অনুবাদ পাওয়া যায়নি।', pdf:'https://archive.org/download/DastanEMujahidByNaseemHijaziUrduShairi.com/Dastan%20e%20Mujahid%20By%20Naseem%20Hijazi%20UrduShairi.com.pdf' },
+ { t:'ঈমানদীপ্ত দাস্তান খণ্ড ১', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুহাম্মদ মুহিউদ্দীন)', d:'ক্রুসেড যুদ্ধের পটভূমিতে সুলতান সালাহউদ্দিন আইয়ুবীর যুগের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাস — আলতামাশের উর্দু "দাস্তান-এ-ঈমান ফরোশোঁ কী"-এর বাংলা অনুবাদ (নারীর ফাঁদ সিরিজ)। ক্রুসেডারদের ষড়যন্ত্র, গুপ্তচরবৃত্তি আর মুসলিম বীরদের ঈমানী দৃঢ়তার রোমাঞ্চকর কাহিনী। আট খণ্ডের প্রথম খণ্ড।', pdf:'https://archive.org/download/altamash/Dastan-1.pdf' },
+ { t:'ঈমানদীপ্ত দাস্তান খণ্ড ২', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুহাম্মদ মুহিউদ্দীন)', d:'ক্রুসেড যুদ্ধের পটভূমিতে রচিত আলতামাশের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাস সিরিজের দ্বিতীয় খণ্ড (নারীর ফাঁদ-২)। সুলতান সালাহউদ্দিন আইয়ুবীর যুগে ক্রুসেডার ও তাদের সহযোগীদের চক্রান্তের বিরুদ্ধে মুসলিম মুজাহিদদের সংগ্রামের ধারাবাহিক কাহিনী।', pdf:'https://archive.org/download/altamash/dastan-2.pdf' },
+ { t:'ঈমানদীপ্ত দাস্তান খণ্ড ৩', a:'এনায়েতুল্লাহ আলতামা�
