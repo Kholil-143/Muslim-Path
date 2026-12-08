@@ -55,12 +55,10 @@ public final class PrayerTimes {
         r.asr = fixHour(r.asr + adjust);
         r.maghrib = fixHour(r.maghrib + adjust);
         r.isha = fixHour(r.isha + adjust);
-        // Islamic Foundation calendar precautionary (ihtiyat) adjustments,
-        // matching the app: Fajr +1, Dhuhr +3, Maghrib +3, Isha +1 minutes.
-        r.fajr = fixHour(r.fajr + 1.0 / 60.0);
-        r.dhuhr = fixHour(r.dhuhr + 3.0 / 60.0);
-        r.maghrib = fixHour(r.maghrib + 3.0 / 60.0);
-        r.isha = fixHour(r.isha + 1.0 / 60.0);
+        // v5.1 (Khalilur, 2026-12-08): EXACT astronomical times, matching
+        // the app — the Islamic Foundation precautionary additions
+        // (Fajr +1, Dhuhr +3, Maghrib +3, Isha +1) were removed at his
+        // order so widgets and app show the pure international times.
         return r;
     }
 
