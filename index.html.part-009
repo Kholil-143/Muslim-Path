@@ -1,4 +1,9 @@
-le="background:var(--card); border-radius:18px; padding:16px; max-width:430px; width:100%; text-align:center; max-height:92vh; overflow:auto">
+n(94vw,480px); background:#171410; color:#fff; border:1.5px solid var(--gold); border-radius:16px; padding:16px 18px; box-shadow:0 14px 44px rgba(0,0,0,.45); text-align:center">
+  <div style="font-size:19px; font-weight:700" id="alarmBannerTxt"></div>
+  <p style="margin:12px 0 0"><button class="btn gold" id="alarmBannerStop">বন্ধ করুন</button></p>
+</div>
+<div id="cardModal" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.68); align-items:center; justify-content:center; padding:16px">
+  <div style="background:var(--card); border-radius:18px; padding:16px; max-width:430px; width:100%; text-align:center; max-height:92vh; overflow:auto">
     <h3 style="margin:0 0 10px">ছবির কার্ড — শেয়ার করুন</h3>
     <img id="cardImg" alt="আয়াত/হাদিসের ছবির কার্ড" style="width:100%; border-radius:12px; border:1px solid var(--line)" />
     <p class="sub" style="margin:12px 0 0">কার্ডের ব্যাকগ্রাউন্ড বেছে নিন</p>
@@ -838,11 +843,4 @@ function updateWaqtCard(){
   var srEl = $('arcSunrise'), ssEl = $('arcSunset');
   if (srEl) srEl.textContent = fmtTime(tt.sunrise);
   if (ssEl) ssEl.textContent = fmtTime(tt.sunset);
-  var dS = timeToDate(now, tt.sunrise), dD = timeToDate(now, tt.dhuhr), dM = timeToDate(now, tt.maghrib), dI = timeToDate(now, tt.isha);
-  var ishS = new Date(dS.getTime() + 20 * 60000), ishE = new Date(dS.getTime() + 45 * 60000);
-  var chaS = new Date(dS.getTime() + 60 * 60000), chaE = new Date(dD.getTime() - 10 * 60000);
-  var nfWin = null;
-  if (now >= ishS && now < ishE) nfWin = { name: 'ইশরাক', start: ishS, end: ishE };
-  else if (now >= chaS && now < chaE) nfWin = { name: 'চাশত (দুহা)', start: chaS, end: chaE };
-  var total = seg.end - seg.start, done = now - seg.start;
-  var frac = total > 0 ? Ma
+  var dS = timeToDate(now, tt.sunrise), dD = timeToDate(now, tt.dhuhr), dM = timeToDat
