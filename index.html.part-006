@@ -1,55 +1,4 @@
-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" alt="খবর ২৪-এর লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
-      <div style="flex:1; min-width:0">
-        <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">খবর ২৪</p>
-        <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">আমাদের নিউজ ব্লগ — প্রতিদিনের ইসলামিক পোস্ট ও সর্বশেষ খবর</p>
-        <a href="https://khobor24tv.blogspot.com" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">ব্লগে যান</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= RAMADAN ================= -->
-  <section class="view" id="view-ramadan">
-    <h2 class="sec">রমজান ও রোজা</h2>
-    <p class="sub">সাহরি ও ইফতারের সময় নির্বাচিত জেলা অনুযায়ী হিসাব করা (সাহরি: ফজরের প্রায় ১০ মিনিট আগে শেষ — ইসলামিক ফাউন্ডেশন বাংলাদেশের সতর্কতামূলক সময় অনুযায়ী; ইফতার: মাগরিবের সময়)।</p>
-    <div class="card ramcd">
-      <p class="ramcd-lbl" id="ramCdLbl2">পবিত্র রমজান আসতে বাকি</p>
-      <div class="ramcd-big" id="ramCdBig2">…</div>
-      <p class="ramcd-sub" id="ramCdSub2"></p>
-    </div>
-    <div class="card" style="text-align:center; padding:24px 18px">
-      <p style="margin:0; color:var(--ink-2)" id="ramadanHijri">…</p>
-      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px">
-        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
-          <div style="color:var(--ink-2); font-size:14px">আজকের সাহরির শেষ সময়</div>
-          <div style="font-size:30px; font-weight:700" id="sehriTime">—</div>
-        </div>
-        <div class="iftarbox" style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
-          <div style="color:var(--ink-2); font-size:14px">আজকের ইফতার</div>
-          <div style="font-size:30px; font-weight:700" id="iftarTime">—</div>
-        </div>
-      </div>
-      <p style="margin:16px 0 0; font-size:17px" id="ramadanNextLbl">পরবর্তী</p>
-      <div style="font-size:clamp(34px,8vw,46px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--green-800)" id="ramadanCd">--:--:--</div>
-      <p class="sub" style="margin-bottom:0" id="ramadanNote"></p>
-      <p style="margin:12px 0 0"><button class="btn gold" id="ramadanTableBtn">রমজানের ৩০ দিনের সময়সূচি দেখুন</button></p>
-      <div id="ramadanTable" style="text-align:left; margin-top:14px"></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">পুরো রমজানের সাহরি-ইফতার ক্যালেন্ডার</h3>
-      <p class="sub" id="ramadanCalNote" style="margin:0 0 10px"></p>
-      <div id="ramadanCalWrap" style="overflow-x:auto"></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা ও তারাবি ট্র্যাকার</h3>
-      <p class="sub" id="ramTrackSummary" style="margin:0"></p>
-      <p class="sub" style="margin:8px 0 0">উপরের ক্যালেন্ডারের প্রতিটি সারিতে "রোজা" ও "তারাবি" বোতামে চাপ দিয়ে হিসাব রাখুন — হিসাব আপনার ফোনেই সংরক্ষিত থাকে।</p>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা সম্পর্কে জরুরি কথা</h3>
-      <p>রমজানের রোজা প্রতিটি প্রাপ্তবয়স্ক, সুস্থ মুসলিমের ওপর ফরজ (সূরা আল-বাকারা: ১৮৩)। সাহরি খাওয়া সুন্নাত ও বরকতময় (সহিহ বুখারি: ১৯২৩), আর সূর্যাস্তের সঙ্গে সঙ্গে দ্রুত ইফতার করা সুন্নাত (সহিহ বুখারি: ১৯৫৭)। রোজা অবস্থায় মিথ্যা ও গুনাহের কাজ ছাড়তে না পারলে শুধু ক্ষুধা-তৃষ্ণাই সার হয় (সহিহ বুখারি: ১৯০৩)।</p>
-      <p style="margin-bottom:0">রোজার নিয়ত, সাহরি-ইফতারের দোয়া ও নফল রোজার তালিকা — সবই এই পেজের নিচের অংশে দেওয়া আছে।</p>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
+yle="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
     <div id="rozaDuas"></div>
     <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">নফল রোজার তালিকা ও ফজিলত</h3>
     <p class="sub">ফরজ রোজার বাইরে সারা বছর যেসব নফল রোজা রাখা সুন্নাত ও মোস্তাহাব।</p>
@@ -300,4 +249,148 @@ FSSilBUe6RCQgglfK6nXabVuxXWTlBS3siwYo1l1WQ5HMVG7wqpMzOCapCzK+aWm0Q8sr7i0cO61P+9j
         <tr><td><span class="qs-ar">ط</span></td><td>থামা উত্তম</td></tr>
         <tr><td><span class="qs-ar">ج</span></td><td>থামা ও চালিয়ে যাওয়া — দুটোই জায়েজ</td></tr>
         <tr><td><span class="qs-ar">قلى</span></td><td>থামা উত্তম (চালানোর চেয়ে)</td></tr>
-        <tr><td><span class="qs-ar">صلى</span></td><td>চা
+        <tr><td><span class="qs-ar">صلى</span></td><td>চালিয়ে যাওয়া উত্তম (থামার চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">لا</span></td><td>থামা যাবে না — এখানে থামলে অর্থ বিকৃত হয়</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>মূল নিয়ম:</b> আয়াতের শেষে (۝ চিহ্নে) থামাই সুন্নাত। থামার সময় শেষ হরফটি সাধারণত সাকিন করে পড়া হয়। অর্থ অসম্পূর্ণ থাকে এমন জায়গায় থামা (ওয়াকফে কাবিহ) থেকে বিরত থাকুন। শ্বাস ফুরিয়ে গেলে এমন জায়গায় থামুন যেখানে অর্থ মোটামুটি পূর্ণ, তারপর একটু পেছন থেকে আবার শুরু করুন।</p>
+    
+        <p><b>ওয়াকফের প্রকার:</b> <b>তাম (পূর্ণ)</b> — অর্থ সম্পূর্ণ, পরের অংশের সঙ্গে সম্পর্ক নেই; <b>কাফি</b> — অর্থ পূর্ণ, তবে পরের অংশের সঙ্গে সম্পর্ক আছে; <b>হাসান</b> — এখানে থামা যায়, তবে এখান থেকে আবার শুরু করা ভালো নয়; <b>কাবিহ</b> — অর্থ বিকৃত হয় এমন জায়গায় থামা (যেমন "لَا إِلَٰهَ" বলে থেমে যাওয়া) সম্পূর্ণ নিষিদ্ধ।</p>
+        <p style="margin-bottom:0"><b>থামার সময় শেষ হরফের নিয়ম:</b> শেষ হরফটি সাকিন করে থামতে হয়। শেষে তানউইনে জবর থাকলে তা আলিফে বদলে যায় — <span class="qs-ar">عَلِيمًا</span> থামলে "আলিমা"; তায়ে মারবুতা (<span class="qs-ar">ة</span>) থামলে "হা" হয়ে যায় — <span class="qs-ar">رَحْمَة</span> থামলে "রহমাহ"।</p>
+      </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৮: অনুশীলন পাঠ — শব্দ থেকে সূরা</h3><label class="qs-done"><input type="checkbox" data-qs-step="8"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>ক) কুরআনের ছোট শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">ٱقْرَأْ</span><small>ইকরা — পড়ুন!</small></span>
+        <span class="qs-chip"><span class="qs-ar">خَلَقَ</span><small>খলাক্বা — সৃষ্টি করেছেন</small></span>
+        <span class="qs-chip"><span class="qs-ar">رَبّ</span><small>রব্ব — প্রতিপালক</small></span>
+        <span class="qs-chip"><span class="qs-ar">هُدًى</span><small>হুদা — হেদায়েত</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+      </div>
+      <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
+      <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
+      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px">
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 112)">সূরা আল-ফালাক</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 113)">সূরা আন-নাস</button>
+      </div>
+      <p class="sub" style="margin-bottom:0">প্রতিটি সূরা প্রথমে ধীরে ধীরে নিজে পড়ুন, তারপর রিডারের অডিও চালিয়ে শুনে শুনে নিজের পড়া মিলিয়ে নিন।</p>
+        <p style="margin-top:14px"><b>ঘ) চার সপ্তাহের নির্দেশিত পাঠ-পরিকল্পনা:</b></p>
+        <ol class="steps">
+          <li><b>সপ্তাহ ১:</b> প্রতিদিন সূরা আল-ফাতিহা ও আল-ইখলাস — ধীরে ধীরে, প্রয়োজনে হরফ ভেঙে ভেঙে।</li>
+          <li><b>সপ্তাহ ২:</b> আল-ফালাক, আন-নাস ও আল-কাওসার — তাজউইদের চিহ্নগুলো খেয়াল করে পড়ুন।</li>
+          <li><b>সপ্তাহ ৩:</b> আল-আসর, আন-নাসর, আল-কাফিরুন ও আল-ফিল — গতি সামান্য বাড়িয়ে।</li>
+          <li><b>সপ্তাহ ৪:</b> জুজ আম্মার বাকি ছোট সূরাগুলো (আল-হুমাজা, কুরাইশ, আল-মাউন, আল-কাউসার পুনরায়) একে একে; প্রতিটি সূরা অন্তত তিনবার করে পড়ুন।</li>
+        </ol>
+    </div>
+    <div class="card" style="padding:12px 14px; border-color:var(--gold)">
+      <b>🎓 এবার পূর্ণ কুরআন শরীফ</b>
+      <p style="margin:6px 0 10px">ছোট সূরাগুলো সাবলীল হলে আপনি পূর্ণ কুরআন পড়ার জন্য তৈরি। অ্যাপের কুরআন রিডারে হাফেজি পৃষ্ঠা অনুযায়ী পুরো কুরআন শরীফ পড়তে পারবেন — প্রতিদিন নির্দিষ্ট কয়েক পৃষ্ঠা করে পড়ে এগিয়ে যান।</p>
+      <button class="btn gold" type="button" onclick="showView('quran')">📖 কুরআন (হাফেজি পৃষ্ঠা) রিডারে যান</button>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৯: অগ্রগতি যাচাই</h3><label class="qs-done"><input type="checkbox" data-qs-step="9"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">প্রতিটি ধাপ শেষ করে উপরের "শেখা শেষ" ঘরে টিক দিয়েছেন তো? এই পেজের একদম ওপরে আপনার মোট অগ্রগতি দেখা যাবে। সব ধাপ সম্পন্ন হলে নিজেকে পরীক্ষা করুন: জুজ আম্মার যেকোনো ছোট সূরা না দেখে-শুনে নিজে পড়তে পারছেন কিনা।</p>
+      <p>সবচেয়ে গুরুত্বপূর্ণ কথা: এই পাঠ শুধু শুরু। সহিহ তিলাওয়াতের জন্য একজন যোগ্য কারি/শিক্ষকের কাছে নিয়মিত তিলাওয়াত শুনিয়ে যাচাই করানো অপরিহার্য — মাখরাজ ও তাজউইদের সূক্ষ্ম ভুল নিজে ধরা কঠিন।</p>
+      <button class="btn" type="button" id="qsReset">↺ অগ্রগতি মুছে আবার শুরু করুন</button>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>📗 হিফজ (মুখস্থ) করার সহজ পদ্ধতি</b>
+      <p style="margin:6px 0 0">পড়া শেখার পর মুখস্থ শুরু করুন ছোট সূরা দিয়ে — জুজ আম্মা থেকে। মাদরাসায় যুগ যুগ ধরে চলে আসা কার্যকর পদ্ধতিটি হলো <b>সবক – সবকি – মঞ্জিল</b>:</p>
+      <ol class="steps">
+        <li><b>সবক (নতুন পাঠ):</b> প্রতিদিন নির্দিষ্ট অল্প অংশ (যেমন ৩–৫ আয়াত) নতুন মুখস্থ করুন। প্রথমে আয়াতটি ১০–১৫ বার দেখে দেখে পড়ুন, তারপর না দেখে বলার চেষ্টা করুন; আটকে গেলে আবার দেখে নিন। প্রতিটি নতুন আয়াত আগের আয়াতের সঙ্গে জুড়ে পড়ুন।</li>
+        <li><b>সবকি (সাত সবক):</b> গত সাত দিনে শেখা অংশটুকু প্রতিদিন একবার করে পড়ে/শুনিয়ে নিন — এতে নতুন পাঠ পাকাপোক্ত হয়।</li>
+        <li><b>মঞ্জিল (পুরনো পাঠ):</b> আগে মুখস্থ করা অংশ থেকে প্রতিদিন নির্দিষ্ট পরিমাণ (যেমন ১ পৃষ্ঠা) তিলাওয়াত করুন, যাতে পুরনো হিফজ ভুলে না যান।</li>
+      </ol>
+      <p><b>সহায়ক অভ্যাস:</b> ফজরের পরের সময় মুখস্থের জন্য সবচেয়ে উপযোগী। একই অংশের তিলাওয়াত বারবার শুনুন — অ্যাপের তিলাওয়াত অংশে প্রতিটি সূরার অডিও আছে; শুনে শুনে মুখস্থ অনেক সহজ হয়। মুখস্থ করা আয়াতগুলো নামাজে পড়ুন। রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা কুরআনের নিয়মিত যত্ন (আবৃত্তি) করো; যাঁর হাতে আমার প্রাণ তাঁর শপথ — এটি বাঁধন থেকে ছুটে যাওয়া উটের চেয়েও দ্রুত ছুটে যায়" (সহিহ বুখারি: ৫০৩৩)। তাই নিয়মিত পুনরাবৃত্তিই হিফজ ধরে রাখার একমাত্র উপায়।</p>
+      <p style="margin-bottom:0">ছোট লক্ষ্য নিন — প্রতিদিন অল্প অল্প করে এগোনোই টেকসই। সম্ভব হলে একজন হাফেজ/শিক্ষকের কাছে নিয়মিত শুনিয়ে যাচাই করান।</p>
+    </div>
+  </section>
+
+  <!-- ================= TALEEM ================= -->
+  <section class="view" id="view-taleem">
+    <h2 class="sec">তালিম — দৈনন্দিন দ্বীনি পাঠ</h2>
+    <p class="sub">প্রতিদিনের ছোট্ট একটি তালিম — কুরআনের আয়াত বা হাদিসের আলোকে জীবনঘনিষ্ঠ শিক্ষা। পরিবারের সবাই মিলে পড়ার অভ্যাস করুন।</p>
+    <div id="taleemToday"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">সব তালিমের তালিকা</h3>
+    <div id="taleemList"></div>
+  </section>
+
+  <!-- ================= AMAL TRACKER ================= -->
+  <section class="view" id="view-amal">
+    <h2 class="sec">আমল ট্র্যাকার</h2>
+    <p class="sub">প্রতিদিনের আমলের হিসাব রাখুন — নামাজ, রোজা, কুরআন তিলাওয়াত, যিকির, সদকা ও তাহাজ্জুদ। (হিসাব এই সেশনে থাকে।)</p>
+    <div class="card" id="amalBody"></div>
+  </section>
+
+
+  <!-- ================= SUNNAH ================= -->
+  <section class="view" id="view-sunnah">
+    <h2 class="sec">সুন্নাহ — দৈনন্দিন সুন্নাহ আমল</h2>
+    <p class="sub">রাসূলুল্লাহ ﷺ-এর দৈনন্দিন জীবনের সুন্নাহগুলো — ছোট ছোট আমল, অথচ সওয়াব অসীম।</p>
+    <div id="sunnahList"></div>
+  </section>
+
+  <!-- ================= MY MOSQUE ================= -->
+  <section class="view" id="view-mymosque">
+    <h2 class="sec">আমার মসজিদ</h2>
+    <p class="sub">নিজের মহল্লার মসজিদের নাম ও জামাতের সময় লিখে রাখুন — জামাত ধরতে সুবিধা হবে। এখানে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের ৫ মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা দিয়ে জানিয়ে দেওয়া হবে। (তথ্য স্থায়ীভাবে সংরক্ষিত থাকবে।)</p>
+    <div class="card">
+      <div class="tk-row" style="border-top:0; padding-top:0">
+        <span class="nm">জামাতের রিমাইন্ডার<span class="sub" style="display:block; font-weight:400; margin-top:3px">অন থাকলে নিচে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের ৫ মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে। ডিফল্টভাবে এটি বন্ধ থাকে।</span></span>
+        <button class="tk" id="mmReminderBtn" aria-pressed="false">রিমাইন্ডার অফ</button>
+      </div>
+      <div class="zform" style="margin-top:12px">
+        <label>মসজিদের নাম<input type="text" id="mmName" placeholder="যেমন: বায়তুল আমান জামে মসজিদ" /></label>
+        <label>এলাকা / ঠিকানা<input type="text" id="mmArea" placeholder="যেমন: মিরপুর ১০, ঢাকা" /></label>
+        <label>ফজর জামাত<input type="time" id="mmFajr" /></label>
+        <label>যোহর জামাত<input type="time" id="mmDhuhr" /></label>
+        <label>আসর জামাত<input type="time" id="mmAsr" /></label>
+        <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
+        <label>এশা জামাত<input type="time" id="mmIsha" /></label>
+        <label>জুম'আ জামাত<input type="time" id="mmJumuah" /></label>
+      </div>
+      <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
+    </div>
+    <div id="mmDisplay" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ================= FIND MOSQUE ================= -->
+  <section class="view" id="view-findmosque">
+    <h2 class="sec">মসজিদ খুঁজি</h2>
+    <p class="sub">আপনার অবস্থানের কাছাকাছি মসজিদ মানচিত্রে দেখুন — নামাজের সময় বাইরে থাকলেও জামাত খুঁজে পাবেন।</p>
+    <div class="card" style="text-align:center; padding:22px 18px">
+      <p style="margin-top:0">নিচের বোতামে চাপ দিলে মানচিত্রে আপনার এলাকার মসজিদগুলো দেখা যাবে।</p>
+      <p style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:0">
+        <button class="btn gold" id="fmGpsBtn">GPS দিয়ে কাছাকাছি মসজিদ</button>
+        <button class="btn" id="fmCityBtn">বর্তমান জেলায় মসজিদ দেখুন</button>
+      </p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
+    <div id="famousMosques"></div>
+  </section>
+
+  <!-- ================= BAYAN ================= -->
+  <section class="view" id="view-bayan">
+    <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডিও বয়ান</h2>
+    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুম'আর বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "ভিডিও ও অডিও বয়ান" অংশে আগের অডিও-ভিডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
+    <div class="seg" role="group" aria-label="বয়ানের ধরন">
+      <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
+      <button type="button" id="btabMedia" aria-pressed="false">ভিডিও ও অডিও বয়ান</button>
+    </div>
+    <div id="bayanWritten"></div>
+    <div id="bayanMedia" class="hidden"><div id="bayanList"></div></div>
+  </section>
+
+  <!-- ================= SUPPORT ================= -->
+  <section class="view" id="view-support">
+    <h2 class="sec">সাপোর্ট — সাহায্য ও যোগাযোগ</h2>
+    <div class="card" style="text-align:center; padding:24px 20px">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAC81klEQVR4nOydeYAcR33vP1XdPffMHrolS5Yt3/eNjW1sgzlsDDZgIJwhkOQlIQRCgOQBebl4hBAI4UGSl7yQBAIJl8HcYGxOm8s2tvEt+ZasW3vNPd1d9f6o7tmVLMkrabU7u/P7wFh7zMz2dFdX/ep3fH/q6MKzLYIgCIIg9BV6rg9AEARBEITZRwwAQRAEQehDxAAQBEEQhD5EDABBEARB6EPEABAEQRCEPkQMAEEQBEHoQ3xQc30MgiAIgiDMMuIBEARBEIQ+RAwAQRAEQehDxAAQBEEQhD7ElwwAQRAEQeg/xAMgCIIgCH2IGACCIAiC0IdIGaAgCIIg9CHiARAEQRCEPkQMAEEQBEHoQ8QAEARBEIQ+RAwAQRAEQehDxAAQBEEQhD5EDABBEARB6EN8JWWAgiAIgtB3iAdAEARBEPoQMQAEQRAEoQ/xJQIgCIIgCP2HeAAEQRAEoQ8RA0AQBEEQ+hAxAARBEAShD5FugIIgCILQh4gHQBAEQRD6EDEABEEQBKEP8SUAIAiCIAj9h3gABEEQBKEPEQNAEARBEPoQMQAEQRAEoQ+RMkBBEARB6EPEAyAIgiAIfYgYAIIgCILQh4gBIAiCIAh9iBgAgiAIgtCHiAEgCIIg
