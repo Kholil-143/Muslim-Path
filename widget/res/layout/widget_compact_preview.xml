@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Picker preview for the COMPACT widget (FIX 14) — v4.2 FINAL:
-     mirrors the rebuilt live widget (approved sample
-     widget2-sample2.html) with the sample's own static texts:
-     header + district + brand, one centred date line, the emerald
-     next-waqt band with the white বাকি pill, and six centred cells
-     with যোহর highlighted (emerald rotation colour) + its white
-     পরবর্তী chip. NO rain line, NO sunset text — exactly the
-     sample. Preview only; the live widget uses widget_compact.xml. -->
+<!-- Picker preview for the COMPACT widget (FIX 14) — v4.2 FINAL,
+     AMENDED in v5.3 (Khalilur, 2026-12-09): mirrors the redesigned
+     live widget — header + district + brand, one centred date line,
+     the সূর্যোদয় / সূর্যাস্ত pill line (static sample times;
+     সূর্যাস্ত = মাগরিব − ৩ মিনিট), the emerald next-waqt band with
+     the white বাকি pill, and FIVE centred cells with যোহর
+     highlighted + its white পরবর্তী chip. Preview only; the live
+     widget uses widget_compact.xml. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -102,6 +102,88 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_c2_pill_sunrise"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="9dp"
+            android:paddingTop="3dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/widget_c2_dot_sunrise" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:singleLine="true"
+                android:text="সূর্যোদয়"
+                android:textColor="#A67C1A"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:singleLine="true"
+                android:text="৬:২৯"
+                android:textColor="#12291F"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/widget_c2_pill_sunset"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="9dp"
+            android:paddingTop="3dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/widget_c2_dot_sunset" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:singleLine="true"
+                android:text="সূর্যাস্ত"
+                android:textColor="#BC6136"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:singleLine="true"
+                android:text="৫:১৩"
+                android:textColor="#12291F"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginTop="7dp"
         android:background="@drawable/widget_c2_band_0"
         android:gravity="center_vertical"
@@ -148,7 +230,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border_preview"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
@@ -171,40 +253,6 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="৫:০৯"
-                android:textColor="#12291F"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_cell_border_preview"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingLeft="1dp"
-            android:paddingTop="5dp"
-            android:paddingRight="1dp"
-            android:paddingBottom="4dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:singleLine="true"
-                android:text="সূর্যোদয়"
-                android:textColor="#065F46"
-                android:textSize="9.5sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:singleLine="true"
-                android:text="৬:২৯"
                 android:textColor="#12291F"
                 android:textSize="12.5sp"
                 android:textStyle="bold" />
@@ -263,7 +311,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border_preview"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
@@ -297,7 +345,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border_preview"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
@@ -331,7 +379,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border_preview"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"

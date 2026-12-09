@@ -1,23 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Compact widget (উইজেট #2) — v4.2 FINAL rebuild (Khalilur,
-     2026-12-04) to the approved final sample widget2-sample2.html.
+     2026-12-04) to the approved final sample widget2-sample2.html,
+     AMENDED in v5.3 (Khalilur, 2026-12-09, approved sample
+     sample-compact-sun-pills.png): সূর্যোদয় leaves the bottom row
+     and joins a NEW সূর্যাস্ত pill in a centred pill line under the
+     dates; the bottom row keeps ONLY the five prayers.
      Structure, top to bottom:
        1. header — left: title "নামাজের সময়" + district line;
           right: app icon + "Muslim Path" (brand);
        2. ONE date line — Hijri (bold, deep emerald) + " • " +
           Bengali date + " • " + weekday, centred;
-       3. next-waqt band — "পরবর্তী: <name> <time>" in white on the
+       3. sun pill line — সূর্যোদয় pill (cream fill, light gold
+          border, gold dot) + সূর্যাস্ত pill (light peach fill,
+          light coral border, coral dot), centred; informational
+          only, never highlighted;
+       4. next-waqt band — "পরবর্তী: <name> <time>" in white on the
           hourly-rotating colour, and the "বাকি ..." countdown in a
           WHITE pill with dark text at the right;
-       4. SIX cells — ফজর, সূর্যোদয়, যোহর, আসর, মাগরিব, ইশা — every
-          text perfectly centred in its cell; the NEXT waqt's cell
-          takes the same rotating colour and shows a white "পরবর্তী"
-          chip.
-     TEXTS ARE EXACTLY THE SAMPLE'S — the old rain line and the
-     sunrise/sunset row are GONE (his order). The highlight colour
-     rotates EVERY HOUR: emerald -> blue -> orange -> violet ->
-     rose -> teal (provider picks by hour % 6). ALWAYS white
-     background + black-based text (standing order, FIX 18). -->
+       5. FIVE cells — ফজর, যোহর, আসর, মাগরিব, ইশা — with the new
+          light emerald border; the NEXT prayer's cell takes the
+          rotating colour and shows a white "পরবর্তী" chip.
+     The highlight colour rotates EVERY HOUR: emerald -> blue ->
+     orange -> violet -> rose -> teal (provider picks by hour % 6).
+     ALWAYS white background + black-based text (standing order,
+     FIX 18). No plain View elements anywhere (the RemoteViews rule). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root_c"
     android:layout_width="match_parent"
@@ -112,6 +118,89 @@
     </LinearLayout>
 
     <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_c2_pill_sunrise"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="9dp"
+            android:paddingTop="3dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/widget_c2_dot_sunrise" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:singleLine="true"
+                android:text="সূর্যোদয়"
+                android:textColor="#A67C1A"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_sunrise_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:singleLine="true"
+                android:textColor="@color/widget_compact_text_primary"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/widget_c2_pill_sunset"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="9dp"
+            android:paddingTop="3dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/widget_c2_dot_sunset" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:singleLine="true"
+                android:text="সূর্যাস্ত"
+                android:textColor="#BC6136"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_sunset_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:singleLine="true"
+                android:textColor="@color/widget_compact_text_primary"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/band_c"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -162,7 +251,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
@@ -207,64 +296,13 @@
                 android:visibility="gone" />
         </LinearLayout>
         <LinearLayout
-            android:id="@+id/cell_sunrise_c"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="2dp"
-            android:layout_marginRight="2dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_cell_border"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingLeft="1dp"
-            android:paddingTop="5dp"
-            android:paddingRight="1dp"
-            android:paddingBottom="4dp">
-
-            <TextView
-                android:id="@+id/tv_sunrise_lbl_c"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:singleLine="true"
-                android:text="সূর্যোদয়"
-                android:textColor="@color/widget_compact_label_sunrise"
-                android:textSize="9.5sp" />
-
-            <TextView
-                android:id="@+id/tv_sunrise_c"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:singleLine="true"
-                android:textColor="@color/widget_compact_text_primary"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_sunrise_chip_c"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="1dp"
-                android:background="@drawable/widget_c2_pill"
-                android:gravity="center"
-                android:paddingLeft="6dp"
-                android:paddingRight="6dp"
-                android:text="পরবর্তী"
-                android:textColor="@color/widget_compact_pill_text"
-                android:textSize="8sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
-        </LinearLayout>
-        <LinearLayout
             android:id="@+id/cell_dhuhr_c"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
@@ -315,7 +353,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
@@ -366,7 +404,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
@@ -417,7 +455,7 @@
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_cell_border"
+            android:background="@drawable/widget_c2_cell_border"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="1dp"
