@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget #2 (compact) prayer-cell border — v5.3 (Khalilur,
+     2026-12-09, approved sample): LIGHT emerald #A3D6BC at 1dp
+     with the cells' 11dp corners. NEW drawable so the shared
+     widget_cell_border (and every other widget) is untouched. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#00000000" />
+    <stroke
+        android:width="1dp"
+        android:color="#A3D6BC" />
+    <corners android:radius="11dp" />
+</shape>
