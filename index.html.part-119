@@ -72,7 +72,7 @@
 </div>
 <script>
 (function(){
-  var CURRENT = '5.3';
+  var CURRENT = '5.4';
   var APK_URL = 'https://github.com/Kholil-143/Muslim-Path/releases/latest/download/Muslim-Path.apk';
   var shown = false, timer = null;
   function $(id){ return document.getElementById(id); }
