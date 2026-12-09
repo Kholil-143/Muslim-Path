@@ -56,9 +56,9 @@ jobs:
           name: Muslim-Path-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
-      - name: Publish v5.3 release
+      - name: Publish v5.4 release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp "android/app/build/outputs/apk/release/app-release.apk" Muslim-Path.apk
-          gh release create v5.3 Muslim-Path.apk --title "Muslim Path v5.3" --notes "Muslim Path v5.3" || gh release upload v5.3 Muslim-Path.apk --clobber
+          gh release create v5.4 Muslim-Path.apk --title "Muslim Path v5.4" --notes "Muslim Path v5.4" || gh release upload v5.4 Muslim-Path.apk --clobber
