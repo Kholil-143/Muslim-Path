@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Second (compact) widget: NO android:configure attribute, so it
-     places immediately with the default district — the v2.13 lesson. -->
+     places immediately with the default district — the v2.13 lesson.
+     v5.3: minHeight 90dp -> 110dp and minResizeHeight 70dp -> 90dp
+     for the added সূর্যোদয়/সূর্যাস্ত pill line (~25dp of content). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_description_compact"
     android:initialLayout="@layout/widget_compact"
     android:previewLayout="@layout/widget_compact_preview"
-    android:minHeight="90dp"
+    android:minHeight="110dp"
     android:minWidth="250dp"
-    android:minResizeHeight="70dp"
+    android:minResizeHeight="90dp"
     android:minResizeWidth="170dp"
     android:resizeMode="horizontal|vertical"
     android:targetCellHeight="2"
