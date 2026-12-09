@@ -22,9 +22,18 @@ import java.util.TimeZone;
  * rebuilt to Khalilur's approved sample (widget2-sample2.html):
  * header (নামাজের সময় + district at the left, app icon + name at
  * the right), ONE centred date line (Hijri • Bengali date • weekday),
- * the next-waqt band, and SIX centred cells (ফজর, সূর্যোদয়, যোহর,
- * আসর, মাগরিব, ইশা). The texts are EXACTLY the sample's — the old
- * rain line and the সূর্যাস্ত text are GONE (his order, 2026-12-04).
+ * the next-waqt band, and the prayer cells.
+ *
+ * v5.3 REDESIGN (his order, 2026-12-09; approved sample
+ * sample-compact-sun-pills.png): the bottom row keeps ONLY the
+ * five prayers (ফজর, যোহর, আসর, মাগরিব, ইশা) with a light emerald
+ * border, and সূর্যোদয় + সূর্যাস্ত move to a pill line of their
+ * own under the dates. The two pills are INFORMATIONAL only —
+ * like the main widget's sunset cell they never take the
+ * highlight — and সূর্যাস্ত uses the main widget's convention,
+ * Maghrib − 3 minutes. The band's next-waqt search is unchanged
+ * (সূর্যোদয় can still be the band's "next"; then no cell
+ * highlights).
  *
  * The band background and the next waqt's cell highlight ROTATE
  * colour every hour, in his order: emerald -> blue -> orange ->
@@ -138,7 +147,6 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
             R.drawable.widget_c2_cell_4, R.drawable.widget_c2_cell_5};
 
     private static final int COL_LABEL = 0xFF71857A;
-    private static final int COL_LABEL_SUNRISE = 0xFF065F46;
     private static final int COL_INK = 0xFF12291F;
     private static final int COL_HI_LABEL = 0xFFD9F5E6;
     private static final int COL_HI_TEXT = 0xFFFFFFFF;
@@ -217,29 +225,42 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
         int rot = now.get(Calendar.HOUR_OF_DAY) % BAND_RES.length;
         views.setInt(R.id.band_c, "setBackgroundResource", BAND_RES[rot]);
 
-        // Six cells: times, and the next waqt's cell highlighted with
-        // the same rotating colour + its white পরবর্তী chip; every
-        // other cell resets to the plain border and ink colours.
-        int[] cellIds = {R.id.cell_fajr_c, R.id.cell_sunrise_c, R.id.cell_dhuhr_c,
+        // Sun pills (v5.3): informational only — set once here and
+        // never highlighted, exactly like the main widget's sunset
+        // cell. সূর্যাস্ত = Maghrib − 3 minutes (the main widget's
+        // convention for tv_sunset).
+        views.setTextViewText(R.id.tv_sunrise_c, BengaliDate.formatTime(times.sunrise));
+        views.setTextViewText(R.id.tv_sunset_c,
+                BengaliDate.formatTime(times.maghrib - 3.0 / 60.0));
+
+        // Five prayer cells: times, and the next prayer's cell
+        // highlighted with the same rotating colour + its white
+        // পরবর্তী chip; every other cell resets to the light
+        // emerald border and ink colours. cellIdx maps each cell
+        // to its index in all[] — when the band's next waqt is
+        // সূর্যোদয় (index 1) no cell matches, so none highlights.
+        int[] cellIdx = {0, 2, 3, 4, 5};
+        int[] cellIds = {R.id.cell_fajr_c, R.id.cell_dhuhr_c,
                 R.id.cell_asr_c, R.id.cell_maghrib_c, R.id.cell_isha_c};
-        int[] lblIds = {R.id.tv_fajr_lbl_c, R.id.tv_sunrise_lbl_c, R.id.tv_dhuhr_lbl_c,
+        int[] lblIds = {R.id.tv_fajr_lbl_c, R.id.tv_dhuhr_lbl_c,
                 R.id.tv_asr_lbl_c, R.id.tv_maghrib_lbl_c, R.id.tv_isha_lbl_c};
-        int[] timeIds = {R.id.tv_fajr_c, R.id.tv_sunrise_c, R.id.tv_dhuhr_c,
+        int[] timeIds = {R.id.tv_fajr_c, R.id.tv_dhuhr_c,
                 R.id.tv_asr_c, R.id.tv_maghrib_c, R.id.tv_isha_c};
-        int[] chipIds = {R.id.tv_fajr_chip_c, R.id.tv_sunrise_chip_c, R.id.tv_dhuhr_chip_c,
+        int[] chipIds = {R.id.tv_fajr_chip_c, R.id.tv_dhuhr_chip_c,
                 R.id.tv_asr_chip_c, R.id.tv_maghrib_chip_c, R.id.tv_isha_chip_c};
-        for (int i = 0; i < all.length; i++) {
-            views.setTextViewText(timeIds[i], BengaliDate.formatTime(all[i]));
+        for (int k = 0; k < cellIdx.length; k++) {
+            int i = cellIdx[k];
+            views.setTextViewText(timeIds[k], BengaliDate.formatTime(all[i]));
             if (i == next) {
-                views.setInt(cellIds[i], "setBackgroundResource", CELL_RES[rot]);
-                views.setTextColor(lblIds[i], COL_HI_LABEL);
-                views.setTextColor(timeIds[i], COL_HI_TEXT);
-                views.setViewVisibility(chipIds[i], View.VISIBLE);
+                views.setInt(cellIds[k], "setBackgroundResource", CELL_RES[rot]);
+                views.setTextColor(lblIds[k], COL_HI_LABEL);
+                views.setTextColor(timeIds[k], COL_HI_TEXT);
+                views.setViewVisibility(chipIds[k], View.VISIBLE);
             } else {
-                views.setInt(cellIds[i], "setBackgroundResource", R.drawable.widget_cell_border);
-                views.setTextColor(lblIds[i], i == 1 ? COL_LABEL_SUNRISE : COL_LABEL);
-                views.setTextColor(timeIds[i], COL_INK);
-                views.setViewVisibility(chipIds[i], View.GONE);
+                views.setInt(cellIds[k], "setBackgroundResource", R.drawable.widget_c2_cell_border);
+                views.setTextColor(lblIds[k], COL_LABEL);
+                views.setTextColor(timeIds[k], COL_INK);
+                views.setViewVisibility(chipIds[k], View.GONE);
             }
         }
         views.setTextViewText(R.id.tv_dhuhr_lbl_c, PrayerWidgetProvider.prayerName(2, now));
