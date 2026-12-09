@@ -1,0 +1,335 @@
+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" alt="Hafezi Quran অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
+      <div style="flex:1; min-width:0">
+        <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Hafezi Quran</p>
+        <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">হাফেজি কোরআন শরীফ — সম্পূর্ণ ৬১০ পৃষ্ঠার বাংলাদেশি হাফেজি ছাপা, সম্পূর্ণ অফলাইন।</p>
+        <a href="https://github.com/Kholil-143/Hafezi-Quran/releases/latest/download/Hafezi-Quran.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:12px 0; box-shadow:0 4px 14px rgba(5,150,105,.12)">
+      <img src="data:image/png;base64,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" alt="Amar PDF অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
+      <div style="flex:1; min-width:0">
+        <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Amar PDF</p>
+        <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">PDF টুলস — PDF তৈরি, মার্জ, স্প্লিট ও কমপ্রেসসহ অনেকগুলো টুল, সম্পূর্ণ অফলাইন।</p>
+        <a href="https://github.com/Kholil-143/Amar-PDF/releases/latest/download/Amar-PDF.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- ================= RAMADAN ================= -->
+  <section class="view" id="view-ramadan">
+    <h2 class="sec">রমজান ও রোজা</h2>
+    <p class="sub">সাহরি ও ইফতারের সময় নির্বাচিত জেলা অনুযায়ী হিসাব করা (সাহরি: ফজরের প্রায় ১০ মিনিট আগে শেষ — ইসলামিক ফাউন্ডেশন বাংলাদেশের সতর্কতামূলক সময় অনুযায়ী; ইফতার: মাগরিবের সময়)।</p>
+    <div class="card ramcd">
+      <p class="ramcd-lbl" id="ramCdLbl2">পবিত্র রমজান আসতে বাকি</p>
+      <div class="ramcd-big" id="ramCdBig2">…</div>
+      <p class="ramcd-sub" id="ramCdSub2"></p>
+    </div>
+    <div class="card" style="text-align:center; padding:24px 18px">
+      <p style="margin:0; color:var(--ink-2)" id="ramadanHijri">…</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px">
+        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
+          <div style="color:var(--ink-2); font-size:14px">আজকের সাহরির শেষ সময়</div>
+          <div style="font-size:30px; font-weight:700" id="sehriTime">—</div>
+        </div>
+        <div class="iftarbox" style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
+          <div style="color:var(--ink-2); font-size:14px">আজকের ইফতার</div>
+          <div style="font-size:30px; font-weight:700" id="iftarTime">—</div>
+        </div>
+      </div>
+      <p style="margin:16px 0 0; font-size:17px" id="ramadanNextLbl">পরবর্তী</p>
+      <div style="font-size:clamp(34px,8vw,46px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--green-800)" id="ramadanCd">--:--:--</div>
+      <p class="sub" style="margin-bottom:0" id="ramadanNote"></p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">পুরো রমজানের সাহরি-ইফতার ক্যালেন্ডার</h3>
+      <p class="sub" id="ramadanCalNote" style="margin:0 0 10px"></p>
+      <div id="ramadanCalWrap" style="overflow-x:auto"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">রোজা ও তারাবি ট্র্যাকার</h3>
+      <p class="sub" id="ramTrackSummary" style="margin:0"></p>
+      <p class="sub" style="margin:8px 0 0">উপরের ক্যালেন্ডারের প্রতিটি সারিতে "রোজা" ও "তারাবি" বোতামে চাপ দিয়ে হিসাব রাখুন — হিসাব আপনার ফোনেই সংরক্ষিত থাকে।</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">রোজা সম্পর্কে জরুরি কথা</h3>
+      <p>রমজানের রোজা প্রতিটি প্রাপ্তবয়স্ক, সুস্থ মুসলিমের ওপর ফরজ (সূরা আল-বাকারা: ১৮৩)। সাহরি খাওয়া সুন্নাত ও বরকতময় (সহিহ বুখারি: ১৯২৩), আর সূর্যাস্তের সঙ্গে সঙ্গে দ্রুত ইফতার করা সুন্নাত (সহিহ বুখারি: ১৯৫৭)। রোজা অবস্থায় মিথ্যা ও গুনাহের কাজ ছাড়তে না পারলে শুধু ক্ষুধা-তৃষ্ণাই সার হয় (সহিহ বুখারি: ১৯০৩)।</p>
+      <p style="margin-bottom:0">রোজার নিয়ত, সাহরি-ইফতারের দোয়া ও নফল রোজার তালিকা — সবই এই পেজের নিচের অংশে দেওয়া আছে।</p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রমজান ও রোজার হাদিস</h3>
+    <div id="ramadanHadithList"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
+    <div id="rozaDuas"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">নফল রোজার তালিকা ও ফজিলত</h3>
+    <p class="sub">ফরজ রোজার বাইরে সারা বছর যেসব নফল রোজা রাখা সুন্নাত ও মোস্তাহাব।</p>
+    <div id="rozaViewList"></div>
+  </section>
+  <!-- ================= TILAWAT ================= -->
+  <section class="view" id="view-tilawat">
+    <h2 class="sec">তিলাওয়াত — পূর্ণ সূরার অডিও</h2>
+    <p class="sub">ছয়জন ক্বারীর কণ্ঠে পূর্ণ সূরার তিলাওয়াত। উপরে থেকে ক্বারী বেছে নিন — তারপর যেকোনো সূরায় <b>শুনুন</b> চাপ দিলে অনলাইনে বাজবে, আর <b>ডাউনলোড</b> চাপ দিলে সেই সূরাটি ফোনে সেভ হয়ে যাবে, পরে ইন্টারনেট ছাড়াই শোনা যাবে।</p>
+    <div class="controls">
+      <label>ক্বারী
+        <select id="tilReciter">
+          <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
+          <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
+          <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
+          <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
+          <option value="ar.mahermuaiqly" selected>মাহের আল-মুয়াইকলি</option>
+          <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
+        </select>
+      </label>
+    </div>
+    <input class="search" type="text" id="tilSearch" placeholder="সূরা খুঁজুন…" aria-label="সূরা খুঁজুন" />
+    <div class="slist" id="tilList"><p class="loadmsg">তালিকা লোড হচ্ছে…</p></div>
+  </section>
+
+  <!-- ================= KITAB ================= -->
+  <section class="view" id="view-kitab">
+    <div id="kitabListWrap">
+      <h2 class="sec">কিতাব — ইসলামিক বইয়ের ভান্ডার</h2>
+      <p class="sub">কওমি মাদরাসার পাঠ্য ও প্রসিদ্ধ ইসলামিক কিতাব — পাশের ডাউনলোড বোতামে চাপ দিলে বইটির PDF ফোনের Downloads ফোল্ডারে ডাউনলোড হবে।</p>
+      <div class="seg" role="group" aria-label="কিতাবের তালিকা">
+        <button type="button" data-ktab="all" aria-pressed="true">সকল</button>
+        <button type="button" data-ktab="offline" aria-pressed="false">অফলাইন</button>
+        
+      </div>
+      <select id="kitabAuthor" class="search" style="margin-top:10px" aria-label="লেখক অনুযায়ী ছাঁকুন"></select>
+      <input class="search" type="text" id="kitabSearch" placeholder="কিতাব খুঁজুন…" aria-label="কিতাব খুঁজুন" />
+      <div id="kitabList"></div>
+    </div>
+    <div id="kitabReader" class="hidden">
+      <button class="btn ghost" id="kitabBackBtn" type="button">← বইয়ের তালিকায় ফিরুন</button>
+      <h3 id="kitabReaderTitle" style="margin:12px 0 4px"></h3>
+      <div id="kitabVolChips" style="display:flex; flex-wrap:wrap; gap:8px; margin:8px 0"></div>
+      <div class="card" style="text-align:center; padding:12px">
+        <img id="kitabPageImg" alt="কিতাবের পৃষ্ঠা" style="max-width:100%; height:auto; border-radius:8px" />
+        <p class="loadmsg" id="kitabPageMsg">পৃষ্ঠা লোড হচ্ছে…</p>
+        <div id="kitabFallback" class="hidden">
+          <p class="sub">এই খণ্ডটি অ্যাপের ভেতরে লোড করা যায়নি।</p>
+          <p><a class="btn" id="kitabExtLink" href="#" target="_blank" rel="noopener">ব্রাউজারে খুলুন</a></p>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap">
+        
+        <span id="kitabPageInfo" style="font-weight:700"></span>
+        
+      </div>
+      <p style="display:flex; gap:8px; align-items:center; margin-top:10px">
+        <input class="search" type="number" id="kitabJump" placeholder="পৃষ্ঠা নম্বর লিখুন" style="flex:1" aria-label="পৃষ্ঠা নম্বর" />
+        <button class="btn ghost" id="kitabJumpBtn" type="button">যান</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PROBONDHO ================= -->
+  <section class="view" id="view-probondho">
+    <h2 class="sec">প্রবন্ধ — ইসলামিক রচনাবলি</h2>
+    <p class="sub">ঈমান, আমল ও চরিত্র নিয়ে সংক্ষিপ্ত প্রবন্ধ। যেকোনো শিরোনামে চাপ দিলে পুরো লেখা খুলবে।</p>
+    <div id="articleList"></div>
+  </section>
+
+  <!-- ================= QURAN SHIKKHA ================= -->
+  <section class="view" id="view-qshikkha">
+    <h2 class="sec">কুরআন শিক্ষা — হরফ ও তাজবীদ</h2>
+    <p class="sub">শূন্য থেকে কুরআন পড়া শেখার প্রথম ধাপ: আরবি হরফ চেনা, মাখরাজ ও তাজউইদের মূল নিয়ম। এরপর একজন শিক্ষকের কাছে সহিহ তিলাওয়াত শেখা সবচেয়ে উত্তম।</p>
+    <div class="card" style="padding:12px 14px; margin-bottom:6px">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+        <b>📈 আমার অগ্রগতি</b><span class="sub" id="qsProgressText" style="margin:0"></span>
+      </div>
+      <div style="height:8px; border-radius:99px; background:var(--line); margin-top:8px; overflow:hidden"><div id="qsProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #2e7d5f, #c9a24b); border-radius:99px"></div></div>
+      <p class="sub" style="margin:8px 0 0">নিচের ৯টি ধাপ একে একে শেষ করুন। প্রতিটি ধাপ শেখা হয়ে গেলে ধাপের পাশের "শেখা শেষ" ঘরে টিক দিন — অগ্রগতি এই ফোনেই সংরক্ষিত থাকবে।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ১: হরফ পরিচিতি ও মাখরাজ</h3><label class="qs-done"><input type="checkbox" data-qs-step="1"> শেখা শেষ</label></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">আরবি হরফ — ২৯টি</h3>
+    <div class="names" id="letterGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+    <p class="sub" style="margin-top:14px"><b>হরফের জোড়া আকার:</b> শব্দে অবস্থান অনুযায়ী বেশিরভাগ হরফের আকার বদলায়। নিচে প্রতিটি হরফের আলাদা, শব্দের শুরুতে, মাঝখানে ও শেষের আকার দেওয়া হলো। মনে রাখুন: ا د ذ ر ز و — এই হরফগুলো পরের হরফের সঙ্গে মিলে না, শুধু আগের হরফের সঙ্গে যুক্ত হয়।</p>
+    <div id="letterForms"></div>
+    <div class="card" style="padding:12px 14px">
+      <b>মাখরাজ (উচ্চারণের স্থান)</b>
+      <p style="margin:6px 0 0">প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ, প্রধান পাঁচটি অঞ্চলে ভাগ করা: <b>হলক (গলা)</b>, <b>লিসান (জিহ্বা)</b>, <b>শাফাতান (দুই ঠোঁট)</b>, <b>খাইশুম (নাকের ভেতর)</b> ও <b>জাওফ (মুখের খালি জায়গা)</b>। উদাহরণ: <span class="qs-ar">ع</span> ও <span class="qs-ar">ح</span> গলার মাঝখান থেকে, <span class="qs-ar">ق</span> জিহ্বার গোড়া থেকে, <span class="qs-ar">ك</span> জিহ্বার গোড়ার সামনের অংশ থেকে, <span class="qs-ar">ب</span> <span class="qs-ar">م</span> <span class="qs-ar">و</span> ঠোঁট থেকে উচ্চারিত হয়। মাখরাজ নির্ভুল করা মুখে মুখে শিক্ষকের কাছে শেখাই সবচেয়ে ভালো উপায়।</p>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>মাখরাজের বিস্তারিত ছক (১৭টি)</b>
+      <table class="qs-table"><thead><tr><th>অঞ্চল</th><th>মাখরাজ ও হরফ</th><th>উচ্চারণের ধরন</th></tr></thead><tbody>
+      <tr><td>জাওফ (মুখের খালি জায়গা)</td><td><span class="qs-ar">ا و ي</span> (মাদ্দের হরফ)</td><td>মুখের ভেতরের খালি জায়গা থেকে আওয়াজ বেরিয়ে আসে</td></tr>
+      <tr><td>হলক (গলা) — শেষভাগ</td><td><span class="qs-ar">ء ه</span></td><td>গলার একদম ভেতর (বুকের দিক) থেকে</td></tr>
+      <tr><td>হলক — মাঝখান</td><td><span class="qs-ar">ع ح</span></td><td>গলার মাঝখান চেপে</td></tr>
+      <tr><td>হলক — অগ্রভাগ</td><td><span class="qs-ar">غ خ</span></td><td>গলার মুখের দিকের অংশ থেকে</td></tr>
+      <tr><td>লিসান (জিহ্বা) — গোড়া</td><td><span class="qs-ar">ق</span></td><td>জিহ্বার গোড়া তালুর সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — গোড়ার সামনে</td><td><span class="qs-ar">ك</span></td><td>ক্বাফের মাখরাজের সামান্য সামনে</td></tr>
+      <tr><td>লিসান — মাঝখান</td><td><span class="qs-ar">ج ش ي</span></td><td>জিহ্বার মাঝখান তালুর সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — এক কিনারা</td><td><span class="qs-ar">ض</span></td><td>জিহ্বার এক পাশ ওপরের মাড়ির দাঁতের সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — অগ্রভাগের কিনারা</td><td><span class="qs-ar">ل</span></td><td>জিহ্বার অগ্রভাগের প্রশস্ত কিনারা মাড়ির সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — ডগা</td><td><span class="qs-ar">ن</span></td><td>জিহ্বার ডগা মাড়িতে লেগে, সঙ্গে গুন্নাহ</td></tr>
+      <tr><td>লিসান — ডগার পেছনে</td><td><span class="qs-ar">ر</span></td><td>জিহ্বার ডগার পেছনের অংশ তালুর দিকে</td></tr>
+      <tr><td>লিসান — ডগা ও দাঁতের গোড়া</td><td><span class="qs-ar">ت د ط</span></td><td>জিহ্বার ডগা সামনের দাঁতের গোড়ায় লেগে</td></tr>
+      <tr><td>লিসান — ডগা ও দাঁতের ফাঁক</td><td><span class="qs-ar">س ص ز</span></td><td>শীষধ্বনির মতো আওয়াজে</td></tr>
+      <tr><td>লিসান — ডগা ও দাঁতের কিনারা</td><td><span class="qs-ar">ث ذ ظ</span></td><td>জিহ্বার ডগা সামনের দাঁতের কিনারা ছুঁয়ে</td></tr>
+      <tr><td>শাফাতান (ঠোঁট) — নিচের ঠোঁট</td><td><span class="qs-ar">ف</span></td><td>নিচের ঠোঁট ওপরের সামনের দাঁতের সঙ্গে লেগে</td></tr>
+      <tr><td>শাফাতান — দুই ঠোঁট</td><td><span class="qs-ar">ب م و</span></td><td>দুই ঠোঁট মিলিয়ে (মিমে সঙ্গে গুন্নাহ)</td></tr>
+      <tr><td>খাইশুম (নাকের ভেতর)</td><td>গুন্নাহ</td><td>নুন ও মিমের নাকের আওয়াজ এখান থেকে আসে</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>সতর্কতা — কাছাকাছি হরফের জোড়া:</b> বাংলাভাষীদের সবচেয়ে বেশি ভুল হয় এই জোড়াগুলোতে: <span class="qs-ar">ث س ص</span> (ছা/সিন/সাদ), <span class="qs-ar">ت ط</span> (তা/ত্বা), <span class="qs-ar">ذ ز ظ</span> (যাল/যা/যোয়া), <span class="qs-ar">ح ه</span> (হা/হা), <span class="qs-ar">ع ء</span> (আইন/হামজা), <span class="qs-ar">ق ك</span> (ক্বাফ/কাফ)। প্রতিটি জোড়া আলাদা করে বারবার অনুশীলন করুন।</p>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>হরফে মুকাত্তায়াত (বিচ্ছিন্ন হরফ)</b>
+      <p style="margin:6px 0 0">কিছু সূরার শুরুতে এমন হরফ আছে, যেগুলো জোড়া না লাগিয়ে প্রতিটি হরফের নাম ধরে আলাদা আলাদা পড়া হয়: <span class="qs-ar">الم</span> (আলিফ-লাম-মিম — সূরা আল-বাকারার শুরু), <span class="qs-ar">يس</span> (ইয়া-সিন), <span class="qs-ar">طه</span> (ত্বা-হা), <span class="qs-ar">حم</span> (হা-মিম), <span class="qs-ar">كهيعص</span> (কাফ-হা-ইয়া-আইন-সাদ — সূরা মারইয়াম)। এগুলোর প্রকৃত অর্থ আল্লাহই ভালো জানেন; আমাদের কাজ শুধু সঠিকভাবে পড়া।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ২: হরকত (জবর, জের, পেশ)</h3><label class="qs-done"><input type="checkbox" data-qs-step="2"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">হরফের ওপর-নিচের ছোট চিহ্নগুলোই হরকত। <b>জবর (ফাতহা)</b> — হরফের ওপরে তির্যক দাগ, উচ্চারণ "আ"-কার; <b>জের (কাসরা)</b> — হরফের নিচে তির্যক দাগ, উচ্চারণ "ই"-কার; <b>পেশ (দাম্মা)</b> — হরফের ওপরে ছোট ওয়াও-আকৃতির চিহ্ন, উচ্চারণ "উ"-কার।</p>
+      <table class="qs-table"><thead><tr><th>হরফ</th><th>জবর দিয়ে</th><th>জের দিয়ে</th><th>পেশ দিয়ে</th></tr></thead><tbody>
+        <tr><td>বা</td><td><span class="qs-ar">بَ</span> (বা)</td><td><span class="qs-ar">بِ</span> (বি)</td><td><span class="qs-ar">بُ</span> (বু)</td></tr>
+        <tr><td>তা</td><td><span class="qs-ar">تَ</span> (তা)</td><td><span class="qs-ar">تِ</span> (তি)</td><td><span class="qs-ar">تُ</span> (তু)</td></tr>
+        <tr><td>নুন</td><td><span class="qs-ar">نَ</span> (না)</td><td><span class="qs-ar">نِ</span> (নি)</td><td><span class="qs-ar">نُ</span> (নু)</td></tr>
+        <tr><td>মিম</td><td><span class="qs-ar">مَ</span> (মা)</td><td><span class="qs-ar">مِ</span> (মি)</td><td><span class="qs-ar">مُ</span> (মু)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">মিলিত উদাহরণ: <span class="qs-ar">كَتَبَ</span> (কাতাবা — সে লিখল), <span class="qs-ar">قَرَأَ</span> (ক্বারাআ — সে পড়ল), <span class="qs-ar">عَلِمَ</span> (আলিমা — সে জানল)। প্রতিটি হরফে তিনটি হরকত দিয়ে জোরে জোরে পড়ে অনুশীলন করুন।</p>
+        <p><b>খাড়া হরকত:</b> কোথাও জবর খাড়া (লম্বালম্বি ছোট আলিফের মতো) দেওয়া থাকে — খাড়া জবর থাকলে সেই হরফ এক আলিফ পরিমাণ টেনে পড়া হয়, যেমন <span class="qs-ar">ذَٰلِكَ</span> (যা—লিকা), <span class="qs-ar">مَٰلِكِ</span> (মা—লিকি)। কোনো কোনো মুসহাফে খাড়া জের ও উল্টা পেশও একইভাবে টানার ইঙ্গিত দেয়।</p>
+        <p style="margin-bottom:0"><b>হামজার দুই রূপ:</b> <b>হামজাতুল কাত্ব</b> (<span class="qs-ar">ء</span>) সবসময় পড়া হয়। <b>হামজাতুল ওয়াসল</b> (<span class="qs-ar">ٱ</span>) শব্দের শুরুতে থাকলে পড়া হয়, কিন্তু আগের শব্দের সঙ্গে মিলিয়ে পড়লে বাদ পড়ে যায় — যেমন <span class="qs-ar">بِسْمِ ٱللَّهِ</span> পড়া হয় "বিসমিল্লাহ" (মাঝের হামজার আওয়াজ শোনা যায় না)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৩: হরফ মিলিয়ে পড়া</h3><label class="qs-done"><input type="checkbox" data-qs-step="3"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>স্তর ১ — দুই হরফের মিলন:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">بَا</span><small>বা</small></span>
+        <span class="qs-chip"><span class="qs-ar">تُو</span><small>তূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">نِي</span><small>নী</small></span>
+        <span class="qs-chip"><span class="qs-ar">يَا</span><small>ইয়া</small></span>
+        <span class="qs-chip"><span class="qs-ar">مُو</span><small>মূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">سِي</span><small>সী</small></span>
+      </div>
+      <p><b>স্তর ২ — সহজ শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">كِتَاب</span><small>কিতাব — বই</small></span>
+        <span class="qs-chip"><span class="qs-ar">قَلَم</span><small>ক্বলাম — কলম</small></span>
+        <span class="qs-chip"><span class="qs-ar">بَيْت</span><small>বাইত — ঘর</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+        <span class="qs-chip"><span class="qs-ar">مَاء</span><small>মা — পানি</small></span>
+        <span class="qs-chip"><span class="qs-ar">نَار</span><small>নার — আগুন</small></span>
+        <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
+        <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
+      </div>
+      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="qs-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
+        <p><b>বিশেষ জোড়া রূপ:</b> লাম ও আলিফ মিললে হয় <span class="qs-ar">لَا</span> (লা)। শব্দের শেষের গোল তা <span class="qs-ar">ة</span> (তায়ে মারবুতা) চালিয়ে পড়লে "ত", থামলে "হ" হয় — যেমন <span class="qs-ar">رَحْمَة</span>। শেষে <span class="qs-ar">ى</span> (আলিফে মাকসুরা) থাকলে তা আলিফের মতো পড়া হয় — যেমন <span class="qs-ar">هُدَىٰ</span> (হুদা)। আর "আল"-এর লাম পরের হরফ শামসি হলে মিলে যায় (<span class="qs-ar">الشَّمْس</span> — আশ-শামস), কামারি হলে স্পষ্ট থাকে (<span class="qs-ar">الْقَمَر</span> — আল-কামার)।</p>
+        <p><b>আরও অনুশীলন (মিশ্র শব্দ):</b></p>
+        <div class="qs-drills">
+          <span class="qs-chip"><span class="qs-ar">مَسْجِد</span><small>মসজিদ</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَعْلَمُ</span><small>ইয়া'লামু</small></span>
+          <span class="qs-chip"><span class="qs-ar">أَنْزَلَ</span><small>আনযালা</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَشْرَبُ</span><small>ইয়াশরাবু</small></span>
+          <span class="qs-chip"><span class="qs-ar">مُسْلِم</span><small>মুসলিম</small></span>
+          <span class="qs-chip"><span class="qs-ar">الْقَمَر</span><small>আল-কামার</small></span>
+          <span class="qs-chip"><span class="qs-ar">الشَّمْس</span><small>আশ-শামস</small></span>
+        </div>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৪: তানউইন, সুকুন ও তাশদিদ</h3><label class="qs-done"><input type="checkbox" data-qs-step="4"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>তানউইন (দ্বৈত হরকত):</b> হরকত দ্বিগুণ হলে শেষে "ন"-এর আওয়াজ যুক্ত হয়। দুই জবর <span class="qs-ar">كِتَابًا</span> (কিতাবান), দুই জের <span class="qs-ar">كِتَابٍ</span> (কিতাবিন), দুই পেশ <span class="qs-ar">كِتَابٌ</span> (কিতাবুন)।</p>
+      <p><b>সুকুন (জযম):</b> হরফের ওপরে ছোট চিহ্ন ( ْ ) থাকলে সেই হরফ হরকত ছাড়া, আগের হরফের সঙ্গে মিলিয়ে পড়া হয়। উদাহরণ: <span class="qs-ar">مِنْ</span> (মিন — থেকে), <span class="qs-ar">عَنْ</span> (আন — সম্পর্কে), <span class="qs-ar">قُلْ</span> (কুল — বলুন), <span class="qs-ar">لَمْ يَلِدْ</span> (লাম ইয়ালিদ — তিনি জন্ম দেননি)।</p>
+      <p style="margin-bottom:0"><b>তাশদিদ (শাদ্দা):</b> হরফের ওপরে ( ّ ) চিহ্ন থাকলে হরফটি দ্বিগুণ করে জোর দিয়ে পড়া হয় — প্রথমটি সাকিন, দ্বিতীয়টি হরকতযুক্ত। উদাহরণ: <span class="qs-ar">رَبّ</span> (রব্ব), <span class="qs-ar">إِنَّ</span> (ইন্না), <span class="qs-ar">مُحَمَّد</span> (মুহাম্মাদ)। নুন ও মিমে শাদ্দা থাকলে গুন্নাহ (নাকের আওয়াজ) করতে হয়।</p>
+        <p><b>কলকলা:</b> <span class="qs-ar">ق ط ب ج د</span> — এই পাঁচ হরফে সুকুন থাকলে (বা থামার কারণে সাকিন হলে) উচ্চারণে হালকা প্রতিধ্বনি বা ঝাঁকুনি হয়, একেই কলকলা বলে। শব্দের মাঝখানে হলে হালকা (কলকলায়ে সুগরা), শব্দের শেষে থেমে পড়লে জোরালো (কলকলায়ে কুবরা)। উদাহরণ: <span class="qs-ar">قَدْ</span> (ক্বদ), <span class="qs-ar">يَجْعَلُ</span> (ইয়াজ-আলু), <span class="qs-ar">أَحَد</span> (থামলে: আহাদ্)।</p>
+        <p style="margin-bottom:0"><b>তাশদিদের অনুশীলন:</b> <span class="qs-ar">بَّ</span> (ব্বা), <span class="qs-ar">بِّ</span> (ব্বি), <span class="qs-ar">بُّ</span> (ব্বু) — একইভাবে অন্য হরফেও শাদ্দা দিয়ে অনুশীলন করুন; যেমন <span class="qs-ar">حَقّ</span> (হাক্ক), <span class="qs-ar">شَدِيد</span> (শাদিদ)।</p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif; margin-top:22px">তাজউইদের মূল নিয়ম</h3>
+    <p class="sub">(এই সারসংক্ষেপটি ধাপ ৫, ৬ ও ৭-এর বিষয়বস্তু — বিস্তারিত ব্যাখ্যা ও আরও উদাহরণ ঠিক এর পরের ধাপগুলোতে দেওয়া আছে।)</p>
+    <div id="tajwidBody">
+      <details class="acc"><summary>নূন সাকিনা ও তানভিনের বিধান (৪টি)</summary><div class="body">
+        <p><b>১. ইজহার (স্পষ্ট করা):</b> নূন সাকিনা/তানভিনের পর حلقي হরফ (ء ه ع ح غ خ) এলে নূন স্পষ্ট উচ্চারণ হয়। উদাহরণ: مِنْ هَادٍ</p>
+        <p><b>২. ইদগাম (মিলিয়ে দেওয়া):</b> পরের হরফ (ي ر م ل و ن) হলে নূন মিলে যায়; ي م و ن-এর সঙ্গে গুন্নাহসহ, ل ر-এর সঙ্গে গুন্নাহ ছাড়া। উদাহরণ: مَنْ يَعْمَلُ</p>
+        <p><b>৩. ইকলাব (বদলে দেওয়া):</b> পরের হরফ ب হলে নূন م-এ বদলে গুন্নাহসহ পড়া হয়। উদাহরণ: مِنْ بَعْدِ</p>
+        <p><b>৪. ইখফা (গোপন করা):</b> বাকি ১৫ হরফের আগে নূন হালকা গুন্নাহসহ গোপন করে পড়া হয়। উদাহরণ: مِنْ قَبْلُ</p>
+      </div></details>
+      <details class="acc"><summary>মদ্দ (টেনে পড়া)</summary><div class="body">
+        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয়। <b>মদ্দে তাবিয়ি:</b> স্বাভাবিক ১ আলিফ (প্রায় ২ হরকত) টানা। <b>মদ্দে মুত্তাসিল:</b> একই শব্দে মদ্দের পর হামজা এলে ৪–৫ হরকত। <b>মদ্দে মুনফাসিল:</b> আলাদা শব্দে হামজা এলে ২–৫ হরকত। <b>মদ্দে লাজিম:</b> ৬ হরকত টানা ওয়াজিব।</p>
+      </div></details>
+      <details class="acc"><summary>ওয়াকফ (থামা) ও গুন্নাহ</summary><div class="body">
+        <p><b>গুন্নাহ:</b> নূন ও মিমের নাকের আওয়াজ — শদ্দা থাকলে (نّ مّ) এবং ইখফা-ইদগামে গুন্নাহ করতে হয়, পরিমাণ প্রায় ২ হরকত।</p>
+        <p><b>ওয়াকফের চিহ্ন:</b> مـ (থামা উত্তম/লাজিম), ط (থামা যায়), ج (থামা বা চালিয়ে যাওয়া দুটোই যায়), لا (থামবে না), صلى/قلى (চালিয়ে যাওয়া/থামা উত্তম)। আয়াতের শেষে থামাই নিয়ম।</p>
+        <p><b>মাখরাজ:</b> প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ। শিক্ষকের কাছে মুখে মুখে শেখাই এর সঠিক উপায়।</p>
+      </div></details>
+      <details class="acc"><summary>কিভাবে শুরু করবেন</summary><div class="body">
+        <ol class="steps">
+          <li>প্রথমে ২৯টি হরফ চিনুন ও প্রতিটির উচ্চারণ শিখুন (নূরানি কায়দা দিয়ে শুরু করা সবচেয়ে সহজ)।</li>
+          <li>হরকত (জবর, জের, পেশ) ও তানভিন শিখে ছোট ছোট শব্দ পড়া অনুশীলন করুন।</li>
+          <li>হরফ জোড়া দিয়ে শব্দ ও বাক্য পড়া শিখুন; প্রতিদিন অন্তত ১৫–২০ মিনিট অনুশীলন করুন।</li>
+          <li>এরপর তাজউইদের নিয়মসহ ধীরে ধীরে কুরআন পড়া শুরু করুন — প্রথমে ছোট সূরাগুলো (জুয আম্মা)।</li>
+          <li>সম্ভব হলে একজন কারি/শিক্ষকের কাছে তিলাওয়াত শুনিয়ে শুদ্ধ করুন — এটাই সহিহ শেখার পথ।</li>
+        </ol>
+      </div></details>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৫: মাদ্দের নিয়ম (বিস্তারিত)</h3><label class="qs-done"><input type="checkbox" data-qs-step="5"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">মাদ্দ মানে টেনে পড়া। মাদ্দের হরফ তিনটি: জবরের পর আলিফ, পেশের পর ওয়াও সাকিন, জেরের পর ইয়া সাকিন।</p>
+      <table class="qs-table"><thead><tr><th>মাদ্দের নাম</th><th>পরিমাণ</th><th>উদাহরণ</th></tr></thead><tbody>
+        <tr><td>মাদ্দে তাবেয়ি (আসলি)</td><td>২ হরকত (১ আলিফ)</td><td><span class="qs-ar">قَالَ</span> (ক্বা-লা), <span class="qs-ar">يَقُولُ</span> (ইয়াকূ-লু)</td></tr>
+        <tr><td>মাদ্দে মুনফাসিল</td><td>২–৫ হরকত</td><td><span class="qs-ar">يَا أَيُّهَا</span> (ইয়া— আইয়ুহা) — মাদ্দের পরের শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে মুত্তাসিল</td><td>৪–৫ হরকত</td><td><span class="qs-ar">جَاءَ</span> (জা—আ), <span class="qs-ar">سَمَاء</span> (সামা—) — একই শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে লাযিম</td><td>৬ হরকত (ওয়াজিব)</td><td><span class="qs-ar">الضَّالِّينَ</span> (আদ-দোয়া—ল্লীন) — মাদ্দের পর শাদ্দা/সুকুন</td></tr>
+        <tr><td>মাদ্দে লিন</td><td>থামলে ২–৬ হরকত</td><td><span class="qs-ar">خَوْف</span> (খাওফ), <span class="qs-ar">قُرَيْش</span> (কুরাইশ) — জবরের পর ওয়াও/ইয়া সাকিন</td></tr>
+        <tr><td>মাদ্দে আরিজ লিস-সুকুন</td><td>থামলে ২/৪/৬ হরকত</td><td><span class="qs-ar">الْعَالَمِينَ</span> — থামলে শেষ হরফ সাকিন হয়ে মাদ্দ হয়</td></tr>
+      </tbody></table>
+      <p><b>আরও অনুশীলন (চিপ ধরে ধরে পড়ুন):</b></p>
+        <div class="qs-drills">
+          <span class="qs-chip"><span class="qs-ar">قَالَ</span><small>তাবিয়ি — ২ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">شَاءَ</span><small>মুত্তাসিল — ৪–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">سُوءٌ</span><small>মুত্তাসিল — ৪–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَا أَيُّهَا</span><small>মুনফাসিল — ২–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">الضَّالِّينَ</span><small>লাযিম — ৬ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">خَوْفٍ</span><small>লিন</small></span>
+          <span class="qs-chip"><span class="qs-ar">الْعَالَمِينَ</span><small>থামলে আরিজ লিস-সুকুন</small></span>
+        </div>
+        <p style="margin-bottom:0">অনুশীলন: প্রতিটি উদাহরণ ধীরে ধীরে টেনে পড়ুন — টানার পরিমাণ আঙুল গুনে মাপতে পারেন (এক হরকত ≈ একটি আঙুল ভাঁজ করার সময়)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৬: নুন সাকিন, তানউইন ও মিম সাকিনের বিধান</h3><label class="qs-done"><input type="checkbox" data-qs-step="6"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>নুন সাকিন ও তানউইনের ৪ বিধান</b> (পরের হরফ অনুযায়ী):</p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইজহার (স্পষ্ট)</td><td>গলার হরফ ء ه ع ح غ خ-এর আগে</td><td><span class="qs-ar">مِنْ هَادٍ</span> (মিন হাদিন)</td></tr>
+        <tr><td>ইদগাম (মিলিয়ে)</td><td>ي ر م ل و ن-এর আগে — ي م و ن-এ গুন্নাহসহ, ل ر-এ গুন্নাহ ছাড়া</td><td><span class="qs-ar">مَنْ يَعْمَلُ</span> (মাই ইয়া'মালু), <span class="qs-ar">مِن رَّبِّهِمْ</span> (মির রব্বিহিম)</td></tr>
+        <tr><td>ইকলাব (বদলে)</td><td>ب-এর আগে — নুন মিম হয়ে গুন্নাহসহ</td><td><span class="qs-ar">مِنْ بَعْدِ</span> (মিম বাদি)</td></tr>
+        <tr><td>ইখফা (গোপন)</td><td>বাকি ১৫ হরফের আগে — হালকা গুন্নাহসহ</td><td><span class="qs-ar">مِنْ قَبْلُ</span> (মিন ক্ববলু)</td></tr>
+      </tbody></table>
+      <p><b>মিম সাকিনের ৩ বিধান:</b></p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইখফা শাফাবি</td><td>পরের হরফ ب হলে — গুন্নাহসহ গোপন</td><td><span class="qs-ar">تَرْمِيهِم بِحِجَارَةٍ</span> (তারমিহিম বিহিজারাহ)</td></tr>
+        <tr><td>ইদগাম শাফাবি</td><td>পরের হরফ م হলে — মিলিয়ে গুন্নাহসহ</td><td><span class="qs-ar">لَكُم مَّا كَسَبْتُمْ</span> (লাকুম মা কাসাবতুম)</td></tr>
+        <tr><td>ইজহার শাফাবি</td><td>বাকি সব হরফের আগে স্পষ্ট — و ও ف-এর আগে বিশেষ সতর্কতা</td><td><span class="qs-ar">عَلَيْهِمْ وَلَا</span> (আলাইহিম ওয়ালা)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">গুন্নাহর পরিমাণ প্রায় ২ হরকত — নাকের ভেতর আওয়াজ ধরে রাখা।</p>
+        <p><b>লামের বিধান:</b> "আল্লাহ" শব্দের লাম (লাফজুল জালালা) — তার আগের হরফে জবর বা পেশ থাকলে লাম মোটা (ভারী) করে পড়া হয়, যেমন <span class="qs-ar">هُوَ ٱللَّهُ</span> (হুওয়াল্লাহ), <span class="qs-ar">عَبْدُ ٱللَّهِ</span> (আব্দুল্লাহ); আর আগে জের থাকলে পাতলা হয়, যেমন <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ), <span class="qs-ar">لِلَّهِ</span> (লিল্লাহ)। অন্য সব লাম স্বাভাবিক পাতলা।</p>
+        <p style="margin-bottom:0"><b>রা-এর বিধান:</b> রা-তে জবর বা পেশ থাকলে মোটা করে পড়া হয় — <span class="qs-ar">رَسُول</span> (রসূল); জের থাকলে পাতলা — <span class="qs-ar">رِزْق</span> (রিয্ক)। রা সাকিন হলে আগের হরফের হরকত দেখা হয়: আগে জবর/পেশ হলে মোটা, জের হলে পাতলা — <span class="qs-ar">فِرْعَوْن</span> (ফিরআউন — পাতলা)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৭: ওয়াকফ (থামার নিয়ম ও চিহ্ন)</h3><label class="qs-done"><input type="checkbox" data-qs-step="7"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">তিলাওয়াতের সময় সঠিক জায়গায় থামা অর্থ ঠিক রাখার জন্য জরুরি। মুসহাফে ছোট ছোট চিহ্ন দিয়ে থামার নির্দেশনা দেওয়া থাকে:</p>
+      <table class="qs-table"><thead><tr><th>চিহ্ন</th><th>অর্থ</th></tr></thead><tbody>
+        <tr><td><span class="qs-ar">م</span></td><td>ওয়াকফে লাযিম — অবশ্যই থামতে হবে, না থামলে অর্থ বদলে যেতে পারে</td></tr>
+        <tr><td><span class="qs-ar">ط</span></td><td>থামা উত্তম</td></tr>
+        <tr><td><span class="qs-ar">ج</span></td><td>থামা ও চালিয়ে যাওয়া — দুটোই জায়েজ</td></tr>
+        <tr><td><span class="qs-ar">قلى</span></td><td>থামা উত্তম (চালানোর চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">صلى</span></td><td>চালিয়ে যাওয়া উত্তম (থামার চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">لا</span></td><td>থামা যাবে না — এখানে থামলে অর্থ বিকৃত হয়</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>মূল নিয়ম:</b> আয়াতের শেষে (۝ চিহ্নে) থামাই সুন্নাত। থামার সময় শেষ হরফটি সাধারণত সাকিন করে পড়া হয়। অর্থ অসম্পূর্ণ থাকে এমন জায়গায় থামা (ওয়াকফে কাবিহ) থেকে বিরত থাকুন। শ্বাস ফুরিয়ে গেলে এমন জায়গায় থামুন যেখানে অর্থ মোটামুটি পূর্ণ, তারপর একটু পেছন থেকে আবার শুরু করুন।</p>
+    
+        <p><b>ওয়াকফের প্রকার:</b> <b>তাম (পূর্ণ)</b> — অর্থ সম্পূর্ণ, পরের অংশের সঙ্গে সম্পর্ক নেই; <b>কাফি</b> — অর্থ পূর্ণ, তবে পরের অংশের সঙ্গে সম্পর্ক আছে; <b>হাসান</b> — এখানে থামা যায়, তবে এখান থেকে আবার শুরু করা ভালো নয়; <b>কাবিহ</b> — অর্থ বিকৃত হয় এমন জায়গায় থামা (যেমন "لَا إِلَٰهَ" বলে থেমে যাওয়া) সম্পূর্ণ নিষিদ্ধ।</p>
+        <p style="margin-bottom:0"><b>থামার সময় শেষ হরফের নিয়ম:</b> শেষ হরফটি সাকিন করে থামতে হয়। শেষে তানউইনে জবর থাকলে তা আলিফে বদলে যায় — <span class="qs-ar">عَلِيمًا</span> থামলে "আলিমা"; তায়ে মারবুতা (<span class="qs-ar">ة</span>) থামলে "হা" হয়ে যায় — <span class="qs-ar">رَحْمَة</span> থামলে "রহমাহ"।</p>
+      </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৮: অনুশীলন পাঠ — শব্দ থেকে সূরা</h3><label class="qs-done"><input type="checkbox" data-qs-step="8"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>ক) কুরআনের ছোট শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">ٱقْرَأْ</span><small>ইকরা — পড়ুন!</small></span>
+        <span class="qs-chip"><span class="qs-ar">خَلَقَ</span><small>খলাক্বা — সৃষ্টি করেছেন</small></span>
+        <span class="qs-chip"><span class="qs-ar">رَبّ</span><small>রব্ব — প্রতিপালক</small></span>
+        <span class="qs-chip"><span class="qs-ar">هُدًى</span><small>হুদা — হেদায়েত</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+      </div>
+      <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
+      <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূর
