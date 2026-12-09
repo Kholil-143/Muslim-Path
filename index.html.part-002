@@ -242,7 +242,7 @@ le.ptable.sched .badge{
     box-shadow:0 14px 30px rgba(8,26,62,.35);
     backdrop-filter:none;
   }
-  :root[data-theme="light"] .waqt-card{ background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%); }
+  :root[data-theme="light"] .waqt-card{ background:#ffffff; box-shadow:0 14px 30px rgba(0,0,0,.12); }
   :root[data-theme="dark"] .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); }
   @media (prefers-color-scheme: dark){ :root:not([data-theme]) .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); } }
   :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box-shadow:0 14px 30px rgba(34,10,66,.35); }
@@ -364,15 +364,69 @@ le.ptable.sched .badge{
 
 /* ===== v4.9 light-hero cascade fix (placed in the LAST style block so it
    wins the tie against the older light-design rules of the same weight) ===== */
-:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card{ background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%); }
-:root[data-theme="light"] .waqt-card::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card::before{ background-image:radial-gradient(rgba(255,255,255,.13) 1.1px, transparent 1.2px); }
-:root[data-theme="light"] .waqt-card .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live{ background:rgba(255,217,122,.14); color:#FFD97A; }
-:root[data-theme="light"] .waqt-card .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live .dot{ background:#E8B84B; }
-:root[data-theme="light"] .waqt-card .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock{ color:#FFFFFF; }
-:root[data-theme="light"] .waqt-card .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock small{ color:#FFD97A; }
-:root[data-theme="light"] .waqt-card .wq-bar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-bar{ background:rgba(255,255,255,.16); }
-:root[data-theme="light"] .waqt-card .wq-bar i, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-bar i{ background:linear-gradient(90deg, #E8B84B, #FFD97A); }
-:root[data-theme="light"] .waqt-card .wq-nafl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-nafl{ color:rgba(255,255,255,.82); }
+:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card{ background:#ffffff; color:#000000; box-shadow:0 14px 30px rgba(0,0,0,.12); }
+:root[data-theme="light"] .waqt-card::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card::before{ background-image:linear-gradient(90deg, #111111, #f59e0b); }
+:root[data-theme="light"] .waqt-card .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live{ background:rgba(0,0,0,.05); color:#000000; border-color:#dcdcdc; }
+:root[data-theme="light"] .waqt-card .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live .dot{ background:#f59e0b; }
+:root[data-theme="light"] .waqt-card .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock{ color:#000000; }
+:root[data-theme="light"] .waqt-card .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock small{ color:#444444; }
+:root[data-theme="light"] .waqt-card .wq-bar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-bar{ background:#f2f2f2; }
+:root[data-theme="light"] .waqt-card .wq-bar i, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-bar i{ background:linear-gradient(90deg, #111111, #f59e0b); }
+:root[data-theme="light"] .waqt-card .wq-nafl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-nafl{ color:#444444; }
+
+/* ===== v5.6 — light theme pure white (Khalilur, 2026-12-09): the old
+   v4.9 "white-navy" hero left a big navy-blue waqt card and a navy
+   next-waqt strip cell on top of the white theme. The card is now
+   pure white, so every text/decoration styled white-or-gold for the
+   navy card flips to black/dark here. Light theme only — the dark,
+   purple, maroon, emerald and coffee cards keep their own colours. ===== */
+:root[data-theme="light"] .waqt-card .nh-dots, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-dots{ opacity:0; }
+:root[data-theme="light"] .waqt-card .nh-medal, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-medal{ opacity:0; }
+:root[data-theme="light"] .waqt-card .nh-mosque, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-mosque{ opacity:.07; }
+:root[data-theme="light"] .waqt-card .nh-mosque path, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-mosque path{ fill:#000000; }
+:root[data-theme="light"] .waqt-card .nh-label, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-label{ color:#8A6D1F; }
+:root[data-theme="light"] .waqt-card .nh-name, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-name{ color:#000000; }
+:root[data-theme="light"] .waqt-card .nh-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-sub{ color:#333333; }
+:root[data-theme="light"] .waqt-card .nh-cur, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-cur{ color:#333333; }
+:root[data-theme="light"] .waqt-card .nh-cur #wqName, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-cur #wqName{ color:#000000; }
+:root[data-theme="light"] .waqt-card .nh-ring-time, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring-time{ color:#000000; }
+:root[data-theme="light"] .waqt-card .nh-ring-lab, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring-lab{ color:#8A6D1F; }
+:root[data-theme="light"] .waqt-card .nh-ring svg circle:not(#wqRingFg), :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring svg circle:not(#wqRingFg){ stroke:rgba(0,0,0,.12); }
+:root[data-theme="light"] .pstrip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip{ box-shadow:0 10px 24px rgba(0,0,0,.10); }
+:root[data-theme="light"] .pstrip .pn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pn{ color:#333333; }
+:root[data-theme="light"] .pstrip .pt, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pt{ color:#000000; }
+:root[data-theme="light"] .pstrip .pcell .now, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell .now{ color:#8A6D1F; }
+:root[data-theme="light"] .pstrip .pcell.next, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell.next{ background:#ffffff; border:1.5px solid #111111; box-shadow:0 6px 14px rgba(0,0,0,.10); }
+:root[data-theme="light"] .pstrip .pcell.next .pn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell.next .pn{ color:#000000; }
+:root[data-theme="light"] .pstrip .pcell.next .pt, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell.next .pt{ color:#000000; }
+:root[data-theme="light"] .hero-prayer .hp-foot button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hero-prayer .hp-foot button{ border-color:#111111; color:#000000; }
+
+/* ===== v5.6 accents v7 (Khalilur, 2026-12-09): RESTORES the approved
+   v5 off-white state of this (white) theme. v6 put a light-maroon
+   fill here — a misreading: Khalilur's light-maroon request was
+   for the রাজকীয় মেরুন (Royal Maroon) theme itself, not the white
+   theme (that change lives in Fix 4 below, scoped to maroon).
+   So the white theme is back to exactly the v5 sample he approved:
+   the WHOLE .waqt-card (top to bottom, where the old white-navy
+   gradient used to sit) and the date chip (ডিসেম্বর) + location
+   pill (ভাঙ্গা, ফরিদপুর) filled warm off-white #FAF8F5 — the card
+   with a soft neutral border (1px #E9E4DB) + shadow so it still
+   reads as a card against the pure-white page, the chips with
+   neutral #E3DED4 borders. All texts stay exactly as v5 / Fix 2:
+   chip text dark #111111, card texts sharp black/dark, the two
+   labels deep gold, the চলমান badge the Fix 2 grey pill, the ring
+   track rgba(0,0,0,.12), and the gold countdown-ring stroke stays
+   gold — no text blends on the off-white. Everything outside
+   these areas stays exactly as sample v1 (pure white page, black
+   text). ===== */
+:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card{ background:#FAF8F5; border:1px solid #E9E4DB; box-shadow:0 12px 26px rgba(0,0,0,.09); }
+:root[data-theme="light"] .waqt-card .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live{ background:rgba(0,0,0,.05); border-color:#dcdcdc; }
+:root[data-theme="light"] .waqt-card .nh-label, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-label{ color:#8A6D1F; }
+:root[data-theme="light"] .waqt-card .nh-ring-lab, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring-lab{ color:#8A6D1F; }
+:root[data-theme="light"] .waqt-card .nh-ring svg circle:not(#wqRingFg), :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring svg circle:not(#wqRingFg){ stroke:rgba(0,0,0,.12); }
+:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .date-chip{ background:#FAF8F5; border:1px solid #E3DED4; color:#111111; }
+:root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill{ background:#FAF8F5; border:1px solid #E3DED4; color:#111111; }
+:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill select{ color:#111111; }
 
 /* ===== v5.0 — contrast sweep (Khalilur, 2026-12-08): wherever text sits
    on a coloured surface, its colour must contrast with that surface.
@@ -439,6 +493,76 @@ le.ptable.sched .badge{
    var(--gold-2) (deep maroon in this theme) on dark maroon surfaces. */
 :root[data-theme="maroon"] footer .ar{ color:#F6DC96; }
 :root[data-theme="maroon"] .tile .ic{ color:#F6DC96; }
+
+/* ===== v5.6 Fix 4 — রাজকীয় মেরুন theme lightened (Khalilur,
+   2026-12-09): the Royal Maroon theme's main surfaces were a very
+   deep dark maroon / brownish-red (waqt card #38060F → #5E1220 →
+   #8C2434; chips, tab bar, footer, buttons and highlight rows all
+   in the #5E1220 / #7A1E2B family). He asked for those deep
+   surfaces replaced with a LIGHT MAROON treatment — the theme
+   reads as light maroon overall: soft pale maroon surfaces from
+   the same family (#F4E4E7 tints), every text flipped to
+   dark/crisp colours so nothing blends, gold kept only where it
+   stays readable (deep-gold #7A5A14 labels, the gold countdown-
+   ring stroke, gold chip borders, gold buttons from the v5.0
+   sweep). Maroon theme ONLY — the --green-* ramp is untouched
+   (it doubles as this theme's deep-maroon TEXT accent for
+   headings/links on the cream page); no other theme is touched.
+   Placed after the v5.0 sweep block so it wins every tie. ===== */
+/* hero waqt card + inner texts (were white / pale-gold on deep maroon) */
+:root[data-theme="maroon"] .waqt-card{ background:linear-gradient(150deg, #F9EEF1 0%, #F4E0E4 52%, #EFD6DC 100%); box-shadow:0 14px 30px rgba(87,24,42,.16); }
+:root[data-theme="maroon"] .nh-dots{ background-image:radial-gradient(rgba(122,30,43,.13) 1.2px, transparent 1.3px); }
+:root[data-theme="maroon"] .nh-mosque path{ fill:#8C2434; }
+:root[data-theme="maroon"] .waqt-card .wq-live{ background:rgba(122,30,43,.08); color:#7A1E2B; border-color:rgba(122,30,43,.35); }
+:root[data-theme="maroon"] .waqt-card .wq-live .dot{ background:#C99327; }
+:root[data-theme="maroon"] .waqt-card .wq-clock{ color:#401019; }
+:root[data-theme="maroon"] .waqt-card .wq-clock small{ color:#7A5A14; }
+:root[data-theme="maroon"] .waqt-card .nh-label{ color:#7A5A14; }
+:root[data-theme="maroon"] .waqt-card .nh-name{ color:#401019; }
+:root[data-theme="maroon"] .waqt-card .nh-sub{ color:#57182A; }
+:root[data-theme="maroon"] .waqt-card .nh-cur{ color:#8A6A52; }
+:root[data-theme="maroon"] .waqt-card .nh-cur #wqName{ color:#401019; }
+:root[data-theme="maroon"] .waqt-card .nh-ring-time{ color:#401019; }
+:root[data-theme="maroon"] .waqt-card .nh-ring-lab{ color:#7A5A14; }
+:root[data-theme="maroon"] .waqt-card .nh-ring svg circle:not(#wqRingFg){ stroke:rgba(87,24,42,.20); }
+:root[data-theme="maroon"] .waqt-card .wq-bar{ background:rgba(87,24,42,.15); }
+:root[data-theme="maroon"] .waqt-card .wq-bar i{ background:linear-gradient(90deg, #B98A2F, #E8B84B); }
+:root[data-theme="maroon"] .waqt-card .wq-nafl{ color:#8A6A52; }
+/* top tab bar (was deep maroon, white text; selected tab keeps its
+   shipped gold-gradient pill with its #231a04 text) */
+:root[data-theme="maroon"] nav.tabs{ background:linear-gradient(180deg, #F8EAED, #F3DDE1); box-shadow:0 4px 14px rgba(87,24,42,.12); }
+:root[data-theme="maroon"] nav.tabs button{ color:#57182A; }
+:root[data-theme="maroon"] nav.tabs button[aria-selected="true"]{ color:#231a04; }
+:root[data-theme="maroon"] nav.tabs button#themeBtn{ border-color:rgba(87,24,42,.45); }
+/* home top chips + location pill (were deep maroon gradient, cream text) */
+:root[data-theme="maroon"] .date-chip, :root[data-theme="maroon"] .dates span, :root[data-theme="maroon"] .profile-chip{ background:linear-gradient(160deg, #F8EAED, #F1D9DE); border:1px solid #C9A24B; color:#57182A; }
+:root[data-theme="maroon"] .theme-mini{ background:linear-gradient(160deg, #F8EAED, #F1D9DE); border-color:#C9A24B; color:#7A1E2B; }
+:root[data-theme="maroon"] .loc-pill{ background:linear-gradient(160deg, #F8EAED, #F1D9DE); border-color:#C9A24B; color:#57182A; }
+:root[data-theme="maroon"] .loc-pill select{ color:#57182A; }
+/* prayer strip: next-waqt cell (was deep maroon gradient, white text) */
+:root[data-theme="maroon"] .pstrip .pcell.next{ background:linear-gradient(160deg, #F0CFD6, #E7BCC5); box-shadow:0 6px 14px rgba(87,24,42,.18); }
+:root[data-theme="maroon"] .pstrip .pcell.next .pn{ color:#7A1E2B; }
+:root[data-theme="maroon"] .pstrip .pcell.next .pt{ color:#401019; }
+/* footer (was deep maroon, white text) */
+:root[data-theme="maroon"] footer{ background:linear-gradient(180deg, #F8EAED, #F1D9DE); color:#401019; }
+:root[data-theme="maroon"] footer p{ color:#401019; }
+:root[data-theme="maroon"] footer .ar{ color:#7A1E2B; }
+/* primary buttons, table heads, selected pills (were deep maroon
+   gradient with white / cream text; .btn.gold keeps the sweep's
+   gold gradient — higher specificity, untouched) */
+:root[data-theme="maroon"] .btn{ background:linear-gradient(180deg, #F4E0E4, #EFD3D9); border-color:#D9A7B0; color:#57182A; box-shadow:0 4px 12px rgba(87,24,42,.14); }
+:root[data-theme="maroon"] .ptable thead th, :root[data-theme="maroon"] .rakat thead th{ background:linear-gradient(180deg, #F4E0E4, #EFD3D9); color:#57182A; }
+:root[data-theme="maroon"] .seg button[aria-pressed="true"], :root[data-theme="maroon"] .chips button[aria-pressed="true"]{ background:linear-gradient(180deg, #F4E0E4, #EFD3D9); color:#57182A; border-color:#D9A7B0; }
+:root[data-theme="maroon"] .hcard .cat{ background:linear-gradient(180deg, #F4E0E4, #EFD3D9); color:#57182A; }
+/* highlight rows (were deep maroon gradient, white text) */
+:root[data-theme="maroon"] .ptable tbody tr.now{ background:linear-gradient(90deg, #F0CFD6, #E7BCC5); color:#401019; }
+:root[data-theme="maroon"] .ptable tbody tr.now td, :root[data-theme="maroon"] .ptable tbody tr.now td.time, :root[data-theme="maroon"] .ptable tbody tr.now td.end{ color:#401019; }
+:root[data-theme="maroon"] .caltable tbody tr.today{ background:linear-gradient(90deg, #F0CFD6, #E7BCC5); color:#401019; }
+/* hadith chip + tile icon medallions (were deep maroon, pale-gold glyphs) */
+:root[data-theme="maroon"] .hchip{ background:#EFCBD2; color:#57182A; }
+:root[data-theme="maroon"] .tile .ic{ background:radial-gradient(circle at 32% 28%, #F0D3D9, #E3B7BF); color:#57182A; }
+/* toast (was deep maroon, white text) */
+:root[data-theme="maroon"] .toast{ background:#F6E3E7; color:#401019; }
 
   /* ---------- গভীর পান্না (Deep Emerald) theme — added in v5.5:
      deep emerald-teal dark theme; mint/aqua highlights, warm sand-gold
@@ -637,185 +761,8 @@ le.ptable.sched .badge{
   <div class="hero-in">
     <div class="topbar">
       <span class="date-chip" id="topDateChip">…</span>
-      <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / বেগুনি / রাজকীয় মেরুন / গভীর পান্না / কফি"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
+      <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / বেগুনি / মেরুন / সবুজ / কফি"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
       <span class="top-right">
         <span class="loc-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
-          <select id="homeCitySel" aria-label="লোকেশন বেছে নিন — জায়গা বদলালে সময়সূচি বদলে যাবে"></select>
-        </span>
-      </span>
-    </div>
-    <div class="hijri-banner">
-      <div class="hb-main" id="hijriBig">…</div>
-      <div class="hb-sub" id="hijriSub">…</div>
-      
-    </div>
-    <div class="waqt-card">
-      <div class="nh-dots" aria-hidden="true"></div>
-      <svg class="nh-medal" width="190" height="190" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="1.4" aria-hidden="true"><path d="M50 4 L61 28 L86 20 L72 42 L96 50 L72 58 L86 80 L61 72 L50 96 L39 72 L14 80 L28 58 L4 50 L28 42 L14 20 L39 28 Z"/></svg>
-      <svg class="nh-mosque" height="52" viewBox="0 0 390 52" preserveAspectRatio="none" fill="#180630" aria-hidden="true"><path d="M0 52 V38 H28 V26 h4 V38 H52 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 H98 V20 h3 v-6 h2 v6 h3 v18 h18 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h20 V30 h4 V18 h2 V8 h2 v10 h2 v12 h4 v8 H216 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h18 V38 h3 V20 h2 v-6 h2 v6 h3 v18 h20 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 h20 V38 h4 V26 h4 v12 h28 V52 Z"/></svg>
-      <div class="nh-in">
-        <div class="wq-top">
-          <span class="wq-live"><span class="dot"></span>চলমান</span>
-          <span class="wq-clock" id="clock">--:--:--</span>
-        </div>
-        <div class="nh-main">
-          <div class="nh-next">
-            <div class="nh-label">পরবর্তী ওয়াক্ত</div>
-            <div class="nh-name" id="wqBigName">—</div>
-            <div class="nh-sub" id="wqBigSub">—</div>
-            <div class="nh-cur"><span id="wqName">—</span> • <span id="wqEnd"></span></div>
-          </div>
-          <div class="nh-ring">
-            <svg viewBox="0 0 98 98" aria-hidden="true">
-              <circle cx="49" cy="49" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
-              <circle id="wqRingFg" cx="49" cy="49" r="42" fill="none" stroke="#E8B84B" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 49 49)"/>
-            </svg>
-            <div class="nh-ring-txt">
-              <div class="nh-ring-time" id="wqRingTime">--:--:--</div>
-              <div class="nh-ring-lab">বাকি আছে</div>
-            </div>
-          </div>
-        </div>
-        <div class="wq-bar"><i id="wqProg"></i></div>
-        <div class="wq-nafl" id="wqNafl"></div>
-      </div>
-      <span id="wqNext" hidden></span><span id="wqCd" hidden></span>
-      <span id="nextPrayerName" hidden></span><span id="nextPrayerCd" hidden></span>
-    </div>
-    <div class="hero-prayer">
-            <div class="hp-head">
-        <span class="hp-city" id="homePrayerCity"></span>
-        <button class="refresh-btn" id="refreshBtn" aria-label="সময় ও তারিখ রিফ্রেশ করুন" title="রিফ্রেশ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
-      </div>
-      <div id="homePrayerList"></div>
-      <div class="hp-loc">
-        <button type="button" id="homeGpsBtn">GPS দিয়ে আমার লোকেশন নিন</button>
-        <button type="button" id="homeSearchBtn">অন্য জায়গা খুঁজুন</button>
-      </div>
-      <p class="hp-foot"><button data-goto="prayer">তারিখ অনুযায়ী পূর্ণ সময়সূচি →</button></p>
-    </div>
-  </div>
-</header>
-
-
-
-<main class="wrap">
-
-  <!-- ================= HOME ================= -->
-  <section class="view on" id="view-home">
-    <div class="card" style="padding:14px 16px; margin-bottom:14px">
-      <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
-      <div id="globalResults"></div>
-    </div>
-    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">৮টি</span></h2>
-    <div class="hgrid" id="featureGridIlm"></div>
-    <h2 class="hsec hsec-seba">সেবা <span class="hchip">৮টি</span></h2>
-    <div class="hgrid" id="featureGridSeba"></div>
-    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১২টি</span></h2>
-    <div class="hgrid" id="featureGridBibidh"></div>
-
-    <div class="daily">
-      <div class="card daily-ayah-card">
-        <h3>আজকের আয়াত</h3>
-        <p class="ar" id="dailyAyahAr">…</p>
-        <p id="dailyAyahBn"></p>
-        <p class="src" id="dailyAyahSrc"></p>
-      </div>
-      <div class="card">
-        <h3>আজকের হাদিস</h3>
-        <p class="ar" id="dailyHadithAr">…</p>
-        <p id="dailyHadithBn"></p>
-        <p class="src" id="dailyHadithSrc"></p>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ================= PRAYER ================= -->
-  <section class="view" id="view-prayer">
-    <h2 class="sec">নামাজের সময়সূচি</h2>
-    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সাহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
-    <div class="controls">
-      <label>জেলা / শহর
-        <select id="citySel"></select>
-      </label>
-      <label>তারিখ
-        <input type="date" id="prayerDate" />
-      </label>
-      <button class="btn" id="todayBtn">আজকের তারিখ</button>
-      <button class="btn gold" id="gpsBtn" type="button">আমার লোকেশন (GPS)</button>
-      <span id="locStatus" style="font-weight:600; align-self:center"></span>
-    </div>
-    <div class="controls" style="margin-top:2px">
-      <label style="flex:1 1 240px">যেকোনো জায়গা খুঁজুন — শুধু নাম লিখলেই ওই জায়গার সময়
-        <input type="text" id="placeSearch" placeholder="যেমন: ভাঙা, নগরকান্দা, কুমিল্লা, Makkah, Dubai…" aria-label="যেকোনো জায়গার নাম লিখে খুঁজুন" />
-      </label>
-      <button class="btn gold" id="placeSearchBtn" type="button">এই জায়গার সময় দেখুন</button>
-      <span id="placeStatus" style="font-weight:600; align-self:center"></span>
-    </div>
-    <details style="margin:0 0 14px">
-      <summary style="font-weight:600; cursor:pointer">জায়গা খুঁজে না পেলে — অক্ষাংশ / দ্রাঘিমাংশ দিয়ে সেট করুন</summary>
-      <div class="controls" style="margin-top:10px">
-        <label>জায়গার নাম
-          <input type="text" id="customName" placeholder="যেমন: আমার গ্রাম" />
-        </label>
-        <label>অক্ষাংশ (Latitude)
-          <input type="number" step="any" id="customLat" placeholder="যেমন: 23.3736" />
-        </label>
-        <label>দ্রাঘিমাংশ (Longitude)
-          <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
-        </label>
-        <button class="btn" id="customApply" type="button">এই লোকেশন ব্যবহার করুন</button>
-      </div>
-      <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
-    </details>
-    <div class="card" style="padding:6px 0; overflow:hidden">
-      <table class="ptable sched">
-        <thead><tr><th>নামাজ</th><th>শুরু</th><th>শেষ</th></tr></thead>
-        <tbody id="prayerBody"></tbody>
-      </table>
-    </div>
-    <div class="card" style="padding:12px 14px; margin-top:14px; text-align:center">
-      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজ ও সাহরি-ইফতারের সময়সূচি</button>
-      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময়, সঙ্গে সাহরি ও ইফতার — বেছে নেওয়া জেলা অনুযায়ী।</p>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:14px">
-      <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
-      <table class="ptable"><tbody id="nafalBody"></tbody></table>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:12px; border-color:var(--danger)">
-      <h3 style="margin:0 0 6px; color:var(--danger)">⚠ নামাজের নিষিদ্ধ সময়</h3>
-      <p class="sub" style="margin:0 0 8px">এই সময়গুলোতে নামাজ পড়া নিষিদ্ধ/মাকরুহে তাহরিমি — সূর্যোদয়ের সময়, সূর্য ঠিক মাথার ওপরে থাকার সময় (জাওয়াল) এবং সূর্যাস্তের সময়। (সহিহ মুসলিম: ৮৩১)</p>
-      <table class="ptable"><tbody id="forbidBody"></tbody></table>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
-      <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
-      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সাহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম এখন অ্যাপ বন্ধ থাকলেও ঠিক ওয়াক্তের সময় বাজবে — ফোন ঘুমন্ত থাকলেও আজান শোনা যাবে। আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
-      <div id="alarmRows"></div>
-      <div class="zform" style="margin-top:14px">
-        <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
-          <select id="alarmSound">
-            <option value="azan:makkah">আজান — মক্কা (হারাম শরীফ)</option>
-            <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
-            <option value="azan:alafasy">আজান — মিশারি রাশিদ আল-আফাসি</option>
-            <option value="azan:alafasyfajr">আজান — ফজরের আজান (আল-আফাসি)</option>
-            <option value="azan:fakhry">আজান — সাবাহ ফাখরি (সিরীয় সুর)</option>
-          </select>
-        </label>
-        <label>ভলিউম
-          <input type="range" id="alarmVol" min="0" max="100" value="80" />
-        </label>
-      </div>
-      <p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="alarmTest">টেস্ট শুনুন</button><button class="btn" id="alarmStop" disabled>বন্ধ করুন</button></p>
-    </div>
-    <p class="sub" style="margin-top:12px" id="prayerNote"></p>
-  </section>
-
-  <!-- ================= PERMANENT CALENDAR (v4.1) ================= -->
-  <section class="view" id="view-calendar">
-    <h2 class="sec">স্থায়ী ক্যালেন্ডার</h2>
-    <p class="sub" id="calLocNote"></p>
-    <div class="cal-head">
-      <button type="button" class="cal-arrow" id="calPrev" aria-label="আগের মাস">‹</button>
-      <button type="button" class="cal-arr
+    
