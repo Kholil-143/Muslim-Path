@@ -1,4 +1,225 @@
-লিম ফল'],
+ুরবানি) দিলে হজ শুদ্ধ হয়; কিন্তু ফরজ ছুটলে হজ হয় না — তাই ফরজগুলোতে সর্বোচ্চ সতর্কতা।</li>' +
+ '<li><b>বিদায়ী তাওয়াফ না করে মক্কা ছাড়া:</b> (ঋতুবতী মহিলা ছাড়া) দম ওয়াজিব হয়।</li>' +
+ '<li><b>ভিড়ে ধাক্কাধাক্কি:</b> হাজরে আসওয়াদে চুমু খেতে গিয়ে অন্যকে কষ্ট দেওয়া গুনাহ — ইশারাই যথেষ্ট।</li>' +
+ '<li><b>গরম ও পানিশূন্যতা:</b> প্রচুর পানি পান করুন, ছাতা ব্যবহার করুন, প্রয়োজনে ছায়ায় বিশ্রাম নিন — হিটস্ট্রোকের ঝুঁকি থাকে।</li>' +
+ '<li><b>সময় নষ্ট:</b> কেনাকাটা ও ছবি তোলায় মূল্যবান সময় নষ্ট না করে ইবাদতে মন দিন।</li>' +
+ '<li><b>হারিয়ে যাওয়া এড়াতে:</b> হোটেলের কার্ড ও গাইডের নম্বর সবসময় সঙ্গে রাখুন; দলের সঙ্গে থাকুন।</li>' +
+ '</ol><p>এখানে শুধু মূল ধারণা দেওয়া হলো — এটি ফতোয়ার বিকল্প নয়। আপনার ব্যক্তিগত অবস্থা অনুযায়ী নির্ভরযোগ্য আলেম বা মুফতির পরামর্শ নিন।</p></div></details>';
+$('hajjBody').innerHTML = HAJJ;
+
+/* ----- Hajj day-by-day checklist (v2.16), persisted ----- */
+var HAJJ_CHECK = [
+ ['৮ জিলহজ (ইয়াওমুত তারউইয়া)', ['ইহরাম বেঁধে হজের নিয়ত ও তালবিয়া', 'মিনায় পৌঁছানো', 'মিনায় যোহর, আসর, মাগরিব, এশা ও ফজর কসর করে পড়া', 'মিনায় রাত যাপন']],
+ ['৯ জিলহজ (আরাফা)', ['ফজরের পর আরাফার দিকে রওনা', 'যোহর ও আসর একত্রে (জমা তাকদিম) পড়া', 'সূর্যাস্ত পর্যন্ত উকুফ, দোয়া ও ইস্তিগফার', 'সূর্যাস্তের পর মুজদালিফায় যাওয়া', 'মুজদালিফায় মাগরিব ও এশা একত্রে পড়া', 'কঙ্কর সংগ্রহ ও মুজদালিফায় রাত যাপন']],
+ ['১০ জিলহজ (ঈদুল আজহা)', ['জমরাতুল আকাবায় ৭টি কঙ্কর মারা', 'কুরবানি করা (তামাত্তু/কিরান হজে)', 'হলক/কসর করে ইহরাম খোলা', 'তাওয়াফে জিয়ারত করা', 'সায়ি করা (তামাত্তু হজে)']],
+ ['১১ জিলহজ', ['মিনায় রাত যাপন', 'যোহরের পর তিন জমরায় ৭টি করে মোট ২১টি কঙ্কর মারা']],
+ ['১২ জিলহজ', ['তিন জমরায় ২১টি কঙ্কর মারা', 'চাইলে সূর্যাস্তের আগে মিনা ত্যাগ (না হলে আরও এক রাত মিনায়)']],
+ ['১৩ জিলহজ ও বিদায়', ['মিনায় থাকলে তিন জমরায় ২১টি কঙ্কর মারা', 'মক্কা ছাড়ার আগে বিদায়ী তাওয়াফ (তাওয়াফে ওয়াদা)']]
+];
+var hajjCheck = {};
+try { hajjCheck = JSON.parse(localStorage.getItem('di_hajj_check') || '{}'); } catch (e) { hajjCheck = {}; }
+function hajjCheckSave(){ try { localStorage.setItem('di_hajj_check', JSON.stringify(hajjCheck)); } catch (e) {} }
+function renderHajjCheck(){
+  var wrap = $('hajjCheckWrap'); if (!wrap) return;
+  var total = 0, done = 0;
+  wrap.innerHTML = HAJJ_CHECK.map(function(g, gi){
+    var h = '<p style="margin:12px 0 6px; font-weight:700; color:var(--gold)">' + g[0] + '</p><p style="margin:0; display:flex; flex-wrap:wrap; gap:8px">';
+    g[1].forEach(function(it, ii){
+      total++;
+      var key = gi + ':' + ii, on = !!hajjCheck[key];
+      if (on) done++;
+      h += '<button type="button" class="rtog' + (on ? ' on' : '') + '" data-hcheck="' + key + '">' + (on ? '✓ ' : '') + it + '</button>';
+    });
+    return h + '</p>';
+  }).join('');
+  var sum = $('hajjCheckSummary');
+  if (sum) sum.innerHTML = 'সম্পন্ন: <b>' + bn(done) + ' / ' + bn(total) + '</b> — যে কাজটি হয়ে গেছে, তাতে চাপ দিয়ে টিক দিন। হিসাব আপনার ফোনেই সংরক্ষিত থাকে।';
+}
+var _hcw = $('hajjCheckWrap');
+if (_hcw) _hcw.addEventListener('click', function(e){
+  var b = e.target.closest('[data-hcheck]'); if (!b) return;
+  var key = b.getAttribute('data-hcheck');
+  if (hajjCheck[key]) delete hajjCheck[key]; else hajjCheck[key] = true;
+  hajjCheckSave(); renderHajjCheck();
+});
+var _hcr = $('hajjCheckReset');
+if (_hcr) _hcr.addEventListener('click', function(){
+  if (!confirm('চেকলিস্টের সব টিক মুছে আবার শুরু করবেন?')) return;
+  hajjCheck = {}; hajjCheckSave(); renderHajjCheck();
+});
+renderHajjCheck();
+
+/* ================= Baby names ================= */
+var BOY_NAMES = [['মুহাম্মদ','আল্লাহর রাসূল ﷺ-এর নাম; অর্থ: প্রশংসিত'],['আহমাদ','অধিক প্রশংসাকারী (রাসূল ﷺ-এর নাম)'],['আব্দুল্লাহ','আল্লাহর বান্দা'],['আব্দুর রাহমান','দয়াময়ের বান্দা'],['ইবরাহিম','নবী হযরত ইবরাহিম (আ.)-এর নাম'],['ইসমাইল','নবী হযরত ইসমাইল (আ.)-এর নাম'],['ইউসুফ','নবী হযরত ইউসুফ (আ.); অর্থ: আল্লাহ বৃদ্ধি করেন'],['মুসা','নবী হযরত মুসা (আ.)-এর নাম'],['ঈসা','নবী হযরত ঈসা (আ.)-এর নাম'],['নূহ','নবী হযরত নূহ (আ.)-এর নাম'],['দাউদ','নবী হযরত দাউদ (আ.); অর্থ: প্রিয়'],['সুলাইমান','নবী হযরত সুলাইমান (আ.); অর্থ: শান্তিময়'],['জাকারিয়া','নবী হযরত জাকারিয়া (আ.)-এর নাম'],['ইয়াহইয়া','নবী হযরত ইয়াহইয়া (আ.); অর্থ: জীবিত থাকেন'],['উমর','খলিফা হযরত উমর (রা.); অর্থ: দীর্ঘজীবী'],['আলী','খলিফা হযরত আলী (রা.); অর্থ: উচ্চ, মহান'],['উসমান','খলিফা হযরত উসমান (রা.)-এর নাম'],['হামজা','রাসূল ﷺ-এর চাচা; অর্থ: সিংহ'],['বিলাল','প্রথম মুয়াজ্জিন হযরত বিলাল (রা.); অর্থ: আর্দ্রতা'],['খালিদ','অর্থ: চিরস্থায়ী (খালিদ ইবনে ওয়ালিদ রা.)'],['হাসান','অর্থ: সুন্দর, উত্তম'],['হুসাইন','অর্থ: ছোট্ট সুন্দর'],['আব্বাস','অর্থ: সিংহ (রাসূল ﷺ-এর চাচা)'],['জাফর','অর্থ: ছোট নদী/ঝরনা'],['তালহা','সাহাবি হযরত তালহা (রা.); অর্থ: বাবলা গাছ'],['যুবায়ের','সাহাবি হযরত যুবায়ের (রা.)-এর নাম'],['সালমান','সাহাবি সালমান ফারসি (রা.); অর্থ: নিরাপদ'],['আনাস','সাহাবি আনাস ইবনে মালিক (রা.); অর্থ: ভালোবাসা, ঘনিষ্ঠতা'],['আরিফ','অর্থ: জ্ঞানী'],['ফারহান','অর্থ: আনন্দিত'],['রায়হান','অর্থ: সুগন্ধি ফুল/তুলসী জাতীয় উদ্ভিদ'],['ইমরান','মারইয়াম (আ.)-এর পিতা; অর্থ: সমৃদ্ধি'],['লুকমান','জ্ঞানী লুকমান হাকিম; কুরআনে উল্লিখিত'],['ইদরিস','নবী হযরত ইদরিস (আ.)-এর নাম'],['শোয়াইব','নবী হযরত শোয়াইব (আ.)-এর নাম'],['হারুন','নবী হযরত হারুন (আ.); অর্থ: পাহাড়ের মতো শক্তিশালী'],['আইয়ুব','নবী হযরত আইয়ুব (আ.); ধৈর্যের প্রতীক'],['ইলিয়াস','নবী হযরত ইলিয়াস (আ.)-এর নাম'],['তাহা','সূরা ত্ব-হার নাম; রাসূল ﷺ-এর উপাধি বলে প্রসিদ্ধ'],['ইয়াসিন','সূরা ইয়াসিনের নাম; রাসূল ﷺ-এর উপাধি বলে প্রসিদ্ধ'],
+['আব্দুল আজিজ','অর্থ: পরাক্রমশালীর বান্দা'],
+['আব্দুল কাদির','অর্থ: সর্বশক্তিমানের বান্দা'],
+['আব্দুল মালিক','অর্থ: বাদশাহের বান্দা'],
+['আব্দুল জাব্বার','অর্থ: মহাপরাক্রমশালীর বান্দা'],
+['আব্দুল হালিম','অর্থ: মহাধৈর্যশালীর বান্দা'],
+['আব্দুল করিম','অর্থ: মহাদাতার বান্দা'],
+['আব্দুল রহিম','অর্থ: পরম দয়ালুর বান্দা'],
+['আব্দুল লতিফ','অর্থ: সূক্ষ্মদর্শী আল্লাহর বান্দা'],
+['আব্দুল ওয়াহহাব','অর্থ: মহাদাতার বান্দা'],
+['আব্দুল হাকিম','অর্থ: মহাপ্রজ্ঞাবানের বান্দা'],
+['আব্দুল আলিম','অর্থ: সর্বজ্ঞের বান্দা'],
+['আব্দুল সামাদ','অর্থ: অমুখাপেক্ষী আল্লাহর বান্দা'],
+['আব্দুল গফুর','অর্থ: মহাক্ষমাশীলের বান্দা'],
+['আব্দুল শাকুর','অর্থ: মহাপ্রতিদানদাতার বান্দা'],
+['আব্দুল বাসিত','অর্থ: রিজিক প্রসারকারীর বান্দা'],
+['আব্দুল খালিক','অর্থ: সৃষ্টিকর্তার বান্দা'],
+['আব্দুল মুজিব','অর্থ: ডাকে সাড়াদাতার বান্দা'],
+['আব্দুল ওয়াদুদ','অর্থ: পরম প্রেমময়ের বান্দা'],
+['আব্দুল মাজিদ','অর্থ: মহামহিমের বান্দা'],
+['আব্দুস সালাম','অর্থ: শান্তিদাতার বান্দা'],
+['আব্দুস সাত্তার','অর্থ: দোষ গোপনকারীর বান্দা'],
+['আব্দুল হাদি','অর্থ: পথপ্রদর্শকের বান্দা'],
+['আব্দুল ওয়ালি','অর্থ: অভিভাবকের বান্দা'],
+['আব্দুর রশিদ','অর্থ: সঠিক পথপ্রদর্শকের বান্দা'],
+['আব্দুল মুমিন','অর্থ: নিরাপত্তাদাতার বান্দা'],
+['সাইফুল্লাহ','অর্থ: আল্লাহর তরবারি'],
+['সাইফুদ্দিন','অর্থ: দ্বীনের তরবারি'],
+['সালাহউদ্দিন','অর্থ: দ্বীনের সংশোধক'],
+['নূরুদ্দিন','অর্থ: দ্বীনের আলো'],
+['ফখরুদ্দিন','অর্থ: দ্বীনের গর্ব'],
+['শামসুদ্দিন','অর্থ: দ্বীনের সূর্য'],
+['কামালুদ্দিন','অর্থ: দ্বীনের পূর্ণতা'],
+['জালালুদ্দিন','অর্থ: দ্বীনের মহিমা'],
+['বদরুদ্দিন','অর্থ: দ্বীনের পূর্ণচাঁদ'],
+['সিরাজুদ্দিন','অর্থ: দ্বীনের প্রদীপ'],
+['হাবিবুল্লাহ','অর্থ: আল্লাহর প্রিয়'],
+['আতাউল্লাহ','অর্থ: আল্লাহর দান'],
+['ফয়জুল্লাহ','অর্থ: আল্লাহর অনুগ্রহ'],
+['রহমতুল্লাহ','অর্থ: আল্লাহর রহমত'],
+['হিদায়াতুল্লাহ','অর্থ: আল্লাহর হিদায়াত'],
+['আমানুল্লাহ','অর্থ: আল্লাহর নিরাপত্তা'],
+['জিকরুল্লাহ','অর্থ: আল্লাহর স্মরণ'],
+['হামিদ','অর্থ: প্রশংসাকারী'],
+['মাহমুদ','অর্থ: প্রশংসিত'],
+['মোস্তফা','রাসূল ﷺ-এর উপাধি; অর্থ: মনোনীত'],
+['মুর্তাজা','অর্থ: সন্তোষভাজন, পছন্দনীয়'],
+['মুজতবা','অর্থ: নির্বাচিত'],
+['হাদি','অর্থ: পথপ্রদর্শক'],
+['মাহদি','অর্থ: হিদায়াতপ্রাপ্ত'],
+['রশিদ','অর্থ: সঠিক পথের অনুসারী'],
+['সাদিক','অর্থ: সত্যবাদী'],
+['সিদ্দিক','অর্থ: মহাসত্যবাদী'],
+['ফারুক','অর্থ: সত্য-মিথ্যার পার্থক্যকারী'],
+['আমিন','অর্থ: বিশ্বস্ত'],
+['মামুন','অর্থ: নিরাপদ, বিশ্বস্ত'],
+['মাসউদ','অর্থ: সৌভাগ্যবান'],
+['সাঈদ','অর্থ: সুখী, সৌভাগ্যবান'],
+['হানিফ','অর্থ: এক আল্লাহর দিকে নিবিষ্ট'],
+['শরিফ','অর্থ: সম্মানিত, অভিজাত'],
+['আজিজ','অর্থ: পরাক্রমশালী, সম্মানিত'],
+['করিম','অর্থ: দানশীল, মহৎ'],
+['হালিম','অর্থ: ধৈর্যশীল, নম্র'],
+['রউফ','অর্থ: পরম দয়ালু'],
+['লতিফ','অর্থ: কোমল, সূক্ষ্মদর্শী'],
+['বশির','অর্থ: সুসংবাদদাতা'],
+['নাজির','অর্থ: সতর্ককারী'],
+['মুনির','অর্থ: আলোকিত, উজ্জ্বল'],
+['আনোয়ার','অর্থ: অধিক উজ্জ্বল'],
+['আজহার','অর্থ: উজ্জ্বলতম'],
+['আসলাম','অর্থ: অধিক নিরাপদ; সাহাবির নাম'],
+['আকরাম','অর্থ: সর্বাধিক দানশীল'],
+['আশরাফ','অর্থ: সর্বাধিক সম্মানিত'],
+['আফজাল','অর্থ: সর্বোত্তম'],
+['কামিল','অর্থ: পরিপূর্ণ'],
+['জামিল','অর্থ: সুন্দর'],
+['হাশিম','রাসূল ﷺ-এর পূর্বপুরুষ হাশিম (রহ.)-এর নাম'],
+['কাসিম','রাসূল ﷺ-এর পুত্র কাসিম (রা.)-এর নাম'],
+['জাবির','সাহাবি জাবির ইবনে আব্দুল্লাহ (রা.)-এর নাম'],
+['সাবিত','সাহাবি সাবিত ইবনে কায়স (রা.)-এর নাম'],
+['যায়েদ','সাহাবি যায়েদ ইবনে হারিসা (রা.)-এর নাম'],
+['হারিস','অর্থ: চাষি, প্রহরী; সাহাবির নাম'],
+['আম্মার','সাহাবি আম্মার ইবনে ইয়াসির (রা.)-এর নাম'],
+['ইয়াসির','সাহাবি ইয়াসির ইবনে আমির (রা.)-এর নাম'],
+['সুহাইব','সাহাবি সুহাইব রুমি (রা.)-এর নাম'],
+['খুবাইব','সাহাবি খুবাইব ইবনুল আদি (রা.)-এর নাম'],
+['হুযাইফা','সাহাবি হুযাইফা ইবনুল ইয়ামান (রা.)-এর নাম'],
+['মুয়াজ','সাহাবি মুয়াজ ইবনে জাবাল (রা.)-এর নাম'],
+['মুসআব','সাহাবি মুসআব ইবনে উমাইর (রা.)-এর নাম'],
+['সাদ','সাহাবি সাদ ইবনে আবি ওয়াক্কাস (রা.)-এর নাম'],
+['উবাইদুল্লাহ','অর্থ: আল্লাহর ছোট বান্দা'],
+['তামিম','সাহাবি তামিম দারি (রা.)-এর নাম'],
+['ওয়ালিদ','অর্থ: নবজাতক, সন্তান'],
+['ফিরাস','অর্থ: তীক্ষ্ণবুদ্ধিসম্পন্ন'],
+['লাবিব','অর্থ: বুদ্ধিমান'],
+['নাদিম','অর্থ: সঙ্গী, বন্ধু'],
+['সামির','অর্থ: রাতের গল্পসঙ্গী'],
+['জাহিদ','অর্থ: দুনিয়াবিমুখ, সংযমী'],
+['আবিদ','অর্থ: ইবাদতকারী'],
+['সাজিদ','অর্থ: সিজদাকারী'],
+['হাফিজ','অর্থ: রক্ষক; কুরআন মুখস্থকারী'],
+['ওয়াসিম','অর্থ: সুদর্শন'],
+['নাসিম','অর্থ: মৃদু বাতাস'],
+['সালিম','অর্থ: নিরাপদ, অক্ষত'],
+['হাকিম','অর্থ: প্রজ্ঞাবান, বিচারক'],
+['আলিম','অর্থ: জ্ঞানী'],
+['ফাহিম','অর্থ: বোধসম্পন্ন'],
+['কবির','অর্থ: মহান'],
+['জলিল','অর্থ: মহিমান্বিত'],
+['আকিল','অর্থ: জ্ঞানী, বুদ্ধিমান'],
+['আদিল','অর্থ: ন্যায়পরায়ণ'],
+['ফাজিল','অর্থ: বিদ্বান, মর্যাদাবান'],
+['রফিক','অর্থ: বন্ধু, সঙ্গী'],
+['শফিক','অর্থ: দয়ালু, স্নেহশীল'],
+['তৌফিক','অর্থ: সাফল্য — আল্লাহর দান'],
+['মোবারক','অর্থ: বরকতময়'],
+['মনসুর','অর্থ: বিজয়ী, সাহায্যপ্রাপ্ত'],
+['নাসির','অর্থ: সাহায্যকারী'],
+['জাহির','অর্থ: উজ্জ্বল, প্রকাশ্য'],
+['গালিব','অর্থ: বিজয়ী'],
+['তালিব','অর্থ: অন্বেষণকারী'],
+['সাকিব','অর্থ: উজ্জ্বল নক্ষত্র'],
+['উমাইর','সাহাবি উমাইর (রা.)-এর নাম'],
+['আবু বকর','প্রথম খলিফা আবু বকর সিদ্দিক (রা.)-এর নাম'],
+['ইহসান','অর্থ: উত্তম কাজ, সদাচরণ'],
+['ইখলাস','অর্থ: নিষ্ঠা, আন্তরিকতা'],
+['তাকি','অর্থ: আল্লাহভীরু'],
+['মুখলিস','অর্থ: নিষ্ঠাবান'],
+['মুত্তাকি','অর্থ: আল্লাহভীরু, সংযমী'],
+['সাবির','অর্থ: ধৈর্যশীল'],
+['শাকির','অর্থ: কৃতজ্ঞ'],
+['জাকির','অর্থ: আল্লাহর জিকিরকারী'],
+['দানিয়াল','নবী দানিয়াল (আ.)-এর নাম'],
+['ইসহাক','নবী ইসহাক (আ.)-এর নাম'],
+['ইয়াকুব','নবী ইয়াকুব (আ.)-এর নাম'],
+['ইউনুস','নবী ইউনুস (আ.)-এর নাম'],
+['হুদ','নবী হুদ (আ.)-এর নাম'],
+['সালেহ','নবী সালেহ (আ.)-এর নাম; অর্থ: নেককার'],
+['লুত','নবী লুত (আ.)-এর নাম'],
+['শীস','নবী শীস (আ.)-এর নাম'],
+ ['আবির','অর্থ: সুগন্ধ']];
+var GIRL_NAMES = [['ফাতিমা','রাসূল ﷺ-এর কন্যা; অর্থ: দুধ ছাড়ানো শিশুর মা'],['খাদিজা','রাসূল ﷺ-এর প্রথম স্ত্রী (রা.); অর্থ: অকালে জন্ম নেওয়া'],['আয়েশা','রাসূল ﷺ-এর স্ত্রী (রা.); অর্থ: জীবন্ত, সমৃদ্ধ'],['মারইয়াম','হযরত ঈসা (আ.)-এর মা; কুরআনে নাম উল্লিখিত একমাত্র নারী'],['হাফসা','রাসূল ﷺ-এর স্ত্রী (রা.); অর্থ: ছোট সিংহী/সংগ্রহকারিণী'],['জয়নাব','রাসূল ﷺ-এর কন্যা ও স্ত্রীর নাম; অর্থ: সুগন্ধি ফুলের গাছ'],['রুকাইয়া','রাসূল ﷺ-এর কন্যা; অর্থ: উন্নতি, উচ্চতা'],['উম্মে কুলসুম','রাসূল ﷺ-এর কন্যার নাম'],['সুমাইয়া','প্রথম শহীদ নারী সাহাবিয়া; অর্থ: উচ্চ মর্যাদাসম্পন্ন'],['আসমা','আবু বকর (রা.)-এর কন্যা; অর্থ: নামসমূহ/উচ্চ'],['নুসাইবা','উহুদের যুদ্ধের বীরাঙ্গনা সাহাবিয়া'],['হালিমা','রাসূল ﷺ-এর দুধমা; অর্থ: ধৈর্যশীলা, নম্র'],['আমিনা','রাসূল ﷺ-এর মা; অর্থ: বিশ্বস্ত, নিরাপদ'],['সাকিনা','অর্থ: প্রশান্তি'],['রাহমা','অর্থ: দয়া, করুণা'],['নূর','অর্থ: আলো'],['ইমান','অর্থ: বিশ্বাস, ঈমান'],['তাসনিম','অর্থ: জান্নাতের ঝরনার নাম'],['জান্নাত','অর্থ: বেহেশত, বাগান'],['ফারিয়া','অর্থ: লম্বা ও সুন্দরী'],['সাবিহা','অর্থ: সুন্দর, উজ্জ্বল'],['নাবিলা','অর্থ: মহৎ, অভিজাত'],['শারমিন','অর্থ: লাজুক, নম্র'],['তানিয়া','অর্থ: রাজকন্যা (প্রচলিত)'],['আরিফা','অর্থ: জ্ঞানবতী'],['হাবিবা','অর্থ: প্রিয়া'],['কারিমা','অর্থ: দয়ালু, মহানুভবা'],['লায়লা','অর্থ: রাত'],['সালমা','অর্থ: নিরাপদ, শান্ত'],['রুমাইসা','সাহাবিয়া উম্মে সুলাইম (রা.)-এর নাম বলে প্রসিদ্ধ'],['খাওলা','বীরাঙ্গনা সাহাবিয়া; অর্থ: হরিণী'],['বারিরা','সাহাবিয়া; অর্থ: নেককার, বিশ্বস্ত'],['মাইমুনা','রাসূল ﷺ-এর স্ত্রী (রা.); অর্থ: সৌভাগ্যবতী'],['সাফিয়া','রাসূল ﷺ-এর স্ত্রী (রা.); অর্থ: খাঁটি, নির্মল'],['জুওয়াইরিয়া','রাসূল ﷺ-এর স্ত্রী (রা.)-এর নাম'],['আতিকা','সাহাবিয়া; অর্থ: সুগন্ধিময়, মহৎ'],['ফারহানা','অর্থ: আনন্দিতা'],['ইফফাত','অর্থ: পবিত্রতা, সতীত্ব'],['তাইয়্যিবা','অর্থ: পবিত্র, ভালো'],['শিফা','অর্থ: আরোগ্য'],
+['আমাতুল্লাহ','অর্থ: আল্লাহর বান্দি'],
+['রাবিয়া','প্রসিদ্ধ আবিদা রাবিয়া বসরি (রহ.)-এর নাম'],
+['মারিয়া','রাসূল ﷺ-এর স্ত্রী মারিয়া কিবতিয়া (রা.)-এর নাম'],
+['সারা','হযরত ইবরাহিম (আ.)-এর স্ত্রী সারা (আ.)-এর নাম'],
+['হাজেরা','হযরত ইসমাইল (আ.)-এর মা হাজেরা (আ.)-এর নাম'],
+['আসিয়া','কুরআনে প্রশংসিত ফেরাউনের স্ত্রী আসিয়া (আ.)-এর নাম'],
+['বিলকিস','সাবার রানি বিলকিসের নাম (সূরা নামলে উল্লিখিত)'],
+['জুলাইখা','সূরা ইউসুফে উল্লিখিত মিসরের আজিজের স্ত্রীর নাম'],
+['রাহিমা','অর্থ: দয়ালু'],
+['সালিমা','অর্থ: নিরাপদ, অক্ষত'],
+['সাবিরা','অর্থ: ধৈর্যশীলা'],
+['শাকিরা','অর্থ: কৃতজ্ঞ'],
+['জাকিরা','অর্থ: জিকিরকারিণী'],
+['আবিদা','অর্থ: ইবাদতকারিণী'],
+['জাহিদা','অর্থ: সংযমী'],
+['সাজিদা','অর্থ: সিজদাকারিণী'],
+['মাজিদা','অর্থ: মহিমান্বিতা'],
+['হামিদা','অর্থ: প্রশংসাকারিণী'],
+['মাহমুদা','অর্থ: প্রশংসিতা'],
+['রশিদা','অর্থ: সঠিক পথের অনুসারিণী'],
+['সাদিকা','অর্থ: সত্যবাদিনী'],
+['ফারিহা','অর্থ: আনন্দিতা'],
+['নাজমা','অর্থ: তারা'],
+['বদরুন্নেসা','অর্থ: নারীদের পূর্ণচাঁদ'],
+['নূরুন্নেসা','অর্থ: নারীদের আলো'],
+['নূরজাহান','অর্থ: জগতের আলো'],
+['জান্নাতুল ফেরদৌস','অর্থ: সর্বোচ্চ জান্নাত'],
+['রুমানা','অর্থ: ডালিম ফল'],
 ['ইয়াসমিন','অর্থ: জুঁই ফুল'],
 ['গুলশান','অর্থ: ফুলের বাগান'],
 ['শবনম','অর্থ: শিশির'],
@@ -262,112 +483,4 @@ function faCall(method, opts){
   return Promise.reject(new Error('Firebase plugin unavailable on this device'));
 }
   /* Google প্রোফাইল ছবির বড় সংস্করণ (=s256-c) — ডিফল্ট s96 ছবি বড় অ্যাভাটারে ঝাপসা দেখায় */
-  function gpUrl(u){ if (!u) return ''; try { return String(u).replace(/=s\d+(?:-c)?(?:-k-no)?$/, '=s256-c'); } catch(e){ return u; } } /* { name } — এই সেশনের প্রোফাইল */
-var BOOKMARKS = []; /* { key, type, idx, label, sub } */
-function isBookmarked(key){ return BOOKMARKS.some(function(b){ return b.key === key; }); }
-function toggleBookmark(item){
-  var i = -1;
-  BOOKMARKS.forEach(function(b, j){ if (b.key === item.key) i = j; });
-  if (i > -1){ BOOKMARKS.splice(i, 1); toast('বুকমার্ক সরানো হয়েছে'); return false; }
-  BOOKMARKS.push(item); toast('বুকমার্ক করা হয়েছে'); return true;
-}
-function readerBookmarkItem(){
-  if (readerState.mode === 'surah'){
-    return { key: 'surah:' + readerState.idx, type: 'surah', idx: readerState.idx, label: 'সূরা ' + SURA_BN[readerState.idx], sub: 'পবিত্র কুরআন' };
-  }
-  return { key: 'juz:' + readerState.idx, type: 'juz', idx: readerState.idx, label: 'পারা ' + bn(readerState.idx + 1) + ' — ' + JUZ_NAMES[readerState.idx], sub: 'পবিত্র কুরআন (৩০ পারা)' };
-}
-function syncBookmarkBtn(){
-  var it = readerBookmarkItem();
-  $('bookmarkBtn').textContent = isBookmarked(it.key) ? '✓ বুকমার্ক করা হয়েছে' : 'বুকমার্ক করুন';
-}
-$('bookmarkBtn').addEventListener('click', function(){
-  toggleBookmark(readerBookmarkItem());
-  syncBookmarkBtn();
-});
-document.addEventListener('click', function(e){
-  var hb = e.target.closest('[data-bmh]');
-  if (hb){
-    var title = hb.getAttribute('data-bmh');
-    toggleBookmark({ key: 'hadith:' + title, type: 'hadith', idx: 0, label: title, sub: 'হাদিস ভান্ডার' });
-    renderHadiths($('hadithSearch').value.trim());
-    return;
-  }
-  var ob = e.target.closest('[data-open-bmk]');
-  if (ob){
-    var b = BOOKMARKS[+ob.getAttribute('data-open-bmk')];
-    if (!b) return;
-    if (b.type === 'surah' || b.type === 'juz'){ showView('quran'); openReader(b.type, b.idx); }
-    else if (b.type === 'hadith'){ showView('hadith'); $('hadithSearch').value = b.label; renderHadiths(b.label); }
-    return;
-  }
-  var db = e.target.closest('[data-del-bmk]');
-  if (db){
-    e.stopPropagation();
-    BOOKMARKS.splice(+db.getAttribute('data-del-bmk'), 1);
-    renderProfile();
-    toast('বুকমার্ক সরানো হয়েছে');
-  }
-});
-var GOOGLE_G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.2-6.9-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.2l3.8-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.8 2.9c1-2.9 3.7-5 6.9-5z"/></svg>';
-function trackerDoneCount(){ var n = 0; for (var k in tracker) if (tracker[k]) n++; return n; }
-var BN_PROFILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>';
-function renderProfileChip(){
-  var _pc = document.getElementById('profileChip'); if (_pc){ _pc.textContent = PROFILE ? ('আসসালামু আলাইকুম, ' + PROFILE.name + ' — প্রোফাইল') : 'গেস্ট হিসেবে আছেন — প্রোফাইল দেখুন'; }
-  var pic = $('bnProfilePic');
-  if (pic){
-    if (PROFILE){
-      var ini = esc(PROFILE.name.trim().charAt(0) || 'ম');
-      if (PROFILE.google && PROFILE.photo){
-        /* v3.8 (items 4+6): আসল Google ছবি, চারপাশে হরেক-রঙের রিং */
-        pic.style.position = 'relative'; pic.style.overflow = 'hidden';
-        pic.style.background = 'conic-gradient(from 0deg, #ff5f6d, #ffc371, #f9f871, #6bf178, #35a7ff, #b388ff, #ff5f6d)';
-        pic.innerHTML = '<span class="bn-ini">' + ini + '</span>' + '<img src="' + esc(gpUrl(PROFILE.photo)) + '" alt="" referrerpolicy="no-referrer" style="position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); border-radius:50%; object-fit:cover" onerror="this.remove()" />';
-      } else {
-        pic.style.background = ''; pic.style.overflow = ''; pic.style.position = '';
-        pic.innerHTML = '<span class="bn-ini">' + ini + '</span>';
-      }
-    } else {
-      pic.style.background = ''; pic.style.overflow = ''; pic.style.position = '';
-      pic.innerHTML = BN_PROFILE_ICON;
-    }
-  }
-}
-var googleSignInFn = function(){
-      var n = document.getElementById('googleNote2') || document.getElementById('googleNote');
-      n.style.display = 'block';
-      if (!window.Capacitor){
-        n.innerHTML = 'Google সাইন-ইন শুধু Android অ্যাপে কাজ করে — ওয়েব সংস্করণে নিচে নাম দিয়ে প্রোফাইল তৈরি করুন।';
-        return;
-      }
-      if (Capacitor.isPluginAvailable && !Capacitor.isPluginAvailable('FirebaseAuthentication')){
-        n.innerHTML = 'দুঃখিত — এই অ্যাপে Google সাইন-ইন প্লাগইনটি পাওয়া যাচ্ছে না।';
-        return;
-      }
-      n.innerHTML = 'Google অ্যাকাউন্ট বেছে নিন…';
-      faCall('signInWithGoogle').catch(function(e1){
-    return Capacitor.nativePromise('FirebaseAuthentication', 'signInWithGoogle', { useCredentialManager: false });
-  }).then(function(res){
-        var u = (res && res.user) || {};
-        var name = u.displayName || (u.email ? u.email.split('@')[0] : 'ব্যবহারকারী');
-        PROFILE = { name: name, email: u.email || '', photo: u.photoUrl || '', google: true };
-        try { localStorage.setItem('di_profile', JSON.stringify(PROFILE)); } catch(e){}
-        renderProfileChip(); renderProfile();
-        toast('স্বাগতম, ' + name + '! Google দিয়ে সাইন ইন হয়েছে');
-      }).catch(function(err){
-        var msg = '';
-        try { msg = (err && (err.message || err.code)) || String(err); } catch(e){}
-        if (msg && msg.indexOf('No credentials') >= 0){
-          n.innerHTML = 'এই ফোনে কোনো Google অ্যাকাউন্ট পাওয়া যায়নি। ফোনের Settings → Accounts-এ গিয়ে আপনার Google অ্যাকাউন্টটি যোগ করুন, তারপর আবার চেষ্টা করুন।';
-          toast('এই ফোনে Google অ্যাকাউন্ট যোগ করা নেই');
-        } else {
-          n.innerHTML = 'সাইন ইন হয়নি' + (msg ? ' — কারণ: ' + esc(msg) : '') + '। আবার চেষ্টা করুন।';
-          if (msg) toast('সাইন-ইন সমস্যা: ' + msg);
-        }
-      });
-    };
-function renderProfile(){
-  var box = $('profileBody');
-  if (!PROFILE){
-    box.innerHTML = '<div class="card" style="text-align:center; padding:26px 20px">' +
-      '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAC81klEQVR4nOydeYAcR33vP1XdPffMHrolS5Yt3/eNjW1sgzlsDDZgIJwhkOQlIQRCgOQBebl4hBAI4UGSl7yQBAIJl8HcYGxOm8s2tvEt+ZasW3vNPd1d9f6o7tmVLMkrabU7u/P7wFh7zMz2dFdX/ep3fH/q6MKzLYIgCIIg9BV6rg9AEARBEITZRwwAQRAEQehDxAAQBEEQhD5EDABBEARB6EPEABAEQRCEPkQMAEEQBEHoQ3xQc30MgiAIgiDMMuIBEARBEIQ+RAwAQRAEQehDxAAQBEEQhD7ElwwAQRAEQeg/xAMgCIIgCH2IGACCIAiC0IdIGaAgCIIg9CHiARAEQRCEPkQMAEEQBEHoQ8QAEARBEIQ+RAwAQRAEQehDxAAQBEEQhD5EDABBEARB6EN8JWWAgiAIgtB3iAdAEARBEPoQMQAEQRAEoQ/xJQIgCIIgCP2HeAAEQRAEoQ8RA0AQBEEQ+hAxAARBEAShD5FugIIgCILQh4gHQBAEQRD6EDEABEEQBKEP8SUAIAiCIAj9h3gABEEQBKEPEQNAEARBEPoQMQAEQRAEoQ+RMkBBEARB6EPEAyAIgiAIfYgYAIIgCILQh4gBIAiCIAh9iBgAgiAIgtCHiAEgCIIgCH2IKAEKgiAIQh8iZYCCIAiC0IdICEAQBEEQ+hAxAARBEAShDxEDQBAEQRD6EDEABEEQBKEP8SUHUBAEQRD6D/EACIIgCEIfImWAgiAIgtCHiAdAEARBEPoQMQAEQRAEoQ8RKWBBEARB6EPEAyAIgiAIfYgYAIIgCILQh4gBIAiCIAh9iJQBCoIgCEIfIh4AQRAEQehDxAAQBEEQhD5EDABBEARB6EPEABAEQRCEPsSf6wMQBGHv7Cs91x7A6yygDjbPdy9/aOqP1F6+n+bbCILQA4gSoCD0NJN3aLqQK0CrZHHf/SnYvay2UWT3+vP9/lUFvqeesqrvaUxYmxgCdnKh3/NvKTEBBKEnkTJAQeghlJqy0Cf/pgtqFLmvjbGEIaDc97FJTQGL7ynUHoG9gbImm1GYaa7DCjDWMjpmdn+NhTCa/Eaj8DwwFnwffN9ZJYHv3mTy+FX3cxyoISIIwuFDQgCCMAekC/3URd4at8iHocVYiGOLhe6iPljReB4U8prVR3h0Ire4r1vrY4zFGFh3tE+lrIlj997GwBErPQoFhTHTNPeV+9tPbIyJzaSXIY7hwQ0hYWTJ+IrNWyOe3GbIZWDHTsPOXQatYNeYwRpLGCkU4HnuPYLAGQyet8fnFsNAEOYEdULphXLrCcJhZLfF3rpFOYzdQh/FbvHzfUs2o6mUFKtWeuQKiqNX+xSLmqOO9CiXNSuWuoXc82FoQGOsCwX4nsJiQSmixHjoLvQKOh3bNQgOhGxWPcVg8IPUIFCY2L2v9qBWszQazmPwxKaYTsey4aGIVtuy4ZGQdgc2bYoZrxoaTUsckRg3zmMQBAqtJ8+RRQwDQTjciAEgCDPInot9bNxCH0YQxRbPg2xGsXjIY8VKjyOSx1FrfQbKmpUrPCplRTaj0Nrt/KPI7e7D0P1rLJh48u95XvLHLQQZt8tOw+7WukVbazUZsH86kgU4Cp/yY9rtyenCGPcAUBq8JPSQzSqUSkIBOK+GMTBRNWzbYRgZM2zcFLFpU8wTT0Zs2RqzfYeh0TTEcfLaADKJx0Ap8RQIwuFADABBOASmLvjWQhhCGFnC0KI1FAuaJYs1a1b7rFvrc+wxPsuXeqxc4TFY0W5xVoooct6AMHS7amPdguoWQ4XvuZ2257k/FEXud52OZXTcoJRCK3hyS0y9YdBaYa0zDh56JGKiavD09FwANonpH39s0DUmLO541qz28D1FbCzFgqZUUpgYAt8ZK7Fxu3tj3bF1jRXlXp9+liAAi/vctZphy1bDth0xjzwWseGRiMefiNi6zVCtGaLIfY5MRhEk5wHr/oYYBIJw8IgBIAgHwN4W/HbiYg8yMFTRrFrlccqJAaecGLBmtc/ypZpy2cP33PPCJM6fLuKeN7kw+r7zGmChVre0WoadI5axccP2HTGbt8QoBQ9sCDEWmg3Lps0xWoFSitEJ535Xib9f4f7Wgd/kqpvMl6IVDA1qPO129YsXa5Ys9mh3LMceHVAsQLGoOHptQC6nWLVC4/uKwYp2VQW+++wmhk5i6MTGGQaZjPt7fuAMinrDsGOnYeOTMQ882OFX94U89njMyLihmRg42cxk6EA8BIJw4IgBIAj7JFlEFejEvR2GlnbHJbhlAlg8rFl3tM8pJwacenLA2jUew0OafF4TR5ZO6BY7E7v36C50vnOLt9qWiapl89aY8XHLY49HPL4pYscuw9ioYeeIodWy1JoWG6cZ/0mJHm5RDjKq6/L3/afG+g9WB2Bvi2kYQZJuQBhZosgZG3FsMcnxeL4iG0ClpMkXFCtWeJSLiqPW+Kw90mdoULNyuWagoikWFZ52CYZR5M5VFLmQQsZ358v3naE1Om54ckvMPfeF3H1fyPqHIrZuN7SazruRzTqDQCmXUOlOlUxvgrAv1Anlq+QOEYQ90MotQsY4V3a77Ra9wQHNMUd7nH1GhpNPDFh3lMfiRR5BkHgD2m4BQ00uYJ7vFrhq1bJla8y2HYZHHo/Y8HDI1u0xW7cZJqqGdtstglq7h5+4/D1v0gDZszRwf18fDqYaEyr5fk+xoW5FQ5yULCbli3HsDBTPc9ULixdrli/VHHWkz3HHBCxbqlmVhEaCjMIYS6czaUD5yfnMZtx1GR03PL4x5r4HQu74Vci994fsHDGEIeSyybn30tLJw3teBGE+IgaAICSkWejGuIW83YFcDpYv9Tjj1IAzTs1wxqkBy5d65PPQCaHVcgucVi75LZt171Gr2a4L+/4HQ+5fH7LpyZjtO5Ms+DjdLbv4ue85g2O3BX5KNvx8ZKqeQVpKmH6uKHbJjdGU5MhcVjE85HHESs0xRwecdlLA6tUey5ZqBsoa7UGnM2lk+f7kOY9C2DliuPf+kDvuDvnlXR02boyp1gxBoMjlJpMjJXdAEBzqRDEAhD4mXfTjGJot59LOZRVHHenzjHOyXHh+hqPXegwOahTQaLpdqdrLgr9pc8wD6yPuvrfD/esjtm2PqdbcYqU95xGQcjdHahQoRVdT2ExJonSeEEupoBlepDnuGJ9TTww46cSAI1d7DA64XIT2FIMgCCCfUwSBYqJqeHJzzM9u63DLz9o8uCGiVrMonT5HPAOCIAaA0HekMf3uTr9tKZc1xx/rc9EFWU47OWDdUT4DFU27Y2m19r3A3J8s+A+sj9i0OaZWc7dTkNm9jE12ntNjX2WUnRBMbMkVNMuXaI47NuDUE31nEBzh8i4s0NzDQMvnoN2GR5+IuP/BiFt+1uaue0J2jcR4niKfkzCB0L+IASD0BUpN6ud3OpZmy8WJj1zjc+nFWS67KMuRa3xyWedmbjSdfn4up8jnd3cx35m6mDftvuBn0xp8XAx8Prvve4n02qEmczJSgyBfUCxb7HHGaQGn7xGiabd3v465rDMotmw1/Py2Nt+5qcWDG1yJZDaryGdVN+9DrpvQD4gBICxoUnd7GLrdoVKWVSs9LntWngvPz3DCsT7lkqbVtsnvp+wcO/DwoxG/vLPDnfeE3HtfmmTmwgSZPRb86WrtC4fG3gyCdpuuXPIx63zOPD3gzNMCTj4+oFye6smxZLOKQl7TCS2PPhbx89s63PiDFusfjpIEQhfaEa+AsNARA0BYgLjSMouL63falsWLPU4/xeeK5+Y4/dSAJYtc/Xqj4XaI+bwil1XUaoaNm2N+fluHW37W6e4QfU+RzbrY8e5lZiClZnOJ2qNMM/UQWPI5xdojPc7v5nK4EsQostQbTqQon1MU8jBRszy4PuI732vx81s7PLnZoDQU8q4Sw3kF5DoLCwt1YvlFMqqFBUG6EEQxNBous/z4Y3wuvyzLZRfnWLXSBXvrDUsYWQo5RT6vaLXh8Y0R3/9Rmx/c3GbzFkO1avCD3WPE/ZisN9+YmkOwZzXHssUe554d8PzLcxx/jGua1O5YanWLVlAsKHxfsWs05qe/CLnhpha//FVIo2Ep5BWZjHgFhIWFGADCvCd187cTN/7AgObsswKuuTLPWacHlIrKqeq1LYGvKBVdCvpDD8fc8vM2P/2FS+Kr1gzZjJL68QXEbnoOoQsVZDJw1JE+55+T4cLzM5x6ckA2C/UpY6RcUkQRPPhwxFe/3uTmn3XYsi0mk3FGIcjYEOY/YgAI85bU7dtsOh39lSs0Vz43x+WX5botcmt15+otFRWBrxgZjbnl5x1+eEuH2+/sMDZmyEypE5dFf+HylOqPDmQzcOrJARddkOGyi3KsWuUGVa3mtBoKBbfgb94ac/PPOnz1G00efCjCxM5joD1XQioI8xExAIR5Rxrfr9Vdw51j1/lce3WeZ12YYXjIo9VyrWmDwO3kOh245/6Qb980Gd9FQSHvZGZl0e8/pnoGGk3XvGlJkifygufmOPfMDAMDmnrdSTFns85z1GhYfvmrkM9e1+COuyKaLUup6IxHqR4Q5htiAAjzBi/ZbdUbFk/DeecEvOplBc44PaCQU1RrbiIvFjT5vGLXSMwPb+7wje+2uPe+kFYb8jmX5Z/WmAvCbpUiLVcJcvRan8svzXDlc/OsXKkxsUsU1ArKJYWxsOGhiC9+tcmN329TrVmKSZ5ALIaAME9QJ4kBIPQ46cJfrVoGBlQ3vn/+uRmUgmrNZfKXSwrPU9y/PuQ7N7b44c1tNj5p8Dy329dS4y3sh255Ic4QaHcsi4c9zj8v4PnPyXHuWRn8wI3DOHadD7MZuP/BiC9/rcktP+uweWtMsaDJiiEgzAPEABB6FJUs/JZaDUolxeWXZnj5S/Icd2yAiV0XPe1BpewStn5xW4frv9ni9l+GjI0bCnlXujfp4pehLkwPrZwoUBjiwkkZxakn+0mOSZZySVOrG1ptS6moyeUUW7bGfPWbTb7yjTZbtsYUC4psRiWGgIw9ofdQJ5VfLCNT6CnSZLyJCZss/Fle/pIcJxzn02pDvZ7E98uKet1yw/fafOu7Le6+NyIK3c7M92QHJhw6aeKgtS70ZGJYd7THsy/JcvWVOVYs96jXDc0kT6Bc0mzZGvOVb7T4yjdbbNlqKJdcC+hIkgWFHkMMAKFnSLP6qzVL4MMVz8vxiikLf61uyOUUpYJmZDTmRz/p8PnrnJyr77uM7bSxjyDMNGmuQKtlabYsK5Z7XPPCHFc+L8fKFZowhGrdkJtqCHyzxRevb7Jzl2GgotFaxqfQO4gBIMw56S6rUbcY4LxzMrzm5XkueEaGdttSrblJtVLSbN4ac/03WnzzhhZbthg838X3JZNfmC2UotuJsNk0DA15POuZGV7x0t2N1XxWUa5o1m8I+a/Pt7jxB20aDUu5LDoCQm8gBoAwZyjl3P3NpqXRgrNOD/jNXy9w7lkBSsHYmHP1Dw4otmw1U9yq8V7i+4Iwu3SVJyMnIlQqKi6/bDJc1Wg61clSUZPPwYMPRfznfzX5zvfaKAXlopIwlTCniAEgzAme5ybOiZrhuHUBr35FjssvzVIoKMbGXHLfYMUp+H32i02+9NUWW7ZJhrXQe6SGQBw7AaFikrfyxtflWXOEz0TVJQtWShrtwy9u7fCZzzf56S865LJOjjqK5vpTCP2IGADCrJLG+SeqluEhxbVX57n2JXkWD2tGxw3WwMCAolG3fPcHbb7wpRYPbIjcjl8WfqHH6Zas1gzLl3pcfVUuSRbUjI07xcqhAUUYwbdvbPGZz7ZY/0jEQFl1XysIs4U6qXy1TKfCYSfdJaWyvc97doY3vj7PcesCxsYM7Y5lcECjNHznpjb/+dkW69dHZDKuU5/U7wvzCd9zOQL1hmHFMo+XvjjLr12bp1h0Hi6AoSHN6Ijhv77Y5HPXtbqqgiBhLWF2EANAOOx4nqunrtUtJx7v8z/elOfi8zOEoQsBlEsuRvqTn4d85vNNfn5b2BXvkRi/MF9Jc1zabSc3fMKxPq94WY4rnpvF92F01FW1lEuK+9fH/PMnGvz4px2CAAo5JWWDwmFHDABhRkmE1LA4VTXtuXr+gQHFq67N8cqX5cnnFOMTFs937tD1D8X81+ebfOu7baLIKfpZ3MI/9f0EYb7wlPtAOyOg3YELzg143avynH9eQKNhaTQt5ZLG9+GG77X5xKeaPPpIzMCAe5dY7gPhMKFOFgNAmCkU3RnK86GTuEAvviDDH/xukWPXeYyOORnVgYqi2bJ8/rom/3Vdi5ER40IATImDTnk/QZiXTFm5tXaPiarF9+CK52V54+sLHLHS5QfEMQwNKcbGLf/6Hw2uu74FynWyjOMkBCb3hDCDqJMrYgAIM0ca6x8bt6xcrnnTrxe48nlZrIVq1VAqaTIB3PzTDv/8703ufzCiVFRkAlFKE/qDtJvlxIRl8WLNr786z9UvzJLNKteeOuOEhH52W4d/+fcGd94VUalM9rIQhJlCDABhxkjjna225QWXZ3jzbxVZucJjZMyglcvuf+TRiH/7VJMbvt/B9yTBT+hffM95yWpNyxmn+vyP3yjwjHMy1BuuBfHgoKbdtnz6s00+9dkmUei8AWIoCzOFGADCIZN2URufsCxfpnnzbxd4weVZmi0nhDJY0YSR5avfbPOvn2wwNm6piBqaIHRVBWsN19Hy2mtyvOHVeRYv0oyOWTwPhgYVd/4q5CP/2OCuX4k3QJg51MmVa8QAEA6aNMO/2bI8/zkZ3vzbBVYs04yMTib53fmriL//xwZ33ePc/b4v9c6CMJVUH2N8woXOfu+3Crzg8gzNlqXRsAwMaMLQ8p+fbfHpz7aIYksxL94A4dAQA0A4aHzfJTSVi4rf/x8FXvriLPXG3iesMHQ1ziLkIwj75ilhtL0Y1LfeEfGBv6vzSFIpYK3cU8LBIQaAcMCk7VHHJywXnR/w1t8rsO4oj5HUZZns+sVlKQgHTppIOz4+NaQ26Q0YHNRUq5b/96kmX7y+RTZQZDLiVRMOHDEAhAMi3aFEseU3XpvnN16Xx8auhW+lrIhiy6c/2+I/p+z6xU0pCAfO3rwBy5a63IBsBiplxbdv7PChjzUYHzOUy9JTQDgwxAAQpo3vu13/sqWaP3l7kWc9M2Bk1GJxiUoPPxrzgb+rc9svIwZk1y8Ih8zUstoVyzV/8odFLn5mwETV0unAomHFo0/EvP9DdW6/I2JQQgLCASAGgLBPUs0Rrdw3Y+OWiy8I+JO3F1mWxCXzOchmFddd3+L/fbJJrWYplRRx5F4ruiWCcHBMvXd8D9pt10fjpS/O8du/kadYcKJB5bLCGMs//VuTz32hRTajCAJREBSeHnWKGADCfvCSWuUwtPzG65zLP4os9ToMDirGxw0f/j8Nvn1Th0pJ4Xtu4hEEYWZJKwXGxiwnnejz7ncUOOkEn10jFt936prfuanDhz/WYGLcUCpJSEDYP+qUykvEABD2iue52P7QsOa97yxw8TMDRhOX//Cg4pd3Rrz/w3UefcwwNDhFrlQQhMNG4Lv7Mp9XvOV381xzVZZ63dJqw+JhxWNPxPzlXze46+6IoSER2hL2jRgAwlNQuCY+4xOWM05zO421R3rsGnEu/3xO8d9fbPF//7WFsVY6lwnCLON5EEVQr1uuuSrDW34vTz7negoMVBStluFj/9Tk+m90KJcUSkk+jvBUxAAQdkMnQcORccO11+R4x1vyoBTVqmVwQDE+Yfjw/2nyne91GCgplCT6CcKc0E0QHLOceILHu99R4MQTfHbuclUC5bLiC19u86GPNshlFYEv4Tlhd8QAELqkqn7ttuUtv5vnlS/L0UpamC5erLjr7oi//ECdxx5PXP6RJBcJwlzj+1CrW/JZxdt+P881L8oyMuKkhQcHFD/5Rchf/U2DsTFDWfIChCmIASAAbhKp1pz78H/9SZELzw8YG3dDY3hYcf3X2nzkH5q025ZiQSYRQeglUuO91bb82stzvOW387Q7llbLtRh+YmPMXyR5AYuGJGQnOMQAELqSvseu83jPuwqceLxzI6Ylfh/75yaf/UJL3IiC0MMo5fJ3xquWC88P+NM/LjA4qBkdtQwOujDe3/59gxu/32FwIEnaneuDFuYUPdcHIMwtvg8jo5aTT/D5Px8qc+w6nx07XLy/1YI/+p81PvPZFqWCwpMSP0HoWawFY50U909/HvI7b6tx3wMRy5cqxsct2Sy8/y+KvOTFWXaOWpR2RoPQv6hTKi8VI7APUQqUhrFRy4uvyvD2N+fxA6g3XCnR/etj3v/BBvevjxkaFJe/IMwnfM/lBZTLine8Nc/zn5NhZMyiFRSLis9d1+bj/7dJNusMe0nk7U/EA9CHpFb/xLjlFS/N8qfvKqA0NJowPKT4yc9D3vauGhselsVfEOYjUQzFgqLdgj/9qwaf/lybcsnd+NWq5ddfneOdbysQhhCF4MlK0JeoU8UD0Feki3+9YXnHW/O87Jos4+NO3GfpYs3nrmvzN3/XIJ9L5EQlWUgQ5i1auXt+15jl5ddk+JN3FGg0XHLg8LDijrsi3v2/6tQbllxOyf3eZ4jd10do7Rb0Ws3yx28v8IqXZRkdtWgNpYLiH/6lyYc/2qBYUPi+LP6CMN8x1rn3Fw0pvvzVDu/5swbttgsD7NplOet0n799f5FCQVGvW3xvro9YmE3EAOgTtHaa/tqD9/5xgZdenWHHDpcYVC4rPvTRBv/4iSaFvKiGCXOHJKXNPBZnzA8OuF4B73h3nUbTVQbs2GU55SSfD/11iZWrPGp1iydGQN8gBsBCJplMPQ/aHUs+D3//N0WuvirDzp2WYlHRbsN7/rzOl7/WYemwJk5bicpEvLBIOjp2v576b6+gIEzFpXrt2OYzybmMYli0SHHfAxFvfUeNhx6OGR5S7BqxnHCcxz//nxInHO8xUXXNhaa+VliYqFMHJAdgIeN50GpBIa/40PsLnHKS6x5WKikaDcs73lMXcZA+QiUx4V7rGa81NFvwipfk+MnPO2zeYggySKH6YcD3oFq3lEuaD7+/yMknuT4f5e6cUOPe+wwDA0gC8AJHnTrwMrnFFihu8bfJ4u9u9JERS6WiqNXc4n/vfTEDA5Lpv5DRSb23MS7juxNagsAlefaCEaCUW2gGKorP/2eFj3yswZe/1mFgQJLSDhe+D83m5Nxw6skeO0cspWJqBDS4975I5oYFjoQAFij7WvwHBhSjo4Z3yuK/oFHKjQFrXT34xISl1XLX/+wzA1au0ETR3MXctXbH53kQBNBsWZ59SYahQbjk4gzZrOp+hvQhzBxRBLmcotG0vPO9dX55V8SiYZcIWCgoPvS/C5x8ksf4+JRwgLDgEANgAbK3xX/XiGXRsOL+B2Pe9OY6D6yPqVRk8V9opItmJ7SMjbud/gXnBvzB7+X5+N+V+OQ/V3jmMzLUG3ZOE+6qVcvomDNMdu4y5LKKK58fMDpmOP1UzbqjPbbsMlSr7nOMjllJTJ1h4thJfbda8AfvaHD91zosWTzVCCiKEbDAkRDAAmN/i/+998W8492u5jefF/fqQiNtCFOvW9Ye6XHl8zJcclHAyhWKSgV2jcD7P9Tgu98Lu6Wesx0CsDjRmedcmiWfhVJJUcjD4sWaZ13k02q5sXn3PTH3PxCDUmzfERMEipt+2GFsTLLUZ5q0PLjZtLzrD/Nce02GHUmScJonJN7ChYkYAAuI6Sz+jaYIfixEPM/tqoeHNK9+RZYXPDfDksXO/e/7sG0bvPO9dR5+NGZ4UBGbuYn/p/H+s88I+Mv3Fliy2IlSWZzhkiYo5nKu8ZTnga81f/vRFtd/o4VWkhd4OFAKsO5a/PEf5nnZvoyAiiQLLyTUaWIALAhcnb8ln1P87VMW/4h3vrshi/8CJJ24J2qWi58Z8Ae/m2PtWk21aml3oJCHkRF4x7sbPP5ERLk897s4pWCiali10uMv31vkhOM1tdrubuYohmwG6nX4i/c3+NmtIQMViVgeTlLjq9FwnoCXXZNh5y4XDmg0LO98d537Howpl2QOWSiIAbAA0MpNmJ6Gv/sbl9G7K0n4e+DBOFn8jSz+CwytILYQdixvfF2e174qQ2wszaYzCAMfWi3FH7yzziOPRpRLvbN78zzncs4XNH/2Pwucd5am0XLHbS0EgWLbNsN7/7LJw49Ekq8yS0x6AuBdb89x9QszjI45T0CzaXnrO+s89IihVBSl0IWAL0oP8xuVuESbTct7/jjP6ad57NjhSv1GRg3v/rMmtYalkNdywy4glHKtmdsdy//8owLXXBWwa9TZ8r7vSv6yGc0HPtxg/UMxQ4O6pxbQOGlWMzJmeXKzxT9fESchgDiGXA4mqrBxo6FU6q1jX8hY68ZWsQh/83ctli3VXHiBz/btlqEhxbvfmeet72zQFG/igkB8avOYqY19/viPcrz4yoCdO53IT61mefefNRkdMxQk4W9BkV73MHSL/4uuDNixy/V0SBO6KmXF9d/o8O0bQwZ7NHkrjKBcVJx0oqbVcq1rM4GiXFKEoWX1KsURR2jabeftEGaH1AjI5+B9H2jyq7tjFi1SjI5Zjj3G40PvL1DIK9ptN+aE+YtcvnmMVi7x64/+IMe112TYOTKZtPPO9zS4976YQkEW/4WG1q6h0x/8bp6rr/IZGZ2Mn1sL2Sw8scnyb59qUyyoniyfU4ns76LFmrVrNLmc4he3xrz9fzb4j890MAaWLdMcucajE85tyWI/Ygz4vqJWt7zz3W4uWTTsjICTT/L44P8uEPiKKJJrM58RA2Ce4vswOmZ52TUZt/jvsuSySQJPsviLktrCw/NgfMJyxfMyXPuSgF0juyfPGQO5nOa6L3fYscP0jNrfnmgN7bbl5OM96jX48/e1eNefNrjzVxH/799bvPltDe78leGMUz1ig0Qq5wA3lhKxoPc0uO/+mMGK6x1w+mkeb31zjmbLPVeMgPmJOm3g2h6cHoT94fswMmp58ZUB73lXnomaRSvX1e89f97khhtDFi9WhOFcH6kwkyjlBH6WL/X4p48WyOfZTc3PWshkYMsW+N231el0end35j4LHLdOs3OX5ckthsEB1f1dvW7JZhUnHOfzwPqoZz9HP+B5Lsy4aqXmnz5apFR0IcYlixWf/1KHD36kxWDFlZYK8wvxAMwzPA8mJiynnzJpgad10x/4cJObfhCyaJEs/guRtIb+d96UY3hI0ensvvNKd2zf+2HEyIjpafU2ayETwIMPxYyNW4YGXajCGJfDUCg4KeBf3RPK4j/HpAmbTz5peNd7GlRrLgFw14jl2sQDOTomaoHzETEA5hGep6jV4NhjPP72/S4G125bli5WfPLTbT7/5d5N+BIODa2h0YAzT/O56JmuZeueinie53IDbvlpSDarsD2+I7PWVSr4/lNDVS5vQZHPyRTVC8QxlEqaX91teN9fN8nn3Hgbm7C84605XvzCgJERi++LtTafkDLAeYLWTuZ1YEDx7nfmKJcU4xNu5/T560I++ZkOi4ekXGohY7Fc+5LsXiV8jYFCAe651/LIYzHZjMLMg+De5OfY+zzkPoPMUb1AFMHwsOJnt8b8zUda/NEf5Kg3LM0WvPX3czy+0XL/A4ZiQcIB8wUxr3sYNeVfBXTalj/9kxwnHO8xMmZZtEjx81sjPviRFrnspEaqTJcLB4Wr9mi14JijPM4506PeeOruPxXPue+BmFbT7c5kHAgziQLipG3zF74c8qnPtFmySNFqWbIZxf/+sxyLh6HTcaJk6WuE3kUcNj2OAnwPdo5Y3v4HWZ75DJ+dOy3DQ07l768+0CKfcx4CY3Y3GoSFgdbO+Hvm+QHlMoyNP7U9rlJgYnjoYYOaYtbLOBBmmjiGxUOK//jPDsuWaq6+KmD7DsuiRZo/f2+Ot76jRRxPqjrKGOxdxAPQ4/hJ2dfLXhLwipdlGBt33dLGxy1//bdtxpOWr71Y6y3MDMZAPg/nnqMJ91F3rRS0O4otWw2e15ulf8LCwVWcKD76D23u/JUrOR4ft5xxus8fviVLq927FSjCJGIA9DCeB9Waq7l9+1uytFpuVs9m4H0faPHg+phyWWr9FzJpudyypR5HrfHodHiK+pq1SalW3TA2avA9JQaAcFix1pUjh6HlvX/RZNeIoVCA0VHLtS8NePlL3WbFl9bNPY0YAD1K2t1vcEjxx3+UAwvttkvC+Yd/afOTn0cMDkrG/0JHKTfJrlqpKJXZ5/XW2rWCrjWeaiAIwuEgLTvdNWL58/e1UMo1oBoZsfyPN2U4+0yfav2p+SpC7yBTRY9iLYSR4j3vzLF2jWaiBosXK77ytYjPfTF0fbll8V/wuNi+YvURHpmnUfXTCrSI5guzSBxDqai58y7D//mHDuWy6pZw/tm7syxZlPRykHHZk0gZYA+SKv399m9kuPACn527LIMDil/dHfPRf2yTy4qLt69QlmVLn/4+NXayfl4QZos4hkpFcd1XQtat07z0ap9duyxLl2je+fYcf/zeFgFMti4VegZf5orewvNgvGq58Jk+v/66gNFx61qjTlje98E27Y4ln0usbLl2fYFSUCyp/c6dsXHqeZUBRbVm8KS+R5hFLE6K/KP/2OHoozSnnuwxMmq56Jkeb3htwL/8e4fhIfFa9hoSAughXIMUWLZU8a63ZYkisAbyOcXffbzNY4+bnu3uJhxezH4SPdMSwEJeMzjgRFgkA1uYTax185cCPvBhV51UyLuGZb/+moALL/AZn5B8gF5DDIAewgJRDO98W5ZlSxX1OgwPKT57XciN34tE5rePeboYqrGQzbpkwakNggRhtkjLVR973PB3H2+Tyzk56iiGdyVzmssHmOsjFVLkUswx6Tzt+zAx7qzli57pMzpqGRxU/PLOiH/5RIdKSe0m9CP0B0q53dXOXXb/194CCo492pMxIswJClelMjSguPF7EZ+7LmR4yG1kUq9mWrKcqpsKc4tECnsA34Nq1XLh+R5veG2GsTFLPg/j45YPfqQD1qL1pOtfrll/oRTs2BFj7b7brWkNYQdOOVlTKipMLONEmH0UzhNQKSn+5RMdTjhOceopPqNjLq/p9a82fOI/Ogwl+QAyRucW8QDMMa7OG0pFxe//brbbEjWTU/z9x9s89pgln9cS9+9TjIHAVzz2hKHV2rf7VClotS1Hr9Uce4xHS1ytwhzh8gFcM6oPfqTDWJLIPD5uec2vBZx6ske16rqbCnOLnnTGyGMuHkopmi3F7/12hqPWaqpVy9CQ4kvXR9xwU8xAV+xn7o9VHnPz8H3Ftm2K0TH22gkwxQmzwMXP9AlDUGruj10e/fkwBgp5xaOPWj72jx3yeTeP+b7i7W/NUiymuSpzf6z9/JA9whziea6877nP9rj6RQGjo5ZyGR59zPDvn+xQLqn9Zn8LCx/X5Q927Iy5/8F4vxoQWkOzabnkYp8VyxSdEEkGFOaMKILBQcV3b4r57k0Rw8OKiQnLySdqfvMNGao1K16qOUZO/xzhmrfA8mWa3/mtgEYimWli+ODftanWnI62CP4ISrks/5/9wnSTAvf1vHYHVq6EK18wOaYEYa5IKwM+9k8dHnnMUCopRkYs17zI58LzPapVGaNziRgAc4TS0G5Z/sdvBixfpmk0YXBA8ZnPRdx+h3FNfiTuL+CU1nJZxa23R2zdaslk9m0EaA31uuXqqwLWrNY0W9KVTZg7Ug/WyKjl4//YcYt9YtD+/u9kKJelbHUuEQNgDvA8V/L33Mt9nne5K/kbGIC77jH81+c6DFSkw5+wO5kMbNtm+P4PY/L5fYtBpUmlixbB7/xWNskFmN1jFYSpxDEMlBU/+XnM9V91TcyqVcvRR2ve9OsSCphL5LTPMkpBpwMrlit+500BrZZzgYUhfPwf24Qh0s9deAo2SfC7/ushoyP7Twb0krLSyy7xePlLMoyOW/x9VxAKwmEnNq7S6ROf7PDII87DOTZmufpFPhdd4FGTcNWcIAbALKO1E8Z4w+syrFyhaTSc6/+/Phdx1z2WYlHL7l94Ck7pT7PxSct1X4kol/Y/TrSGWs3wW28MOP9cn7Exl4EtCHOBtW78Vavw8f8bopNcFmvhf/xmhmzGeT3FWzW7SBngLD48z7m+LrzA4/nP9RkZtQxUUtd/RGVKK015yGPPh4ndLuqzXwi561eGcol9GgFpsqBSlr/80yxnn+kxNmYJ/Ln/HPLoz0ccu4ZBP/lZzPVfixgacvPhccdoXvWKgIkqeHruj7OfHurMwV8TZ/MsoJRzg2UC+PhHsqxa6RK0shl46zvaPPCgpVjc94QuCOB29q2WZe2Rmo9+KEcQWMJo36I/xrj8gXZb8Wd/2eZnt8YMDSqwzqsgCLOJUm5M+j78w0ezrFyhaXcsGR/e9s429z9gKEjDs1lDQgCzhNZQq1te8TKfdes01ZrT+v/at2LuudfI4i9MC1dWpdjwkOHDHw0JAoXWLkdgb2jtck4yGcv7/zLLq16ZoV63dEI3CYvLVZhNXCjAqQL+x6dDMhmII8hk4U2/Ech4nGXEAJgFnEALHH+s5tqXBoyNWUolxSOPGv79kyHFoli8wvSJY6hUFDd+L+SvP9ghm1Voj32OIa1dkqmxlre+2ecv/1eOJYsVo6OWKHJJg5KFLcwW6fi96aaYG2+KGRpSjI7Ceed4PP95PhPSNnjWkNt+logi+M3fCMjn3Q2QycAn/zNkPMnQlqx/4UCIYxgYUHzrhogP/G2I7yuyOfbZLlprN8bGxy2XXKz5+EdyvOkNGQYqMDZuaTbdAPS8SYNg6kN2ZsJMYm0yB346ZHTMks1Co2H59df6LF4sKpazhRgAh5lU7vc5l2kuvMBjfNwyMKC45acxN30/piI1/8JBEsdOavU7N4b84TvabN4MQ0POm7S3MaVUMh6rlkLR8ptv9Pn4R/O89c1ZTjnJ1QmOT1jGJyyNpqXZcp6rWt3SbImFKswc1rpQ1sOPGL5wXUS5rGg0YdUKzWtfHdBoiDbAbCBJgIcT5WKzmYziYx9xZX/ttsXzFG9+W5vHHzfkcvt23QrCdPA8Ra1mqVQ0v/VGnxe+wENrS73hxtbedvDWTiYIFvKKVlvx6KOGe+41PPKo4fEnLO22RfuKUhFaLXjk0Vg8VcLMoYCkFPDjf5/lyDWKdtspB779XW3uf8C1RZf58fChzhx8ldzShwnfh127LL/1Jp/fflPAtm2WZUsV//bJkH/+RMTggOz+hZkhFZNqteCsMzXXvsTnvHM02Ry025Z2OwkzqaQAKDEIUkNAKchmnEHgfq4IAkW7A7+41fKFL4Xcd38sbllhRvE8qNbggmdoPvC+gPEJGKjArbcb/uiPk4ZoYgAcNkQf7DChlHOfHnuM4iUv9hkbd4l/Gx52Lq+SJP4JM0gcu8m0VII77oq58y7DKSdpLrvE5+yzFEesUmQyrvQvji1xBKnln4YGdLK6dzqwZavltl/G/OCHMffcZ7BY8jlZ/YWZJY6hVISf/izmxu9pnvtsN1eec5bH5c/2uOl7seuLIhulw4IYAIeJtDXrK14esHiRYucuS6UMn/1CxMgYDA5I2Z8ws6TKasWCW6jvud9w56/aDA1pjjtGcdyxmnVHaYYXWRYv8tBJprWJYeeumJFdiocfNazfYFj/kGV01OIHrpubUmKwCocP31d85r8jLrzAx/fd3PjaX/O55SexzJOHER8x6mccraHRtJxxhuY5l3qMjlsqFfjZL2K+e1PMwEDS6U/OvXAYSAV+CgW3cHdCy+13GH5+W4znudBUsah2CwPU664kMI7B9yCbUwwMToYI0vCBIMw0xkK+ABsegS98KeINr/MZGbEcs07zwit8vvClmAHZMB0WRB38MKAADPzGa33yOWhPgKfh81+MnN41MpcKhx9rnJtfq8kFP/UStFu7PzebUeSydJ9jjPMMgIxV4fBjDRTz8NWvRbzwBR7FottEvebXfH50c0ythvNYScbajCKFFjNMqvh39tmas87yGJuAwQrc+D3Dbbcbif0Lc0JaGpju5tN6//SRLvrpcwRhNkl1AbbvsPzXZyMKeUWzCUuXKq66wqNWs/giDjTjiAEww1jrmv688lofpWwSDoD/+lyE1rKXEnqD1BOQPgRhroljKJU03/i2Yf1DhlIJajXLVVf6rFqlabWUVKHMMNINcAYfnqeo1uD5l3s841zN+DgMlOH7PzBseJikycXcH6c85CEPefTiw/PchulL18dks9Buw7Jl8PrX+LRaJJsoeczUQzwAM0gcQ7EAL73Go5UIWtQbcN31MZlAdlqCIAj7Iy0L/P4PDes3WEolGB+HZ1+qOe5YFxYQhcCZQ07lDOF5UKvBZZe4gVqvQ6UCX/ySK6kSRStBEISnx9PQbMEn/iNG62RjVYSXXu3R6SBhgBlEDIAZIo6hWHK7/3YbslnYus3yla9FFGTxFwRBmBaxcV6An/3cJU5XKjA+AZeJF2DGkdM4A3R3/89yA7RWd4ps3/imYdt2ZwyI+18QBOHA+OKXjKtQmeIFaIsXYMYQA2AGiGMolyd3//ksbN0G3/iWoVAQAQtBEIQDwRi34N92++5egEsv0ZxwnPMCiBFw6PguG1A4WFy7X7j4IsWxxyhGx2B4CP77CzFbt7l2rWIACIIgHBgKp/vzxS8Zzj5LY2IYGoTnPNvj4/8YUyhAFM3xQc5zxANwkHTNJuukU190pUccQ+DD2Cjc8F3Tjf2LiSUIgjB9FJO5ALffYbn3Pku5DNUqPPsSzcrl0Gk7L4DMrwePSAEfAr6GWh3OOVtx7jmKahWGhlzsf8sWFxZIk//kPAuCIEwfhVvg4whuuDHmjNN9JiZg5Up44RWaT/yHYXCQrry6cOCIB+AQsIDScO1LvW5L1Xrd1f0HwVwfnSAIwvwmLQH83vctGzZYikXnBbjyCo/lyyAMJRfgUBAD4CBx7X5h3dFw2qmKWg3KJfje9w0bNiB1/4IgCDOA500RVMtAp+PUAc9/htNbkZLAg0dO3SEQx3DNizzyeVfmF8Uu9u/7UvYn9D5au8lVdlBCLxPHrrX1LT+xbN4CuZzrZvmiqzwqFamyOhTEADgIlHJW6IoViosu1NSTuv/bbrfc94ClUJDdv9DbWOsarUxMWKJIjAChtwl8GBuD79xgyOeh3oTjjlWceYbzAnjSKfCgkDLAgyB1/z/vcs3gIIyMOgPg6980hKEin5/rIxSEvaPUZFz1Gef5+J4zWnftsuK5EnoWY9zO/4bvGl56jSYTuHF81RUeP/lZjJFxe1CIB+AgiGMYGIBLn6VotaCYhwfXW+640yWpiEtK6FWUcolTixcp/vR/evzvv/Q4dp2i1RYvgNC7WAuZDGzZCj++xVIsuITr009Xbvy2ZPweDGIAHCBppv8ZpynWrlU0Gs4yvfF7lvFxcUUJvY21bqLshgBqEgIQ5g9auzBAJ3JjuFiESy9RtNuSDHgwyCk7QIwFz4errtRdq3R0DG6+RWL/wvxCa9d5TRZ/YT5gjKuuuv9BywMPuFbBtRo8+1LFimVIp8CDQAyAaaIArVz26bHrFKef7kr/ikW3+G9+0pLN4MQBBKFHUVMee/udIPQyWkPYcV4Az0uSsZcrLjhf05IugQeMKAEeAFq7AXfZpYpiEUZHdx+MKXJOhV5G690nSq2cJwBk7Aq9jY2hkHebrlf/mmV4WNEJ4TnPVnzr22BFev2AEHtpOiRbpjCCxYvg4gtd6UmxCPc9YHlgvSVfcOEBGX1CzzFly689aDTdQyn3aLah2XC/2/P5gtBLWCDIuJLAH9/ikq7rdTjpBMXJJyuarcS4lfE7LXwJmkyPVI3q3LMVK1YqJsZdPOqm71naHUUuNyX7X06p0INoz8VMzztX8bpXeShtabXh9a91jazuvMtNqN08FhnHQg9iLARZ+MEP4cVXOSM2m3XKgL+808mzEyPjdxqIB2CaWOtcpZdfrlCA77vkv1tvt+Sykvwn9DZau8X/OZdpPvh+j1NPs1jrGq2ceILlb//a4zmXaWo1iaMKvY01kMvCQw9bNjw0WRJ48YWKxcOuzFWYHnKrT4Ou8t9yOOVkRSNx///8F5atW10lgAioCL1KOn6PWKl48+9qwshSr0+GABoNCCPLm39Xc8RKJdnUQs+jNUSR88B6PrQTZdZTkjCAlGNPDzEApkGq/HfxRYmFGTnv0i23WNcRUCZLoYfRGlptOP98zdAQtNu7T5Ce5342NOSe05KaaqHHMca5/W+93TI65jyyKvHQaiUbsukit/k0MInL6fxnuIzTfB4eftRy56+c+0mU/4Sex8KSxRas3avBqhRgbfKcWT86QTggUg2WrVudJ7ZUcmGAU05WrFgumgDTRQyAp0Ept3tavRqOPcYp/+Xz8ItbRflP6H2Umuz6NzK6/5291u45nue+lglU6GWUcrbqzbe4fJYogkXDcNppThpYvFhPj5yipyEVnrj4IkWp5CzPVht+fisEgbiahN5Dqck2v50OjE9AqwM3/8SyY6d6yri11o3lHTsVN//E0kpek+6ipGWw0IvEMeRzcN99ls2bXUggilyPliCQxOzpIN0A94PCDbJSCS6+SNNuu93/xo2WDRsgl1NYGWRCj6CVK4HqdKDVcov6EasUx6xTnHQirF6tMPsJV5kY3vYWj40bLffd77KsNz1pCUPX7yKTcRnY0nlN6BWCAHaNwK/utlx5hWJ8HE49RXHUWsVjj7vQrYzXfSNKgPtBa5chfeopijWr3deDg/Djm6Fecx0B41hMKGFuSd38zaZb/FeuVFx4geL88xTHHAcDZVDaEseWdhtis/uOXin3s2LJctaZcO458JKrFeNVxUPr4We/sNzyU8vmzZZMxhnBxoj3S+gBLPge/PBHluc+R3UbBJ1ztmL9eksh79QDhb3jz/UB9DJKOZfS+c+AbMZNsLUa3HyLlP4JvUGqh95swvHHKa54geKiZyqWLrWEkVvwJ2qAnTQU9tUHwBiXSGUtoCyBD2ecCeeeC698uebmn1i+9W3Lg+st+by7ByQBVphL0gZBd98Djz1uWb1aEYbwjPPgS1+WMMDTIQbAfkhLTU46ydWZZrPwxEbL1q1uJySDS5gr0hr+8QlYugR+49c1L7xSUSpZGg3L2PiUBMADyPSZmjhlrfN6Weu8Ay+5Bp57ueYb37R88UuG7TugUna/F2NYmCs8z90HD26AY46BahWOWuuM4B07JFdrf0gS4D5QytVGr1nj4knNprM0b7/dDTDJ/hfmCs9znql6Ha58geZjH/F45SsBXGVKHE9m8h8qaQVBHMP4uPsbr3wlfOwjHle+QFOvu2OR+0GYS5SCn//cbcri2IVnTztVqgGeDjk1+0BrZwCcc/bkLqct2f/CHOP5UK3BwIDif73H411/pBgcsoyPJb8/TBn7aTUAwPgYDA5Z3vVH7hgGBhTVmjs2QZht0mqAe+6dVGY1xoVutZa5en+IAbAPjHGZz884DzpJFvRjj8GGDZZcDsn+F2aVdAEeG4NzztJ85EOaSy61TFRdlv5s7sA9z+mtT1Qtl1xq+ciHNOecpRkbk5JBYW4IAhgZgV/e6RL/Gg04+STFqpUiCrQ/pAxwLyjlJrilS+m6/ysV1y2tWlUMDkrykzB7pJPX+Dhc8yLFm39PA4bxMSeBOlfH5HnOG7BokeV9f6n5h3+Er3zNUi4nIi2y8xJmEa3httvhqisgip209bpjFE9ulqTtfSEegL2gtaujPvWUyVK/KHKZpp4nA0mYPdKFtNmEN7xe8YdvU4Shod2eu8V/Kr7vQmNhaPjDtyne8HpnMFsruy5h9jDGLfIPPeR0AfzEE3XO2e53Mhb3jhgA+0ApZwDApHvpgQddJYAYAMJskE5azSa89S2a33yjc7tb21uJTWmcdaJq+c03umNtNt3vZOIVZoO0N8CWLfDwI65Mtd2GE46Hctm1vRaeSg9NI71DFLmd/6mnuMk3l4MHHrSMjEgCoDC7NBpuQb3masuuEVfS14uLqlLu2HaNwDVXW976Fk2jMddHJfQTSjlv7R13Os9UqwVrVivWrnVl3L1kNPcKogS4B6n63wnHwdKlzp1ZLMLdd0MUOrlVWf+Fw432oDphee1rPF5yNYyO9obL/+nwfXesL7kadu7UfPozMeXK/iWIBWFGsJAJ4N573e4fnMf21JPhnrtBF2Tu3hOxifYgTQA8/XS381fK1f3/6lfi/hdmB993yXUvvkrzpjfC2JidV3X2rlrB8qY3us8wl8mKQv9gjFNsfewxeOIJV60VRXDWmW78ydz9VMQA2IO0M9oJx7sugNmsiytt2oyo//UIWitUL/rBZwDPg4kJOP8Zmt/7XUWtZlHz8C5VGmo1y+/9ruL8Z2gmJhauWJBSCq0X5nicb3i+27Ct3+Dm7lbLibktWuQ2dgt02jhoEmVweYBbVMJQsWiRYu1aRavtBtH6DVCvKTxv7o+x3x9KKRqNNKY398czkw+tFa2WYuVKxTverrDYeZvBrFTSMAjLO97uPlOrpRbkNWt3XNjQGaXymOuHQnHffarrzV20CNYeqeh0lFyjPR7zcG9xmFC4VqohrD2S3SzG++5jchJW+30X4XAwZcy2O3D66Yqj17r8jG5iz3y+LorJunkFf/gHisWLXanffE5cStU0Fy82/OEfKFBTygPn+fWCyQ6MR69VnH66MwR2m1+FWcdYCLKw/iHXuE1rCHw48USnDTAfjenDiS8DdZK0+9+JJ7pBo7UbROsfgiADXe+/nLNZR2unff+G1yte9xo38X7w7+BHP3JJmsYwr6+LTlz/v/lGzTnnmq6q3nzH82CiCueca3n9azX/+m+GSiUR0prn16teh2c9C971dtcn5D8/o/iPT9kFMR7nK5bJcsAtW2D1areRO/GEpIIL5LpMYR7vL2aetJb0pBPdoEnj/1u2JEpSEv+fE1JhpqOPgpe/DKo1ix9YXv8aRaHoFpP5bNlrDbU6nHGG4tqXWSYm5vfOf0+0dsbNtS+znHGGolaf358vLTcrFOH1r1H4gaVas7z8ZW6MSgOaOcQ6o7NWS/IAMtBqw1FrYfFiyQPYExmmCenuf2DAWY1p+9/1G9xgWgi7sfmKUk7P+7zzFLmc2101m7BqJZxwnKLdnr83dXcxycPv/JZCKbvgVPRU1/Vv+Z3fUhTy89toSzuFnnCc05pvNid7h5x3nhLt+R6gG7rVEEYwNAxHrJK+AHsiBkBCmjCyYgUMDu4j/i/MCemCuGKZS4xLfxZk3PWaz4tJGtp42UsUJ5xgds9rWECk8fITTjC87CWK+jz2AqRG24oVbgym5WUWy4plSvogzDHGOHd/Nw9Aue/Xrp3fc8XhYJ7egjNPagCceLyL5yk1Jf4fSPnf3KOcIbDbT6ZMtPNwwlUKmi1Yd7TipdcsfE9T6pp96TXuMzdb83QyThf8fY7H+fihFg5TZYE3b3FhgDiGk0+S9sB7It0AUxJ99RNOsMSxW/S374CdOxSZgHm5wMxn0lFpcRKzWsP6DRbrplm3mDQsDz+syGbVbq/r9UuVHqNWTqP8Va9UlCtmQdfKp0QRVCqWV71S89cfBJ2F2M6v6wYuPPjww24Mep5bYCyK9RssWoOnlSvhTJ7f659toeElCdwbN1rWHe1CNuuOhoGK6np35ZqIFDDgblJjoFhwcaKw4yzIzZudqESa1SvnavbxE9exiWHrVkW16iZYP4DNTyomJhSdtsVT7mfz5Tp5ieT02WcqLrnEUq0u/MUf3GesVuGSSyw3fFdxx52WQmF+XbcohE4bJiYU27fBylUub6NadWPUxNb1EMlCnHgO58NnW0ikOhSPPQbes10ewPAwLFliefxxRS7rSgb7HRHoBFBu0V++3LJ0qdMCyOVg/XqJGc0l6WJx/HGK174WTjrRorTzAYQhLF0Kf/938NOfwac/4zToC4WkxGyecM3VoLXtq92IxX3ma65W3HHnXB/N9PE8Z7QNDcHv/A5ccL6bJ7qZ5crynnfDffcrPv1peHC9dZ3o5tF4XCjYpBpgwwZ3fayBQskleD/0kAvzItdFcgBgMv6/apVrHWmMs9zXb5CY0VzheTA+Ds95tuZDf2s5/xmGILDdnZT711IoGF58leUjH4ajj3YlZr2+k04bTp15Bpx7tqVedzvLfsFLEh/PPdty5hnuXPR6QqDnu
+  function gpUrl(u){ if (!u) return ''; try { return String(u).replace(/=s\d+(?:-c)?(?:-k-no)?$/, '=s256-c'); } catch(e){ return u; } } /* { name } — এই স
