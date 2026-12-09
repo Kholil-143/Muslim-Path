@@ -1,0 +1,626 @@
+; }
+  .wq-ends{ font-size:12px; }
+  .wq-nafl{ font-size:12.5px; }
+  /* v4.5 FIX 6 (Khalilur): the HOME date sub-line (.hb-sub — the
+     বাংলা + ইংরেজি dates under the Hijri line) wrapped the year
+     (২০২৬) onto a second line at 12.5px (measured 392px of text in
+     a 306px box at 360px viewport). Smaller + tighter so the whole
+     line fits on ONE line; the Hijri line itself is untouched. */
+  .hb-sub{ font-size:10px; letter-spacing:-.4px; }
+  /* v4.5 FIX 8 (Khalilur): GREEN theme — remove the black/dark
+     patches so the theme reads as one clean uniform green. All
+     rules below are GREEN-SCOPED only; dark and light themes are
+     untouched. (1) card shadows were pure black rgba(0,0,0,...) —
+     now deep-green tints. (2) hero/চলমান card shadow likewise.
+     (3) the theme button and refresh button had warm-black
+     translucent backgrounds (visible black circles) — now the
+     theme's own white-glass tint. (4) .btn.gold lost its gold
+     gradient to the green .btn override and showed dark text on
+     flat green — gold restored. (5) toast + alarm banner were
+     near-black #171410 — now deep green. */
+  :root[data-theme="purple"]{ --card-shadow:0 2px 10px rgba(23,5,44,.45), 0 10px 30px rgba(23,5,44,.32); }
+  :root[data-theme="purple"] .waqt-card, :root[data-theme="purple"] .hero-prayer{ box-shadow:0 14px 34px rgba(23,5,44,.5), inset 0 1px 0 rgba(255,255,255,.28); }
+  :root[data-theme="purple"] .htile{ box-shadow:0 4px 12px rgba(23,5,44,.35), inset 0 1px 0 rgba(255,255,255,.16); }
+  :root[data-theme="purple"] .theme-mini, :root[data-theme="purple"] .refresh-btn{ background:rgba(255,255,255,.14); }
+  :root[data-theme="purple"] .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#231a04; border-color:var(--gold); }
+  :root[data-theme="purple"] .toast{ background:#2a0a4a; color:#ffffff; box-shadow:0 10px 30px rgba(23,5,44,.5); }
+  :root[data-theme="purple"] #alarmBanner{ background:#34125e !important; box-shadow:0 14px 44px rgba(23,5,44,.55) !important; }
+  /* ==== v4.6 (Khalilur): চলমান card LIVE CLOCK — noticeably BIGGER
+     so it catches the eye (18px → 26px), and ALL digits the SAME
+     size: hour, minute AND second equal (the seconds span goes to
+     1em, overriding the v4.5 .82em and the older .68em). Only the
+     clock changes — the period word keeps its smaller size, nothing
+     else in the card grows, and the card keeps its compact padding.
+     This block is the LAST word in the stylesheet so it wins over
+     every earlier .wq-clock rule; the single #clock element is
+     rendered by fmtClock() and styled by .wq-clock wherever the
+     চলমান card shows. ==== */
+  .wq-clock{ font-size:26px; }
+  .wq-clock .wq-sec{ font-size:1em; font-weight:700; opacity:1; }
+  /* ==== v4.6 icons update (Khalilur): the home section headings'
+     diamond marks get ONE COLOUR PER SECTION (they were all the
+     same black): এলেম ও আমল green, সেবা blue, বিবিধ deep orange.
+     Scoped to #view-home with the per-section classes on the three
+     home h2.hsec elements, appended at the very end so it wins in
+     every theme; nothing else about the headers changes. ==== */
+  #view-home .hsec.hsec-ilm::before{ background:#059669; border-color:#059669; }
+  #view-home .hsec.hsec-seba::before{ background:#2563eb; border-color:#2563eb; }
+  #view-home .hsec.hsec-bibidh::before{ background:#ea580c; border-color:#ea580c; }
+
+  /* ==== v4.7 (Khalilur): purple-theme uniformity + icon contrast —
+     (1) .ramcd kept its green gradient in every theme; under the purple
+     theme it now uses the purple gradient (the light theme already makes
+     it white; the dark theme keeps its own accent). (2) The violet
+     feature-icon chips (col 8 — দুআ, আমার মসজিদ, রমজান ও রোজা, #7c3aed)
+     blended into the purple tiles; under the purple theme ONLY they get
+     the app's gold gradient so they stay clearly visible. White/black
+     themes keep the violet chip. ==== */
+  :root[data-theme="purple"] .ramcd{ background:linear-gradient(135deg, #6a35ad, #421a75 45%, #220A42); }
+  :root[data-theme="purple"] .htile .hic.c8{ background:linear-gradient(180deg, #e3c878, #c9a24b); }
+  /* ============================================================
+     v4.9 PROFESSIONAL POLISH — one presentation pass over every
+     section: consistent headers, card geometry, typography rhythm,
+     buttons, lists and tables. Presentation only — no content or
+     feature changes; colours come from the theme variables so all
+     four themes inherit it. (Original design, in this app's own
+     style — not copied from any other app.)
+     ============================================================ */
+  h2.sec{ font-size:21px; font-weight:800; letter-spacing:.2px; margin:6px 2px 8px; line-height:1.45; }
+  .sub{ font-size:13.5px; line-height:1.75; }
+  .view p{ line-height:1.8; }
+  .view li{ line-height:1.8; margin-bottom:5px; }
+  .card, .sub-card, .more-card, .section-card, .kitab-card{ border-radius:18px; }
+  .card h3, .sub-card h3, .section-card h3{ font-size:16.5px; font-weight:800; line-height:1.5; margin:0 0 8px; }
+  .btn{ border-radius:999px; font-weight:700; letter-spacing:.2px; padding:10px 18px; }
+  .chip{ border-radius:999px; }
+  .seg{ border-radius:14px; }
+  .seg button{ border-radius:10px; font-weight:700; }
+  input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], select, textarea{ border-radius:12px; padding:10px 12px; }
+  .ptable th, .ptable td{ padding:9px 10px; }
+  details{ border-radius:14px; }
+  details summary{ font-weight:700; line-height:1.6; padding:4px 0; cursor:pointer; }
+  .view > .card, .view > .sub-card, .view > .section-card{ margin-bottom:12px; }
+  .katha{ border-radius:16px; line-height:1.85; }
+
+  /* ================= v4.9 — NEW HOME UI + FOUR THEMES =================
+     Approved samples: sample-home-v3 (design), sample-home-v3-white-navy
+     (white theme hero), sample-home-v3-black (dark = TRUE neutral
+     black), sample-home-v3-dark (purple), sample-home-v3-theme4
+     (রাজকীয় মেরুন — Royal Maroon & Gold). The waqt card becomes the
+     hero: next waqt in large type + gold countdown ring; the home
+     prayer list becomes the 7-cell strip (ফজর, সূর্যোদয়, যোহর, আসর,
+     সূর্যাস্ত, মাগরিব, এশা) overlapping the hero; the daily ayat card
+     takes the gold card; home tiles take the v3 gradient chips. */
+
+  /* ---- dark = true neutral black (app-wide variables) ---- */
+  :root[data-theme="dark"]{
+    --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
+    --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
+    --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
+    --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme]){
+      --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
+      --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
+      --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
+      --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
+    }
+  }
+
+  /* ---- রাজকীয় মেরুন (Royal Maroon & Gold) variables ---- */
+  :root[data-theme="maroon"]{
+    color-scheme:light;
+    --bg:#F6EDDA; --surface:#FFFDF6; --surface-2:#FAF1DC;
+    --ink:#401019; --ink-2:#8A6A52; --line:#EDDCB8; --linkc:#7A1E2B;
+    --gold:#8C6D1F; --gold-2:#57182A; --gold-soft:#F6DC96;
+    --green-950:#2A040B; --green-900:#38060F; --green-800:#4A0A18;
+    --green-700:#5E1220; --green-600:#7A1E2B; --green-500:#8C2434;
+    --card-shadow:0 2px 8px rgba(87,24,42,.08), 0 10px 26px rgba(87,24,42,.08);
+    --danger:#b3372f; --ok:#14663c;
+  }
+  :root[data-theme="maroon"] .hb-main{ color:#57182A; text-shadow:none; }
+  :root[data-theme="maroon"] .hb-sub{ color:#8A6A52; text-shadow:none; }
+  :root[data-theme="maroon"] .hijri-banner{ border-color:#C9A24B; }
+
+  /* ---- hero (waqt card) ---- */
+  .waqt-card{
+    position:relative; overflow:hidden; text-align:left;
+    margin:10px auto 0; padding:18px 18px 44px; border:0; border-radius:28px;
+    background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%);
+    box-shadow:0 14px 30px rgba(8,26,62,.35);
+    backdrop-filter:none;
+  }
+  :root[data-theme="light"] .waqt-card{ background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%); }
+  :root[data-theme="dark"] .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); } }
+  :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box-shadow:0 14px 30px rgba(34,10,66,.35); }
+  :root[data-theme="maroon"] .waqt-card{ background:linear-gradient(150deg, #38060F 0%, #5E1220 52%, #8C2434 100%); box-shadow:0 14px 30px rgba(56,6,15,.38); }
+  .nh-dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.3px); background-size:22px 22px; opacity:.5; }
+  .nh-medal{ position:absolute; right:-52px; top:-52px; opacity:.07; }
+  .nh-mosque{ position:absolute; left:0; right:0; bottom:-2px; width:100%; opacity:.34; }
+  :root[data-theme="dark"] .nh-mosque path, :root[data-theme="purple"] .nh-mosque path{ fill:#0a0418; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .nh-mosque path{ fill:#000000; } }
+  :root[data-theme="maroon"] .nh-mosque path{ fill:#2A040B; }
+  .nh-in{ position:relative; z-index:2; }
+  .waqt-card .wq-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .waqt-card .wq-live{ background:rgba(255,217,122,.14); color:#FFD97A; border:1px solid rgba(255,217,122,.45); }
+  .waqt-card .wq-live .dot{ background:#E8B84B; }
+  .waqt-card .wq-clock{ color:#ffffff; font-size:17px; }
+  .waqt-card .wq-clock small{ color:#FFD97A; }
+  .nh-main{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
+  .nh-label{ font-size:12.5px; font-weight:700; color:#FFD97A; letter-spacing:.4px; }
+  .nh-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:41px; font-weight:700; line-height:1.12; color:#ffffff; margin-top:1px; }
+  .nh-sub{ font-size:13.5px; color:#F7E9D2; font-weight:600; margin-top:3px; }
+  .nh-cur{ font-size:12.5px; color:#E3C9A0; font-weight:600; margin-top:7px; }
+  .nh-cur #wqName{ color:#ffffff; font-weight:700; }
+  .nh-ring{ position:relative; width:98px; height:98px; flex:0 0 auto; }
+  .nh-ring svg{ display:block; }
+  .nh-ring-txt{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .nh-ring-time{ font-size:15.5px; font-weight:700; color:#ffffff; letter-spacing:.3px; font-variant-numeric:tabular-nums; }
+  .nh-ring-lab{ font-size:10px; color:#E3C9A0; font-weight:600; margin-top:1px; }
+  .waqt-card .wq-bar{ height:6px; background:rgba(255,255,255,.16); margin:14px 0 0; }
+  .waqt-card .wq-bar i{ background:linear-gradient(90deg, #E8B84B, #FFD97A); }
+  .waqt-card .wq-nafl{ color:#E3C9A0; font-size:11.5px; margin-top:8px; line-height:1.5; }
+
+  /* ---- prayer strip (replaces the home prayer table) ---- */
+  .hero-prayer{ background:transparent; border:0; box-shadow:none; backdrop-filter:none; padding:0 4px; margin-top:-26px; z-index:3; }
+  :root[data-theme="light"] .hero-prayer{ background:transparent; }
+  .pstrip{ display:flex; background:#ffffff; border-radius:20px; box-shadow:0 10px 24px rgba(42,10,74,.16); padding:12px 6px 10px; }
+  .pstrip .pcell{ flex:1; text-align:center; padding:6px 0 4px; border-radius:14px; min-width:0; }
+  .pstrip .pn{ font-size:10.5px; font-weight:700; color:#6E5A8C; white-space:nowrap; }
+  .pstrip .pt{ font-size:13px; font-weight:700; color:#241335; margin-top:1px; white-space:nowrap; }
+  .pstrip .pcell.next{ background:linear-gradient(160deg, #143370, #1F4E9E); margin:-6px 2px -4px; padding-top:12px; box-shadow:0 6px 14px rgba(20,51,112,.35); }
+  .pstrip .pcell.next .pn{ color:#FFD97A; }
+  .pstrip .pcell.next .pt{ color:#ffffff; }
+  .pstrip .pcell .now{ display:block; font-size:9px; font-weight:700; color:#B07FE8; margin-top:0; }
+  @media (max-width:400px){ .pstrip .pn{ font-size:9.5px; } .pstrip .pt{ font-size:12px; } }
+  :root[data-theme="dark"] .pstrip{ background:#161616; box-shadow:0 10px 24px rgba(0,0,0,.5); }
+  :root[data-theme="dark"] .pstrip .pn{ color:#A8A8A8; }
+  :root[data-theme="dark"] .pstrip .pt{ color:#ffffff; }
+  :root[data-theme="dark"] .pstrip .pcell.next{ background:linear-gradient(160deg, #2E2E2E, #3A3A3A); box-shadow:0 6px 14px rgba(0,0,0,.45); }
+  :root[data-theme="dark"] .pstrip .pcell .now{ color:#E8B84B; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme]) .pstrip{ background:#161616; box-shadow:0 10px 24px rgba(0,0,0,.5); }
+    :root:not([data-theme]) .pstrip .pn{ color:#A8A8A8; }
+    :root:not([data-theme]) .pstrip .pt{ color:#ffffff; }
+    :root:not([data-theme]) .pstrip .pcell.next{ background:linear-gradient(160deg, #2E2E2E, #3A3A3A); box-shadow:0 6px 14px rgba(0,0,0,.45); }
+    :root:not([data-theme]) .pstrip .pcell .now{ color:#E8B84B; }
+  }
+  :root[data-theme="purple"] .pstrip{ background:#1E1930; box-shadow:0 10px 24px rgba(10,4,24,.5); }
+  :root[data-theme="purple"] .pstrip .pn{ color:#A794C9; }
+  :root[data-theme="purple"] .pstrip .pt{ color:#F4F0FC; }
+  :root[data-theme="purple"] .pstrip .pcell.next{ background:linear-gradient(160deg, #3D1470, #5B2A86); box-shadow:0 6px 14px rgba(84,32,132,.35); }
+  :root[data-theme="maroon"] .pstrip{ background:#FFFDF6; box-shadow:0 10px 24px rgba(87,24,42,.14); }
+  :root[data-theme="maroon"] .pstrip .pn{ color:#9A7A56; }
+  :root[data-theme="maroon"] .pstrip .pt{ color:#401019; }
+  :root[data-theme="maroon"] .pstrip .pcell.next{ background:linear-gradient(160deg, #5E1220, #8C2434); box-shadow:0 6px 14px rgba(140,36,52,.35); }
+  :root[data-theme="maroon"] .pstrip .pcell .now{ color:#9C7218; }
+  .hero-prayer .hp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 4px 0; padding-right:0; }
+  .hero-prayer .hp-city{ color:var(--ink-2); font-size:12.5px; font-weight:600; }
+  .hero-prayer .refresh-btn{ position:static; width:34px; height:34px; min-height:34px; border:1px solid var(--line); background:var(--surface); color:var(--ink); flex:0 0 auto; }
+  .hero-prayer .refresh-btn:hover{ background:var(--surface-2); }
+  .hero-prayer .hp-loc{ border-top:1px solid var(--line); margin-top:10px; padding-top:10px; }
+  .hero-prayer .hp-loc button{ background:var(--surface); color:var(--ink); border:1px solid var(--line); }
+  .hero-prayer .hp-loc button:hover{ background:var(--surface-2); }
+  .hero-prayer .hp-foot{ margin:10px 0 2px; }
+  .hero-prayer .hp-foot button{ border:1px solid #143370; color:#143370; background:transparent; }
+  :root[data-theme="dark"] .hero-prayer .hp-foot button, :root[data-theme="purple"] .hero-prayer .hp-foot button{ border-color:#E8B84B; color:#FFD97A; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .hero-prayer .hp-foot button{ border-color:#E8B84B; color:#FFD97A; } }
+  :root[data-theme="maroon"] .hero-prayer .hp-foot button{ border-color:#8C2434; color:#7A1E2B; }
+
+  /* ---- daily ayat gold card ---- */
+  .daily .daily-ayah-card{ background:linear-gradient(120deg, #FFF7E0, #FCEFC4); border:1px solid #F0DFA4; color:#4A3A08; }
+  .daily .daily-ayah-card h3{ color:#8A6D1F; }
+  .daily .daily-ayah-card .src{ color:#A5852F; }
+  :root[data-theme="dark"] .daily .daily-ayah-card, :root[data-theme="purple"] .daily .daily-ayah-card{ background:linear-gradient(120deg, #2C2210, #211806); border-color:#6B571F; color:#F5E3AE; }
+  :root[data-theme="dark"] .daily .daily-ayah-card h3, :root[data-theme="purple"] .daily .daily-ayah-card h3{ color:#E8C86A; }
+  :root[data-theme="dark"] .daily .daily-ayah-card .src, :root[data-theme="purple"] .daily .daily-ayah-card .src{ color:#C9A44A; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme]) .daily .daily-ayah-card{ background:linear-gradient(120deg, #2C2210, #211806); border-color:#6B571F; color:#F5E3AE; }
+    :root:not([data-theme]) .daily .daily-ayah-card h3{ color:#E8C86A; }
+    :root:not([data-theme]) .daily .daily-ayah-card .src{ color:#C9A44A; }
+  }
+  :root[data-theme="maroon"] .daily .daily-ayah-card{ background:linear-gradient(120deg, #FBEDBE, #F6DC96); border-color:#E4C878; color:#50300A; }
+  :root[data-theme="maroon"] .daily .daily-ayah-card h3{ color:#7A1E2B; }
+  :root[data-theme="maroon"] .daily .daily-ayah-card .src{ color:#A5852F; }
+
+  /* ---- home tiles: v3 gradient chips ---- */
+  #view-home .htile{ background:linear-gradient(180deg, #FFFFFF 0%, #FAF7FE 100%); border:1px solid #EDE5F9; border-radius:20px; color:#2A0A4A; box-shadow:0 6px 14px rgba(42,10,74,.07); padding:12px 2px 10px; gap:6px; font-size:13.5px; }
+  #view-home .htile .hic{ width:50px; height:50px; border-radius:17px; box-shadow:inset 0 1.5px 2px rgba(255,255,255,.85), inset 0 -2px 4px rgba(42,10,74,.05), 0 5px 10px var(--sh, rgba(42,10,74,.12)); }
+  #view-home .htile .hic svg{ width:27px; height:27px; }
+  #view-home .hic.c1{ color:#5B2A86; background:linear-gradient(145deg, #F4EDFE, #DFCDF9); border:1px solid #D6C0F4; --sh:rgba(91,42,134,.22); }
+  #view-home .hic.c2{ color:#A8741A; background:linear-gradient(145deg, #FDF3DC, #F7E2AC); border:1px solid #EED9A0; --sh:rgba(168,116,26,.22); }
+  #view-home .hic.c3{ color:#1E7A4C; background:linear-gradient(145deg, #EAF7F0, #C9ECD9); border:1px solid #B9E3CE; --sh:rgba(30,122,76,.20); }
+  #view-home .hic.c4{ color:#B03A5B; background:linear-gradient(145deg, #FDEEF2, #F9D0DD); border:1px solid #F2BFD1; --sh:rgba(176,58,91,.20); }
+  #view-home .hic.c5{ color:#2563A8; background:linear-gradient(145deg, #EBF3FD, #C8DDF8); border:1px solid #B7D1F2; --sh:rgba(37,99,168,.22); }
+  #view-home .hic.c6{ color:#5B2A86; background:linear-gradient(145deg, #F2EBFE, #DCC9F9); border:1px solid #CDB6F2; --sh:rgba(91,42,134,.22); }
+  #view-home .hic.c7{ color:#B25B16; background:linear-gradient(145deg, #FFF2E4, #FBD9B8); border:1px solid #F4CFA3; --sh:rgba(178,91,22,.20); }
+  #view-home .hic.c8{ color:#0E7C74; background:linear-gradient(145deg, #EAF8F5, #C6ECE3); border:1px solid #AEE0D4; --sh:rgba(14,124,116,.20); }
+  :root[data-theme="dark"] #view-home .htile{ background:linear-gradient(180deg, #1A1A1A 0%, #121212 100%); border-color:#2A2A2A; color:#ffffff; box-shadow:0 6px 14px rgba(0,0,0,.4); }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme]) #view-home .htile{ background:linear-gradient(180deg, #1A1A1A 0%, #121212 100%); border-color:#2A2A2A; color:#ffffff; box-shadow:0 6px 14px rgba(0,0,0,.4); } }
+  :root[data-theme="purple"] #view-home .htile{ background:linear-gradient(180deg, #231D36 0%, #1B1628 100%); border-color:#332A4D; color:#F4F0FC; box-shadow:0 6px 14px rgba(10,4,24,.4); }
+  :root[data-theme="maroon"] #view-home .htile{ background:linear-gradient(180deg, #FFFDF7 0%, #FAF1DC 100%); border-color:#EDDCB8; color:#57182A; box-shadow:0 6px 14px rgba(87,24,42,.08); }
+  :root[data-theme="maroon"] #view-home .hic.c1{ color:#8C2434; background:linear-gradient(145deg, #F9E4DC, #F0C4B2); border-color:#E2A893; --sh:rgba(140,36,52,.24); }
+  :root[data-theme="maroon"] #view-home .hic.c6{ color:#7A3B6E; background:linear-gradient(145deg, #F4E6EE, #E3C6D8); border-color:#D3A9C2; --sh:rgba(122,59,110,.20); }
+
+  /* ---- floating bottom nav ---- */
+  .bottomnav{ left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); border-radius:22px; overflow:hidden; box-shadow:0 12px 28px rgba(0,0,0,.30); }
+  :root[data-theme="maroon"] .bottomnav{ background:linear-gradient(180deg, #FFFDF6, #FAF1DC); box-shadow:0 12px 28px rgba(56,6,15,.16); }
+  :root[data-theme="maroon"] .bottomnav button{ color:#AE9673; }
+  :root[data-theme="maroon"] .bottomnav button[aria-selected="true"]{ color:#7A1E2B; background:#F6E3C8; }
+
+
+/* ===== v4.9 light-hero cascade fix (placed in the LAST style block so it
+   wins the tie against the older light-design rules of the same weight) ===== */
+:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card{ background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%); }
+:root[data-theme="light"] .waqt-card::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card::before{ background-image:radial-gradient(rgba(255,255,255,.13) 1.1px, transparent 1.2px); }
+:root[data-theme="light"] .waqt-card .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card .wq-live{ background:rgba(255,217,122,.14); color:#FFD97A; }
+:root[data-theme="light"] .waqt-card .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card .wq-live .dot{ background:#E8B84B; }
+:root[data-theme="light"] .waqt-card .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card .wq-clock{ color:#FFFFFF; }
+:root[data-theme="light"] .waqt-card .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card .wq-clock small{ color:#FFD97A; }
+:root[data-theme="light"] .waqt-card .wq-bar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card .wq-bar{ background:rgba(255,255,255,.16); }
+:root[data-theme="light"] .waqt-card .wq-bar i, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card .wq-bar i{ background:linear-gradient(90deg, #E8B84B, #FFD97A); }
+:root[data-theme="light"] .waqt-card .wq-nafl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]) .waqt-card .wq-nafl{ color:rgba(255,255,255,.82); }
+
+/* ===== v5.0 — contrast sweep (Khalilur, 2026-12-08): wherever text sits
+   on a coloured surface, its colour must contrast with that surface.
+   Scoped to the রাজকীয় মেরুন theme, where --gold-2 is a deep maroon
+   (not a bright gold) and several components fell back to grey/dark
+   defaults; the other themes already contrast and are untouched. ===== */
+/* 1. Home top bar + date/profile pills: theme maroon, not grey */
+:root[data-theme="maroon"] .date-chip, :root[data-theme="maroon"] .dates span, :root[data-theme="maroon"] .profile-chip{ background:linear-gradient(160deg, #5E1220, #7A1E2B); border:1px solid #C9A24B; color:#FFF7E0; backdrop-filter:none; }
+:root[data-theme="maroon"] .theme-mini{ background:linear-gradient(160deg, #5E1220, #7A1E2B); border-color:#C9A24B; color:#F6DC96; }
+:root[data-theme="maroon"] .loc-pill{ background:linear-gradient(160deg, #5E1220, #7A1E2B); border-color:#C9A24B; color:#F6DC96; }
+:root[data-theme="maroon"] .loc-pill select{ color:#FFF7E0; }
+/* 2. Home prayer strip: highlighted (next) waqt — name AND time white */
+:root[data-theme="maroon"] .pstrip .pcell.next .pn{ color:#ffffff; }
+:root[data-theme="maroon"] .pstrip .pcell.next .pt{ color:#ffffff; }
+:root[data-theme="maroon"] .pstrip .pcell .now{ color:#7A5A14; }
+/* 3. Gold buttons: bright gold + deep maroon-brown text (was #231a04 on
+   the dark maroon-to-dark-gold gradient — dark on dark). Covers the GPS
+   buttons, "এই জায়গার সময় দেখুন", the permanent-calendar button,
+   "টেস্ট শুনুন", Qibla "কম্পাস চালু করুন", My Mosque save, Find Mosque
+   GPS and the Profile "পড়া চালিয়ে যান" resume button. */
+:root[data-theme="maroon"] .btn.gold{ background:linear-gradient(180deg, #D9B45C, #B98A2F); border-color:#A87F27; color:#2A040B; box-shadow:0 4px 12px rgba(87,24,42,.25); }
+:root[data-theme="maroon"] .themepick button[aria-pressed="true"]{ background:linear-gradient(180deg, #D9B45C, #B98A2F); border-color:#A87F27; color:#2A040B; }
+/* 7. Kitab rows (Khalilur, 2026-12-08, v5.1): the download circle and the
+   "পড়ুন" pill rendered white-on-cream and were invisible in this theme —
+   the dark-mode media fallback painted them white, and the circle border
+   was white. Maroon border/icon for the circle; gold pill with deep
+   maroon-brown text, matching this theme's gold buttons. */
+:root[data-theme="maroon"] .krow .kdl{ border-color:#7A1E2B; color:#7A1E2B; }
+:root[data-theme="maroon"] .krow .kdl.got{ background:linear-gradient(180deg, #D9B45C, #B98A2F); border-color:#A87F27; color:#2A040B; }
+/* 8. Quran-shikkha letter tiles (Khalilur, 2026-12-08, v5.2): the
+   dark-mode media fallback above painted .qs-letter WHITE (its
+   selector missed the maroon exclusion its .kdl sibling got in
+   v5.1); in this LIGHT theme the tiles sit on the cream page, so
+   the white Arabic letters vanished — "প্রায় মিশে গেছে". The
+   media rule now excludes maroon, and the letters take the theme's
+   deep maroon (--gold-2) outright; the tiles get the theme's cream
+   surface with the theme's gold border (their inline
+   background:var(--card) names a variable that is never defined,
+   so the tiles were transparent — !important is required to win
+   over the inline declaration). */
+:root[data-theme="maroon"] .qs-letter{ color:#57182A; }
+:root[data-theme="maroon"] #letterGrid > div{ background:#FFFDF6 !important; border:1px solid #C9A24B !important; }
+/* 4. Alarm "বন্ধ করুন": clean cream button with maroon text, pairing
+   with the gold "টেস্ট শুনুন" beside it */
+:root[data-theme="maroon"] #alarmStop{ background:#FFFDF6; border:1px solid #7A1E2B; color:#7A1E2B; box-shadow:none; }
+/* 5. Prayer-times screen: current row = maroon highlight, white text;
+   next row = soft gold wash; badges readable */
+:root[data-theme="maroon"] .ptable tbody tr.now{ background:linear-gradient(90deg, #5E1220, #7A1E2B); color:#ffffff; }
+:root[data-theme="maroon"] .ptable tbody tr.now td, :root[data-theme="maroon"] .ptable tbody tr.now td.time, :root[data-theme="maroon"] .ptable tbody tr.now td.end{ color:#ffffff; }
+:root[data-theme="maroon"] .ptable tbody tr.now .badge{ background:#F6DC96; color:#57182A; }
+:root[data-theme="maroon"] .ptable tbody tr.next{ background:rgba(201,162,75,.20); }
+:root[data-theme="maroon"] .ptable .badge{ background:#E9CE8C; color:#57182A; }
+/* 6. Permanent calendar: today row = maroon highlight, white text;
+   month arrows get a real surface instead of an undefined variable */
+:root[data-theme="maroon"] .caltable tbody tr.today{ background:linear-gradient(90deg, #5E1220, #7A1E2B); color:#ffffff; }
+:root[data-theme="maroon"] .cal-arrow{ background:var(--surface); }
+/* 7. Sweep finds: hadith chip follows the theme (was hard-coded green);
+   daily-ayat source line and bottom-nav inactive labels darkened to
+   readable levels on their light surfaces */
+:root[data-theme="maroon"] .hchip{ background:#7A1E2B; color:#FFF7E0; }
+:root[data-theme="maroon"] .daily .daily-ayah-card .src{ color:#7A5A14; }
+:root[data-theme="maroon"] .bottomnav button{ color:#8A6A52; }
+/* v5.0 addendum (systematic audit): footer Bismillah + tile icon glyphs used
+   var(--gold-2) (deep maroon in this theme) on dark maroon surfaces. */
+:root[data-theme="maroon"] footer .ar{ color:#F6DC96; }
+:root[data-theme="maroon"] .tile .ic{ color:#F6DC96; }
+
+  /* ---------- গভীর পান্না (Deep Emerald) theme — added in v5.5:
+     deep emerald-teal dark theme; mint/aqua highlights, warm sand-gold
+     accents for headings and dividers, white main text. Modelled on the
+     purple theme block (same variables + component overrides). ---------- */
+  :root[data-theme="emerald"]{
+    color-scheme:dark;
+    --bg:#06231C; --surface:#0B3D2E; --surface-2:#0E4A38;
+    --ink:#ffffff; --ink-2:#BFE9D8; --line:#2E7D64; --linkc:#A7F3D0;
+    --gold:#C9A24B; --gold-2:#E7C873; --gold-soft:#F6DC96;
+    --green-950:#03150F; --green-900:#06231C; --green-800:#083527;
+    --green-700:#0B3D2E; --green-600:#0F5138; --green-500:#17795A;
+    --card-shadow:0 2px 10px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.25);
+    --danger:#e08079; --ok:#5fc493;
+  }
+  :root[data-theme="emerald"] .hero{ background:linear-gradient(160deg, #0B3D2E 0%, #06231C 55%, #03150F 100%); }
+  :root[data-theme="emerald"] nav.tabs{ background:linear-gradient(180deg, #0B3D2E, #06231C); }
+  :root[data-theme="emerald"] footer{ background:linear-gradient(180deg, #06231C, #03150F); }
+  :root[data-theme="emerald"] .bottomnav{ background:linear-gradient(180deg, #0B3D2E, #06231C); }
+  :root[data-theme="emerald"] .htile{ background:linear-gradient(165deg, #0F5138, #06231C); }
+  :root[data-theme="emerald"] .btn{ background:linear-gradient(180deg, #0F5138, #0B3D2E); }
+  :root[data-theme="emerald"] .ptable thead th, :root[data-theme="emerald"] .rakat thead th{ background:linear-gradient(180deg, #0F5138, #0B3D2E); }
+  :root[data-theme="emerald"] .seg button[aria-pressed="true"]{ background:linear-gradient(180deg, #0F5138, #0B3D2E); }
+  :root[data-theme="emerald"] .chips button[aria-pressed="true"]{ background:linear-gradient(180deg, #0F5138, #0B3D2E); border-color:#0F5138; }
+  :root[data-theme="emerald"] .hcard .cat{ background:linear-gradient(180deg, #0F5138, #0B3D2E); }
+  :root[data-theme="emerald"] .steps li::before{ background:linear-gradient(180deg, #0F5138, #0B3D2E); }
+  :root[data-theme="emerald"] .tk.done{ background:linear-gradient(180deg, #0F5138, #0B3D2E); border-color:#0F5138; }
+  :root[data-theme="emerald"] .tfs b{ color:var(--gold-2); }
+
+  /* emerald gold accents (headings / dividers in sand-gold) */
+  :root[data-theme="emerald"] h2.sec,
+  :root[data-theme="emerald"] .daily .card h3,
+  :root[data-theme="emerald"] .sitem .arn,
+  :root[data-theme="emerald"] .ayah .play,
+  :root[data-theme="emerald"] .bismillah,
+  :root[data-theme="emerald"] .tasbih .big,
+  :root[data-theme="emerald"] .zresult .amt,
+  :root[data-theme="emerald"] .name-card .a,
+  :root[data-theme="emerald"] .btn.ghost{ color:var(--gold-2); }
+  :root[data-theme="emerald"] #ramadanCd{ color:var(--gold-2) !important; }
+  :root[data-theme="emerald"] .quiz-opt.right{ background:rgba(255,255,255,.24); }
+  :root[data-theme="emerald"] nav.tabs button#themeBtn{ background:rgba(255,255,255,.16); }
+  :root[data-theme="emerald"] .dayrow .away{ color:var(--gold-2); }
+  :root[data-theme="emerald"] .pstats .st b{ color:var(--gold-2); }
+  :root[data-theme="emerald"] .hcard .bmkbtn{ color:var(--gold-2); }
+  :root[data-theme="emerald"] .hsec{ color:var(--gold-2); }
+
+  /* emerald hero banner + waqt card */
+  :root[data-theme="emerald"] .hb-main{ color:#ffffff; }
+  :root[data-theme="emerald"] .hb-sub{ color:#A7F3D0; }
+  :root[data-theme="emerald"] .hijri-banner{ border-color:#C9A24B; }
+  :root[data-theme="emerald"] .waqt-card{ background:linear-gradient(150deg, #0B3D2E 0%, #0E4A38 52%, #06231C 100%); box-shadow:0 14px 30px rgba(3,21,15,.5); }
+  :root[data-theme="emerald"] .nh-mosque path{ fill:#03150F; }
+  :root[data-theme="emerald"] .waqt-card .wq-live{ background:rgba(127,227,192,.14); color:#A7F3D0; border-color:rgba(127,227,192,.45); }
+  :root[data-theme="emerald"] .waqt-card .wq-live .dot{ background:#7FE3C0; }
+  :root[data-theme="emerald"] .nh-label{ color:#E7C873; }
+  :root[data-theme="emerald"] .nh-sub{ color:#D9F6EA; }
+  :root[data-theme="emerald"] .nh-cur{ color:#A7F3D0; }
+  :root[data-theme="emerald"] .nh-ring-lab{ color:#A7F3D0; }
+  :root[data-theme="emerald"] .waqt-card .wq-nafl{ color:#A7F3D0; }
+
+  /* emerald prayer strip */
+  :root[data-theme="emerald"] .pstrip{ background:#0B3D2E; box-shadow:0 10px 24px rgba(3,21,15,.5); }
+  :root[data-theme="emerald"] .pstrip .pn{ color:#8FD8BC; }
+  :root[data-theme="emerald"] .pstrip .pt{ color:#ffffff; }
+  :root[data-theme="emerald"] .pstrip .pcell.next{ background:linear-gradient(160deg, #0F5138, #17795A); box-shadow:0 6px 14px rgba(23,121,90,.4); }
+  :root[data-theme="emerald"] .pstrip .pcell.next .pn{ color:#E7C873; }
+  :root[data-theme="emerald"] .pstrip .pcell.next .pt{ color:#ffffff; }
+  :root[data-theme="emerald"] .pstrip .pcell .now{ color:#7FE3C0; }
+  :root[data-theme="emerald"] .hero-prayer .hp-foot button{ border-color:#E7C873; color:#E7C873; }
+
+  /* emerald daily ayat gold card */
+  :root[data-theme="emerald"] .daily .daily-ayah-card{ background:linear-gradient(120deg, #0D3B2A, #06231C); border-color:#7A5F22; color:#F2EFD8; }
+  :root[data-theme="emerald"] .daily .daily-ayah-card h3{ color:#E7C873; }
+  :root[data-theme="emerald"] .daily .daily-ayah-card .src{ color:#C9A44A; }
+
+  /* emerald home tiles */
+  :root[data-theme="emerald"] #view-home .htile{ background:linear-gradient(180deg, #0C4230 0%, #083527 100%); border-color:#1C5C46; color:#F2FFF9; box-shadow:0 6px 14px rgba(3,21,15,.4); }
+
+  /* emerald theme picker: allow the 5 buttons to wrap evenly */
+  :root[data-theme="emerald"] .themepick{ flex-wrap:wrap; }
+  :root[data-theme="emerald"] .themepick button{ flex:1 1 30%; }
+  /* emerald readability fixes (v5.5 no-blending sweep): gold buttons keep
+     their gold fill (the generic emerald .btn gradient would otherwise
+     cover them and strand their dark text on dark green), the letters-page
+     glyphs and the kitab row chevrons stay light on the dark tiles. */
+  :root[data-theme="emerald"] .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#231a04; border-color:var(--gold); }
+  :root[data-theme="emerald"] .qs-letter{ color:#A7F3D0; }
+  :root[data-theme="emerald"] .krow .kchev{ color:#7FE3C0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="topbar">
+      <span class="date-chip" id="topDateChip">…</span>
+      <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / বেগুনি / রাজকীয় মেরুন / গভীর পান্না"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
+      <span class="top-right">
+        <span class="loc-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
+          <select id="homeCitySel" aria-label="লোকেশন বেছে নিন — জায়গা বদলালে সময়সূচি বদলে যাবে"></select>
+        </span>
+      </span>
+    </div>
+    <div class="hijri-banner">
+      <div class="hb-main" id="hijriBig">…</div>
+      <div class="hb-sub" id="hijriSub">…</div>
+      
+    </div>
+    <div class="waqt-card">
+      <div class="nh-dots" aria-hidden="true"></div>
+      <svg class="nh-medal" width="190" height="190" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="1.4" aria-hidden="true"><path d="M50 4 L61 28 L86 20 L72 42 L96 50 L72 58 L86 80 L61 72 L50 96 L39 72 L14 80 L28 58 L4 50 L28 42 L14 20 L39 28 Z"/></svg>
+      <svg class="nh-mosque" height="52" viewBox="0 0 390 52" preserveAspectRatio="none" fill="#180630" aria-hidden="true"><path d="M0 52 V38 H28 V26 h4 V38 H52 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 H98 V20 h3 v-6 h2 v6 h3 v18 h18 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h20 V30 h4 V18 h2 V8 h2 v10 h2 v12 h4 v8 H216 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h18 V38 h3 V20 h2 v-6 h2 v6 h3 v18 h20 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 h20 V38 h4 V26 h4 v12 h28 V52 Z"/></svg>
+      <div class="nh-in">
+        <div class="wq-top">
+          <span class="wq-live"><span class="dot"></span>চলমান</span>
+          <span class="wq-clock" id="clock">--:--:--</span>
+        </div>
+        <div class="nh-main">
+          <div class="nh-next">
+            <div class="nh-label">পরবর্তী ওয়াক্ত</div>
+            <div class="nh-name" id="wqBigName">—</div>
+            <div class="nh-sub" id="wqBigSub">—</div>
+            <div class="nh-cur"><span id="wqName">—</span> • <span id="wqEnd"></span></div>
+          </div>
+          <div class="nh-ring">
+            <svg viewBox="0 0 98 98" aria-hidden="true">
+              <circle cx="49" cy="49" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
+              <circle id="wqRingFg" cx="49" cy="49" r="42" fill="none" stroke="#E8B84B" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 49 49)"/>
+            </svg>
+            <div class="nh-ring-txt">
+              <div class="nh-ring-time" id="wqRingTime">--:--:--</div>
+              <div class="nh-ring-lab">বাকি আছে</div>
+            </div>
+          </div>
+        </div>
+        <div class="wq-bar"><i id="wqProg"></i></div>
+        <div class="wq-nafl" id="wqNafl"></div>
+      </div>
+      <span id="wqNext" hidden></span><span id="wqCd" hidden></span>
+      <span id="nextPrayerName" hidden></span><span id="nextPrayerCd" hidden></span>
+    </div>
+    <div class="hero-prayer">
+            <div class="hp-head">
+        <span class="hp-city" id="homePrayerCity"></span>
+        <button class="refresh-btn" id="refreshBtn" aria-label="সময় ও তারিখ রিফ্রেশ করুন" title="রিফ্রেশ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      </div>
+      <div id="homePrayerList"></div>
+      <div class="hp-loc">
+        <button type="button" id="homeGpsBtn">GPS দিয়ে আমার লোকেশন নিন</button>
+        <button type="button" id="homeSearchBtn">অন্য জায়গা খুঁজুন</button>
+      </div>
+      <p class="hp-foot"><button data-goto="prayer">তারিখ অনুযায়ী পূর্ণ সময়সূচি →</button></p>
+    </div>
+  </div>
+</header>
+
+
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="view-home">
+    <div class="card" style="padding:14px 16px; margin-bottom:14px">
+      <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
+      <div id="globalResults"></div>
+    </div>
+    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">৮টি</span></h2>
+    <div class="hgrid" id="featureGridIlm"></div>
+    <h2 class="hsec hsec-seba">সেবা <span class="hchip">৮টি</span></h2>
+    <div class="hgrid" id="featureGridSeba"></div>
+    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১২টি</span></h2>
+    <div class="hgrid" id="featureGridBibidh"></div>
+
+    <div class="daily">
+      <div class="card daily-ayah-card">
+        <h3>আজকের আয়াত</h3>
+        <p class="ar" id="dailyAyahAr">…</p>
+        <p id="dailyAyahBn"></p>
+        <p class="src" id="dailyAyahSrc"></p>
+      </div>
+      <div class="card">
+        <h3>আজকের হাদিস</h3>
+        <p class="ar" id="dailyHadithAr">…</p>
+        <p id="dailyHadithBn"></p>
+        <p class="src" id="dailyHadithSrc"></p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= PRAYER ================= -->
+  <section class="view" id="view-prayer">
+    <h2 class="sec">নামাজের সময়সূচি</h2>
+    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সাহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
+    <div class="controls">
+      <label>জেলা / শহর
+        <select id="citySel"></select>
+      </label>
+      <label>তারিখ
+        <input type="date" id="prayerDate" />
+      </label>
+      <button class="btn" id="todayBtn">আজকের তারিখ</button>
+      <button class="btn gold" id="gpsBtn" type="button">আমার লোকেশন (GPS)</button>
+      <span id="locStatus" style="font-weight:600; align-self:center"></span>
+    </div>
+    <div class="controls" style="margin-top:2px">
+      <label style="flex:1 1 240px">যেকোনো জায়গা খুঁজুন — শুধু নাম লিখলেই ওই জায়গার সময়
+        <input type="text" id="placeSearch" placeholder="যেমন: ভাঙা, নগরকান্দা, কুমিল্লা, Makkah, Dubai…" aria-label="যেকোনো জায়গার নাম লিখে খুঁজুন" />
+      </label>
+      <button class="btn gold" id="placeSearchBtn" type="button">এই জায়গার সময় দেখুন</button>
+      <span id="placeStatus" style="font-weight:600; align-self:center"></span>
+    </div>
+    <details style="margin:0 0 14px">
+      <summary style="font-weight:600; cursor:pointer">জায়গা খুঁজে না পেলে — অক্ষাংশ / দ্রাঘিমাংশ দিয়ে সেট করুন</summary>
+      <div class="controls" style="margin-top:10px">
+        <label>জায়গার নাম
+          <input type="text" id="customName" placeholder="যেমন: আমার গ্রাম" />
+        </label>
+        <label>অক্ষাংশ (Latitude)
+          <input type="number" step="any" id="customLat" placeholder="যেমন: 23.3736" />
+        </label>
+        <label>দ্রাঘিমাংশ (Longitude)
+          <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
+        </label>
+        <button class="btn" id="customApply" type="button">এই লোকেশন ব্যবহার করুন</button>
+      </div>
+      <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
+    </details>
+    <div class="card" style="padding:6px 0; overflow:hidden">
+      <table class="ptable sched">
+        <thead><tr><th>নামাজ</th><th>শুরু</th><th>শেষ</th></tr></thead>
+        <tbody id="prayerBody"></tbody>
+      </table>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:14px; text-align:center">
+      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজ ও সাহরি-ইফতারের সময়সূচি</button>
+      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময়, সঙ্গে সাহরি ও ইফতার — বেছে নেওয়া জেলা অনুযায়ী।</p>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:14px">
+      <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
+      <table class="ptable"><tbody id="nafalBody"></tbody></table>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:12px; border-color:var(--danger)">
+      <h3 style="margin:0 0 6px; color:var(--danger)">⚠ নামাজের নিষিদ্ধ সময়</h3>
+      <p class="sub" style="margin:0 0 8px">এই সময়গুলোতে নামাজ পড়া নিষিদ্ধ/মাকরুহে তাহরিমি — সূর্যোদয়ের সময়, সূর্য ঠিক মাথার ওপরে থাকার সময় (জাওয়াল) এবং সূর্যাস্তের সময়। (সহিহ মুসলিম: ৮৩১)</p>
+      <table class="ptable"><tbody id="forbidBody"></tbody></table>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
+      <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
+      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সাহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম এখন অ্যাপ বন্ধ থাকলেও ঠিক ওয়াক্তের সময় বাজবে — ফোন ঘুমন্ত থাকলেও আজান শোনা যাবে। আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
+      <div id="alarmRows"></div>
+      <div class="zform" style="margin-top:14px">
+        <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
+          <select id="alarmSound">
+            <option value="azan:makkah">আজান — মক্কা (হারাম শরীফ)</option>
+            <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
+            <option value="azan:alafasy">আজান — মিশারি রাশিদ আল-আফাসি</option>
+            <option value="azan:alafasyfajr">আজান — ফজরের আজান (আল-আফাসি)</option>
+            <option value="azan:fakhry">আজান — সাবাহ ফাখরি (সিরীয় সুর)</option>
+          </select>
+        </label>
+        <label>ভলিউম
+          <input type="range" id="alarmVol" min="0" max="100" value="80" />
+        </label>
+      </div>
+      <p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="alarmTest">টেস্ট শুনুন</button><button class="btn" id="alarmStop" disabled>বন্ধ করুন</button></p>
+    </div>
+    <p class="sub" style="margin-top:12px" id="prayerNote"></p>
+  </section>
+
+  <!-- ================= PERMANENT CALENDAR (v4.1) ================= -->
+  <section class="view" id="view-calendar">
+    <h2 class="sec">স্থায়ী ক্যালেন্ডার</h2>
+    <p class="sub" id="calLocNote"></p>
+    <div class="cal-head">
+      <button type="button" class="cal-arrow" id="calPrev" aria-label="আগের মাস">‹</button>
+      <button type="button" class="cal-arrow" id="calYearPrev" aria-label="আগের বছর">«</button>
+      <span class="cal-title" id="calTitle">—</span>
+      <button type="button" class="cal-arrow" id="calYearNext" aria-label="পরের বছর">»</button>
+      <button type="button" class="cal-arrow" id="calNext" aria-label="পরের মাস">›</button>
+    </div>
+    <div class="card" style="padding:6px 0; overflow-x:auto">
+      <div id="calBody"></div>
+    </div>
+    <p class="sub">সময়গুলো বেছে নেওয়া জেলা ও অ্যাপের দৈনন্দিন হিসাব (সতর্কতামূলক ইহতিয়াতসহ) অনুযায়ী — তাই প্রতিদিনের সময়সূচির সঙ্গে মিলে যায়। জেলা বদলাতে নামাজের সময়সূচি পেজে যান।</p>
+  </section>
+
+  <!-- ================= QURAN ================= -->
+  <section class="view" id="view-quran">
+    <div id="quranListWrap">
+      <h2 class="sec">পবিত্র কুরআন</h2>
+      <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
+      <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:14px 0 6px; box-shadow:0 4px 14px rgba(5,150,105,.14)">
+        <img src="data:image/png;base64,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
