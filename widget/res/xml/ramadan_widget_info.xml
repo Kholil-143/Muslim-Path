@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sixth (Ramadan special) widget info — 1.0.0. Like the compact /
+     colourful / onyx / twilight widgets it has no configure
+     activity, so it places immediately with the shared district.
+     previewLayout shows the approved sample's afternoon state
+     (১২ রমজান, fasting, মাগরিব next). Footprint is 4x2 like the
+     other widgets; updatePeriodMillis matches them (1800000 =
+     30 min) and the provider's per-minute alarm chain keeps the
+     clock and countdown live between system updates.
+     Seasonal: the provider component ships disabled and is
+     enabled by RamadanWidgetGate only during Ramadan, so this
+     widget appears in the picker only then. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description_ramadan"
+    android:initialLayout="@layout/widget_ramadan"
+    android:previewLayout="@layout/widget_ramadan_preview"
+    android:minHeight="104dp"
+    android:minWidth="250dp"
+    android:minResizeHeight="80dp"
+    android:minResizeWidth="170dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />
