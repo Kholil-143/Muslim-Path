@@ -1,4 +1,8 @@
-দের নামাজের আগে জবাই হয়ে গেলে কী হবে?</summary>
+ুরবানি করতে হবে। পরে হারানো পশুটি পাওয়া গেলে সেটিও জবাই করা তার জন্য উত্তম বিধান অনুযায়ী করণীয় হবে। আর যার ওপর ওয়াজিব ছিল না (নফল কুরবানি), তার পশু হারালে নতুন পশু কেনা জরুরি নয়।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>ভুলে ঈদের নামাজের আগে জবাই হয়ে গেলে কী হবে?</summary>
       <div class="body">
         <p>উত্তর: ঈদের নামাজ হয় এমন এলাকায় নামাজের আগে জবাই করলে কুরবানি আদায় হবে না; ওই গোশত নিজে খেতে পারবে, তবে কুরবানির সময়ের মধ্যে আরেকটি পশু কুরবানি করতে হবে। তাই শহরে অবশ্যই ঈদের জামাত শেষ হওয়ার পর জবাই শুরু করতে হবে।</p>
       </div>
@@ -644,11 +648,4 @@ var PRAYERS = [
   ['asr', 'আসর'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
 ];
 var PRAYER_ROWS = [
-  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'],
-  ['asr', 'আসর'], ['sunset', 'সূর্যাস্ত'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
-];
-/* On Fridays the Dhuhr slot is displayed as জুম'আ (time and key unchanged). */
-function waqtLbl(key, name, d){ return (key === 'dhuhr' && d && d.getDay() === 5) ? 'জুম\'আ' : name; }
-var cityIdx = 0;
-/* v2.16: restore the saved district so it survives a full app restart. */
-try { var _sci = parseInt(localStorage.getItem('di_city'), 10); if (!isNaN(_sci) && _sci >= 0 && _sci < CITIES.length) 
+  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'

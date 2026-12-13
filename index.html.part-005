@@ -1,4 +1,9 @@
-"btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
+gin:0"><a href="https://khalilur.vercel.app/" target="_blank" rel="noopener">khalilur.vercel.app</a></p>
+      <p style="margin:16px 0 0; display:flex; gap:8px; flex-wrap:wrap">
+        <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none">📞 কল করুন</a>
+        <a class="btn" href="https://wa.me/8801910664497" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
+        <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a>
+        <a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
       </p>
     </div>
   </section>
@@ -352,7 +357,4 @@
       <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
       <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
       <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
-      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
-      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুল
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুল

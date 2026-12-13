@@ -1,4 +1,16 @@
-ddEventListener('pause', function(){ if (tilSurah && currentView === 'tilawat') setTimeout(buildTilawat, 80); });
+া হয়েছে');
+});
+$('tilList').addEventListener('click', function(e){
+  var dlb = e.target.closest('[data-til-dl]');
+  if (dlb){ tilDownload(+dlb.getAttribute('data-til-dl')); return; }
+  var b = e.target.closest('[data-til-play]'); if (!b) return;
+  var n = +b.getAttribute('data-til-play');
+  if (tilSurah === n && !player.paused){ player.pause(); }
+  else { stopAudio(); tilSurah = n; playAudioSmart(tilUrl(n)); }
+  setTimeout(buildTilawat, 80);
+});
+player.addEventListener('ended', function(){ if (tilSurah){ tilSurah = null; buildTilawat(); } });
+player.addEventListener('pause', function(){ if (tilSurah && currentView === 'tilawat') setTimeout(buildTilawat, 80); });
 
 
 /* ---------- Kitab ---------- */
@@ -122,5 +134,4 @@ var KITAB_EXTRA = [
  { t:'আশরাফুল হিদায়া খণ্ড ৯', a:'বুরহানুদ্দিন মারগিনানি (রহ.)', d:'আল-হিদায়ার সর্বাধিক প্রচলিত বাংলা শরহ-অনুবাদ — আরবি-বাংলা সংস্করণ, ইসলামিয়া কুতুবখানা, ঢাকা। নবম খণ্ড: জিনায়াত (অপরাধ), দিয়াত, ওসিয়ত ও ফারায়েজ (উত্তরাধিকার) সংক্রান্ত বিস্তারিত বিধান।', pdf:'https://archive.org/download/kawmi/MT-Ashraful-hidayah-part-9%5BAlmodina.com%5D_text.pdf' },
  { t:'নুরুল ইজাহ', a:'হাসান ইবনে আম্মার আশ-শুরুনবুলালি (রহ.)', d:'ইবাদতের মাসআলার সহজ ও সংক্ষিপ্ত কিতাব — ফিকহ শেখার শুরুতে পঠিত।', pdf:'https://archive.org/download/NurulIzahBangla/Nurul%20Izah%20Bangla.pdf' },
  { t:'আকীদাতুত তাহাবী', a:'ইমাম আবু জাফর আহমাদ আত-তাহাবি (রহ.)', d:'আহলে সুন্নাত ওয়াল জামাতের আকিদা — ইমাম তাহাবি (রহ.)-এর মূল মতন (আরবি মূলপাঠ ও বাংলা অনুবাদ); কোনো শরহ বা ব্যাখ্যা নয়। জালালাইন জামাতের পাঠ্য।', pdf:'https://archive.org/download/bn_imam_tahabi_likhito_ahle_sunnat_wal_jamater_akida/bn_imam_tahabi_likhito_ahle_sunnat_wal_jamater_akida.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ১', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-1%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ২', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের 
+ { t:'তাফসিরে জালালাইন খণ্ড ১', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (র

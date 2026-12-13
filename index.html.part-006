@@ -1,4 +1,7 @@
-ো একে একে পড়ুন:</b></p>
+ুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
+      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
       <div style="display:flex; flex-wrap:wrap; gap:8px">
         <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
         <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
@@ -370,8 +373,4 @@
     <details class="acc">
       <summary>কুরবানির পশু হারিয়ে গেলে বা মারা গেলে কী করণীয়?</summary>
       <div class="body">
-        <p>উত্তর: যার ওপর কুরবানি ওয়াজিব, তার কেনা পশু হারিয়ে গেলে বা মারা গেলে তাকে আরেকটি পশু কিনে কুরবানি করতে হবে। পরে হারানো পশুটি পাওয়া গেলে সেটিও জবাই করা তার জন্য উত্তম বিধান অনুযায়ী করণীয় হবে। আর যার ওপর ওয়াজিব ছিল না (নফল কুরবানি), তার পশু হারালে নতুন পশু কেনা জরুরি নয়।</p>
-      </div>
-    </details>
-    <details class="acc">
-      <summary>ভুলে ঈ
+        <p>উত্তর: যার ওপর কুরবানি ওয়াজিব, তার কেনা পশু হারিয়ে গেলে বা মারা গেলে তাকে আরেকটি পশু কিনে ক
