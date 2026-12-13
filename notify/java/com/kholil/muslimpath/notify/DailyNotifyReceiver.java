@@ -19,6 +19,7 @@ public class DailyNotifyReceiver extends BroadcastReceiver {
         String body = intent.getStringExtra("body");
         String big = intent.getStringExtra("bigText");
         int id = intent.getIntExtra("id", 1);
+        String view = intent.getStringExtra("view");
         if (title == null || title.isEmpty()) title = "Muslim Path";
         if (body == null) body = "";
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -33,6 +34,7 @@ public class DailyNotifyReceiver extends BroadcastReceiver {
         Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
         if (launch != null) {
             launch.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            if (view != null && !view.isEmpty()) launch.putExtra("mp_open_view", view);
             content = PendingIntent.getActivity(context, id, launch,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         }

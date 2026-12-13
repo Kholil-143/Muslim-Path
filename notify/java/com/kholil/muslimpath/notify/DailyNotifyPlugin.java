@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
+import android.os.PowerManager;
 import android.provider.Settings;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -29,12 +30,21 @@ import org.json.JSONObject;
  *   cancelAll() — cancels every stored alarm.
  *   checkPermission() / requestPermission() — POST_NOTIFICATIONS (API 33+).
  *   setMosqueJamaat({fajr, dhuhr, asr, maghrib, isha, jumuah,
- *     enabled}) —
+ *     enabled, leadMinutes}) —
  *     v3.6: the "আমার মসজিদ" (My Mosque) save. The six jamaat times
  *     from that form ("HH:MM", empty = not set) become the jamaat
  *     reminder rules and the schedule is rebuilt natively. v4.0:
  *     the save also carries the reminder's master switch state
- *     ("enabled"; absent = keep the stored switch state).
+ *     ("enabled"; absent = keep the stored switch state). 1.0.0:
+ *     "leadMinutes" (int, minutes before jamaat the announcement
+ *     fires, clamped 1–30) is stored in the rules; absent = keep
+ *     the previously saved lead time (default 5). Resolves
+ *     {ok, leadMinutes} with the value actually stored.
+ *   setAmalDone({date:"YYYY-MM-DD", done:boolean}) —
+ *     1.0.0: records whether today's amal checklist is complete,
+ *     in SharedPreferences file "amal_state", keys "done_date"
+ *     (String) and "done" (boolean), for AmalReminderReceiver to
+ *     read before posting the evening amal reminder.
  *   setJamaatReminderEnabled({enabled}) —
  *     v4.0: the master ON/OFF switch for the jamaat reminder in the
  *     "আমার মসজিদ" section (default OFF for everyone). Flips the
@@ -69,6 +79,26 @@ import org.json.JSONObject;
  *     three providers, making the app the single source of truth.
  *     A manual pick in WidgetConfigActivity still works until the
  *     next app-location change overwrites it.
+ *   checkBatteryOptimization() — 1.0.0 azan-readiness check:
+ *     resolves {granted} where granted=true means the app is
+ *     exempt from battery optimization (unrestricted), so Doze
+ *     cannot hold back the azan alarms.
+ *   requestBatteryOptimization() — 1.0.0: opens the system
+ *     "allow unrestricted battery use" dialog for this app
+ *     (ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS; needs the
+ *     REQUEST_IGNORE_BATTERY_OPTIMIZATIONS manifest permission,
+ *     which install-notify.sh adds). Falls back to the battery
+ *     optimization settings list if the direct dialog cannot be
+ *     shown; rejects only if both fail, so JS can show manual
+ *     instructions. Resolves {granted} with the state BEFORE the
+ *     dialog (JS re-checks after returning).
+ *   openBatterySettings() — 1.0.0: the battery optimization
+ *     settings list (fallback: this app's details page).
+ *   openAppSettings() — 1.0.0: this app's system settings page
+ *     (ACTION_APPLICATION_DETAILS_SETTINGS).
+ *   openNotificationSettings() — 1.0.0: this app's notification
+ *     settings (ACTION_APP_NOTIFICATION_SETTINGS, API 26+;
+ *     older Android falls back to the app details page).
  */
 @CapacitorPlugin(name = "DailyNotify", permissions = {
         @Permission(alias = DailyNotifyPlugin.PERM_ALIAS, strings = { Manifest.permission.POST_NOTIFICATIONS })
@@ -133,7 +163,19 @@ public class DailyNotifyPlugin extends Plugin {
             Boolean enabledArg = call.getBoolean("enabled");
             boolean enabled = enabledArg != null ? enabledArg
                     : JamaatReminderScheduler.isEnabled(getContext());
+            /* 1.0.0: custom announcement lead time. JS sends
+               "leadMinutes" (int); when absent, keep the lead time
+               already saved in the rules (default 5 for rules
+               written before 1.0.0) so an older JS save can never
+               silently reset the user's choice. Always clamped
+               1–30 before storing. */
+            Integer leadArg = call.getInt("leadMinutes");
+            int leadMinutes = JamaatReminder.clampLeadMinutes(
+                    leadArg != null ? leadArg
+                            : JamaatReminderScheduler
+                                    .savedLeadMinutes(getContext()));
             rules.put("master", enabled);
+            rules.put("leadMinutes", leadMinutes);
             rules.put("waqts", waqts);
             rules.put("jumuah", waqtRule(call, "jumuah", 20));
             String json = rules.toString();
@@ -145,6 +187,7 @@ public class DailyNotifyPlugin extends Plugin {
             JamaatReminderScheduler.regenerate(getContext());
             JSObject ret = new JSObject();
             ret.put("ok", true);
+            ret.put("leadMinutes", leadMinutes);
             call.resolve(ret);
         } catch (Exception e) {
             call.reject("setMosqueJamaat failed: " + e.getMessage());
@@ -171,6 +214,37 @@ public class DailyNotifyPlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("ok", true);
         ret.put("enabled", enabled);
+        call.resolve(ret);
+    }
+
+    /**
+     * 1.0.0: JS reports the amal checklist state —
+     * setAmalDone({date:"YYYY-MM-DD", done:boolean}) — stored in
+     * SharedPreferences file "amal_state" under keys "done_date"
+     * (String) and "done" (boolean), exactly as
+     * AmalReminderReceiver reads them. Only the latest report is
+     * kept; the receiver compares "done_date" with today, so a
+     * stale date simply means "not done today".
+     */
+    @PluginMethod
+    public void setAmalDone(PluginCall call) {
+        String date = call.getString("date", "");
+        Boolean done = call.getBoolean("done");
+        if (date == null || !date.matches("\\d{4}-\\d{2}-\\d{2}")) {
+            call.reject("date must be YYYY-MM-DD");
+            return;
+        }
+        if (done == null) {
+            call.reject("done missing");
+            return;
+        }
+        getContext().getSharedPreferences("amal_state", Context.MODE_PRIVATE)
+                .edit()
+                .putString("done_date", date)
+                .putBoolean("done", done)
+                .apply();
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
         call.resolve(ret);
     }
 
@@ -284,6 +358,103 @@ public class DailyNotifyPlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("granted", can);
         call.resolve(ret);
+    }
+
+    /* ------------- 1.0.0: battery / settings wiring ------------- */
+
+    /** True when the app is exempt from battery optimization
+        (unrestricted). Pre-API 23 there is no Doze whitelist, so
+        nothing can hold the alarms back: report granted. */
+    private boolean isIgnoringBatteryOptimizations() {
+        if (Build.VERSION.SDK_INT < 23) return true;
+        Context ctx = getContext();
+        PowerManager pm = (PowerManager)
+                ctx.getSystemService(Context.POWER_SERVICE);
+        return pm != null
+                && pm.isIgnoringBatteryOptimizations(ctx.getPackageName());
+    }
+
+    @PluginMethod
+    public void checkBatteryOptimization(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("granted", isIgnoringBatteryOptimizations());
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void requestBatteryOptimization(PluginCall call) {
+        boolean granted = isIgnoringBatteryOptimizations();
+        if (!granted) {
+            Intent direct = new Intent(
+                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+            direct.setData(Uri.parse(
+                    "package:" + getContext().getPackageName()));
+            if (!startSettings(direct)
+                    && !startSettings(new Intent(
+                            Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) {
+                call.reject("battery optimization settings unavailable");
+                return;
+            }
+        }
+        JSObject ret = new JSObject();
+        ret.put("granted", granted);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openBatterySettings(PluginCall call) {
+        if (startSettings(new Intent(
+                        Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                || startSettings(appDetailsIntent())) {
+            call.resolve();
+        } else {
+            call.reject("battery settings unavailable");
+        }
+    }
+
+    @PluginMethod
+    public void openAppSettings(PluginCall call) {
+        if (startSettings(appDetailsIntent())) {
+            call.resolve();
+        } else {
+            call.reject("app settings unavailable");
+        }
+    }
+
+    @PluginMethod
+    public void openNotificationSettings(PluginCall call) {
+        boolean opened = false;
+        if (Build.VERSION.SDK_INT >= 26) {
+            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            i.putExtra(Settings.EXTRA_APP_PACKAGE,
+                    getContext().getPackageName());
+            opened = startSettings(i);
+        }
+        if (!opened) opened = startSettings(appDetailsIntent());
+        if (opened) {
+            call.resolve();
+        } else {
+            call.reject("notification settings unavailable");
+        }
+    }
+
+    private Intent appDetailsIntent() {
+        Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        i.setData(Uri.parse("package:" + getContext().getPackageName()));
+        return i;
+    }
+
+    /** Starts a settings screen; false (never throws) when the
+        device has no activity for it, so callers can fall back
+        or reject for the JS manual-instructions path. */
+    private boolean startSettings(Intent i) {
+        try {
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @PluginMethod

@@ -11,7 +11,8 @@ import android.os.PowerManager;
  * that feature was removed at Khalilur's order; it has never changed
  * the ringer since, and the old class is gone entirely).
  *
- * ACTION_START fires at jamaat time − 5 minutes: it starts the
+ * ACTION_START fires at jamaat time − leadMinutes (1.0.0 custom
+ * lead, default 5): it starts the
  * spoken announcement (JamaatAnnounceService) and posts the
  * full-screen reminder card (JamaatReminder). ACTION_REMINDER_EXPIRE
  * fires at the jamaat time itself and removes the reminder
@@ -65,7 +66,7 @@ public class JamaatReminderReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         if (ACTION_REMINDER_EXPIRE.equals(action)) {
             /* v3.5: the jamaat time has arrived — from this moment
-               the "৫ মিনিট বাকি" reminder is stale; remove it. */
+               the "মিনিট বাকি" reminder is stale; remove it. */
             JamaatReminder.dismiss(context);
             return;
         }
@@ -85,6 +86,11 @@ public class JamaatReminderReceiver extends BroadcastReceiver {
                     && (endMs <= 0
                         || System.currentTimeMillis() <= endMs + 60000)) {
                 long jamaatMs = intent.getLongExtra("jamaatMs", 0);
+                /* 1.0.0: configured lead time (alarms registered
+                   before 1.0.0 carry no extra -> default 5). */
+                int leadMinutes = JamaatReminder.clampLeadMinutes(
+                        intent.getIntExtra("leadMinutes",
+                                JamaatReminder.DEFAULT_LEAD_MINUTES));
                 /* v3.1: the spoken announcement starts HERE, at alarm
                    time, via JamaatAnnounceService — not inside the
                    reminder page. The page opens through a full-screen
@@ -93,16 +99,21 @@ public class JamaatReminderReceiver extends BroadcastReceiver {
                    Android 14 full-screen permission missing) the voice
                    used to wait for a notification tap — Khalilur's
                    "announcement plays late" report. The service speaks
-                   at jamaat −5:00 sharp in every screen state; the
-                   card below is unchanged. A failure to start the
-                   service leaves the old page playback as fallback. */
+                   at jamaat − leadMinutes sharp in every screen state;
+                   the card below is unchanged. A failure to start the
+                   service leaves the old page playback as fallback.
+                   1.0.0: when the phone is silent/vibrate the service
+                   stays silent (card still shows) — see
+                   JamaatAnnounceService. */
                 try {
                     JamaatAnnounceService.start(context,
-                            intent.getStringExtra("waqt"), jamaatMs);
+                            intent.getStringExtra("waqt"), jamaatMs,
+                            leadMinutes);
                 } catch (Exception ignored) {
                 }
                 JamaatReminder.show(context, intent.getStringExtra("label"),
-                        intent.getStringExtra("waqt"), jamaatMs);
+                        intent.getStringExtra("waqt"), jamaatMs,
+                        leadMinutes);
             }
         }
         // v2.5: every firing also re-registers the stored future windows

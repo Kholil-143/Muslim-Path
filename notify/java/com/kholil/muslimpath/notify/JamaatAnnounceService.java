@@ -36,6 +36,21 @@ import android.os.IBinder;
  * one of Android 12+'s exemptions for starting a foreground service
  * from the background. Any failure to start is swallowed by the
  * caller — the card/activity path then behaves exactly as before.
+ *
+ * 1.0.0 changes:
+ *  - Custom lead time: the announcement fires leadMinutes before
+ *    jamaat (rules field "leadMinutes", default 5, clamp 1–30) and
+ *    the wording/audio match that number.
+ *  - Dynamic audio: intro-<waqt>.mp3 + num-<lead>.mp3 + outro.mp3
+ *    from assets/announce/parts/ played back-to-back, falling back
+ *    to the old single announce/<waqt>.mp3 at the 5-minute lead
+ *    when the parts are not installed (see
+ *    JamaatReminder.announceSequenceFor).
+ *  - Silent phone, silent announcement: when the ringer mode is
+ *    silent or vibrate, NO announcement audio plays (the card /
+ *    notification still appears). This is the opposite of the
+ *    azan, which deliberately sounds on the alarm stream even
+ *    when the phone is silent — AzanPlayService is unchanged.
  */
 public class JamaatAnnounceService extends Service {
 
@@ -44,14 +59,39 @@ public class JamaatAnnounceService extends Service {
     private MediaPlayer player;
     private AudioManager audioManager;
     private int savedAlarmVolume = -1;
+    /* 1.0.0: the ordered announcement parts being played. */
+    private String[] sequence;
+    private int sequenceIndex;
 
-    /** Starts the announcement for a waqt (no-op if unmapped). */
+    /** Starts the announcement for a waqt at the default lead. */
     public static void start(Context ctx, String waqt, long jamaatMs) {
-        String asset = JamaatReminder.announceAssetFor(waqt);
-        if (asset == null) return;
+        start(ctx, waqt, jamaatMs, JamaatReminder.DEFAULT_LEAD_MINUTES);
+    }
+
+    /**
+     * Starts the announcement for a waqt (no-op if unmapped, if no
+     * audio is available for this lead, or — 1.0.0 — if the phone
+     * is in silent/vibrate ringer mode: then the announcement is
+     * silent by design and only the card/notification appears.
+     * The announce marker is still stamped in the silent case, so
+     * the reminder page's fallback does not speak it either, and
+     * un-silencing the phone moments later does not replay it.)
+     */
+    public static void start(Context ctx, String waqt, long jamaatMs,
+                             int leadMinutes) {
+        int lead = JamaatReminder.clampLeadMinutes(leadMinutes);
+        if (JamaatReminder.waqtKeyFor(waqt) == null) return;
+        if (JamaatReminder.isPhoneSilent(ctx)) {
+            JamaatReminder.markAnnounceStarted(ctx, jamaatMs);
+            return;
+        }
+        if (JamaatReminder.announceSequenceFor(ctx, waqt, lead) == null) {
+            return;
+        }
         Intent i = new Intent(ctx, JamaatAnnounceService.class);
-        i.putExtra("asset", asset);
+        i.putExtra("waqt", waqt);
         i.putExtra("jamaatMs", jamaatMs);
+        i.putExtra("leadMinutes", lead);
         if (Build.VERSION.SDK_INT >= 26) {
             ctx.startForegroundService(i);
         } else {
@@ -66,9 +106,13 @@ public class JamaatAnnounceService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        String asset = intent == null ? null : intent.getStringExtra("asset");
+        String waqt = intent == null ? null : intent.getStringExtra("waqt");
         long jamaatMs = intent == null ? 0 : intent.getLongExtra("jamaatMs", 0);
-        if (asset == null) {
+        int lead = JamaatReminder.clampLeadMinutes(intent == null
+                ? JamaatReminder.DEFAULT_LEAD_MINUTES
+                : intent.getIntExtra("leadMinutes",
+                        JamaatReminder.DEFAULT_LEAD_MINUTES));
+        if (waqt == null) {
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -85,16 +129,35 @@ public class JamaatAnnounceService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
-        goForeground();
+        /* 1.0.0: silent/vibrate ringer -> no announcement audio at
+           all (checked again here in case the mode changed between
+           the receiver firing and this start). The marker is
+           stamped so the page fallback stays quiet too; the card
+           itself is unaffected. */
+        if (JamaatReminder.isPhoneSilent(this)) {
+            JamaatReminder.markAnnounceStarted(this, jamaatMs);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        String[] seq = JamaatReminder.announceSequenceFor(this, waqt, lead);
+        if (seq == null || seq.length == 0) {
+            /* No parts installed for a non-5-minute lead (or unknown
+               waqt): stay silent rather than speak the wrong
+               number of minutes. */
+            JamaatReminder.markAnnounceStarted(this, jamaatMs);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        goForeground(lead);
         /* Mark BEFORE playback so the reminder page, opening through
            its full-screen intent at the same moment, does not speak
            the same announcement a second time. */
         JamaatReminder.markAnnounceStarted(this, jamaatMs);
-        play(asset);
+        playSequence(seq);
         return START_NOT_STICKY;
     }
 
-    private void goForeground() {
+    private void goForeground(int leadMinutes) {
         try {
             NotificationManager nm = (NotificationManager)
                     getSystemService(Context.NOTIFICATION_SERVICE);
@@ -102,7 +165,7 @@ public class JamaatAnnounceService extends Service {
                 NotificationChannel ch = new NotificationChannel(
                         JamaatReminder.CHANNEL_ID, "জামাতের রিমাইন্ডার",
                         NotificationManager.IMPORTANCE_HIGH);
-                ch.setDescription("জামাতের ৫ মিনিট আগে পূর্ণ-স্ক্রিন রিমাইন্ডার");
+                ch.setDescription("জামাতের আগে পূর্ণ-স্ক্রিন রিমাইন্ডার");
                 nm.createNotificationChannel(ch);
             }
             Notification.Builder b = Build.VERSION.SDK_INT >= 26
@@ -110,7 +173,9 @@ public class JamaatAnnounceService extends Service {
                     : new Notification.Builder(this);
             b.setSmallIcon(getApplicationInfo().icon)
                     .setContentTitle("জামাতের ঘোষণা চলছে")
-                    .setContentText("জামাতের আর মাত্র ৫ মিনিট বাকি আছে")
+                    .setContentText("জামাতের আর মাত্র "
+                            + JamaatReminder.bnDigits(leadMinutes)
+                            + " মিনিট বাকি আছে")
                     .setOngoing(true);
             if (Build.VERSION.SDK_INT < 26) {
                 b.setPriority(Notification.PRIORITY_LOW);
@@ -125,11 +190,25 @@ public class JamaatAnnounceService extends Service {
         }
     }
 
-    /** Same playback recipe as the reminder page: ALARM stream (stays
-     *  audible over the just-applied silent mode), with a temporary
-     *  volume raise if the alarm volume is very low. */
-    private void play(String asset) {
+    /**
+     * Same playback recipe as the reminder page: ALARM stream, with
+     * a temporary volume raise if the alarm volume is very low.
+     * (1.0.0: this is only reached when the ringer is NOT
+     * silent/vibrate — see the silent check in onStartCommand. The
+     * alarm stream is kept so the announcement is clearly audible
+     * at its set volume, exactly as before.)
+     *
+     * 1.0.0: plays the announcement parts back-to-back
+     * (intro -> num -> outro, or the single old file). A fresh
+     * MediaPlayer per part keeps the sequencing simple and robust;
+     * the gap between parts is a few tens of milliseconds. An
+     * error mid-sequence ends the announcement rather than
+     * skipping ahead and speaking a broken sentence.
+     */
+    private void playSequence(String[] assets) {
         releasePlayer();
+        sequence = assets;
+        sequenceIndex = 0;
         try {
             audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
             if (audioManager != null) {
@@ -141,6 +220,18 @@ public class JamaatAnnounceService extends Service {
                             Math.round(max * 0.7f), 0);
                 }
             }
+        } catch (Exception ignored) {
+        }
+        playNextPart();
+    }
+
+    private void playNextPart() {
+        if (sequence == null || sequenceIndex >= sequence.length) {
+            finishPlayback();
+            return;
+        }
+        String asset = sequence[sequenceIndex++];
+        try {
             AssetFileDescriptor afd = getAssets().openFd(asset);
             MediaPlayer mp = new MediaPlayer();
             player = mp;
@@ -158,7 +249,8 @@ public class JamaatAnnounceService extends Service {
             mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
                 public void onCompletion(MediaPlayer p) {
-                    finishPlayback();
+                    releasePlayer();
+                    playNextPart();
                 }
             });
             mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
@@ -186,8 +278,7 @@ public class JamaatAnnounceService extends Service {
         }
     }
 
-    private void finishPlayback() {
-        releasePlayer();
+    private void restoreVolume() {
         if (audioManager != null && savedAlarmVolume >= 0) {
             try {
                 audioManager.setStreamVolume(AudioManager.STREAM_ALARM,
@@ -196,6 +287,12 @@ public class JamaatAnnounceService extends Service {
             }
             savedAlarmVolume = -1;
         }
+    }
+
+    private void finishPlayback() {
+        sequence = null;
+        releasePlayer();
+        restoreVolume();
         try {
             stopForeground(true);
         } catch (Exception ignored) {
@@ -205,7 +302,9 @@ public class JamaatAnnounceService extends Service {
 
     @Override
     public void onDestroy() {
+        sequence = null;
         releasePlayer();
+        restoreVolume();
         super.onDestroy();
     }
 }

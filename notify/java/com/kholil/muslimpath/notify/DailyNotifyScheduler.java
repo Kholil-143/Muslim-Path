@@ -49,6 +49,7 @@ public class DailyNotifyScheduler {
                 intent.putExtra("title", o.optString("title", ""));
                 intent.putExtra("body", o.optString("body", ""));
                 intent.putExtra("bigText", o.optString("bigText", ""));
+                intent.putExtra("view", o.optString("view", ""));
                 PendingIntent pi = PendingIntent.getBroadcast(ctx, id, intent,
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 try {

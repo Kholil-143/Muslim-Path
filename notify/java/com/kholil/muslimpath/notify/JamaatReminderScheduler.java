@@ -19,7 +19,9 @@ import org.json.JSONObject;
  * From the settings mirrored natively by earlier versions (the
  * "rules": master switch, per-waqt on/off, jamaat times and
  * durations) it builds the next 8 days of jamaat windows and
- * registers ONE alarm per window, at jamaat time − 5 minutes, whose
+ * registers ONE alarm per window, at jamaat time − leadMinutes
+ * (1.0.0: the rules' top-level "leadMinutes" int, default 5,
+ * clamped 1–30 — before 1.0.0 this was a fixed 5), whose
  * firing brings up the reminder announcement + full-screen card via
  * JamaatReminderReceiver. There are no end/restore alarms and no
  * class windows, and nothing in this class ever changes the ringer
@@ -299,6 +301,37 @@ public class JamaatReminderScheduler {
         }
     }
 
+    /**
+     * 1.0.0: the lead time (minutes before jamaat) from a rules
+     * JSON object: top-level "leadMinutes", default 5 when absent
+     * (rules written before 1.0.0), clamped to 1–30.
+     */
+    public static int leadMinutesFromRules(JSONObject rules) {
+        if (rules == null) return JamaatReminder.DEFAULT_LEAD_MINUTES;
+        return JamaatReminder.clampLeadMinutes(rules.optInt(
+                "leadMinutes", JamaatReminder.DEFAULT_LEAD_MINUTES));
+    }
+
+    /**
+     * 1.0.0: the currently saved lead time, read from the stored
+     * rules (primary copy, then backup). DailyNotifyPlugin uses
+     * this to preserve the user's lead time when a My Mosque save
+     * does not carry a "leadMinutes" argument. Default 5.
+     */
+    public static int savedLeadMinutes(Context ctx) {
+        SharedPreferences sp = prefs(ctx);
+        String[] keys = {KEY_RULES, KEY_RULES_BACKUP};
+        for (int i = 0; i < keys.length; i++) {
+            String json = sp.getString(keys[i], null);
+            if (json == null) continue;
+            try {
+                return leadMinutesFromRules(new JSONObject(json));
+            } catch (Exception ignored) {
+            }
+        }
+        return JamaatReminder.DEFAULT_LEAD_MINUTES;
+    }
+
     /** Does the rules JSON enable at least one jamaat reminder? */
     private static boolean anyEnabled(JSONObject rules) {
         try {
@@ -319,16 +352,18 @@ public class JamaatReminderScheduler {
 
     /**
      * The next 8 days of jamaat reminder windows from the rules, in
-     * device-local wall time. A window starts 5 minutes before the
-     * jamaat time (the reminder moment) and its endMs is start +
-     * duration — kept only as the receiver's late-delivery guard;
-     * nothing is silenced and no end alarm is registered. Friday's
-     * Dhuhr window is labelled জুম'আ, exactly as before — and since
-     * v3.6 it runs at the rules' separate জুম'আ time when one is set.
+     * device-local wall time. A window starts leadMinutes before
+     * the jamaat time (the reminder moment; 1.0.0 custom lead,
+     * default 5) and its endMs is kept only as the receiver's
+     * late-delivery guard; nothing is silenced and no end alarm is
+     * registered. Friday's Dhuhr window is labelled জুম'আ, exactly
+     * as before — and since v3.6 it runs at the rules' separate
+     * জুম'আ time when one is set.
      */
     private static JSONArray buildItems(JSONObject rules) throws Exception {
         JSONArray items = new JSONArray();
         JSONObject waqts = rules.optJSONObject("waqts");
+        int leadMinutes = leadMinutesFromRules(rules);
         long now = System.currentTimeMillis();
         Calendar base = Calendar.getInstance();
         for (int k = 0; k < 8; k++) {
@@ -363,8 +398,14 @@ public class JamaatReminderScheduler {
                     fr.set(Calendar.SECOND, 0);
                     fr.set(Calendar.MILLISECOND, 0);
                     long jamaat = fr.getTimeInMillis();
-                    long start = jamaat - 5 * 60000L;
-                    long end = start + dur * 60000L;
+                    /* 1.0.0: fire leadMinutes before jamaat (was a
+                       fixed 5). endMs keeps its pre-1.0.0 instant
+                       (jamaat + dur − 5) whatever the lead, so the
+                       receiver's late-delivery guard window is
+                       unchanged and always ends after the jamaat
+                       time even at the maximum 30-minute lead. */
+                    long start = jamaat - leadMinutes * 60000L;
+                    long end = jamaat + Math.max(0, dur - 5) * 60000L;
                     if (end <= now) continue;
                     String wn = (wi == 1 && friday) ? "জুম'আ" : WAQT_NAMES[wi];
                     JSONObject it = new JSONObject();
@@ -374,6 +415,7 @@ public class JamaatReminderScheduler {
                     it.put("kind", "jamaat");
                     it.put("waqt", wn);
                     it.put("jamaatMs", jamaat);
+                    it.put("leadMinutes", leadMinutes);
                     it.put("label", possName(wn) + " জামাত — "
                             + dayPart(fr.get(Calendar.HOUR_OF_DAY)) + " " + bnTime(fr));
                     items.put(it);
@@ -501,7 +543,10 @@ public class JamaatReminderScheduler {
                         setAlarm(ctx, am, CODE_BASE + id * 2 + 1, start,
                                 JamaatReminderReceiver.ACTION_START, end,
                                 o.optString("kind", ""), o.optString("waqt", ""),
-                                o.optString("label", ""), o.optLong("jamaatMs", 0));
+                                o.optString("label", ""), o.optLong("jamaatMs", 0),
+                                JamaatReminder.clampLeadMinutes(o.optInt(
+                                        "leadMinutes",
+                                        JamaatReminder.DEFAULT_LEAD_MINUTES)));
                     }
                 } catch (Exception ignored) {
                 }
@@ -532,17 +577,18 @@ public class JamaatReminderScheduler {
 
     /**
      * Window START alarms carry the reminder-page data
-     * (kind/waqt/label/jamaatMs) so the receiver can pop the
-     * full-screen "5 minutes to jamaat" page for the right waqt.
-     * Extras do not take part in PendingIntent equality, so
-     * cancellation is unaffected. Delivery is via setAlarmClock —
-     * the most deferral-resistant path Android offers — with the
-     * exact / inexact path as fallback.
+     * (kind/waqt/label/jamaatMs/leadMinutes) so the receiver can pop
+     * the full-screen "X minutes to jamaat" page for the right waqt
+     * with the right wording. Extras do not take part in
+     * PendingIntent equality, so cancellation is unaffected.
+     * Delivery is via setAlarmClock — the most deferral-resistant
+     * path Android offers — with the exact / inexact path as
+     * fallback.
      */
     private static void setAlarm(Context ctx, AlarmManager am, int code, long t,
                                  String action, long endMs,
                                  String kind, String waqt, String label,
-                                 long jamaatMs) {
+                                 long jamaatMs, int leadMinutes) {
         Intent intent = new Intent(ctx, JamaatReminderReceiver.class);
         intent.setAction(action);
         intent.putExtra("endMs", endMs);
@@ -550,6 +596,7 @@ public class JamaatReminderScheduler {
         intent.putExtra("waqt", waqt);
         intent.putExtra("label", label);
         intent.putExtra("jamaatMs", jamaatMs);
+        intent.putExtra("leadMinutes", leadMinutes);
         PendingIntent pi = PendingIntent.getBroadcast(ctx, code, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         try {

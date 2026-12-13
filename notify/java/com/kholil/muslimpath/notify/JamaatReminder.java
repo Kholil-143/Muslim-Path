@@ -7,7 +7,10 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.media.AudioManager;
 import android.os.Build;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Posts the jamaat reminder as a high-importance notification whose
@@ -71,29 +74,167 @@ public class JamaatReminder {
         return false;
     }
 
+    /* ---- 1.0.0: custom lead time ("leadMinutes" in the rules) ---- */
+
+    /** Default minutes before jamaat the reminder fires. */
+    public static final int DEFAULT_LEAD_MINUTES = 5;
+    public static final int MIN_LEAD_MINUTES = 1;
+    public static final int MAX_LEAD_MINUTES = 30;
+
+    /** Clamps a lead-minutes value to the supported 1–30 range. */
+    public static int clampLeadMinutes(int leadMinutes) {
+        if (leadMinutes < MIN_LEAD_MINUTES) return MIN_LEAD_MINUTES;
+        if (leadMinutes > MAX_LEAD_MINUTES) return MAX_LEAD_MINUTES;
+        return leadMinutes;
+    }
+
+    /* Bengali number words for 1–30 (index 0 unused), used to keep
+       the spoken/written announcement wording in step with the
+       configured lead time: "জামাতের আর মাত্র নয় মিনিট বাকি". */
+    private static final String[] BN_NUMBER_WORDS = {
+            "", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট",
+            "নয়", "দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো",
+            "ষোলো", "সতেরো", "আঠারো", "উনিশ", "বিশ", "একুশ", "বাইশ",
+            "তেইশ", "চব্বিশ", "পঁচিশ", "ছাব্বিশ", "সাতাশ", "আটাশ",
+            "ঊনত্রিশ", "ত্রিশ"
+    };
+
+    /** Bengali number word for 1–30 (values are clamped first). */
+    public static String bnNumberWord(int n) {
+        return BN_NUMBER_WORDS[clampLeadMinutes(n)];
+    }
+
+    /** Bengali digits for a number, e.g. 9 -> "৯", 15 -> "১৫". */
+    public static String bnDigits(int n) {
+        String digits = "০১২৩৪৫৬৭৮৯";
+        String s = String.valueOf(n);
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            b.append(c >= '0' && c <= '9' ? digits.charAt(c - '0') : c);
+        }
+        return b.toString();
+    }
+
+    /**
+     * 1.0.0: is the phone in silent or vibrate ringer mode? The
+     * jamaat announcement must then stay silent too (the card /
+     * notification may still appear, just without sound) — unlike
+     * the azan, which deliberately plays on the alarm stream even
+     * when the phone is silent. There is no auto-silent feature
+     * anymore, so a silent/vibrate ringer here is the user's own
+     * choice and is respected.
+     */
+    public static boolean isPhoneSilent(Context ctx) {
+        try {
+            AudioManager am = (AudioManager)
+                    ctx.getSystemService(Context.AUDIO_SERVICE);
+            if (am == null) return false;
+            int mode = am.getRingerMode();
+            return mode == AudioManager.RINGER_MODE_SILENT
+                    || mode == AudioManager.RINGER_MODE_VIBRATE;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
     /**
      * v2.9: maps a window's waqt name (as stored in the rules —
-     * ফজর / যোহর / জুম'আ / আসর / মাগরিব / এশা) to its spoken
-     * announcement asset. The five files live in assets/announce/
-     * and are interchangeable: replacing a file (same name) changes
-     * the announcement with no code change. Returns null when the
-     * waqt is unknown, in which case the page simply stays silent.
+     * ফজর / যোহর / জুম'আ / আসর / মাগরিব / এশা) to its asset key
+     * (fajr / dhuhr / asr / maghrib / isha; জুম'আ uses dhuhr).
+     * Returns null when the waqt is unknown.
+     */
+    public static String waqtKeyFor(String waqt) {
+        if (waqt == null) return null;
+        if (waqt.contains("ফজর")) return "fajr";
+        if (waqt.contains("যোহর") || waqt.contains("জুম")) return "dhuhr";
+        if (waqt.contains("আসর")) return "asr";
+        if (waqt.contains("মাগরিব")) return "maghrib";
+        if (waqt.contains("এশা") || waqt.contains("ইশা")) return "isha";
+        return null;
+    }
+
+    /**
+     * The original single-file announcement asset
+     * (assets/announce/<waqt>.mp3). Its recording says "পাঁচ মিনিট",
+     * so it is only correct when the lead time is 5 minutes; it is
+     * now just the fallback for when the dynamic parts (below) are
+     * not installed. Returns null when the waqt is unknown.
      */
     public static String announceAssetFor(String waqt) {
-        if (waqt == null) return null;
-        if (waqt.contains("ফজর")) return "announce/fajr.mp3";
-        if (waqt.contains("যোহর") || waqt.contains("জুম")) return "announce/dhuhr.mp3";
-        if (waqt.contains("আসর")) return "announce/asr.mp3";
-        if (waqt.contains("মাগরিব")) return "announce/maghrib.mp3";
-        if (waqt.contains("এশা") || waqt.contains("ইশা")) return "announce/isha.mp3";
+        String key = waqtKeyFor(waqt);
+        return key == null ? null : "announce/" + key + ".mp3";
+    }
+
+    /**
+     * 1.0.0: the ordered list of announcement audio assets to play
+     * back-to-back for this waqt + lead time, or null to stay
+     * silent.
+     *
+     * Dynamic parts (installed by notify/install-notify.sh from
+     * announce-parts.zip.b64.part-* into assets/announce/parts/):
+     *   intro-<waqt>.mp3  "আসসালামু আলাইকুম। ফজরের জামাতের আর মাত্র"
+     *   num-<minutes>.mp3 "নয় মিনিট বাকি আছে।"   (minutes = lead,
+     *                      plain integer, e.g. num-9.mp3; a
+     *                      zero-padded num-09.mp3 is also accepted)
+     *   outro.mp3         "এখনই অজু করে নামাজের জন্য মসজিদের
+     *                      দিকে রওনা হোন।"
+     * All three must exist; if any is missing the old single file
+     * announce/<waqt>.mp3 is used instead — but only at the
+     * default 5-minute lead, because that recording says "পাঁচ
+     * মিনিট". At any other lead with the parts missing, speaking
+     * the wrong number of minutes would mislead, so the
+     * announcement stays silent (the card/notification text still
+     * shows the correct lead time).
+     */
+    public static String[] announceSequenceFor(Context ctx, String waqt,
+                                               int leadMinutes) {
+        String key = waqtKeyFor(waqt);
+        if (key == null) return null;
+        int lead = clampLeadMinutes(leadMinutes);
+        try {
+            Set<String> parts = new HashSet<String>();
+            String[] names = ctx.getAssets().list("announce/parts");
+            if (names != null) {
+                for (int i = 0; i < names.length; i++) parts.add(names[i]);
+            }
+            String intro = "intro-" + key + ".mp3";
+            String num = "num-" + lead + ".mp3";
+            if (!parts.contains(num) && lead < 10
+                    && parts.contains("num-0" + lead + ".mp3")) {
+                num = "num-0" + lead + ".mp3";
+            }
+            if (parts.contains(intro) && parts.contains(num)
+                    && parts.contains("outro.mp3")) {
+                return new String[]{
+                        "announce/parts/" + intro,
+                        "announce/parts/" + num,
+                        "announce/parts/outro.mp3"
+                };
+            }
+        } catch (Exception ignored) {
+            // fall through to the single-file fallback below
+        }
+        if (lead == DEFAULT_LEAD_MINUTES) {
+            return new String[]{"announce/" + key + ".mp3"};
+        }
         return null;
     }
 
     public static void show(Context ctx, String label, String waqt) {
-        show(ctx, label, waqt, 0);
+        show(ctx, label, waqt, 0, DEFAULT_LEAD_MINUTES);
     }
 
     public static void show(Context ctx, String label, String waqt, long jamaatMs) {
+        show(ctx, label, waqt, jamaatMs, DEFAULT_LEAD_MINUTES);
+    }
+
+    /** 1.0.0: leadMinutes is the configured minutes-before-jamaat
+        this reminder fired at; it drives the title wording and is
+        passed on to the reminder page. */
+    public static void show(Context ctx, String label, String waqt,
+                            long jamaatMs, int leadMinutes) {
+        int lead = clampLeadMinutes(leadMinutes);
         try {
             NotificationManager nm = (NotificationManager)
                     ctx.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -101,13 +242,14 @@ public class JamaatReminder {
             if (Build.VERSION.SDK_INT >= 26) {
                 NotificationChannel ch = new NotificationChannel(CHANNEL_ID,
                         "জামাতের রিমাইন্ডার", NotificationManager.IMPORTANCE_HIGH);
-                ch.setDescription("জামাতের ৫ মিনিট আগে পূর্ণ-স্ক্রিন রিমাইন্ডার");
+                ch.setDescription("জামাতের আগে পূর্ণ-স্ক্রিন রিমাইন্ডার");
                 nm.createNotificationChannel(ch);
             }
             Intent page = new Intent(ctx, JamaatReminderActivity.class);
             page.putExtra("label", label == null ? "" : label);
             page.putExtra("waqt", waqt == null ? "" : waqt);
             page.putExtra("jamaatMs", jamaatMs);
+            page.putExtra("leadMinutes", lead);
             page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                     | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent pi = PendingIntent.getActivity(ctx, REQUEST_CODE, page,
@@ -116,7 +258,8 @@ public class JamaatReminder {
                     ? new Notification.Builder(ctx, CHANNEL_ID)
                     : new Notification.Builder(ctx);
             b.setSmallIcon(ctx.getApplicationInfo().icon)
-                    .setContentTitle("জামাতের আর মাত্র ৫ মিনিট বাকি")
+                    .setContentTitle("জামাতের আর মাত্র " + bnDigits(lead)
+                            + " মিনিট বাকি")
                     .setContentText(label == null ? "" : label)
                     .setFullScreenIntent(pi, true)
                     .setCategory(Notification.CATEGORY_ALARM)

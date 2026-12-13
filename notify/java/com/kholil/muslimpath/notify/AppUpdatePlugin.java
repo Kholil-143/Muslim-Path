@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * In-app update downloads (v2.9). JS calls via
@@ -157,15 +158,135 @@ public class AppUpdatePlugin extends Plugin {
      * channel (the system DownloadManager notification is gone with
      * DownloadManager). The call resolves as soon as the download
      * thread starts; JS polls kitabStatus(), which reports completion
-     * by the finished file's existence. A partial file is deleted on
-     * failure so kitabStatus() stays false.
+     * by the finished file's existence, and kitabDownloadStatus() for
+     * the live percentage. 1.0.0: a partial (.part) file is KEPT on
+     * failure/interruption and the next downloadFile() resumes it
+     * with Range + If-Range (saved ETag / Last-Modified); kitabStatus()
+     * still reports false until the finished file exists.
      */
     private static final String KITAB_DL_CHANNEL = "kitab_downloads";
+    private static final String KITAB_PREFS = "kitab_downloads_state";
 
     private File kitabDir() {
         File dir = new File(getContext().getFilesDir(), "kitab");
         if (!dir.exists()) dir.mkdirs();
         return dir;
+    }
+
+    /**
+     * 1.0.0: live progress of one kitab download, keyed by sanitized
+     * file name in KITAB_DL so JS can poll kitabDownloadStatus() for a
+     * real percentage instead of guessing from kitabStatus(). Terminal
+     * states (successful / failed) stay in the map so a poll that lands
+     * after the thread ends still sees the outcome; the next
+     * downloadFile() for the same name replaces the entry. A .part
+     * file with no map entry (app was killed mid-download) reports as
+     * "paused" and can be resumed.
+     */
+    private static final class KitabDlState {
+        volatile String state = "pending";
+        volatile long bytesDone = 0;
+        volatile long totalBytes = -1;
+        volatile String error = "";
+    }
+
+    private static final ConcurrentHashMap<String, KitabDlState> KITAB_DL =
+            new ConcurrentHashMap<>();
+
+    /** Signals "the partial file cannot be resumed; retry from zero". */
+    private static final class KitabRestartException extends Exception {
+        KitabRestartException(String msg) { super(msg); }
+    }
+
+    /* Resume validators (URL + ETag / Last-Modified + total size) are
+       persisted per file name so a download interrupted by a network
+       drop, an app kill or a phone restart can continue with
+       Range + If-Range instead of starting over. They are cleared on
+       success and whenever the partial file is thrown away. */
+    private static SharedPreferences kitabPrefs(Context ctx) {
+        return ctx.getSharedPreferences(KITAB_PREFS, Context.MODE_PRIVATE);
+    }
+
+    private static void kitabSaveValidators(Context ctx, String safe, String url,
+                                            String etag, String lastModified,
+                                            long total) {
+        SharedPreferences.Editor ed = kitabPrefs(ctx).edit();
+        ed.putString(safe + ":url", url);
+        if (etag != null && !etag.isEmpty()) ed.putString(safe + ":etag", etag);
+        else ed.remove(safe + ":etag");
+        if (lastModified != null && !lastModified.isEmpty()) {
+            ed.putString(safe + ":lastmod", lastModified);
+        } else {
+            ed.remove(safe + ":lastmod");
+        }
+        if (total > 0) ed.putLong(safe + ":total", total);
+        else ed.remove(safe + ":total");
+        ed.apply();
+    }
+
+    private static void kitabClearValidators(Context ctx, String safe) {
+        kitabPrefs(ctx).edit()
+                .remove(safe + ":url")
+                .remove(safe + ":etag")
+                .remove(safe + ":lastmod")
+                .remove(safe + ":total")
+                .apply();
+    }
+
+    /** "bytes 100-199/1234" or "bytes *\/1234" -> 1234; -1 if unknown. */
+    private static long kitabContentRangeTotal(String header) {
+        if (header == null) return -1;
+        int slash = header.lastIndexOf('/');
+        if (slash < 0) return -1;
+        try {
+            return Long.parseLong(header.substring(slash + 1).trim());
+        } catch (NumberFormatException e) {
+            return -1; // "bytes 100-199/*"
+        }
+    }
+
+    /** "bytes 100-199/1234" -> 100; -1 for "bytes *\/1234" / unparsable. */
+    private static long kitabContentRangeStart(String header) {
+        if (header == null) return -1;
+        String h = header.trim();
+        if (h.startsWith("bytes")) h = h.substring(5).trim();
+        int dash = h.indexOf('-');
+        if (dash <= 0) return -1;
+        try {
+            return Long.parseLong(h.substring(0, dash).trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private static int kitabReadHead(File f, byte[] head) {
+        int len = 0;
+        FileInputStream in = null;
+        try {
+            in = new FileInputStream(f);
+            int n;
+            while (len < head.length
+                    && (n = in.read(head, len, head.length - len)) != -1) {
+                len += n;
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (in != null) {
+                try { in.close(); } catch (Exception ignored) {}
+            }
+        }
+        return len;
+    }
+
+    /** Real PDFs carry %PDF within the first 1024 bytes. */
+    private static boolean kitabIsPdfHead(byte[] head, int headLen) {
+        for (int i = 0; i + 4 <= headLen; i++) {
+            if (head[i] == '%' && head[i + 1] == 'P'
+                    && head[i + 2] == 'D' && head[i + 3] == 'F') {
+                return true;
+            }
+        }
+        return false;
     }
 
     @PluginMethod
@@ -179,109 +300,338 @@ public class AppUpdatePlugin extends Plugin {
         }
         final String safe = kitabSafeName(fileName);
         final Context appCtx = getContext().getApplicationContext();
+        /* One thread per book: a second downloadFile() for a name that
+           is already pending/downloading must not open the same .part
+           file and corrupt the resume offset. */
+        final KitabDlState st = new KitabDlState();
+        synchronized (KITAB_DL) {
+            KitabDlState existing = KITAB_DL.get(safe);
+            if (existing != null && ("pending".equals(existing.state)
+                    || "downloading".equals(existing.state))) {
+                JSObject ret = new JSObject();
+                ret.put("started", true);
+                ret.put("alreadyRunning", true);
+                call.resolve(ret);
+                return;
+            }
+            KITAB_DL.put(safe, st);
+        }
         Thread t = new Thread(new Runnable() {
             @Override
             public void run() {
-                File dir = new File(appCtx.getFilesDir(), "kitab");
-                if (!dir.exists()) dir.mkdirs();
-                File part = new File(dir, safe + ".part");
-                File dest = new File(dir, safe);
-                boolean ok = false;
-                try {
-                    kitabNotifyOn(appCtx, safe, title, "ডাউনলোড শুরু হয়েছে…", -1, false);
-                    String current = url;
-                    HttpURLConnection conn = null;
-                    for (int hop = 0; hop <= 5; hop++) {
-                        conn = (HttpURLConnection) new URL(current).openConnection();
-                        conn.setInstanceFollowRedirects(false);
-                        conn.setConnectTimeout(30000);
-                        conn.setReadTimeout(60000);
-                        conn.setRequestProperty("User-Agent",
-                                "Mozilla/5.0 (Linux; Android) MuslimPath");
-                        int code = conn.getResponseCode();
-                        if (code >= 300 && code < 400) {
-                            String loc = conn.getHeaderField("Location");
-                            conn.disconnect();
-                            if (loc == null || loc.isEmpty()) {
-                                throw new Exception("redirect without location");
-                            }
-                            current = new URL(new URL(current), loc).toString();
-                            conn = null;
-                            continue;
-                        }
-                        if (code != HttpURLConnection.HTTP_OK) {
-                            throw new Exception("http " + code);
-                        }
-                        break;
-                    }
-                    if (conn == null) throw new Exception("too many redirects");
-                    long total = conn.getContentLength();
-                    InputStream in = conn.getInputStream();
-                    FileOutputStream out = new FileOutputStream(part);
-                    byte[] buf = new byte[65536];
-                    byte[] head = new byte[1024];
-                    int headLen = 0;
-                    long doneBytes = 0;
-                    long lastNotify = 0;
-                    int n;
-                    while ((n = in.read(buf)) != -1) {
-                        if (headLen < head.length) {
-                            int take = Math.min(n, head.length - headLen);
-                            System.arraycopy(buf, 0, head, headLen, take);
-                            headLen += take;
-                        }
-                        out.write(buf, 0, n);
-                        doneBytes += n;
-                        long now = System.currentTimeMillis();
-                        if (now - lastNotify > 700) {
-                            lastNotify = now;
-                            int pct = total > 0
-                                    ? (int) (doneBytes * 100 / total) : -1;
-                            kitabNotifyOn(appCtx, safe, title,
-                                    pct >= 0 ? "ডাউনলোড হচ্ছে… " + pct + "%"
-                                            : "ডাউনলোড হচ্ছে…", pct, false);
-                        }
-                    }
-                    out.flush();
-                    out.close();
-                    in.close();
-                    conn.disconnect();
-                    // Real PDFs carry %PDF within the first 1024 bytes;
-                    // an HTML error page (e.g. a Drive interstitial) fails.
-                    boolean isPdf = false;
-                    for (int i = 0; i + 4 <= headLen; i++) {
-                        if (head[i] == '%' && head[i + 1] == 'P'
-                                && head[i + 2] == 'D' && head[i + 3] == 'F') {
-                            isPdf = true;
-                            break;
-                        }
-                    }
-                    if (!isPdf || part.length() == 0) {
-                        throw new Exception("not a pdf");
-                    }
-                    if (dest.exists()) dest.delete();
-                    if (!part.renameTo(dest)) {
-                        throw new Exception("rename failed");
-                    }
-                    ok = true;
-                } catch (Exception e) {
-                    ok = false;
-                } finally {
-                    if (part.exists()) part.delete();
-                    if (ok) {
-                        kitabNotifyOn(appCtx, safe, title,
-                                "ডাউনলোড সম্পন্ন হয়েছে", 100, true);
-                    } else {
-                        kitabNotifyOn(appCtx, safe, title,
-                                "ডাউনলোড ব্যর্থ হয়েছে — আবার চেষ্টা করুন", -1, true);
-                    }
-                }
+                kitabDownloadRun(appCtx, url, safe, title, st);
             }
         });
         t.start();
         JSObject ret = new JSObject();
         ret.put("started", true);
         call.resolve(ret);
+    }
+
+    /**
+     * 1.0.0: progress of one kitab download for the in-app percentage
+     * UI. JS: Capacitor.nativePromise('AppUpdate',
+     * 'kitabDownloadStatus', {fileName}) ->
+     * {fileName, state, bytesDone, totalBytes, percent, error} where
+     * state is pending / downloading / paused / successful / failed,
+     * totalBytes is -1 and percent is -1 while the size is unknown
+     * (percent is 100 once successful), and error is "" unless the
+     * state is failed. "paused" means a resumable .part file is on
+     * disk but no thread is running (e.g. the app was killed
+     * mid-download); calling downloadFile() again resumes it.
+     */
+    @PluginMethod
+    public void kitabDownloadStatus(PluginCall call) {
+        String fileName = call.getString("fileName");
+        if (fileName == null || fileName.trim().isEmpty()) {
+            call.reject("fileName required");
+            return;
+        }
+        String safe = kitabSafeName(fileName);
+        File dir = kitabDir();
+        File dest = new File(dir, safe);
+        File part = new File(dir, safe + ".part");
+        KitabDlState st = KITAB_DL.get(safe);
+        String state = "pending";
+        long bytesDone = 0;
+        long totalBytes = -1;
+        String error = "";
+        if (st != null && ("pending".equals(st.state)
+                || "downloading".equals(st.state))) {
+            state = st.state;
+            bytesDone = st.bytesDone;
+            totalBytes = st.totalBytes;
+            error = st.error == null ? "" : st.error;
+        } else if (dest.exists() && dest.length() > 0) {
+            state = "successful";
+            bytesDone = dest.length();
+            totalBytes = dest.length();
+        } else if (st != null && "failed".equals(st.state)) {
+            state = "failed";
+            bytesDone = part.exists() ? part.length() : st.bytesDone;
+            totalBytes = st.totalBytes;
+            error = st.error == null ? "" : st.error;
+        } else if (part.exists() && part.length() > 0) {
+            state = "paused";
+            bytesDone = part.length();
+            long savedTotal = kitabPrefs(getContext())
+                    .getLong(safe + ":total", -1);
+            totalBytes = savedTotal >= bytesDone ? savedTotal : -1;
+        }
+        long percent;
+        if ("successful".equals(state)) {
+            percent = 100;
+        } else if (totalBytes > 0) {
+            percent = Math.min(100, bytesDone * 100 / totalBytes);
+        } else {
+            percent = -1;
+        }
+        JSObject ret = new JSObject();
+        ret.put("fileName", safe);
+        ret.put("state", state);
+        ret.put("bytesDone", bytesDone);
+        ret.put("totalBytes", totalBytes);
+        ret.put("percent", percent);
+        ret.put("error", error);
+        call.resolve(ret);
+    }
+
+    private void kitabDownloadRun(Context appCtx, String url, String safe,
+                                  String title, KitabDlState st) {
+        File dir = new File(appCtx.getFilesDir(), "kitab");
+        if (!dir.exists()) dir.mkdirs();
+        File part = new File(dir, safe + ".part");
+        File dest = new File(dir, safe);
+        boolean ok = false;
+        try {
+            kitabNotifyOn(appCtx, safe, title, "ডাউনলোড শুরু হয়েছে…", -1, false);
+            /* Resume only a .part file whose saved URL is this exact
+               URL; a partial of unknown provenance (or of a different
+               URL now reusing the name) is discarded rather than
+               appended to blindly. */
+            long resumeFrom = part.exists() ? part.length() : 0;
+            SharedPreferences sp = kitabPrefs(appCtx);
+            String savedUrl = sp.getString(safe + ":url", null);
+            String etag = sp.getString(safe + ":etag", null);
+            String lastModified = sp.getString(safe + ":lastmod", null);
+            if (resumeFrom > 0 && !url.equals(savedUrl)) {
+                part.delete();
+                kitabClearValidators(appCtx, safe);
+                resumeFrom = 0;
+                etag = null;
+                lastModified = null;
+            }
+            st.state = "downloading";
+            st.bytesDone = resumeFrom;
+            st.totalBytes = resumeFrom > 0
+                    ? sp.getLong(safe + ":total", -1) : -1;
+            st.error = "";
+            for (int attempt = 0; attempt <= 1; attempt++) {
+                try {
+                    kitabDownloadOnce(appCtx, url, safe, title, st,
+                            part, dest, resumeFrom, etag, lastModified);
+                    ok = true;
+                    break;
+                } catch (KitabRestartException re) {
+                    /* The server's range answer does not line up with
+                       our .part file (stale validator, shrunk file,
+                       ...). Throw the partial away and retry once
+                       from zero; a second mismatch fails normally. */
+                    if (attempt == 1) throw re;
+                    if (part.exists()) part.delete();
+                    kitabClearValidators(appCtx, safe);
+                    resumeFrom = 0;
+                    etag = null;
+                    lastModified = null;
+                    st.bytesDone = 0;
+                    st.totalBytes = -1;
+                }
+            }
+        } catch (Exception e) {
+            ok = false;
+            st.state = "failed";
+            st.error = e.getMessage() == null
+                    ? e.getClass().getSimpleName() : e.getMessage();
+            /* The .part file is KEPT on failure/interruption so the
+               next downloadFile() resumes from bytesDone. */
+            st.bytesDone = part.exists() ? part.length() : 0;
+        } finally {
+            if (ok) {
+                st.state = "successful";
+                st.bytesDone = dest.exists() ? dest.length() : st.bytesDone;
+                st.totalBytes = st.bytesDone;
+                st.error = "";
+                kitabNotifyOn(appCtx, safe, title,
+                        "ডাউনলোড সম্পন্ন হয়েছে", 100, true);
+            } else {
+                if (!"failed".equals(st.state)) st.state = "failed";
+                kitabNotifyOn(appCtx, safe, title,
+                        "ডাউনলোড ব্যর্থ হয়েছে — আবার চেষ্টা করুন", -1, true);
+            }
+        }
+    }
+
+    /**
+     * One download attempt. With resumeFrom > 0 the request carries
+     * Range: bytes=<resumeFrom>- plus If-Range with the saved ETag
+     * (preferred) or Last-Modified: a 206 appends to the .part file,
+     * a 200 (validator no longer matches / range ignored) restarts
+     * from zero, and a 416 whose Content-Range total equals the
+     * .part length means the file was already complete. On success
+     * the validated PDF is renamed onto dest and the validators are
+     * cleared; on failure the .part file is left in place for resume
+     * (except a non-PDF body, which is deleted so a resume cannot
+     * append to an HTML error page forever).
+     */
+    private void kitabDownloadOnce(Context appCtx, String url, String safe,
+                                   String title, KitabDlState st,
+                                   File part, File dest, long resumeFrom,
+                                   String etag, String lastModified)
+            throws Exception {
+        String current = url;
+        HttpURLConnection conn = null;
+        int code = -1;
+        for (int hop = 0; hop <= 5; hop++) {
+            conn = (HttpURLConnection) new URL(current).openConnection();
+            conn.setInstanceFollowRedirects(false);
+            conn.setConnectTimeout(30000);
+            conn.setReadTimeout(60000);
+            conn.setRequestProperty("User-Agent",
+                    "Mozilla/5.0 (Linux; Android) MuslimPath");
+            if (resumeFrom > 0) {
+                conn.setRequestProperty("Range", "bytes=" + resumeFrom + "-");
+                if (etag != null && !etag.isEmpty()) {
+                    conn.setRequestProperty("If-Range", etag);
+                } else if (lastModified != null && !lastModified.isEmpty()) {
+                    conn.setRequestProperty("If-Range", lastModified);
+                }
+            }
+            code = conn.getResponseCode();
+            if (code >= 300 && code < 400) {
+                String loc = conn.getHeaderField("Location");
+                conn.disconnect();
+                if (loc == null || loc.isEmpty()) {
+                    throw new Exception("redirect without location");
+                }
+                current = new URL(new URL(current), loc).toString();
+                conn = null;
+                continue;
+            }
+            break;
+        }
+        if (conn == null) throw new Exception("too many redirects");
+        try {
+            if (code == 416) {
+                long rangeTotal = kitabContentRangeTotal(
+                        conn.getHeaderField("Content-Range"));
+                if (resumeFrom > 0 && rangeTotal == resumeFrom) {
+                    /* Already fully downloaded; only the rename was
+                       lost (e.g. app killed at the very end). */
+                    byte[] head = new byte[1024];
+                    int headLen = kitabReadHead(part, head);
+                    if (!kitabIsPdfHead(head, headLen)) {
+                        part.delete();
+                        kitabClearValidators(appCtx, safe);
+                        throw new KitabRestartException("not a pdf");
+                    }
+                    if (dest.exists()) dest.delete();
+                    if (!part.renameTo(dest)) {
+                        throw new Exception("rename failed");
+                    }
+                    kitabClearValidators(appCtx, safe);
+                    st.bytesDone = resumeFrom;
+                    st.totalBytes = resumeFrom;
+                    return;
+                }
+                throw new KitabRestartException("http 416");
+            }
+            boolean append;
+            long base;
+            long total;
+            if (code == HttpURLConnection.HTTP_PARTIAL) {
+                long rangeStart = kitabContentRangeStart(
+                        conn.getHeaderField("Content-Range"));
+                if (rangeStart != resumeFrom) {
+                    throw new KitabRestartException(
+                            "content-range start " + rangeStart
+                                    + " != " + resumeFrom);
+                }
+                append = resumeFrom > 0;
+                base = resumeFrom;
+                long rangeTotal = kitabContentRangeTotal(
+                        conn.getHeaderField("Content-Range"));
+                long len = conn.getContentLength();
+                total = rangeTotal > 0 ? rangeTotal
+                        : (len >= 0 ? base + len : -1);
+            } else if (code == HttpURLConnection.HTTP_OK) {
+                /* Fresh download, or the server ignored/refused the
+                   range (If-Range mismatch): start from zero. */
+                append = false;
+                base = 0;
+                total = conn.getContentLength();
+            } else {
+                throw new Exception("http " + code);
+            }
+            /* Persist validators + total BEFORE streaming, so an
+               interruption at any later point can resume. */
+            kitabSaveValidators(appCtx, safe, url,
+                    conn.getHeaderField("ETag"),
+                    conn.getHeaderField("Last-Modified"), total);
+            st.totalBytes = total;
+            st.bytesDone = base;
+            byte[] head = new byte[1024];
+            int headLen = append ? kitabReadHead(part, head) : 0;
+            InputStream in = conn.getInputStream();
+            FileOutputStream out = new FileOutputStream(part, append);
+            try {
+                byte[] buf = new byte[65536];
+                long doneBytes = 0;
+                long lastNotify = 0;
+                int n;
+                while ((n = in.read(buf)) != -1) {
+                    if (headLen < head.length) {
+                        int take = Math.min(n, head.length - headLen);
+                        System.arraycopy(buf, 0, head, headLen, take);
+                        headLen += take;
+                    }
+                    out.write(buf, 0, n);
+                    doneBytes += n;
+                    st.bytesDone = base + doneBytes;
+                    long now = System.currentTimeMillis();
+                    if (now - lastNotify > 700) {
+                        lastNotify = now;
+                        int pct = total > 0
+                                ? (int) ((base + doneBytes) * 100 / total) : -1;
+                        kitabNotifyOn(appCtx, safe, title,
+                                pct >= 0 ? "ডাউনলোড হচ্ছে… " + pct + "%"
+                                        : "ডাউনলোড হচ্ছে…", pct, false);
+                    }
+                }
+                out.flush();
+            } finally {
+                try { out.close(); } catch (Exception ignored) {}
+                try { in.close(); } catch (Exception ignored) {}
+            }
+            if (total > 0 && part.length() < total) {
+                throw new Exception("incomplete download: "
+                        + part.length() + "/" + total);
+            }
+            // An HTML error page (e.g. a Drive interstitial) fails here.
+            if (!kitabIsPdfHead(head, headLen) || part.length() == 0) {
+                part.delete();
+                kitabClearValidators(appCtx, safe);
+                throw new Exception("not a pdf");
+            }
+            if (dest.exists()) dest.delete();
+            if (!part.renameTo(dest)) {
+                throw new Exception("rename failed");
+            }
+            kitabClearValidators(appCtx, safe);
+            st.bytesDone = dest.length();
+            st.totalBytes = dest.length();
+        } finally {
+            conn.disconnect();
+        }
     }
 
     /** Static twin of kitabNotify usable from the download thread. */
@@ -430,9 +780,15 @@ public class AppUpdatePlugin extends Plugin {
                 Environment.DIRECTORY_DOWNLOADS);
         File privDir = kitabDir();
         JSObject results = new JSObject();
+        /* 1.0.0: byte size of each downloaded book alongside the
+           boolean results (extra key only; existing JS that reads
+           just "results" is unaffected). 0 = not downloaded / size
+           unknown. */
+        JSObject sizes = new JSObject();
         for (String n : want) {
             File pf = new File(privDir, n);
             boolean ok = pf.exists() && pf.length() > 0;
+            long size = ok ? pf.length() : 0;
             if (!ok) {
                 /* v4.7 (owner's rule): a Kitab book may live ONLY in
                    app-private storage. A copy left in the public Downloads
@@ -443,13 +799,16 @@ public class AppUpdatePlugin extends Plugin {
                 Long dlId = done.get(n);
                 if ((pub != null && pub.exists()) || dlId != null) {
                     ok = true;
+                    if (pub != null && pub.exists()) size = pub.length();
                     migrateKitabToPrivate(n, pub, dlId);
                 }
             }
             results.put(n, ok);
+            sizes.put(n, size);
         }
         JSObject ret = new JSObject();
         ret.put("results", results);
+        ret.put("sizes", sizes);
         call.resolve(ret);
     }
 

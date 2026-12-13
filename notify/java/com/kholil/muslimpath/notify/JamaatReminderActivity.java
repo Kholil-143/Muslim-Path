@@ -22,8 +22,9 @@ import android.widget.TextView;
 
 /**
  * Full-screen jamaat reminder page (v2.3), opened by the full-screen
- * intent of the notification JamaatReminder posts when a jamaat silent
- * window starts (jamaat time − 5 minutes). Design follows the sample
+ * intent of the notification JamaatReminder posts when a jamaat
+ * reminder window starts (jamaat time − leadMinutes; 1.0.0 custom
+ * lead, default 5). Design follows the sample
  * Khalilur approved on 2026-11-29: dark-green card with a gold border,
  * the app's real launcher icon in a white rounded box at the top, the
  * waqt name + jamaat time, and a gold "ঠিক আছে" button that dismisses
@@ -36,10 +37,13 @@ public class JamaatReminderActivity extends Activity {
     private static final int PALE_GOLD = Color.rgb(232, 207, 122);
     private static final int DARK_TEXT = Color.rgb(29, 26, 8);
 
-    /* v2.9: the spoken waqt announcement (assets/announce/*.mp3). */
+    /* v2.9: the spoken waqt announcement (assets/announce/*.mp3).
+       1.0.0: may be a sequence of parts (intro/num/outro). */
     private MediaPlayer announcePlayer;
     private AudioManager audioManager;
     private int savedAlarmVolume = -1;
+    private String[] sequence;
+    private int sequenceIndex;
 
     private int dp(float v) {
         return Math.round(TypedValue.applyDimension(
@@ -47,17 +51,22 @@ public class JamaatReminderActivity extends Activity {
     }
 
     /**
-     * v2.9: plays this waqt's spoken announcement on the ALARM stream,
-     * which stays audible even though the ringer has just been put
-     * into silent/vibrate by the auto-silent window. If the alarm
-     * volume is set very low it is raised for the announcement and
-     * restored afterwards. Any failure is swallowed — the card itself
-     * must always appear exactly as before.
+     * v2.9: plays this waqt's spoken announcement on the ALARM
+     * stream. If the alarm volume is set very low it is raised for
+     * the announcement and restored afterwards. Any failure is
+     * swallowed — the card itself must always appear exactly as
+     * before.
+     *
+     * 1.0.0: (a) when the phone is in silent/vibrate ringer mode
+     * the announcement does NOT play at all — only the card shows
+     * (the azan is the deliberate exception and still sounds);
+     * (b) the audio matches the configured lead time, playing the
+     * intro/num/outro parts back-to-back when installed, else the
+     * old single file at the 5-minute lead (see
+     * JamaatReminder.announceSequenceFor).
      */
-    private void playAnnouncement(String waqt) {
+    private void playAnnouncement(String waqt, int leadMinutes) {
         try {
-            String asset = JamaatReminder.announceAssetFor(waqt);
-            if (asset == null) return;
             /* v3.1: JamaatAnnounceService already speaks the
                announcement at alarm time; this page's playback is now
                only the fallback for when the service could not start.
@@ -69,6 +78,19 @@ public class JamaatReminderActivity extends Activity {
             /* v3.5: never speak for a jamaat whose time has passed. */
             if (jamaatMs > 0 && System.currentTimeMillis() >= jamaatMs) return;
             if (JamaatReminder.announceAlreadyStarted(this, jamaatMs)) return;
+            /* 1.0.0: silent/vibrate ringer -> card only, no voice.
+               Stamp the marker so un-silencing and reopening the
+               page does not replay the announcement late. */
+            if (JamaatReminder.isPhoneSilent(this)) {
+                JamaatReminder.markAnnounceStarted(this, jamaatMs);
+                return;
+            }
+            String[] seq = JamaatReminder.announceSequenceFor(
+                    this, waqt, leadMinutes);
+            if (seq == null || seq.length == 0) {
+                JamaatReminder.markAnnounceStarted(this, jamaatMs);
+                return;
+            }
             JamaatReminder.markAnnounceStarted(this, jamaatMs);
             audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
             if (audioManager != null) {
@@ -80,6 +102,22 @@ public class JamaatReminderActivity extends Activity {
                             Math.round(max * 0.7f), 0);
                 }
             }
+            sequence = seq;
+            sequenceIndex = 0;
+            playNextPart();
+        } catch (Exception ignored) {
+            stopAnnouncement();
+        }
+    }
+
+    /** 1.0.0: plays the next announcement part, if any remain. */
+    private void playNextPart() {
+        if (sequence == null || sequenceIndex >= sequence.length) {
+            stopAnnouncement();
+            return;
+        }
+        String asset = sequence[sequenceIndex++];
+        try {
             AssetFileDescriptor afd = getAssets().openFd(asset);
             MediaPlayer mp = new MediaPlayer();
             announcePlayer = mp;
@@ -97,7 +135,8 @@ public class JamaatReminderActivity extends Activity {
             mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
                 public void onCompletion(MediaPlayer p) {
-                    stopAnnouncement();
+                    releaseAnnouncePlayer();
+                    playNextPart();
                 }
             });
             mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
@@ -114,8 +153,7 @@ public class JamaatReminderActivity extends Activity {
         }
     }
 
-    /** Stops the announcement (ঠিক আছে tap, completion or page close). */
-    private void stopAnnouncement() {
+    private void releaseAnnouncePlayer() {
         try {
             if (announcePlayer != null) {
                 if (announcePlayer.isPlaying()) announcePlayer.stop();
@@ -124,6 +162,12 @@ public class JamaatReminderActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
+    }
+
+    /** Stops the announcement (ঠিক আছে tap, completion or page close). */
+    private void stopAnnouncement() {
+        sequence = null;
+        releaseAnnouncePlayer();
         if (audioManager != null && savedAlarmVolume >= 0) {
             try {
                 audioManager.setStreamVolume(AudioManager.STREAM_ALARM,
@@ -144,11 +188,16 @@ public class JamaatReminderActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         /* v3.5: a stale open — the notification tapped after the
-           jamaat time has passed — must never show the "৫ মিনিট
+           jamaat time has passed — must never show the "মিনিট
            বাকি" card or speak the announcement (Khalilur's
            report). Remove the notification and close at once. */
         long jamaatMs0 = getIntent() == null ? 0
                 : getIntent().getLongExtra("jamaatMs", 0);
+        /* 1.0.0: configured lead time (older intents carry none). */
+        final int leadMinutes = JamaatReminder.clampLeadMinutes(
+                getIntent() == null ? JamaatReminder.DEFAULT_LEAD_MINUTES
+                        : getIntent().getIntExtra("leadMinutes",
+                                JamaatReminder.DEFAULT_LEAD_MINUTES));
         if (jamaatMs0 > 0 && System.currentTimeMillis() >= jamaatMs0) {
             JamaatReminder.dismiss(this);
             finish();
@@ -211,7 +260,9 @@ public class JamaatReminderActivity extends Activity {
         card.addView(iconBox, new LinearLayout.LayoutParams(dp(84), dp(84)));
 
         card.addView(text("আসসালামু আলাইকুম", 14, GOLD, false), lp(10));
-        card.addView(text("জামাতের আর মাত্র\n৫ মিনিট বাকি", 25, CREAM, true), lp(8));
+        card.addView(text("জামাতের আর মাত্র\n"
+                + JamaatReminder.bnDigits(leadMinutes) + " মিনিট বাকি",
+                25, CREAM, true), lp(8));
         card.addView(text(label, 17, PALE_GOLD, false), lp(6));
 
         View divider = new View(this);
@@ -250,9 +301,10 @@ public class JamaatReminderActivity extends Activity {
 
         setContentView(root);
 
-        /* v2.9: speak this waqt's announcement as the card appears. */
+        /* v2.9: speak this waqt's announcement as the card appears
+           (1.0.0: silent when the phone's ringer is silent/vibrate). */
         playAnnouncement(getIntent() == null ? null
-                : getIntent().getStringExtra("waqt"));
+                : getIntent().getStringExtra("waqt"), leadMinutes);
     }
 
     private LinearLayout.LayoutParams lp(int topMarginDp) {
