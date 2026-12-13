@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget #3 NEXT-waqt pill (v1.0.0 card language): gold gradient
+     replaces the waqt's own colour; texts turn dark brown. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#F5C86B"
+        android:endColor="#E8BE54" android:type="linear" />
+    <stroke android:width="1dp" android:color="#B8860B" />
+    <corners android:radius="10dp" />
+</shape>

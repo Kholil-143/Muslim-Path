@@ -1,41 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Picker-preview placeholder for the Twilight timeline strip.
-     The live widget draws the real strip (proportional waqt dots,
-     gold elapsed line, sunrise / sunset markers, Bengali labels) as
-     a bitmap in TwilightWidgetProvider; a static preview cannot, so
-     this layer-list approximates it: a pale base line across the
-     middle, a gold elapsed segment over its first two-thirds, and
-     one gold dot where the next waqt (এশা, at the strip's right end
-     in the dusk preview) sits. -->
+<!-- Picker-preview placeholder for the Twilight slim arc (1.0.0).
+     The live widget draws the real arc (proportional waqt dots,
+     gold travelled part, সূর্যোদয় / সূর্যাস্ত end labels, sun/moon
+     marker) plus the five waqt cards as one bitmap in
+     TwilightWidgetProvider; a static preview cannot, so this
+     layer-list approximates the arc — a pale base line, a gold
+     travelled segment over most of it (the dusk preview: the
+     sun's journey is complete) and one gold dot at the right end
+     where এশা, the next waqt, sits — and the preview layout
+     draws the five cards as real weighted TextViews below it. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:bottom="22dp"
-        android:top="21dp">
+        android:bottom="8dp"
+        android:left="14dp"
+        android:right="14dp"
+        android:top="8dp">
         <shape android:shape="rectangle">
             <solid android:color="#59FFFFFF" />
         </shape>
     </item>
 
     <item
-        android:bottom="22dp"
-        android:right="110dp"
-        android:top="21dp">
+        android:bottom="8dp"
+        android:left="14dp"
+        android:right="30dp"
+        android:top="8dp">
         <shape android:shape="rectangle">
             <solid android:color="#F0C75E" />
         </shape>
     </item>
 
     <item
-        android:bottom="16dp"
         android:gravity="end|center_vertical"
-        android:height="14dp"
-        android:right="6dp"
-        android:width="14dp">
+        android:height="10dp"
+        android:right="8dp"
+        android:width="10dp">
         <shape android:shape="oval">
             <solid android:color="#F0C75E" />
             <stroke
-                android:width="2dp"
+                android:width="1dp"
                 android:color="#FFF4CD" />
         </shape>
     </item>

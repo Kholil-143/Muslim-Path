@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker-preview waqt card (1.0.0): the dark-glass card the live
+     provider draws in its bottom bitmap — dark fill + pale stroke,
+     so white/gold text reads on every sky. Preview only. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="8dp" />
+    <solid android:color="#A8160C24" />
+    <stroke
+        android:width="1dp"
+        android:color="#69FFFFFF" />
+</shape>

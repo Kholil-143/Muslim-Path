@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget #1 NEXT-waqt card (v1.0.0): gold gradient fill; the
+     provider switches its texts to dark brown. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#F5C86B"
+        android:endColor="#E8BE54" android:type="linear" />
+    <stroke android:width="1dp" android:color="#FFEEBE" />
+    <corners android:radius="9dp" />
+</shape>
