@@ -1,22 +1,28 @@
 name: Build Android APK
+
+# 1.0.0: manual dispatch ONLY. The old push trigger built (and
+# auto-released v<run_number>.0) on every batch upload, which would
+# publish half-uploaded states. Upload all batches first, then run
+# this workflow once from the Actions tab.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -31,34 +37,82 @@ jobs:
             base64 --decode "$f" > "${f%.b64}"
           done
           ls -la assets/
+
       - name: Prepare web folder for Capacitor
         run: |
           mkdir -p www
-          cat index.html.part-* > www/index.html
+          # 1.0.0 index is exactly 46 parts (part-000..part-045).
+          # The repo still contains stale parts 046..121 from v5.6;
+          # a plain `cat index.html.part-*` would append them and
+          # corrupt the page, so join only the 46 current parts.
+          # (Update the range whenever the part count changes.)
+          for i in $(seq -w 0 45); do
+            cat "index.html.part-0$i"
+          done > www/index.html
+          # Expected sha256 of the 1.0.0 index; fail loudly if the
+          # joined file differs (wrong/stale parts uploaded).
+          echo "d3323c6e905a4b91a0113711e9d51ce196dbea21ecb79aa0ddd773bed62f44f2  www/index.html" | sha256sum -c -
           cp -r assets www/assets
+          # Only strip split/base64 transport files. Real web assets
+          # (quran-data.json, fonts/*.woff2, logo PNGs) must stay.
           rm -f www/assets/*.b64 www/assets/*.part-*
+          test -s www/assets/quran-data.json
+          test -s www/assets/fonts/fonts.css
+          ls www/assets/fonts/*.woff2 | wc -l
+
       - name: Install Capacitor and add Android platform
         run: |
           npm install
           npx cap add android
           npx cap sync android
-      - name: Install home-screen widget into the Android project
+
+      # install-widget.sh is the master installer: widgets + icon +
+      # version (versionCode 76 / versionName 1.0.0) + Kitab covers,
+      # then firebase/install-firebase.sh (google-services + fixed
+      # signing keystore for debug AND release, v3 signing) and
+      # notify/install-notify.sh (DailyNotify, azan, announcements).
+      # No separate notify step is needed.
+      - name: Install widgets, signing and notifications
         run: |
           bash widget/install-widget.sh
+          grep -q "versionCode 76" android/app/build.gradle
+          grep -q 'versionName "1.0.0"' android/app/build.gradle
+          grep -q "DailyNotifyReceiver" android/app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          import re, sys
+          xml = open('android/app/src/main/AndroidManifest.xml', encoding='utf-8').read()
+          m = re.search(r'<receiver[^>]*\.widget\.RamadanWidgetProvider[^>]*>', xml)
+          if not m or 'android:enabled="false"' not in m.group(0):
+              sys.exit('RamadanWidgetProvider must ship android:enabled=false')
+          print('RamadanWidgetProvider ships disabled.')
+          PY
+
       - name: Build release APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
-      - name: Upload APK
+
+      - name: Rename APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Muslim-Path.apk
+          ls -la Muslim-Path.apk
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Muslim-Path-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: Muslim-Path.apk
           if-no-files-found: error
-      - name: Publish v5.6 release
+
+      - name: Create GitHub release 1.0.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp "android/app/build/outputs/apk/release/app-release.apk" Muslim-Path.apk
-          gh release create v5.6 Muslim-Path.apk --title "Muslim Path v5.6" --notes "Muslim Path v5.6" || gh release upload v5.6 Muslim-Path.apk --clobber
+          if gh release view 1.0.0 >/dev/null 2>&1; then
+            echo "Release 1.0.0 already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create 1.0.0 Muslim-Path.apk \
+            --title "Muslim Path 1.0.0" \
+            --notes-file RELEASE-NOTES-1.0.0.md
