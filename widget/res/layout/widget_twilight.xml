@@ -16,9 +16,13 @@
          dark phases, deep navy / dark amber on সকাল / দুপুর), and
          the pill swaps between widget_w5_pill_dark and
          widget_w5_pill_light.
-       - BOTTOM: the timeline strip (iv_timeline_w5), a second
-         provider bitmap: the Fajr→Isha line with proportional
-         waqt dots and their labels drawn in.
+       - BOTTOM: the arc + cards strip (iv_timeline_w5), a second
+         provider bitmap (1.0.0 redesign): the slim sun/moon arc
+         with proportional waqt dots and সূর্যোদয় / সূর্যাস্ত labels
+         at its two ends, and below it five equal-width separated
+         waqt cards (next gold, passed green-ticked) — the waqt
+         names + times live in the cards, never on the arc, so
+         আসর / মাগরিব / এশা can never merge.
      No fixed colours in this layout: the provider sets them all. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root_w5"
@@ -36,7 +40,7 @@
         android:layout_height="match_parent"
         android:gravity="center_vertical"
         android:orientation="vertical"
-        android:padding="8dp">
+        android:padding="6dp">
 
         <!-- Header: brand left, dates right -->
         <LinearLayout
@@ -106,7 +110,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="3dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -120,7 +124,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
-                    android:textSize="27sp"
+                    android:textSize="25sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -153,7 +157,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
-                    android:textSize="21sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -181,12 +185,12 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Bottom: the timeline strip bitmap -->
+        <!-- Bottom: the slim arc + five waqt cards bitmap -->
         <ImageView
             android:id="@+id/iv_timeline_w5"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:layout_marginTop="4dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="2dp"
             android:scaleType="fitXY" />
     </LinearLayout>
 </FrameLayout>

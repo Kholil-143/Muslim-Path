@@ -21,6 +21,7 @@
             android:src="@mipmap/ic_launcher" />
 
         <TextView
+            android:fontFamily="sans-serif"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -34,6 +35,7 @@
              sits at the right-hand end of the header, slightly
              further right than before. -->
         <TextClock
+            android:fontFamily="sans-serif"
             android:id="@+id/tv_clock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -45,6 +47,7 @@
     </LinearLayout>
 
     <TextView
+        android:fontFamily="sans-serif"
         android:id="@+id/tv_dates"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -54,6 +57,7 @@
         android:textSize="9sp" />
 
     <TextView
+        android:fontFamily="sans-serif"
         android:id="@+id/tv_next"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -73,6 +77,7 @@
         android:visibility="gone">
 
         <TextView
+            android:fontFamily="sans-serif"
             android:id="@+id/tv_weather"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -81,6 +86,7 @@
             android:visibility="gone" />
 
         <TextView
+            android:fontFamily="sans-serif"
             android:id="@+id/tv_quake"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -94,6 +100,9 @@
             android:visibility="gone" />
     </LinearLayout>
 
+    <!-- v1.0.0 card language: the FIVE waqts as five separate equal
+         cards (next = gold + পরবর্তী chip, passed = green tick);
+         sunrise/sunset move to quiet chips below the cards. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -101,88 +110,263 @@
         android:orientation="horizontal">
 
         <LinearLayout
+            android:id="@+id/cell_fajr_w1"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
             android:layout_marginStart="2dp"
             android:layout_marginEnd="2dp"
-            android:background="@drawable/widget_cell_bg"
+            android:layout_weight="1"
+            android:background="@drawable/widget_w1_card"
+            android:gravity="center"
+            android:orientation="vertical"
             android:paddingTop="3dp"
             android:paddingBottom="3dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_fajr_lbl_w1"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:text="ফজর"
                 android:textColor="#14B8A6"
-                android:textSize="10sp" />
+                android:textSize="9.5sp" />
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:id="@+id/tv_fajr"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:textColor="@color/widget_text_primary"
-                android:textSize="12sp"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_fajr_mark_w1"
+                android:layout_width="wrap_content"
+                android:layout_height="13dp"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_card_mark_none"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:singleLine="true"
+                android:textColor="#4ADE80"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/cell_dhuhr_w1"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
             android:layout_marginStart="2dp"
             android:layout_marginEnd="2dp"
-            android:background="@drawable/widget_cell_bg"
+            android:layout_weight="1"
+            android:background="@drawable/widget_w1_card"
+            android:gravity="center"
+            android:orientation="vertical"
             android:paddingTop="3dp"
             android:paddingBottom="3dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_dhuhr_lbl_w1"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="সূর্যোদয়"
-                android:textColor="#14B8A6"
-                android:textSize="10sp" />
-
-            <TextView
-                android:id="@+id/tv_sunrise"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_marginStart="2dp"
-            android:layout_marginEnd="2dp"
-            android:background="@drawable/widget_cell_bg"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
-
-            <TextView
-                android:id="@+id/tv_dhuhr_lbl"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:text="যোহর"
                 android:textColor="#14B8A6"
-                android:textSize="10sp" />
+                android:textSize="9.5sp" />
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:id="@+id/tv_dhuhr"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
                 android:textColor="@color/widget_text_primary"
-                android:textSize="12sp"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_dhuhr_mark_w1"
+                android:layout_width="wrap_content"
+                android:layout_height="13dp"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_card_mark_none"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:singleLine="true"
+                android:textColor="#4ADE80"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cell_asr_w1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_w1_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_asr_lbl_w1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="আসর"
+                android:textColor="#14B8A6"
+                android:textSize="9.5sp" />
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_asr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_asr_mark_w1"
+                android:layout_width="wrap_content"
+                android:layout_height="13dp"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_card_mark_none"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:singleLine="true"
+                android:textColor="#4ADE80"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cell_maghrib_w1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_w1_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_maghrib_lbl_w1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="মাগরিব"
+                android:textColor="#14B8A6"
+                android:textSize="9.5sp" />
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_maghrib"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_maghrib_mark_w1"
+                android:layout_width="wrap_content"
+                android:layout_height="13dp"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_card_mark_none"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:singleLine="true"
+                android:textColor="#4ADE80"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cell_isha_w1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_w1_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_isha_lbl_w1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="এশা"
+                android:textColor="#14B8A6"
+                android:textSize="9.5sp" />
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_isha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_isha_mark_w1"
+                android:layout_width="wrap_content"
+                android:layout_height="13dp"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/widget_card_mark_none"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:singleLine="true"
+                android:textColor="#4ADE80"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
         </LinearLayout>
     </LinearLayout>
 
@@ -192,117 +376,39 @@
         android:layout_marginTop="4dp"
         android:orientation="horizontal">
 
-        <LinearLayout
+        <TextView
+            android:fontFamily="sans-serif"
+            android:id="@+id/tv_sunrise"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
             android:layout_marginStart="2dp"
             android:layout_marginEnd="2dp"
-            android:background="@drawable/widget_cell_bg"
+            android:layout_weight="1"
+            android:background="@drawable/widget_w1_sun_chip"
+            android:gravity="center"
             android:paddingTop="3dp"
-            android:paddingBottom="3dp">
+            android:paddingBottom="3dp"
+            android:singleLine="true"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="আসর"
-                android:textColor="#14B8A6"
-                android:textSize="10sp" />
-
-            <TextView
-                android:id="@+id/tv_asr"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
+        <TextView
+            android:fontFamily="sans-serif"
+            android:id="@+id/tv_sunset"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
             android:layout_marginStart="2dp"
             android:layout_marginEnd="2dp"
-            android:background="@drawable/widget_cell_bg"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="সূর্যাস্ত"
-                android:textColor="#14B8A6"
-                android:textSize="10sp" />
-
-            <TextView
-                android:id="@+id/tv_sunset"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:background="@drawable/widget_w1_sun_chip"
             android:gravity="center"
-            android:orientation="vertical"
-            android:layout_marginStart="2dp"
-            android:layout_marginEnd="2dp"
-            android:background="@drawable/widget_cell_bg"
             android:paddingTop="3dp"
-            android:paddingBottom="3dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="মাগরিব"
-                android:textColor="#14B8A6"
-                android:textSize="10sp" />
-
-            <TextView
-                android:id="@+id/tv_maghrib"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_marginStart="2dp"
-            android:layout_marginEnd="2dp"
-            android:background="@drawable/widget_cell_bg"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="এশা"
-                android:textColor="#14B8A6"
-                android:textSize="10sp" />
-
-            <TextView
-                android:id="@+id/tv_isha"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            android:paddingBottom="3dp"
+            android:singleLine="true"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <LinearLayout
@@ -321,6 +427,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="সাহরি"
@@ -328,6 +435,7 @@
                 android:textSize="10sp" />
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:id="@+id/tv_sehri"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -344,6 +452,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="ইফতার"
@@ -351,6 +460,7 @@
                 android:textSize="10sp" />
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:id="@+id/tv_iftar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -365,6 +475,7 @@
          left edge). gravity="center" centres the text inside this
          full-width TextView; nothing else about the line changes. -->
     <TextView
+        android:fontFamily="sans-serif"
         android:id="@+id/tv_district"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -25,6 +25,7 @@
             android:src="@mipmap/ic_launcher" />
 
         <TextView
+            android:fontFamily="sans-serif"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
@@ -35,6 +36,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:fontFamily="sans-serif"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
@@ -65,6 +67,7 @@
             android:paddingBottom="5dp">
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -73,6 +76,7 @@
                 android:textSize="9sp" />
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
@@ -84,6 +88,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -92,8 +97,21 @@
                 android:textColor="#FFFFFF"
                 android:textSize="20sp"
                 android:textStyle="bold" />
+                <TextView
+                    android:fontFamily="sans-serif"
+                    android:layout_width="38dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/widget_w3_mark"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="পরবর্তী"
+                    android:textColor="#5C4300"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
 
             <TextView
+                android:fontFamily="sans-serif"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
@@ -106,14 +124,15 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:background="@drawable/widget_row_fajr"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -123,6 +142,7 @@
                 android:paddingBottom="1dp">
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -132,12 +152,25 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:text="৫:০৫ AM"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:fontFamily="sans-serif"
+                    android:layout_width="38dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/widget_w3_mark"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="✓"
+                    android:textColor="#16A34A"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -154,6 +187,7 @@
                 android:paddingBottom="1dp">
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -163,12 +197,25 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:text="১১:৫৫ AM"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:fontFamily="sans-serif"
+                    android:layout_width="38dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/widget_w3_mark"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="✓"
+                    android:textColor="#16A34A"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -185,6 +232,7 @@
                 android:paddingBottom="1dp">
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -194,6 +242,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
@@ -201,13 +250,25 @@
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
                     android:textStyle="bold" />
+                <TextView
+                    android:fontFamily="sans-serif"
+                    android:layout_width="38dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/widget_w3_mark"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text="✓"
+                    android:textColor="#16A34A"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:background="@drawable/widget_row_maghrib"
+                android:background="@drawable/widget_w3_card_next"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingLeft="6dp"
@@ -216,20 +277,22 @@
                 android:paddingBottom="1dp">
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="মাগরিব"
-                    android:textColor="#FFFFFF"
+                    android:textColor="#3E2723"
                     android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:text="৫:৩৮ PM"
-                    android:textColor="#FFFFFF"
+                    android:textColor="#3E2723"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -247,6 +310,7 @@
                 android:paddingBottom="1dp">
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -256,6 +320,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:fontFamily="sans-serif"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
@@ -263,6 +328,19 @@
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
                     android:textStyle="bold" />
+                <TextView
+                    android:fontFamily="sans-serif"
+                    android:layout_width="38dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/widget_w3_mark"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:text=""
+                    android:textColor="#16A34A"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="invisible" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
@@ -274,6 +352,7 @@
         android:orientation="horizontal">
 
         <TextView
+            android:fontFamily="sans-serif"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -288,6 +367,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:fontFamily="sans-serif"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"

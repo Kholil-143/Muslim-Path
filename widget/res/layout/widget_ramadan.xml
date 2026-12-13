@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sixth widget layout (1.0.0) — "Ramadan special", Khalilur's
+     approved 2026-12-13 sample: deep purple-blue to teal-green
+     night sky, gold mihrab arch, crescent + lanterns, রমজান
+     মোবারক with the Ramadan day count, big সাহরির শেষ সময় /
+     ইফতারের সময় cards, countdown + fasting-progress bar, and
+     five waqt cards (next gold, passed green-ticked).
+
+     The whole design is ONE provider-drawn bitmap (iv_widget_w6,
+     RamadanWidgetProvider.drawWidgetBitmap in the sample's
+     1560x760 space), so the geometry matches the sample at any
+     widget size. Over it sit two transparent tap zones: the
+     clock/district side (left ~32%) reopens the district picker,
+     the rest opens the app.
+
+     Seasonal: the provider component ships android:enabled=
+     "false" and RamadanWidgetGate enables it only during
+     Ramadan, so this layout is unreachable outside Ramadan. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root_w6"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/iv_widget_w6"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/widget_name_ramadan"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/zone_config_w6"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="32" />
+
+        <View
+            android:id="@+id/zone_launch_w6"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="68" />
+    </LinearLayout>
+</FrameLayout>

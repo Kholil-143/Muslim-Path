@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Picker preview for the fifth (Twilight) widget (v5.1): a static
-     copy of widget_twilight.xml showing the সন্ধ্যা (dusk) phase —
-     the approved v3 twilight look — with the sample's values, so the
-     Widgets picker shows the real design. Two honest approximations:
-     the scene and the timeline are drawn as bitmaps by the live
-     provider, so here they use the placeholder drawables
-     widget_w5_scene_preview / widget_w5_timeline_preview. The placed
-     widget itself always shows the real bitmaps and follows the sun
-     through all six phases. -->
+<!-- Picker preview for the fifth (Twilight) widget: a static copy
+     of widget_twilight.xml showing the সন্ধ্যা (dusk) phase with the
+     sample's values, so the Widgets picker shows the real design,
+     including the 1.0.0 bottom strip — slim arc over five equal
+     waqt cards, এশা gold as the next waqt. Two honest
+     approximations: the scene and the arc are drawn as bitmaps by
+     the live provider, so here they use the placeholder drawables
+     widget_w5_scene_preview / widget_w5_timeline_preview, and the
+     cards are weighted TextViews (widget_w5_card_preview /
+     widget_w5_card_next_preview) without the green ticks. The
+     placed widget itself always shows the real bitmaps and follows
+     the sun through all six phases. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -23,7 +26,7 @@
         android:layout_height="match_parent"
         android:gravity="center_vertical"
         android:orientation="vertical"
-        android:padding="8dp">
+        android:padding="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -93,7 +96,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="3dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -108,7 +111,7 @@
                     android:singleLine="true"
                     android:text="৫:৪০"
                     android:textColor="#FFFFFF"
-                    android:textSize="27sp"
+                    android:textSize="25sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -143,7 +146,7 @@
                     android:singleLine="true"
                     android:text="এশা"
                     android:textColor="#FFFFFF"
-                    android:textSize="21sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -173,11 +176,83 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Bottom: slim arc placeholder + five equal waqt cards -->
         <ImageView
             android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:layout_marginTop="4dp"
+            android:layout_height="18dp"
+            android:layout_marginTop="2dp"
             android:scaleType="fitXY"
             android:src="@drawable/widget_w5_timeline_preview" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/widget_w5_card_preview"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.1"
+                android:text="ফজর\n৫:১০"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/widget_w5_card_preview"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.1"
+                android:text="যোহর\n১১:৫০"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/widget_w5_card_preview"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.1"
+                android:text="আসর\n৩:৩৬"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/widget_w5_card_preview"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.1"
+                android:text="মাগরিব\n৫:১২"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/widget_w5_card_next_preview"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.1"
+                android:text="এশা\n৬:৩১"
+                android:textColor="#3E2208"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>
