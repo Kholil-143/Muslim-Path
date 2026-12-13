@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sixth (Ramadan special) widget strings — 1.0.0. Kept in its own
+     values file so install-widget.sh's existing
+     `cp widget/res/values/*.xml` step picks it up. -->
+<resources>
+    <string name="widget_name_ramadan">Muslim Path — রমজান স্পেশাল উইজেট</string>
+    <string name="widget_description_ramadan">রমজান মাসে সাহরির শেষ সময়, ইফতারের সময়, কাউন্টডাউন ও রোজার অগ্রগতি, পাঁচ ওয়াক্তের কার্ডসহ — শুধু রমজানেই দেখা যায়</string>
+</resources>
