@@ -1,4 +1,18 @@
+e){} }
 
+  if (document.fonts && document.fonts.load){
+    try { document.fonts.load('700 36px "MPBnDigits"', '১২৩'); } catch(e){}
+  }
+
+  /* ---------- Bengali text size ---------- */
+  function syncTextScale(){
+    var v = document.documentElement.getAttribute('data-textscale') || 'm';
+    document.querySelectorAll('#mpTextScalePick [data-textscale]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-textscale') === v ? 'true' : 'false');
+    });
+  }
+  var tsp = el('mpTextScalePick');
+  if (tsp) tsp.addEventListener('click', function(e){
     var b = e.target.closest('[data-textscale]'); if (!b) return;
     var v = b.getAttribute('data-textscale');
     document.documentElement.setAttribute('data-textscale', v);
@@ -88,7 +102,7 @@
       app: 'Muslim Path',
       type: 'muslim-path-backup',
       version: 1,
-      appVersion: '1.0.0',
+      appVersion: '1.0.1',
       exportedAt: new Date().toISOString(),
       data: data
     };
@@ -558,7 +572,7 @@
 .afx-btn{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2)}
 .afx-btn[aria-pressed="true"]{background:var(--green-700);color:#ffffff;border-color:var(--ink)}
 .afx-btn-primary{background:var(--green-700);color:#ffffff;border:1.5px solid var(--ink)}
-.afx-btn-danger{background:var(--danger);color:#ffffff;border:1.5px solid var(--ink)}
+.afx-btn-danger{background:#9c2b24;color:#ffffff;border:1.5px solid var(--ink)}
 .afx-resume{width:100%;text-align:left;font:inherit;cursor:pointer;border-radius:18px;padding:18px;margin:14px 0 6px;background:var(--green-700);color:#ffffff;border:2px solid var(--ink);box-shadow:var(--card-shadow)}
 .afx-resume b{font-size:19px;display:block}
 .afx-resume span{font-size:14px;opacity:.92}
@@ -585,8 +599,8 @@
 .afx-bar>div{height:100%;background:var(--ok);width:0%;transition:width .4s}
 .afx-bar-indet>div{width:35%!important;animation:afxslide 1.2s ease-in-out infinite alternate}
 @keyframes afxslide{from{margin-left:0}to{margin-left:65%}}
-.afx-badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--danger);color:#ffffff;margin-left:8px;vertical-align:middle}
-.afx-badge-ok{background:var(--ok)}
+.afx-badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#9c2b24;color:#ffffff;margin-left:8px;vertical-align:middle}
+.afx-badge-ok{background:#0d5c3f;color:#ffffff}
 .afx-statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 @media(min-width:640px){.afx-statgrid{grid-template-columns:repeat(4,1fr)}}
 .afx-stat{border:1.5px solid var(--ink-2);border-radius:14px;padding:10px 12px;background:var(--surface-2)}
@@ -1096,17 +1110,4 @@ safeInit('tilawat', function(){
     toast('তিলাওয়াতের গতি বদলানো হয়েছে');
   });
 
-  var sleepDeadline = 0, sleepIv = null;
-  function sleepTick(){
-    var left = $('afxSleepLeft');
-    if (!sleepDeadline){ if (left) left.textContent = ''; return; }
-    var ms = sleepDeadline - Date.now();
-    if (ms <= 0){
-      sleepDeadline = 0;
-      clearInterval(sleepIv); sleepIv = null;
-      try { player.pause(); } catch (e){}
-      card.querySelectorAll('[data-afx-sleep]').forEach(function(x){
-        x.setAttribute('aria-pressed', String(x.getAttribute('data-afx-sleep') === '0'));
-      });
-      if (left) left.textContent = '';
-      toast('ঘুমের টাইমার শেষ 
+  var sleepDeadline = 0, slee

@@ -1,4 +1,17 @@
-— তিলাওয়াত বন্ধ করা হয়েছে');
+pIv = null;
+  function sleepTick(){
+    var left = $('afxSleepLeft');
+    if (!sleepDeadline){ if (left) left.textContent = ''; return; }
+    var ms = sleepDeadline - Date.now();
+    if (ms <= 0){
+      sleepDeadline = 0;
+      clearInterval(sleepIv); sleepIv = null;
+      try { player.pause(); } catch (e){}
+      card.querySelectorAll('[data-afx-sleep]').forEach(function(x){
+        x.setAttribute('aria-pressed', String(x.getAttribute('data-afx-sleep') === '0'));
+      });
+      if (left) left.textContent = '';
+      toast('ঘুমের টাইমার শেষ — তিলাওয়াত বন্ধ করা হয়েছে');
       return;
     }
     var totalSec = Math.ceil(ms / 1000);
