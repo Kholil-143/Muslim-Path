@@ -1,4 +1,13 @@
-pIv = null;
+ribute('data-afx-rate')) || 1;
+    lsSet('di_til_prefs_v1', prefs);
+    applyRate();
+    card.querySelectorAll('[data-afx-rate]').forEach(function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    toast('তিলাওয়াতের গতি বদলানো হয়েছে');
+  });
+
+  var sleepDeadline = 0, sleepIv = null;
   function sleepTick(){
     var left = $('afxSleepLeft');
     if (!sleepDeadline){ if (left) left.textContent = ''; return; }

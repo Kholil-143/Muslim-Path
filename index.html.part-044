@@ -1,4 +1,9 @@
-e){} }
+turn Capacitor.nativePromise(plugin, method, opts || {});
+    return Promise.reject(new Error('no bridge'));
+  }
+  function mpDn(method, opts){ return mpNative('DailyNotify', method, opts); }
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 
   if (document.fonts && document.fonts.load){
     try { document.fonts.load('700 36px "MPBnDigits"', '১২৩'); } catch(e){}
@@ -102,7 +107,7 @@ e){} }
       app: 'Muslim Path',
       type: 'muslim-path-backup',
       version: 1,
-      appVersion: '1.0.1',
+      appVersion: '1.0.2',
       exportedAt: new Date().toISOString(),
       data: data
     };
@@ -1101,13 +1106,4 @@ safeInit('tilawat', function(){
   player.addEventListener('loadedmetadata', applyRate);
   $('afxRateRow').addEventListener('click', function(e){
     var b = e.target.closest('[data-afx-rate]'); if (!b) return;
-    prefs.rate = parseFloat(b.getAttribute('data-afx-rate')) || 1;
-    lsSet('di_til_prefs_v1', prefs);
-    applyRate();
-    card.querySelectorAll('[data-afx-rate]').forEach(function(x){
-      x.setAttribute('aria-pressed', String(x === b));
-    });
-    toast('তিলাওয়াতের গতি বদলানো হয়েছে');
-  });
-
-  var sleepDeadline = 0, slee
+    prefs.rate = parseFloat(b.getAtt
