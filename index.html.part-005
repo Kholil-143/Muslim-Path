@@ -1,4 +1,8 @@
-gin:0"><a href="https://khalilur.vercel.app/" target="_blank" rel="noopener">khalilur.vercel.app</a></p>
+holil1430" target="_blank" rel="noopener">@Kholil1430</a></p>
+      <p style="margin:0 0 4px"><b>ফেসবুক</b></p>
+      <p style="margin:0 0 14px"><a href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener">Hafez Khalilur Rahman</a></p>
+      <p style="margin:0 0 4px"><b>ওয়েবসাইট</b></p>
+      <p style="margin:0"><a href="https://khalilur.vercel.app/" target="_blank" rel="noopener">khalilur.vercel.app</a></p>
       <p style="margin:16px 0 0; display:flex; gap:8px; flex-wrap:wrap">
         <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none">📞 কল করুন</a>
         <a class="btn" href="https://wa.me/8801910664497" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
@@ -356,5 +360,4 @@ gin:0"><a href="https://khalilur.vercel.app/" target="_blank" rel="noopener">kha
       <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
       <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
       <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
-      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুল
+      <p style="margin-top:14px"><span cl

@@ -1,4 +1,5 @@
-ুন</button>
+ass="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
       <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
       <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
       <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
@@ -371,6 +372,4 @@
       </div>
     </details>
     <details class="acc">
-      <summary>কুরবানির পশু হারিয়ে গেলে বা মারা গেলে কী করণীয়?</summary>
-      <div class="body">
-        <p>উত্তর: যার ওপর কুরবানি ওয়াজিব, তার কেনা পশু হারিয়ে গেলে বা মারা গেলে তাকে আরেকটি পশু কিনে ক
+      <summary>কুরবানির পশু হারিয়ে গ

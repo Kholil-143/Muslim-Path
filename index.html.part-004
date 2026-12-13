@@ -191,7 +191,7 @@
       </div>
       <div class="card" style="margin-top:12px">
         <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: 1.0.1</p>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: 1.0.2</p>
       </div>
     </section>
 
@@ -267,6 +267,10 @@
     <h2 class="sec">সংস্করণের ইতিহাস</h2>
     <p class="sub">আগের ধারাবাহিক সংস্করণ 5.6 পর্যন্ত গিয়ে এবার নতুন করে 1.0.0 থেকে শুরু হয়েছে — এটি পিছিয়ে যাওয়া নয়, নতুন ধারার প্রথম সংস্করণ।</p>
     <div class="card">
+      <h3 style="margin-top:0">সংস্করণ 1.0.2</h3>
+      <p style="margin:0 0 6px">• উইজেটে আবহাওয়ার লাইনে আজ ও আগামীকাল — দুই দিনেরই বৃষ্টির সম্ভাবনা আবার দেখা যাবে।</p>
+    </div>
+    <div class="card">
       <h3 style="margin-top:0">সংস্করণ 1.0.1</h3>
       <p style="margin:0 0 6px">• কালো সোনালি উইজেট ঠিক করা হয়েছে।</p>
       <p style="margin:0 0 6px">• উইজেটে টিক চিহ্ন এখন শুধু রমজানের উইজেটে থাকবে।</p>
@@ -323,8 +327,4 @@
       <p style="margin:0 0 4px"><b>ফোন / WhatsApp</b></p>
       <p style="margin:0 0 14px"><a href="tel:+8801910664497">+880 1910-664497</a></p>
       <p style="margin:0 0 4px"><b>টেলিগ্রাম</b></p>
-      <p style="margin:0 0 14px"><a href="https://t.me/Kholil1430" target="_blank" rel="noopener">@Kholil1430</a></p>
-      <p style="margin:0 0 4px"><b>ফেসবুক</b></p>
-      <p style="margin:0 0 14px"><a href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener">Hafez Khalilur Rahman</a></p>
-      <p style="margin:0 0 4px"><b>ওয়েবসাইট</b></p>
-      <p style="mar
+      <p style="margin:0 0 14px"><a href="https://t.me/K
