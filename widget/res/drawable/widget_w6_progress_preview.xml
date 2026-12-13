@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker-preview fasting-progress bar (Ramadan widget): a pale
+     track with a gold fill over most of it (the sample's ৮৬%
+     afternoon state) and a light knob at the fill's end. The live
+     widget draws the real bar in its bitmap. Preview only. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:gravity="center_vertical">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="#37FFFFFF" />
+        </shape>
+    </item>
+
+    <item
+        android:gravity="center_vertical"
+        android:right="28dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="#F0C75E" />
+        </shape>
+    </item>
+
+    <item
+        android:gravity="end|center_vertical"
+        android:height="10dp"
+        android:right="23dp"
+        android:width="10dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFE096" />
+            <stroke
+                android:width="1dp"
+                android:color="#FFF4CD" />
+        </shape>
+    </item>
+</layer-list>
