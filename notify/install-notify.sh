@@ -36,6 +36,66 @@ for chunk in "$ROOT"/notify/assets/announce/*.mp3.b64.part-000; do
   echo "  assets/announce/$name"
 done
 
+echo "Installing jamaat announcement parts (1.0.0)..."
+# Dynamic announcement audio for the custom lead time: the parts
+# ship as ONE zip split into base64 chunks named
+# announce-parts.zip.b64.part-* (next to the announce chunks in
+# notify/assets/announce/, or directly in notify/assets/). The zip
+# holds intro-<waqt>.mp3 / num-<minutes>.mp3 / outro.mp3 (at the
+# zip root or in a subfolder — files are flattened by basename).
+# They land in assets/announce/parts/, where
+# JamaatReminder.announceSequenceFor looks for them. If the
+# archive is absent the build must NOT break: the app falls back
+# to the old single announce/<waqt>.mp3 (correct at the default
+# 5-minute lead). If the archive IS present, its contents are
+# verified with test -s and a broken archive fails the build.
+ANNOUNCE_PARTS_PREFIX=""
+for cand in "$ROOT/notify/assets/announce/announce-parts.zip" \
+            "$ROOT/notify/assets/announce-parts.zip"; do
+  if [ -e "$cand.b64.part-000" ]; then
+    ANNOUNCE_PARTS_PREFIX="$cand"
+    break
+  fi
+done
+if [ -n "$ANNOUNCE_PARTS_PREFIX" ]; then
+  mkdir -p "$APP_MAIN/assets/announce/parts"
+  parts_tmp="$(mktemp -d)"
+  cat "$ANNOUNCE_PARTS_PREFIX".b64.part-* | base64 --decode \
+      > "$parts_tmp/announce-parts.zip"
+  test -s "$parts_tmp/announce-parts.zip"
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -o -q "$parts_tmp/announce-parts.zip" -d "$parts_tmp/unzipped"
+  else
+    python3 -m zipfile -e "$parts_tmp/announce-parts.zip" \
+        "$parts_tmp/unzipped"
+  fi
+  # Flatten: copy every mp3 in the archive into parts/ by basename.
+  find "$parts_tmp/unzipped" -type f -name '*.mp3' \
+      -exec cp {} "$APP_MAIN/assets/announce/parts/" \;
+  rm -rf "$parts_tmp"
+  # Verify what landed: outro + at least one intro and one num,
+  # and every installed part non-empty.
+  test -s "$APP_MAIN/assets/announce/parts/outro.mp3"
+  intro_found=0
+  num_found=0
+  for part in "$APP_MAIN/assets/announce/parts"/*.mp3; do
+    [ -e "$part" ] || continue
+    test -s "$part"
+    case "$(basename "$part")" in
+      intro-*.mp3) intro_found=1 ;;
+      num-*.mp3) num_found=1 ;;
+    esac
+    echo "  assets/announce/parts/$(basename "$part")"
+  done
+  if [ "$intro_found" -ne 1 ] || [ "$num_found" -ne 1 ]; then
+    echo "ERROR: announce-parts archive is missing intro-*.mp3 or num-*.mp3" >&2
+    exit 1
+  fi
+else
+  echo "  (no announce-parts.zip.b64.part-* found; skipping —" \
+       "old announce/<waqt>.mp3 fallback will be used)"
+fi
+
 echo "Installing azan audio for native alarms (v3.8)..."
 # The five bundled azans ship in the repo root as base64 chunks for
 # the web layer (assets/azan/<kind>.b64.part-*); decode the same
@@ -57,6 +117,21 @@ python3 - "$MANIFEST" <<'PYEOF'
 import sys
 path = sys.argv[1]
 xml = open(path, encoding='utf-8').read()
+# 1.0.0: REQUEST_IGNORE_BATTERY_OPTIMIZATIONS backs
+# DailyNotify.requestBatteryOptimization(). It is part of the
+# permission block below, but a manifest patched by an older
+# installer (DailyNotifyReceiver already present) would skip
+# that block — add the permission on its own in that case.
+perm_added = False
+if ('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS' not in xml
+        and 'DailyNotifyReceiver' in xml):
+    if '<application' not in xml:
+        sys.exit('ERROR: <application not found in ' + path)
+    xml = xml.replace(
+        '<application',
+        '    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />\n'
+        '    <application', 1)
+    perm_added = True
 if 'DailyNotifyReceiver' not in xml:
     perms = ('    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
              '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
@@ -149,10 +224,20 @@ if 'DailyNotifyReceiver' not in xml:
     xml = xml.replace('</application>', snippet + '    </application>', 1)
     open(path, 'w', encoding='utf-8').write(xml)
     print('AndroidManifest.xml patched for DailyNotify.')
+elif perm_added:
+    open(path, 'w', encoding='utf-8').write(xml)
+    print('REQUEST_IGNORE_BATTERY_OPTIMIZATIONS added to manifest.')
 else:
     print('DailyNotify already in manifest; unchanged.')
 PYEOF
 
+# NOTE (1.0.0 backup import): no WebView file-chooser patch is
+# needed in MainActivity. Capacitor's own BridgeWebChromeClient
+# already implements onShowFileChooser/showFilePicker (verified
+# in the shipped APK's Capacitor dex), so the backup file input
+# (<input type="file">) opens the system picker as-is. Do NOT
+# setWebChromeClient here — that would replace Capacitor's
+# client and break its permission/geolocation handling.
 echo "Registering DailyNotify plugin in MainActivity..."
 python3 - "$MAINACT" <<'PYEOF'
 import sys, re
@@ -184,6 +269,12 @@ new_body = ('public class MainActivity extends BridgeActivity {\n'
             '        /* v2.9: keep the daily 21:30 Amal Tracker reminder armed. */\n'
             '        try {\n'
             '            com.kholil.muslimpath.notify.AmalReminderScheduler.ensure(this);\n'
+            '        } catch (Exception ignored) {}\n'
+            '        /* 1.0.0: seasonal Ramadan widget gate — check on every\n'
+            '           launch (covers a fresh install during Ramadan and\n'
+            '           a force-stop) and arm the daily Maghrib check. */\n'
+            '        try {\n'
+            '            com.kholil.muslimpath.widget.RamadanWidgetGate.syncAndSchedule(this);\n'
             '        } catch (Exception ignored) {}\n'
             '        /* v3.8: opening the app silences a native azan that\n'
             '           is playing (it was started by an exact alarm\n'
@@ -241,6 +332,7 @@ grep -q "JamaatReminderScheduler.regenerate" "$MAINACT"
 grep -q "WAKE_LOCK" "$MANIFEST"
 grep -q "AmalReminderReceiver" "$MANIFEST"
 grep -q "AmalReminderScheduler.ensure" "$MAINACT"
+grep -q "RamadanWidgetGate.syncAndSchedule" "$MAINACT"
 grep -q "REQUEST_INSTALL_PACKAGES" "$MANIFEST"
 grep -q "com.kholil.muslimpath.fileprovider" "$MANIFEST"
 grep -q "AppUpdatePlugin" "$MAINACT"
@@ -252,6 +344,12 @@ grep -q "AzanAlarmReceiver" "$MANIFEST"
 grep -q "AzanPlayService" "$MANIFEST"
 grep -q "AzanPlayService.stop" "$MAINACT"
 grep -q "VIBRATE" "$MANIFEST"
+# 1.0.0 battery/settings wiring must be in the copied plugin.
+grep -q "checkBatteryOptimization" "$APP_MAIN/java/com/kholil/muslimpath/notify/DailyNotifyPlugin.java"
+grep -q "requestBatteryOptimization" "$APP_MAIN/java/com/kholil/muslimpath/notify/DailyNotifyPlugin.java"
+grep -q "openBatterySettings" "$APP_MAIN/java/com/kholil/muslimpath/notify/DailyNotifyPlugin.java"
+grep -q "openAppSettings" "$APP_MAIN/java/com/kholil/muslimpath/notify/DailyNotifyPlugin.java"
+grep -q "openNotificationSettings" "$APP_MAIN/java/com/kholil/muslimpath/notify/DailyNotifyPlugin.java"
 test -s "$APP_MAIN/assets/azan/makkah.mp3"
 test -s "$APP_MAIN/assets/azan/madinah.mp3"
 test -s "$APP_MAIN/assets/azan/alafasy.mp3"
@@ -263,4 +361,9 @@ test -s "$APP_MAIN/assets/announce/dhuhr.mp3"
 test -s "$APP_MAIN/assets/announce/asr.mp3"
 test -s "$APP_MAIN/assets/announce/maghrib.mp3"
 test -s "$APP_MAIN/assets/announce/isha.mp3"
+# 1.0.0: parts are optional (see above) — verify only when the
+# archive was present.
+if [ -n "${ANNOUNCE_PARTS_PREFIX:-}" ]; then
+  test -s "$APP_MAIN/assets/announce/parts/outro.mp3"
+fi
 echo "DailyNotify installation complete."
