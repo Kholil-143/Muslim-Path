@@ -201,13 +201,40 @@ public class ColorfulPrayerWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.tv_sunset_x,
                 "সূর্যাস্ত " + BengaliDate.formatTime(times.maghrib - 3.0 / 60.0));
 
-        // The five waqt times as coloured pills on the right.
-        views.setTextViewText(R.id.tv_fajr_x, BengaliDate.formatTime(times.fajr));
-        views.setTextViewText(R.id.tv_dhuhr_x, BengaliDate.formatTime(times.dhuhr));
+        // The five waqt pills on the right — v1.0.0 card language:
+        // five separate equal-height cards in their own colours, the
+        // NEXT waqt's pill turns gold (dark text + পরবর্তী mark),
+        // passed waqts carry a green tick on a white mark pill.
+        double[] five = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
+        int nextPos = PrayerWidgetProvider.nextWaqtPos(five, nowHours);
+        int[] rowIds = {R.id.row_fajr_x, R.id.row_dhuhr_x, R.id.row_asr_x,
+                R.id.row_maghrib_x, R.id.row_isha_x};
+        int[] rowRes = {R.drawable.widget_row_fajr, R.drawable.widget_row_dhuhr,
+                R.drawable.widget_row_asr, R.drawable.widget_row_maghrib,
+                R.drawable.widget_row_isha};
+        int[] lblIds = {R.id.tv_fajr_lbl_x, R.id.tv_dhuhr_lbl_x, R.id.tv_asr_lbl_x,
+                R.id.tv_maghrib_lbl_x, R.id.tv_isha_lbl_x};
+        int[] timeIds = {R.id.tv_fajr_x, R.id.tv_dhuhr_x, R.id.tv_asr_x,
+                R.id.tv_maghrib_x, R.id.tv_isha_x};
+        int[] markIds = {R.id.tv_fajr_mark_x, R.id.tv_dhuhr_mark_x, R.id.tv_asr_mark_x,
+                R.id.tv_maghrib_mark_x, R.id.tv_isha_mark_x};
+        for (int p = 0; p < five.length; p++) {
+            views.setTextViewText(timeIds[p], BengaliDate.formatTime(five[p]));
+            if (p == nextPos) {
+                views.setInt(rowIds[p], "setBackgroundResource", R.drawable.widget_w3_card_next);
+                views.setTextColor(lblIds[p], 0xFF3E2723);
+                views.setTextColor(timeIds[p], 0xFF3E2723);
+            } else {
+                views.setInt(rowIds[p], "setBackgroundResource", rowRes[p]);
+                views.setTextColor(lblIds[p], 0xFFFFFFFF);
+                views.setTextColor(timeIds[p], 0xFFFFFFFF);
+            }
+            PrayerWidgetProvider.applyMark(views, markIds[p],
+                    PrayerWidgetProvider.markState(p, nextPos, five[p], nowHours),
+                    0xFF16A34A, R.drawable.widget_w3_mark,
+                    0xFF5C4300, R.drawable.widget_w3_mark);
+        }
         views.setTextViewText(R.id.tv_dhuhr_lbl_x, PrayerWidgetProvider.prayerName(2, now));
-        views.setTextViewText(R.id.tv_asr_x, BengaliDate.formatTime(times.asr));
-        views.setTextViewText(R.id.tv_maghrib_x, BengaliDate.formatTime(times.maghrib));
-        views.setTextViewText(R.id.tv_isha_x, BengaliDate.formatTime(times.isha));
 
         // Tapping the dates reopens the district picker (as on the other widgets).
         Intent configIntent = new Intent(context, WidgetConfigActivity.class);
@@ -217,12 +244,10 @@ public class ColorfulPrayerWidgetProvider extends AppWidgetProvider {
                 configIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.tv_dates_x, configPending);
 
-        // Tapping the widget body opens the app.
-        Intent launch = context.getPackageManager()
-                .getLaunchIntentForPackage(context.getPackageName());
-        if (launch != null) {
-            PendingIntent launchPending = PendingIntent.getActivity(context, 3, launch,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // Tapping the widget body opens the app's prayer section.
+        PendingIntent launchPending =
+                PrayerWidgetProvider.openPrayerPendingIntent(context, 3);
+        if (launchPending != null) {
             views.setOnClickPendingIntent(R.id.widget_root_x, launchPending);
         }
 

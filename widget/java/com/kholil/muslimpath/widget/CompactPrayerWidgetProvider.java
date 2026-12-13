@@ -9,7 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.view.View;
 import android.widget.RemoteViews;
 
 import com.kholil.muslimpath.R;
@@ -22,18 +21,9 @@ import java.util.TimeZone;
  * rebuilt to Khalilur's approved sample (widget2-sample2.html):
  * header (নামাজের সময় + district at the left, app icon + name at
  * the right), ONE centred date line (Hijri • Bengali date • weekday),
- * the next-waqt band, and the prayer cells.
- *
- * v5.3 REDESIGN (his order, 2026-12-09; approved sample
- * sample-compact-sun-pills.png): the bottom row keeps ONLY the
- * five prayers (ফজর, যোহর, আসর, মাগরিব, ইশা) with a light emerald
- * border, and সূর্যোদয় + সূর্যাস্ত move to a pill line of their
- * own under the dates. The two pills are INFORMATIONAL only —
- * like the main widget's sunset cell they never take the
- * highlight — and সূর্যাস্ত uses the main widget's convention,
- * Maghrib − 3 minutes. The band's next-waqt search is unchanged
- * (সূর্যোদয় can still be the band's "next"; then no cell
- * highlights).
+ * the next-waqt band, and SIX centred cells (ফজর, সূর্যোদয়, যোহর,
+ * আসর, মাগরিব, ইশা). The texts are EXACTLY the sample's — the old
+ * rain line and the সূর্যাস্ত text are GONE (his order, 2026-12-04).
  *
  * The band background and the next waqt's cell highlight ROTATE
  * colour every hour, in his order: emerald -> blue -> orange ->
@@ -225,21 +215,14 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
         int rot = now.get(Calendar.HOUR_OF_DAY) % BAND_RES.length;
         views.setInt(R.id.band_c, "setBackgroundResource", BAND_RES[rot]);
 
-        // Sun pills (v5.3): informational only — set once here and
-        // never highlighted, exactly like the main widget's sunset
-        // cell. সূর্যাস্ত = Maghrib − 3 minutes (the main widget's
-        // convention for tv_sunset).
-        views.setTextViewText(R.id.tv_sunrise_c, BengaliDate.formatTime(times.sunrise));
-        views.setTextViewText(R.id.tv_sunset_c,
-                BengaliDate.formatTime(times.maghrib - 3.0 / 60.0));
-
-        // Five prayer cells: times, and the next prayer's cell
-        // highlighted with the same rotating colour + its white
-        // পরবর্তী chip; every other cell resets to the light
-        // emerald border and ink colours. cellIdx maps each cell
-        // to its index in all[] — when the band's next waqt is
-        // সূর্যোদয় (index 1) no cell matches, so none highlights.
-        int[] cellIdx = {0, 2, 3, 4, 5};
+        // Five equal waqt cards (v1.0.0 card language): the next
+        // waqt's card takes the rotating colour + white পরবর্তী chip,
+        // passed cards carry a green tick, upcoming marks stay
+        // invisible so heights never jump. Sunrise is a quiet chip
+        // under the cards (the band above still counts it as a
+        // possible next point).
+        double[] five = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
+        int nextPos = PrayerWidgetProvider.nextWaqtPos(five, nowHours);
         int[] cellIds = {R.id.cell_fajr_c, R.id.cell_dhuhr_c,
                 R.id.cell_asr_c, R.id.cell_maghrib_c, R.id.cell_isha_c};
         int[] lblIds = {R.id.tv_fajr_lbl_c, R.id.tv_dhuhr_lbl_c,
@@ -248,22 +231,25 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
                 R.id.tv_asr_c, R.id.tv_maghrib_c, R.id.tv_isha_c};
         int[] chipIds = {R.id.tv_fajr_chip_c, R.id.tv_dhuhr_chip_c,
                 R.id.tv_asr_chip_c, R.id.tv_maghrib_chip_c, R.id.tv_isha_chip_c};
-        for (int k = 0; k < cellIdx.length; k++) {
-            int i = cellIdx[k];
-            views.setTextViewText(timeIds[k], BengaliDate.formatTime(all[i]));
-            if (i == next) {
-                views.setInt(cellIds[k], "setBackgroundResource", CELL_RES[rot]);
-                views.setTextColor(lblIds[k], COL_HI_LABEL);
-                views.setTextColor(timeIds[k], COL_HI_TEXT);
-                views.setViewVisibility(chipIds[k], View.VISIBLE);
+        for (int p = 0; p < five.length; p++) {
+            views.setTextViewText(timeIds[p], BengaliDate.formatTime(five[p]));
+            if (p == nextPos) {
+                views.setInt(cellIds[p], "setBackgroundResource", CELL_RES[rot]);
+                views.setTextColor(lblIds[p], COL_HI_LABEL);
+                views.setTextColor(timeIds[p], COL_HI_TEXT);
             } else {
-                views.setInt(cellIds[k], "setBackgroundResource", R.drawable.widget_c2_cell_border);
-                views.setTextColor(lblIds[k], COL_LABEL);
-                views.setTextColor(timeIds[k], COL_INK);
-                views.setViewVisibility(chipIds[k], View.GONE);
+                views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_cell_border);
+                views.setTextColor(lblIds[p], COL_LABEL);
+                views.setTextColor(timeIds[p], COL_INK);
             }
+            PrayerWidgetProvider.applyMark(views, chipIds[p],
+                    PrayerWidgetProvider.markState(p, nextPos, five[p], nowHours),
+                    0xFF16A34A, R.drawable.widget_card_mark_none,
+                    COL_INK, R.drawable.widget_c2_pill);
         }
         views.setTextViewText(R.id.tv_dhuhr_lbl_c, PrayerWidgetProvider.prayerName(2, now));
+        views.setTextViewText(R.id.tv_sunrise_c,
+                "সূর্যোদয় " + BengaliDate.formatTime(times.sunrise));
 
         // Tapping the district or the dates reopens the district picker.
         Intent configIntent = new Intent(context, WidgetConfigActivity.class);
@@ -275,12 +261,10 @@ public class CompactPrayerWidgetProvider extends AppWidgetProvider {
         views.setOnClickPendingIntent(R.id.tv_hijri_c, configPending);
         views.setOnClickPendingIntent(R.id.tv_dates_c, configPending);
 
-        // Tapping the widget body opens the app.
-        Intent launch = context.getPackageManager()
-                .getLaunchIntentForPackage(context.getPackageName());
-        if (launch != null) {
-            PendingIntent launchPending = PendingIntent.getActivity(context, 2, launch,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // Tapping the widget body opens the app's prayer section.
+        PendingIntent launchPending =
+                PrayerWidgetProvider.openPrayerPendingIntent(context, 2);
+        if (launchPending != null) {
             views.setOnClickPendingIntent(R.id.widget_root_c, launchPending);
         }
 

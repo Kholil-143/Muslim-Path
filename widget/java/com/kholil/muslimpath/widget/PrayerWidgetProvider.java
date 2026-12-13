@@ -63,6 +63,72 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
 
     static final String[] PRAYER_NAMES = {"ফজর", "সূর্যোদয়", "যোহর", "আসর", "মাগরিব", "এশা"};
 
+    // ---- v1.0.0 card language, shared by widgets 1-4 ----
+    // Five separate equal waqt cards in every widget: the NEXT waqt
+    // is highlighted (gold, or widget #2's rotating colour) with a
+    // পরবর্তী chip, waqts already passed carry a green tick, and
+    // upcoming ones keep the mark space empty (invisible, so card
+    // heights never jump). Sunrise is not a waqt card.
+    static final int MARK_UPCOMING = 0;
+    static final int MARK_PASSED = 1;
+    static final int MARK_NEXT = 2;
+    /** Green tick colour readable on both black and white canvases. */
+    static final int COL_TICK = 0xFF22C55E;
+
+    /** Position (0-4) of the next of the five waqts; after Isha the
+     *  next waqt is tomorrow's Fajr, so position 0 highlights. */
+    static int nextWaqtPos(double[] fiveTimes, double nowHours) {
+        for (int i = 0; i < fiveTimes.length; i++) {
+            if (fiveTimes[i] > nowHours) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    static int markState(int pos, int nextPos, double waqtTime, double nowHours) {
+        if (pos == nextPos) {
+            return MARK_NEXT;
+        }
+        return waqtTime <= nowHours ? MARK_PASSED : MARK_UPCOMING;
+    }
+
+    /** Paint a card's mark: পরবর্তী chip / green tick / empty space. */
+    static void applyMark(RemoteViews views, int markId, int state,
+                          int tickColor, int passedBgRes,
+                          int nextTextColor, int nextBgRes) {
+        if (state == MARK_NEXT) {
+            views.setViewVisibility(markId, View.VISIBLE);
+            views.setTextViewText(markId, "পরবর্তী");
+            views.setTextColor(markId, nextTextColor);
+            views.setInt(markId, "setBackgroundResource", nextBgRes);
+            views.setTextViewTextSize(markId, android.util.TypedValue.COMPLEX_UNIT_SP, 8f);
+        } else if (state == MARK_PASSED) {
+            views.setViewVisibility(markId, View.VISIBLE);
+            views.setTextViewText(markId, "✓");
+            views.setTextColor(markId, tickColor);
+            views.setInt(markId, "setBackgroundResource", passedBgRes);
+            views.setTextViewTextSize(markId, android.util.TypedValue.COMPLEX_UNIT_SP, 11f);
+        } else {
+            views.setViewVisibility(markId, View.INVISIBLE);
+        }
+    }
+
+    /** Widget-body tap: open the app on its prayer (নামাজের সময়)
+     *  section via the existing mp_open_view extra route (the same
+     *  one notifications use; "prayer" is the JS showView name). */
+    static PendingIntent openPrayerPendingIntent(Context context, int requestCode) {
+        Intent launch = context.getPackageManager()
+                .getLaunchIntentForPackage(context.getPackageName());
+        if (launch == null) {
+            return null;
+        }
+        launch.putExtra("mp_open_view", "prayer");
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return PendingIntent.getActivity(context, requestCode, launch,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
     /** Display name for a waqt: on Fridays the Dhuhr slot (index 2) reads জুম'আ. */
     static String prayerName(int i, Calendar now) {
         if (i == 2 && now != null && now.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) {
@@ -175,15 +241,40 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.tv_dates, dates);
         views.setTextViewText(R.id.tv_district, district + " — বদলাতে এখানে ট্যাপ করুন");
 
-        // Prayer times
-        views.setTextViewText(R.id.tv_fajr, BengaliDate.formatTime(times.fajr));
-        views.setTextViewText(R.id.tv_sunrise, BengaliDate.formatTime(times.sunrise));
-        views.setTextViewText(R.id.tv_dhuhr, BengaliDate.formatTime(times.dhuhr));
-        views.setTextViewText(R.id.tv_dhuhr_lbl, prayerName(2, now));
-        views.setTextViewText(R.id.tv_asr, BengaliDate.formatTime(times.asr));
-        views.setTextViewText(R.id.tv_sunset, BengaliDate.formatTime(times.maghrib - 3.0 / 60.0));
-        views.setTextViewText(R.id.tv_maghrib, BengaliDate.formatTime(times.maghrib));
-        views.setTextViewText(R.id.tv_isha, BengaliDate.formatTime(times.isha));
+        // Five waqt cards (v1.0.0 card language): equal cards, the
+        // next one gold with dark text + পরবর্তী chip, passed ones
+        // green-ticked. Sunrise/sunset are quiet chips below.
+        double[] five = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
+        double nowHours = now.get(Calendar.HOUR_OF_DAY)
+                + now.get(Calendar.MINUTE) / 60.0
+                + now.get(Calendar.SECOND) / 3600.0;
+        int nextPos = nextWaqtPos(five, nowHours);
+        int[] cellIds = {R.id.cell_fajr_w1, R.id.cell_dhuhr_w1, R.id.cell_asr_w1,
+                R.id.cell_maghrib_w1, R.id.cell_isha_w1};
+        int[] lblIds = {R.id.tv_fajr_lbl_w1, R.id.tv_dhuhr_lbl_w1, R.id.tv_asr_lbl_w1,
+                R.id.tv_maghrib_lbl_w1, R.id.tv_isha_lbl_w1};
+        int[] timeIds = {R.id.tv_fajr, R.id.tv_dhuhr, R.id.tv_asr,
+                R.id.tv_maghrib, R.id.tv_isha};
+        int[] markIds = {R.id.tv_fajr_mark_w1, R.id.tv_dhuhr_mark_w1, R.id.tv_asr_mark_w1,
+                R.id.tv_maghrib_mark_w1, R.id.tv_isha_mark_w1};
+        for (int p = 0; p < five.length; p++) {
+            views.setTextViewText(timeIds[p], BengaliDate.formatTime(five[p]));
+            if (p == nextPos) {
+                views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_w1_card_next);
+                views.setTextColor(lblIds[p], 0xFF5C4300);
+                views.setTextColor(timeIds[p], 0xFF211D17);
+            } else {
+                views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_w1_card);
+            }
+            applyMark(views, markIds[p], markState(p, nextPos, five[p], nowHours),
+                    COL_TICK, R.drawable.widget_card_mark_none,
+                    0xFFE8BE54, R.drawable.widget_w4_chip);
+        }
+        views.setTextViewText(R.id.tv_dhuhr_lbl_w1, prayerName(2, now));
+        views.setTextViewText(R.id.tv_sunrise,
+                "সূর্যোদয় " + BengaliDate.formatTime(times.sunrise));
+        views.setTextViewText(R.id.tv_sunset,
+                "সূর্যাস্ত " + BengaliDate.formatTime(times.maghrib - 3.0 / 60.0));
 
         // Ramadan only: extra সাহরি / ইফতার rows, using the app's own
         // convention (sehri ends 10 minutes before Fajr; iftar is Maghrib).
@@ -241,11 +332,9 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
                 configIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.tv_district, configPending);
 
-        // Tapping the widget body opens the app
-        Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-        if (launch != null) {
-            PendingIntent launchPending = PendingIntent.getActivity(context, 1, launch,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // Tapping the widget body opens the app's prayer section.
+        PendingIntent launchPending = openPrayerPendingIntent(context, 1);
+        if (launchPending != null) {
             views.setOnClickPendingIntent(R.id.widget_root, launchPending);
         }
 

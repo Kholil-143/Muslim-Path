@@ -51,16 +51,21 @@ import java.util.TimeZone;
  * and set on a full-size ImageView behind the content; the bottom
  * strip is a SECOND bitmap on its own ImageView — Canvas shapes the
  * Bengali labels natively. Since v5.6 the strip draws the sun's
- * path as a smooth ARC instead of the old straight Fajr→Isha line
- * (Khalilur asked for the waqts' movement track — "চলাচলের
- * জায়গা" — to change system): Fajr at the arc's left foot, the
- * climb through যোহর near the top, the descent through আসর to
- * মাগরিব at the right foot, and এশা just past it on the night
- * side, joined by a dashed dip below the horizon. The five dots
- * sit on the arc PROPORTIONALLY by their real times (the day span
- * is Fajr→Maghrib now), the sun — or the crescent moon at night —
- * rides the arc as the "now" marker, and the travelled part of
- * the arc glows gold. Everything
+ * path as a smooth ARC instead of the old straight Fajr→Isha line:
+ * Fajr at the arc's left foot, the climb through যোহর near the
+ * top, the descent through আসর to মাগরিব at the right foot, and
+ * এশা just past it on the night side, joined by a dashed dip
+ * below the horizon. The five dots sit on the arc PROPORTIONALLY
+ * by their real times (the day span is Fajr→Maghrib), the sun —
+ * or the crescent moon at night — rides the arc as the "now"
+ * marker, and the travelled part of the arc glows gold. Since
+ * 1.0.0 (Khalilur's approved 2026-12-13 sample) the arc is slim
+ * and carries NO waqt labels — on the crowded descent আসর /
+ * মাগরিব / এশা merged into each other — only সূর্যোদয় / সূর্যাস্ত
+ * keep small labels at its two ends; the five waqt names + times
+ * live below it in five equal-width separated CARDS (next waqt
+ * gold, passed waqts green-ticked), so they can never collide.
+ * Everything
  * else is TextViews whose colours are set per phase (white/gold on
  * the dark phases, deep navy / dark amber on the two bright ones),
  * and the countdown pill swaps between a dark-glass and a light-glass
@@ -238,6 +243,10 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
             updateWidget(context, appWidgetManager, appWidgetId);
         }
         scheduleNextMinuteTick(context);
+        // 1.0.0: backup check for the seasonal Ramadan widget gate
+        // (throttled to hourly inside maybeSync), in case its daily
+        // Maghrib alarm chain was ever broken.
+        RamadanWidgetGate.maybeSync(context);
     }
 
     @Override
@@ -360,7 +369,7 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_twilight);
 
-        // The two bitmaps: the whole scene, and the timeline strip.
+        // The two bitmaps: the whole scene, and the arc + cards strip.
         views.setImageViewBitmap(R.id.iv_scene_w5, drawSceneBitmap(pal));
         views.setImageViewBitmap(R.id.iv_timeline_w5,
                 drawTimelineBitmap(times, sunset, next, nowAbs, now, darkText));
@@ -618,28 +627,40 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
     }
 
     // ------------------------------------------------------------------
-    // Arc bitmap — 1560x360, drawn full-width so the Bengali labels
-    // stay crisp: the sun's path as a smooth ARC (v5.6 redesign of
-    // the old straight Fajr→Isha timeline strip).
+    // Bottom bitmap — 1560x300, drawn full-width so the Bengali
+    // labels stay crisp: the slim sun/moon arc on top, and below it
+    // the five waqt CARDS (1.0.0 redesign, Khalilur's approved
+    // 2026-12-13 sample). The waqt names + times no longer sit on
+    // the arc — on the crowded descent আসর / মাগরিব / এশা merged
+    // into each other — they live in five equal-width separated
+    // cards instead, so they can never collide: the next waqt's
+    // card is gold, the ones already passed carry a green tick,
+    // and only সূর্যোদয় / সূর্যাস্ত keep small labels, at the arc's
+    // two ends.
     //
-    // Geometry: a half-ellipse over a horizon line. Fajr is the
-    // arc's left foot, Maghrib the right foot; যোহর lands near the
-    // top and আসর on the descent, all placed PROPORTIONALLY by
-    // their real times across the Fajr→Maghrib day span. এশা sits
-    // just past Maghrib on the night side, joined by a dashed dip
-    // below the horizon with a small crescent over it. Labels go
-    // under their dots (name +62, time +118, as on the old line),
-    // except আসর — its labels shift left so they never collide
-    // with Maghrib's on the crowded descent.
+    // Arc geometry: a slim half-ellipse over a horizon line. Fajr
+    // is the arc's left foot, Maghrib the right foot; যোহর lands
+    // near the top and আসর on the descent, all placed
+    // PROPORTIONALLY by their real times across the Fajr→Maghrib
+    // day span. এশা sits just past Maghrib on the night side,
+    // joined by a dashed dip below the horizon. The sun — or the
+    // crescent moon at night — rides the arc as the "now" marker,
+    // and the travelled part of the arc glows gold.
     // ------------------------------------------------------------------
 
     private static final float TL_W = 1560f;
-    private static final float TL_H = 360f;
-    private static final float ARC_CX = 740f;
-    private static final float ARC_CY = 225f;   // the horizon
-    private static final float ARC_RX = 560f;
-    private static final float ARC_RY = 150f;
-    private static final float ISHA_X = 1452f;  // night-side point
+    private static final float TL_H = 300f;
+    private static final float ARC_CX = 730f;
+    private static final float ARC_CY = 92f;   // the horizon
+    private static final float ARC_RX = 540f;
+    private static final float ARC_RY = 44f;
+    private static final float ISHA_X = 1420f;  // night-side point
+
+    // The five equal cards (sample geometry, scaled to this bitmap).
+    private static final float CARD_MARGIN = 46f;
+    private static final float CARD_GAP = 16f;
+    private static final float CARD_TOP = 122f;
+    private static final float CARD_H = 158f;
 
     /** Point on the day arc for a time of day: the fraction of the
      *  Fajr→Maghrib span mapped onto the half-ellipse (Fajr = left
@@ -698,8 +719,6 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
         Canvas canvas = new Canvas(bitmap);
 
         int gold = darkText ? Color.rgb(176, 118, 12) : Color.rgb(240, 199, 94);
-        int pri = colPri(darkText);
-        int soft = colSoft(darkText);
         double fajr = times.fajr;
         double maghrib = times.maghrib;
         boolean night = nowAbs >= times.isha || nowAbs < fajr;
@@ -714,39 +733,33 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
         // The horizon: a faint dashed line under the arc's feet.
         track.setColor(darkText ? Color.argb(70, 16, 34, 70)
                 : Color.argb(55, 255, 255, 255));
-        track.setStrokeWidth(4f);
-        track.setPathEffect(new DashPathEffect(new float[]{16f, 14f}, 0f));
+        track.setStrokeWidth(3f);
+        track.setPathEffect(new DashPathEffect(new float[]{10f, 9f}, 0f));
         canvas.drawLine(70f, ARC_CY, 1490f, ARC_CY, track);
 
         // The night side: from Maghrib the track dips below the
         // horizon in a dashed sag down to এশা — the sun is gone,
-        // the night has begun. A small crescent floats over the
-        // Isha point to say so.
+        // the night has begun.
         track.setColor(darkText ? Color.argb(110, 16, 34, 70)
                 : Color.argb(95, 255, 255, 255));
-        track.setStrokeWidth(7f);
+        track.setStrokeWidth(4f);
         Path dip = new Path();
         dip.moveTo(maghribPt[0], maghribPt[1]);
-        dip.quadTo(1376f, 258f, ISHA_X, ARC_CY);
+        dip.quadTo(1346f, 112f, ISHA_X, ARC_CY);
         canvas.drawPath(dip, track);
         track.setPathEffect(null);
-        Paint nightMark = new Paint(Paint.ANTI_ALIAS_FLAG);
-        nightMark.setStyle(Paint.Style.FILL);
-        nightMark.setColor(gold);
-        canvas.drawPath(crescentPath(ISHA_X, ARC_CY - 54f, 11f), nightMark);
 
         // The day arc itself: a faint base over the whole
         // Fajr→Maghrib sweep.
         track.setColor(darkText ? Color.argb(110, 16, 34, 70)
-                : Color.argb(90, 255, 255, 255));
-        track.setStrokeWidth(10f);
+                : Color.argb(85, 255, 255, 255));
+        track.setStrokeWidth(5f);
         canvas.drawPath(arcPath(0.0, Math.PI), track);
 
         // The travelled part glows gold — a wide low-alpha glow
-        // pass under a solid core, the old line's treatment. By
-        // day it runs Fajr → sun; at dusk the whole arc (the sun's
-        // journey is complete); at night it runs Maghrib → moon,
-        // back over the arc.
+        // pass under a solid core. By day it runs Fajr → sun; at
+        // dusk the whole arc (the sun's journey is complete); at
+        // night it runs Maghrib → moon, back over the arc.
         double aFrom;
         double aTo;
         if (night) {
@@ -776,58 +789,38 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
             aFrom = Math.PI * (1.0 - df);
             aTo = Math.PI;
         }
-        track.setColor(Color.argb(darkText ? 60 : 45,
-                Color.red(gold), Color.green(gold), Color.blue(gold)));
-        track.setStrokeWidth(24f);
-        canvas.drawPath(arcPath(aFrom, aTo), track);
-        track.setColor(Color.argb(235,
+        track.setColor(Color.argb(darkText ? 55 : 45,
                 Color.red(gold), Color.green(gold), Color.blue(gold)));
         track.setStrokeWidth(12f);
         canvas.drawPath(arcPath(aFrom, aTo), track);
+        track.setColor(Color.argb(235,
+                Color.red(gold), Color.green(gold), Color.blue(gold)));
+        track.setStrokeWidth(6f);
+        canvas.drawPath(arcPath(aFrom, aTo), track);
 
-        // Sunrise / sunset: small gold triangles ON the arc, with
-        // tiny labels. সূর্যোদয়'s label floats above its point;
-        // সূর্যাস্ত's point all but coincides with the Maghrib dot
-        // (sunset = Maghrib − 3 min), so its label sits above the
-        // descending arc a little to the left.
-        Paint markerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        markerPaint.setStyle(Paint.Style.FILL);
-        markerPaint.setColor(gold);
+        // সূর্যোদয় / সূর্যাস্ত: the only labels left on the arc,
+        // small, above its two ends (the approved sample; inset a
+        // little so they clear the scene's minarets). Dark
+        // amber on the bright phases, gold on the dark ones, so
+        // they read against every sky.
         Paint markerText = new Paint(Paint.ANTI_ALIAS_FLAG);
         markerText.setColor(gold);
-        markerText.setTextSize(44f);
+        markerText.setTextSize(32f);
         markerText.setTextAlign(Paint.Align.CENTER);
-        float[][] markerPts = {arcPoint(times.sunrise, fajr, maghrib),
-                arcPoint(sunset, fajr, maghrib)};
-        String[] markerNames = {"সূর্যোদয়", "সূর্যাস্ত"};
-        double[] markerTimes = {times.sunrise, sunset};
-        for (int m = 0; m < markerPts.length; m++) {
-            float mx = markerPts[m][0];
-            float my = markerPts[m][1];
-            Path tri = new Path();
-            tri.moveTo(mx, my - 30f);
-            tri.lineTo(mx - 13f, my - 4f);
-            tri.lineTo(mx + 13f, my - 4f);
-            tri.close();
-            canvas.drawPath(tri, markerPaint);
-            String label = markerNames[m] + " " + shortTime(markerTimes[m]);
-            float half = markerText.measureText(label) / 2f;
-            float lx;
-            float ly;
-            if (m == 0) {
-                lx = Math.max(8f + half, Math.min(mx, TL_W - 8f - half));
-                ly = my - 78f;
-            } else {
-                lx = Math.max(8f + half, Math.min(mx - 70f, 1240f));
-                ly = 108f;
-            }
-            canvas.drawText(label, lx, ly, markerText);
+        markerText.setTypeface(Typeface.DEFAULT_BOLD);
+        String[] markerLabels = {
+                "সূর্যোদয় " + shortTime(times.sunrise),
+                "সূর্যাস্ত " + shortTime(sunset)};
+        float[] markerX = {252f, 1320f};
+        for (int m = 0; m < markerLabels.length; m++) {
+            float half = markerText.measureText(markerLabels[m]) / 2f;
+            float lx = Math.max(8f + half, Math.min(markerX[m], TL_W - 8f - half));
+            canvas.drawText(markerLabels[m], lx, 58f, markerText);
         }
 
-        // The traveller — the "now" marker of the new track (it
-        // replaces the old line's plain triangle): the sun by day,
-        // riding the arc with its glow; at dusk only its glow is
-        // left, just under the horizon past Maghrib; at night the
+        // The traveller — the "now" marker: the sun by day, riding
+        // the arc with its glow; at dusk only its glow is left,
+        // just under the horizon past Maghrib; at night the
         // crescent moon rides the arc from the Maghrib end back
         // over the top toward Fajr.
         if (night) {
@@ -846,82 +839,153 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
             Paint moonPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             moonPaint.setStyle(Paint.Style.FILL);
             moonPaint.setColor(Color.argb(235, 240, 199, 94));
-            canvas.drawPath(crescentPath(mx, my, 21f), moonPaint);
+            canvas.drawPath(crescentPath(mx, my, 13f), moonPaint);
         } else if (dusk) {
             Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
-            glow.setShader(new RadialGradient(maghribPt[0] + 18f, ARC_CY + 34f, 95f,
+            glow.setShader(new RadialGradient(maghribPt[0] + 12f, ARC_CY + 18f, 54f,
                     Color.argb(90, 255, 196, 100), Color.argb(0, 255, 196, 100),
                     Shader.TileMode.CLAMP));
-            canvas.drawCircle(maghribPt[0] + 18f, ARC_CY + 34f, 95f, glow);
+            canvas.drawCircle(maghribPt[0] + 12f, ARC_CY + 18f, 54f, glow);
         } else {
             float[] sunPt = arcPoint(nowAbs, fajr, maghrib);
             Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
-            glow.setShader(new RadialGradient(sunPt[0], sunPt[1], 100f,
+            glow.setShader(new RadialGradient(sunPt[0], sunPt[1], 56f,
                     Color.argb(darkText ? 90 : 120, 255, 196, 100),
                     Color.argb(0, 255, 196, 100), Shader.TileMode.CLAMP));
-            canvas.drawCircle(sunPt[0], sunPt[1], 100f, glow);
+            canvas.drawCircle(sunPt[0], sunPt[1], 56f, glow);
             Paint disc = new Paint(Paint.ANTI_ALIAS_FLAG);
             disc.setStyle(Paint.Style.FILL);
             disc.setColor(Color.rgb(255, 214, 110));
-            canvas.drawCircle(sunPt[0], sunPt[1], 24f, disc);
+            canvas.drawCircle(sunPt[0], sunPt[1], 14f, disc);
             disc.setColor(Color.rgb(255, 228, 150));
-            canvas.drawCircle(sunPt[0], sunPt[1], 16f, disc);
+            canvas.drawCircle(sunPt[0], sunPt[1], 10f, disc);
         }
 
-        // The five waqt dots on the arc, proportionally placed,
-        // with name + time labels under each; the next waqt's dot
-        // is big gold with a halo, exactly as on the old line.
+        // The five waqt dots on the arc, proportionally placed —
+        // no labels on the arc any more (the cards below carry
+        // them). The next waqt's dot is bigger gold with a halo.
         // (When the next point is সূর্যোদয়, index 1, no dot
-        // highlights — sunrise is a marker, not a dot.) আসর's
-        // labels are centred 95px left of its dot: on the descent
-        // it sits close above Maghrib, and centred labels would
-        // collide with Maghrib's.
+        // highlights — sunrise is a label, not a dot.)
         int[] waqtIdx = {0, 2, 3, 4, 5};
         double[] waqtTimes = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
         Paint dotFill = new Paint(Paint.ANTI_ALIAS_FLAG);
         dotFill.setStyle(Paint.Style.FILL);
         Paint dotRing = new Paint(Paint.ANTI_ALIAS_FLAG);
         dotRing.setStyle(Paint.Style.STROKE);
-        Paint nameText = new Paint(Paint.ANTI_ALIAS_FLAG);
-        nameText.setTextSize(50f);
-        nameText.setTextAlign(Paint.Align.CENTER);
-        nameText.setTypeface(Typeface.DEFAULT_BOLD);
-        Paint timeText = new Paint(Paint.ANTI_ALIAS_FLAG);
-        timeText.setTextSize(44f);
-        timeText.setTextAlign(Paint.Align.CENTER);
         for (int p = 0; p < waqtIdx.length; p++) {
             float[] pt = waqtIdx[p] == 5
                     ? new float[]{ISHA_X, ARC_CY}
                     : arcPoint(waqtTimes[p], fajr, maghrib);
-            float x = pt[0];
-            float y = pt[1];
             boolean isNext = waqtIdx[p] == next;
             if (isNext) {
                 dotRing.setColor(Color.argb(darkText ? 110 : 90,
                         Color.red(gold), Color.green(gold), Color.blue(gold)));
-                dotRing.setStrokeWidth(5f);
-                canvas.drawCircle(x, y, 58f, dotRing);
+                dotRing.setStrokeWidth(3f);
+                canvas.drawCircle(pt[0], pt[1], 22f, dotRing);
                 dotFill.setColor(Color.rgb(240, 199, 94));
-                canvas.drawCircle(x, y, 38f, dotFill);
+                canvas.drawCircle(pt[0], pt[1], 13f, dotFill);
                 dotRing.setColor(Color.rgb(255, 244, 205));
-                dotRing.setStrokeWidth(6f);
-                canvas.drawCircle(x, y, 38f, dotRing);
+                dotRing.setStrokeWidth(3f);
+                canvas.drawCircle(pt[0], pt[1], 13f, dotRing);
             } else {
                 dotFill.setColor(darkText ? Color.WHITE : Color.rgb(38, 20, 56));
-                canvas.drawCircle(x, y, 22f, dotFill);
+                canvas.drawCircle(pt[0], pt[1], 9f, dotFill);
                 dotRing.setColor(darkText
-                        ? Color.argb(230, 16, 34, 70) : Color.argb(220, 255, 255, 255));
-                dotRing.setStrokeWidth(5f);
-                canvas.drawCircle(x, y, 22f, dotRing);
+                        ? Color.argb(230, 16, 34, 70) : Color.argb(225, 255, 255, 255));
+                dotRing.setStrokeWidth(4f);
+                canvas.drawCircle(pt[0], pt[1], 9f, dotRing);
             }
-            float labelX = waqtIdx[p] == 3 ? x - 95f : x;
-            nameText.setColor(isNext ? gold : pri);
-            canvas.drawText(PrayerWidgetProvider.prayerName(waqtIdx[p], now),
-                    labelX, y + 62f, nameText);
-            timeText.setColor(isNext ? gold : soft);
-            canvas.drawText(shortTime(waqtTimes[p]), labelX, y + 118f, timeText);
+        }
+
+        // The five waqt cards — equal width, separated, so আসর /
+        // মাগরিব / এশা can never merge. Next waqt gold with dark
+        // text; passed waqts dark glass with a green tick; later
+        // waqts dark glass, white name, gold time. The dark glass
+        // keeps white/gold text readable on every sky, bright
+        // phases included. (After এশা the next point wraps to
+        // tomorrow's ফজর, so the ফজর card is gold and the other
+        // four keep their ticks; when সূর্যোদয় is next, ফজর is
+        // ticked and no card is gold.)
+        float cardW = (TL_W - 2f * CARD_MARGIN - 4f * CARD_GAP) / 5f;
+        Paint cardFill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        cardFill.setStyle(Paint.Style.FILL);
+        Paint cardStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        cardStroke.setStyle(Paint.Style.STROKE);
+        Paint nameText = new Paint(Paint.ANTI_ALIAS_FLAG);
+        nameText.setTextAlign(Paint.Align.CENTER);
+        nameText.setTypeface(Typeface.DEFAULT_BOLD);
+        Paint timeText = new Paint(Paint.ANTI_ALIAS_FLAG);
+        timeText.setTextAlign(Paint.Align.CENTER);
+        timeText.setTypeface(Typeface.DEFAULT_BOLD);
+        Paint tickFill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        tickFill.setStyle(Paint.Style.FILL);
+        tickFill.setColor(Color.rgb(46, 160, 110));
+        Paint tickMark = new Paint(Paint.ANTI_ALIAS_FLAG);
+        tickMark.setStyle(Paint.Style.STROKE);
+        tickMark.setColor(Color.WHITE);
+        tickMark.setStrokeWidth(5f);
+        tickMark.setStrokeCap(Paint.Cap.ROUND);
+        tickMark.setStrokeJoin(Paint.Join.ROUND);
+
+        int cardDarkText = Color.rgb(62, 34, 8);
+        int cardSoft = Color.rgb(242, 231, 238);
+        int cardGold = Color.rgb(240, 199, 94);
+        for (int p = 0; p < waqtIdx.length; p++) {
+            float x = CARD_MARGIN + p * (cardW + CARD_GAP);
+            RectF card = new RectF(x, CARD_TOP, x + cardW, CARD_TOP + CARD_H);
+            boolean isNext = waqtIdx[p] == next;
+            boolean isDone = !isNext && waqtTimes[p] <= nowAbs;
+            if (isNext) {
+                cardFill.setColor(Color.argb(242, 240, 199, 94));
+                cardStroke.setColor(Color.rgb(255, 244, 205));
+                cardStroke.setStrokeWidth(4f);
+            } else {
+                cardFill.setColor(darkText
+                        ? Color.argb(178, 18, 32, 64)
+                        : Color.argb(168, 22, 12, 36));
+                cardStroke.setColor(darkText
+                        ? Color.argb(90, 16, 34, 70)
+                        : Color.argb(105, 255, 255, 255));
+                cardStroke.setStrokeWidth(3f);
+            }
+            canvas.drawRoundRect(card, 24f, 24f, cardFill);
+            canvas.drawRoundRect(card, 24f, 24f, cardStroke);
+
+            String name = PrayerWidgetProvider.prayerName(waqtIdx[p], now);
+            nameText.setColor(isNext ? cardDarkText
+                    : isDone ? cardSoft : Color.WHITE);
+            fitTextSize(nameText, name, 48f, cardW - 40f);
+            canvas.drawText(name, x + cardW / 2f, CARD_TOP + 68f, nameText);
+
+            String time = shortTime(waqtTimes[p]);
+            timeText.setColor(isNext ? cardDarkText
+                    : isDone ? cardSoft : cardGold);
+            fitTextSize(timeText, time, 50f, cardW - 28f);
+            canvas.drawText(time, x + cardW / 2f, CARD_TOP + 124f, timeText);
+
+            if (isDone) {
+                float cx = x + cardW - 27f;
+                float cy = CARD_TOP + 27f;
+                canvas.drawCircle(cx, cy, 17f, tickFill);
+                Path check = new Path();
+                check.moveTo(cx - 8f, cy + 0f);
+                check.lineTo(cx - 2f, cy + 6f);
+                check.lineTo(cx + 8f, cy - 6f);
+                canvas.drawPath(check, tickMark);
+            }
         }
 
         return bitmap;
+    }
+
+    /** Sets the paint's text size to `size`, shrinking it if the
+     *  text would exceed `maxWidth` — a card label must never
+     *  spill into its neighbour, whatever font the phone uses. */
+    private static void fitTextSize(Paint paint, String text, float size, float maxWidth) {
+        paint.setTextSize(size);
+        float width = paint.measureText(text);
+        if (width > maxWidth && width > 0) {
+            paint.setTextSize(size * maxWidth / width);
+        }
     }
 }

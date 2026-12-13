@@ -156,23 +156,6 @@ public class OnyxPrayerWidgetProvider extends AppWidgetProvider {
     }
 
     static void updateWidget(Context context, AppWidgetManager manager, int appWidgetId) {
-        // v5.2 hardening (Khalilur's order): no exception in an update
-        // may ever kill the widget — a provider that throws during its
-        // first update can get the widget dropped by the launcher.
-        // (The actual v5.1 add-failure was the plain <View> divider in
-        // widget_onyx.xml / widget_onyx_preview.xml — android.view.View
-        // is not a RemoteViews-supported class, so the launcher
-        // rejected the whole layout with "Couldn't add widget". The
-        // layouts now use an empty LinearLayout hairline instead;
-        // this guard is the belt-and-braces half of the fix.)
-        try {
-            updateWidgetInner(context, manager, appWidgetId);
-        } catch (Exception e) {
-            // Stay silent: the 30-minute system update retries.
-        }
-    }
-
-    private static void updateWidgetInner(Context context, AppWidgetManager manager, int appWidgetId) {
         SharedPreferences prefs = context.getSharedPreferences(
                 PrayerWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
         String district = prefs.getString(PrayerWidgetProvider.KEY_DISTRICT,
@@ -268,10 +251,12 @@ public class OnyxPrayerWidgetProvider extends AppWidgetProvider {
                 sunPillText("সূর্যাস্ত", times.maghrib - 3.0 / 60.0));
 
         // Five cells: ফজর, যোহর, আসর, মাগরিব, এশা (waqt indices
-        // 0, 2, 3, 4, 5). The next waqt's cell turns gold with dark
-        // text and its পরবর্তী chip; every other cell resets. When
-        // the next point is সূর্যোদয় (index 1) no cell highlights —
-        // sunrise has no cell in this design, by Khalilur's layout.
+        // 0, 2, 3, 4, 5) — v1.0.0 card language: the next waqt's
+        // card turns gold with dark text and its পরবর্তী chip,
+        // passed cards carry a green tick, upcoming marks stay
+        // invisible so heights never jump. The highlighted card is
+        // the next WAQT (sunrise, index 1, has no card): between
+        // Fajr and sunrise যোহর already highlights.
         int[] waqtIdx = {0, 2, 3, 4, 5};
         double[] cellTimes = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
         int[] cellIds = {R.id.cell_fajr_w4, R.id.cell_dhuhr_w4, R.id.cell_asr_w4,
@@ -282,20 +267,23 @@ public class OnyxPrayerWidgetProvider extends AppWidgetProvider {
                 R.id.tv_maghrib_w4, R.id.tv_isha_w4};
         int[] chipIds = {R.id.tv_fajr_chip_w4, R.id.tv_dhuhr_chip_w4, R.id.tv_asr_chip_w4,
                 R.id.tv_maghrib_chip_w4, R.id.tv_isha_chip_w4};
+        int nextPos = PrayerWidgetProvider.nextWaqtPos(cellTimes, nowAbs);
         for (int p = 0; p < waqtIdx.length; p++) {
             views.setTextViewText(timeIds[p], shortTime(cellTimes[p]));
-            if (waqtIdx[p] == next) {
+            if (p == nextPos) {
                 views.setInt(cellIds[p], "setBackgroundResource",
                         R.drawable.widget_w4_cell_active);
                 views.setTextColor(lblIds[p], COL_DARK);
                 views.setTextColor(timeIds[p], COL_DARK);
-                views.setViewVisibility(chipIds[p], View.VISIBLE);
             } else {
                 views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_w4_cell);
                 views.setTextColor(lblIds[p], COL_CELL_LABEL);
                 views.setTextColor(timeIds[p], Color.WHITE);
-                views.setViewVisibility(chipIds[p], View.GONE);
             }
+            PrayerWidgetProvider.applyMark(views, chipIds[p],
+                    PrayerWidgetProvider.markState(p, nextPos, cellTimes[p], nowAbs),
+                    0xFF4ADE80, R.drawable.widget_card_mark_none,
+                    COL_GOLD, R.drawable.widget_w4_chip);
         }
         views.setTextViewText(R.id.tv_dhuhr_lbl_w4, PrayerWidgetProvider.prayerName(2, now));
 
@@ -309,12 +297,10 @@ public class OnyxPrayerWidgetProvider extends AppWidgetProvider {
         views.setOnClickPendingIntent(R.id.tv_hijri_w4, configPending);
         views.setOnClickPendingIntent(R.id.tv_dates_w4, configPending);
 
-        // Tapping the widget body opens the app.
-        Intent launch = context.getPackageManager()
-                .getLaunchIntentForPackage(context.getPackageName());
-        if (launch != null) {
-            PendingIntent launchPending = PendingIntent.getActivity(context, 4, launch,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // Tapping the widget body opens the app's prayer section.
+        PendingIntent launchPending =
+                PrayerWidgetProvider.openPrayerPendingIntent(context, 4);
+        if (launchPending != null) {
             views.setOnClickPendingIntent(R.id.widget_root_w4, launchPending);
         }
 
@@ -442,6 +428,8 @@ public class OnyxPrayerWidgetProvider extends AppWidgetProvider {
         label.setColor(COL_FAINT);
         label.setTextSize(33f);
         label.setTextAlign(Paint.Align.CENTER);
+        // Phone default typeface (Noto Sans Bengali): straight ১ digits,
+        // same as every widget TextView's sans-serif (v1.0.0).
         label.setTypeface(Typeface.DEFAULT);
         canvas.drawText(remainingLabel(nextName), c, c - 14f, label);
 
