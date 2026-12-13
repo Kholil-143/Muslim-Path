@@ -144,11 +144,93 @@ with open(path, "w", encoding="utf-8") as f:
 print("AndroidManifest.xml patched.")
 PYEOF
 
+echo "Registering Ramadan special widget (seasonal, ships disabled)..."
+# Separate block, independent of the PrayerWidgetProvider check above,
+# so re-running this script on an already-patched manifest still adds
+# the Ramadan widget. The provider component ships
+# android:enabled="false": outside Ramadan it does not appear in the
+# widget picker. RamadanWidgetGate enables it at the Maghrib that
+# begins Ramadan and disables it again when Ramadan ends (Bangladesh
+# Hijri reckoning, Maghrib rollover); the always-enabled gate
+# receiver re-checks at boot / app update / clock change and arms the
+# daily Maghrib check alarm.
+python3 - "$MANIFEST" <<'PYEOF'
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as f:
+    xml = f.read()
+
+if "RamadanWidgetProvider" in xml:
+    print("Ramadan widget already registered; manifest left unchanged.")
+    sys.exit(0)
+
+snippet = """
+        <!-- Sixth, Ramadan special widget design (1.0.0): seasonal.
+             The component ships DISABLED so it does not appear in
+             the widget picker outside Ramadan; RamadanWidgetGate
+             enables it at the Maghrib that begins Ramadan and
+             disables it again at the Maghrib that ends Ramadan
+             (a placed widget is then removed by the launcher and
+             can be re-added next Ramadan). No configure activity,
+             so it places immediately with the shared district. -->
+        <receiver
+            android:name=".widget.RamadanWidgetProvider"
+            android:enabled="false"
+            android:exported="false"
+            android:label="@string/widget_name_ramadan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ramadan_widget_info" />
+        </receiver>
+
+        <!-- Ramadan gate receiver (1.0.0): always enabled, watches
+             for Ramadan to begin/end. Also the target of the
+             gate's daily Maghrib check alarm. -->
+        <receiver
+            android:name=".widget.RamadanWidgetGateReceiver"
+            android:exported="true"
+            android:label="@string/widget_name_ramadan">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+"""
+
+anchor = "</application>"
+if anchor not in xml:
+    sys.exit("ERROR: '</application>' not found in " + path)
+
+xml = xml.replace(anchor, snippet + "    " + anchor, 1)
+with open(path, "w", encoding="utf-8") as f:
+    f.write(xml)
+print("AndroidManifest.xml patched for Ramadan widget.")
+PYEOF
+
 grep -q "PrayerWidgetProvider" "$MANIFEST"
 grep -q "CompactPrayerWidgetProvider" "$MANIFEST"
 grep -q "ColorfulPrayerWidgetProvider" "$MANIFEST"
 grep -q "OnyxPrayerWidgetProvider" "$MANIFEST"
 grep -q "TwilightWidgetProvider" "$MANIFEST"
+grep -q "RamadanWidgetProvider" "$MANIFEST"
+grep -q "RamadanWidgetGateReceiver" "$MANIFEST"
+grep -q 'android:name=".widget.RamadanWidgetProvider"' "$MANIFEST"
+# The Ramadan provider must ship disabled (seasonal); fail the build
+# if a future edit drops the attribute.
+python3 - "$MANIFEST" <<'PYEOF'
+import re, sys
+xml = open(sys.argv[1], encoding="utf-8").read()
+m = re.search(r'<receiver[^>]*\.widget\.RamadanWidgetProvider[^>]*>', xml)
+if not m or 'android:enabled="false"' not in m.group(0):
+    sys.exit("ERROR: RamadanWidgetProvider receiver is not android:enabled=false")
+print("RamadanWidgetProvider ships disabled, as required.")
+PYEOF
 
 echo "Ensuring INTERNET permission (the widgets fetch the rain forecast)..."
 python3 - "$MANIFEST" <<'PYEOF'
@@ -247,17 +329,17 @@ fi
 # The Capacitor template defaults to versionCode 1 / versionName "1.0", which
 # is what Settings > App info showed for every release so far. Set the real
 # release version here (this script runs after `cap sync`, before the build).
-echo "Setting app version (versionName 5.6, versionCode 75)..."
+echo "Setting app version (versionName 1.0.0, versionCode 76)..."
 python3 - "$ROOT/android/app/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 75', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "5.6"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 76', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "1.0.0"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 75, versionName "5.6"')
+print('app/build.gradle: versionCode 76, versionName "1.0.0"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
