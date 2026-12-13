@@ -963,16 +963,6 @@ public class TwilightWidgetProvider extends AppWidgetProvider {
             fitTextSize(timeText, time, 50f, cardW - 28f);
             canvas.drawText(time, x + cardW / 2f, CARD_TOP + 124f, timeText);
 
-            if (isDone) {
-                float cx = x + cardW - 27f;
-                float cy = CARD_TOP + 27f;
-                canvas.drawCircle(cx, cy, 17f, tickFill);
-                Path check = new Path();
-                check.moveTo(cx - 8f, cy + 0f);
-                check.lineTo(cx - 2f, cy + 6f);
-                check.lineTo(cx + 8f, cy - 6f);
-                canvas.drawPath(check, tickMark);
-            }
         }
 
         return bitmap;

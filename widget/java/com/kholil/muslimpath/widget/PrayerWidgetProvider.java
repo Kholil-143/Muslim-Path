@@ -104,11 +104,10 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
             views.setInt(markId, "setBackgroundResource", nextBgRes);
             views.setTextViewTextSize(markId, android.util.TypedValue.COMPLEX_UNIT_SP, 8f);
         } else if (state == MARK_PASSED) {
-            views.setViewVisibility(markId, View.VISIBLE);
-            views.setTextViewText(markId, "✓");
-            views.setTextColor(markId, tickColor);
-            views.setInt(markId, "setBackgroundResource", passedBgRes);
-            views.setTextViewTextSize(markId, android.util.TypedValue.COMPLEX_UNIT_SP, 11f);
+            // 1.0.1 (Khalilur): no tick marks on widgets 1-5; the
+            // tick stays only on the Ramadan widget (#6). Passed
+            // waqts keep the mark space empty, like upcoming ones.
+            views.setViewVisibility(markId, View.INVISIBLE);
         } else {
             views.setViewVisibility(markId, View.INVISIBLE);
         }
@@ -265,6 +264,16 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
                 views.setTextColor(timeIds[p], 0xFF211D17);
             } else {
                 views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_w1_card);
+                // 1.0.1: explicitly reset label/time colours every
+                // update. RemoteViews actions accumulate on the
+                // launcher's existing view hierarchy, so a card that
+                // was gold (dark text) kept dark text on black after
+                // its waqt passed and was unreadable. Label teal and
+                // time white/black follow the layout defaults; white
+                // time is set via the colour resource below.
+                views.setTextColor(lblIds[p], 0xFF14B8A6);
+                views.setTextColor(timeIds[p],
+                        context.getResources().getColor(R.color.widget_text_primary));
             }
             applyMark(views, markIds[p], markState(p, nextPos, five[p], nowHours),
                     COL_TICK, R.drawable.widget_card_mark_none,
