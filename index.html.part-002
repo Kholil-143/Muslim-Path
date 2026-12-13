@@ -1,4 +1,9 @@
-le.ptable.sched .badge{
+hild(3), #view-prayer table.ptable.sched td:nth-child(3){ width:40%; }
+  #view-prayer table.ptable.sched td{ font-size:13.5px; }
+  #view-prayer table.ptable.sched td.time{ font-size:13.5px; white-space:nowrap; }
+  #view-prayer table.ptable.sched td.end{ white-space:normal; line-height:1.35; }
+  #view-prayer table.ptable.sched td.end small{ font-size:10.5px; white-space:nowrap; }
+  #view-prayer table.ptable.sched .badge{
     display:inline-block; white-space:nowrap; font-size:10px; padding:0 6px; line-height:1.7; vertical-align:1px;
   }
   /* v4.4 FIX 5+6: the permanent calendar is zoomed out so the WHOLE
@@ -753,16 +758,8 @@ le.ptable.sched .badge{
   :root[data-theme="coffee"] .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#231a04; border-color:var(--gold); }
   :root[data-theme="coffee"] .qs-letter{ color:#F2D492; }
   :root[data-theme="coffee"] .krow .kchev{ color:#F2D492; }
-</style>
-</head>
-<body>
 
-<header class="hero">
-  <div class="hero-in">
-    <div class="topbar">
-      <span class="date-chip" id="topDateChip">…</span>
-      <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / বেগুনি / মেরুন / সবুজ / কফি"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
-      <span class="top-right">
-        <span class="loc-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
-    
+  /* ===== 1.0.0 audit additions ===== */
+  @font-face{
+    font-family:"MPBnDigits";
+    src:url(data:font/woff2;base64,AAEAAAAMAIAAAwBARFNJRwAAAAEAAAeYAAAACE9TLzJy9Wm3AAABSAAAAGBjbWFwAAwKQgAAAcQAAAA0Z2FzcAAAABAAAAeQAAAACGdseWZt/UbIAAACEAAABVhoZWFkE/l+bgAAAMwAAAA2aGhlYQbmAHcAAAEEAAAAJGhtdHgF0QFAAAABqAAAABpsb2NhBmQHwwAAAfgAAAAYbWF4cAAcAUAAAAEoAAAAIG5hbWUABgAAAAAHaAAAAAZwb3N0/58AMgAAB3AAAAAgAAEAAAACAELqOTd6Xw889QAHA+gAAAAA1YOqpQAAAADcC5Cj/Sv+bAYjA5UAAAAGAAIAAAAAAAAAAQAAA5X+aAAABhn9K/vzBiMAAQAAAAAAAAAAAAAAAAAAAAIAAQAAAAsApAAIAJoABQABAA

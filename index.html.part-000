@@ -8,6 +8,14 @@
 <title>Muslim Path — কুরআন, হাদিস, নামাজের সময়, কিবলা ও তাসবিহ</title>
 <link href="assets/fonts/fonts.css" rel="stylesheet" />
 <script>try{var _th=localStorage.getItem('di_theme');if(_th==='blue'||_th==='green'){_th='purple';try{localStorage.setItem('di_theme','purple');}catch(e){}}if(_th==='light'||_th==='dark'||_th==='purple'||_th==='maroon'||_th==='emerald'||_th==='coffee'){document.documentElement.setAttribute('data-theme',_th);}}catch(e){}</script>
+<script>/* 1.0.0 audit: apply saved Bengali text size + Hijri offset before first paint */
+try{
+  var _ts=localStorage.getItem('di_text_scale');
+  document.documentElement.setAttribute('data-textscale',(_ts==='s'||_ts==='l')?_ts:'m');
+  var _ho=parseInt(localStorage.getItem('di_hijri_offset'),10);
+  window.__mpHijriOffset=(_ho===-1||_ho===1)?_ho:0;
+}catch(e){ window.__mpHijriOffset=0; }
+</script>
 <style>
   :root{
     color-scheme: light dark;
@@ -902,4 +910,4 @@
    all text black, cards/tiles keep a thin black border on all sides.
    Dark and blue themes are not touched by these rules. ==== */
 :root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card, :root[data-theme="light"] .hero-prayer, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hero-prayer, :root[data-theme="light"] .nextp, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .nextp{ background:#ffffff; border:1px solid #000000; color:#000000; box-shadow:0 2px 10px rgba(20,17,12,.08); backdrop-filter:none; }
-:root[data-theme="light"] .waqt-card .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock, :root[data-theme="light"] .waqt-card .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock small, :root[data-theme="light"] .waqt-card .wq-name, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-name, :root[data-theme="light"] .waqt-card .wq-end, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-end, :root[data-theme="light"] .waqt-card .wq-next, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-next, :root[data-theme="light"] .waqt-card .wq-next b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-
+:root[data-theme="light"] .waqt-card .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock, :root[data-theme="light"] .waqt-card .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock small, :root[data-theme="light"] .waqt-card .wq-name, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-name, :root[data-theme="light"] .waqt-card .wq-end, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):
