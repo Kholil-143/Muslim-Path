@@ -287,6 +287,39 @@ PYEOF
 
 grep -q "android.permission.ACCESS_FINE_LOCATION" "$MANIFEST"
 grep -q "android.permission.ACCESS_COARSE_LOCATION" "$MANIFEST"
+
+echo "Ensuring CAMERA permission (1.0.4: camera qibla getUserMedia needs it declared;"
+echo "Capacitor's BridgeWebChromeClient then asks at runtime and grants VIDEO_CAPTURE)..."
+python3 - "$MANIFEST" <<'PYEOF'
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as f:
+    xml = f.read()
+
+add = ""
+if "android.permission.CAMERA" not in xml:
+    add += '<uses-permission android:name="android.permission.CAMERA" />\n'
+if 'android.hardware.camera' not in xml:
+    # required=false: phones/tablets without a camera can still install;
+    # the qibla page then falls back to the compass.
+    add += ('<uses-feature android:name="android.hardware.camera" '
+            'android:required="false" />\n')
+if not add:
+    print("CAMERA permission already present.")
+    sys.exit(0)
+
+anchor = "<application"
+if anchor not in xml:
+    sys.exit("ERROR: '<application' not found in " + path)
+
+xml = xml.replace(anchor, add + "\n    " + anchor, 1)
+with open(path, "w", encoding="utf-8") as f:
+    f.write(xml)
+print("CAMERA permission added.")
+PYEOF
+
+grep -q "android.permission.CAMERA" "$MANIFEST"
 echo "Widget installation complete."
 
 # --- App launcher icon ---------------------------------------------------
@@ -329,17 +362,17 @@ fi
 # The Capacitor template defaults to versionCode 1 / versionName "1.0", which
 # is what Settings > App info showed for every release so far. Set the real
 # release version here (this script runs after `cap sync`, before the build).
-echo "Setting app version (versionName 1.0.3, versionCode 79)..."
+echo "Setting app version (versionName 1.0.4, versionCode 80)..."
 python3 - "$ROOT/android/app/build.gradle" <<'PYEOF'
 import sys, re
 path = sys.argv[1]
 s = open(path).read()
-s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 79', s, count=1)
-s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "1.0.3"', s, count=1)
+s, n1 = re.subn(r'versionCode\s+\d+', 'versionCode 80', s, count=1)
+s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "1.0.4"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 79, versionName "1.0.3"')
+print('app/build.gradle: versionCode 80, versionName "1.0.4"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
