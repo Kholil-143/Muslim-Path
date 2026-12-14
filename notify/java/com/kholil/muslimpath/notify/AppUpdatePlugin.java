@@ -426,18 +426,50 @@ public class AppUpdatePlugin extends Plugin {
             st.totalBytes = resumeFrom > 0
                     ? sp.getLong(safe + ":total", -1) : -1;
             st.error = "";
-            for (int attempt = 0; attempt <= 1; attempt++) {
+            /* 1.0.7: archive.org PDFs are large (sampled 3-45 MB) and a
+               mobile connection commonly drops mid-stream. Before, any
+               ordinary IOException (read timeout, connection reset,
+               incomplete body) failed the whole download at once and
+               the user had to tap again manually. Now transient
+               failures auto-retry up to 8 attempts with backoff,
+               resuming from the kept .part file each time (validators
+               reloaded from prefs, where kitabDownloadOnce saved them
+               before streaming). Only a range mismatch
+               (KitabRestartException) discards the partial, and only
+               once. */
+            int restarts = 0;
+            Exception lastError = null;
+            for (int attempt = 0; attempt < 8 && !ok; attempt++) {
+                if (attempt > 0) {
+                    long waitMs = Math.min(30000L, 3000L << (attempt - 1));
+                    try { Thread.sleep(waitMs); }
+                    catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                        throw ie;
+                    }
+                    resumeFrom = part.exists() ? part.length() : 0;
+                    SharedPreferences sp2 = kitabPrefs(appCtx);
+                    if (resumeFrom > 0 && url.equals(sp2.getString(safe + ":url", null))) {
+                        etag = sp2.getString(safe + ":etag", null);
+                        lastModified = sp2.getString(safe + ":lastmod", null);
+                    } else {
+                        resumeFrom = 0;
+                        etag = null;
+                        lastModified = null;
+                    }
+                    st.state = "downloading";
+                    st.bytesDone = resumeFrom;
+                    kitabNotifyOn(appCtx, safe, title,
+                            "সংযোগ বিচ্ছিন্ন হয়েছিল — আবার চেষ্টা হচ্ছে…", -1, false);
+                }
                 try {
                     kitabDownloadOnce(appCtx, url, safe, title, st,
                             part, dest, resumeFrom, etag, lastModified);
                     ok = true;
-                    break;
                 } catch (KitabRestartException re) {
-                    /* The server's range answer does not line up with
-                       our .part file (stale validator, shrunk file,
-                       ...). Throw the partial away and retry once
-                       from zero; a second mismatch fails normally. */
-                    if (attempt == 1) throw re;
+                    lastError = re;
+                    if (restarts >= 1) throw re;
+                    restarts++;
                     if (part.exists()) part.delete();
                     kitabClearValidators(appCtx, safe);
                     resumeFrom = 0;
@@ -445,8 +477,14 @@ public class AppUpdatePlugin extends Plugin {
                     lastModified = null;
                     st.bytesDone = 0;
                     st.totalBytes = -1;
+                } catch (java.io.IOException ioe) {
+                    /* Transient: timeout / reset / incomplete body.
+                       Keep .part; next loop resumes with Range. */
+                    lastError = ioe;
+                    st.bytesDone = part.exists() ? part.length() : 0;
                 }
             }
+            if (!ok && lastError != null) throw lastError;
         } catch (Exception e) {
             ok = false;
             st.state = "failed";
@@ -498,6 +536,7 @@ public class AppUpdatePlugin extends Plugin {
             conn.setReadTimeout(60000);
             conn.setRequestProperty("User-Agent",
                     "Mozilla/5.0 (Linux; Android) MuslimPath");
+            conn.setRequestProperty("Accept-Encoding", "identity");
             if (resumeFrom > 0) {
                 conn.setRequestProperty("Range", "bytes=" + resumeFrom + "-");
                 if (etag != null && !etag.isEmpty()) {
@@ -569,6 +608,8 @@ public class AppUpdatePlugin extends Plugin {
                 append = false;
                 base = 0;
                 total = conn.getContentLength();
+            } else if (code == 429 || code >= 500) {
+                throw new java.io.IOException("http " + code);
             } else {
                 throw new Exception("http " + code);
             }
@@ -613,7 +654,7 @@ public class AppUpdatePlugin extends Plugin {
                 try { in.close(); } catch (Exception ignored) {}
             }
             if (total > 0 && part.length() < total) {
-                throw new Exception("incomplete download: "
+                throw new java.io.IOException("incomplete download: "
                         + part.length() + "/" + total);
             }
             // An HTML error page (e.g. a Drive interstitial) fails here.
