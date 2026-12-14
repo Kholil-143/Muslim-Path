@@ -1,4 +1,8 @@
- pct + '%';
+ট ছাড়াই শোনা যাবে।');
+  if (tilAll.running){
+    var pct = tilAll.total ? Math.round((tilAll.done + tilAll.failed.length) * 100 / tilAll.total) : 0;
+    barW.classList.remove('hidden'); st.classList.remove('hidden');
+    bar.style.width = pct + '%';
     st.textContent = 'ডাউনলোড হচ্ছে… ' + bn(tilDoneCount(rec)) + '/১১৪ সূরা (' + bn(pct) + '%)' +
       (tilAll.cur.length ? ' — এখন: ' + tilAll.cur.map(function(n){ return 'সূরা ' + SURA_BN[n-1]; }).join(', ') : '');
     btn.disabled = true; btn.textContent = 'ডাউনলোড চলছে…';
@@ -249,5 +253,4 @@ var KITAB_EXTRA = [
  { t:'তাফসিরে জালালাইন খণ্ড ৩', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-3%29.pdf' },
  { t:'তাফসিরে জালালাইন খণ্ড ৪', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-4%29.pdf' },
  { t:'তাফসিরে জালালাইন খণ্ড ৫', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-5%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৬', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-6%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৭', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ
+ { t:'তাফসিরে জালালাইন খণ্ড ৬', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Taf

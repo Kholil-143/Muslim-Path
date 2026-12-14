@@ -1,4 +1,4 @@
- কিছু কাজা পড়ার অভ্যাস করা ভালো।', s:'সহিহ মুসলিম: ৬৮৪; ফতোয়ায়ে আলমগিরি' },
+ামাজ পড়ছি।" অনেক নামাজ জমে থাকলে হিসাব করে ধারাবাহিকভাবে আদায় করুন — প্রতিদিন ওয়াক্তিয়া নামাজের সঙ্গে কিছু কাজা পড়ার অভ্যাস করা ভালো।', s:'সহিহ মুসলিম: ৬৮৪; ফতোয়ায়ে আলমগিরি' },
  { q:'নামাজে সন্দেহ হলে (কত রাকাত পড়লাম মনে না থাকলে) কী করব?', a:'নামাজের মধ্যে রাকাত সংখ্যায় সন্দেহ হলে কম সংখ্যাটি ধরে নিয়ে নামাজ পূর্ণ করুন এবং শেষে সাহু সিজদা দিন। তবে কারো এমন সন্দেহ বারবার হলে সে প্রবল ধারণা অনুযায়ী আমল করবে।', s:'সহিহ বুখারি: ৪০১; ফিকহুস সুন্নাহ'.replace('ih','হি') },
  { q:'সাহু সিজদা কিভাবে দিতে হয়?', a:'হানাফি মাযহাব অনুযায়ী: শেষ বৈঠকে তাশাহহুদ পড়ার পর ডান দিকে একবার সালাম ফিরিয়ে দুটি সিজদা করুন; এরপর আবার তাশাহহুদ, দরুদ ও দোয়া মাসুরা পড়ে দুই দিকে সালাম ফিরিয়ে নামাজ শেষ করুন। নামাজের কোনো ওয়াজিব ভুলে ছুটে গেলে সাহু সিজদা ওয়াজিব হয়।', s:'সুনানে আবু দাউদ: ১০৩৯; ফতোয়ায়ে আলমগিরি' },
  { q:'জামাত ছুটে গেলে বা দেরি হলে কী করব?', a:'জামাত শুরু হয়ে গেলে যত রাকাত পাওয়া যায় ইমামের সঙ্গে পড়ুন; বাকিটা ইমামের সালামের পর দাঁড়িয়ে পূর্ণ করুন (মাসবুকের নিয়ম)। পুরো জামাত ছুটে গেলে একাকী হলেও নামাজ সময়ের মধ্যে পড়ে নিন — নামাজ কাজা করা বড় গুনাহ।', s:'সহিহ বুখারি: ৬৩৬'.replace('ih','হি') },
@@ -256,7 +256,7 @@ function renderProfile(){
       '<div style="max-width:400px; margin:0 auto">' +
       '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
       '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
-      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.0.4</p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.0.5</p>' +
       '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
       '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
       '<button class="btn gold" id="pfCreate" style="width:100%">প্রোফাইল তৈরি করুন</button>' +
@@ -299,7 +299,7 @@ function renderProfile(){
     '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
     '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
     '</div>' +
-    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.0.4</p>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.0.5</p>' +
     '<p class="sub" id="bkStatus" style="margin:6px 0 0"></p>' +
     '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
     '</div>' +
@@ -644,8 +644,4 @@ function tilAllUI(){
   var rec = tilAll.running ? tilAll.reciter : TIL_RECITER;
   var done = tilDoneCount(rec), remain = 114 - done;
   var totalMB = TIL_TOTAL_MB[rec] || 1500;
-  info.textContent = tilReciterName(rec) + ' — মোট আকার ' + tilSizeTxt(totalMB) + '। ইতিমধ্যে ডাউনলোড হয়েছে ' + bn(done) + '/১১৪ সূরা' + (remain ? ', বাকি ' + bn(remain) + 'টি (' + tilSizeTxt(totalMB * remain / 114) + ')।' : ' — সব হয়ে গেছে, এখন ইন্টারনেট ছাড়াই শোনা যাবে।');
-  if (tilAll.running){
-    var pct = tilAll.total ? Math.round((tilAll.done + tilAll.failed.length) * 100 / tilAll.total) : 0;
-    barW.classList.remove('hidden'); st.classList.remove('hidden');
-    bar.style.width =
+  info.textContent = tilReciterName(rec) + ' — মোট আকার ' + tilSizeTxt(totalMB) + '। ইতিমধ্যে ডাউনলোড হয়েছে ' + bn(done) + '/১১৪ সূরা' + (remain ? ', বাকি ' + bn(remain) + 'টি (' + tilSizeTxt(totalMB * remain / 114) + ')।' : ' — সব হয়ে গেছে, এখন ইন্টারনে

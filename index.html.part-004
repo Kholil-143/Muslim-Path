@@ -1,4 +1,4 @@
-েই হিসাব বদলে যাবে। (হিসাব প্রতিদিন নতুন করে শুরু হয়।)</p>
+োতামে চাপ দিলেই হিসাব বদলে যাবে। (হিসাব প্রতিদিন নতুন করে শুরু হয়।)</p>
       <div class="card" id="trackerCard"></div>
     </div>
 
@@ -162,7 +162,7 @@
       </div>
       <div class="card" style="margin-top:12px">
         <h3 style="margin-top:0">অ্যাপ সম্পর্কে</h3>
-        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: 1.0.4</p>
+        <p class="sub" style="margin:0">অ্যাপ সংস্করণ: 1.0.5</p>
       </div>
     </section>
 
@@ -237,6 +237,10 @@
   <section class="view" id="view-changelog">
     <h2 class="sec">সংস্করণের ইতিহাস</h2>
     <p class="sub">আগের ধারাবাহিক সংস্করণ 5.6 পর্যন্ত গিয়ে এবার নতুন করে 1.0.0 থেকে শুরু হয়েছে — এটি পিছিয়ে যাওয়া নয়, নতুন ধারার প্রথম সংস্করণ।</p>
+    <div class="card">
+      <h3 style="margin-top:0">সংস্করণ 1.0.5</h3>
+      <p style="margin:0">• পর্দায় কোডের লেখা দেখা যাওয়ার সমস্যা ঠিক করা হয়েছে; থিমের রঙ আবার ঠিকমতো কাজ করবে।</p>
+    </div>
     <div class="card">
       <h3 style="margin-top:0">সংস্করণ 1.0.4</h3>
       <p style="margin:0 0 6px">• সীরাত এখন আলাদা পেজে আরও বিস্তারিত; নবীদের জীবনীতে শুধু নবীদের জীবনী। শিশুদের বিভাগ, জানাজা ও দাফন গাইড আরও বড়।</p>
@@ -353,13 +357,4 @@
       <div style="flex:1; min-width:0">
         <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Amar PDF</p>
         <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">PDF টুলস — PDF তৈরি, মার্জ, স্প্লিট ও কমপ্রেসসহ অনেকগুলো টুল, সম্পূর্ণ অফলাইন।</p>
-        <a href="https://github.com/Kholil-143/Amar-PDF/releases/latest/download/Amar-PDF.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
-      </div>
-    </div>
-    
-  </section>
-
-  <!-- ================= RAMADAN ================= -->
-  <section class="view" id="view-ramadan">
-    <h2 class="sec">রমজান ও রোজা</h2>
-    <p class="sub">সাহরি ও ইফতারের সময় নির্বাচিত জেলা অনুয
+        <a href="https://github.com/Kholil-143/Amar-PDF/releases/latest/download/Amar-PDF.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-

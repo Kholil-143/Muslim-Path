@@ -1,4 +1,5 @@
- হয়?</p>
+বিতর্কিত ক্ষেত্রে অবশ্যই একজন যোগ্য আলেম/মুফতির সঙ্গে পরামর্শ করুন।</p>
+      <p>প্রশ্ন: মৃত ব্যক্তির সম্পত্তি বণ্টনের আগে কোন কোন খরচ ও দায় বাদ দিতে হয়?</p>
       <p>উত্তর: ক্রমানুসারে — প্রথমে কাফন-দাফনের স্বাভাবিক খরচ, তারপর মৃতের সব ঋণ পরিশোধ, এরপর বৈধ ওসিয়ত কার্যকর করা (সর্বোচ্চ এক-তৃতীয়াংশ পর্যন্ত), সবশেষে অবশিষ্ট সম্পত্তি ওয়ারিসদের মধ্যে বণ্টন হয়। আল্লাহ তাআলা বলেন, বণ্টন হবে "ওসিয়ত যা সে করে গেছে তা কার্যকর করার পর এবং ঋণ পরিশোধের পর" (সূরা আন-নিসা: ১১)।</p>
       <p>প্রশ্ন: ছেলে ও মেয়ের অংশের অনুপাত কত?</p>
       <p>উত্তর: ছেলে পাবে মেয়ের দ্বিগুণ — অর্থাৎ ছেলে দুই অংশ, মেয়ে এক অংশ। আল্লাহ তাআলা বলেন: "তোমাদের সন্তানদের সম্পর্কে আল্লাহ তোমাদের নির্দেশ দিচ্ছেন: পুরুষের জন্য দুই নারীর অংশের সমান" (সূরা আন-নিসা: ১১)।</p>
@@ -520,8 +521,4 @@ function applyView(v){
      (hero) is shown ONLY on Home. */
   var heroEl = document.querySelector('header.hero');
   if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
-  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
-  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
-  /* v4.4: the Qibla compass starts listening when its page opens and
-     stops when the user leaves it (functions live in the Qibla block). */
-  if (v === 'qibla' && typeof compassAutoStart === 'function') compas
+  if (v === 'ramadan' && typeof 

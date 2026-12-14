@@ -1,4 +1,4 @@
- .pstrip .pcell.next{ background:linear-gradient(160deg, #143370, #1F4E9E); margin:-6px 2px -4px; padding-top:12px; box-shadow:0 6px 14px rgba(20,51,112,.35); }
+ext{ background:linear-gradient(160deg, #143370, #1F4E9E); margin:-6px 2px -4px; padding-top:12px; box-shadow:0 6px 14px rgba(20,51,112,.35); }
   .pstrip .pcell.next .pn{ color:#FFD97A; }
   .pstrip .pcell.next .pt{ color:#ffffff; }
   .pstrip .pcell .now{ display:block; font-size:9px; font-weight:700; color:#B07FE8; margin-top:0; }
@@ -562,44 +562,8 @@
 <style>/* contrast-fixes 1.0.0 */
 /* ============================================================
    Muslim Path 1.0.0 - contrast fixes (prepared, NOT yet applied)
-   Paste as a <style> block AFTER all existing theme blocks
-   (i.e. just before <style>
-/* v1.0.4 (Khalilur 2026-12-14): every table fits ONE display width —
-   no horizontal scrolling. Fixed layout + small padding/font. */
-table{ max-width:100%; }
-.ptable,.ramtable,.caltable,.qs-table,.rakat{ width:100% !important; max-width:100%; table-layout:fixed; }
-.ptable th,.ptable td{ padding:8px 6px; overflow-wrap:break-word; }
-body .ramtable th,body .ramtable td{ padding:5px 2px !important; font-size:12px !important; white-space:normal; text-align:center; overflow-wrap:break-word; }
-body .ramtable thead th{ font-size:11.5px !important; line-height:1.25; }
-.ramtable th:nth-child(1),.ramtable td:nth-child(1){ width:11%; }
-.ramtable th:nth-child(2),.ramtable td:nth-child(2){ width:19%; }
-.ramtable th:nth-child(3),.ramtable td:nth-child(3){ width:17%; }
-.ramtable th:nth-child(4),.ramtable td:nth-child(4){ width:17%; }
-.ramtable th:nth-child(5),.ramtable td:nth-child(5){ width:18%; }
-.ramtable th:nth-child(6),.ramtable td:nth-child(6){ width:18%; }
-body .rtog{ width:100%; max-width:100%; padding:4px 1px !important; font-size:11.5px !important; white-space:nowrap; box-sizing:border-box; }
-#ramadanCalWrap{ overflow-x:hidden !important; max-width:100%; }
-body .caltable th,body .caltable td{ padding:3px 1px !important; font-size:10px !important; white-space:normal; overflow-wrap:break-word; }
-body .caltable thead th{ font-size:9px !important; line-height:1.2; }
-body .qs-table th,body .qs-table td{ padding:5px 3px; font-size:12.5px; overflow-wrap:break-word; }
-body .rakat th,body .rakat td{ padding:6px 3px; font-size:13px; overflow-wrap:break-word; }
-.gc-scroll{ overflow-x:hidden; max-width:100%; }
-
-/* v1.0.4: no page can be pushed sideways (Khalilur: hadith page pan) */
-html,body{ max-width:100vw; overflow-x:hidden; overscroll-behavior-x:none; }
-@supports (overflow-x:clip){ html,body{ overflow-x:clip; } }
-body{ position:relative; }
-.wrap,main,section.view,.subview,footer,nav.tabs{ max-width:100%; }
-img,video,canvas,iframe,svg{ max-width:100%; }
-pre{ white-space:pre-wrap; overflow-wrap:anywhere; }
-.hcard,.card,.sitem,.krow,details.acc .body{ overflow-wrap:break-word; }
-.hcard a,.card a,p a{ overflow-wrap:anywhere; }
-table{ max-width:100%; }
-select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
-.tilallbar{ height:12px; border-radius:999px; background:rgba(127,127,127,.25); overflow:hidden; margin:8px 0; }
-.tilallbar>i{ display:block; height:100%; width:0; background:var(--gold,#c9a227); transition:width .3s; }
-</style>
-</head>), so these win the cascade.
+   Paste as a style block AFTER all existing theme blocks
+   (i.e. just before the closing head tag), so these win the cascade.
    Full audit: contrast-report.md (same folder).
    Every pair below was < 4.5:1 for normal text before, and is
    >= 4.5:1 after (ratios in comments: before -> after).
@@ -673,7 +637,7 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
 /* ============================================================
    Muslim Path — Group A (Quran): খতম প্ল্যানার, হিফজ মোড,
    পড়ার স্ট্রিক ও দৈনিক লক্ষ্য, বিষয়ভিত্তিক আয়াত, অটোস্ক্রল।
-   Paste into a <style> block. Uses theme vars only; borders use
+   Paste into a style block. Uses theme vars only; borders use
    --ink-2 (like .afx-card) because --line/--gold are white in the
    default light theme and would be invisible.
    ============================================================ */
@@ -831,7 +795,7 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
 /* ============================================================
    Muslim Path — Group B reader features (4 শব্দে শব্দে অর্থ ·
    5 তাফসির · 6 উচ্চারণ (সহায়ক) · 22 রঙিন তাজউইদ).
-   Paste into a <style> block. Uses app CSS vars only, except
+   Paste into a style block. Uses app CSS vars only, except
    the official AlQuran Cloud tajweed colours (lightened on
    dark themes so blues/purples stay readable on black).
    ============================================================ */
@@ -946,7 +910,7 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
    Features: 1 qaza, 9 qasr, 10 excused break, 11 monthly image,
    15 detailed prayer tracker, 18 nafal live guide,
    19 sunnah fasting, 26 muhasaba.
-   Paste inside the existing <style> (or a new <style> in <head>).
+   Paste inside the existing style (or a new style in head).
    Uses ONLY the approved CSS vars; all classes are gc- prefixed
    so nothing here can collide with the existing stylesheet.
    ============================================================ */
@@ -1010,4 +974,41 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
 .gc-step b{ min-width:52px; text-align:center; font-size:19px; font-variant-numeric:tabular-nums; }
 
 /* list rows inside cards */
-.gc-item{ display:f
+.gc-item{ display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+.gc-item:first-of-type{ border-top:0; }
+.gc-item .gc-nm{ flex:1 1 auto; min-width:0; font-weight:600; }
+.gc-item .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
+.gc-item .gc-tm{ color:var(--ink-2); font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.gc-item.gc-done .gc-nm{ color:var(--ink-2); }
+.gc-del{ border:1px solid var(--line); background:transparent; color:var(--danger);
+  border-radius:999px; padding:5px 12px; font-size:13.5px; font-weight:600; min-height:2.25rem; }
+
+/* checkbox-style toggle row (muhasaba / sunnah fast / excused) */
+.gc-check{ display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+  background:transparent; border:0; border-top:1px solid var(--line); padding:11px 2px;
+  color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+.gc-check:first-of-type{ border-top:0; }
+.gc-box{ flex:0 0 auto; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line);
+  display:grid; place-items:center; color:#ffffff; background:var(--surface); }
+.gc-box svg{ width:16px; height:16px; opacity:0; }
+.gc-check[aria-pressed="true"] .gc-box{ background:var(--green-700); border-color:var(--green-700); }
+.gc-check[aria-pressed="true"] .gc-box svg{ opacity:1; }
+.gc-check[aria-pressed="true"] .gc-nm{ color:var(--ink-2); }
+.gc-check .gc-nm{ flex:1 1 auto; min-width:0; }
+.gc-check .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
+
+/* big live readout (nafal guide / qasr today) */
+.gc-live{ border:1.5px solid var(--gold); border-radius:14px; padding:14px 16px; background:var(--surface); }
+.gc-live .gc-live-name{ font-size:21px; font-weight:700; margin:0; }
+.gc-live .gc-live-sub{ color:var(--ink-2); margin:2px 0 0; font-size:14.5px; }
+.gc-live .gc-live-cd{ font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin:6px 0 0; }
+
+/* compact table inside cards (qaza remaining, qasr rakats) */
+.gc-table{ width:100%; border-collapse:collapse; }
+.gc-table th,.gc-table td{ padding:8px 10px; text-align:left; border-top:1px solid var(--line); }
+.gc-table thead th{ border-top:0; color:var(--ink-2); font-size:13.5px; }
+.gc-table td.gc-num{ font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
+.gc-scroll{ overflow-x:auto; }
+
+/* week dots (muhasaba / detailed tracker mini history) */
+.gc-week{ display:grid; grid-template-columns:repeat(7,1fr
