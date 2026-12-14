@@ -1,10 +1,4 @@
-ssList.add('hidden'); st.classList.add('hidden'); }
-    }
-  }
-}
-function tilFetchStore(cache, url, ctrl){
-  var opts = ctrl ? { signal: ctrl.signal } : {};
-  return fetch(url, opts).then(function(r){
+ts).then(function(r){
     if (!r.ok) throw new Error('http ' + r.status);
     return cache.put(url, r);
   }).catch(function(e){
@@ -236,4 +230,5 @@ var KITAB_EXTRA = [
  { t:'কাফিয়া', a:'ইবনে হাজিব (রহ.)', d:'ইবনে হাজিবের নাহুর বিখ্যাত মতন — ব্যাকরণের গভীর অধ্যয়নের ভিত্তি।', pdf:'https://archive.org/download/kawmi/K-Kafia%5BAlmodina.com%5D_text.pdf' },
  { t:'মিযানুস সরফ', a:'সরফের প্রাথমিক কিতাব', d:'আরবি সরফ (শব্দরূপ) শেখার প্রাথমিক কিতাব — প্রশ্নোত্তরে সাজানো।', pdf:'https://archive.org/download/proshnottore-mizanus-sorof-eleyas-salman/proshnottore-mizanus-sorof-eleyas-salman%20.pdf' },
  { t:'তালিমুল ইসলাম', a:'মুফতি কিফায়াতুল্লাহ (রহ.)', d:'ঈমান, ইবাদত ও আখলাকের প্রাথমিক শিক্ষার প্রসিদ্ধ বই — প্রশ্নোত্তর আকারে।', pdf:'https://archive.org/download/madrasah_201610/talimul%20islam.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ১', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বি
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ১', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part1.pdf' },
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ২', a:

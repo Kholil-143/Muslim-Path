@@ -1,4 +1,5 @@
-া ফোনে জানালে যাচাই করে ঠিক করে দেওয়া হবে, ইনশাআল্লাহ। দ্বীনি বিষয়ে ভুল ধরিয়ে দেওয়া সদকায়ে জারিয়ার কাজ।</p></div></details>
+় — সংযোগ ঠিক আছে কিনা দেখুন। অন্য ক্বারী বেছে আবার চেষ্টা করুন।</p></div></details>
+      <details class="acc"><summary>কোনো ভুল তথ্য দেখলে কী করব?</summary><div class="body"><p>উপরের ইমেইল বা ফোনে জানালে যাচাই করে ঠিক করে দেওয়া হবে, ইনশাআল্লাহ। দ্বীনি বিষয়ে ভুল ধরিয়ে দেওয়া সদকায়ে জারিয়ার কাজ।</p></div></details>
     </div>
   </section>
 
@@ -507,12 +508,4 @@ function navPush(v){
 }
 /* v2.19: per-view scroll memory. Leaving a view saves its scroll position;
    returning to it via Back restores that position (e.g. Home returns to the
-   spot where the user tapped a section) instead of jumping to the top. */
-var viewScrollPos = {};
-function applyView(v){
-  if (currentView !== v){
-    viewScrollPos[currentView] = window.scrollY || (document.documentElement ? document.documentElement.scrollTop : 0) || 0;
-  }
-  currentView = v;
-  var secs = document.querySelectorAll('main section.view');
-  
+   spot where the user tapped a section) inste

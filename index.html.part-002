@@ -1,4 +1,4 @@
-ip .pcell.next{ background:linear-gradient(160deg, #2E2E2E, #3A3A3A); box-shadow:0 6px 14px rgba(0,0,0,.45); }
+0,0,.45); }
   :root[data-theme="dark"] .pstrip .pcell .now{ color:#E8B84B; }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme]) .pstrip{ background:#161616; box-shadow:0 10px 24px rgba(0,0,0,.5); }
@@ -1025,4 +1025,6 @@ ip .pcell.next{ background:linear-gradient(160deg, #2E2E2E, #3A3A3A); box-shadow
 
 /* checkbox-style toggle row (muhasaba / sunnah fast / excused) */
 .gc-check{ display:flex; align-items:center; gap:11px; width:100%; text-align:left;
-  background
+  background:transparent; border:0; border-top:1px solid var(--line); padding:11px 2px;
+  color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+.gc

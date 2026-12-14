@@ -1,6 +1,4 @@
-:transparent; border:0; border-top:1px solid var(--line); padding:11px 2px;
-  color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
-.gc-check:first-of-type{ border-top:0; }
+-check:first-of-type{ border-top:0; }
 .gc-box{ flex:0 0 auto; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line);
   display:grid; place-items:center; color:#ffffff; background:var(--surface); }
 .gc-box svg{ width:16px; height:16px; opacity:0; }
@@ -738,4 +736,6 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
       </div>
     </div>
 
-    <div id="sub-kalima" class="
+    <div id="sub-kalima" class="subview hidden">
+      <h2 class="sec">ছয় কালিমা</h2>
+      <p class="sub">আরবি পাঠ ও বাংলা অর্থসহ ছয়টি কালিমা।</p>

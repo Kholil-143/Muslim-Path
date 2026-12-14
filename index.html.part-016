@@ -1,4 +1,4 @@
-ম ফিরিয়ে নামাজ শেষ করুন। নামাজের কোনো ওয়াজিব ভুলে ছুটে গেলে সাহু সিজদা ওয়াজিব হয়।', s:'সুনানে আবু দাউদ: ১০৩৯; ফতোয়ায়ে আলমগিরি' },
+লে ছুটে গেলে সাহু সিজদা ওয়াজিব হয়।', s:'সুনানে আবু দাউদ: ১০৩৯; ফতোয়ায়ে আলমগিরি' },
  { q:'জামাত ছুটে গেলে বা দেরি হলে কী করব?', a:'জামাত শুরু হয়ে গেলে যত রাকাত পাওয়া যায় ইমামের সঙ্গে পড়ুন; বাকিটা ইমামের সালামের পর দাঁড়িয়ে পূর্ণ করুন (মাসবুকের নিয়ম)। পুরো জামাত ছুটে গেলে একাকী হলেও নামাজ সময়ের মধ্যে পড়ে নিন — নামাজ কাজা করা বড় গুনাহ।', s:'সহিহ বুখারি: ৬৩৬'.replace('ih','হি') },
  { q:'সফরে নামাজ কিভাবে পড়ব (কসর)?', a:'শরিয়তের সফর (প্রায় ৭৭ কিমি বা তার বেশি দূরত্ব) হলে চার রাকাত ফরজ (যোহর, আসর, এশা) দুই রাকাত করে পড়া ওয়াজিব (কসর)। ফজর, মাগরিব ও বিতর যথারীতি। গন্তব্যে ১৫ দিন বা তার বেশি থাকার নিয়ত থাকলে মুকিম হিসেবে পূর্ণ নামাজ পড়তে হবে।', s:'সূরা আন-নিসা: ১০১; সহিহ বুখারি: ১০৮০' },
  { q:'ঋতুস্রাব (হায়েজ) অবস্থায় নামাজ-রোজার বিধান কী?', a:'ঋতুকালীন অবস্থায় নামাজ ও রোজা দুটোই মাফ; নামাজের কাজা করতে হয় না, তবে রমজানের রোজার কাজা পরে রাখতে হয়। এ অবস্থায় কুরআন তিলাওয়াত ও মসজিদে প্রবেশ থেকে বিরত থাকতে হয়; তবে দোয়া, যিকির ও দরুদ পড়া যায়।', s:'সহিহ বুখারি: ৩০৪; সহিহ মুসলিম: ৩৩৫' },
@@ -254,7 +254,7 @@ function renderProfile(){
       '<div style="max-width:400px; margin:0 auto">' +
       '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
       '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
-      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.0.6</p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.0.7</p>' +
       '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
       '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
       '<button class="btn gold" id="pfCreate" style="width:100%">প্রোফাইল তৈরি করুন</button>' +
@@ -297,7 +297,7 @@ function renderProfile(){
     '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
     '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
     '</div>' +
-    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.0.6</p>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.0.7</p>' +
     '<p class="sub" id="bkStatus" style="margin:6px 0 0"></p>' +
     '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
     '</div>' +
@@ -665,4 +665,10 @@ function tilAllUI(){
     } else {
       fail.classList.add('hidden'); retry.classList.add('hidden');
       if (done && remain){ barW.classList.remove('hidden'); bar.style.width = Math.round(done * 100 / 114) + '%'; st.classList.remove('hidden'); st.textContent = bn(done) + '/১১৪ সূরা ডাউনলোড হয়েছে — বাকিগুলোর জন্য বোতাম চাপুন।'; }
-      else { barW.cla
+      else { barW.classList.add('hidden'); st.classList.add('hidden'); }
+    }
+  }
+}
+function tilFetchStore(cache, url, ctrl){
+  var opts = ctrl ? { signal: ctrl.signal } : {};
+  return fetch(url, op
