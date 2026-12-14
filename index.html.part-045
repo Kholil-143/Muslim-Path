@@ -1,4 +1,4 @@
-পরিমাণ লিখুন'); return; }
+ <= 0) { say('সদকার পরিমাণ লিখুন'); return; }
     var rows = sadLoad();
     rows.push({ id: Date.now() + '-' + Math.floor(Math.random() * 1e6), d: d, a: a, n: n });
     lsSet(KEY_SADAQAH, rows);

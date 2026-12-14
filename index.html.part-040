@@ -1,25 +1,4 @@
-button></div>');
-    overlay.appendChild(sheet);
-    document.body.appendChild(overlay);
-    sheet.querySelector('img').src = dataUrl;
-    sheet.querySelector('#afxCardDl').href = dataUrl;
-    sheet.querySelector('#afxCardClose').addEventListener('click', function(){ overlay.remove(); });
-    overlay.addEventListener('click', function(e){ if (e.target === overlay) overlay.remove(); });
-    sheet.querySelector('#afxCardTextShare').addEventListener('click', function(){
-      var C = window.Capacitor;
-      if (C && C.nativePromise){
-        C.nativePromise('Share', 'share', { title:m.name, text:text, url:'' })
-          .then(function(){}, function(){ toast('শেয়ার করা যায়নি'); });
-      } else if (navigator.share){
-        navigator.share({ title:m.name, text:text }).catch(function(){});
-      } else if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){ toast('জামাতের সময় কপি হয়েছে'); });
-      }
-    });
-  }
-});
-
-/* ================= ৭. কিবলা: নির্ভুলতার রঙ-নির্দেশক ও চুম্বকীয় সতর্কতা ================= */
+্কতা ================= */
 safeInit('qibla-accuracy', function(){
   var view = $('view-qibla'), msg = $('compassMsg');
   if (!view || !msg) return;
@@ -1461,4 +1440,28 @@ var TJ_LEGEND = [
   { id: 'o', bn: 'মাদ্দে ওয়াজিব (৪–৫)', c: '#2144C1' },
   { id: 'q', bn: 'ক্বলক্বলা', c: '#DD0008' },
   { id: 'c', bn: 'ইখফায়ে শাফাভী', c: '#D500B7' },
-  { id: 'f', bn: 'ইখফা', c: '#9
+  { id: 'f', bn: 'ইখফা', c: '#9400A8' },
+  { id: 'w', bn: 'ইদগামে শাফাভী', c: '#58B800' },
+  { id: 'i', bn: 'ইক্বলাব', c: '#26BFFD' },
+  { id: 'a', bn: 'গুন্নাহসহ ইদগাম', c: '#169777' },
+  { id: 'u', bn: 'গুন্নাহ ছাড়া ইদগাম', c: '#169200' },
+  { id: 'd', bn: 'ইদগামে মুতাজানিসাইন', c: '#A1A1A1' },
+  { id: 'b', bn: 'ইদগামে মুতাক্বারিবাইন', c: '#A1A1A1' },
+  { id: 'g', bn: 'গুন্নাহ (২ হরকত)', c: '#FF7E1E' }
+];
+function tjSegments(text) {
+  var segs = [], re = /\[([a-z])(?::\d+)?\[([^\]]*)\]/g, last = 0, m;
+  text = String(text || '');
+  while ((m = re.exec(text))) {
+    if (m.index > last) segs.push({ r: null, t: text.slice(last, m.index) });
+    segs.push({ r: m[1], t: m[2] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) segs.push({ r: null, t: text.slice(last) });
+  return segs;
+}
+/* AlQuran Cloud prefixes ayah 1 of most surahs with the bismillah;
+   the reader already shows it separately, so drop its 4 words. */
+function tjStripBismillah(segs) {
+  var plain = segs.map(function (s) { return s.t; }).join('');
+  if (plain.indexOf('بِسْمِ') !== 0) retu

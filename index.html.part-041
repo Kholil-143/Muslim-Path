@@ -1,28 +1,4 @@
-400A8' },
-  { id: 'w', bn: 'ইদগামে শাফাভী', c: '#58B800' },
-  { id: 'i', bn: 'ইক্বলাব', c: '#26BFFD' },
-  { id: 'a', bn: 'গুন্নাহসহ ইদগাম', c: '#169777' },
-  { id: 'u', bn: 'গুন্নাহ ছাড়া ইদগাম', c: '#169200' },
-  { id: 'd', bn: 'ইদগামে মুতাজানিসাইন', c: '#A1A1A1' },
-  { id: 'b', bn: 'ইদগামে মুতাক্বারিবাইন', c: '#A1A1A1' },
-  { id: 'g', bn: 'গুন্নাহ (২ হরকত)', c: '#FF7E1E' }
-];
-function tjSegments(text) {
-  var segs = [], re = /\[([a-z])(?::\d+)?\[([^\]]*)\]/g, last = 0, m;
-  text = String(text || '');
-  while ((m = re.exec(text))) {
-    if (m.index > last) segs.push({ r: null, t: text.slice(last, m.index) });
-    segs.push({ r: m[1], t: m[2] });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) segs.push({ r: null, t: text.slice(last) });
-  return segs;
-}
-/* AlQuran Cloud prefixes ayah 1 of most surahs with the bismillah;
-   the reader already shows it separately, so drop its 4 words. */
-function tjStripBismillah(segs) {
-  var plain = segs.map(function (s) { return s.t; }).join('');
-  if (plain.indexOf('بِسْمِ') !== 0) return segs;
+rn segs;
   var idx = 0, words = 0;
   while (idx < plain.length && words < 4) {
     while (idx < plain.length && plain[idx] !== ' ') idx++;
@@ -1367,4 +1343,26 @@ ROOT.__f27GroupB = {
           (st.periods.length ? '<button type="button" class="btn ghost" id="gcExcDelLast">শেষ রেকর্ডটি মুছুন</button>' : '') +
         '</p>' +
       '</div></details>' +
-      '<p class="gc-note">গোপনীয়তা: এই ত
+      '<p class="gc-note">গোপনীয়তা: এই তথ্য শুধু আপনার ফোনেই থাকে — কোথাও পাঠানো হয় না, কোনো নোটিফিকেশনও আসে না।</p>';
+    var tg = byId('gcExcusedToggle');
+    if (tg) tg.addEventListener('click', function () {
+      var s = excusedLoad();
+      if (s.active) {
+        if (s.since) s.periods.push({ start: s.since, end: todayKey() });
+        s.active = false; s.since = '';
+        save('excused', s); renderExcused(); renderDetailed();
+        toast('বিরতি শেষ — আল্লাহ আপনার আমল কবুল করুন');
+      } else {
+        s.active = true; s.since = todayKey();
+        save('excused', s); renderExcused(); renderDetailed();
+        toast('বিরতি মোড চালু হয়েছে');
+      }
+    });
+    var add = byId('gcExcAdd');
+    if (add) add.addEventListener('click', function () {
+      var from = (byId('gcExcFrom') || {}).value || '';
+      var to = (byId('gcExcTo') || {}).value || '';
+      if (!from || !to || to < from) { toast('সঠিক তারিখ বেছে নিন'); return; }
+      var s = excusedLoad();
+      s.periods.push({ start: from, end: to });
+      s.periods.sort(function (a, b) { return a.start < b.start ? -1 

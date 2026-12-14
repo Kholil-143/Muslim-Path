@@ -1,26 +1,4 @@
-থ্য শুধু আপনার ফোনেই থাকে — কোথাও পাঠানো হয় না, কোনো নোটিফিকেশনও আসে না।</p>';
-    var tg = byId('gcExcusedToggle');
-    if (tg) tg.addEventListener('click', function () {
-      var s = excusedLoad();
-      if (s.active) {
-        if (s.since) s.periods.push({ start: s.since, end: todayKey() });
-        s.active = false; s.since = '';
-        save('excused', s); renderExcused(); renderDetailed();
-        toast('বিরতি শেষ — আল্লাহ আপনার আমল কবুল করুন');
-      } else {
-        s.active = true; s.since = todayKey();
-        save('excused', s); renderExcused(); renderDetailed();
-        toast('বিরতি মোড চালু হয়েছে');
-      }
-    });
-    var add = byId('gcExcAdd');
-    if (add) add.addEventListener('click', function () {
-      var from = (byId('gcExcFrom') || {}).value || '';
-      var to = (byId('gcExcTo') || {}).value || '';
-      if (!from || !to || to < from) { toast('সঠিক তারিখ বেছে নিন'); return; }
-      var s = excusedLoad();
-      s.periods.push({ start: from, end: to });
-      s.periods.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+: 1; });
       if (s.periods.length > 240) s.periods = s.periods.slice(-240);
       save('excused', s); renderExcused(); renderDetailed();
       toast('বিরতির তারিখ যোগ হয়েছে');
@@ -737,4 +715,14 @@
   ];
   var DAILY_Q = [
     ['রাসূলুল্লাহ ﷺ কোন গুহায় প্রথম ওহি পান?', 'হেরা গুহায় (জাবালে নূর)।'],
-    ['সর্বপ্রথম ঈমান আনেন কে?', 'খাদিজা বিনতে খুওয়াইল
+    ['সর্বপ্রথম ঈমান আনেন কে?', 'খাদিজা বিনতে খুওয়াইলিদ (রা.)।'],
+    ['হিজরতের সফরে সঙ্গী ছিলেন কে?', 'আবু বকর সিদ্দিক (রা.)।'],
+    ['বদরের যুদ্ধ কোন হিজরি সনে হয়?', '২ হিজরির রমজান মাসে।'],
+    ['খন্দক খননের পরামর্শ দেন কে?', 'সালমান ফারসি (রা.)।'],
+    ['হুদাইবিয়ার সন্ধি কোন সনে হয়?', '৬ হিজরিতে।'],
+    ['মক্কা বিজয় কোন মাসে হয়?', '৮ হিজরির রমজান মাসে।'],
+    ['বিদায় হজ কোন হিজরি সনে?', '১০ হিজরিতে।'],
+    ['প্রথম মুয়াজ্জিন কে ছিলেন?', 'বিলাল ইবনে রাবাহ (রা.)।'],
+    ['"আল-আমিন" উপাধি কেন দেওয়া হয়েছিল?', 'সততা ও আমানতদারির জন্য মক্কাবাসীরা এই উপাধি দেন।'],
+    ['মদিনার আগের নাম কী ছিল?', 'ইয়াসরিব।'],
+    ['কিবলা কোন সনে কাবার দিকে পরি

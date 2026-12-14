@@ -1,16 +1,4 @@
-ক্ষমা ও দুর্দিনে আল্লাহর ওপর ভরসাই তাঁর জীবনের বড় বার্তা। দাওয়াতের পথে কষ্ট এলে ধৈর্য ধরা এবং কারো ধ্বংস কামনা না করা সুন্নাহ। তাঁর চরিত্র অনুসরণ করা, কুরআন-সুন্নাহ আঁকড়ে ধরা এবং সব মানুষের প্রতি রহমতের আচরণ করাই তাঁর প্রতি প্রকৃত ভালোবাসার প্রমাণ।' }
-];
-
-/* =====================================================================
- * উত্তরাধিকার হিসাব (ফারায়েজ / মিরাস) — Muslim Path app section
- * Self-contained vanilla JS block (no <script> tags, no bundler, ES5-style
- * for old Android WebView safety).
- *
- * Integration:
- *   1) Paste this whole block inside the app's existing <script> area.
- *   2) Put an empty container where the section should appear, e.g.
- *        <div id="mirasSection"></div>
- *      and on page build do:
+ld do:
  *        document.getElementById('mirasSection').innerHTML = mirasHTML();
  *      (mirasHTML() returns the section inner HTML, including the
  *       <div id="mirasResult"></div> that mirasRender() writes into.)
@@ -781,7 +769,7 @@ var _sab = $('shareAppBtn'); if (_sab) _sab.addEventListener('click', shareApp42
       app: 'Muslim Path',
       type: 'muslim-path-backup',
       version: 1,
-      appVersion: '1.0.6',
+      appVersion: '1.0.7',
       exportedAt: new Date().toISOString(),
       data: data
     };
@@ -1284,4 +1272,15 @@ var _sab = $('shareAppBtn'); if (_sab) _sab.addEventListener('click', shareApp42
 @media(min-width:640px){.afx-statgrid{grid-template-columns:repeat(4,1fr)}}
 .afx-stat{border:1.5px solid var(--ink-2);border-radius:14px;padding:10px 12px;background:var(--surface-2)}
 .afx-stat b{font-size:21px;display:block}
-.afx-stat span{font-size:12.5px;color:var(--ink-2);lin
+.afx-stat span{font-size:12.5px;color:var(--ink-2);line-height:1.4;display:block}
+.afx-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.afx-sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;box-sizing:border-box;border-top:2px solid var(--ink-2)}
+.afx-sheet h3{margin:0 0 4px}
+.afx-editrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--ink-2)}
+.afx-editrow .nm{flex:1;font-weight:700}
+.afx-editrow .nm small{display:block;font-weight:400;color:var(--ink-2)}
+.afx-mini{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2)}
+.afx-dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:7px;background:#9e9e9e}
+.afx-dot-green{background:#22c55e}.afx-dot-yellow{background:#eab308}.afx-dot-red{background:#ef4444}
+.afx-warn{border:1.5px solid var(--danger);border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.6;background:var(--surface-2);color:var(--ink)}
+.afx-mosque-row{display:flex;flex-wrap:w

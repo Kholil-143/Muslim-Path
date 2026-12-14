@@ -1,21 +1,4 @@
- return '<button type="button" class="gd-letter" data-gd-letter="' + i + '">' + E(l[0]) + '</button>';
-        }).join('') + '</div>' +
-        '<p class="gd-kidbig gd-center" id="gdLetterName">কোন হরফে চাপ দেবে?</p>' +
-        '<div class="card gd-kidcard"><p class="gd-kidtext gd-center" id="gdLetterQ"></p>' +
-        '<div class="gd-letters gd-letteropts" id="gdLetterOpts"></div>' +
-        '<p class="gd-kidtext gd-center" id="gdLetterMsg"></p></div>' +
-        '<h3 class="gd-h">শব্দ খেলা</h3>' +
-        '<div class="gd-letters">' + KIDS_WORDS.map(function (wd, i) {
-          return '<button type="button" class="gd-letter" style="font-size:24px" data-gd-word="' + i + '">' + E(wd[0]) + '</button>';
-        }).join('') + '</div>' +
-        '<p class="gd-kidbig gd-center" id="gdWordName">শব্দে চাপ দাও, অর্থ দেখো!</p>' +
-        '<div class="card gd-kidcard"><p class="gd-kidtext gd-center" id="gdWordQ"></p>' +
-        '<div id="gdWordOpts"></div>' +
-        '<p class="gd-kidtext gd-center" id="gdWordMsg"></p></div>';
-    } else if (tab === 'surah') {
-      html = '<p class="gd-kidtext gd-center">ছোট সূরাগুলো মুখস্থ করো — প্রতিদিন এক আয়াত করে শিখলেই হবে!</p>' +
-        KIDS_SURAHS.map(function (d) {
-          return '<article class="hcard gd-kidcard"><h3>' + E(d[0]) + '</h3><p class="ar gd-kidar">' + E(d[1]) + '</p><p class="gd-kidtext">' + E(d[2]) + '</p></article>';
+turn '<article class="hcard gd-kidcard"><h3>' + E(d[0]) + '</h3><p class="ar gd-kidar">' + E(d[1]) + '</p><p class="gd-kidtext">' + E(d[2]) + '</p></article>';
         }).join('');
     } else if (tab === 'namaz') {
       html = '<p class="gd-kidtext gd-center">নামাজের ধাপগুলো একে একে শিখি — বড়দের সঙ্গে নামাজে দাঁড়িয়ে অনুশীলন করো।</p>' +
@@ -786,7 +769,7 @@ var PLACE_KINDS = {
         'way["amenity"~"^(restaurant|fast_food|cafe)$"]["diet:halal"~"^(yes|only)$"](around:' + r + ',' + lat + ',' + lng + ');' +
         ');out center tags 40;';
     },
-    empty: 'আশেপাশে ৫ কিমির মধ্যে মানচিত্রে (OpenStreetMap) হালাল বলে চিহ্নিত কোনো রেস্টুরেন্ট পাওয়া যায়নি। ' +
+    empty: 'আশেপাশে ১০ কিমির মধ্যে মানচিত্রে (OpenStreetMap) কোনো রেস্টুরেন্ট পাওয়া যায়নি। ' +
       'বাংলাদেশে এই তথ্য এখনো কম — তার মানে এই নয় যে আশেপাশে হালাল খাবার নেই। নিচের বোতামে গুগল ম্যাপসে খুঁজে দেখুন, ' +
       'আর খাওয়ার আগে দোকানিকে হালাল কিনা জিজ্ঞেস করে নিশ্চিত হোন।'
   },
@@ -802,7 +785,7 @@ var PLACE_KINDS = {
         'way["prayer_room"="yes"](around:' + r + ',' + lat + ',' + lng + ');' +
         ');out center tags 40;';
     },
-    empty: 'আশেপাশে ৫ কিমির মধ্যে মানচিত্রে (OpenStreetMap) কোনো মসজিদ বা নামাজের জায়গা পাওয়া যায়নি। ' +
+    empty: 'আশেপাশে ১০ কিমির মধ্যে মানচিত্রে (OpenStreetMap) কোনো মসজিদ বা নামাজের জায়গা পাওয়া যায়নি। ' +
       'বাংলাদেশের সব মসজিদ এখনো মানচিত্রে ওঠেনি — নিচের বোতামে গুগল ম্যাপসে খুঁজে দেখুন।'
   }
 };
@@ -845,7 +828,7 @@ function mountPlaces() {
   card.id = 'gePlaces';
   card.innerHTML =
     '<div class="ge-head">' + IC.food + '<h3>হালাল খাবার ও নামাজের জায়গা</h3></div>' +
-    '<p class="ge-sub">আপনার অবস্থানের আশেপাশে (৫ কিমির মধ্যে) হালাল রেস্টুরেন্ট ও নামাজ পড়ার জায়গা খুঁজুন — ' +
+    '<p class="ge-sub">আপনার অবস্থানের আশেপাশে (১০ কিমির মধ্যে) রেস্টুরেন্ট ও নামাজ পড়ার জায়গা খুঁজুন — রেস্টুরেন্ট হালাল কিনা খাওয়ার আগে জিজ্ঞেস করে নিশ্চিত হোন। ' +
     'তথ্য আসে OpenStreetMap থেকে। সফরে বা অপরিচিত জায়গায় কাজে লাগবে, ইনশাআল্লাহ।</p>' +
     '<div class="ge-row">' +
     '<button type="button" class="btn gold" data-ge-place="halal">' + IC.food + ' হালাল রেস্টুরেন্ট</button>' +
@@ -873,17 +856,38 @@ function mountPlaces() {
       }
       out.innerHTML = '<p class="ge-note">' + ESC(loc.name) + ' থেকে খোঁজা হচ্ছে…' +
         (loc.gps ? '' : ' (' + ESC(loc.why || '') + ' — অ্যাপের অবস্থান ধরা হয়েছে)') + '</p>';
-      var q = PLACE_KINDS[kind].query(loc.lat.toFixed(5), loc.lng.toFixed(5), PLACE_KINDS[kind].radius);
+      /* v1.0.7 fix: Overpass single endpoint often 502/timeout and
+         diet:halal/religion=muslim tags are almost absent in BD, so
+         both buttons looked broken. Primary: Nominatim bounded
+         search (fast, CORS *), merged EN+BN terms, distance-sorted
+         by existing renderer. Halal honesty note stays in texts. */
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
-      fetch('https://overpass-api.de/api/interpreter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'data=' + encodeURIComponent(q),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      var dLat = 0.09, dLng = 0.09 / Math.max(0.2, Math.cos(loc.lat * Math.PI / 180));
+      var box = [loc.lng - dLng, loc.lat + dLat, loc.lng + dLng, loc.lat - dLat].join(',');
+      var terms = (kind === 'halal') ? ['restaurant', 'hotel restaurant'] : ['mosque', '\u09ae\u09b8\u099c\u09bf\u09a6'];
+      var fails = 0;
+      function nom(t) {
+        return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=25&bounded=1&viewbox=' +
+          box + '&q=' + encodeURIComponent(t), { signal: ctrl ? ctrl.signal : undefined })
+          .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+          .catch(function () { fails++; return []; });
+      }
+      Promise.all(terms.map(nom)).then(function (lists) {
+        var seen = {}, els = [];
+        lists.forEach(function (list) {
+          (list || []).forEach(function (it) {
+            var la = parseFloat(it.lat), ln = parseFloat(it.lon);
+            if (!isFinite(la) || !isFinite(ln)) return;
+            if (havKm(loc.lat, loc.lng, la, ln) > 12) return;
+            var key = (it.name || '') + '|' + la.toFixed(4) + '|' + ln.toFixed(4);
+            if (seen[key]) return; seen[key] = 1;
+            els.push({ lat: la, lon: ln, tags: { name: it.name || '',
+              'addr:city': (it.display_name || '').split(',').slice(1, 3).join(',') } });
+          });
+        });
+        if (!els.length && fails >= terms.length) throw new Error('all failed');
+        return { elements: els };
       }).then(function (data) {
         if (timer) clearTimeout(timer);
         busy = false;
@@ -1012,4 +1016,4 @@ function mountZakatExtras() {
     var d = byId('geSadDate').value || todayStr();
     var a = parseFloat(byId('geSadAmt').value) || 0;
     var n = byId('geSadNote').value.trim().slice(0, 80);
-    if (a <= 0) { say('সদকার 
+    if (a

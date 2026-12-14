@@ -1,14 +1,4 @@
-িদ (রা.)।'],
-    ['হিজরতের সফরে সঙ্গী ছিলেন কে?', 'আবু বকর সিদ্দিক (রা.)।'],
-    ['বদরের যুদ্ধ কোন হিজরি সনে হয়?', '২ হিজরির রমজান মাসে।'],
-    ['খন্দক খননের পরামর্শ দেন কে?', 'সালমান ফারসি (রা.)।'],
-    ['হুদাইবিয়ার সন্ধি কোন সনে হয়?', '৬ হিজরিতে।'],
-    ['মক্কা বিজয় কোন মাসে হয়?', '৮ হিজরির রমজান মাসে।'],
-    ['বিদায় হজ কোন হিজরি সনে?', '১০ হিজরিতে।'],
-    ['প্রথম মুয়াজ্জিন কে ছিলেন?', 'বিলাল ইবনে রাবাহ (রা.)।'],
-    ['"আল-আমিন" উপাধি কেন দেওয়া হয়েছিল?', 'সততা ও আমানতদারির জন্য মক্কাবাসীরা এই উপাধি দেন।'],
-    ['মদিনার আগের নাম কী ছিল?', 'ইয়াসরিব।'],
-    ['কিবলা কোন সনে কাবার দিকে পরিবর্তিত হয়?', '২ হিজরিতে।'],
+বর্তিত হয়?', '২ হিজরিতে।'],
     ['উহুদে শহিদ হন রাসূলুল্লাহ ﷺ-এর কোন চাচা?', 'হামজা ইবনে আবদুল মুত্তালিব (রা.)।'],
     ['দারুল আরকাম কী ছিল?', 'গোপন দাওয়াতের সময় মুসলিমদের মিলন ও শিক্ষার কেন্দ্র।'],
     ['তায়েফ থেকে ফেরার পথে রাসূলুল্লাহ ﷺ কী করেন?', 'আল্লাহর কাছে বিনীত দোয়া করেন এবং তায়েফবাসীর জন্য হিদায়াত কামনা করেন।'],
@@ -376,4 +366,21 @@
     } else if (tab === 'letter') {
       html = '<p class="gd-kidtext gd-center">হরফে চাপ দাও, নাম দেখো। তারপর নিচের খেলাটা খেলো!</p>' +
         '<div class="gd-letters">' + LETTERS.map(function (l, i) {
-         
+          return '<button type="button" class="gd-letter" data-gd-letter="' + i + '">' + E(l[0]) + '</button>';
+        }).join('') + '</div>' +
+        '<p class="gd-kidbig gd-center" id="gdLetterName">কোন হরফে চাপ দেবে?</p>' +
+        '<div class="card gd-kidcard"><p class="gd-kidtext gd-center" id="gdLetterQ"></p>' +
+        '<div class="gd-letters gd-letteropts" id="gdLetterOpts"></div>' +
+        '<p class="gd-kidtext gd-center" id="gdLetterMsg"></p></div>' +
+        '<h3 class="gd-h">শব্দ খেলা</h3>' +
+        '<div class="gd-letters">' + KIDS_WORDS.map(function (wd, i) {
+          return '<button type="button" class="gd-letter" style="font-size:24px" data-gd-word="' + i + '">' + E(wd[0]) + '</button>';
+        }).join('') + '</div>' +
+        '<p class="gd-kidbig gd-center" id="gdWordName">শব্দে চাপ দাও, অর্থ দেখো!</p>' +
+        '<div class="card gd-kidcard"><p class="gd-kidtext gd-center" id="gdWordQ"></p>' +
+        '<div id="gdWordOpts"></div>' +
+        '<p class="gd-kidtext gd-center" id="gdWordMsg"></p></div>';
+    } else if (tab === 'surah') {
+      html = '<p class="gd-kidtext gd-center">ছোট সূরাগুলো মুখস্থ করো — প্রতিদিন এক আয়াত করে শিখলেই হবে!</p>' +
+        KIDS_SURAHS.map(function (d) {
+          re

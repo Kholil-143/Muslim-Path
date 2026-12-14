@@ -1,15 +1,4 @@
-e-height:1.4;display:block}
-.afx-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
-.afx-sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;box-sizing:border-box;border-top:2px solid var(--ink-2)}
-.afx-sheet h3{margin:0 0 4px}
-.afx-editrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--ink-2)}
-.afx-editrow .nm{flex:1;font-weight:700}
-.afx-editrow .nm small{display:block;font-weight:400;color:var(--ink-2)}
-.afx-mini{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2)}
-.afx-dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:7px;background:#9e9e9e}
-.afx-dot-green{background:#22c55e}.afx-dot-yellow{background:#eab308}.afx-dot-red{background:#ef4444}
-.afx-warn{border:1.5px solid var(--danger);border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.6;background:var(--surface-2);color:var(--ink)}
-.afx-mosque-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--ink-2)}
+rap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--ink-2)}
 .afx-mosque-row .nm{flex:1;min-width:150px}
 .afx-mosque-row .nm b{display:block}
 .afx-mosque-row .nm span{color:var(--ink-2);font-size:13px}
@@ -792,8 +781,7 @@ safeInit('kitab', function(){
             }
             if (s && s.state === 'failed'){
               clearInterval(progTimer); progTimer = null;
-              msg.textContent = 'ডাউনলোড ব্যর্থ হয়েছে' + (s.error ? ' (' + s.error + ')' : '') +
-                ' — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
+              msg.textContent = 'ডাউনলোড থেমে গেছে — যতটুকু নেমেছে তা রাখা আছে। ইন্টারনেট সংযোগ ঠিক করে আবার ডাউনলোড বাটনে চাপ দিলে বাকিটুকু থেকে শুরু হবে।';
             }
           }).catch(function(){});
         }
@@ -1396,4 +1384,25 @@ safeInit('mosques', function(){
       '<div class="afx-row" style="margin-top:14px">' +
       '<a class="afx-btn afx-btn-primary" id="afxCardDl" download="jamaat-times.png" style="text-decoration:none">ছবি ডাউনলোড করুন</a>' +
       '<button type="button" class="afx-btn" id="afxCardTextShare">লেখা শেয়ার করুন</button>' +
-      '<button type="button" class="afx-btn" id="afxCardClose">বন্ধ করুন</
+      '<button type="button" class="afx-btn" id="afxCardClose">বন্ধ করুন</button></div>');
+    overlay.appendChild(sheet);
+    document.body.appendChild(overlay);
+    sheet.querySelector('img').src = dataUrl;
+    sheet.querySelector('#afxCardDl').href = dataUrl;
+    sheet.querySelector('#afxCardClose').addEventListener('click', function(){ overlay.remove(); });
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) overlay.remove(); });
+    sheet.querySelector('#afxCardTextShare').addEventListener('click', function(){
+      var C = window.Capacitor;
+      if (C && C.nativePromise){
+        C.nativePromise('Share', 'share', { title:m.name, text:text, url:'' })
+          .then(function(){}, function(){ toast('শেয়ার করা যায়নি'); });
+      } else if (navigator.share){
+        navigator.share({ title:m.name, text:text }).catch(function(){});
+      } else if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ toast('জামাতের সময় কপি হয়েছে'); });
+      }
+    });
+  }
+});
+
+/* ================= ৭. কিবলা: নির্ভুলতার রঙ-নির্দেশক ও চুম্বকীয় সতর
