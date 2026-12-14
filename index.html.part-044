@@ -1,177 +1,33 @@
-বাচক (the)'],['لِ','লি','জন্য, প্রতি, নিশ্চয়ই'],['مِن','মিন','থেকে, হতে, কিছু'],
-    ['فَ','ফা','অতঃপর, তাই, এবং'],['مَا','মা','কী, যা'],['بِ','বি','দিয়ে, দ্বারা, মধ্যে'],['لَا','লা','না, নয়'],
-    ['فِي','ফী','মধ্যে, ভিতরে'],['إِنَّ','ইন্না','নিশ্চয়ই, অবশ্যই'],['الَّذِي','আল্লাযী','যে, যিনি, যা'],['عَلَى','আলা','উপর, উপরে'],
-    ['هُمْ','হুম','তারা, তাদের'],['إِلَى','ইলা','দিকে, প্রতি, পর্যন্ত'],['أَن','আন','যে, যাতে'],['إِلَّا','ইল্লা','ছাড়া, ব্যতীত, কেবল'],
-    ['ذَٰلِك','যালিক','ঐ, সেই'],['هُوَ','হুয়া','সে, তিনি, তা'],['عَن','আন','থেকে, সম্পর্কে, দূরে'],['إِذَا','ইযা','যখন, যখনই'],
-    ['قَد','ক্বাদ','নিশ্চয়ই, ইতিমধ্যে'],['كُلّ','কুল্ল','সব, প্রত্যেক'],['لَم','লাম','না (অতীতে)'],['ثُمَّ','ছুম্মা','তারপর, এরপর'],
-    ['هَٰذَا','হাযা','এই, এটি'],['أَو','আও','অথবা'],['بَيْن','বাইন','মাঝে, মধ্যে'],['قَبْل','ক্বাবল','আগে, পূর্বে'],
-    ['إِذ','ইয','যখন, যে সময়ে'],['أُولَٰٓئِك','উলাইক','তারা, ঐ সকল'],['لَو','লাও','যদি, যদি হতো'],['بَعْد','বা\'দ','পরে, এরপর'],
-    ['عِنْد','ইন্দ','কাছে, নিকটে, সাথে'],['مَع','মা\'আ','সাথে, সঙ্গে'],['بَعْض','বা\'দ','কিছু, অংশ'],['لَمَّا','লাম্মা','যখন, যখনই'],
-    ['أَيُّهَا','আইয়ুহা','হে, ওহে'],['غَيْر','গাইর','ছাড়া, অন্য, ব্যতীত'],['دُون','দূন','ছাড়া, ব্যতীত, নিচে'],['حَتَّى','হাত্তা','পর্যন্ত, এমনকি'],
-    ['قَالَ','ক্বালা','বললেন/বলা'],['كَانَ','কানা','ছিল/হওয়া'],['آمَنَ','আমানা','ঈমান আনল/বিশ্বাস করা'],['عَلِمَ','আলিমা','জানল/জানা'],
-    ['جَعَلَ','জা\'আলা','বানাল/করা, রাখা'],['كَفَرَ','কাফারা','কুফরি করল/অবিশ্বাস করা'],['جَاءَ','জাআ','আসল/আসা'],['عَمِلَ','আমিলা','কাজ করল/করা'],
-    ['آتَى','আতা','দিল/দেওয়া'],['رَأَى','রাআ','দেখল/দেখা'],['أَتَى','আতা','আসল/আসা'],['شَاءَ','শাআ','চাইল/ইচ্ছা করা'],
-    ['خَلَقَ','খালাক্বা','সৃষ্টি করল/সৃষ্টি করা'],['أَنْزَلَ','আনযালা','নাযিল করল/নামানো'],['كَذَّبَ','কাযযাবা','মিথ্যা বলল/অস্বীকার করা'],['دَعَا','দা\'আ','ডাকল/আহ্বান করা, দোয়া করা'],
-    ['اِتَّقَى','ইত্তাক্বা','তাকওয়া অবলম্বন করল/আল্লাহকে ভয় করা'],['هَدَى','হাদা','হিদায়াত দিল/পথ দেখানো'],['أَرَادَ','আরাদা','চাইল/ইচ্ছা করা'],['اتَّبَعَ','ইত্তাবা\'আ','অনুসরণ করল/মেনে চলা'],
-    ['أَرْسَلَ','আরসালা','পাঠাল/প্রেরণ করা'],['أَخَذَ','আখাযা','নিল/ধরা'],['اِتَّخَذَ','ইত্তাখাযা','গ্রহণ করল/বানিয়ে নেওয়া'],['عَبَدَ','আবাদা','ইবাদত করল/উপাসনা করা'],
-    ['ظَلَمَ','যালামা','যুলুম করল/অন্যায় করা'],['سَأَلَ','সাআলা','জিজ্ঞেস করল/চাওয়া'],['وَجَدَ','ওয়াজাদা','পেল/খুঁজে পাওয়া'],['أَخْرَجَ','আখরাজা','বের করল/বের করা'],
-    ['أَكَلَ','আকালা','খেল/খাওয়া'],['لَيْسَ','লাইসা','নয়, নেই'],['فَعَلَ','ফা\'আলা','করল/কাজ করা'],['نَظَرَ','নাযারা','তাকাল/দেখা, অপেক্ষা করা'],
-    ['ذَكَرَ','যাকারা','স্মরণ করল/উল্লেখ করা'],['قَتَلَ','ক্বাতালা','হত্যা করল'],['خَافَ','খাফা','ভয় পেল/ভয় করা'],['رَجَعَ','রাজা\'আ','ফিরল/ফিরে আসা'],
-    ['تَوَلَّى','তাওয়াল্লা','মুখ ফিরাল/বন্ধু বানাল'],['سَمِعَ','সামি\'আ','শুনল/শোনা'],['أَمَرَ','আমারা','আদেশ দিল'],['دَخَلَ','দাখালা','প্রবেশ করল'],
-    ['جَزَى','জাযা','প্রতিদান দিল'],['أَطَاعَ','আতা\'আ','আনুগত্য করল'],['أَوْحَى','আওহা','ওহী পাঠাল'],['أَلْقَى','আলক্বা','নিক্ষেপ করল/ফেলল'],
-    ['أَشْرَكَ','আশরাকা','শিরক করল/অংশীদার বানাল'],['وَعَدَ','ওয়া\'আদা','ওয়াদা করল/প্রতিশ্রুতি দিল'],['أَنْفَقَ','আনফাক্বা','খরচ করল/দান করল'],['غَفَرَ','গাফারা','ক্ষমা করল'],
-    ['أَضَلَّ','আদাল্লা','পথভ্রষ্ট করল'],['أَحَبَّ','আহাব্বা','ভালোবাসল'],['أَصَابَ','আসাবা','আঘাত করল/আপতিত হলো'],['تَابَ','তাবা','তাওবা করল/ফিরল'],
-    ['نَزَّلَ','নাযযালা','নাযিল করল (ধাপে ধাপে)'],['كَسَبَ','কাসাবা','উপার্জন করল/করল'],['رَزَقَ','রাযাক্বা','রিযিক দিল'],['تَلَا','তালা','তিলাওয়াত করল/পড়ল'],
-    ['نَصَرَ','নাসারা','সাহায্য করল'],['قَضَى','ক্বাদা','ফয়সালা করল/নির্ধারণ করল'],['صَبَرَ','সাবারা','ধৈর্য ধরল'],['جَرَى','জারা','প্রবাহিত হলো'],
-    ['مَسَّ','মাসসা','স্পর্শ করল/আপতিত হলো'],['ضَرَبَ','দারাবা','আঘাত করল/উপমা দিল/ভ্রমণ করল'],['قَاتَلَ','ক্বাতালা','যুদ্ধ করল'],['أَقَامَ','আক্বামা','প্রতিষ্ঠা করল/কায়েম করল'],
-    ['خَرَجَ','খারাজা','বের হলো'],['ضَلَّ','দাল্লা','পথভ্রষ্ট হলো'],['بَعَثَ','বা\'আছা','উঠাল/পাঠাল'],['تَذَكَّرَ','তাযাক্কারা','উপদেশ গ্রহণ করল/চিন্তা করল'],
-    ['أَحْيَا','আহইয়া','জীবন দিল/পুনরুজ্জীবিত করল'],['أَهْلَكَ','আহলাকা','ধ্বংস করল'],['اِفْتَرَى','ইফতারা','মিথ্যা রচনা করল'],['زَادَ','যাদা','বাড়াল/বৃদ্ধি পেল'],
-    ['كَتَبَ','কাতাবা','লিখল/বিধান দিল'],['عَقَلَ','আক্বালা','বুদ্ধি খাটাল/বোঝা'],['ظَنَّ','যান্না','ধারণা করল/মনে করল'],['نَبَّأَ','নাব্বাআ','সংবাদ দিল/জানাল'],
-    ['شَكَرَ','শাকারা','কৃতজ্ঞ হলো/শুকরিয়া করল'],['حَكَمَ','হাকামা','বিচার করল/শাসন করল'],['وَذَرَ','ওয়াযারা','ছেড়ে দিল'],['شَهِدَ','শাহিদা','সাক্ষ্য দিল/উপস্থিত হলো'],
-    ['اللَّه','আল্লাহ','আল্লাহ'],['رَبّ','রাব্ব','রব, মালিক, প্রতিপালক'],['أَرْض','আরদ','পৃথিবী, জমিন'],['يَوْم','ইয়াওম','দিন, সময়'],
-    ['قَوْم','ক্বাওম','জাতি, সম্প্রদায়, লোক'],['آيَة','আয়াহ','নিদর্শন, আয়াত, অলৌকিক'],['رَسُول','রাসূল','রাসূল, বার্তাবাহক'],['عَذَاب','আযাব','শাস্তি, আযাব'],
-    ['نَفْس','নাফস','প্রাণ, আত্মা, নিজ'],['شَيْء','শাই\'','জিনিস, বস্তু, কিছু'],['كِتَاب','কিতাব','কিতাব, গ্রন্থ'],['حَقّ','হাক্বক্ব','সত্য, অধিকার, প্রাপ্য'],
-    ['نَاس','নাস','মানুষ, মানবজাতি'],['مُؤْمِن','মু\'মিন','মুমিন, বিশ্বাসী'],['خَيْر','খাইর','কল্যাণ, ভালো, উত্তম'],['سَبِيل','সাবীল','পথ, রাস্তা'],
-    ['أَمْر','আমর','বিষয়, কাজ, আদেশ'],['عَلِيم','আলীম','সর্বজ্ঞ, সব জানেন'],['إِلَٰه','ইলাহ','ইলাহ, উপাস্য'],['جَنَّة','জান্নাহ','জান্নাত, বাগান'],
-    ['نَار','নার','আগুন, জাহান্নাম'],['مُوسَى','মূসা','মূসা (আ.)'],['قَلْب','ক্বালব','হৃদয়, অন্তর'],['عَبْد','আবদ','বান্দা, দাস, ইবাদতকারী'],
-    ['كَافِرُون','কাফিরূন','কাফিরগণ, অবিশ্বাসীরা'],['ظَالِم','যালিম','যালিম, অন্যায়কারী'],['أَهْل','আহল','পরিবার, লোকজন'],['يَد','ইয়াদ','হাত, ক্ষমতা'],
-    ['عَظِيم','আযীম','মহান, বিশাল'],['مُبِين','মুবীন','স্পষ্ট, প্রকাশ্য'],['رَحِيم','রাহীম','পরম দয়ালু'],['دُنْيَا','দুনইয়া','দুনিয়া, পার্থিব জীবন'],
-    ['رَحْمَة','রাহমাহ','রহমত, দয়া'],['عِلْم','ইলম','জ্ঞান'],['أَجْر','আজর','প্রতিদান, পুরস্কার, মজুরি'],['عَزِيز','আযীয','মহাপরাক্রমশালী, সম্মানিত'],
-    ['حَكِيم','হাকীম','প্রজ্ঞাময়'],['دِين','দীন','দ্বীন, জীবনবিধান, বিচার'],['قَوْل','ক্বাওল','কথা, বক্তব্য'],['غَفُور','গাফূর','অতি ক্ষমাশীল'],
-    ['مَلَك','মালাক','ফেরেশতা'],['مَثَل','মাছাল','উপমা, দৃষ্টান্ত'],['شَيْطَان','শাইতান','শয়তান'],['وَلِيّ','ওয়ালী','অভিভাবক, রক্ষক, বন্ধু'],
-    ['مَال','মাল','সম্পদ, ধন'],['هُدًى','হুদা','হিদায়াত, পথনির্দেশ'],['فَضْل','ফাদল','অনুগ্রহ, দয়া, মর্যাদা'],['لَيْل','লাইল','রাত'],
-    ['صَلَاة','সালাহ','সালাত, নামায, দরূদ'],['أَوَّل','আওয়াল','প্রথম'],['أَكْثَر','আকছার','অধিকাংশ, বেশি'],['أَصْحَاب','আসহাব','সঙ্গীগণ, লোকজন'],
-    ['جَهَنَّم','জাহান্নাম','জাহান্নাম'],['زَوْج','যাওজ','সঙ্গী, স্বামী/স্ত্রী, জোড়া'],['حَيَاة','হায়াত','জীবন'],['ذِكْر','যিকর','স্মরণ, যিকর, উপদেশ'],
-    ['نَبِيّ','নাবী','নবী, বার্তাবাহক'],['أَخ','আখ','ভাই'],['خَالِد','খালিদ','চিরস্থায়ী, অবস্থানকারী'],['فِرْعَوْن','ফিরআওন','ফিরআওন'],
-    ['أَحَد','আহাদ','এক, কেউ'],['عَالَمِين','আলামীন','জগৎসমূহ, সৃষ্টিজগৎ'],['أَلِيم','আলীম','যন্ত্রণাদায়ক'],['وَجْه','ওয়াজহ','মুখ, চেহারা, সত্তা'],
-    ['إِنْسَان','ইনসান','মানুষ'],['عَمَل','আমাল','কাজ, আমল'],['بَيِّنَة','বাইয়িনাহ','স্পষ্ট প্রমাণ'],['قِيَامَة','ক্বিয়ামাহ','কিয়ামত, পুনরুত্থান'],
-    ['قُرْآن','কুরআন','কুরআন, তিলাওয়াত'],['قَلِيل','ক্বালীল','অল্প, সামান্য'],['إِبْرَاهِيم','ইবরাহীম','ইবরাহীম (আ.)'],['يَمِين','ইয়ামীন','ডান হাত, শপথ'],
-    ['بَيْت','বাইত','ঘর, গৃহ'],['صَالِح','সালিহ','সৎ, নেককার'],['أُمَّة','উম্মাহ','উম্মত, জাতি, সময়কাল'],['ابْن','ইবন','পুত্র, ছেলে'],
-    ['كَثِير','কাছীর','অনেক, বেশি'],['صَالِحَات','সালিহাত','সৎকাজসমূহ'],['صَادِق','সাদিক্ব','সত্যবাদী'],['نَذِير','নাযীর','সতর্ককারী']
+َّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', 'অর্থ: সব প্রশংসা আল্লাহর, যিনি জগৎসমূহের রব, পরম দয়ালু, বিচার দিনের মালিক। আমরা আপনারই ইবাদত করি, আপনার কাছেই সাহায্য চাই। আমাদের সরল পথ দেখান। — প্রত্যেক নামাজে এই সূরা পড়তে হয়।'],
+    ['সূরা আল-ইখলাস (১১২)', 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', 'অর্থ: বলুন, তিনি আল্লাহ, এক। আল্লাহ কারো মুখাপেক্ষী নন। তিনি কাউকে জন্ম দেননি, তাঁকেও জন্ম দেওয়া হয়নি। তাঁর সমান কেউ নেই। — এই সূরা কুরআনের এক-তৃতীয়াংশের সমান সওয়াবের (সহিহ বুখারি: ৫০১৩)।'],
+    ['সূরা আল-ফালাক (১১৩)', 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ', 'অর্থ: বলুন, আমি ভোরের রবের কাছে আশ্রয় চাই — সব সৃষ্টির অনিষ্ট থেকে, অন্ধকারের অনিষ্ট থেকে, যাদুকরদের অনিষ্ট থেকে ও হিংসুকের হিংসা থেকে।'],
+    ['সূরা আন-নাস (১১৪)', 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ', 'অর্থ: বলুন, আমি মানুষের রব, মানুষের বাদশাহ, মানুষের ইলাহের কাছে আশ্রয় চাই — কুমন্ত্রণাদাতা শয়তানের অনিষ্ট থেকে।'],
+    ['সূরা আল-কাওসার (১০৮)', 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ', 'অর্থ: নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি। তাই আপনার রবের জন্য নামাজ পড়ুন ও কুরবানি করুন। নিশ্চয়ই আপনার শত্রুই লেজকাটা (বংশহীন)।'],
+    ['সূরা আল-আসর (১০৩)', 'وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ', 'অর্থ: সময়ের কসম! মানুষ অবশ্যই ক্ষতির মধ্যে, তবে তারা ছাড়া যারা ঈমান এনেছে, ভালো কাজ করেছে, সত্যের উপদেশ দিয়েছে ও ধৈর্যের উপদেশ দিয়েছে।'],
+    ['আয়াতুল কুরসি (২:২৫৫) — শিখতে চেষ্টা করো', 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ', 'অর্থ: আল্লাহ, তিনি ছাড়া কোনো ইলাহ নেই; তিনি চিরঞ্জীব, সবকিছুর ধারক। তাঁকে তন্দ্রা ও ঘুম স্পর্শ করে না। — পুরো আয়াতটা বড়দের সাহায্যে কুরআন থেকে শিখে নাও; রাতে পড়লে সকাল পর্যন্ত সুরক্ষা মেলে।']
   ];
-  var FLASH_KEY = 'di_f27_gd_flash';
-  var flashState = store(FLASH_KEY) || { box: {}, due: {} };
-  var flashQueue = [], flashPos = 0, flashFlipped = false, flashShuffle = !!store('di_f27_gd_flash_shuffle');
-  var BOX_DAYS = [0, 0, 1, 3, 7, 14]; /* box 1..5 -> days until due again */
-  function flashSave() { store(FLASH_KEY, flashState); }
-  function flashBuildQueue() {
-    var now = Date.now(), due = [], fresh = [], later = [];
-    QWORDS.forEach(function (w, i) {
-      var b = flashState.box[i] || 0;
-      if (!b) fresh.push(i);
-      else if ((flashState.due[i] || 0) <= now) due.push(i);
-      else later.push(i);
-    });
-    due.sort(function (a, b) { return (flashState.box[a] || 0) - (flashState.box[b] || 0); });
-    flashQueue = due.concat(fresh);
-    if (flashShuffle) flashQueue = shuffle(flashQueue);
-    if (!flashQueue.length) flashQueue = shuffle(later); /* all learned: review mode */
-    flashPos = 0; flashFlipped = false;
-  }
-  function flashStats() {
-    var learned = 0, started = 0;
-    QWORDS.forEach(function (w, i) { var b = flashState.box[i] || 0; if (b) started++; if (b >= 4) learned++; });
-    return { learned: learned, started: started, total: QWORDS.length };
-  }
-  function flashRender() {
-    var host = el('gdFlashBody'); if (!host) return;
-    var st = flashStats();
-    var idx = flashQueue[flashPos];
-    var w = QWORDS[idx];
-    var box = flashState.box[idx] || 1;
-    host.innerHTML =
-      '<div class="gd-progress"><span>শেখা হয়েছে: <b>' + B(st.learned) + '</b> / ' + B(st.total) + 'টি শব্দ</span><span>চলতি: ' + B(flashPos + 1) + ' / ' + B(flashQueue.length) + '</span></div>' +
-      '<div class="gd-bar"><div style="width:' + Math.round(st.learned * 100 / st.total) + '%"></div></div>' +
-      '<button type="button" class="gd-flashcard" id="gdFlashCard" aria-label="কার্ড উল্টান">' +
-        (flashFlipped
-          ? '<span class="gd-flash-ar">' + E(w[0]) + '</span><span class="gd-flash-tr">' + E(w[1]) + '</span><span class="gd-flash-mean">' + E(w[2]) + '</span>'
-          : '<span class="gd-flash-ar">' + E(w[0]) + '</span><span class="gd-flash-hint">অর্থ দেখতে কার্ডে চাপ দিন</span>') +
-      '</button>' +
-      '<p class="sub gd-center">বাক্স ' + B(box) + ' / ' + B(5) + ' — জানি বললে শব্দটি ওপরের বাক্সে উঠবে ও পরে আবার আসবে; জানি না বললে প্রথম বাক্সে ফিরবে।</p>' +
-      '<div class="gd-btnrow"><button class="btn ghost" type="button" id="gdFlashNo">জানি না</button>' +
-      '<button class="btn gold" type="button" id="gdFlashYes">জানি</button></div>' +
-      '<div class="gd-btnrow gd-smallrow">' +
-      '<button class="btn ghost" type="button" id="gdFlashShuffle" aria-pressed="' + (flashShuffle ? 'true' : 'false') + '">এলোমেলো: ' + (flashShuffle ? 'চালু' : 'বন্ধ') + '</button>' +
-      '<button class="btn ghost" type="button" id="gdFlashReset">অগ্রগতি মুছুন</button></div>';
-    el('gdFlashCard').addEventListener('click', function () { flashFlipped = !flashFlipped; flashRender(); });
-    function answer(known) {
-      var cur = flashQueue[flashPos];
-      var b = flashState.box[cur] || 1;
-      b = known ? Math.min(5, b + 1) : 1;
-      flashState.box[cur] = b;
-      flashState.due[cur] = Date.now() + BOX_DAYS[b] * 86400000;
-      flashSave();
-      flashPos++; flashFlipped = false;
-      if (flashPos >= flashQueue.length) { T('আজকের অনুশীলন শেষ — মাশাআল্লাহ'); flashBuildQueue(); }
-      flashRender();
-    }
-    el('gdFlashYes').addEventListener('click', function () { answer(true); });
-    el('gdFlashNo').addEventListener('click', function () { answer(false); });
-    el('gdFlashShuffle').addEventListener('click', function () {
-      flashShuffle = !flashShuffle; store('di_f27_gd_flash_shuffle', flashShuffle);
-      flashBuildQueue(); flashRender();
-    });
-    el('gdFlashReset').addEventListener('click', function () {
-      if (!window.confirm('সব শব্দের অগ্রগতি মুছে ফেলবেন?')) return;
-      flashState = { box: {}, due: {} }; flashSave(); flashBuildQueue(); flashRender();
-    });
-  }
-  function mountFlashcard() {
-    if (el('sub-flashcard')) return;
-    var main = document.querySelector('main');
-    if (!main) return;
-    var d = document.createElement('div');
-    d.id = 'sub-flashcard'; d.className = 'subview hidden';
-    d.innerHTML = '<h2 class="sec">কুরআনি আরবি শব্দ</h2>' +
-      '<p class="sub">কুরআনে বারবার আসা ' + B(QWORDS.length) + 'টি শব্দ ফ্ল্যাশকার্ডে শিখুন। জানা শব্দ ধীরে ধীরে কম আসবে, না-জানা শব্দ বারবার আসবে (Leitner পদ্ধতি)। অগ্রগতি এই ফোনেই সংরক্ষিত থাকে।</p>' +
-      '<div id="gdFlashBody"></div>';
-    main.appendChild(d);
-    flashBuildQueue(); flashRender();
-    var grid = el('featureGridIlm');
-    if (grid && !grid.querySelector('[data-sub="flashcard"]')) {
-      var t = document.createElement('button');
-      t.className = 'htile'; t.setAttribute('data-sub', 'flashcard');
-      t.innerHTML = '<span class="hic c7">' + ICON_FLASH + '</span><span>কুরআনি শব্দ</span>';
-      grid.appendChild(t);
-    }
-  }
-
-  /* ==========================================================
-     23. শিশুদের বিভাগ
-     Mount: own subview #sub-kids + tile in বিবিধ grid.
-     Big buttons/fonts, simple language, no images/video.
-     ========================================================== */
-  var KIDS_DUAS = [
-    ['খাবার শুরু করার দোয়া', 'بِسْمِ اللَّهِ', 'বিসমিল্লাহ — আল্লাহর নামে (শুরু করছি)।'],
-    ['খাবার শেষের দোয়া', 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ', 'সব প্রশংসা আল্লাহর, যিনি আমাদের খাইয়েছেন, পান করিয়েছেন এবং মুসলিম বানিয়েছেন। (সুনানে আবু দাউদ: ৩৮৫০)'],
-    ['ঘুমানোর দোয়া', 'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا', 'হে আল্লাহ! আপনার নামেই আমি ঘুমাই (মরি) ও জাগি (বাঁচি)। (সহিহ বুখারি: ৬৩২৪)'],
-    ['ঘুম থেকে ওঠার দোয়া', 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', 'সব প্রশংসা আল্লাহর, যিনি মৃত্যুর (ঘুমের) পর আমাদের জীবিত করেছেন; তাঁর কাছেই ফিরে যেতে হবে। (সহিহ বুখারি: ৬৩১২)'],
-    ['বাবা-মায়ের জন্য দোয়া', 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', 'হে আমার রব! তাঁদের প্রতি দয়া করুন, যেমন তাঁরা শৈশবে আমাকে লালন-পালন করেছেন। (সূরা আল-ইসরা: ২৪)'],
-    ['বাড়ি থেকে বের হওয়ার দোয়া', 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম; আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই। (সুনানে আবু দাউদ: ৫০৯৫)'],
-    ['হাঁচি দিলে', 'الْحَمْدُ لِلَّهِ', 'আলহামদুলিল্লাহ — সব প্রশংসা আল্লাহর। শুনে অন্যরা বলবে: ইয়ারহামুকাল্লাহ (আল্লাহ তোমাকে দয়া করুন)।']
+  var KIDS_NAMAZ = [
+    ['১. ওজু করি', 'হাত, মুখ, নাক, বাহু, মাথা মাসেহ ও পা ধুয়ে পবিত্র হই। ওজু ছাড়া নামাজ হয় না।'],
+    ['২. কিবলার দিকে দাঁড়াই', 'কাবা শরিফের দিকে মুখ করে সোজা হয়ে দাঁড়াই, মনে মনে নামাজের নিয়ত করি।'],
+    ['৩. তাকবির ও সানা', 'আল্লাহু আকবার বলে হাত বাঁধি, তারপর সানা পড়ি: সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা...'],
+    ['৪. সূরা ফাতিহা ও আরেক সূরা', 'আউজুবিল্লাহ, বিসমিল্লাহ বলে সূরা ফাতিহা পড়ি, তারপর ছোট আরেকটি সূরা (যেমন ইখলাস) পড়ি।'],
+    ['৫. রুকু', 'আল্লাহু আকবার বলে ঝুঁকে যাই, তিনবার বলি: সুবহানা রাব্বিয়াল আজিম।'],
+    ['৬. সিজদা', 'আল্লাহু আকবার বলে সিজদায় যাই, তিনবার বলি: সুবহানা রাব্বিয়াল আলা। দুই সিজদার মাঝে বসি।'],
+    ['৭. তাশাহহুদ ও দরূদ', 'দুই রাকাত পর বসে আত্তাহিয়্যাতু পড়ি, শেষ রাকাতে দরূদ ও দোয়া পড়ি।'],
+    ['৮. সালাম', 'ডানে ও বাঁয়ে আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ বলে নামাজ শেষ করি। তারপর দোয়া করি।']
   ];
-  var KIDS_STORIES = [
-    ['নূহ (আ.)-এর গল্প', 'নূহ (আ.) বহু বছর ধরে তাঁর জাতিকে আল্লাহর ইবাদতের দিকে ডেকেছেন। যারা বিশ্বাস করল, তারা নৌকায় উঠল; আল্লাহ তাদের বন্যা থেকে বাঁচালেন। শিক্ষা: ধৈর্য ধরে ভালো কাজে লেগে থাকতে হয়।'],
-    ['ইবরাহিম (আ.)-এর গল্প', 'ইবরাহিম (আ.) ছোটবেলা থেকেই ভাবতেন — চাঁদ, সূর্য, তারা কেউই আমার রব নয়; আমার রব আল্লাহ। তিনি মূর্তিপূজা ছেড়ে এক আল্লাহর ইবাদত করেন। শিক্ষা: সত্য খুঁজতে হবে ও এক আল্লাহকেই মানতে হবে।'],
-    ['ইউসুফ (আ.)-এর গল্প', 'ইউসুফ (আ.)-কে ভাইয়েরা কূপে ফেলে দিয়েছিল, কিন্তু আল্লাহ তাঁকে রক্ষা করেন। বড় হয়ে তিনি মিসরের বড় দায়িত্ব পান এবং ভাইদের ক্ষমা করে দেন। শিক্ষা: কষ্টে ধৈর্য ধরলে আল্লাহ ভালো প্রতিদান দেন; ক্ষমা করা মহৎ গুণ।'],
-    ['মুসা (আ.)-এর গল্প', 'মুসা (আ.) ফেরাউনের কাছে গিয়ে আল্লাহর বাণী পৌঁছে দেন। আল্লাহ সমুদ্রে পথ করে দিয়ে বনু ইসরাইলকে বাঁচান। শিক্ষা: আল্লাহর ওপর ভরসা রাখলে কঠিন পথও সহজ হয়।'],
-    ['ঈসা (আ.)-এর গল্প', 'ঈসা (আ.) আল্লাহর নবী; তিনি মানুষকে এক আল্লাহর ইবাদত ও ভালো কাজের দিকে ডাকতেন। আল্লাহর হুকুমে তিনি অসুস্থদের ভালো করতেন। শিক্ষা: দয়া ও ভালোবাসা দিয়ে মানুষের সেবা করতে হয়।'],
-    ['মুহাম্মদ ﷺ-এর গল্প', 'মুহাম্মদ ﷺ সবাইকে ভালোবাসতেন, সত্য কথা বলতেন, কাউকে কষ্ট দিতেন না। শিশুদের সঙ্গে তিনি হাসিমুখে কথা বলতেন। শিক্ষা: সত্যবাদী, দয়ালু ও হাসিমুখ হওয়াই সুন্নাত।']
+  var KIDS_SUNNAH = [
+    'ঘুম থেকে উঠে দোয়া পড়েছি', 'ফজরের নামাজ পড়েছি', 'বাবা-মাকে সালাম দিয়েছি',
+    'খাবার আগে বিসমিল্লাহ বলেছি', 'ডান হাতে খেয়েছি', 'পাঁচ ওয়াক্ত নামাজ পড়েছি',
+    'কুরআন থেকে কিছু পড়েছি', 'কারো উপকার করেছি', 'সত্য কথা বলেছি',
+    'রাগ হলে চুপ থেকেছি', 'ঘুমানোর দোয়া পড়েছি', 'বাবা-মায়ের কথা শুনেছি'
   ];
-  var LETTERS = [['ا','আলিফ'],['ب','বা'],['ت','তা'],['ث','ছা'],['ج','জিম'],['ح','হা'],['خ','খা'],['د','দাল'],['ذ','যাল'],['ر','রা'],['ز','যা'],['س','সিন'],['ش','শিন'],['ص','সাদ'],['ض','দাদ'],['ط','ত্বা'],['ظ','যোয়া'],['ع','আইন'],['غ','গাইন'],['ف','ফা'],['ق','ক্বাফ'],['ك','কাফ'],['ل','লাম'],['م','মিম'],['ن','নুন'],['و','ওয়াও'],['ه','হা'],['ء','হামজা'],['ي','ইয়া']];
-  var KIDS_QUIZ = [
-    ['আমাদের রব কে?', ['আল্লাহ', 'চাঁদ', 'সূর্য'], 0],
-    ['শেষ নবী কে?', ['মুসা (আ.)', 'মুহাম্মদ ﷺ', 'ঈসা (আ.)'], 1],
-    ['আমাদের কিতাবের নাম কী?', ['তাওরাত', 'ইনজিল', 'কুরআন'], 2],
-    ['দিনে কয় ওয়াক্ত নামাজ ফরজ?', ['৩ ওয়াক্ত', '৫ ওয়াক্ত', '৭ ওয়াক্ত'], 1],
-    ['খাবার শুরুর আগে কী বলি?', ['বিসমিল্লাহ', 'আলহামদুলিল্লাহ', 'আল্লাহু আকবার'], 0],
-    ['কিবলা কোন দিকে?', ['মসজিদে আকসা', 'কাবা শরিফ', 'মদিনা'], 1],
-    ['রমজান মাসে আমরা কী করি?', ['হজ', 'রোজা', 'যাকাত'], 1],
-    ['প্রথম নবী কে?', ['আদম (আ.)', 'নূহ (আ.)', 'ইবরাহিম (আ.)'], 0],
-    ['নামাজের আগে কী করতে হয়?', ['ঘুম', 'ওযু', 'খাওয়া'], 1],
-    ['আল্লাহর ঘর কোনটি?', ['কাবা শরিফ', 'মসজিদে নববি', 'হেরা গুহা'], 0]
+  var KIDS_WORDS = [
+    ['اللَّه','আল্লাহ'],['كِتَاب','কিতাব (বই)'],['مَسْجِد','মসজিদ'],['نُور','নূর (আলো)'],
+    ['سَلَام','সালাম (শান্তি)'],['قَمَر','কামার (চাঁদ)'],['شَمْس','শামস (সূর্য)'],['بَاب','বাব (দরজা)'],
+    ['مَاء','মা (পানি)'],['قَلْب','কালব (হৃদয়)'],['جَنَّة','জান্নাত'],['صَلَاة','সালাত (নামাজ)']
   ];
-  var kidsLetterTarget = null, kidsQuiz = null;
+  var kidsLetterTarget = null, kidsQuiz = null, kidsWordTarget = null;
   function kidsRender(tab) {
     var host = el('gdKidsBody'); if (!host) return;
     var html = '';
@@ -198,11 +54,53 @@
         '<p class="gd-kidbig gd-center" id="gdLetterName">কোন হরফে চাপ দেবে?</p>' +
         '<div class="card gd-kidcard"><p class="gd-kidtext gd-center" id="gdLetterQ"></p>' +
         '<div class="gd-letters gd-letteropts" id="gdLetterOpts"></div>' +
-        '<p class="gd-kidtext gd-center" id="gdLetterMsg"></p></div>';
+        '<p class="gd-kidtext gd-center" id="gdLetterMsg"></p></div>' +
+        '<h3 class="gd-h">শব্দ খেলা</h3>' +
+        '<div class="gd-letters">' + KIDS_WORDS.map(function (wd, i) {
+          return '<button type="button" class="gd-letter" style="font-size:24px" data-gd-word="' + i + '">' + E(wd[0]) + '</button>';
+        }).join('') + '</div>' +
+        '<p class="gd-kidbig gd-center" id="gdWordName">শব্দে চাপ দাও, অর্থ দেখো!</p>' +
+        '<div class="card gd-kidcard"><p class="gd-kidtext gd-center" id="gdWordQ"></p>' +
+        '<div id="gdWordOpts"></div>' +
+        '<p class="gd-kidtext gd-center" id="gdWordMsg"></p></div>';
+    } else if (tab === 'surah') {
+      html = '<p class="gd-kidtext gd-center">ছোট সূরাগুলো মুখস্থ করো — প্রতিদিন এক আয়াত করে শিখলেই হবে!</p>' +
+        KIDS_SURAHS.map(function (d) {
+          return '<article class="hcard gd-kidcard"><h3>' + E(d[0]) + '</h3><p class="ar gd-kidar">' + E(d[1]) + '</p><p class="gd-kidtext">' + E(d[2]) + '</p></article>';
+        }).join('');
+    } else if (tab === 'namaz') {
+      html = '<p class="gd-kidtext gd-center">নামাজের ধাপগুলো একে একে শিখি — বড়দের সঙ্গে নামাজে দাঁড়িয়ে অনুশীলন করো।</p>' +
+        KIDS_NAMAZ.map(function (d) {
+          return '<article class="hcard gd-kidcard"><h3>' + E(d[0]) + '</h3><p class="gd-kidtext">' + E(d[1]) + '</p></article>';
+        }).join('');
+    } else if (tab === 'sunnah') {
+      var today = new Date().toISOString().slice(0, 10);
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem('di_kids_sunnah_' + today) || '{}'); } catch (e) {}
+      var doneCount = KIDS_SUNNAH.filter(function (_, i) { return saved[i]; }).length;
+      html = '<p class="gd-kidbig gd-center">আজকের সুন্নাত অভ্যাস — ' + B(doneCount) + ' / ' + B(KIDS_SUNNAH.length) + '</p>' +
+        '<p class="gd-kidtext gd-center">যেটা করেছ, সেটায় চাপ দাও। প্রতিদিন নতুন করে শুরু হবে।</p>' +
+        KIDS_SUNNAH.map(function (t, i) {
+          return '<button type="button" class="gd-kidopt' + (saved[i] ? ' gd-right' : '') + '" data-gd-sunnah="' + i + '">' +
+            (saved[i] ? '✓ ' : '○ ') + E(t) + '</button>';
+        }).join('');
     } else if (tab === 'quiz') {
       html = '<div id="gdKidsQuiz"></div>';
     }
     host.innerHTML = html;
+    if (tab === 'sunnah') {
+      host.querySelectorAll('[data-gd-sunnah]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var today = new Date().toISOString().slice(0, 10);
+          var saved = {};
+          try { saved = JSON.parse(localStorage.getItem('di_kids_sunnah_' + today) || '{}'); } catch (e) {}
+          var i = b.getAttribute('data-gd-sunnah');
+          saved[i] = !saved[i];
+          try { localStorage.setItem('di_kids_sunnah_' + today, JSON.stringify(saved)); } catch (e) {}
+          kidsRender('sunnah');
+        });
+      });
+    }
     if (tab === 'letter') {
       host.querySelectorAll('[data-gd-letter]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -211,6 +109,13 @@
         });
       });
       letterGame();
+      host.querySelectorAll('[data-gd-word]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var wd = KIDS_WORDS[+b.getAttribute('data-gd-word')];
+          el('gdWordName').textContent = wd[0] + ' — ' + wd[1];
+        });
+      });
+      wordGame();
     }
     if (tab === 'quiz') { kidsQuiz = { qs: shuffle(KIDS_QUIZ).slice(0, 5), pos: 0, score: 0, answered: false }; kidsQuizRender(); }
   }
@@ -230,6 +135,28 @@
         if (+b.getAttribute('data-gd-opt') === kidsLetterTarget) {
           msg.textContent = 'মাশাআল্লাহ! ঠিক হয়েছে।';
           setTimeout(letterGame, 1100);
+        } else {
+          msg.textContent = 'আরেকবার চেষ্টা করো!';
+        }
+      });
+    });
+  }
+  function wordGame() {
+    var qEl = el('gdWordQ'), opts = el('gdWordOpts'), msg = el('gdWordMsg');
+    if (!qEl || !opts) return;
+    kidsWordTarget = Math.floor(Math.random() * KIDS_WORDS.length);
+    qEl.textContent = 'কোন শব্দের অর্থ "' + KIDS_WORDS[kidsWordTarget][1] + '"?';
+    msg.textContent = '';
+    var picks = shuffle(KIDS_WORDS.map(function (wd, i) { return i; }).filter(function (i) { return i !== kidsWordTarget; })).slice(0, 2);
+    picks.push(kidsWordTarget);
+    opts.innerHTML = shuffle(picks).map(function (i) {
+      return '<button type="button" class="gd-kidopt" style="text-align:center" data-gd-wopt="' + i + '"><span class="ar">' + E(KIDS_WORDS[i][0]) + '</span></button>';
+    }).join('');
+    opts.querySelectorAll('[data-gd-wopt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (+b.getAttribute('data-gd-wopt') === kidsWordTarget) {
+          msg.textContent = 'মাশাআল্লাহ! ঠিক হয়েছে।';
+          setTimeout(wordGame, 1100);
         } else {
           msg.textContent = 'আরেকবার চেষ্টা করো!';
         }
@@ -275,11 +202,14 @@
     var d = document.createElement('div');
     d.id = 'sub-kids'; d.className = 'subview hidden';
     d.innerHTML = '<h2 class="sec">শিশুদের বিভাগ</h2>' +
-      '<p class="sub">ছোটদের দোয়া, কালিমা, নবীদের গল্প, হরফ খেলা আর ছোট কুইজ — বড় হরফে, সহজ ভাষায়।</p>' +
+      '<p class="sub">ছোটদের দোয়া, কালিমা, ছোট সূরা, নামাজ শেখা, প্রতিদিনের সুন্নাত, গল্প, হরফ ও শব্দ খেলা আর কুইজ — বড় হরফে, সহজ ভাষায়।</p>' +
       '<div class="seg gd-seg gd-kidseg" role="group" aria-label="শিশুদের অংশ">' +
       '<button type="button" data-gd-kids="dua" aria-pressed="true">দোয়া ও কালিমা</button>' +
+      '<button type="button" data-gd-kids="surah" aria-pressed="false">সূরা মুখস্থ</button>' +
+      '<button type="button" data-gd-kids="namaz" aria-pressed="false">নামাজ শিখি</button>' +
+      '<button type="button" data-gd-kids="sunnah" aria-pressed="false">প্রতিদিনের সুন্নাত</button>' +
       '<button type="button" data-gd-kids="story" aria-pressed="false">গল্প</button>' +
-      '<button type="button" data-gd-kids="letter" aria-pressed="false">হরফ খেলা</button>' +
+      '<button type="button" data-gd-kids="letter" aria-pressed="false">হরফ ও শব্দ খেলা</button>' +
       '<button type="button" data-gd-kids="quiz" aria-pressed="false">কুইজ</button></div>' +
       '<div id="gdKidsBody"></div>';
     main.appendChild(d);
@@ -460,7 +390,7 @@
    Paste into a <script> block at the END of <body> (after every
    existing script), with groupE.css.txt in a <style> block.
    Features:
-     7  রুকইয়াহ বিভাগ        — section appended inside #view-dua
+     7  রুকইয়াহ বিভাগ        — own view #view-ruqyah (separated 2026-12-14)
      8  দোয়ার অডিও-রিপিট     — listen row on every #duaList card
      12 হালাল খাবার/নামাজের জায়গা — card inside #view-findmosque
      20 সদকা খাতা + যাকাত বছর + ফিতরা সহায়ক — cards in #sub-zakat
@@ -548,7 +478,7 @@ function openSurah(si, globalAyah) {
 }
 
 /* ============================================================
-   7. রুকইয়াহ বিভাগ (inside dua view, after #duaList)
+   7. রুকইয়াহ বিভাগ (own view #view-ruqyah; NOT inside dua view)
    Core texts offline. Full Arabic ONLY for the short, certain
    ones (Fatiha, 3 Qul; Ayat al-Kursi text is taken from the
    app's own DUAS entry so it is never re-transcribed here).
@@ -583,8 +513,8 @@ function rqRefreshButtons() {
   }
 }
 function mountRuqyah() {
-  var view = byId('view-dua'), list = byId('duaList');
-  if (!view || !list || byId('geRuqyah')) return;
+  var view = byId('ruqyahMount');
+  if (!view || byId('geRuqyah')) return;
   var kursiAr = '';
   if (typeof DUAS !== 'undefined' && DUAS && DUAS.length) {
     for (var i = 0; i < DUAS.length; i++) {
@@ -662,7 +592,7 @@ function mountRuqyah() {
     '<p>৫. রুকইয়াহর পাশাপাশি চিকিৎসা নেওয়াও সুন্নত — অসুস্থ হলে ডাক্তারের পরামর্শ নিন, ওষুধ বন্ধ করবেন না।</p>' +
     '<p class="ge-note">সতর্কতা: যারা টাকা-পয়সার বিনিময়ে তাবিজ-কবজ, জিন হাজির করা বা গায়েবের খবর দেওয়ার দাবি করে, ' +
     'তাদের থেকে দূরে থাকুন। রুকইয়াহ শুধু কুরআন-হাদিসের আয়াত ও দোয়া দিয়েই হয়।</p></div>';
-  list.parentNode.insertBefore(sec, list.nextSibling);
+  view.appendChild(sec);
   sec.addEventListener('click', function (e) {
     var sb = e.target.closest('[data-ge-surah]');
     if (sb) {
@@ -683,10 +613,6 @@ function mountRuqyah() {
       else if (typeof player !== 'undefined' && player) { player.src = url; player.play(); }
     }
     setTimeout(rqRefreshButtons, 150);
-  });
-  var ds = byId('duaSearch');
-  if (ds) ds.addEventListener('input', function () {
-    sec.style.display = ds.value.trim() ? 'none' : '';
   });
   if (typeof player !== 'undefined' && player && player.addEventListener) {
     player.addEventListener('play', rqRefreshButtons);
@@ -830,4 +756,275 @@ function mountDuaAudio() {
   list.__geDuaAudio = true;
   var note = document.createElement('p');
   note.className = 'ge-dua-note';
-  note.textContent = 'প
+  note.textContent = 'প্রতিটি দোয়ার নিচে “শুনুন” বোতাম আছে — রিপিট বেছে নিলে ততবার বাজবে। ' +
+    'রেকর্ড করা অডিও: হিসনুল মুসলিম · hisnmuslim.com (কণ্ঠ: হামাদ আদ-দুরাইহিম); ' +
+    'বাকিগুলো ফোনে আরবি কণ্ঠ থাকলে সেই কণ্ঠে শোনা যাবে।';
+  list.parentNode.insertBefore(note, list);
+  function scan() {
+    var cards = list.querySelectorAll('article.hcard');
+    for (var i = 0; i < cards.length; i++) duaEnhanceCard(cards[i]);
+    duaRefreshRows();
+  }
+  scan();
+  if (typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(function () { scan(); });
+    mo.observe(list, { childList: true });
+  }
+  list.addEventListener('click', function (e) {
+    var row = e.target.closest('.ge-dua-row');
+    if (!row) return;
+    var title = row.getAttribute('data-ge-dua');
+    if (e.target.closest('[data-ge-dua-stop]')) { duaStop(false); return; }
+    if (e.target.closest('[data-ge-dua-play]')) {
+      if (duaPlay && duaPlay.title === title) { duaStop(false); return; }
+      var sel = row.querySelector('[data-ge-dua-repeat]');
+      duaStart(title, sel ? (+sel.value || 1) : 1);
+    }
+  });
+  if (ROOT.speechSynthesis && ROOT.speechSynthesis.getVoices) {
+    ROOT.speechSynthesis.getVoices(); /* warm the async voice list */
+    if ('onvoiceschanged' in ROOT.speechSynthesis) {
+      ROOT.speechSynthesis.onvoiceschanged = function () {};
+    }
+  }
+  /* stop when the user leaves the dua view */
+  setInterval(function () {
+    if (duaPlay && typeof currentView !== 'undefined' && currentView !== 'dua') duaStop(true);
+  }, 700);
+}
+
+/* ============================================================
+   12. হালাল খাবার ও নামাজের জায়গা (card in #view-findmosque)
+   OpenStreetMap Overpass API (free, no key). GPS fix first
+   (short timeout), else the app's curLoc(). Honest empty state:
+   BD OSM data is sparse — always offer a Google Maps search.
+   ============================================================ */
+var PLACE_KINDS = {
+  halal: {
+    label: 'হালাল রেস্টুরেন্ট', radius: 5000, mapsQ: 'halal restaurant',
+    query: function (lat, lng, r) {
+      return '[out:json][timeout:25];(' +
+        'node["amenity"~"^(restaurant|fast_food|cafe)$"]["diet:halal"~"^(yes|only)$"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["amenity"~"^(restaurant|fast_food|cafe)$"]["diet:halal"~"^(yes|only)$"](around:' + r + ',' + lat + ',' + lng + ');' +
+        ');out center tags 40;';
+    },
+    empty: 'আশেপাশে ৫ কিমির মধ্যে মানচিত্রে (OpenStreetMap) হালাল বলে চিহ্নিত কোনো রেস্টুরেন্ট পাওয়া যায়নি। ' +
+      'বাংলাদেশে এই তথ্য এখনো কম — তার মানে এই নয় যে আশেপাশে হালাল খাবার নেই। নিচের বোতামে গুগল ম্যাপসে খুঁজে দেখুন, ' +
+      'আর খাওয়ার আগে দোকানিকে হালাল কিনা জিজ্ঞেস করে নিশ্চিত হোন।'
+  },
+  prayer: {
+    label: 'নামাজের জায়গা', radius: 5000, mapsQ: 'mosque',
+    query: function (lat, lng, r) {
+      return '[out:json][timeout:25];(' +
+        'node["amenity"="place_of_worship"]["religion"="muslim"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["amenity"="place_of_worship"]["religion"="muslim"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'node["amenity"="prayer_room"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["amenity"="prayer_room"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'node["prayer_room"="yes"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["prayer_room"="yes"](around:' + r + ',' + lat + ',' + lng + ');' +
+        ');out center tags 40;';
+    },
+    empty: 'আশেপাশে ৫ কিমির মধ্যে মানচিত্রে (OpenStreetMap) কোনো মসজিদ বা নামাজের জায়গা পাওয়া যায়নি। ' +
+      'বাংলাদেশের সব মসজিদ এখনো মানচিত্রে ওঠেনি — নিচের বোতামে গুগল ম্যাপসে খুঁজে দেখুন।'
+  }
+};
+function havKm(lat1, lng1, lat2, lng2) {
+  var R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function bearingDeg(lat1, lng1, lat2, lng2) {
+  var dLng = (lng2 - lng1) * Math.PI / 180;
+  var y = Math.sin(dLng) * Math.cos(lat2 * Math.PI / 180);
+  var x = Math.cos(lat1 * Math.PI / 180) * Math.sin(lat2 * Math.PI / 180) -
+    Math.sin(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.cos(dLng);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+var DIR_BN = ['উত্তরে','উত্তর-পূর্বে','পূর্বে','দক্ষিণ-পূর্বে','দক্ষিণে','দক্ষিণ-পশ্চিমে','পশ্চিমে','উত্তর-পশ্চিমে'];
+function fmtDist(km) {
+  if (km < 1) return BN(Math.round(km * 1000)) + ' মিটার';
+  return BN((Math.round(km * 10) / 10).toFixed(1)) + ' কিমি';
+}
+function placeLoc(cb) {
+  function fallback(why) {
+    var c = (typeof curLoc === 'function') ? curLoc() : null;
+    if (c && typeof c.lat === 'number') cb({ lat: c.lat, lng: c.lng, name: c.name || '', gps: false, why: why });
+    else cb(null);
+  }
+  if (!navigator.geolocation) { fallback('GPS নেই'); return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    cb({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: 'আপনার বর্তমান অবস্থান', gps: true });
+  }, function () { fallback('GPS পাওয়া যায়নি'); },
+  { enableHighAccuracy: false, timeout: 8000, maximumAge: 120000 });
+}
+function mountPlaces() {
+  var view = byId('halalMount');
+  if (!view || byId('gePlaces')) return;
+  var card = document.createElement('div');
+  card.className = 'card ge-card';
+  card.id = 'gePlaces';
+  card.innerHTML =
+    '<div class="ge-head">' + IC.food + '<h3>হালাল খাবার ও নামাজের জায়গা</h3></div>' +
+    '<p class="ge-sub">আপনার অবস্থানের আশেপাশে (৫ কিমির মধ্যে) হালাল রেস্টুরেন্ট ও নামাজ পড়ার জায়গা খুঁজুন — ' +
+    'তথ্য আসে OpenStreetMap থেকে। সফরে বা অপরিচিত জায়গায় কাজে লাগবে, ইনশাআল্লাহ।</p>' +
+    '<div class="ge-row">' +
+    '<button type="button" class="btn gold" data-ge-place="halal">' + IC.food + ' হালাল রেস্টুরেন্ট</button>' +
+    '<button type="button" class="btn" data-ge-place="prayer">' + IC.pin + ' নামাজের জায়গা</button>' +
+    '</div><div id="gePlaceOut"></div>';
+  view.appendChild(card);
+  var out = card.querySelector('#gePlaceOut');
+  var busy = false;
+  function mapsBtn(kind, loc) {
+    var url = 'https://www.google.com/maps/search/' +
+      encodeURIComponent(PLACE_KINDS[kind].mapsQ) + '/@' + loc.lat + ',' + loc.lng + ',15z';
+    return '<p style="margin:12px 0 0"><button type="button" class="btn ghost" data-ge-maps="' +
+      ESC(url) + '">গুগল ম্যাপসে খুঁজুন</button></p>';
+  }
+  function search(kind) {
+    if (busy) return;
+    busy = true;
+    out.innerHTML = '<p class="ge-note">অবস্থান নেওয়া হচ্ছে…</p>';
+    placeLoc(function (loc) {
+      if (!loc) {
+        busy = false;
+        out.innerHTML = '<div class="ge-empty">অবস্থান পাওয়া যায়নি। ফোনের GPS চালু করুন, ' +
+          'অথবা অ্যাপে জেলা/অবস্থান ঠিক করে আবার চেষ্টা করুন।</div>';
+        return;
+      }
+      out.innerHTML = '<p class="ge-note">' + ESC(loc.name) + ' থেকে খোঁজা হচ্ছে…' +
+        (loc.gps ? '' : ' (' + ESC(loc.why || '') + ' — অ্যাপের অবস্থান ধরা হয়েছে)') + '</p>';
+      var q = PLACE_KINDS[kind].query(loc.lat.toFixed(5), loc.lng.toFixed(5), PLACE_KINDS[kind].radius);
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+      fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'data=' + encodeURIComponent(q),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        if (timer) clearTimeout(timer);
+        busy = false;
+        var items = [];
+        ((data && data.elements) || []).forEach(function (el) {
+          var la = (typeof el.lat === 'number') ? el.lat : (el.center && el.center.lat);
+          var ln = (typeof el.lon === 'number') ? el.lon : (el.center && el.center.lon);
+          if (typeof la !== 'number' || typeof ln !== 'number') return;
+          var tags = el.tags || {};
+          items.push({
+            name: tags['name:bn'] || tags.name || '',
+            addr: tags['addr:street'] || tags['addr:city'] || '',
+            lat: la, lng: ln,
+            km: havKm(loc.lat, loc.lng, la, ln),
+            dir: DIR_BN[Math.round(bearingDeg(loc.lat, loc.lng, la, ln) / 45) % 8]
+          });
+        });
+        items.sort(function (a, b) { return a.km - b.km; });
+        items = items.slice(0, 15);
+        if (!items.length) {
+          out.innerHTML = '<div class="ge-empty">' + PLACE_KINDS[kind].empty + '</div>' + mapsBtn(kind, loc);
+          return;
+        }
+        out.innerHTML = '<p class="ge-note">' + ESC(loc.name) + ' থেকে সবচেয়ে কাছের ' +
+          BN(items.length) + 'টি ' + PLACE_KINDS[kind].label + ' — নামে চাপ দিলে মানচিত্রে খুলবে:</p>' +
+          items.map(function (it) {
+            var nm = it.name || (kind === 'halal' ? 'নামহীন হালাল রেস্টুরেন্ট' : 'নামহীন মসজিদ / নামাজের জায়গা');
+            var url = 'https://www.google.com/maps/search/?api=1&query=' +
+              encodeURIComponent((it.name ? it.name + ' ' : '') + it.lat + ',' + it.lng);
+            return '<button type="button" class="ge-place" data-ge-maps="' + ESC(url) + '">' +
+              '<span class="ge-grow"><span class="ge-t">' + ESC(nm) + '</span>' +
+              (it.addr ? '<span class="ge-m" style="display:block">' + ESC(it.addr) + '</span>' : '') +
+              '</span><span class="ge-d">' + fmtDist(it.km) + '<small>' + it.dir + '</small></span></button>';
+          }).join('') + mapsBtn(kind, loc);
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        busy = false;
+        out.innerHTML = '<div class="ge-empty">খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, ' +
+          'অথবা সরাসরি গুগল ম্যাপসে খুঁজুন।</div>' + mapsBtn(kind, loc);
+      });
+    });
+  }
+  card.addEventListener('click', function (e) {
+    var mb = e.target.closest('[data-ge-maps]');
+    if (mb) {
+      var url = mb.getAttribute('data-ge-maps');
+      if (typeof openExternalUrl === 'function') openExternalUrl(url);
+      else { try { ROOT.open(url, '_system'); } catch (err) {} }
+      return;
+    }
+    var b = e.target.closest('[data-ge-place]');
+    if (b) search(b.getAttribute('data-ge-place'));
+  });
+}
+
+/* ============================================================
+   20. সদকা খাতা + যাকাত বছর-তারিখ + ফিতরা সহায়ক
+   Appended as new cards at the END of #sub-zakat, below the
+   existing calculators and Q&A (nothing existing is touched).
+   The fitra helper only works out the per-person amount from
+   item + kg + price and can fill the existing fPer/fCount
+   fields — the existing fCalc stays the calculator of record.
+   ============================================================ */
+var KEY_SADAQAH = 'di_f27_sadaqah_v1';   /* [{id,d:'YYYY-MM-DD',a:amount,n:note}] */
+var KEY_ZAKYEAR = 'di_f27_zakyear_v1';   /* {start:'YYYY-MM-DD'} */
+var KEY_FITRA = 'di_f27_fitra_v1';       /* {item,price,count} */
+function hijriLabel(d) {
+  var h = (typeof hijriOf === 'function') ? hijriOf(d) : null;
+  if (!h) return '';
+  var months = (typeof HIJRI_MONTHS_BD !== 'undefined' && HIJRI_MONTHS_BD)
+    ? HIJRI_MONTHS_BD
+    : ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি',
+       'রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+  return BN(h.day) + ' ' + months[h.month - 1] + ' ' + BN(h.year) + ' হিজরি';
+}
+function mountZakatExtras() {
+  var sub = byId('sub-zakat');
+  if (!sub || byId('geSadaqah')) return;
+
+  /* ---- সদকা খাতা ---- */
+  var led = document.createElement('div');
+  led.className = 'card ge-card';
+  led.id = 'geSadaqah';
+  led.innerHTML =
+    '<div class="ge-head">' + IC.hand + '<h3>সদকা খাতা</h3></div>' +
+    '<p class="ge-sub">নিজের দেওয়া সদকার হিসাব এখানে লিখে রাখুন — শুধু এই ফোনেই থাকে, কোথাও পাঠানো হয় না। ' +
+    'গোপনে দান করা উত্তম; খাতাটা শুধু নিজের নিয়মিত দানের অভ্যাস ধরে রাখার জন্য।</p>' +
+    '<div class="zform">' +
+    '<label>তারিখ<input type="date" id="geSadDate" /></label>' +
+    '<label>পরিমাণ (৳)<input type="number" min="0" id="geSadAmt" placeholder="যেমন: ১০০" /></label>' +
+    '<label>নোট (ঐচ্ছিক)<input type="text" id="geSadNote" placeholder="যেমন: মসজিদে দান" /></label>' +
+    '</div>' +
+    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geSadAdd">খাতায় যোগ করুন</button></p>' +
+    '<div class="ge-stats" id="geSadStats"></div>' +
+    '<div id="geSadList"></div>';
+  sub.appendChild(led);
+
+  function sadLoad() {
+    var v = lsGet(KEY_SADAQAH, []);
+    return Array.isArray(v) ? v.filter(function (x) { return x && x.d && +x.a > 0; }) : [];
+  }
+  function sadRender() {
+    var rows = sadLoad().slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+    var now = new Date(), ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+    var mTot = 0, yTot = 0, allTot = 0;
+    rows.forEach(function (r) {
+      allTot += +r.a;
+      if (r.d.indexOf(ym) === 0) mTot += +r.a;
+      if (r.d.indexOf(String(now.getFullYear())) === 0) yTot += +r.a;
+    });
+    byId('geSadStats').innerHTML =
+      '<div class="ge-stat"><b>' + fmtTaka(mTot) + '</b><span>এই মাসে</span></div>' +
+      '<div class="ge-stat"><b>' + fmtTaka(yTot) + '</b><span>এই বছরে</span></div>' +
+      '<div class="ge-stat"><b>' + fmtTaka(allTot) + '</b><span>সব মিলিয়ে (' + BN(rows.length) + ' বার)</span></div>';
+    byId('geSadList').innerHTML = rows.length ? rows.slice(0, 30).map(function (r) {
+      return '<div class="ge-led"><div class="ge-grow"><span class="ge-amt">' + fmtTaka(r.a) + '</span>' +
+        '<div class="ge-m">' + fmtDateBn(r.d) + (r.n ? ' · ' + ESC(r.n) : '') + '</div></div>' +
+        '<button type="button" class="btn ghost" data-ge-sad-del="' + ESC(r.id) + '" aria-label="মুছে ফেলুন">' +
+        IC.trash + ' মুছুন</button></div>';
+    }).join('') + (rows.length > 30
+      ? '<p class="ge-note">সর্বশেষ ৩০টি দেখানো হচ্ছে; মোট হিসাবে সবগুলোই ধরা আছে।</p>' : '')
+      : '<p class="ge-note">এখনো কোনো সদকা লেখা হয়নি। প্রথ

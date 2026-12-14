@@ -1,596 +1,23 @@
-) + '">' + r.t + '</button>';
-          }).join('') + '</div>';
-      }
-      return '<div style="padding:10px 0; border-top:1px solid var(--line)">' +
-        '<div class="gc-row"><b class="gc-grow">' + waqtName(w.k, selDate) +
-        (t ? ' <span class="gc-tm" style="font-weight:400">' + fmtT(t[w.k]) + '</span>' : '') + '</b>' +
-        (!rec.s && trackerDone ? '<span class="gc-badge gc-on">পড়েছি ✓</span>' : '') +
-        (rec.s && PRAYED_STATUS[rec.s] ? '<span class="gc-badge gc-on">পড়েছি ✓</span>' : '') +
-        (rec.s === 'missed' ? '<span class="gc-badge gc-warn">বাদ</span>' : '') +
-        '</div>' +
-        '<div class="gc-chips" style="margin-top:8px">' + chips + '</div>' + reasonHtml + '</div>';
-    }).join('');
-
-    /* Month statistics for the selected day's month. */
-    var y = selDate.getFullYear(), m = selDate.getMonth();
-    var today = parseKey(todayKey());
-    var lastDay = new Date(y, m + 1, 0).getDate();
-    var upto = (y === today.getFullYear() && m === today.getMonth()) ? today.getDate() : lastDay;
-    var denomDays = 0, prayed = 0, jamaat = 0, missed = 0;
-    for (var d = 1; d <= upto; d++) {
-      var key = dateKey(new Date(y, m, d));
-      if (new Date(y, m, d) > today) break;
-      if (isExcusedDay(key)) continue;
-      denomDays++;
-      var recs = detailDay(st, key);
-      WAQTS.forEach(function (w) {
-        if (detailPrayed(st, key, w.k)) prayed++;
-        if (recs[w.k] && recs[w.k].s === 'jamaat') jamaat++;
-        if (recs[w.k] && recs[w.k].s === 'missed') missed++;
-      });
-    }
-    var denom = denomDays * 5;
-    var pct = denom ? Math.round(prayed / denom * 100) : 0;
-    var jamaatPct = prayed ? Math.round(jamaat / prayed * 100) : 0;
-    var streakInfo = detailStreak(st);
-
-    card.innerHTML =
-      '<div class="gc-head"><h3>' + ic('list') + ' বিস্তারিত নামাজ ট্র্যাকার</h3>' +
-        (streakInfo.streak ? '<span class="gc-badge gc-on">ধারাবাহিক ' + bn(streakInfo.streak) + ' দিন</span>' : '') + '</div>' +
-      '<p class="gc-sub">প্রতি ওয়াক্ত কীভাবে পড়লেন — জামাতে, সময়মতো, দেরিতে, নাকি কাযা — তা লিখে রাখুন। ' +
-      'উপরের আমল ট্র্যাকারের সঙ্গে হিসাব মিলে থাকবে।</p>' +
-      '<div class="gc-row">' +
-        '<button type="button" class="btn ghost" id="gcDetailPrev">‹ আগের দিন</button>' +
-        '<b class="gc-grow" style="text-align:center">' + bnDate(selDate) + (isToday ? ' (আজ)' : '') + '</b>' +
-        '<button type="button" class="btn ghost" id="gcDetailNext"' + (isToday ? ' disabled' : '') + '>পরের দিন ›</button>' +
-      '</div>' +
-      (excused ? '<p class="gc-note">এই দিনটি বিরতি হিসেবে চিহ্নিত — পরিসংখ্যান ও ধারাবাহিকতায় ধরা হবে না।</p>' : '') +
-      rows +
-      '<hr class="gc-hr">' +
-      '<p class="gc-sub" style="margin-top:0"><b>' + BN_MONTHS_G[m] + ' ' + bn(y) + ' — মাসের হিসাব</b>' +
-      (denomDays ? ' (' + bn(denomDays) + ' দিনের হিসাব, বিরতির দিন বাদে)' : '') + '</p>' +
-      '<div class="gc-stats">' +
-        '<div class="gc-stat"><b>' + bn(pct) + '%</b><span>নামাজ আদায়</span></div>' +
-        '<div class="gc-stat"><b>' + bn(jamaatPct) + '%</b><span>জামাতের হার</span></div>' +
-        '<div class="gc-stat"><b>' + bn(prayed) + '/' + bn(denom) + '</b><span>মোট ওয়াক্ত</span></div>' +
-        '<div class="gc-stat"><b>' + bn(missed) + '</b><span>বাদ গেছে</span></div>' +
-      '</div>' +
-      '<div class="gc-bar-lbl"><span>মাসের অগ্রগতি</span><b>' + bn(pct) + '%</b></div>' +
-      '<div class="gc-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="gc-note">জামাতে নামাজের সওয়াব একাকী নামাজের চেয়ে ২৭ গুণ বেশি (সহিহ বুখারি: ৬৪৫)। ' +
-      'আগের দিনের হিসাব বদলাতে "আগের দিন" চাপ দিয়ে সেই দিনে যান। হিসাব শুধু আপনার ফোনেই থাকে।</p>';
-
-    var prev = byId('gcDetailPrev'), next = byId('gcDetailNext');
-    if (prev) prev.addEventListener('click', function () {
-      detailDateKey = dateKey(addDays(selDate, -1)); renderDetailed();
-    });
-    if (next) next.addEventListener('click', function () {
-      var nd = addDays(selDate, 1);
-      detailDateKey = dateKey(nd) >= todayKey() ? null : dateKey(nd);
-      renderDetailed();
-    });
-  }
-  function initDetailed() {
-    var card = mountCard('view-amal', 'gc-detail-card', '');
-    if (!card) return;
-    card.addEventListener('click', function (e) {
-      var sBtn = e.target.closest('[data-gc-dstatus]');
-      var rBtn = e.target.closest('[data-gc-dreason]');
-      if (!sBtn && !rBtn) return;
-      var st = detailLoad();
-      var selKey = detailDateKey || todayKey();
-      st.days[selKey] = st.days[selKey] || {};
-      if (sBtn) {
-        var p = sBtn.getAttribute('data-gc-dstatus').split(':');
-        var cur = st.days[selKey][p[0]] || {};
-        if (cur.s === p[1]) delete st.days[selKey][p[0]]; /* tap again to clear */
-        else st.days[selKey][p[0]] = { s: p[1], r: cur.r || '' };
-        /* Sync today's app tracker booleans without breaking renderAmal. */
-        if (selKey === todayKey()) {
-          try {
-            if (window.tracker) {
-              var rec = st.days[selKey][p[0]];
-              window.tracker[p[0]] = !!(rec && PRAYED_STATUS[rec.s]);
-            }
-          } catch (err) {}
-        }
-      } else {
-        var q = rBtn.getAttribute('data-gc-dreason').split(':');
-        var rec2 = st.days[selKey][q[0]] || {};
-        rec2.r = (rec2.r === q[1]) ? '' : q[1];
-        st.days[selKey][q[0]] = rec2;
-      }
-      /* keep history bounded (~2 years) */
-      var cutoff = dateKey(addDays(nowHere(), -730));
-      Object.keys(st.days).forEach(function (d) { if (d < cutoff) delete st.days[d]; });
-      save('prayerdetail', st);
-      renderDetailed();
-      if (selKey === todayKey()) {
-        try { if (typeof window.renderAmal === 'function') window.renderAmal(); } catch (err) {}
-        try { if (typeof window.renderTracker === 'function') window.renderTracker(); } catch (err) {}
-      }
-    });
-    onShow('view-amal', renderDetailed);
-    /* Reflect ticks made in the amal card above (renderAmal rewrites
-       #amalBody) without touching the tracker ourselves. */
-    try {
-      var amalBody = byId('amalBody');
-      if (amalBody) {
-        var pending = false;
-        new MutationObserver(function () {
-          if (pending) return; pending = true;
-          setTimeout(function () { pending = false; renderDetailed(); }, 60);
-        }).observe(amalBody, { childList: true });
-      }
-    } catch (e) {}
-    renderDetailed();
-  }
-
-  /* ============================================================
-     19) সুন্নত রোজার ক্যালেন্ডার ও ট্র্যাকার  (card in #view-ramadan)
-     Next 60 days: সোম/বৃহস্পতি, আইয়ামে বীজ (১৩–১৫ হিজরি),
-     আশুরা (৯–১০ মুহাররম), আরাফা (৯ জিলহজ), শাওয়ালের ৬,
-     শাবান (বিশেষ করে ১৫ শাবান)। ঈদ ও তাশরিকের দিন বাদ।
-     ============================================================ */
-  function sunnahFastLoad() {
-    var s = load('sunnahfast', null) || {};
-    if (!s.done || typeof s.done !== 'object') s.done = {};
-    return s;
-  }
-  function sunnahFastReasons(date) {
-    var h = hijri(date);
-    if (!h) return null; /* hijri unavailable: caller shows a note */
-    /* Days on which fasting is forbidden — never list them. */
-    if (h.monthNum === 10 && h.day === 1) return [];            /* ঈদুল ফিতর */
-    if (h.monthNum === 12 && h.day >= 10 && h.day <= 13) return []; /* ঈদুল আজহা + তাশরিক */
-    if (h.monthNum === 9) return [];                            /* রমজান: ফরজ রোজার মাস */
-    var reasons = [];
-    var wd = date.getDay();
-    if (wd === 1) reasons.push('সোমবারের রোজা');
-    if (wd === 4) reasons.push('বৃহস্পতিবারের রোজা');
-    if (h.day >= 13 && h.day <= 15) reasons.push('আইয়ামে বীজ (' + bn(h.day) + ' ' + h.month + ')');
-    if (h.monthNum === 1 && (h.day === 9 || h.day === 10)) {
-      reasons.push(h.day === 10 ? 'আশুরা (১০ মুহাররম)' : 'আশুরার আগের দিন (৯ মুহাররম)');
-    }
-    if (h.monthNum === 12 && h.day === 9) reasons.push('আরাফার দিন (৯ জিলহজ)');
-    if (h.monthNum === 12 && h.day >= 1 && h.day <= 8) reasons.push('জিলহজের প্রথম দশক');
-    if (h.monthNum === 10 && h.day >= 2 && h.day <= 7) reasons.push('শাওয়ালের ছয় রোজা');
-    else if (h.monthNum === 10) reasons.push('শাওয়ালের ছয় রোজা (মাসের মধ্যে যেকোনো ৬ দিন)');
-    if (h.monthNum === 8 && h.day === 15) reasons.push('১৫ শাবান');
-    else if (h.monthNum === 8) reasons.push('শাবান মাসের রোজা');
-    return reasons;
-  }
-  function renderSunnahFast() {
-    var card = byId('gc-sunnahfast-card'); if (!card) return;
-    var st = sunnahFastLoad();
-    var today = parseKey(todayKey());
-    var rows = [], hijriOk = true;
-    var monthKept = 0, monthListed = 0;
-    for (var i = 0; i < 60; i++) {
-      var date = addDays(today, i);
-      var reasons = sunnahFastReasons(date);
-      if (reasons === null) { hijriOk = false; reasons = []; }
-      if (!reasons.length) continue;
-      var key = dateKey(date);
-      var kept = !!st.done[key];
-      var h = hijri(date);
-      if (date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear()) {
-        monthListed++; if (kept) monthKept++;
-      }
-      var t = timesFor(date);
-      rows.push(
-        '<button type="button" class="gc-check" data-gc-fast="' + key + '" aria-pressed="' + kept + '">' +
-          '<span class="gc-box">' + IC.check + '</span>' +
-          '<span class="gc-nm">' + bnDate(date) + (i === 0 ? ' — আজ' : '') +
-            '<small>' + esc(reasons.join(' • ')) +
-            (h ? ' • ' + bn(h.day) + ' ' + h.month + ' ' + bn(h.year) + ' হিজরি' : '') +
-            (t ? ' • সাহরি শেষ ' + fmtShort(t.fajr - 10 / 60) + ', ইফতার ' + fmtShort(t.maghrib) : '') +
-            '</small></span>' +
-          '<span class="gc-tm">' + (kept ? 'রেখেছি ✓' : 'রোজা রাখুন') + '</span>' +
-        '</button>');
-    }
-    /* This month's kept count includes days already past. */
-    var keptThisMonth = 0;
-    Object.keys(st.done).forEach(function (key) {
-      var d = parseKey(key);
-      if (st.done[key] && d && d.getMonth() === today.getMonth() && d.getFullYear() === today.getFullYear()) keptThisMonth++;
-    });
-    card.innerHTML =
-      '<div class="gc-head"><h3>' + ic('moon') + ' সুন্নত রোজার ক্যালেন্ডার</h3>' +
-        '<span class="gc-badge">এ মাসে রেখেছেন ' + bn(keptThisMonth) + 'টি</span></div>' +
-      '<p class="gc-sub">আগামী ৬০ দিনের সুন্নত ও নফল রোজার দিন — সোম ও বৃহস্পতিবার, আইয়ামে বীজ (প্রতি হিজরি মাসের ১৩–১৫), ' +
-      'আশুরা, আরাফা, শাওয়ালের ছয় ও শাবান মাসের রোজা। রোজা রাখলে দিনটিতে টিক দিয়ে রাখুন। ' +
-      'ঈদের দিন ও তাশরিকের দিনে (১১–১৩ জিলহজ) রোজা রাখা নিষিদ্ধ, তাই সেগুলো তালিকায় নেই।</p>' +
-      (hijriOk ? '' : '<p class="gc-note">হিজরি তারিখ হিসাব করা যাচ্ছে না, তাই শুধু সোম ও বৃহস্পতিবার দেখানো হচ্ছে।</p>') +
-      (rows.length ? rows.join('') : '<p class="gc-sub">আগামী ৬০ দিনে তালিকাভুক্ত কোনো দিন পাওয়া যায়নি।</p>') +
-      '<p class="gc-src">সূত্র: রাসূলুল্লাহ ﷺ সোম ও বৃহস্পতিবার রোজা রাখতেন (সুনানে তিরমিজি: ৭৪৫)। ' +
-      'প্রতি মাসে তিন দিন (আইয়ামে বীজ) রোজা সারা বছর রোজার সমান (সহিহ বুখারি: ১৯৮১)। ' +
-      'আশুরার রোজায় আগের বছরের গুনাহ মাফের আশা করা যায় (সহিহ মুসলিম: ১১৬২)। ' +
-      'আরাফার রোজায় আগের ও পরের বছরের গুনাহ মাফের আশা (সহিহ মুসলিম: ১১৬২)। ' +
-      'রমজানের পর শাওয়ালের ছয় রোজা সারা বছর রোজার সমান (সহিহ মুসলিম: ১১৬৪)। ' +
-      'শাবান মাসে রাসূলুল্লাহ ﷺ বেশি রোজা রাখতেন (সহিহ বুখারি: ১৯৬৯)। ' +
-      'হিজরি তারিখ বাংলাদেশের চাঁদ দেখার হিসাব অনুযায়ী, এক দিন এদিক-সেদিক হতে পারে।</p>';
-  }
-  function initSunnahFast() {
-    var card = mountCard('view-ramadan', 'gc-sunnahfast-card', '');
-    if (!card) return;
-    card.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-gc-fast]'); if (!b) return;
-      var key = b.getAttribute('data-gc-fast');
-      var st = sunnahFastLoad();
-      if (st.done[key]) delete st.done[key]; else st.done[key] = true;
-      var cutoff = dateKey(addDays(nowHere(), -730));
-      Object.keys(st.done).forEach(function (d) { if (d < cutoff) delete st.done[d]; });
-      save('sunnahfast', st);
-      renderSunnahFast();
-      if (st.done[key]) toast('রোজা রাখা লেখা হয়েছে — আল্লাহ কবুল করুন');
-    });
-    onShow('view-ramadan', renderSunnahFast);
-    renderSunnahFast();
-  }
-
-  /* ============================================================
-     26) মুহাসাবা — দৈনিক আত্মহিসাব  (sub-muhasaba, tile: সেবা)
-     ============================================================ */
-  var MUHASABA_DEFAULTS = [
-    { id: 'fajr-jamaat', t: 'ফজর জামাতে পড়েছি' },
-    { id: 'panch-waqt', t: 'পাঁচ ওয়াক্ত নামাজ সময়মতো পড়েছি' },
-    { id: 'quran', t: 'কুরআন তিলাওয়াত করেছি' },
-    { id: 'zikir', t: 'সকাল-সন্ধ্যার যিকির করেছি' },
-    { id: 'ghibat', t: 'গীবত ও মিথ্যা থেকে বেঁচে থেকেছি' },
-    { id: 'parents', t: 'পিতামাতার খেদমত / খোঁজখবর নিয়েছি' },
-    { id: 'sadaka', t: 'সদকা বা কারো উপকার করেছি' },
-    { id: 'chokh', t: 'চোখ ও জিহ্বা হেফাজত করেছি' }
-  ];
-  var muhasabaDateKey = null; /* selected day; null = today */
-  function muhasabaLoad() {
-    var s = load('muhasaba', null) || {};
-    if (!Array.isArray(s.items) || !s.items.length) s.items = MUHASABA_DEFAULTS.slice();
-    if (!s.days || typeof s.days !== 'object') s.days = {};
-    return s;
-  }
-  function muhasabaDayScore(st, key) {
-    var day = st.days[key] || {};
-    var done = 0;
-    st.items.forEach(function (it) { if (day.checks && day.checks[it.id]) done++; });
-    return { done: done, total: st.items.length, pct: st.items.length ? Math.round(done / st.items.length * 100) : 0 };
-  }
-  function renderMuhasaba() {
-    var body = byId('gc-muhasaba-body'); if (!body) return;
-    var st = muhasabaLoad();
-    var selKey = muhasabaDateKey || todayKey();
-    var selDate = parseKey(selKey) || nowHere();
-    var isToday = selKey === todayKey();
-    var day = st.days[selKey] || {};
-    var checks = day.checks || {};
-    var score = muhasabaDayScore(st, selKey);
-
-    var itemsHtml = st.items.map(function (it) {
-      var on = !!checks[it.id];
-      return '<div class="gc-row" style="border-top:1px solid var(--line)">' +
-        '<button type="button" class="gc-check gc-grow" style="border-top:0" data-gc-mcheck="' + esc(it.id) + '" aria-pressed="' + on + '">' +
-          '<span class="gc-box">' + IC.check + '</span><span class="gc-nm">' + esc(it.t) + '</span>' +
-        '</button>' +
-        (it.custom ? '<button type="button" class="gc-del" data-gc-mdel="' + esc(it.id) + '">মুছুন</button>' : '') +
-      '</div>';
-    }).join('');
-
-    /* Last 7 days (ending today) summary. */
-    var weekHtml = '', weekDone = 0, weekTotal = 0;
-    for (var i = 6; i >= 0; i--) {
-      var d = addDays(parseKey(todayKey()), -i);
-      var key = dateKey(d);
-      var sc = muhasabaDayScore(st, key);
-      weekDone += sc.done; weekTotal += sc.total;
-      weekHtml += '<div class="gc-day' + (i === 0 ? ' gc-today' : '') + '"><b>' + bn(sc.pct) + '%</b>' +
-        '<span>' + BN_WEEKDAYS[d.getDay()].replace('বার', '') + ' ' + bn(d.getDate()) + '</span></div>';
-    }
-    var weekPct = weekTotal ? Math.round(weekDone / weekTotal * 100) : 0;
-
-    body.innerHTML =
-      '<div class="card">' +
-        '<div class="gc-row">' +
-          '<button type="button" class="btn ghost" id="gcMuPrev">‹ আগের দিন</button>' +
-          '<b class="gc-grow" style="text-align:center">' + bnDate(selDate) + (isToday ? ' (আজ)' : '') + '</b>' +
-          '<button type="button" class="btn ghost" id="gcMuNext"' + (isToday ? ' disabled' : '') + '>পরের দিন ›</button>' +
-        '</div>' +
-        '<p class="gc-sub" style="margin-top:10px">দিন শেষে নিজের হিসাব নিজেই নিন — যেসব আমল হয়েছে, টিক দিন। ' +
-        'হযরত উমর (রা.) বলেছেন: "তোমাদের হিসাব নেওয়ার আগেই নিজেদের হিসাব নাও।" (সুনানে তিরমিজি: ২৪৫৯)</p>' +
-        itemsHtml +
-        '<div class="gc-bar-lbl"><span>আজকের স্কোর — ' + bn(score.done) + '/' + bn(score.total) + 'টি আমল</span><b>' + bn(score.pct) + '%</b></div>' +
-        '<div class="gc-bar"><i style="width:' + score.pct + '%"></i></div>' +
-        '<label class="gc-field" style="margin-top:16px">দিনের নোট (ঐচ্ছিক)' +
-          '<small>আজকের ভুল, শিক্ষা বা কালকের পরিকল্পনা লিখে রাখুন।</small>' +
-          '<textarea id="gcMuNote" maxlength="1000" placeholder="যেমন: আজ ফজরে দেরি হয়েছে, কাল আগে ঘুমাব ইনশাআল্লাহ…">' + esc(day.note || '') + '</textarea></label>' +
-        '<p style="margin:12px 0 0"><button type="button" class="btn gold" id="gcMuNoteSave">নোট সংরক্ষণ করুন</button></p>' +
-      '</div>' +
-
-      '<div class="card gc-card">' +
-        '<h3 style="margin-top:0">নিজের আমল যোগ করুন</h3>' +
-        '<div class="gc-row">' +
-          '<input class="search gc-grow" style="margin:0" type="text" id="gcMuNew" maxlength="80" placeholder="যেমন: তাহাজ্জুদ পড়েছি, বই পড়েছি…">' +
-          '<button type="button" class="btn" id="gcMuAdd">যোগ করুন</button>' +
-        '</div>' +
-        '<p class="gc-note">যোগ করা আমল উপরের তালিকায় থাকবে; পাশের "মুছুন" দিয়ে যেকোনো সময় বাদ দেওয়া যাবে।</p>' +
-      '</div>' +
-
-      '<div class="card gc-card">' +
-        '<div class="gc-head"><h3>সপ্তাহের হিসাব</h3><span class="gc-badge">গড় ' + bn(weekPct) + '%</span></div>' +
-        '<div class="gc-week">' + weekHtml + '</div>' +
-        '<p class="gc-note">শেষ ৭ দিনের প্রতিদিনের স্কোর। হিসাব শুধু আপনার ফোনেই থাকে — কারো সঙ্গে ভাগ হয় না।</p>' +
-      '</div>';
-
-    var prev = byId('gcMuPrev'), next = byId('gcMuNext');
-    if (prev) prev.addEventListener('click', function () {
-      muhasabaDateKey = dateKey(addDays(selDate, -1)); renderMuhasaba();
-    });
-    if (next) next.addEventListener('click', function () {
-      var nd = addDays(selDate, 1);
-      muhasabaDateKey = dateKey(nd) >= todayKey() ? null : dateKey(nd);
-      renderMuhasaba();
-    });
-  }
-  function muhasabaPrune(st) {
-    var cutoff = dateKey(addDays(nowHere(), -730));
-    Object.keys(st.days).forEach(function (d) { if (d < cutoff) delete st.days[d]; });
-  }
-  function initMuhasaba() {
-    if (!makeSubview('muhasaba', 'মুহাসাবা — দৈনিক আত্মহিসাব',
-      'প্রতিদিনের আমলের নিজের হিসাব নিজে নিন — চেকলিস্ট, দিনের নোট আর সপ্তাহের স্কোর।')) return;
-    var body = byId('gc-muhasaba-body');
-    body.addEventListener('click', function (e) {
-      var st = muhasabaLoad();
-      var selKey = muhasabaDateKey || todayKey();
-      /* Preserve an unsaved note across re-renders (check/add/delete). */
-      var noteEl = byId('gcMuNote');
-      if (noteEl) {
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].note = noteEl.value.slice(0, 1000);
-      }
-      var chk = e.target.closest('[data-gc-mcheck]');
-      if (chk) {
-        var id = chk.getAttribute('data-gc-mcheck');
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].checks = st.days[selKey].checks || {};
-        if (st.days[selKey].checks[id]) delete st.days[selKey].checks[id];
-        else st.days[selKey].checks[id] = true;
-        muhasabaPrune(st); save('muhasaba', st); renderMuhasaba();
-        return;
-      }
-      var del = e.target.closest('[data-gc-mdel]');
-      if (del) {
-        var did = del.getAttribute('data-gc-mdel');
-        st.items = st.items.filter(function (it) { return it.id !== did; });
-        save('muhasaba', st); renderMuhasaba();
-        toast('আমলটি তালিকা থেকে বাদ দেওয়া হয়েছে');
-        return;
-      }
-      if (e.target.closest('#gcMuNoteSave')) {
-        var note = byId('gcMuNote');
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].note = note ? note.value.slice(0, 1000) : '';
-        muhasabaPrune(st); save('muhasaba', st);
-        toast('নোট সংরক্ষণ করা হয়েছে');
-        return;
-      }
-      if (e.target.closest('#gcMuAdd')) {
-        var inp = byId('gcMuNew');
-        var text = inp ? inp.value.trim() : '';
-        if (!text) { toast('আগে আমলটি লিখুন'); if (inp) inp.focus(); return; }
-        if (st.items.length >= 30) { toast('তালিকায় সর্বোচ্চ ৩০টি আমল রাখা যাবে'); return; }
-        st.items.push({ id: 'custom-' + Date.now().toString(36), t: text.slice(0, 80), custom: true });
-        save('muhasaba', st); renderMuhasaba();
-        toast('আমল যোগ হয়েছে');
-      }
-    });
-    onShow('sub-muhasaba', renderMuhasaba);
-    renderMuhasaba();
-  }
-
-  /* ---------- init (each feature isolated: one failure cannot
-     take down the others or the app) ---------- */
-  /* Home tiles (সেবা): the integrator adds these via FEATURES (see
-     notes); if they are not there yet, append them here so the two
-     subviews are never unreachable. Guarded — never duplicates. */
-  function initTiles() {
-    var tiles = [
-      { sub: 'qaza', ic: 'qaza', t: 'কাযা নামাজ', col: 3, small: 'বাদ যাওয়া নামাজের হিসাব ও ট্র্যাকার' },
-      { sub: 'muhasaba', ic: 'muhasaba', t: 'মুহাসাবা', col: 4, small: 'দৈনিক আত্মহিসাব ও সপ্তাহের স্কোর' }
-    ];
-    var grid = byId('featureGridSeba');
-    if (grid) {
-      tiles.forEach(function (tile) {
-        if (grid.querySelector('[data-sub="' + tile.sub + '"]')) return;
-        var b = el('button', 'htile',
-          '<span class="hic c' + tile.col + '">' + IC[tile.ic] + '</span><span>' + tile.t + '</span>');
-        b.type = 'button';
-        b.setAttribute('data-sub', tile.sub);
-        grid.appendChild(b);
-      });
-      var chip = document.querySelector('.hsec-seba .hchip');
-      if (chip) chip.textContent = bn(grid.querySelectorAll('.htile').length) + 'টি';
-    }
-    var more = byId('moreGrid');
-    if (more) {
-      tiles.forEach(function (tile) {
-        if (more.querySelector('[data-sub="' + tile.sub + '"]')) return;
-        var b = el('button', 'tile',
-          '<span class="ic">' + IC[tile.ic] + '</span>' + tile.t + '<small>' + tile.small + '</small>');
-        b.type = 'button';
-        b.setAttribute('data-sub', tile.sub);
-        more.appendChild(b);
-      });
-    }
-  }
-
-  [initQaza, initQasr, initNafalLive, initMonthlyImage,
-   initDetailed, initExcused, initSunnahFast, initMuhasaba, initTiles
-  ].forEach(function (fn) { try { fn(); } catch (e) {} });
-})();
-
-</script>
-
-<script>
-/* ===== 1.0.3 features group D ===== */
-/* ============================================================
-   Muslim Path v1.0.3 — Group D (learning/content)
-   13 নামাজ শিক্ষা সম্প্রসারণ | 16 সীরাত টাইমলাইন
-   17 কুরআনি শব্দ ফ্ল্যাশকার্ড | 23 শিশুদের বিভাগ
-   24 আসমাউল হুসনা অডিও ও মুখস্থ মোড
-   Paste as ONE <script> block at end of body, AFTER the main
-   script (needs globals bn, $, esc, toast, NAMES99, KALIMAS).
-   Self-mounting + idempotent. No index edits required.
-   ============================================================ */
-(function () {
-  'use strict';
-  if (window.__gdGroupD) return;
-  window.__gdGroupD = true;
-
-  function B(n) { return (typeof bn === 'function') ? bn(n) : String(n); }
-  function E(s) { return (typeof esc === 'function') ? esc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  function T(m) { if (typeof toast === 'function') toast(m); }
-  function el(id) { return document.getElementById(id); }
-  function store(k, v) { try { if (v === undefined) { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
-  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function svgIcon(paths) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
-  var ICON_FLASH = svgIcon('<rect x="7" y="7" width="13" height="13" rx="2.5"/><path d="M17 7V5.5A1.5 1.5 0 0 0 15.5 4h-9A1.5 1.5 0 0 0 5 5.5v9A1.5 1.5 0 0 0 6.5 16H7"/><path d="M10.5 11.5h6M10.5 15h4"/>');
-  var ICON_KIDS = svgIcon('<path d="M12 6.2C10.1 4.7 7.4 4.2 4.5 4.5v13.4c2.9-.3 5.6.2 7.5 1.7 1.9-1.5 4.6-2 7.5-1.7V4.5c-2.9-.3-5.6.2-7.5 1.7z"/><path d="M12 6.2v13.4"/><path d="M12 9.2l.85 1.75 1.95.3-1.4 1.4.35 1.95L12 13.65l-1.75.95.35-1.95-1.4-1.4 1.95-.3z"/>');
-
-  /* ==========================================================
-     13. নামাজ শিক্ষা ধাপে ধাপে সম্প্রসারণ
-     Mount: appended inside #sub-shikkha, after #shikkhaBody.
-     (Existing SHIKKHA already covers ওযু/রাকাত/মূল ধাপ/সংক্ষেপে
-     গোসল-তায়াম্মুম-জানাজা-ঈদ; this adds posture drawings +
-     the missing detailed guides. হানাফি মত stated explicitly.)
-     ========================================================== */
-  function posture(kind) {
-    var g = '<path d="M6 54h52" stroke-width="2"/>';
-    var body = '';
-    if (kind === 'stand') body = '<circle cx="32" cy="10" r="5"/><path d="M32 15v20"/><path d="M32 20l-8 7 8 3 8-3-8-7"/><path d="M32 35l-6 19M32 35l6 19"/>';
-    if (kind === 'ruku') body = '<circle cx="14" cy="18" r="5"/><path d="M18 20h24"/><path d="M24 20l-2 14M38 20l2 14"/><path d="M42 20l-3 16-4 18M42 20l5 17 3 17"/>';
-    if (kind === 'sujud') body = '<circle cx="12" cy="46" r="5"/><path d="M16 48l16-10 12 2"/><path d="M20 50l-4 4M26 46l-2 8"/><path d="M44 40l6 8-2 6M44 40l10 6 4 8"/>';
-    if (kind === 'sit') body = '<circle cx="30" cy="10" r="5"/><path d="M30 15v18"/><path d="M30 20l-9 10 7 4M30 20l9 10-7 4"/><path d="M30 33l-14 12h26M30 33l14 12H18"/>';
-    return '<svg class="gd-posture" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + g + '</svg>';
-  }
-  function acc(title, html, open) {
-    return '<details class="acc"' + (open ? ' open' : '') + '><summary>' + title + '</summary><div class="body">' + html + '</div></details>';
-  }
-  function mountShikkha() {
-    var host = el('sub-shikkha');
-    if (!host || el('gdShikkhaExtra')) return;
-    var d = document.createElement('div');
-    d.id = 'gdShikkhaExtra';
-    d.innerHTML =
-      '<h3 class="gd-h">আরও বিস্তারিত গাইড (হানাফি মাজহাব অনুযায়ী)</h3>' +
-      '<p class="sub">নিচের অংশগুলোতে যেখানে মাজহাবভেদে মতভেদ আছে, সেখানে হানাফি মত স্পষ্টভাবে লিখে দেওয়া হয়েছে।</p>' +
-
-      acc('নামাজের ভঙ্গি — ছবিসহ ধাপে ধাপে', '' +
-        '<p class="sub">সহজ রেখাচিত্রে চারটি মূল ভঙ্গি। ছবি দেখে ভঙ্গি মিলিয়ে অনুশীলন করুন।</p>' +
-        '<div class="gd-postures">' +
-          '<figure>' + posture('stand') + '<figcaption><b>১. কিয়াম (দাঁড়ানো)</b><span>সোজা হয়ে দাঁড়ান। পুরুষ হাত বাঁধবেন নাভির নিচে, মহিলা বুকের ওপর (হানাফি মত)। দৃষ্টি সিজদার জায়গায়।</span></figcaption></figure>' +
-          '<figure>' + posture('ruku') + '<figcaption><b>২. রুকু</b><span>পিঠ সমান রেখে ঝুঁকুন, হাঁটু হাতে ধরুন। কমপক্ষে তিনবার: সুবহানা রাব্বিয়াল আজিম।</span></figcaption></figure>' +
-          '<figure>' + posture('sujud') + '<figcaption><b>৩. সিজদা</b><span>কপাল, নাক, দুই হাত, দুই হাঁটু ও পায়ের আঙুল মাটিতে। কমপক্ষে তিনবার: সুবহানা রাব্বিয়াল আ\'লা।</span></figcaption></figure>' +
-          '<figure>' + posture('sit') + '<figcaption><b>৪. বৈঠক (বসা)</b><span>বাম পায়ের ওপর বসুন, ডান পা খাড়া রাখুন (পুরুষ)। তাশাহহুদে আঙুল দিয়ে ইশারা করুন।</span></figcaption></figure>' +
-        '</div>' +
-        '<ol class="steps">' +
-        '<li><b>তাকবিরে তাহরিমা:</b> পুরুষ দুই হাত কান পর্যন্ত, মহিলা কাঁধ পর্যন্ত উঠিয়ে "আল্লাহু আকবার" (হানাফি মত)।</li>' +
-        '<li><b>সানা, আউজুবিল্লাহ, বিসমিল্লাহ</b> মনে মনে পড়ে সূরা ফাতিহা ও অন্য সূরা পড়ুন। ফাতিহা শেষে মনে মনে "আমিন" (হানাফি মত: অনুচ্চ স্বরে)।</li>' +
-        '<li><b>রুকু → কওমা:</b> "সামিআল্লাহু লিমান হামিদাহ" বলে সোজা দাঁড়ান, "রাব্বানা লাকাল হামদ" বলুন।</li>' +
-        '<li><b>দুই সিজদা</b> ও মাঝখানে জলসা (বসা)। দ্বিতীয় রাকাত একইভাবে।</li>' +
-        '<li><b>শেষ বৈঠকে</b> তাশাহহুদ, দরুদে ইবরাহিম ও দোয়া মাসুরা পড়ে ডানে-বামে সালাম ফেরান।</li></ol>') +
-
-      acc('গোসল — ফরজ, সুন্নাত তরিকা ও সতর্কতা', '' +
-        '<p><b>গোসল ফরজ হয়:</b> বীর্যপাত (স্বপ্নদোষসহ), স্বামী-স্ত্রীর মিলন, হায়েজ ও নিফাস শেষ হলে। জুমা, দুই ঈদ ও হজের দিনে গোসল সুন্নাত।</p>' +
-        '<p><b>ফরজ তিনটি:</b> (১) গড়গড়াসহ কুলি, (২) নাকের নরম অংশ পর্যন্ত পানি পৌঁছানো, (৩) সারা শরীরে পানি পৌঁছানো — একটি চুলের গোড়াও শুকনো থাকলে গোসল হবে না।</p>' +
-        '<ol class="steps"><li>বিসমিল্লাহ বলে দুই হাত ধুয়ে লজ্জাস্থান ও নাপাকি ধুয়ে নিন।</li>' +
-        '<li>নামাজের ওযুর মতো পূর্ণ ওযু করুন (পা পরে ধুলেও চলবে)।</li>' +
-        '<li>মাথায় তিনবার পানি ঢেলে চুলের গোড়া ভেজান।</li>' +
-        '<li>প্রথমে ডান কাঁধ, তারপর বাম কাঁধে পানি ঢেলে সারা শরীর ঘষে ধুয়ে নিন।</li>' +
-        '<li>আঙুলের ফাঁক, কানের ভাঁজ, নাভি ও শরীরের ভাঁজে পানি পৌঁছেছে কিনা নিশ্চিত হোন।</li></ol>' +
-        '<p class="sub">হানাফি মত: গোসলের মধ্যে ওযুর অঙ্গগুলো ধোয়া হয়ে গেলে আলাদা ওযু লাগে না, যদি ওযু ভঙ্গের কারণ না ঘটে।</p>') +
-
-      acc('তায়াম্মুম — কখন, কী দিয়ে, কীভাবে', '' +
-        '<p>পানি না পেলে বা পানি ব্যবহারে অসুস্থতা বেড়ে যাওয়ার আশঙ্কা থাকলে তায়াম্মুম ওযু ও গোসলের বিকল্প (সূরা আন-নিসা: ৪৩; সূরা আল-মায়িদা: ৬)।</p>' +
-        '<ol class="steps"><li>নিয়ত করে বিসমিল্লাহ পড়ুন।</li>' +
-        '<li>দুই হাত পবিত্র মাটি/ধুলাবালিযুক্ত জিনিসে মেরে ঝেড়ে সারা মুখ মাসেহ করুন।</li>' +
-        '<li>আবার হাত মেরে প্রথমে ডান হাত, তারপর বাম হাত কনুইসহ মাসেহ করুন।</li></ol>' +
-        '<p><b>হানাফি মত:</b> মাটি, বালি, পাথর, চুনা — মাটিজাতীয় পবিত্র জিনিস দিয়ে তায়াম্মুম হয়। এক তায়াম্মুমে একাধিক নামাজ পড়া যায়; ওযু ভঙ্গের কারণ ঘটলে বা পানি পাওয়া গেলে তায়াম্মুম ভেঙে যায়।</p>') +
-
-      acc('জানাজার নামাজ — বিস্তারিত', '' +
-        '<p>জানাজা ফরজে কিফায়া। রুকু-সিজদা নেই; দাঁড়িয়ে চার তাকবিরে আদায় হয়। ইমাম পুরুষ মৃতের মাথা বরাবর, মহিলা মৃতের মাঝ বরাবর দাঁড়াবেন (হানাফি মত)।</p>' +
-        '<ol class="steps"><li><b>প্রথম তাকবির:</b> হাত বেঁধে সানা ("ওয়া জাল্লা সানাউকা"সহ)।</li>' +
-        '<li><b>দ্বিতীয় তাকবির:</b> হাত না উঠিয়ে দরুদে ইবরাহিম।</li>' +
-        '<li><b>তৃতীয় তাকবির:</b> মৃতের জন্য দোয়া। প্রাপ্তবয়স্কের দোয়া মূল অংশে দেওয়া আছে (সহিহ মুসলিম: ৯৬৩)।</li>' +
-        '<li><b>চতুর্থ তাকবির:</b> ডানে-বামে সালাম।</li></ol>' +
-        '<p><b>নাবালক মৃতের দোয়া (তৃতীয় তাকবিরের পর):</b></p>' +
-        '<p class="ar">اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطًا وَاجْعَلْهُ لَنَا أَجْرًا وَذُخْرًا وَاجْعَلْهُ لَنَا شَافِعًا وَمُشَفَّعًا</p>' +
-        '<p>অর্থ: হে আল্লাহ! তাকে আমাদের জন্য অগ্রগামী, প্রতিদান ও সঞ্চয় বানান এবং আমাদের জন্য সুপারিশকারী বানান যার সুপারিশ কবুল করা হবে। (মেয়ের ক্ষেত্রে সর্বনাম বদলে পড়া হয়।)</p>' +
-        '<p class="sub">হানাফি মত: জানাজায় সূরা ফাতিহা কিরাত হিসেবে পড়া হয় না; দোয়ার নিয়তে পড়লে ভিন্ন কথা।</p>') +
-
-      acc('ঈদের নামাজ ও তাকবিরে তাশরিক', '' +
-        '<p>দুই ঈদের নামাজ <b>ওয়াজিব</b> (হানাফি মত), দুই রাকাত, মোট ছয়টি অতিরিক্ত তাকবির: প্রথম রাকাতে সানার পর তিনটি, দ্বিতীয় রাকাতে কিরাতের পর রুকুর আগে তিনটি। খুতবা নামাজের পরে; শোনা ওয়াজিবের কাছাকাছি গুরুত্বপূর্ণ।</p>' +
-        '<p><b>ঈদুল ফিতরে:</b> নামাজের আগেই ফিতরা আদায় করুন, খেজুর/মিষ্টি খেয়ে যান, এক পথে গিয়ে অন্য পথে ফিরুন। <b>ঈদুল আজহায়:</b> নামাজের আগে না খাওয়া মুস্তাহাব, নামাজের পর কুরবানি।</p>' +
-        '<p><b>তাকবিরে তাশরিক (হানাফি মত: ওয়াজিব):</b> ৯ জিলহজ ফজর থেকে ১৩ জিলহজ আসর পর্যন্ত প্রত্যেক ফরজ নামাজের পর একবার উচ্চস্বরে (পুরুষ) পড়ুন:</p>' +
-        '<p class="ar">اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ</p>') +
-
-      acc('বিতর নামাজ — কুনুতসহ (হানাফি মত: ওয়াজিব)', '' +
-        '<p>এশার পর তিন রাকাত, এক সালামে (হানাফি মত: ওয়াজিব)। তৃতীয় রাকাতে ফাতিহা ও সূরার পর তাকবির বলে হাত বেঁধে দোয়া কুনুত পড়ুন, তারপর রুকু।</p>' +
-        '<p class="ar">اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ</p>' +
-        '<p>অর্থ: হে আল্লাহ! আমরা আপনার সাহায্য চাই, ক্ষমা চাই, আপনার ওপর ঈমান আনি ও ভরসা করি, আপনার উত্তম প্রশংসা করি, শুকরিয়া আদায় করি, অকৃতজ্ঞ হই না; আর যে আপনার নাফরমানি করে তাকে ছেড়ে দিই। হে আল্লাহ! আমরা আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকেই ছুটি ও তৎপর হই, আপনার রহমতের আশা করি ও আজাবকে ভয় করি। নিশ্চয় আপনার আজাব কাফিরদের ওপর আপতিত হবে।</p>' +
-        '<p class="sub">কুনুত মুখস্থ না থাকলে "রাব্বানা আতিনা ফিদ্দুনিয়া হাসানাহ..." দোয়া পড়লেও চলবে; তবে কুনুত শেখা জরুরি। বিতর ছুটে গেলে কাযা পড়া ওয়াজিব (হানাফি মত)।</p>') +
-
-      acc('ইস্তিখারা — সিদ্ধান্তের নামাজ ও দোয়া', '' +
-        '<p>বৈধ কোনো কাজে সিদ্ধান্ত নিতে দ্বিধা হলে দুই রাকাত নফল নামাজ পড়ে নিচের দোয়া পড়ুন। "হাযাল আমর" বলার জায়গায় নিজের কাজটির কথা মনে মনে ভাবুন (সহিহ বুখারি: ১১৬৬)।</p>' +
-        '<p class="ar">اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ وَتَعْلَمُ وَلَا أَعْلَمُ وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَٰذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَٰذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ</p>' +
-        '<p>অর্থ: হে আল্লাহ! আপনার জ্ঞানের মাধ্যমে আমি আপনার কাছে কল্যাণ চাই, আপনার ক্ষমতার মাধ্যমে শক্তি চাই এবং আপনার মহা অনুগ্রহ প্রার্থনা করি। আপনি ক্ষমতাবান, আমি অক্ষম; আপনি জানেন, আমি জানি না; আপনিই অদৃশ্যের মহাজ্ঞানী। হে আল্লাহ! যদি আপনার জ্ঞানে এ কাজটি আমার দ্বীন, জীবিকা ও পরিণামের জন্য কল্যাণকর হয়, তবে তা আমার জন্য নির্ধারণ করুন, সহজ করুন ও তাতে বরকত দিন। আর যদি তা আমার জন্য অকল্যাণকর হয়, তবে তা আমার থেকে ও আমাকে তা থেকে সরিয়ে দিন; যেখানেই কল্যাণ থাকুক তা আমার জন্য নির্ধারণ করুন এবং তাতে আমাকে সন্তুষ্ট করুন।</p>' +
-        '<p class="sub">ইস্তিখারার পর স্বপ্ন দেখা শর্ত নয়; মন যেদিকে ঝোঁকে ও কাজ সহজ হয়, সেদিকেই এগোন। প্রয়োজনে কয়েক দিন করা যায়। হারাম বা ফরজ কাজে ইস্তিখারা হয় না।</p>') +
-
-      acc('তাহাজ্জুদ — রাতের নামাজের গাইড', '' +
-        '<p>এশার পর ঘুমিয়ে শেষ রাতে উঠে পড়া নফল নামাজই তাহাজ্জুদ। রাতের শেষ তৃতীয়াংশে আল্লাহ বান্দার দোয়া কবুলের ঘোষণা দেন (সহিহ বুখারি: ১১৪৫; সহিহ মুসলিম: ৭৫৮)।</p>' +
-        '<ol class="steps"><li>দুই রাকাত করে যত রাকাত সম্ভব পড়ুন; রাসূলুল্লাহ ﷺ সাধারণত আট রাকাত তাহাজ্জুদ পড়তেন, তারপর বিতর।</li>' +
-        '<li>কিরাত ধীরে, অর্থ বুঝে পড়ুন; রুকু-সিজদায় বেশি দোয়া করুন।</li>' +
-        '<li>বিতর রাতের শেষ নামাজ রাখুন — তাহাজ্জুদ পড়ার ইচ্ছা থাকলে বিতর পরে পড়ুন, অনিশ্চিত হলে এশার সঙ্গেই পড়ে নিন।</li>' +
-        '<li>ঘুম থেকে উঠে মিসওয়াক ও ওযু করে দুই রাকাত হালকা নামাজ দিয়ে শুরু করা সুন্নাত।</li></ol>' +
-        '<p class="sub">অল্প হলেও নিয়মিত করুন: "আল্লাহর কাছে সবচেয়ে প্রিয় আমল, যা নিয়মিত করা হয়, পরিমাণে অল্প হলেও" (সহিহ বুখারি: ৬৪৬৪)।</p>') +
-
-      acc('ইশরাক ও চাশত (দুহা) — সময় ও রাকাত', '' +
-        '<p><b>ইশরাক:</b> ফজর জামাতে পড়ে জায়নামাজে বসে যিকির করে সূর্য ওঠার পর (মাকরূহ সময় শেষে, আনুমানিক সূর্যোদয়ের ১৫–২০ মিনিট পর) দুই রাকাত পড়লে পূর্ণ হজ ও উমরার সওয়াবের হাদিস এসেছে (সুনানে তিরমিযি: ৫৮৬)।</p>' +
-        '<p><b>চাশত / সালাতুদ দুহা:</b> সকাল গড়িয়ে যোহরের আগ পর্যন্ত পড়া যায়; উত্তম সময় রোদ তেজ হলে (সহিহ মুসলিম: ৭৪৮)। দুই থেকে আট রাকাত; রাসূলুল্লাহ ﷺ দুহা চার রাকাত পড়তেন, কখনো বাড়াতেন (সহিহ মুসলিম: ৭১৯)। প্রতিদিনের সদকার বিকল্প হিসেবে দুই রাকাত দুহাই যথেষ্ট (সহিহ মুসলিম: ৭২০)।</p>' +
-        '<p class="sub">সতর্কতা: সূর্যোদয়, ঠিক দ্বিপ্রহর ও সূর্যাস্তের মাকরূহ সময়ে নফল নামাজ পড়বেন না (হানাফি মত)।</p>');
-    host.appendChild(d);
-  }
-
-  /* ==========================================================
-     16. সীরাত টাইমলাইন + সাহাবি পরিচিতি + দৈনিক প্রশ্ন
-     Mount: appended inside #view-nobi, after #nobiList.
-     Hidden while a prophet-bio detail is open (observer).
-     ========================================================== */
-  var SEERAH = [
-    ['আনুমানিক ৫৭০ খ্রি.', 'জন্ম', 'আমুল ফিল (হাতির বছর) রবিউল আউয়াল মাসে মক্কায় জন্ম। জন্মের আগেই পিতা আবদুল্লাহ ইন্তেকাল করেন; মা আমিনা।'],
-    ['শৈশব', 'হালিমা (রা.)-এর কাছে', 'মরুভূমির বনু সাদ গোত্রে হালিমা সাদিয়ার কাছে দুধপান ও লালন-পালন — আরবের প্রথা অনুযায়ী।'],
-    ['আনুমানিক ৬ বছর বয়সে', 'মায়ের ইন্তেকাল', 'মদিনা থেকে ফেরার পথে আবওয়া নামক স্থানে মা আমিনা ইন্তেকাল করেন। দাদা আবদুল মুত্তালিবের তত্ত্বাবধানে আসেন।'],
-    ['আনুমানিক ৮ বছর বয়সে', 'দাদার ইন্তেকাল', 'দাদার পর চাচা আবু তালিবের তত্ত্বাবধানে বড় হন।'],
-    ['যৌবন', 'আল-আমিন উপাধি', 'সততা ও আমানতদারির জন্য মক্কাবাসী তাঁকে "আল-আমিন" (বিশ্বাসী) বলত। বাণিজ্য সফরে সিরিয়া যান।'],
-    ['আনুমানিক ৫৯৫ খ্রি. (২৫ বছর)', 'খাদিজা (রা.)-এর সঙ্গে বিবাহ', 'খাদিজা বিনতে খুওয়াইলিদ (রা.)-এর সঙ্গে বিবাহ। তিনি নবুওয়াতের পর প্রথম ঈমান আনেন।'],
-    ['আনুমানিক ৬০৫ খ্রি. (৩৫ বছর)', 'হাজরে আসওয়াদ স্থাপন', 'কাবা সংস্কারের সময় কালো পাথর বসানো নিয়ে গোত্রগুলোর বিবাদ তাঁর প্রজ্ঞাপূর্ণ সমাধানে মিটে যায়।'],
-    ['৬১০ খ্রি. (৪০ বছর)', 'নবুওয়াত লাভ', 'হেরা গুহায় প্রথম ওহি: সূরা আল-আলাকের প্রথম আয়াতসমূহ। প্রথম ঈমান আনেন খাদিজা (রা.), আবু বকর (রা.), আলি (রা.) ও যায়েদ (রা.)।'],
-    ['নবুওয়াতের ১–৩ বছর', 'গোপন দাওয়াত', 'তিন বছর গোপনে দাওয়াত; দারুল আরকামে মুসলিমদের মিলন।'],
-    ['নবুওয়াতের ৪র্থ বছর থেকে', 'প্রকাশ্য দাওয়াত ও নির্যাতন', 'সাফা পাহাড় থেকে প্রকাশ্য আহ্বান। কুরাইশের বিরোধিতা ও দুর্বল মুসলিমদের ওপর নির্যাতন শুরু।'],
-    ['আনুমানিক ৬১৫ খ্রি.', 'হাবশায় হিজরত', 'নির্যাতিত মুসলিমদের একদল ন্যায়পরায়ণ বাদশাহ নাজাশির দেশ হাবশায় (আবিসিনিয়া) আশ্রয় নেন।'],
-    ['আনুমানিক ৬১৬–৬১৯ খ্রি.', 'শিআবে আবু তালিবে বয়কট', 'বনু হাশিম ও বনু মুত্তালিবকে সামাজিক বয়কট; কঠিন কষ্টের তিন বছর।'],
-    ['আনুমানিক ৬১৯ খ্রি.', 'আমুল হুযন (দুঃখের বছর)', 'খাদিজা (রা.) ও চাচা আবু তালিবের ইন্তেকাল। এরপর তায়েফে দাওয়াত ও সেখানকার লোকদের দুর্ব্যবহার; ফেরার পথে আল্লাহর কাছে প্রসিদ্ধ দোয়া।'],
-    ['সময় নিয়ে মতভেদ আছে', 'ইসরা ও মিরাজ', 'রাতের সফরে মসজিদে হারাম থেকে মসজিদে আকসা (ইসরা) ও ঊর্ধ্বারোহণ (মিরাজ); পাঁচ ওয়াক্ত নামাজ ফরজ হয়।'],
-    ['৬২১–৬২২ খ্রি.', 'আকাবার বাইআত', 'মদিনার (ইয়াসরিব) প্রতিনিধিদের সঙ্গে দুই দফা বাইআত; মুসআব ইবনে উমাইর (রা.) মদিনায় দাওয়াতে যান।'],
-    ['৬২২ খ্রি. (১ হিজরি)', 'মদিনায় হিজরত', 'আবু বকর (রা.)-কে সঙ্গে নিয়ে হিজরত; সাওর গুহায় তিন রাত। মদিনায় মসজিদে নববি নির্মাণ, মুহাজির-আনসার ভ্রাতৃত্ব ও মদিনা সনদ।'],
-    ['২ হিজরি', 'কিবলা পরিবর্তন ও বদর', 'কিবলা বাইতুল মুকাদ্দাস থেকে কাবার দিকে পরিবর্তিত হয়। রমজানে বদরের যুদ্ধে মুসলিমদের বিজয়।'],
-    ['৩ হিজরি', 'উহুদের যুদ্ধ', 'তীরন্দাজদের অবস্থান ছাড়ায় মুসলিমদের ক্ষতি; হামজা (রা.)সহ অনেকে শহিদ হন।'],
-    ['৫ হিজরি', 'খন্দকের যুদ্ধ', 'সালমান ফারসি (রা.)-এর পরামর্শে মদিনার চারপাশে পরিখা খনন; সম্মিলিত বাহিনী ব্যর্থ হয়ে ফিরে যায়।'],
+নন; সম্মিলিত বাহিনী ব্যর্থ হয়ে ফিরে যায়।'],
     ['৬ হিজরি', 'হুদাইবিয়ার সন্ধি', 'কুরাইশের সঙ্গে দশ বছরের শান্তিচুক্তি; কুরআনে একে "স্পষ্ট বিজয়" বলা হয়েছে (সূরা আল-ফাতহ: ১)।'],
     ['৭ হিজরি', 'খায়বার ও রাজাদের কাছে চিঠি', 'খায়বার বিজয়। রোম, পারস্য, হাবশাসহ বিভিন্ন রাজা-শাসকের কাছে ইসলামের দাওয়াতপত্র পাঠানো হয়।'],
     ['৮ হিজরি', 'মুতার যুদ্ধ ও মক্কা বিজয়', 'মুতায় বাইজেন্টাইন বাহিনীর মুখোমুখি। রমজানে রক্তপাতহীনভাবে মক্কা বিজয়; সাধারণ ক্ষমা ঘোষণা। এরপর হুনাইনের যুদ্ধ।'],
     ['৯ হিজরি', 'তাবুক অভিযান', 'রোমানদের বিরুদ্ধে কঠিন গরমে তাবুক অভিযান; "আমুল উফুদ" — বিভিন্ন গোত্রের প্রতিনিধিদল মদিনায় আসে।'],
     ['১০ হিজরি', 'বিদায় হজ', 'একমাত্র হজ আদায়; আরাফার ময়দানে বিদায় খুতবায় মানবাধিকার, নারীর হক ও সুদের বিলোপের ঘোষণা।'],
     ['১১ হিজরি, রবিউল আউয়াল', 'ইন্তেকাল', 'মদিনায় ইন্তেকাল করেন; আয়েশা (রা.)-এর ঘরেই দাফন করা হয়। তারিখ নিয়ে সীরাতগ্রন্থে মতভেদ আছে (অধিকাংশের মতে ১২ রবিউল আউয়াল)।']
+  ];
+  /* extra timeline events merged in chronological place at render */
+  var SEERAH_EXTRA = [
+    ['আনুমানিক ১২ বছর বয়সে', 'সিরিয়া সফর', 'চাচা আবু তালিবের সঙ্গে বাণিজ্য কাফেলায় সিরিয়া যান।'],
+    ['আনুমানিক ২০ বছর বয়সে', 'হিলফুল ফুজুল', 'মজলুমের পাশে দাঁড়ানোর সেবামূলক চুক্তিতে অংশ নেন; পরে বলেছেন, ইসলামের যুগে ডাক পেলেও সাড়া দিতেন।'],
+    ['নবুওয়াতের ৫ম বছর', 'হামজা ও ওমরের (রা.) ইসলাম গ্রহণ', 'হামজা (রা.) ও ওমর ইবনুল খাত্তাবের (রা.) ইসলাম গ্রহণে মুসলিমরা শক্তি পান; ওমর (রা.)-এর পর প্রকাশ্যে কাবায় নামাজ পড়া শুরু হয়।'],
+    ['১ হিজরি', 'আযান ও মসজিদে নববি', 'মদিনায় মসজিদে নববি নির্মাণ সম্পন্ন; বিলাল (রা.) প্রথম মুয়াজ্জিন।'],
+    ['২ হিজরি', 'রমজানের রোজা ফরজ', 'রোজা ও যাকাতের বিধান চালু হয়; ঈদুল ফিতর ও ঈদুল আজহার নামাজ শুরু।'],
+    ['৪ হিজরি', 'বনু নাজিরের বহিষ্কার', 'চুক্তিভঙ্গের কারণে বনু নাজির গোত্র মদিনা ছাড়তে বাধ্য হয়; সূরা আল-হাশরে এর বর্ণনা আছে।'],
+    ['৫ হিজরি', 'বনু কুরাইজা', 'খন্দকের যুদ্ধে পেছন থেকে আক্রমণের ষড়যন্ত্রের পর বনু কুরাইজার বিচার হয় সাদ ইবনে মুআযের (রা.) ফয়সালায়।'],
+    ['৬ হিজরি', 'রাজাদের কাছে দাওয়াতপত্র', 'হুদাইবিয়ার পর রোমের হিরাক্লিয়াস, পারস্যের কিসরা, হাবশার নাজাশিসহ শাসকদের কাছে ইসলামের দাওয়াতপত্র পাঠানো হয়।'],
+    ['৮ হিজরি', 'হুনাইন ও তায়েফ', 'মক্কা বিজয়ের পর হুনাইনে প্রথমে বিপর্যয়, পরে বিজয়; তায়েফ অবরোধ শেষে তাদের জন্য হিদায়াতের দোয়া করেন।'],
+    ['১০ হিজরি', 'আরাফার খুতবা', 'বিদায় হজে আরাফার ময়দানে ঐতিহাসিক ভাষণ; দ্বীনের পূর্ণতার আয়াত নাযিল (সূরা আল-মায়িদা: ৩)।']
   ];
   var SAHABI = [
     ['আবু বকর সিদ্দিক (রা.)', 'প্রথম খলিফা। পুরুষদের মধ্যে প্রথম ঈমান আনেন; হিজরতের সঙ্গী, গুহার সাথি। খিলাফতকালে কুরআন সংকলনের উদ্যোগ নেন।'],
@@ -632,25 +59,72 @@
     ['"আমুল হুযন" বলতে কোন বছর বোঝায়?', 'খাদিজা (রা.) ও আবু তালিবের ইন্তেকালের বছর (আনুমানিক নবুওয়াতের ১০ম বছর)।'],
     ['রাসূলুল্লাহ ﷺ-এর দাফন কোথায় হয়?', 'মদিনায় আয়েশা (রা.)-এর ঘরে, যেখানে তিনি ইন্তেকাল করেন।']
   ];
+
+  /* Seerah expansion (Khalilur, 2026-12-14): chapters by period,
+     character, family and last days — fuller detail, sources,
+     আনুমানিক where dates are disputed. No images. */
+  var SEERAH_CHAPTERS = [
+    ['প্রথম অধ্যায়: জন্ম ও শৈশব (আনুমানিক ৫৭০–৫৭৬ খ্রি.)',
+     'হাতির বছরে (আমুল ফিল) রবিউল আউয়াল মাসে মক্কায় জন্ম; জন্মের তারিখ নিয়ে মতভেদ আছে, প্রসিদ্ধ মত ১২ রবিউল আউয়াল। পিতা আবদুল্লাহ জন্মের আগেই ইন্তেকাল করেন। আরবের প্রথা অনুযায়ী শিশুকালে বনু সাদ গোত্রে হালিমা সাদিয়ার (রা.) কাছে দুধপান ও লালন-পালন। মা আমিনা তাঁকে নিয়ে মদিনায় মামাবাড়ি যান; ফেরার পথে আবওয়ায় মায়ের ইন্তেকাল (আনুমানিক ৬ বছর বয়সে)। এরপর দাদা আবদুল মুত্তালিব, তাঁর ইন্তেকালের পর চাচা আবু তালিবের তত্ত্বাবধান। ছোটবেলায় মেষ চরাতেন — নবীদের সাধারণ অভ্যাস ছিল মেষ চরানো (সহিহ বুখারি: ২২৬২)।'],
+    ['দ্বিতীয় অধ্যায়: যৌবন ও বিবাহ (আনুমানিক ৫৮২–৬১০ খ্রি.)',
+     'কিশোর বয়সে চাচার সঙ্গে বাণিজ্য সফরে সিরিয়া যান। সততা ও আমানতদারির জন্য মক্কাবাসী উপাধি দেয় "আল-আমিন"। ২৫ বছর বয়সে খাদিজা বিনতে খুওয়াইলিদের (রা.) সঙ্গে বিবাহ; তিনি ছিলেন সম্ভ্রান্ত ও ধনাঢ্য ব্যবসায়ী নারী। হিলফুল ফুজুল নামক সেবামূলক চুক্তিতে অংশ নেন, যার উদ্দেশ্য ছিল মজলুমের পাশে দাঁড়ানো। ৩৫ বছর বয়সে কাবা সংস্কারের সময় হাজরে আসওয়াদ বসানো নিয়ে গোত্রগুলোর বিবাদে তাঁর প্রজ্ঞাপূর্ণ সমাধানে রক্তপাত এড়ানো যায়। নবুওয়াতের আগে হেরা গুহায় নির্জনে ইবাদত ও চিন্তায় সময় কাটাতেন।'],
+    ['তৃতীয় অধ্যায়: মক্কি জীবন — নবুওয়াত ও দাওয়াত (৬১০–৬২২ খ্রি.)',
+     '৪০ বছর বয়সে হেরা গুহায় প্রথম ওহি নাযিল হয়: "ইকরা বিসমি রাব্বিকাল্লাজি খালাক" (সূরা আল-আলাক: ১–৫)। প্রথম ঈমান আনেন খাদিজা (রা.); পুরুষদের মধ্যে আবু বকর (রা.), শিশুদের মধ্যে আলি (রা.), মুক্তদাসদের মধ্যে যায়েদ (রা.)। তিন বছর গোপন দাওয়াত, তারপর সাফা পাহাড় থেকে প্রকাশ্য আহ্বান। কুরাইশের বিরোধিতা, উপহাস ও নির্যাতন বাড়তে থাকে; দুর্বল মুসলিমদের একদল হাবশায় হিজরত করেন। বনু হাশিমের ওপর তিন বছরের সামাজিক বয়কট (শিআবে আবু তালিব)। আমুল হুযনে (দুঃখের বছর) খাদিজা (রা.) ও আবু তালিবের ইন্তেকাল। তায়েফে দাওয়াতে গিয়ে পাথর নিক্ষেপের শিকার হন, তবু তাদের ধ্বংসের দোয়া না করে হিদায়াতের দোয়া করেন। ইসরা ও মিরাজে পাঁচ ওয়াক্ত নামাজ ফরজ হয় (সময় নিয়ে মতভেদ আছে)। আকাবার দুই বাইআতের মাধ্যমে মদিনায় ইসলামের ভিত্তি তৈরি হয়।'],
+    ['চতুর্থ অধ্যায়: হিজরত ও মদিনায় রাষ্ট্র গঠন (১ হিজরি)',
+     'আবু বকরকে (রা.) সঙ্গে নিয়ে মদিনায় হিজরত; সাওর গুহায় তিন রাত অবস্থান — কুরআনে এই ঘটনার উল্লেখ আছে (সূরা আত-তাওবা: ৪০)। মদিনায় পৌঁছে মসজিদে নববি নির্মাণ, মুহাজির ও আনসারের মধ্যে ভ্রাতৃত্ব বন্ধন, এবং মুসলিম-অমুসলিম সবার অধিকার সংরক্ষণে মদিনা সনদ প্রণয়ন। আযানের বিধান চালু হয়। ২ হিজরিতে কিবলা বাইতুল মুকাদ্দাস থেকে কাবার দিকে পরিবর্তিত হয় এবং রমজানের রোজা ফরজ হয়।'],
+    ['পঞ্চম অধ্যায়: মাদানি জীবন — যুদ্ধ ও শান্তি (২–৮ হিজরি)',
+     'বদর (২ হিজরি): ৩১৩ জন মুসলিমের বিজয়; বন্দিদের সঙ্গে মানবিক আচরণ ও মুক্তিপণে শিক্ষাদানের শর্ত। উহুদ (৩ হিজরি): তীরন্দাজদের অবস্থান ছাড়ায় ক্ষতি, হামজা (রা.) শহিদ। বনু নাজিরের বহিষ্কার। খন্দক (৫ হিজরি): সালমান ফারসির (রা.) পরামর্শে পরিখা খনন, সম্মিলিত বাহিনীর ব্যর্থতা। হুদাইবিয়া (৬ হিজরি): আপাত কঠিন শর্তে সন্ধি, যাকে কুরআন "স্পষ্ট বিজয়" বলেছে (সূরা আল-ফাতহ: ১); এরপর শান্তিপূর্ণ দাওয়াতে ইসলাম দ্রুত ছড়িয়ে পড়ে এবং রাজা-শাসকদের কাছে দাওয়াতপত্র পাঠানো হয়। খায়বার (৭ হিজরি) বিজয়। মুতার যুদ্ধে (৮ হিজরি) বাইজেন্টাইনদের মুখোমুখি। মক্কা বিজয় (৮ হিজরি, রমজান): প্রায় রক্তপাতহীন প্রবেশ ও সাধারণ ক্ষমা — "আজ তোমাদের ওপর কোনো অভিযোগ নেই।" এরপর হুনাইন ও তায়েফ।'],
+    ['ষষ্ঠ অধ্যায়: শেষ বছরগুলো (৯–১১ হিজরি)',
+     'তাবুক অভিযান (৯ হিজরি) কঠিন গরম ও অভাবের মধ্যে; পেছনে থেকে যাওয়া তিন সাহাবির তাওবার ঘটনা কুরআনে এসেছে (সূরা আত-তাওবা: ১১৮)। "আমুল উফুদ" — আরবের বিভিন্ন গোত্রের প্রতিনিধিদল মদিনায় এসে ইসলাম গ্রহণ করে। ১০ হিজরিতে বিদায় হজ: আরাফার ময়দানে ঐতিহাসিক খুতবা — জান-মালের পবিত্রতা, নারীর হক, সুদের বিলোপ, বর্ণবৈষম্যের অবসান। সেখানেই নাযিল হয়: "আজ আমি তোমাদের জন্য তোমাদের দ্বীনকে পূর্ণাঙ্গ করলাম" (সূরা আল-মায়িদা: ৩)।'],
+    ['সপ্তম অধ্যায়: শেষ দিনগুলো ও ইন্তেকাল (১১ হিজরি)',
+     'সফর মাসের শেষ দিকে অসুস্থতা শুরু হয়। অসুস্থ অবস্থায়ও নামাজের গুরুত্বের ওসিয়ত করেন এবং আবু বকরকে (রা.) ইমামতি করতে বলেন। শেষ দিনগুলো আয়েশার (রা.) ঘরে কাটান। রবিউল আউয়াল মাসে, সোমবারে ইন্তেকাল করেন — তারিখ নিয়ে মতভেদ আছে, অধিকাংশের মতে ১২ রবিউল আউয়াল। আয়েশার (রা.) ঘরেই দাফন করা হয়, যেখানে তিনি ইন্তেকাল করেন। আবু বকর (রা.) খলিফা নির্বাচিত হন। তাঁর রেখে যাওয়া সম্পদ ছিল সামান্য; তিনি বলতেন, নবীদের সম্পদ উত্তরাধিকার হয় না, যা থাকে তা সদকা (সহিহ বুখারি: ৬৭২৭)।']
+  ];
+  var SEERAH_AKHLAQ = [
+    ['আখলাক ও চরিত্র',
+     'আয়েশা (রা.)-কে তাঁর চরিত্র সম্পর্কে জিজ্ঞেস করা হলে তিনি বলেন: "তাঁর চরিত্র ছিল কুরআন" (সহিহ মুসলিম: ৭৪৬)। আল্লাহ বলেন: "নিশ্চয়ই আপনি মহান চরিত্রের অধিকারী" (সূরা আল-কালাম: ৪) এবং "তোমাদের জন্য আল্লাহর রাসূলের মধ্যে রয়েছে উত্তম আদর্শ" (সূরা আল-আহযাব: ২১)। তিনি কখনো নিজের জন্য প্রতিশোধ নেননি; মক্কা বিজয়ের দিন শত্রুদের সাধারণ ক্ষমা করেন। শিশুদের সালাম দিতেন, তাদের সঙ্গে হাসিমুখে কথা বলতেন। চাকর-বাকরকে কখনো বকা দেননি — আনাস (রা.) দশ বছর সেবা করে বলেছেন, তিনি কখনো "উফ" পর্যন্ত বলেননি (সহিহ মুসলিম: ২৩০৯)।'],
+    ['দয়া ও কোমলতা',
+     'আল্লাহ তাঁকে "বিশ্বজগতের জন্য রহমত" করে পাঠিয়েছেন (সূরা আল-আম্বিয়া: ১০৭)। পশুপাখির প্রতিও দয়ার নির্দেশ দিতেন; অতিরিক্ত বোঝা চাপানো ও প্রাণীকে কষ্ট দেওয়া নিষেধ করেছেন। এতিমের মাথায় হাত বুলিয়ে দিতেন এবং এতিমের অভিভাবকের মর্যাদা বর্ণনা করেছেন (সহিহ বুখারি: ৬০০৫)। অসুস্থকে দেখতে যেতেন, জানাজায় অংশ নিতেন, দাওয়াত কবুল করতেন — ধনী-গরিব সবার।'],
+    ['সততা ও আমানতদারি',
+     'নবুওয়াতের আগেই মক্কাবাসী তাঁকে "আল-আমিন" বলত। হিজরতের রাতেও শত্রুদের আমানত ফেরত দেওয়ার ব্যবস্থা করে যান। ব্যবসায় প্রতারণা কঠোরভাবে নিষেধ করেছেন: "যে প্রতারণা করে, সে আমাদের দলভুক্ত নয়" (সহিহ মুসলিম: ১০২)।'],
+    ['পরিবার ও ঘরোয়া জীবন',
+     'স্ত্রীদের সঙ্গে উত্তম আচরণের ওসিয়ত করেছেন: "তোমাদের মধ্যে সর্বোত্তম সে, যে তার পরিবারের কাছে সর্বোত্তম" (সুনানে তিরমিযি: ৩৮৯৫)। ঘরের কাজে নিজে হাত লাগাতেন — জুতা সেলাই, কাপড়ে তালি, ঘর ঝাড়ু দেওয়ার বর্ণনা এসেছে (সহিহ বুখারি: ৬৭৬)। সন্তানদের মধ্যে কাসিম, আবদুল্লাহ, ইবরাহিম, যায়নাব, রুকাইয়া, উম্মে কুলসুম ও ফাতিমা (রা.)। ফাতিমা (রা.) এলে তিনি উঠে দাঁড়িয়ে স্বাগত জানাতেন। নাতি হাসান-হুসাইনকে (রা.) কোলে নিতেন, পিঠে চড়াতেন।'],
+    ['ইবাদত ও যুহদ (দুনিয়াবিমুখতা)',
+     'রাতে দীর্ঘ তাহাজ্জুদ পড়তেন; পা ফুলে যেত। জিজ্ঞেস করা হলে বলতেন: "আমি কি কৃতজ্ঞ বান্দা হব না?" (সহিহ বুখারি: ১১৩০)। খাবারে কখনো দোষ ধরতেন না; পছন্দ হলে খেতেন, না হলে ছেড়ে দিতেন (সহিহ বুখারি: ৫৪০৯)। তাঁর ঘরে অনেক সময় চুলায় আগুন জ্বলত না, খেজুর ও পানিতেই দিন কাটত (সহিহ বুখারি: ৬৪৫৯)।'],
+    ['নেতৃত্ব ও পরামর্শ',
+     'গুরুত্বপূর্ণ বিষয়ে সাহাবিদের সঙ্গে পরামর্শ করতেন — বদরে পানির কূপের অবস্থান, খন্দকে পরিখা, হুদাইবিয়ায় সন্ধি — সবই পরামর্শের ফল। আল্লাহর নির্দেশ: "কাজে তাদের সঙ্গে পরামর্শ করুন" (সূরা আলে ইমরান: ১৫৯)। ভুল হলে সংশোধন মেনে নিতেন; খেজুর গাছের পরাগায়নের ঘটনায় বলেছেন: "তোমাদের দুনিয়ার বিষয়ে তোমরাই ভালো জানো" (সহিহ মুসলিম: ২৩৬৩)।']
+  ];
   function mountSeerah() {
-    var host = el('view-nobi');
+    var host = el('seerahMount');
     if (!host || el('gdSeerah')) return;
     var dayIdx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
     var q = DAILY_Q[dayIdx % DAILY_Q.length];
     var d = document.createElement('div');
     d.id = 'gdSeerah';
     d.innerHTML =
-      '<h3 class="gd-h">সীরাত টাইমলাইন ও সাহাবি পরিচিতি</h3>' +
+      '<h3 class="gd-h" style="margin-top:0">সীরাত টাইমলাইন ও সাহাবি পরিচিতি</h3>' +
       '<p class="sub">সূত্র: সীরাতে ইবনে হিশাম, আর-রাহিকুল মাখতুমসহ প্রসিদ্ধ সীরাতগ্রন্থ। যেখানে তারিখে মতভেদ আছে, সেখানে "আনুমানিক" লেখা হয়েছে।</p>' +
       '<div class="card gd-dailyq"><b>আজকের প্রশ্ন</b><p>' + E(q[0]) + '</p>' +
       '<button class="btn gold" type="button" id="gdDailyQBtn">উত্তর দেখুন</button>' +
       '<p class="gd-answer hidden" id="gdDailyQAns">' + E(q[1]) + '</p></div>' +
       '<div class="seg gd-seg" role="group" aria-label="সীরাত অংশ">' +
       '<button type="button" data-gd-seerah="time" aria-pressed="true">টাইমলাইন</button>' +
+      '<button type="button" data-gd-seerah="chapter" aria-pressed="false">অধ্যায়</button>' +
+      '<button type="button" data-gd-seerah="akhlaq" aria-pressed="false">আখলাক ও পরিবার</button>' +
       '<button type="button" data-gd-seerah="sahabi" aria-pressed="false">সাহাবি পরিচিতি</button></div>' +
       '<div id="gdSeerahTime" class="gd-timeline">' +
-        SEERAH.map(function (s) {
+        (function(){ var all=SEERAH.slice(); var pos=[4,5,12,17,19,21,23,25,28,32];
+          SEERAH_EXTRA.forEach(function(x,i){ all.splice(Math.min(pos[i],all.length),0,x); }); return all; })().map(function (s) {
           return '<div class="gd-tl-item"><span class="gd-tl-year">' + E(s[0]) + '</span><div class="gd-tl-body"><b>' + E(s[1]) + '</b><p>' + E(s[2]) + '</p></div></div>';
+        }).join('') +
+      '</div>' +
+      '<div id="gdSeerahChapter" class="hidden">' +
+        SEERAH_CHAPTERS.map(function (s) {
+          return '<article class="hcard"><h3>' + E(s[0]) + '</h3><p>' + E(s[1]) + '</p></article>';
+        }).join('') +
+      '</div>' +
+      '<div id="gdSeerahAkhlaq" class="hidden">' +
+        SEERAH_AKHLAQ.map(function (s) {
+          return '<article class="hcard"><h3>' + E(s[0]) + '</h3><p>' + E(s[1]) + '</p></article>';
         }).join('') +
       '</div>' +
       '<div id="gdSeerahSahabi" class="hidden">' +
@@ -668,16 +142,11 @@
         var tab = b.getAttribute('data-gd-seerah');
         d.querySelectorAll('[data-gd-seerah]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         el('gdSeerahTime').classList.toggle('hidden', tab !== 'time');
+        el('gdSeerahChapter').classList.toggle('hidden', tab !== 'chapter');
+        el('gdSeerahAkhlaq').classList.toggle('hidden', tab !== 'akhlaq');
         el('gdSeerahSahabi').classList.toggle('hidden', tab !== 'sahabi');
       });
     });
-    /* hide while a prophet bio detail is open (nobiList hidden) */
-    var list = el('nobiList');
-    if (list && window.MutationObserver) {
-      new MutationObserver(function () {
-        d.classList.toggle('hidden', list.classList.contains('hidden'));
-      }).observe(list, { attributes: true, attributeFilter: ['class'] });
-    }
   }
 
   /* ==========================================================
@@ -688,4 +157,213 @@
      Keys: di_f27_gd_flash (boxes+due), di_f27_gd_flash_shuffle
      ========================================================== */
   var QWORDS = [
-    ['وَ','ওয়া','এবং, শপথে'],['ال','আল-','নির্দিষ্ট
+    ['وَ','ওয়া','এবং, শপথে'],['ال','আল-','নির্দিষ্টবাচক (the)'],['لِ','লি','জন্য, প্রতি, নিশ্চয়ই'],['مِن','মিন','থেকে, হতে, কিছু'],
+    ['فَ','ফা','অতঃপর, তাই, এবং'],['مَا','মা','কী, যা'],['بِ','বি','দিয়ে, দ্বারা, মধ্যে'],['لَا','লা','না, নয়'],
+    ['فِي','ফী','মধ্যে, ভিতরে'],['إِنَّ','ইন্না','নিশ্চয়ই, অবশ্যই'],['الَّذِي','আল্লাযী','যে, যিনি, যা'],['عَلَى','আলা','উপর, উপরে'],
+    ['هُمْ','হুম','তারা, তাদের'],['إِلَى','ইলা','দিকে, প্রতি, পর্যন্ত'],['أَن','আন','যে, যাতে'],['إِلَّا','ইল্লা','ছাড়া, ব্যতীত, কেবল'],
+    ['ذَٰلِك','যালিক','ঐ, সেই'],['هُوَ','হুয়া','সে, তিনি, তা'],['عَن','আন','থেকে, সম্পর্কে, দূরে'],['إِذَا','ইযা','যখন, যখনই'],
+    ['قَد','ক্বাদ','নিশ্চয়ই, ইতিমধ্যে'],['كُلّ','কুল্ল','সব, প্রত্যেক'],['لَم','লাম','না (অতীতে)'],['ثُمَّ','ছুম্মা','তারপর, এরপর'],
+    ['هَٰذَا','হাযা','এই, এটি'],['أَو','আও','অথবা'],['بَيْن','বাইন','মাঝে, মধ্যে'],['قَبْل','ক্বাবল','আগে, পূর্বে'],
+    ['إِذ','ইয','যখন, যে সময়ে'],['أُولَٰٓئِك','উলাইক','তারা, ঐ সকল'],['لَو','লাও','যদি, যদি হতো'],['بَعْد','বা\'দ','পরে, এরপর'],
+    ['عِنْد','ইন্দ','কাছে, নিকটে, সাথে'],['مَع','মা\'আ','সাথে, সঙ্গে'],['بَعْض','বা\'দ','কিছু, অংশ'],['لَمَّا','লাম্মা','যখন, যখনই'],
+    ['أَيُّهَا','আইয়ুহা','হে, ওহে'],['غَيْر','গাইর','ছাড়া, অন্য, ব্যতীত'],['دُون','দূন','ছাড়া, ব্যতীত, নিচে'],['حَتَّى','হাত্তা','পর্যন্ত, এমনকি'],
+    ['قَالَ','ক্বালা','বললেন/বলা'],['كَانَ','কানা','ছিল/হওয়া'],['آمَنَ','আমানা','ঈমান আনল/বিশ্বাস করা'],['عَلِمَ','আলিমা','জানল/জানা'],
+    ['جَعَلَ','জা\'আলা','বানাল/করা, রাখা'],['كَفَرَ','কাফারা','কুফরি করল/অবিশ্বাস করা'],['جَاءَ','জাআ','আসল/আসা'],['عَمِلَ','আমিলা','কাজ করল/করা'],
+    ['آتَى','আতা','দিল/দেওয়া'],['رَأَى','রাআ','দেখল/দেখা'],['أَتَى','আতা','আসল/আসা'],['شَاءَ','শাআ','চাইল/ইচ্ছা করা'],
+    ['خَلَقَ','খালাক্বা','সৃষ্টি করল/সৃষ্টি করা'],['أَنْزَلَ','আনযালা','নাযিল করল/নামানো'],['كَذَّبَ','কাযযাবা','মিথ্যা বলল/অস্বীকার করা'],['دَعَا','দা\'আ','ডাকল/আহ্বান করা, দোয়া করা'],
+    ['اِتَّقَى','ইত্তাক্বা','তাকওয়া অবলম্বন করল/আল্লাহকে ভয় করা'],['هَدَى','হাদা','হিদায়াত দিল/পথ দেখানো'],['أَرَادَ','আরাদা','চাইল/ইচ্ছা করা'],['اتَّبَعَ','ইত্তাবা\'আ','অনুসরণ করল/মেনে চলা'],
+    ['أَرْسَلَ','আরসালা','পাঠাল/প্রেরণ করা'],['أَخَذَ','আখাযা','নিল/ধরা'],['اِتَّخَذَ','ইত্তাখাযা','গ্রহণ করল/বানিয়ে নেওয়া'],['عَبَدَ','আবাদা','ইবাদত করল/উপাসনা করা'],
+    ['ظَلَمَ','যালামা','যুলুম করল/অন্যায় করা'],['سَأَلَ','সাআলা','জিজ্ঞেস করল/চাওয়া'],['وَجَدَ','ওয়াজাদা','পেল/খুঁজে পাওয়া'],['أَخْرَجَ','আখরাজা','বের করল/বের করা'],
+    ['أَكَلَ','আকালা','খেল/খাওয়া'],['لَيْسَ','লাইসা','নয়, নেই'],['فَعَلَ','ফা\'আলা','করল/কাজ করা'],['نَظَرَ','নাযারা','তাকাল/দেখা, অপেক্ষা করা'],
+    ['ذَكَرَ','যাকারা','স্মরণ করল/উল্লেখ করা'],['قَتَلَ','ক্বাতালা','হত্যা করল'],['خَافَ','খাফা','ভয় পেল/ভয় করা'],['رَجَعَ','রাজা\'আ','ফিরল/ফিরে আসা'],
+    ['تَوَلَّى','তাওয়াল্লা','মুখ ফিরাল/বন্ধু বানাল'],['سَمِعَ','সামি\'আ','শুনল/শোনা'],['أَمَرَ','আমারা','আদেশ দিল'],['دَخَلَ','দাখালা','প্রবেশ করল'],
+    ['جَزَى','জাযা','প্রতিদান দিল'],['أَطَاعَ','আতা\'আ','আনুগত্য করল'],['أَوْحَى','আওহা','ওহী পাঠাল'],['أَلْقَى','আলক্বা','নিক্ষেপ করল/ফেলল'],
+    ['أَشْرَكَ','আশরাকা','শিরক করল/অংশীদার বানাল'],['وَعَدَ','ওয়া\'আদা','ওয়াদা করল/প্রতিশ্রুতি দিল'],['أَنْفَقَ','আনফাক্বা','খরচ করল/দান করল'],['غَفَرَ','গাফারা','ক্ষমা করল'],
+    ['أَضَلَّ','আদাল্লা','পথভ্রষ্ট করল'],['أَحَبَّ','আহাব্বা','ভালোবাসল'],['أَصَابَ','আসাবা','আঘাত করল/আপতিত হলো'],['تَابَ','তাবা','তাওবা করল/ফিরল'],
+    ['نَزَّلَ','নাযযালা','নাযিল করল (ধাপে ধাপে)'],['كَسَبَ','কাসাবা','উপার্জন করল/করল'],['رَزَقَ','রাযাক্বা','রিযিক দিল'],['تَلَا','তালা','তিলাওয়াত করল/পড়ল'],
+    ['نَصَرَ','নাসারা','সাহায্য করল'],['قَضَى','ক্বাদা','ফয়সালা করল/নির্ধারণ করল'],['صَبَرَ','সাবারা','ধৈর্য ধরল'],['جَرَى','জারা','প্রবাহিত হলো'],
+    ['مَسَّ','মাসসা','স্পর্শ করল/আপতিত হলো'],['ضَرَبَ','দারাবা','আঘাত করল/উপমা দিল/ভ্রমণ করল'],['قَاتَلَ','ক্বাতালা','যুদ্ধ করল'],['أَقَامَ','আক্বামা','প্রতিষ্ঠা করল/কায়েম করল'],
+    ['خَرَجَ','খারাজা','বের হলো'],['ضَلَّ','দাল্লা','পথভ্রষ্ট হলো'],['بَعَثَ','বা\'আছা','উঠাল/পাঠাল'],['تَذَكَّرَ','তাযাক্কারা','উপদেশ গ্রহণ করল/চিন্তা করল'],
+    ['أَحْيَا','আহইয়া','জীবন দিল/পুনরুজ্জীবিত করল'],['أَهْلَكَ','আহলাকা','ধ্বংস করল'],['اِفْتَرَى','ইফতারা','মিথ্যা রচনা করল'],['زَادَ','যাদা','বাড়াল/বৃদ্ধি পেল'],
+    ['كَتَبَ','কাতাবা','লিখল/বিধান দিল'],['عَقَلَ','আক্বালা','বুদ্ধি খাটাল/বোঝা'],['ظَنَّ','যান্না','ধারণা করল/মনে করল'],['نَبَّأَ','নাব্বাআ','সংবাদ দিল/জানাল'],
+    ['شَكَرَ','শাকারা','কৃতজ্ঞ হলো/শুকরিয়া করল'],['حَكَمَ','হাকামা','বিচার করল/শাসন করল'],['وَذَرَ','ওয়াযারা','ছেড়ে দিল'],['شَهِدَ','শাহিদা','সাক্ষ্য দিল/উপস্থিত হলো'],
+    ['اللَّه','আল্লাহ','আল্লাহ'],['رَبّ','রাব্ব','রব, মালিক, প্রতিপালক'],['أَرْض','আরদ','পৃথিবী, জমিন'],['يَوْم','ইয়াওম','দিন, সময়'],
+    ['قَوْم','ক্বাওম','জাতি, সম্প্রদায়, লোক'],['آيَة','আয়াহ','নিদর্শন, আয়াত, অলৌকিক'],['رَسُول','রাসূল','রাসূল, বার্তাবাহক'],['عَذَاب','আযাব','শাস্তি, আযাব'],
+    ['نَفْس','নাফস','প্রাণ, আত্মা, নিজ'],['شَيْء','শাই\'','জিনিস, বস্তু, কিছু'],['كِتَاب','কিতাব','কিতাব, গ্রন্থ'],['حَقّ','হাক্বক্ব','সত্য, অধিকার, প্রাপ্য'],
+    ['نَاس','নাস','মানুষ, মানবজাতি'],['مُؤْمِن','মু\'মিন','মুমিন, বিশ্বাসী'],['خَيْر','খাইর','কল্যাণ, ভালো, উত্তম'],['سَبِيل','সাবীল','পথ, রাস্তা'],
+    ['أَمْر','আমর','বিষয়, কাজ, আদেশ'],['عَلِيم','আলীম','সর্বজ্ঞ, সব জানেন'],['إِلَٰه','ইলাহ','ইলাহ, উপাস্য'],['جَنَّة','জান্নাহ','জান্নাত, বাগান'],
+    ['نَار','নার','আগুন, জাহান্নাম'],['مُوسَى','মূসা','মূসা (আ.)'],['قَلْب','ক্বালব','হৃদয়, অন্তর'],['عَبْد','আবদ','বান্দা, দাস, ইবাদতকারী'],
+    ['كَافِرُون','কাফিরূন','কাফিরগণ, অবিশ্বাসীরা'],['ظَالِم','যালিম','যালিম, অন্যায়কারী'],['أَهْل','আহল','পরিবার, লোকজন'],['يَد','ইয়াদ','হাত, ক্ষমতা'],
+    ['عَظِيم','আযীম','মহান, বিশাল'],['مُبِين','মুবীন','স্পষ্ট, প্রকাশ্য'],['رَحِيم','রাহীম','পরম দয়ালু'],['دُنْيَا','দুনইয়া','দুনিয়া, পার্থিব জীবন'],
+    ['رَحْمَة','রাহমাহ','রহমত, দয়া'],['عِلْم','ইলম','জ্ঞান'],['أَجْر','আজর','প্রতিদান, পুরস্কার, মজুরি'],['عَزِيز','আযীয','মহাপরাক্রমশালী, সম্মানিত'],
+    ['حَكِيم','হাকীম','প্রজ্ঞাময়'],['دِين','দীন','দ্বীন, জীবনবিধান, বিচার'],['قَوْل','ক্বাওল','কথা, বক্তব্য'],['غَفُور','গাফূর','অতি ক্ষমাশীল'],
+    ['مَلَك','মালাক','ফেরেশতা'],['مَثَل','মাছাল','উপমা, দৃষ্টান্ত'],['شَيْطَان','শাইতান','শয়তান'],['وَلِيّ','ওয়ালী','অভিভাবক, রক্ষক, বন্ধু'],
+    ['مَال','মাল','সম্পদ, ধন'],['هُدًى','হুদা','হিদায়াত, পথনির্দেশ'],['فَضْل','ফাদল','অনুগ্রহ, দয়া, মর্যাদা'],['لَيْل','লাইল','রাত'],
+    ['صَلَاة','সালাহ','সালাত, নামায, দরূদ'],['أَوَّل','আওয়াল','প্রথম'],['أَكْثَر','আকছার','অধিকাংশ, বেশি'],['أَصْحَاب','আসহাব','সঙ্গীগণ, লোকজন'],
+    ['جَهَنَّم','জাহান্নাম','জাহান্নাম'],['زَوْج','যাওজ','সঙ্গী, স্বামী/স্ত্রী, জোড়া'],['حَيَاة','হায়াত','জীবন'],['ذِكْر','যিকর','স্মরণ, যিকর, উপদেশ'],
+    ['نَبِيّ','নাবী','নবী, বার্তাবাহক'],['أَخ','আখ','ভাই'],['خَالِد','খালিদ','চিরস্থায়ী, অবস্থানকারী'],['فِرْعَوْن','ফিরআওন','ফিরআওন'],
+    ['أَحَد','আহাদ','এক, কেউ'],['عَالَمِين','আলামীন','জগৎসমূহ, সৃষ্টিজগৎ'],['أَلِيم','আলীম','যন্ত্রণাদায়ক'],['وَجْه','ওয়াজহ','মুখ, চেহারা, সত্তা'],
+    ['إِنْسَان','ইনসান','মানুষ'],['عَمَل','আমাল','কাজ, আমল'],['بَيِّنَة','বাইয়িনাহ','স্পষ্ট প্রমাণ'],['قِيَامَة','ক্বিয়ামাহ','কিয়ামত, পুনরুত্থান'],
+    ['قُرْآن','কুরআন','কুরআন, তিলাওয়াত'],['قَلِيل','ক্বালীল','অল্প, সামান্য'],['إِبْرَاهِيم','ইবরাহীম','ইবরাহীম (আ.)'],['يَمِين','ইয়ামীন','ডান হাত, শপথ'],
+    ['بَيْت','বাইত','ঘর, গৃহ'],['صَالِح','সালিহ','সৎ, নেককার'],['أُمَّة','উম্মাহ','উম্মত, জাতি, সময়কাল'],['ابْن','ইবন','পুত্র, ছেলে'],
+    ['كَثِير','কাছীর','অনেক, বেশি'],['صَالِحَات','সালিহাত','সৎকাজসমূহ'],['صَادِق','সাদিক্ব','সত্যবাদী'],['نَذِير','নাযীর','সতর্ককারী']
+  ];
+  var FLASH_KEY = 'di_f27_gd_flash';
+  var flashState = store(FLASH_KEY) || { box: {}, due: {} };
+  var flashQueue = [], flashPos = 0, flashFlipped = false, flashShuffle = !!store('di_f27_gd_flash_shuffle');
+  var BOX_DAYS = [0, 0, 1, 3, 7, 14]; /* box 1..5 -> days until due again */
+  function flashSave() { store(FLASH_KEY, flashState); }
+  function flashBuildQueue() {
+    var now = Date.now(), due = [], fresh = [], later = [];
+    QWORDS.forEach(function (w, i) {
+      var b = flashState.box[i] || 0;
+      if (!b) fresh.push(i);
+      else if ((flashState.due[i] || 0) <= now) due.push(i);
+      else later.push(i);
+    });
+    due.sort(function (a, b) { return (flashState.box[a] || 0) - (flashState.box[b] || 0); });
+    flashQueue = due.concat(fresh);
+    if (flashShuffle) flashQueue = shuffle(flashQueue);
+    if (!flashQueue.length) flashQueue = shuffle(later); /* all learned: review mode */
+    flashPos = 0; flashFlipped = false;
+  }
+  function flashStats() {
+    var learned = 0, started = 0;
+    QWORDS.forEach(function (w, i) { var b = flashState.box[i] || 0; if (b) started++; if (b >= 4) learned++; });
+    return { learned: learned, started: started, total: QWORDS.length };
+  }
+  function flashRender() {
+    var host = el('gdFlashBody'); if (!host) return;
+    var st = flashStats();
+    var idx = flashQueue[flashPos];
+    var w = QWORDS[idx];
+    var box = flashState.box[idx] || 1;
+    host.innerHTML =
+      '<div class="gd-progress"><span>শেখা হয়েছে: <b>' + B(st.learned) + '</b> / ' + B(st.total) + 'টি শব্দ</span><span>চলতি: ' + B(flashPos + 1) + ' / ' + B(flashQueue.length) + '</span></div>' +
+      '<div class="gd-bar"><div style="width:' + Math.round(st.learned * 100 / st.total) + '%"></div></div>' +
+      '<button type="button" class="gd-flashcard" id="gdFlashCard" aria-label="কার্ড উল্টান">' +
+        (flashFlipped
+          ? '<span class="gd-flash-ar">' + E(w[0]) + '</span><span class="gd-flash-tr">' + E(w[1]) + '</span><span class="gd-flash-mean">' + E(w[2]) + '</span>'
+          : '<span class="gd-flash-ar">' + E(w[0]) + '</span><span class="gd-flash-hint">অর্থ দেখতে কার্ডে চাপ দিন</span>') +
+      '</button>' +
+      '<p class="sub gd-center">বাক্স ' + B(box) + ' / ' + B(5) + ' — জানি বললে শব্দটি ওপরের বাক্সে উঠবে ও পরে আবার আসবে; জানি না বললে প্রথম বাক্সে ফিরবে।</p>' +
+      '<div class="gd-btnrow"><button class="btn ghost" type="button" id="gdFlashNo">জানি না</button>' +
+      '<button class="btn gold" type="button" id="gdFlashYes">জানি</button></div>' +
+      '<div class="gd-btnrow gd-smallrow">' +
+      '<button class="btn ghost" type="button" id="gdFlashShuffle" aria-pressed="' + (flashShuffle ? 'true' : 'false') + '">এলোমেলো: ' + (flashShuffle ? 'চালু' : 'বন্ধ') + '</button>' +
+      '<button class="btn ghost" type="button" id="gdFlashReset">অগ্রগতি মুছুন</button></div>';
+    el('gdFlashCard').addEventListener('click', function () { flashFlipped = !flashFlipped; flashRender(); });
+    function answer(known) {
+      var cur = flashQueue[flashPos];
+      var b = flashState.box[cur] || 1;
+      b = known ? Math.min(5, b + 1) : 1;
+      flashState.box[cur] = b;
+      flashState.due[cur] = Date.now() + BOX_DAYS[b] * 86400000;
+      flashSave();
+      flashPos++; flashFlipped = false;
+      if (flashPos >= flashQueue.length) { T('আজকের অনুশীলন শেষ — মাশাআল্লাহ'); flashBuildQueue(); }
+      flashRender();
+    }
+    el('gdFlashYes').addEventListener('click', function () { answer(true); });
+    el('gdFlashNo').addEventListener('click', function () { answer(false); });
+    el('gdFlashShuffle').addEventListener('click', function () {
+      flashShuffle = !flashShuffle; store('di_f27_gd_flash_shuffle', flashShuffle);
+      flashBuildQueue(); flashRender();
+    });
+    el('gdFlashReset').addEventListener('click', function () {
+      if (!window.confirm('সব শব্দের অগ্রগতি মুছে ফেলবেন?')) return;
+      flashState = { box: {}, due: {} }; flashSave(); flashBuildQueue(); flashRender();
+    });
+  }
+  function mountFlashcard() {
+    if (el('sub-flashcard')) return;
+    var main = document.querySelector('main');
+    if (!main) return;
+    var d = document.createElement('div');
+    d.id = 'sub-flashcard'; d.className = 'subview hidden';
+    d.innerHTML = '<h2 class="sec">কুরআনি আরবি শব্দ</h2>' +
+      '<p class="sub">কুরআনে বারবার আসা ' + B(QWORDS.length) + 'টি শব্দ ফ্ল্যাশকার্ডে শিখুন। জানা শব্দ ধীরে ধীরে কম আসবে, না-জানা শব্দ বারবার আসবে (Leitner পদ্ধতি)। অগ্রগতি এই ফোনেই সংরক্ষিত থাকে।</p>' +
+      '<div id="gdFlashBody"></div>';
+    main.appendChild(d);
+    flashBuildQueue(); flashRender();
+    var grid = el('featureGridIlm');
+    if (grid && !grid.querySelector('[data-sub="flashcard"]')) {
+      var t = document.createElement('button');
+      t.className = 'htile'; t.setAttribute('data-sub', 'flashcard');
+      t.innerHTML = '<span class="hic c7">' + ICON_FLASH + '</span><span>কুরআনি শব্দ</span>';
+      grid.appendChild(t);
+    }
+  }
+
+  /* ==========================================================
+     23. শিশুদের বিভাগ
+     Mount: own subview #sub-kids + tile in বিবিধ grid.
+     Big buttons/fonts, simple language, no images/video.
+     ========================================================== */
+  var KIDS_DUAS = [
+    ['খাবার শুরু করার দোয়া', 'بِسْمِ اللَّهِ', 'বিসমিল্লাহ — আল্লাহর নামে (শুরু করছি)।'],
+    ['খাবার শেষের দোয়া', 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ', 'সব প্রশংসা আল্লাহর, যিনি আমাদের খাইয়েছেন, পান করিয়েছেন এবং মুসলিম বানিয়েছেন। (সুনানে আবু দাউদ: ৩৮৫০)'],
+    ['ঘুমানোর দোয়া', 'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا', 'হে আল্লাহ! আপনার নামেই আমি ঘুমাই (মরি) ও জাগি (বাঁচি)। (সহিহ বুখারি: ৬৩২৪)'],
+    ['ঘুম থেকে ওঠার দোয়া', 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', 'সব প্রশংসা আল্লাহর, যিনি মৃত্যুর (ঘুমের) পর আমাদের জীবিত করেছেন; তাঁর কাছেই ফিরে যেতে হবে। (সহিহ বুখারি: ৬৩১২)'],
+    ['বাবা-মায়ের জন্য দোয়া', 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', 'হে আমার রব! তাঁদের প্রতি দয়া করুন, যেমন তাঁরা শৈশবে আমাকে লালন-পালন করেছেন। (সূরা আল-ইসরা: ২৪)'],
+    ['বাড়ি থেকে বের হওয়ার দোয়া', 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম; আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই। (সুনানে আবু দাউদ: ৫০৯৫)'],
+    ['হাঁচি দিলে', 'الْحَمْدُ لِلَّهِ', 'আলহামদুলিল্লাহ — সব প্রশংসা আল্লাহর। শুনে অন্যরা বলবে: ইয়ারহামুকাল্লাহ (আল্লাহ তোমাকে দয়া করুন)।'],
+    ['বাথরুমে ঢোকার দোয়া', 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', 'হে আল্লাহ! আমি আপনার কাছে সব মন্দ ও অপবিত্র জিনিস থেকে আশ্রয় চাই। (সহিহ বুখারি: ১৪২)'],
+    ['বাথরুম থেকে বের হওয়ার দোয়া', 'غُفْرَانَكَ', 'গুফরানাকা — হে আল্লাহ! আপনার ক্ষমা চাই। (সুনানে আবু দাউদ: ৩০)'],
+    ['মসজিদে ঢোকার দোয়া', 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ', 'হে আল্লাহ! আমার জন্য আপনার রহমতের দরজাগুলো খুলে দিন। (সহিহ মুসলিম: ৭১৩)'],
+    ['মসজিদ থেকে বের হওয়ার দোয়া', 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ', 'হে আল্লাহ! আমি আপনার অনুগ্রহ চাই। (সহিহ মুসলিম: ৭১৩)'],
+    ['বৃষ্টি দেখলে', 'اللَّهُمَّ صَيِّبًا نَافِعًا', 'হে আল্লাহ! এই বৃষ্টিকে উপকারী করুন। (সহিহ বুখারি: ১০৩২)'],
+    ['রাগ উঠলে', 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', 'আমি অভিশপ্ত শয়তান থেকে আল্লাহর কাছে আশ্রয় চাই। (সহিহ বুখারি: ৩২৮২)'],
+    ['কিছু ভুলে গেলে বা বিপদে পড়লে', 'إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ', 'আমরা আল্লাহরই, আর তাঁর কাছেই ফিরে যাব। (সূরা আল-বাকারা: ১৫৬)'],
+    ['জ্ঞান বাড়ানোর দোয়া', 'رَبِّ زِدْنِي عِلْمًا', 'হে আমার রব! আমার জ্ঞান বাড়িয়ে দিন। (সূরা ত্বহা: ১১৪)'],
+    ['আয়নায় নিজেকে দেখলে', 'اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي', 'হে আল্লাহ! আপনি আমার চেহারা সুন্দর করেছেন, আমার চরিত্রও সুন্দর করুন। (মুসনাদে আহমাদ: ২৪৩৯২)'],
+    ['কারো উপকার পেলে', 'جَزَاكَ اللَّهُ خَيْرًا', 'জাযাকাল্লাহু খাইরান — আল্লাহ তোমাকে উত্তম প্রতিদান দিন। (সুনানে তিরমিযি: ২০৩৫)']
+  ];
+  var KIDS_STORIES = [
+    ['নূহ (আ.)-এর গল্প', 'নূহ (আ.) বহু বছর ধরে তাঁর জাতিকে আল্লাহর ইবাদতের দিকে ডেকেছেন। যারা বিশ্বাস করল, তারা নৌকায় উঠল; আল্লাহ তাদের বন্যা থেকে বাঁচালেন। শিক্ষা: ধৈর্য ধরে ভালো কাজে লেগে থাকতে হয়।'],
+    ['ইবরাহিম (আ.)-এর গল্প', 'ইবরাহিম (আ.) ছোটবেলা থেকেই ভাবতেন — চাঁদ, সূর্য, তারা কেউই আমার রব নয়; আমার রব আল্লাহ। তিনি মূর্তিপূজা ছেড়ে এক আল্লাহর ইবাদত করেন। শিক্ষা: সত্য খুঁজতে হবে ও এক আল্লাহকেই মানতে হবে।'],
+    ['ইউসুফ (আ.)-এর গল্প', 'ইউসুফ (আ.)-কে ভাইয়েরা কূপে ফেলে দিয়েছিল, কিন্তু আল্লাহ তাঁকে রক্ষা করেন। বড় হয়ে তিনি মিসরের বড় দায়িত্ব পান এবং ভাইদের ক্ষমা করে দেন। শিক্ষা: কষ্টে ধৈর্য ধরলে আল্লাহ ভালো প্রতিদান দেন; ক্ষমা করা মহৎ গুণ।'],
+    ['মুসা (আ.)-এর গল্প', 'মুসা (আ.) ফেরাউনের কাছে গিয়ে আল্লাহর বাণী পৌঁছে দেন। আল্লাহ সমুদ্রে পথ করে দিয়ে বনু ইসরাইলকে বাঁচান। শিক্ষা: আল্লাহর ওপর ভরসা রাখলে কঠিন পথও সহজ হয়।'],
+    ['ঈসা (আ.)-এর গল্প', 'ঈসা (আ.) আল্লাহর নবী; তিনি মানুষকে এক আল্লাহর ইবাদত ও ভালো কাজের দিকে ডাকতেন। আল্লাহর হুকুমে তিনি অসুস্থদের ভালো করতেন। শিক্ষা: দয়া ও ভালোবাসা দিয়ে মানুষের সেবা করতে হয়।'],
+    ['মুহাম্মদ ﷺ-এর গল্প', 'মুহাম্মদ ﷺ সবাইকে ভালোবাসতেন, সত্য কথা বলতেন, কাউকে কষ্ট দিতেন না। শিশুদের সঙ্গে তিনি হাসিমুখে কথা বলতেন। শিক্ষা: সত্যবাদী, দয়ালু ও হাসিমুখ হওয়াই সুন্নাত।'],
+    ['আদম (আ.)-এর গল্প', 'আল্লাহ প্রথম মানুষ আদম (আ.)-কে মাটি দিয়ে বানান এবং সব জিনিসের নাম শেখান। ফেরেশতারা তাঁকে সিজদা করেন। শিক্ষা: মানুষকে আল্লাহ জ্ঞান দিয়ে সম্মানিত করেছেন; জ্ঞান শেখা খুব বড় কাজ।'],
+    ['হুদ ও সালিহ (আ.)-এর গল্প', 'হুদ (আ.) আদ জাতিকে ও সালিহ (আ.) সামুদ জাতিকে এক আল্লাহর ইবাদতের দিকে ডাকেন। যারা অহংকার করে মানল না, তারা ধ্বংস হলো। শিক্ষা: অহংকার করা যাবে না, সত্য মেনে নিতে হয়।'],
+    ['ইসমাইল (আ.)-এর গল্প', 'ছোট্ট ইসমাইল (আ.) বাবা ইবরাহিম (আ.)-এর সঙ্গে কাবা ঘর বানাতে সাহায্য করেন। মা হাজেরা পানির খোঁজে সাফা-মারওয়া দৌড়ান, আল্লাহ জমজমের পানি দেন। শিক্ষা: বাবা-মায়ের কথা শুনতে হয় ও আল্লাহর ওপর ভরসা রাখতে হয়।'],
+    ['আইয়ুব (আ.)-এর গল্প', 'আইয়ুব (আ.) অনেক দিন অসুস্থ ছিলেন, সম্পদ হারিয়েছিলেন, তবু আল্লাহর কাছে অভিযোগ করেননি, ধৈর্য ধরেছেন। আল্লাহ তাঁকে সুস্থ করেন ও সব ফিরিয়ে দেন। শিক্ষা: কষ্টে ধৈর্য ধরলে আল্লাহ পুরস্কার দেন।'],
+    ['ইউনুস (আ.)-এর গল্প', 'ইউনুস (আ.)-কে বড় মাছ গিলে ফেলেছিল। মাছের পেটের অন্ধকারে তিনি দোয়া করেন: লা ইলাহা ইল্লা আনতা, সুবহানাকা, ইন্নি কুনতু মিনাজ জালিমিন। আল্লাহ তাঁকে বাঁচান। শিক্ষা: বিপদে আল্লাহকে ডাকলে তিনি সাহায্য করেন।'],
+    ['সুলাইমান (আ.)-এর গল্প', 'সুলাইমান (আ.) পাখি ও পিঁপড়ার কথা বুঝতেন। একদিন পিঁপড়া তার দলকে গর্তে ঢুকতে বলল, শুনে তিনি হেসে আল্লাহর শুকরিয়া আদায় করেন। শিক্ষা: ছোট প্রাণীর প্রতিও দয়া করতে হয়, আর নেয়ামত পেলে শুকরিয়া বলতে হয়।'],
+    ['সত্যবাদী রাখাল', 'এক রাখাল ছেলে প্রতিদিন সত্য কথা বলত। একদিন মালিক তাকে একটি ছাগল বিক্রি করতে বললেন, ছেলেটি বলল, এটা আমার নয়, মালিকের আমানত। মালিক খুশি হয়ে তাকে পুরস্কার দিলেন। শিক্ষা: আমানত রক্ষা ও সত্য কথা বললে সবাই বিশ্বাস করে।'],
+    ['পিপাসার্ত কুকুর ও দয়ালু মানুষ', 'এক লোক কূপের পাশে তৃষ্ণার্ত কুকুর দেখে জুতায় পানি তুলে খাওয়ালেন। আল্লাহ তাঁর এই দয়ার কারণে তাঁকে ক্ষমা করে দিলেন (সহিহ বুখারি: ৩৩২১)। শিক্ষা: প্রাণীর প্রতিও দয়া করা সওয়াবের কাজ।'],
+    ['ভাগ করে খাওয়া', 'দুই বন্ধু একটা খেজুর পেল। একজন বলল, পুরোটা তুমি খাও; অন্যজন বলল, ভাগ করে খাই, দুজনেই খুশি হব। তারা ভাগ করে খেল। শিক্ষা: ভাগ করে নিলে ভালোবাসা বাড়ে।']
+  ];
+  var LETTERS = [['ا','আলিফ'],['ب','বা'],['ت','তা'],['ث','ছা'],['ج','জিম'],['ح','হা'],['خ','খা'],['د','দাল'],['ذ','যাল'],['ر','রা'],['ز','যা'],['س','সিন'],['ش','শিন'],['ص','সাদ'],['ض','দাদ'],['ط','ত্বা'],['ظ','যোয়া'],['ع','আইন'],['غ','গাইন'],['ف','ফা'],['ق','ক্বাফ'],['ك','কাফ'],['ل','লাম'],['م','মিম'],['ن','নুন'],['و','ওয়াও'],['ه','হা'],['ء','হামজা'],['ي','ইয়া']];
+  var KIDS_QUIZ = [
+    ['আমাদের রব কে?', ['আল্লাহ', 'চাঁদ', 'সূর্য'], 0],
+    ['শেষ নবী কে?', ['মুসা (আ.)', 'মুহাম্মদ ﷺ', 'ঈসা (আ.)'], 1],
+    ['আমাদের কিতাবের নাম কী?', ['তাওরাত', 'ইনজিল', 'কুরআন'], 2],
+    ['দিনে কয় ওয়াক্ত নামাজ ফরজ?', ['৩ ওয়াক্ত', '৫ ওয়াক্ত', '৭ ওয়াক্ত'], 1],
+    ['খাবার শুরুর আগে কী বলি?', ['বিসমিল্লাহ', 'আলহামদুলিল্লাহ', 'আল্লাহু আকবার'], 0],
+    ['কিবলা কোন দিকে?', ['মসজিদে আকসা', 'কাবা শরিফ', 'মদিনা'], 1],
+    ['রমজান মাসে আমরা কী করি?', ['হজ', 'রোজা', 'যাকাত'], 1],
+    ['প্রথম নবী কে?', ['আদম (আ.)', 'নূহ (আ.)', 'ইবরাহিম (আ.)'], 0],
+    ['নামাজের আগে কী করতে হয়?', ['ঘুম', 'ওযু', 'খাওয়া'], 1],
+    ['আল্লাহর ঘর কোনটি?', ['কাবা শরিফ', 'মসজিদে নববি', 'হেরা গুহা'], 0],
+    ['সূরা ফাতিহা কয় আয়াতের?', ['৫ আয়াত', '৭ আয়াত', '১০ আয়াত'], 1],
+    ['আমাদের নবী ﷺ-এর মায়ের নাম কী?', ['আমিনা', 'হালিমা', 'খাদিজা'], 0],
+    ['প্রথম মুয়াজ্জিন কে?', ['বিলাল (রা.)', 'আলি (রা.)', 'ওমর (রা.)'], 0],
+    ['জমজমের পানি কোথায়?', ['মদিনায়', 'মক্কায়', 'তায়েফে'], 1],
+    ['কুরআনের সবচেয়ে ছোট সূরা কোনটি?', ['কাওসার', 'ইখলাস', 'নাস'], 0],
+    ['হজ কোন মাসে হয়?', ['রমজান', 'জিলহজ', 'মুহাররম'], 1],
+    ['আসমানি কিতাব মোট কয়টি প্রধান?', ['২টি', '৪টি', '৭টি'], 1],
+    ['নামাজে প্রথমে কী পড়ি?', ['সূরা ইখলাস', 'সূরা ফাতিহা', 'আয়াতুল কুরসি'], 1],
+    ['বাবা-মায়ের কথা শোনা কী?', ['সওয়াবের কাজ', 'খারাপ কাজ', 'কিছুই না'], 0],
+    ['সালাম দিলে কী বলি?', ['আসসালামু আলাইকুম', 'আলহামদুলিল্লাহ', 'বিসমিল্লাহ'], 0],
+    ['কাবা ঘর কে বানান?', ['মুসা (আ.)', 'ইবরাহিম ও ইসমাইল (আ.)', 'নূহ (আ.)'], 1],
+    ['শুক্রবারের বিশেষ নামাজের নাম কী?', ['জুমা', 'ঈদ', 'জানাজা'], 0],
+    ['আল্লাহ কয়জন?', ['একজন', 'দুজন', 'অনেকজন'], 0],
+    ['ঘুমানোর আগে কোন আয়াত পড়লে সুরক্ষা মেলে?', ['আয়াতুল কুরসি', 'সূরা কাওসার', 'সূরা নাসর'], 0],
+    ['মিথ্যা কথা বলা কেমন কাজ?', ['ভালো', 'গুনাহের কাজ', 'মজার কাজ'], 1]
+  ];
+
+  var KIDS_SURAHS = [
+    ['সূরা আল-ফাতিহা (১)', 'بِسْمِ الل
