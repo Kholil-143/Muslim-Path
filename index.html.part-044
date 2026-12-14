@@ -1,1109 +1,833 @@
-turn Capacitor.nativePromise(plugin, method, opts || {});
-    return Promise.reject(new Error('no bridge'));
-  }
-  function mpDn(method, opts){ return mpNative('DailyNotify', method, opts); }
-  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
-
-  if (document.fonts && document.fonts.load){
-    try { document.fonts.load('700 36px "MPBnDigits"', '১২৩'); } catch(e){}
-  }
-
-  /* ---------- Bengali text size ---------- */
-  function syncTextScale(){
-    var v = document.documentElement.getAttribute('data-textscale') || 'm';
-    document.querySelectorAll('#mpTextScalePick [data-textscale]').forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-textscale') === v ? 'true' : 'false');
-    });
-  }
-  var tsp = el('mpTextScalePick');
-  if (tsp) tsp.addEventListener('click', function(e){
-    var b = e.target.closest('[data-textscale]'); if (!b) return;
-    var v = b.getAttribute('data-textscale');
-    document.documentElement.setAttribute('data-textscale', v);
-    lsSet('di_text_scale', v);
-    syncTextScale();
-    toast('বাংলা লেখার আকার বদলানো হয়েছে');
-  });
-  syncTextScale();
-
-  /* ---------- Hijri offset ---------- */
-  function syncHijriOffset(){
-    var v = window.__mpHijriOffset || 0;
-    document.querySelectorAll('#mpHijriOffsetPick [data-hijrioffset]').forEach(function(b){
-      b.setAttribute('aria-pressed', (+b.getAttribute('data-hijrioffset')) === v ? 'true' : 'false');
-    });
-    var now = el('mpHijriOffsetNow');
-    if (now && typeof hijriDateHTML === 'function' && typeof dhakaNow === 'function')
-      now.innerHTML = 'এখন দেখাচ্ছে: <b>' + hijriDateHTML(dhakaNow()) + '</b>';
-  }
-  var hop = el('mpHijriOffsetPick');
-  if (hop) hop.addEventListener('click', function(e){
-    var b = e.target.closest('[data-hijrioffset]'); if (!b) return;
-    var v = +b.getAttribute('data-hijrioffset');
-    window.__mpHijriOffset = (v === -1 || v === 1) ? v : 0;
-    lsSet('di_hijri_offset', String(window.__mpHijriOffset));
-    syncHijriOffset();
-    if (typeof updateClock === 'function') updateClock();
-    if (typeof renderDays === 'function') try { renderDays(); } catch(err){}
-    if (typeof renderRamadanDashboard === 'function') try { renderRamadanDashboard(); } catch(err){}
-    try { _ram42Day = ''; } catch(err){}
-    if (typeof tickRamadanCountdown === 'function') try { tickRamadanCountdown(); } catch(err){}
-    renderRamadanHome();
-    toast('হিজরি তারিখের সমন্বয় সংরক্ষিত হয়েছে');
-  });
-  syncHijriOffset();
-
-  /* ---------- Bookmark persistence (was memory-only) ---------- */
-  var BMK_KEY = 'di_bookmarks_v100';
-  function saveBookmarks(){
-    try { if (typeof BOOKMARKS !== 'undefined') lsSet(BMK_KEY, JSON.stringify(BOOKMARKS)); } catch(e){}
-  }
-  try {
-    var savedBmk = JSON.parse(lsGet(BMK_KEY) || '[]');
-    if (Array.isArray(savedBmk) && typeof BOOKMARKS !== 'undefined' && !BOOKMARKS.length){
-      savedBmk.forEach(function(b){ if (b && b.key) BOOKMARKS.push(b); });
-    }
-  } catch(e){}
-  if (typeof toggleBookmark === 'function'){
-    var origToggle = toggleBookmark;
-    window.toggleBookmark = function(item){
-      var r = origToggle(item);
-      saveBookmarks();
-      return r;
-    };
-  }
-  var lastBmkJson = '';
-  setInterval(function(){
-    try {
-      if (typeof BOOKMARKS === 'undefined') return;
-      var j = JSON.stringify(BOOKMARKS);
-      if (j !== lastBmkJson){ lastBmkJson = j; saveBookmarks(); }
-    } catch(e){}
-  }, 1500);
-
-  /* ---------- Backup: status mirror ---------- */
-  function refreshBkStatus(){
-    var out = el('mpBkStatus'); if (!out) return;
-    var bk = el('bkStatus');
-    var txt = bk ? (bk.textContent || '').trim() : '';
-    var msg = txt || 'Google ব্যাকআপ: এখনো চালু হয়নি — প্রোফাইল থেকে Google দিয়ে সাইন ইন করলে সেটিংস আপনার অ্যাকাউন্টে সংরক্ষিত হবে। সাইন ইন ছাড়া নিচের ফাইল ব্যাকআপ ব্যবহার করুন।';
-    if (out.textContent !== msg) out.textContent = msg;
-  }
-  refreshBkStatus();
-  setInterval(refreshBkStatus, 2500);
-
-  /* ---------- Backup: export / share / import ---------- */
-  function bkMsg(m){ var o = el('mpBkMsg'); if (o) o.textContent = m; }
-  function buildBackup(){
-    saveBookmarks();
-    var data = {};
-    for (var i = 0; i < localStorage.length; i++){
-      var k = localStorage.key(i);
-      if (!k) continue;
-      try { data[k] = localStorage.getItem(k); } catch(e){}
-    }
-    return {
-      app: 'Muslim Path',
-      type: 'muslim-path-backup',
-      version: 1,
-      appVersion: '1.0.2',
-      exportedAt: new Date().toISOString(),
-      data: data
-    };
-  }
-  function backupFileName(){
-    var d = new Date();
-    function p(n){ return (n < 10 ? '0' : '') + n; }
-    return 'muslim-path-backup-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.json';
-  }
-  function exportBackup(){
-    var json = JSON.stringify(buildBackup(), null, 2);
-    var name = backupFileName();
-    try {
-      var blob = new Blob([json], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 4000);
-      bkMsg('ব্যাকআপ ফাইল তৈরি হয়েছে: ' + name + ' — ফাইলটি নিরাপদ জায়গায় রেখে দিন। ডাউনলোড না হলে “ব্যাকআপ শেয়ার করুন” চাপ দিয়ে নিজেকে পাঠিয়ে রাখুন।');
-      toast('ব্যাকআপ ফাইল তৈরি হয়েছে');
-    } catch(e){
-      bkMsg('ফাইল তৈরি করা যায়নি — “ব্যাকআপ শেয়ার করুন” চেষ্টা করুন।');
-    }
-  }
-  function shareBackup(){
-    var json = JSON.stringify(buildBackup(), null, 2);
-    var name = backupFileName();
-    function textShare(){
-      mpNative('Share', 'share', { title: 'Muslim Path ব্যাকআপ', text: json }).then(function(){
-        bkMsg('ব্যাকআপ শেয়ার করা হয়েছে — যেখানে পাঠিয়েছেন সেখান থেকে পরে ফিরিয়ে আনা যাবে।');
-      }).catch(function(){
-        if (navigator.share){
-          navigator.share({ title: 'Muslim Path ব্যাকআপ', text: json }).catch(function(){});
-        } else {
-          bkMsg('শেয়ার করা যায়নি — “ব্যাকআপ ফাইল সংরক্ষণ করুন” দিয়ে ফাইলটি রেখে দিন।');
-        }
-      });
-    }
-    /* 1.0.0: native file share first (WebView blob/File share is unreliable) */
-    mpNative('Share', 'shareFile', { fileName: name, mimeType: 'application/json', content: json, title: 'Muslim Path ব্যাকআপ' }).then(function(){
-      bkMsg('ব্যাকআপ ফাইল শেয়ার করা হয়েছে — নিরাপদ জায়গায় রেখে দিন।');
-    }).catch(function(){
-    try {
-      if (navigator.share && navigator.canShare && typeof File !== 'undefined'){
-        var file = new File([json], name, { type: 'application/json' });
-        if (navigator.canShare({ files: [file] })){
-          navigator.share({ title: 'Muslim Path ব্যাকআপ', files: [file] }).then(function(){
-            bkMsg('ব্যাকআপ ফাইল শেয়ার করা হয়েছে।');
-          }).catch(function(){});
-          return;
-        }
-      }
-    } catch(e){}
-    textShare();
-    });
-  }
-  function parseBackup(text){
-    if (!text || typeof text !== 'string') throw new Error('empty');
-    if (text.length > 8000000) throw new Error('too-big');
-    var obj;
-    try { obj = JSON.parse(text); } catch(e){ throw new Error('not-json'); }
-    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('bad');
-    var data = null;
-    if (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)){
-      if (obj.type && obj.type !== 'muslim-path-backup') throw new Error('wrong-app');
-      data = obj.data;
-    } else {
-      /* tolerate a plain key/value map of our own keys */
-      data = obj;
-    }
-    var clean = {}, n = 0;
-    Object.keys(data).forEach(function(k){
-      var v = data[k];
-      if (!/^[A-Za-z0-9_.\-]+$/.test(k)) return;
-      if (typeof v !== 'string') return;
-      if (k === 'di_backup_meta') return; /* device sync state, not user data */
-      clean[k] = v; n++;
-    });
-    if (!n || n > 500) throw new Error('no-data');
-    return { data: clean, count: n, exportedAt: obj.exportedAt || '' };
-  }
-  function applyBackup(text){
-    var parsed;
-    try { parsed = parseBackup(text); }
-    catch(e){
-      var m = 'এটি Muslim Path-এর সঠিক ব্যাকআপ ফাইল নয় — সঠিক ফাইলটি বেছে আবার চেষ্টা করুন।';
-      bkMsg(m); toast(m);
-      return;
-    }
-    var when = '';
-    if (parsed.exportedAt){
-      try { when = ' (' + new Intl.DateTimeFormat('bn-BD', { day:'numeric', month:'long', year:'numeric' }).format(new Date(parsed.exportedAt)) + '-এর ব্যাকআপ)'; } catch(e){}
-    }
-    if (!confirm('ব্যাকআপ থেকে ' + bn(parsed.count) + 'টি সেটিংস ফিরিয়ে আনা হবে' + when + '। এখনকার সেটিংস বদলে যাবে। এগিয়ে যাবেন?')) return;
-    Object.keys(parsed.data).forEach(function(k){
-      try { localStorage.setItem(k, parsed.data[k]); } catch(e){}
-    });
-    lsSet('di_setup_done_v100', '1');
-    /* imported state must win over an older cloud copy on reload:
-       stamp the backup meta as newest so pull() will not overwrite
-       it, and the normal sync will push the imported state up. */
-    try {
-      var bm = JSON.parse(localStorage.getItem('di_backup_meta') || '{}');
-      bm.updatedAt = Date.now(); bm.lastPull = Date.now();
-      localStorage.setItem('di_backup_meta', JSON.stringify(bm));
-    } catch(e){}
-    bkMsg('ব্যাকআপ ফিরিয়ে আনা হয়েছে — অ্যাপ আবার চালু হচ্ছে…');
-    toast('ব্যাকআপ ফিরিয়ে আনা হয়েছে');
-    setTimeout(function(){ location.reload(); }, 700);
-  }
-  var expBtn = el('mpBkExportBtn'); if (expBtn) expBtn.addEventListener('click', exportBackup);
-  var shrBtn = el('mpBkShareBtn'); if (shrBtn) shrBtn.addEventListener('click', shareBackup);
-  var impBtn = el('mpBkImportBtn'), impFile = el('mpBkFile');
-  if (impBtn && impFile) impBtn.addEventListener('click', function(){ impFile.click(); });
-  if (impFile) impFile.addEventListener('change', function(){
-    var f = impFile.files && impFile.files[0];
-    impFile.value = '';
-    if (!f) return;
-    if (f.size > 8000000){ bkMsg('ফাইলটি অনেক বড় — এটি সঠিক ব্যাকআপ ফাইল নয়।'); return; }
-    var reader = new FileReader();
-    reader.onload = function(){ applyBackup(String(reader.result || '')); };
-    reader.onerror = function(){ bkMsg('ফাইলটি পড়া যায়নি — আবার চেষ্টা করুন।'); };
-    reader.readAsText(f);
-  });
-  var pasteBtn = el('mpBkPasteBtn');
-  if (pasteBtn) pasteBtn.addEventListener('click', function(){
-    var ta = el('mpBkPaste');
-    applyBackup(ta ? ta.value.trim() : '');
-  });
-
-  /* ---------- Azan readiness test ---------- */
-  function setPill(id, state, text){
-    var p = el(id); if (!p) return;
-    p.className = 'mp-pill ' + (state === 'ok' ? 'mp-ok' : state === 'bad' ? 'mp-bad' : 'mp-warn');
-    p.textContent = text;
-  }
-  function setDetail(id, text){ var d = el(id); if (d) d.textContent = text; }
-  function refreshAzanTest(){
-    /* location */
-    try {
-      var c = (typeof curLoc === 'function') ? curLoc() : null;
-      var mode = (typeof locMode !== 'undefined') ? locMode : 'city';
-      if (c && c.name){
-        setPill('mpChkLocPill', 'ok', '✓ ঠিক আছে');
-        setDetail('mpChkLocDetail',
-          (mode === 'gps' ? 'GPS লোকেশন: ' : mode === 'custom' ? 'বেছে নেওয়া জায়গা: ' : 'জেলা: ') + c.name +
-          ' — এই জায়গা অনুযায়ী নামাজের সময় ও আজান হবে।' +
-          (mode === 'city' ? ' GPS দিলে নিজের গ্রাম অনুযায়ী আরও নির্ভুল হবে।' : ''));
-      } else {
-        setPill('mpChkLocPill', 'bad', '✗ ঠিক নেই');
-        setDetail('mpChkLocDetail', 'লোকেশন ঠিক করা নেই — জেলা বেছে নিন অথবা GPS চালু করুন।');
-      }
-    } catch(e){}
-    if (navigator.permissions && navigator.permissions.query){
-      navigator.permissions.query({ name: 'geolocation' }).then(function(st){
-        if (st.state === 'denied'){
-          setPill('mpChkLocPill', 'warn', 'জেলা চলছে');
-          setDetail('mpChkLocDetail', 'ফোনে লোকেশনের অনুমতি বন্ধ আছে — জেলার সময় চলবে, তবে GPS-এর জন্য ফোনের সেটিংস > অ্যাপ > Muslim Path > অনুমতি থেকে লোকেশন চালু করুন।');
-        }
-      }).catch(function(){});
-    }
-    /* notification */
-    mpDn('checkPermission').then(function(r){
-      if (r && r.granted){
-        setPill('mpChkNotifPill', 'ok', '✓ ঠিক আছে');
-        setDetail('mpChkNotifDetail', 'নোটিফিকেশনের অনুমতি দেওয়া আছে — রিমাইন্ডার পৌঁছাবে।');
-      } else {
-        setPill('mpChkNotifPill', 'bad', '✗ অনুমতি নেই');
-        setDetail('mpChkNotifDetail', 'অনুমতি না দিলে আয়াত-হাদিস ও যিকিরের রিমাইন্ডার আসবে না। নিচের বোতাম চাপুন।');
-      }
-    }).catch(function(){
-      setPill('mpChkNotifPill', 'warn', 'যাচাই হয়নি');
-      setDetail('mpChkNotifDetail', 'এই অবস্থায় যাচাই করা যায়নি — অ্যাপের ভেতর থেকে আবার চেষ্টা করুন।');
-    });
-    /* exact alarm */
-    mpDn('checkExactAlarm').then(function(r){
-      if (r && r.granted){
-        setPill('mpChkExactPill', 'ok', '✓ ঠিক আছে');
-        setDetail('mpChkExactDetail', 'ঠিক ওয়াক্তের মুহূর্তে আজান বাজানোর অনুমতি আছে।');
-      } else {
-        setPill('mpChkExactPill', 'bad', '✗ অনুমতি নেই');
-        setDetail('mpChkExactDetail', 'এই অনুমতি না থাকলে আজান দেরি করে বাজতে পারে। নিচের বোতাম চেপে অনুমতি দিন।');
-      }
-    }).catch(function(){
-      setPill('mpChkExactPill', 'warn', 'যাচাই হয়নি');
-      setDetail('mpChkExactDetail', 'এই অবস্থায় যাচাই করা যায়নি — অ্যাপের ভেতর থেকে আবার চেষ্টা করুন।');
-    });
-    /* battery optimisation (native method may not exist yet) */
-    mpDn('checkBatteryOptimization').then(function(r){
-      var granted = r && (r.granted === true || r.ignoring === true || r.unrestricted === true);
-      if (granted){
-        setPill('mpChkBattPill', 'ok', '✓ ঠিক আছে');
-        setDetail('mpChkBattDetail', 'ব্যাটারি অপ্টিমাইজেশন থেকে ছাড় দেওয়া আছে — ফোন ঘুমন্ত থাকলেও আজান বাজবে।');
-      } else {
-        setPill('mpChkBattPill', 'bad', '✗ ছাড় নেই');
-        setDetail('mpChkBattDetail', 'ব্যাটারি বাঁচাতে ফোন আজান আটকে দিতে পারে। নিচের বোতাম চেপে ছাড় দিন।');
-      }
-    }).catch(function(){
-      setPill('mpChkBattPill', 'warn', 'নিজে দেখুন');
-      setDetail('mpChkBattDetail', 'এটি অ্যাপ থেকে যাচাই করা যায়নি। ফোনের সেটিংস > অ্যাপ > Muslim Path > ব্যাটারি — সেখানে “অনিয়ন্ত্রিত (Unrestricted)” বেছে নিলে আজান আটকাবে না।');
-    });
-  }
-  window.mpRefreshAzanTest = refreshAzanTest;
-  var chkRefresh = el('mpChkRefreshBtn');
-  if (chkRefresh) chkRefresh.addEventListener('click', refreshAzanTest);
-  var chkGps = el('mpChkLocGpsBtn');
-  if (chkGps) chkGps.addEventListener('click', function(){
-    if (typeof requestGps === 'function') requestGps();
-    setTimeout(refreshAzanTest, 3500);
-  });
-  var chkNotif = el('mpChkNotifBtn');
-  if (chkNotif) chkNotif.addEventListener('click', function(){
-    mpDn('requestPermission').then(function(r){
-      refreshAzanTest();
-      if (!r || !r.granted){
-        mpDn('openAppSettings').catch(function(){
-          return mpDn('openNotificationSettings');
-        }).catch(function(){
-          toast('ফোনের সেটিংস > অ্যাপ > Muslim Path > নোটিফিকেশন থেকে অনুমতি চালু করুন');
-        });
-      }
-    }).catch(function(){
-      toast('ফোনের সেটিংস > অ্যাপ > Muslim Path > নোটিফিকেশন থেকে অনুমতি চালু করুন');
-    });
-  });
-  var chkExact = el('mpChkExactBtn');
-  if (chkExact) chkExact.addEventListener('click', function(){
-    mpDn('requestExactAlarm').then(function(){ setTimeout(refreshAzanTest, 600); })
-      .catch(function(){ toast('ফোনের সেটিংস থেকে “ঠিক সময়ে অ্যালার্ম” অনুমতি দিন'); });
-  });
-  var chkBatt = el('mpChkBattBtn');
-  if (chkBatt) chkBatt.addEventListener('click', function(){
-    mpDn('requestBatteryOptimization').then(function(){ setTimeout(refreshAzanTest, 600); })
-      .catch(function(){ return mpDn('openBatterySettings'); })
-      .then(function(){ setTimeout(refreshAzanTest, 600); })
-      .catch(function(){
-        toast('ফোনের সেটিংস > অ্যাপ > Muslim Path > ব্যাটারি > অনিয়ন্ত্রিত (Unrestricted) বেছে নিন');
-      });
-  });
-  document.addEventListener('click', function(e){
-    var g = e.target.closest('[data-goto="azantest"]');
-    if (g) setTimeout(refreshAzanTest, 80);
-  });
-  document.addEventListener('visibilitychange', function(){
-    if (!document.hidden && typeof currentView !== 'undefined' && currentView === 'azantest')
-      refreshAzanTest();
-  });
-
-  /* ---------- Ramadan home card ---------- */
-  var PREP_ITEMS = [
-    ['qaza', 'আগের কাজা রোজা থাকলে আদায়ের পরিকল্পনা'],
-    ['quran', 'প্রতিদিন কুরআন তিলাওয়াতের লক্ষ্য ঠিক করা'],
-    ['tarabih', 'তারাবির নামাজের ব্যবস্থা (মসজিদ/বাসা)'],
-    ['sehri', 'সাহরি-ইফতারের সময় ও খাবারের প্রস্তুতি'],
-    ['zakat', 'যাকাতের হিসাব করে রাখা'],
-    ['sadaqah', 'দান-সদকার বাজেট আলাদা করা'],
-    ['family', 'পরিবারের সবাইকে রমজানের প্রস্তুতিতে যুক্ত করা']
+বাচক (the)'],['لِ','লি','জন্য, প্রতি, নিশ্চয়ই'],['مِن','মিন','থেকে, হতে, কিছু'],
+    ['فَ','ফা','অতঃপর, তাই, এবং'],['مَا','মা','কী, যা'],['بِ','বি','দিয়ে, দ্বারা, মধ্যে'],['لَا','লা','না, নয়'],
+    ['فِي','ফী','মধ্যে, ভিতরে'],['إِنَّ','ইন্না','নিশ্চয়ই, অবশ্যই'],['الَّذِي','আল্লাযী','যে, যিনি, যা'],['عَلَى','আলা','উপর, উপরে'],
+    ['هُمْ','হুম','তারা, তাদের'],['إِلَى','ইলা','দিকে, প্রতি, পর্যন্ত'],['أَن','আন','যে, যাতে'],['إِلَّا','ইল্লা','ছাড়া, ব্যতীত, কেবল'],
+    ['ذَٰلِك','যালিক','ঐ, সেই'],['هُوَ','হুয়া','সে, তিনি, তা'],['عَن','আন','থেকে, সম্পর্কে, দূরে'],['إِذَا','ইযা','যখন, যখনই'],
+    ['قَد','ক্বাদ','নিশ্চয়ই, ইতিমধ্যে'],['كُلّ','কুল্ল','সব, প্রত্যেক'],['لَم','লাম','না (অতীতে)'],['ثُمَّ','ছুম্মা','তারপর, এরপর'],
+    ['هَٰذَا','হাযা','এই, এটি'],['أَو','আও','অথবা'],['بَيْن','বাইন','মাঝে, মধ্যে'],['قَبْل','ক্বাবল','আগে, পূর্বে'],
+    ['إِذ','ইয','যখন, যে সময়ে'],['أُولَٰٓئِك','উলাইক','তারা, ঐ সকল'],['لَو','লাও','যদি, যদি হতো'],['بَعْد','বা\'দ','পরে, এরপর'],
+    ['عِنْد','ইন্দ','কাছে, নিকটে, সাথে'],['مَع','মা\'আ','সাথে, সঙ্গে'],['بَعْض','বা\'দ','কিছু, অংশ'],['لَمَّا','লাম্মা','যখন, যখনই'],
+    ['أَيُّهَا','আইয়ুহা','হে, ওহে'],['غَيْر','গাইর','ছাড়া, অন্য, ব্যতীত'],['دُون','দূন','ছাড়া, ব্যতীত, নিচে'],['حَتَّى','হাত্তা','পর্যন্ত, এমনকি'],
+    ['قَالَ','ক্বালা','বললেন/বলা'],['كَانَ','কানা','ছিল/হওয়া'],['آمَنَ','আমানা','ঈমান আনল/বিশ্বাস করা'],['عَلِمَ','আলিমা','জানল/জানা'],
+    ['جَعَلَ','জা\'আলা','বানাল/করা, রাখা'],['كَفَرَ','কাফারা','কুফরি করল/অবিশ্বাস করা'],['جَاءَ','জাআ','আসল/আসা'],['عَمِلَ','আমিলা','কাজ করল/করা'],
+    ['آتَى','আতা','দিল/দেওয়া'],['رَأَى','রাআ','দেখল/দেখা'],['أَتَى','আতা','আসল/আসা'],['شَاءَ','শাআ','চাইল/ইচ্ছা করা'],
+    ['خَلَقَ','খালাক্বা','সৃষ্টি করল/সৃষ্টি করা'],['أَنْزَلَ','আনযালা','নাযিল করল/নামানো'],['كَذَّبَ','কাযযাবা','মিথ্যা বলল/অস্বীকার করা'],['دَعَا','দা\'আ','ডাকল/আহ্বান করা, দোয়া করা'],
+    ['اِتَّقَى','ইত্তাক্বা','তাকওয়া অবলম্বন করল/আল্লাহকে ভয় করা'],['هَدَى','হাদা','হিদায়াত দিল/পথ দেখানো'],['أَرَادَ','আরাদা','চাইল/ইচ্ছা করা'],['اتَّبَعَ','ইত্তাবা\'আ','অনুসরণ করল/মেনে চলা'],
+    ['أَرْسَلَ','আরসালা','পাঠাল/প্রেরণ করা'],['أَخَذَ','আখাযা','নিল/ধরা'],['اِتَّخَذَ','ইত্তাখাযা','গ্রহণ করল/বানিয়ে নেওয়া'],['عَبَدَ','আবাদা','ইবাদত করল/উপাসনা করা'],
+    ['ظَلَمَ','যালামা','যুলুম করল/অন্যায় করা'],['سَأَلَ','সাআলা','জিজ্ঞেস করল/চাওয়া'],['وَجَدَ','ওয়াজাদা','পেল/খুঁজে পাওয়া'],['أَخْرَجَ','আখরাজা','বের করল/বের করা'],
+    ['أَكَلَ','আকালা','খেল/খাওয়া'],['لَيْسَ','লাইসা','নয়, নেই'],['فَعَلَ','ফা\'আলা','করল/কাজ করা'],['نَظَرَ','নাযারা','তাকাল/দেখা, অপেক্ষা করা'],
+    ['ذَكَرَ','যাকারা','স্মরণ করল/উল্লেখ করা'],['قَتَلَ','ক্বাতালা','হত্যা করল'],['خَافَ','খাফা','ভয় পেল/ভয় করা'],['رَجَعَ','রাজা\'আ','ফিরল/ফিরে আসা'],
+    ['تَوَلَّى','তাওয়াল্লা','মুখ ফিরাল/বন্ধু বানাল'],['سَمِعَ','সামি\'আ','শুনল/শোনা'],['أَمَرَ','আমারা','আদেশ দিল'],['دَخَلَ','দাখালা','প্রবেশ করল'],
+    ['جَزَى','জাযা','প্রতিদান দিল'],['أَطَاعَ','আতা\'আ','আনুগত্য করল'],['أَوْحَى','আওহা','ওহী পাঠাল'],['أَلْقَى','আলক্বা','নিক্ষেপ করল/ফেলল'],
+    ['أَشْرَكَ','আশরাকা','শিরক করল/অংশীদার বানাল'],['وَعَدَ','ওয়া\'আদা','ওয়াদা করল/প্রতিশ্রুতি দিল'],['أَنْفَقَ','আনফাক্বা','খরচ করল/দান করল'],['غَفَرَ','গাফারা','ক্ষমা করল'],
+    ['أَضَلَّ','আদাল্লা','পথভ্রষ্ট করল'],['أَحَبَّ','আহাব্বা','ভালোবাসল'],['أَصَابَ','আসাবা','আঘাত করল/আপতিত হলো'],['تَابَ','তাবা','তাওবা করল/ফিরল'],
+    ['نَزَّلَ','নাযযালা','নাযিল করল (ধাপে ধাপে)'],['كَسَبَ','কাসাবা','উপার্জন করল/করল'],['رَزَقَ','রাযাক্বা','রিযিক দিল'],['تَلَا','তালা','তিলাওয়াত করল/পড়ল'],
+    ['نَصَرَ','নাসারা','সাহায্য করল'],['قَضَى','ক্বাদা','ফয়সালা করল/নির্ধারণ করল'],['صَبَرَ','সাবারা','ধৈর্য ধরল'],['جَرَى','জারা','প্রবাহিত হলো'],
+    ['مَسَّ','মাসসা','স্পর্শ করল/আপতিত হলো'],['ضَرَبَ','দারাবা','আঘাত করল/উপমা দিল/ভ্রমণ করল'],['قَاتَلَ','ক্বাতালা','যুদ্ধ করল'],['أَقَامَ','আক্বামা','প্রতিষ্ঠা করল/কায়েম করল'],
+    ['خَرَجَ','খারাজা','বের হলো'],['ضَلَّ','দাল্লা','পথভ্রষ্ট হলো'],['بَعَثَ','বা\'আছা','উঠাল/পাঠাল'],['تَذَكَّرَ','তাযাক্কারা','উপদেশ গ্রহণ করল/চিন্তা করল'],
+    ['أَحْيَا','আহইয়া','জীবন দিল/পুনরুজ্জীবিত করল'],['أَهْلَكَ','আহলাকা','ধ্বংস করল'],['اِفْتَرَى','ইফতারা','মিথ্যা রচনা করল'],['زَادَ','যাদা','বাড়াল/বৃদ্ধি পেল'],
+    ['كَتَبَ','কাতাবা','লিখল/বিধান দিল'],['عَقَلَ','আক্বালা','বুদ্ধি খাটাল/বোঝা'],['ظَنَّ','যান্না','ধারণা করল/মনে করল'],['نَبَّأَ','নাব্বাআ','সংবাদ দিল/জানাল'],
+    ['شَكَرَ','শাকারা','কৃতজ্ঞ হলো/শুকরিয়া করল'],['حَكَمَ','হাকামা','বিচার করল/শাসন করল'],['وَذَرَ','ওয়াযারা','ছেড়ে দিল'],['شَهِدَ','শাহিদা','সাক্ষ্য দিল/উপস্থিত হলো'],
+    ['اللَّه','আল্লাহ','আল্লাহ'],['رَبّ','রাব্ব','রব, মালিক, প্রতিপালক'],['أَرْض','আরদ','পৃথিবী, জমিন'],['يَوْم','ইয়াওম','দিন, সময়'],
+    ['قَوْم','ক্বাওম','জাতি, সম্প্রদায়, লোক'],['آيَة','আয়াহ','নিদর্শন, আয়াত, অলৌকিক'],['رَسُول','রাসূল','রাসূল, বার্তাবাহক'],['عَذَاب','আযাব','শাস্তি, আযাব'],
+    ['نَفْس','নাফস','প্রাণ, আত্মা, নিজ'],['شَيْء','শাই\'','জিনিস, বস্তু, কিছু'],['كِتَاب','কিতাব','কিতাব, গ্রন্থ'],['حَقّ','হাক্বক্ব','সত্য, অধিকার, প্রাপ্য'],
+    ['نَاس','নাস','মানুষ, মানবজাতি'],['مُؤْمِن','মু\'মিন','মুমিন, বিশ্বাসী'],['خَيْر','খাইর','কল্যাণ, ভালো, উত্তম'],['سَبِيل','সাবীল','পথ, রাস্তা'],
+    ['أَمْر','আমর','বিষয়, কাজ, আদেশ'],['عَلِيم','আলীম','সর্বজ্ঞ, সব জানেন'],['إِلَٰه','ইলাহ','ইলাহ, উপাস্য'],['جَنَّة','জান্নাহ','জান্নাত, বাগান'],
+    ['نَار','নার','আগুন, জাহান্নাম'],['مُوسَى','মূসা','মূসা (আ.)'],['قَلْب','ক্বালব','হৃদয়, অন্তর'],['عَبْد','আবদ','বান্দা, দাস, ইবাদতকারী'],
+    ['كَافِرُون','কাফিরূন','কাফিরগণ, অবিশ্বাসীরা'],['ظَالِم','যালিম','যালিম, অন্যায়কারী'],['أَهْل','আহল','পরিবার, লোকজন'],['يَد','ইয়াদ','হাত, ক্ষমতা'],
+    ['عَظِيم','আযীম','মহান, বিশাল'],['مُبِين','মুবীন','স্পষ্ট, প্রকাশ্য'],['رَحِيم','রাহীম','পরম দয়ালু'],['دُنْيَا','দুনইয়া','দুনিয়া, পার্থিব জীবন'],
+    ['رَحْمَة','রাহমাহ','রহমত, দয়া'],['عِلْم','ইলম','জ্ঞান'],['أَجْر','আজর','প্রতিদান, পুরস্কার, মজুরি'],['عَزِيز','আযীয','মহাপরাক্রমশালী, সম্মানিত'],
+    ['حَكِيم','হাকীম','প্রজ্ঞাময়'],['دِين','দীন','দ্বীন, জীবনবিধান, বিচার'],['قَوْل','ক্বাওল','কথা, বক্তব্য'],['غَفُور','গাফূর','অতি ক্ষমাশীল'],
+    ['مَلَك','মালাক','ফেরেশতা'],['مَثَل','মাছাল','উপমা, দৃষ্টান্ত'],['شَيْطَان','শাইতান','শয়তান'],['وَلِيّ','ওয়ালী','অভিভাবক, রক্ষক, বন্ধু'],
+    ['مَال','মাল','সম্পদ, ধন'],['هُدًى','হুদা','হিদায়াত, পথনির্দেশ'],['فَضْل','ফাদল','অনুগ্রহ, দয়া, মর্যাদা'],['لَيْل','লাইল','রাত'],
+    ['صَلَاة','সালাহ','সালাত, নামায, দরূদ'],['أَوَّل','আওয়াল','প্রথম'],['أَكْثَر','আকছার','অধিকাংশ, বেশি'],['أَصْحَاب','আসহাব','সঙ্গীগণ, লোকজন'],
+    ['جَهَنَّم','জাহান্নাম','জাহান্নাম'],['زَوْج','যাওজ','সঙ্গী, স্বামী/স্ত্রী, জোড়া'],['حَيَاة','হায়াত','জীবন'],['ذِكْر','যিকর','স্মরণ, যিকর, উপদেশ'],
+    ['نَبِيّ','নাবী','নবী, বার্তাবাহক'],['أَخ','আখ','ভাই'],['خَالِد','খালিদ','চিরস্থায়ী, অবস্থানকারী'],['فِرْعَوْن','ফিরআওন','ফিরআওন'],
+    ['أَحَد','আহাদ','এক, কেউ'],['عَالَمِين','আলামীন','জগৎসমূহ, সৃষ্টিজগৎ'],['أَلِيم','আলীম','যন্ত্রণাদায়ক'],['وَجْه','ওয়াজহ','মুখ, চেহারা, সত্তা'],
+    ['إِنْسَان','ইনসান','মানুষ'],['عَمَل','আমাল','কাজ, আমল'],['بَيِّنَة','বাইয়িনাহ','স্পষ্ট প্রমাণ'],['قِيَامَة','ক্বিয়ামাহ','কিয়ামত, পুনরুত্থান'],
+    ['قُرْآن','কুরআন','কুরআন, তিলাওয়াত'],['قَلِيل','ক্বালীল','অল্প, সামান্য'],['إِبْرَاهِيم','ইবরাহীম','ইবরাহীম (আ.)'],['يَمِين','ইয়ামীন','ডান হাত, শপথ'],
+    ['بَيْت','বাইত','ঘর, গৃহ'],['صَالِح','সালিহ','সৎ, নেককার'],['أُمَّة','উম্মাহ','উম্মত, জাতি, সময়কাল'],['ابْن','ইবন','পুত্র, ছেলে'],
+    ['كَثِير','কাছীর','অনেক, বেশি'],['صَالِحَات','সালিহাত','সৎকাজসমূহ'],['صَادِق','সাদিক্ব','সত্যবাদী'],['نَذِير','নাযীর','সতর্ককারী']
   ];
-  function renderRamadanHome(){
-    var card = el('mpRamHome'); if (!card) return;
-    if (typeof hijriOf !== 'function' || typeof dhakaNow !== 'function' ||
-        typeof curLoc !== 'function' || typeof prayerTimes !== 'function'){ card.style.display = 'none'; return; }
-    var now = dhakaNow();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var c = curLoc();
-    var magMs = null;
-    try { magMs = timeToDate(now, prayerTimes(now, c.lat, c.lng, c.tz).maghrib).getTime(); } catch(e){}
-    /* Maghrib rollover: after Maghrib the Hijri day has already turned */
-    var eff = (magMs && now.getTime() >= magMs)
-      ? new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1) : today;
-    var h = hijriOf(eff);
-    if (!h){ card.style.display = 'none'; return; }
-    var title = el('mpRamHomeTitle'), sub = el('mpRamHomeSub');
-    var targetYear;
-    if (h.month === 9){
-      targetYear = h.year;
-      title.textContent = 'আজ ' + bn(h.day) + ' রমজান';
-      var tt = prayerTimes(eff, c.lat, c.lng, c.tz);
-      sub.textContent = 'সাহরি শেষ: ' + fmtTime(tt.fajr - 10/60) + ' • ইফতার: ' + fmtTime(tt.maghrib) +
-        ' (' + c.name + ')। আল্লাহ আমাদের রোজা, তারাবি ও ইবাদত কবুল করুন।';
-    } else {
-      var start = null;
-      for (var i = 0; i < 400; i++){
-        var d = new Date(eff.getFullYear(), eff.getMonth(), eff.getDate() + i);
-        var hh = hijriOf(d);
-        if (hh && hh.month === 9 && hh.day === 1){ start = d; targetYear = hh.year; break; }
-      }
-      if (!start){ card.style.display = 'none'; return; }
-      var remain = Math.round((start.getTime() - eff.getTime()) / 86400000);
-      if (remain > 90){ card.style.display = 'none'; return; }
-      title.textContent = remain === 0 ? 'আজ রাত থেকে রমজান শুরু' : 'রমজানের বাকি ' + bn(remain) + ' দিন';
-      var dateStr = '';
-      try { dateStr = new Intl.DateTimeFormat('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(start); } catch(e){}
-      sub.textContent = 'সম্ভাব্য ১ রমজান: ' + dateStr + ' (বাংলাদেশের হিসাব অনুযায়ী; চাঁদ দেখার ওপর নির্ভরশীল)। এখন থেকে প্রস্তুতি নিন।';
+  var FLASH_KEY = 'di_f27_gd_flash';
+  var flashState = store(FLASH_KEY) || { box: {}, due: {} };
+  var flashQueue = [], flashPos = 0, flashFlipped = false, flashShuffle = !!store('di_f27_gd_flash_shuffle');
+  var BOX_DAYS = [0, 0, 1, 3, 7, 14]; /* box 1..5 -> days until due again */
+  function flashSave() { store(FLASH_KEY, flashState); }
+  function flashBuildQueue() {
+    var now = Date.now(), due = [], fresh = [], later = [];
+    QWORDS.forEach(function (w, i) {
+      var b = flashState.box[i] || 0;
+      if (!b) fresh.push(i);
+      else if ((flashState.due[i] || 0) <= now) due.push(i);
+      else later.push(i);
+    });
+    due.sort(function (a, b) { return (flashState.box[a] || 0) - (flashState.box[b] || 0); });
+    flashQueue = due.concat(fresh);
+    if (flashShuffle) flashQueue = shuffle(flashQueue);
+    if (!flashQueue.length) flashQueue = shuffle(later); /* all learned: review mode */
+    flashPos = 0; flashFlipped = false;
+  }
+  function flashStats() {
+    var learned = 0, started = 0;
+    QWORDS.forEach(function (w, i) { var b = flashState.box[i] || 0; if (b) started++; if (b >= 4) learned++; });
+    return { learned: learned, started: started, total: QWORDS.length };
+  }
+  function flashRender() {
+    var host = el('gdFlashBody'); if (!host) return;
+    var st = flashStats();
+    var idx = flashQueue[flashPos];
+    var w = QWORDS[idx];
+    var box = flashState.box[idx] || 1;
+    host.innerHTML =
+      '<div class="gd-progress"><span>শেখা হয়েছে: <b>' + B(st.learned) + '</b> / ' + B(st.total) + 'টি শব্দ</span><span>চলতি: ' + B(flashPos + 1) + ' / ' + B(flashQueue.length) + '</span></div>' +
+      '<div class="gd-bar"><div style="width:' + Math.round(st.learned * 100 / st.total) + '%"></div></div>' +
+      '<button type="button" class="gd-flashcard" id="gdFlashCard" aria-label="কার্ড উল্টান">' +
+        (flashFlipped
+          ? '<span class="gd-flash-ar">' + E(w[0]) + '</span><span class="gd-flash-tr">' + E(w[1]) + '</span><span class="gd-flash-mean">' + E(w[2]) + '</span>'
+          : '<span class="gd-flash-ar">' + E(w[0]) + '</span><span class="gd-flash-hint">অর্থ দেখতে কার্ডে চাপ দিন</span>') +
+      '</button>' +
+      '<p class="sub gd-center">বাক্স ' + B(box) + ' / ' + B(5) + ' — জানি বললে শব্দটি ওপরের বাক্সে উঠবে ও পরে আবার আসবে; জানি না বললে প্রথম বাক্সে ফিরবে।</p>' +
+      '<div class="gd-btnrow"><button class="btn ghost" type="button" id="gdFlashNo">জানি না</button>' +
+      '<button class="btn gold" type="button" id="gdFlashYes">জানি</button></div>' +
+      '<div class="gd-btnrow gd-smallrow">' +
+      '<button class="btn ghost" type="button" id="gdFlashShuffle" aria-pressed="' + (flashShuffle ? 'true' : 'false') + '">এলোমেলো: ' + (flashShuffle ? 'চালু' : 'বন্ধ') + '</button>' +
+      '<button class="btn ghost" type="button" id="gdFlashReset">অগ্রগতি মুছুন</button></div>';
+    el('gdFlashCard').addEventListener('click', function () { flashFlipped = !flashFlipped; flashRender(); });
+    function answer(known) {
+      var cur = flashQueue[flashPos];
+      var b = flashState.box[cur] || 1;
+      b = known ? Math.min(5, b + 1) : 1;
+      flashState.box[cur] = b;
+      flashState.due[cur] = Date.now() + BOX_DAYS[b] * 86400000;
+      flashSave();
+      flashPos++; flashFlipped = false;
+      if (flashPos >= flashQueue.length) { T('আজকের অনুশীলন শেষ — মাশাআল্লাহ'); flashBuildQueue(); }
+      flashRender();
     }
-    card.style.display = '';
-    var prep = { y: targetYear, done: {} };
-    try {
-      var saved = JSON.parse(lsGet('di_ramadan_prep') || 'null');
-      if (saved && saved.y === targetYear && saved.done) prep = saved;
-    } catch(e){}
-    var wrap = el('mpRamPrep');
-    wrap.innerHTML = PREP_ITEMS.map(function(it){
-      var done = !!prep.done[it[0]];
-      return '<label class="' + (done ? 'done' : '') + '"><input type="checkbox" data-prep="' + it[0] + '"' +
-        (done ? ' checked' : '') + ' /><span>' + it[1] + '</span></label>';
+    el('gdFlashYes').addEventListener('click', function () { answer(true); });
+    el('gdFlashNo').addEventListener('click', function () { answer(false); });
+    el('gdFlashShuffle').addEventListener('click', function () {
+      flashShuffle = !flashShuffle; store('di_f27_gd_flash_shuffle', flashShuffle);
+      flashBuildQueue(); flashRender();
+    });
+    el('gdFlashReset').addEventListener('click', function () {
+      if (!window.confirm('সব শব্দের অগ্রগতি মুছে ফেলবেন?')) return;
+      flashState = { box: {}, due: {} }; flashSave(); flashBuildQueue(); flashRender();
+    });
+  }
+  function mountFlashcard() {
+    if (el('sub-flashcard')) return;
+    var main = document.querySelector('main');
+    if (!main) return;
+    var d = document.createElement('div');
+    d.id = 'sub-flashcard'; d.className = 'subview hidden';
+    d.innerHTML = '<h2 class="sec">কুরআনি আরবি শব্দ</h2>' +
+      '<p class="sub">কুরআনে বারবার আসা ' + B(QWORDS.length) + 'টি শব্দ ফ্ল্যাশকার্ডে শিখুন। জানা শব্দ ধীরে ধীরে কম আসবে, না-জানা শব্দ বারবার আসবে (Leitner পদ্ধতি)। অগ্রগতি এই ফোনেই সংরক্ষিত থাকে।</p>' +
+      '<div id="gdFlashBody"></div>';
+    main.appendChild(d);
+    flashBuildQueue(); flashRender();
+    var grid = el('featureGridIlm');
+    if (grid && !grid.querySelector('[data-sub="flashcard"]')) {
+      var t = document.createElement('button');
+      t.className = 'htile'; t.setAttribute('data-sub', 'flashcard');
+      t.innerHTML = '<span class="hic c7">' + ICON_FLASH + '</span><span>কুরআনি শব্দ</span>';
+      grid.appendChild(t);
+    }
+  }
+
+  /* ==========================================================
+     23. শিশুদের বিভাগ
+     Mount: own subview #sub-kids + tile in বিবিধ grid.
+     Big buttons/fonts, simple language, no images/video.
+     ========================================================== */
+  var KIDS_DUAS = [
+    ['খাবার শুরু করার দোয়া', 'بِسْمِ اللَّهِ', 'বিসমিল্লাহ — আল্লাহর নামে (শুরু করছি)।'],
+    ['খাবার শেষের দোয়া', 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ', 'সব প্রশংসা আল্লাহর, যিনি আমাদের খাইয়েছেন, পান করিয়েছেন এবং মুসলিম বানিয়েছেন। (সুনানে আবু দাউদ: ৩৮৫০)'],
+    ['ঘুমানোর দোয়া', 'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا', 'হে আল্লাহ! আপনার নামেই আমি ঘুমাই (মরি) ও জাগি (বাঁচি)। (সহিহ বুখারি: ৬৩২৪)'],
+    ['ঘুম থেকে ওঠার দোয়া', 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', 'সব প্রশংসা আল্লাহর, যিনি মৃত্যুর (ঘুমের) পর আমাদের জীবিত করেছেন; তাঁর কাছেই ফিরে যেতে হবে। (সহিহ বুখারি: ৬৩১২)'],
+    ['বাবা-মায়ের জন্য দোয়া', 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', 'হে আমার রব! তাঁদের প্রতি দয়া করুন, যেমন তাঁরা শৈশবে আমাকে লালন-পালন করেছেন। (সূরা আল-ইসরা: ২৪)'],
+    ['বাড়ি থেকে বের হওয়ার দোয়া', 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম; আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই। (সুনানে আবু দাউদ: ৫০৯৫)'],
+    ['হাঁচি দিলে', 'الْحَمْدُ لِلَّهِ', 'আলহামদুলিল্লাহ — সব প্রশংসা আল্লাহর। শুনে অন্যরা বলবে: ইয়ারহামুকাল্লাহ (আল্লাহ তোমাকে দয়া করুন)।']
+  ];
+  var KIDS_STORIES = [
+    ['নূহ (আ.)-এর গল্প', 'নূহ (আ.) বহু বছর ধরে তাঁর জাতিকে আল্লাহর ইবাদতের দিকে ডেকেছেন। যারা বিশ্বাস করল, তারা নৌকায় উঠল; আল্লাহ তাদের বন্যা থেকে বাঁচালেন। শিক্ষা: ধৈর্য ধরে ভালো কাজে লেগে থাকতে হয়।'],
+    ['ইবরাহিম (আ.)-এর গল্প', 'ইবরাহিম (আ.) ছোটবেলা থেকেই ভাবতেন — চাঁদ, সূর্য, তারা কেউই আমার রব নয়; আমার রব আল্লাহ। তিনি মূর্তিপূজা ছেড়ে এক আল্লাহর ইবাদত করেন। শিক্ষা: সত্য খুঁজতে হবে ও এক আল্লাহকেই মানতে হবে।'],
+    ['ইউসুফ (আ.)-এর গল্প', 'ইউসুফ (আ.)-কে ভাইয়েরা কূপে ফেলে দিয়েছিল, কিন্তু আল্লাহ তাঁকে রক্ষা করেন। বড় হয়ে তিনি মিসরের বড় দায়িত্ব পান এবং ভাইদের ক্ষমা করে দেন। শিক্ষা: কষ্টে ধৈর্য ধরলে আল্লাহ ভালো প্রতিদান দেন; ক্ষমা করা মহৎ গুণ।'],
+    ['মুসা (আ.)-এর গল্প', 'মুসা (আ.) ফেরাউনের কাছে গিয়ে আল্লাহর বাণী পৌঁছে দেন। আল্লাহ সমুদ্রে পথ করে দিয়ে বনু ইসরাইলকে বাঁচান। শিক্ষা: আল্লাহর ওপর ভরসা রাখলে কঠিন পথও সহজ হয়।'],
+    ['ঈসা (আ.)-এর গল্প', 'ঈসা (আ.) আল্লাহর নবী; তিনি মানুষকে এক আল্লাহর ইবাদত ও ভালো কাজের দিকে ডাকতেন। আল্লাহর হুকুমে তিনি অসুস্থদের ভালো করতেন। শিক্ষা: দয়া ও ভালোবাসা দিয়ে মানুষের সেবা করতে হয়।'],
+    ['মুহাম্মদ ﷺ-এর গল্প', 'মুহাম্মদ ﷺ সবাইকে ভালোবাসতেন, সত্য কথা বলতেন, কাউকে কষ্ট দিতেন না। শিশুদের সঙ্গে তিনি হাসিমুখে কথা বলতেন। শিক্ষা: সত্যবাদী, দয়ালু ও হাসিমুখ হওয়াই সুন্নাত।']
+  ];
+  var LETTERS = [['ا','আলিফ'],['ب','বা'],['ت','তা'],['ث','ছা'],['ج','জিম'],['ح','হা'],['خ','খা'],['د','দাল'],['ذ','যাল'],['ر','রা'],['ز','যা'],['س','সিন'],['ش','শিন'],['ص','সাদ'],['ض','দাদ'],['ط','ত্বা'],['ظ','যোয়া'],['ع','আইন'],['غ','গাইন'],['ف','ফা'],['ق','ক্বাফ'],['ك','কাফ'],['ل','লাম'],['م','মিম'],['ن','নুন'],['و','ওয়াও'],['ه','হা'],['ء','হামজা'],['ي','ইয়া']];
+  var KIDS_QUIZ = [
+    ['আমাদের রব কে?', ['আল্লাহ', 'চাঁদ', 'সূর্য'], 0],
+    ['শেষ নবী কে?', ['মুসা (আ.)', 'মুহাম্মদ ﷺ', 'ঈসা (আ.)'], 1],
+    ['আমাদের কিতাবের নাম কী?', ['তাওরাত', 'ইনজিল', 'কুরআন'], 2],
+    ['দিনে কয় ওয়াক্ত নামাজ ফরজ?', ['৩ ওয়াক্ত', '৫ ওয়াক্ত', '৭ ওয়াক্ত'], 1],
+    ['খাবার শুরুর আগে কী বলি?', ['বিসমিল্লাহ', 'আলহামদুলিল্লাহ', 'আল্লাহু আকবার'], 0],
+    ['কিবলা কোন দিকে?', ['মসজিদে আকসা', 'কাবা শরিফ', 'মদিনা'], 1],
+    ['রমজান মাসে আমরা কী করি?', ['হজ', 'রোজা', 'যাকাত'], 1],
+    ['প্রথম নবী কে?', ['আদম (আ.)', 'নূহ (আ.)', 'ইবরাহিম (আ.)'], 0],
+    ['নামাজের আগে কী করতে হয়?', ['ঘুম', 'ওযু', 'খাওয়া'], 1],
+    ['আল্লাহর ঘর কোনটি?', ['কাবা শরিফ', 'মসজিদে নববি', 'হেরা গুহা'], 0]
+  ];
+  var kidsLetterTarget = null, kidsQuiz = null;
+  function kidsRender(tab) {
+    var host = el('gdKidsBody'); if (!host) return;
+    var html = '';
+    if (tab === 'dua') {
+      html = KIDS_DUAS.map(function (d) {
+        return '<article class="hcard gd-kidcard"><h3>' + E(d[0]) + '</h3><p class="ar gd-kidar">' + E(d[1]) + '</p><p class="gd-kidtext">' + E(d[2]) + '</p></article>';
+      }).join('');
+      var kal = (typeof KALIMAS !== 'undefined' && KALIMAS.length) ? KALIMAS.slice(0, 2) : [
+        { t: 'প্রথম কালিমা — তাইয়্যিবা', ar: 'لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ', bn: 'আল্লাহ ছাড়া কোনো ইলাহ নেই; মুহাম্মদ ﷺ আল্লাহর রাসূল।' },
+        { t: 'দ্বিতীয় কালিমা — শাহাদাত', ar: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', bn: 'আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো ইলাহ নেই; তিনি এক, তাঁর কোনো শরিক নেই। আর মুহাম্মদ ﷺ তাঁর বান্দা ও রাসূল।' }
+      ];
+      html += '<h3 class="gd-h">কালিমা শিখি</h3>' + kal.map(function (k) {
+        return '<article class="hcard gd-kidcard"><h3>' + E(k.t) + '</h3><p class="ar gd-kidar">' + E(k.ar) + '</p><p class="gd-kidtext">' + E(k.bn) + '</p></article>';
+      }).join('');
+    } else if (tab === 'story') {
+      html = KIDS_STORIES.map(function (s) {
+        return '<article class="hcard gd-kidcard"><h3>' + E(s[0]) + '</h3><p class="gd-kidtext">' + E(s[1]) + '</p></article>';
+      }).join('');
+    } else if (tab === 'letter') {
+      html = '<p class="gd-kidtext gd-center">হরফে চাপ দাও, নাম দেখো। তারপর নিচের খেলাটা খেলো!</p>' +
+        '<div class="gd-letters">' + LETTERS.map(function (l, i) {
+          return '<button type="button" class="gd-letter" data-gd-letter="' + i + '">' + E(l[0]) + '</button>';
+        }).join('') + '</div>' +
+        '<p class="gd-kidbig gd-center" id="gdLetterName">কোন হরফে চাপ দেবে?</p>' +
+        '<div class="card gd-kidcard"><p class="gd-kidtext gd-center" id="gdLetterQ"></p>' +
+        '<div class="gd-letters gd-letteropts" id="gdLetterOpts"></div>' +
+        '<p class="gd-kidtext gd-center" id="gdLetterMsg"></p></div>';
+    } else if (tab === 'quiz') {
+      html = '<div id="gdKidsQuiz"></div>';
+    }
+    host.innerHTML = html;
+    if (tab === 'letter') {
+      host.querySelectorAll('[data-gd-letter]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var l = LETTERS[+b.getAttribute('data-gd-letter')];
+          el('gdLetterName').textContent = l[0] + ' — ' + l[1];
+        });
+      });
+      letterGame();
+    }
+    if (tab === 'quiz') { kidsQuiz = { qs: shuffle(KIDS_QUIZ).slice(0, 5), pos: 0, score: 0, answered: false }; kidsQuizRender(); }
+  }
+  function letterGame() {
+    var qEl = el('gdLetterQ'), opts = el('gdLetterOpts'), msg = el('gdLetterMsg');
+    if (!qEl || !opts) return;
+    kidsLetterTarget = Math.floor(Math.random() * LETTERS.length);
+    qEl.textContent = 'কোনটি "' + LETTERS[kidsLetterTarget][1] + '" হরফ?';
+    msg.textContent = '';
+    var picks = shuffle(LETTERS.map(function (l, i) { return i; }).filter(function (i) { return i !== kidsLetterTarget; })).slice(0, 3);
+    picks.push(kidsLetterTarget);
+    opts.innerHTML = shuffle(picks).map(function (i) {
+      return '<button type="button" class="gd-letter" data-gd-opt="' + i + '">' + E(LETTERS[i][0]) + '</button>';
     }).join('');
-    wrap.querySelectorAll('[data-prep]').forEach(function(cb){
-      cb.addEventListener('change', function(){
-        var cur = { y: targetYear, done: {} };
-        try {
-          var s2 = JSON.parse(lsGet('di_ramadan_prep') || 'null');
-          if (s2 && s2.y === targetYear && s2.done) cur = s2;
-        } catch(e){}
-        if (cb.checked) cur.done[cb.getAttribute('data-prep')] = true;
-        else delete cur.done[cb.getAttribute('data-prep')];
-        lsSet('di_ramadan_prep', JSON.stringify(cur));
-        renderRamadanHome();
+    opts.querySelectorAll('[data-gd-opt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (+b.getAttribute('data-gd-opt') === kidsLetterTarget) {
+          msg.textContent = 'মাশাআল্লাহ! ঠিক হয়েছে।';
+          setTimeout(letterGame, 1100);
+        } else {
+          msg.textContent = 'আরেকবার চেষ্টা করো!';
+        }
       });
     });
   }
-  window.mpRenderRamadanHome = renderRamadanHome;
-  renderRamadanHome();
-  setInterval(renderRamadanHome, 60000);
-
-  /* ---------- First-time 3-step setup ---------- */
-  var setupStep = 0;
-  function setupStatus(m){ var s = el('mpSetupStatus'); if (s) s.textContent = m || ''; }
-  function renderSetup(){
-    var modal = el('mpSetupModal'); if (!modal) return;
-    var dots = el('mpSetupDots').children;
-    for (var i = 0; i < dots.length; i++) dots[i].className = i <= setupStep ? 'on' : '';
-    var title = el('mpSetupTitle'), body = el('mpSetupBody');
-    var next = el('mpSetupNext'), skip = el('mpSetupSkip');
-    setupStatus('');
-    skip.textContent = 'পরে করব';
-    if (setupStep === 0){
-      title.textContent = 'ধাপ ১: আপনার এলাকা ঠিক করুন';
-      body.innerHTML =
-        '<p style="margin:0 0 10px">নামাজের সময়, সাহরি-ইফতার ও কিবলা আপনার এলাকা অনুযায়ী হবে। জেলা বেছে নিন, অথবা GPS দিলে নিজের গ্রাম অনুযায়ী সময় হবে।</p>' +
-        '<select id="mpSetupCity" style="width:100%"></select>' +
-        '<div class="mp-row"><button class="mp-btn primary" id="mpSetupGps" type="button">GPS দিয়ে আমার গ্রাম নিন</button></div>';
-      var src = el('setCitySel'), sel = el('mpSetupCity');
-      if (src && sel){
-        sel.innerHTML = src.innerHTML;
-        var oc = sel.querySelector('option[value="-2"]');
-        if (oc) oc.remove(); /* place-search lives on the prayer page, not in setup */
-        sel.value = (src.value === '-2') ? '0' : src.value;
-        sel.addEventListener('change', function(){
-          if (typeof onLocSelect === 'function') onLocSelect(sel);
-          setupStatus('লোকেশন ঠিক করা হয়েছে।');
-        });
-      }
-      var gpsBtn = el('mpSetupGps');
-      if (gpsBtn) gpsBtn.addEventListener('click', function(){
-        if (typeof requestGps === 'function') requestGps();
-        setupStatus('লোকেশন খোঁজা হচ্ছে — অনুমতি চাইলে “অনুমতি দিন” চাপুন।');
-      });
-      next.textContent = 'পরের ধাপ';
-    } else if (setupStep === 1){
-      title.textContent = 'ধাপ ২: নোটিফিকেশনের অনুমতি';
-      body.innerHTML =
-        '<p style="margin:0 0 10px">প্রতিদিনের আয়াত-হাদিস, সকাল-সন্ধ্যার যিকির আর রোজার রিমাইন্ডার পেতে নোটিফিকেশনের অনুমতি দিন। বিজ্ঞাপন পাঠানো হবে না।</p>' +
-        '<div class="mp-row"><button class="mp-btn primary" id="mpSetupNotif" type="button">নোটিফিকেশনের অনুমতি দিন</button></div>';
-      var nBtn = el('mpSetupNotif');
-      if (nBtn) nBtn.addEventListener('click', function(){
-        lsSet('di_daily_notif', '1');
-        var db = el('dailyNotifBtn');
-        if (db){ db.textContent = 'নোটিফিকেশন: অন'; db.className = 'btn gold'; }
-        mpDn('requestPermission').then(function(r){
-          setupStatus(r && r.granted ? '✓ অনুমতি দেওয়া হয়েছে।' :
-            'অনুমতি দেওয়া হয়নি — পরে সেটিংস থেকেও দেওয়া যাবে।');
-        }).catch(function(){
-          setupStatus('এখন অনুমতি চাওয়া যায়নি — পরে সেটিংস থেকে দেওয়া যাবে।');
-        });
-      });
-      next.textContent = 'পরের ধাপ';
-    } else {
-      title.textContent = 'ধাপ ৩: আজানের অনুমতি';
-      body.innerHTML =
-        '<p style="margin:0 0 10px">অ্যাপ বন্ধ থাকলেও ওয়াক্তের ঠিক মুহূর্তে আজান বাজাতে “ঠিক সময়ে অ্যালার্ম”-এর অনুমতি লাগে। বেশিরভাগ ফোনে এটি আগেই দেওয়া থাকে।</p>' +
-        '<div class="mp-row"><button class="mp-btn primary" id="mpSetupExact" type="button">আজানের অনুমতি যাচাই করুন</button></div>' +
-        '<p class="sub" style="margin:12px 0 0">সব ঠিক আছে কিনা পরে সেটিংসের “আজান ঠিকমতো বাজবে তো?” পেজে যেকোনো সময় দেখতে পারবেন।</p>';
-      var xBtn = el('mpSetupExact');
-      if (xBtn) xBtn.addEventListener('click', function(){
-        mpDn('checkExactAlarm').then(function(r){
-          if (r && r.granted){ setupStatus('✓ আজানের অনুমতি ঠিক আছে।'); return; }
-          setupStatus('অনুমতির পেজ খুলছে — সেখানে Muslim Path-কে অনুমতি দিন।');
-          return mpDn('requestExactAlarm');
-        }).catch(function(){
-          setupStatus('এখন যাচাই করা যায়নি — পরে সেটিংস থেকে দেখা যাবে।');
-        });
-      });
-      next.textContent = 'শেষ করুন';
-      skip.textContent = 'বাদ দিন';
-    }
-  }
-  function openSetup(){
-    setupStep = 0;
-    renderSetup();
-    var modal = el('mpSetupModal');
-    if (modal) modal.classList.add('open');
-  }
-  function closeSetup(markDone){
-    if (markDone) lsSet('di_setup_done_v100', '1');
-    var modal = el('mpSetupModal');
-    if (modal) modal.classList.remove('open');
-  }
-  window.mpOpenSetup = openSetup;
-  var setupOpenBtn = el('mpSetupOpenBtn');
-  if (setupOpenBtn) setupOpenBtn.addEventListener('click', openSetup);
-  var setupNext = el('mpSetupNext'), setupSkip = el('mpSetupSkip'), setupSkipAll = el('mpSetupSkipAll');
-  function advanceSetup(){
-    if (setupStep >= 2){ closeSetup(true); toast('সেটআপ শেষ — আল্লাহ কবুল করুন'); return; }
-    setupStep++;
-    renderSetup();
-  }
-  if (setupNext) setupNext.addEventListener('click', advanceSetup);
-  if (setupSkip) setupSkip.addEventListener('click', advanceSetup);
-  if (setupSkipAll) setupSkipAll.addEventListener('click', function(){ closeSetup(true); });
-
-  /* first launch only: no setup flag and no sign of prior use */
-  if (!lsGet('di_setup_done_v100') && !lsGet('di_city') && !lsGet('di_loc_mode') &&
-      !lsGet('di_theme') && !lsGet('di_profile') && !lsGet('di_alarms') && !lsGet('di_my_mosque')){
-    setTimeout(openSetup, 900);
-  }
-})();
-</script>
-<!-- ============================================================
-  Muslim Path 1.0.0 — audit features snippet (standalone, DOM-injection)
-  বসানোর জায়গা: index-এর </body>-এর ঠিক আগে, সব বিদ্যমান <script>-এর পরে।
-  index-এর কোনো অংশ বদলাতে হবে না; এই ফাইলের <style> ও <script> 그대로 বসালেই চলবে।
-
-  বিদ্যমান global/function-এর ওপর নির্ভরতা (সবই typeof-check করে ব্যবহার করা;
-  কোনোটা না থাকলে সেই অংশটুকু চুপচাপ বাদ যাবে, বাকিগুলো চলবে):
-    Helpers : $, bn, esc, toast
-    Nav     : showView, openSub (ঐচ্ছিক)
-    Quran   : QURAN, SURA_BN, loadQuran, openReader, globalAyah, readerState,
-              LASTREAD, setLastRead, renderLastRead (শেষ তিনটি wrap করা হয়)
-    Data    : HADITHS, DUAS, KITAB_ALL, kitabSrc, kitabFileName,
-              kitabAllLocal, kitabRefreshLocal, renderKitab (wrap করা হয়)
-    Amal    : tracker, amal, renderAmal (wrap করা হয়), di_amal_state
-    Mosque  : MYMOSQUE, MM_KEY ('di_my_mosque'), fillMyMosqueForm,
-              renderMyMosque, renderMmLead, syncMosqueReminder, fmtClockVal
-    Audio   : #player element, AUDIO_CACHE ('di-audio-v1'), KITAB_CACHE
-    DOM id  : view-home/globalSearch/globalResults/featureGridIlm|Seba|Bibidh,
-              view-quran/quranListWrap/readerWrap/readerBody,
-              view-tilawat/tilList, view-kitab/kitabListWrap/kitabList/kitabSearch,
-              view-amal/amalBody, view-mymosque/mmName..mmJumuah/mmSave/mmDisplay,
-              view-qibla/compassBtn/compassMsg, view-settings/clearDlBtn
-
-  Native-এর ওপর ঐচ্ছিক (থাকলে ব্যবহার হবে, না থাকলে fallback):
-    AppUpdate.kitabDownloadStatus({fileName}) -> {state,percent,bytesDone,totalBytes,error}
-    Share.shareImage({base64,fileName,title,text})
-  এ দুটো এখন native-এ নেই — exact প্রয়োজন রিপোর্টে দেওয়া আছে।
-
-  নতুন localStorage key (সব di_ prefix, পুরনো key ছোঁয়া হয় না):
-    di_quran_last_v2, di_quran_marks_v1, di_til_prefs_v1, di_kitab_dead_v1,
-    di_amal_history_v1, di_home_layout_v1, di_mosques_v1
-============================================================ -->
-<style>
-.afx-card{background:var(--surface);border:1.5px solid var(--ink-2);border-radius:16px;box-shadow:var(--card-shadow);padding:14px 16px;margin:12px 0;color:var(--ink)}
-.afx-card h3{margin:0 0 6px;font-size:17px}
-.afx-sub{color:var(--ink-2);font-size:13.5px;line-height:1.55;margin:0 0 10px}
-.afx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.afx-btn{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2)}
-.afx-btn[aria-pressed="true"]{background:var(--green-700);color:#ffffff;border-color:var(--ink)}
-.afx-btn-primary{background:var(--green-700);color:#ffffff;border:1.5px solid var(--ink)}
-.afx-btn-danger{background:#9c2b24;color:#ffffff;border:1.5px solid var(--ink)}
-.afx-resume{width:100%;text-align:left;font:inherit;cursor:pointer;border-radius:18px;padding:18px;margin:14px 0 6px;background:var(--green-700);color:#ffffff;border:2px solid var(--ink);box-shadow:var(--card-shadow)}
-.afx-resume b{font-size:19px;display:block}
-.afx-resume span{font-size:14px;opacity:.92}
-.afx-input{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--ink-2);background:var(--surface);color:var(--ink);box-sizing:border-box}
-.afx-results{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.afx-result{font:inherit;text-align:left;cursor:pointer;border-radius:12px;padding:10px 12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2);line-height:1.5}
-.afx-result b{display:block;font-size:14.5px}
-.afx-result span{font-size:13.5px;color:var(--ink-2)}
-.afx-cat{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:4px;background:var(--green-700);color:#ffffff}
-.afx-markbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.afx-swatch{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid var(--ink);padding:0}
-.afx-swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--ink)}
-.afx-notebox{margin-top:8px;border:1.5px dashed var(--ink-2);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.55;color:var(--ink);background:var(--surface-2)}
-.afx-notebox b{display:block;font-size:12.5px;color:var(--ink-2)}
-.afx-ayah-tools{margin-top:6px}
-.ayah[data-afx-mark]{border-radius:14px;padding-left:10px;padding-right:10px}
-.ayah[data-afx-mark] .arabic,.ayah[data-afx-mark] .bangla{color:#17251d}
-.ayah[data-afx-mark="yellow"]{background:#ffe082}
-.ayah[data-afx-mark="green"]{background:#a5d6a7}
-.ayah[data-afx-mark="blue"]{background:#90caf9}
-.ayah[data-afx-mark="pink"]{background:#f8bbd0}
-.ayah[data-afx-mark="purple"]{background:#ce93d8}
-.afx-bar{height:12px;border-radius:8px;background:var(--surface-2);border:1.5px solid var(--ink-2);overflow:hidden}
-.afx-bar>div{height:100%;background:var(--ok);width:0%;transition:width .4s}
-.afx-bar-indet>div{width:35%!important;animation:afxslide 1.2s ease-in-out infinite alternate}
-@keyframes afxslide{from{margin-left:0}to{margin-left:65%}}
-.afx-badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#9c2b24;color:#ffffff;margin-left:8px;vertical-align:middle}
-.afx-badge-ok{background:#0d5c3f;color:#ffffff}
-.afx-statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-@media(min-width:640px){.afx-statgrid{grid-template-columns:repeat(4,1fr)}}
-.afx-stat{border:1.5px solid var(--ink-2);border-radius:14px;padding:10px 12px;background:var(--surface-2)}
-.afx-stat b{font-size:21px;display:block}
-.afx-stat span{font-size:12.5px;color:var(--ink-2);line-height:1.4;display:block}
-.afx-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
-.afx-sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;box-sizing:border-box;border-top:2px solid var(--ink-2)}
-.afx-sheet h3{margin:0 0 4px}
-.afx-editrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--ink-2)}
-.afx-editrow .nm{flex:1;font-weight:700}
-.afx-editrow .nm small{display:block;font-weight:400;color:var(--ink-2)}
-.afx-mini{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2)}
-.afx-dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:7px;background:#9e9e9e}
-.afx-dot-green{background:#22c55e}.afx-dot-yellow{background:#eab308}.afx-dot-red{background:#ef4444}
-.afx-warn{border:1.5px solid var(--danger);border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.6;background:var(--surface-2);color:var(--ink)}
-.afx-mosque-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--ink-2)}
-.afx-mosque-row .nm{flex:1;min-width:150px}
-.afx-mosque-row .nm b{display:block}
-.afx-mosque-row .nm span{color:var(--ink-2);font-size:13px}
-.afx-hidden-tile{display:none!important}
-</style>
-<script>
-(function(){
-'use strict';
-/* ================= pure logic (node-testable) ================= */
-function afxNorm(s){
-  return String(s == null ? '' : s)
-    .replace(/রাহ/g, 'রহ').replace(/ী/g, 'ি').replace(/ূ/g, 'ু')
-    .replace(/[‌‍]/g, '').replace(/\s+/g, ' ').trim();
-}
-function afxSnippet(text, q, radius){
-  text = String(text || ''); radius = radius || 55;
-  var i = afxNorm(text).indexOf(afxNorm(q));
-  if (i < 0) return text.slice(0, radius * 2) + (text.length > radius * 2 ? '…' : '');
-  var a = Math.max(0, i - radius), b = Math.min(text.length, i + q.length + radius);
-  return (a > 0 ? '…' : '') + text.slice(a, b) + (b < text.length ? '…' : '');
-}
-function afxSearchQuran(quran, suraBn, q, limit){
-  q = afxNorm(q); limit = limit || 30;
-  if (!quran || !quran.surahs || q.length < 2) return [];
-  var out = [];
-  for (var si = 0; si < quran.surahs.length && out.length < limit; si++){
-    var s = quran.surahs[si];
-    for (var ai = 0; ai < s.a.length && out.length < limit; ai++){
-      var bnText = s.a[ai][1] || '';
-      if (afxNorm(bnText).indexOf(q) > -1){
-        out.push({ type:'ayah', si:si, ai:ai,
-          title:'সূরা ' + ((suraBn && suraBn[si]) || (si + 1)) + ' — আয়াত ' + (ai + 1),
-          text:bnText, snippet:afxSnippet(bnText, q) });
-      }
-    }
-  }
-  return out;
-}
-function afxSearchAll(data, q, limit){
-  q = afxNorm(q); limit = limit || 8;
-  if (q.length < 2) return { ayah:[], hadith:[], dua:[], kitab:[] };
-  data = data || {};
-  var hadith = [], dua = [], kitab = [], i;
-  var hs = data.hadiths || [];
-  for (i = 0; i < hs.length && hadith.length < limit; i++){
-    if (afxNorm(hs[i].t + ' ' + hs[i].bn + ' ' + (hs[i].c || '')).indexOf(q) > -1)
-      hadith.push({ type:'hadith', idx:i, title:hs[i].t, snippet:afxSnippet(hs[i].bn, q) });
-  }
-  var ds = data.duas || [];
-  for (i = 0; i < ds.length && dua.length < limit; i++){
-    if (afxNorm(ds[i].t + ' ' + ds[i].bn).indexOf(q) > -1)
-      dua.push({ type:'dua', idx:i, title:ds[i].t, snippet:afxSnippet(ds[i].bn, q) });
-  }
-  var ks = data.kitabs || [];
-  for (i = 0; i < ks.length && kitab.length < limit; i++){
-    if (afxNorm(ks[i].t + ' ' + (ks[i].a || '')).indexOf(q) > -1)
-      kitab.push({ type:'kitab', idx:i, title:ks[i].t, snippet:ks[i].a || '' });
-  }
-  return { ayah:afxSearchQuran(data.quran, data.suraBn, q, limit),
-           hadith:hadith, dua:dua, kitab:kitab };
-}
-function afxDateStr(d){
-  function p(x){ return (x < 10 ? '0' : '') + x; }
-  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-}
-function afxAddDays(dateStr, n){
-  var p = dateStr.split('-');
-  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
-  d.setUTCDate(d.getUTCDate() + n);
-  function p2(x){ return (x < 10 ? '0' : '') + x; }
-  return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
-}
-function afxAmalSnapshot(tracker, amal){
-  tracker = tracker || {}; amal = amal || {};
-  var prayer = 0;
-  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){ if (tracker[k]) prayer++; });
-  var quranMin = Math.max(0, parseInt(amal.quranMin, 10) || 0);
-  var done = prayer + (amal.roza ? 1 : 0) + (amal.tahajjud ? 1 : 0) +
-             (amal.sadaka ? 1 : 0) + (quranMin >= 10 ? 1 : 0);
-  return { prayer:prayer, roza:!!amal.roza, tahajjud:!!amal.tahajjud,
-           sadaka:!!amal.sadaka, quranMin:quranMin, done:done, total:9,
-           tracker:{ fajr:!!tracker.fajr, dhuhr:!!tracker.dhuhr, asr:!!tracker.asr,
-                     maghrib:!!tracker.maghrib, isha:!!tracker.isha },
-           amal:{ roza:!!amal.roza, tahajjud:!!amal.tahajjud, sadaka:!!amal.sadaka, quranMin:quranMin } };
-}
-function afxAmalStats(history, todayStr){
-  history = history || {};
-  var dates = Object.keys(history).sort();
-  function windowStats(days){
-    var from = afxAddDays(todayStr, -(days - 1));
-    var rec = 0, done = 0, prayer = 0, quranMin = 0, roza = 0, tahajjud = 0, sadaka = 0, full = 0;
-    dates.forEach(function(dt){
-      if (dt < from || dt > todayStr) return;
-      var e = history[dt]; rec++;
-      done += e.done || 0; prayer += e.prayer || 0; quranMin += e.quranMin || 0;
-      if (e.roza) roza++; if (e.tahajjud) tahajjud++; if (e.sadaka) sadaka++;
-      if ((e.done || 0) >= 9) full++;
-    });
-    return { days:days, recorded:rec, done:done, prayer:prayer, quranMin:quranMin,
-             roza:roza, tahajjud:tahajjud, sadaka:sadaka, full:full,
-             avgDone: rec ? Math.round(done / rec * 10) / 10 : 0 };
-  }
-  /* streak = টানা দিন যেদিন পাঁচ ওয়াক্তই হয়েছে। আজ এখনো পূর্ণ না হলে
-     streak ভাঙে না — গতকাল থেকে গোনা হয়। ইতিহাসে না থাকা দিনে থামে। */
-  var cursor = todayStr;
-  if (!(history[cursor] && history[cursor].prayer >= 5)) cursor = afxAddDays(todayStr, -1);
-  var streak = 0;
-  while (history[cursor] && history[cursor].prayer >= 5){ streak++; cursor = afxAddDays(cursor, -1); }
-  var cursor2 = todayStr;
-  if (!(history[cursor2] && (history[cursor2].done || 0) > 0)) cursor2 = afxAddDays(todayStr, -1);
-  var activeStreak = 0;
-  while (history[cursor2] && (history[cursor2].done || 0) > 0){ activeStreak++; cursor2 = afxAddDays(cursor2, -1); }
-  return { firstDate: dates.length ? dates[0] : null, recordedTotal: dates.length,
-           streak:streak, activeStreak:activeStreak,
-           week:windowStats(7), month:windowStats(30),
-           today: history[todayStr] || null };
-}
-function afxHeadingStats(headings){
-  if (!headings || headings.length < 2) return { sd:null, mean:null, n:(headings || []).length };
-  var sx = 0, sy = 0;
-  headings.forEach(function(h){ var r = h * Math.PI / 180; sx += Math.sin(r); sy += Math.cos(r); });
-  var n = headings.length, R = Math.sqrt(sx * sx + sy * sy) / n;
-  var mean = ((Math.atan2(sx, sy) * 180 / Math.PI) + 360) % 360;
-  if (R >= 0.999999) return { sd:0, mean:mean, n:n };
-  if (R <= 0) return { sd:180, mean:mean, n:n };
-  return { sd:Math.sqrt(-2 * Math.log(R)) * 180 / Math.PI, mean:mean, n:n };
-}
-function afxQiblaLevel(o){
-  o = o || {};
-  if (!o.hasData) return 'grey';
-  if (o.jumps >= 2) return 'red';
-  if (typeof o.accuracy === 'number' && o.accuracy >= 0){
-    if (o.accuracy <= 10) return 'green';
-    if (o.accuracy <= 25) return 'yellow';
-    return 'red';
-  }
-  if (o.absolute === false) return 'yellow';
-  if (typeof o.sd === 'number'){
-    if (o.sd <= 3) return 'green';
-    if (o.sd <= 8) return 'yellow';
-    return 'red';
-  }
-  return 'yellow';
-}
-function afxFormatBytes(bytes){
-  if (!bytes || bytes <= 0) return '০ বাইট';
-  var units = ['বাইট','কিলোবাইট','মেগাবাইট','গিগাবাইট'], i = 0, v = bytes;
-  while (v >= 1024 && i < units.length - 1){ v /= 1024; i++; }
-  var s = i === 0 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toString();
-  return s + ' ' + units[i];
-}
-function afxMosqueMirror(entry){
-  if (!entry) return null;
-  return { name:entry.name || '', area:entry.area || '',
-           leadMinutes:entry.leadMinutes || 5,
-           times:Object.assign({}, entry.times || {}) };
-}
-function afxOrderKeys(keys, savedOrder){
-  if (!savedOrder || !savedOrder.length) return keys.slice();
-  var pos = {}; savedOrder.forEach(function(k, i){ pos[k] = i; });
-  return keys.slice().sort(function(a, b){
-    var pa = (a in pos) ? pos[a] : 10000 + keys.indexOf(a);
-    var pb = (b in pos) ? pos[b] : 10000 + keys.indexOf(b);
-    return pa - pb;
-  });
-}
-var AFX_PURE = { norm:afxNorm, snippet:afxSnippet, searchQuran:afxSearchQuran,
-  searchAll:afxSearchAll, dateStr:afxDateStr, addDays:afxAddDays,
-  amalSnapshot:afxAmalSnapshot, amalStats:afxAmalStats,
-  headingStats:afxHeadingStats, qiblaLevel:afxQiblaLevel,
-  formatBytes:afxFormatBytes, mosqueMirror:afxMosqueMirror, orderKeys:afxOrderKeys };
-if (typeof module !== 'undefined' && module.exports) module.exports = AFX_PURE;
-if (typeof window !== 'undefined') window.__MP_AUDIT__ = AFX_PURE;
-if (typeof document === 'undefined') return;
-
-/* ================= browser helpers ================= */
-function $(id){ return document.getElementById(id); }
-function bn(n){ return (typeof window.bn === 'function') ? window.bn(n) : String(n); }
-function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-function toast(msg){ if (typeof window.toast === 'function') window.toast(msg); }
-function lsGet(key, fallback){
-  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; }
-  catch (e){ return fallback; }
-}
-function lsSet(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch (e){} }
-function el(tag, cls, html){
-  var d = document.createElement(tag);
-  if (cls) d.className = cls;
-  if (html != null) d.innerHTML = html;
-  return d;
-}
-function goAyah(si, ai){
-  if (typeof showView === 'function') showView('quran');
-  if (typeof openReader !== 'function') return;
-  openReader('surah', si);
-  var tries = 0;
-  var iv = setInterval(function(){
-    tries++;
-    var g = (typeof globalAyah === 'function' && typeof QURAN !== 'undefined' && QURAN) ? globalAyah(si, ai) : null;
-    var node = g ? $('ayah-' + g) : null;
-    if (node){
-      clearInterval(iv);
-      node.scrollIntoView({ block:'center' });
-      node.style.outline = '3px solid var(--ink)';
-      node.style.borderRadius = '14px';
-      setTimeout(function(){ node.style.outline = ''; }, 3500);
-    } else if (tries > 40) clearInterval(iv);
-  }, 150);
-}
-function safeInit(name, fn){
-  try { fn(); } catch (e){ if (window.console) console.warn('[audit-features] ' + name, e); }
-}
-
-/* ================= ১. কুরআন রিডার ================= */
-var Q_LAST_KEY = 'di_quran_last_v2', Q_MARK_KEY = 'di_quran_marks_v1';
-function qLast(){ return lsGet(Q_LAST_KEY, null); }
-function qSaveLast(mode, idx, si, ai){
-  if (typeof si !== 'number' || typeof ai !== 'number' || si < 0 || ai < 0) return;
-  lsSet(Q_LAST_KEY, { mode:mode || 'surah', idx:(typeof idx === 'number' ? idx : si), si:si, ai:ai, ts:Date.now() });
-  renderResumeBtn();
-}
-function qMarks(){ return lsGet(Q_MARK_KEY, {}); }
-var resumeBtn = null;
-function renderResumeBtn(){
-  if (!resumeBtn) return;
-  var last = qLast();
-  if (!last){ resumeBtn.style.display = 'none'; return; }
-  var sura = (typeof SURA_BN !== 'undefined' && SURA_BN[last.si]) || ('সূরা ' + bn(last.si + 1));
-  resumeBtn.style.display = '';
-  resumeBtn.innerHTML = '<b>যেখানে ছেড়েছিলেন সেখান থেকে পড়ুন</b><span>সূরা ' +
-    esc(sura) + ' — আয়াত ' + bn(last.ai + 1) + ' থেকে চালিয়ে যান</span>';
-}
-safeInit('quran', function(){
-  var wrap = $('quranListWrap');
-  if (!wrap) return;
-  /* বড় resume বাটন — তালিকার একদম উপরে */
-  resumeBtn = el('button', 'afx-resume');
-  resumeBtn.type = 'button';
-  var head = wrap.querySelector('h2.sec');
-  if (head && head.nextSibling) wrap.insertBefore(resumeBtn, head.nextSibling);
-  else wrap.insertBefore(resumeBtn, wrap.firstChild);
-  resumeBtn.addEventListener('click', function(){
-    var last = qLast(); if (!last) return;
-    if (last.mode === 'juz' && typeof openReader === 'function'){
-      if (typeof showView === 'function') showView('quran');
-      openReader('juz', last.idx);
-      setTimeout(function(){
-        var g = (typeof globalAyah === 'function') ? globalAyah(last.si, last.ai) : null;
-        var node = g ? $('ayah-' + g) : null;
-        if (node) node.scrollIntoView({ block:'center' });
-      }, 700);
-    } else goAyah(last.si, last.ai);
-  });
-  renderResumeBtn();
-  /* আগের সেশনের শেষ পড়া প্রোফাইলেও দেখাও (বিদ্যমান LASTREAD ব্যবস্থা) */
-  var saved = qLast();
-  if (saved && typeof LASTREAD !== 'undefined' && !LASTREAD){
-    LASTREAD = { mode:saved.mode, idx:saved.idx, si:saved.si, ai:saved.ai };
-    if (typeof renderLastRead === 'function') renderLastRead();
-  }
-  /* বিদ্যমান setLastRead wrap: localStorage-এও রাখো। openReader প্রতিবার
-     ai=0 দিয়ে ডাকে — একই সূরা/পারায় আগের আয়াত থাকলে সেটা মুছবে না। */
-  if (typeof setLastRead === 'function' && !setLastRead.__afx){
-    var origSetLast = setLastRead;
-    var wrapped = function(mode, idx, si, ai){
-      var prev = qLast();
-      var keep = (ai === 0 && prev && prev.mode === mode && prev.idx === idx && prev.ai > 0 && !window.__afxExplicitLr);
-      origSetLast(mode, idx, si, keep ? prev.ai : ai);
-      qSaveLast(mode, idx, si, keep ? prev.ai : ai);
-      window.__afxExplicitLr = false;
-    };
-    wrapped.__afx = true;
-    setLastRead = wrapped;
-  }
-  document.addEventListener('click', function(e){
-    if (e.target.closest && e.target.closest('[data-lr]')) window.__afxExplicitLr = true;
-  }, true);
-
-  /* বাংলা অর্থে শব্দ খোঁজা + রঙ/নোট করা আয়াতের তালিকা */
-  var card = el('div', 'afx-card',
-    '<h3>বাংলা অর্থে শব্দ খুঁজুন</h3>' +
-    '<p class="afx-sub">কুরআনের বাংলা অনুবাদে যেকোনো শব্দ খুঁজুন — ফলাফলে চাপ দিলে সরাসরি সেই আয়াতে যাওয়া যাবে।</p>' +
-    '<input class="afx-input" type="text" id="afxQSearch" placeholder="যেমন: ধৈর্য, রিজিক, জান্নাত…" aria-label="বাংলা অর্থে শব্দ খুঁজুন" />' +
-    '<div class="afx-results" id="afxQResults"></div>' +
-    '<div id="afxMarksBox"></div>');
-  var qshort = wrap.querySelector('.qshort');
-  if (qshort) wrap.insertBefore(card, qshort); else wrap.appendChild(card);
-  var qTimer = null;
-  $('afxQSearch').addEventListener('input', function(){
-    var q = this.value;
-    clearTimeout(qTimer);
-    qTimer = setTimeout(function(){ runQSearch(q); }, 200);
-  });
-  function runQSearch(q){
-    var box = $('afxQResults');
-    if (afxNorm(q).length < 2){ box.innerHTML = ''; return; }
-    if (typeof QURAN === 'undefined' || !QURAN){
-      box.innerHTML = '<p class="afx-sub">কুরআনের তথ্য লোড হচ্ছে…</p>';
-      if (typeof loadQuran === 'function') loadQuran(function(){ runQSearch(q); });
+  function kidsQuizRender() {
+    var host = el('gdKidsQuiz'); if (!host || !kidsQuiz) return;
+    if (kidsQuiz.pos >= kidsQuiz.qs.length) {
+      host.innerHTML = '<div class="card gd-kidcard gd-center"><p class="gd-kidbig">তুমি পেয়েছ ' + B(kidsQuiz.score) + ' / ' + B(kidsQuiz.qs.length) + '</p>' +
+        '<p class="gd-kidtext">' + (kidsQuiz.score === kidsQuiz.qs.length ? 'মাশাআল্লাহ! সব ঠিক!' : 'ভালো চেষ্টা! আবার খেলো।') + '</p>' +
+        '<button class="btn gold gd-kidbtn" type="button" id="gdKidsQuizAgain">আবার খেলি</button></div>';
+      el('gdKidsQuizAgain').addEventListener('click', function () { kidsRender('quiz'); });
       return;
     }
-    var res = afxSearchQuran(QURAN, (typeof SURA_BN !== 'undefined' ? SURA_BN : null), q, 30);
-    if (!res.length){ box.innerHTML = '<p class="afx-sub">এই শব্দে কোনো আয়াত পাওয়া যায়নি — অন্য শব্দে খুঁজুন।</p>'; return; }
-    box.innerHTML = res.map(function(r){
-      return '<button type="button" class="afx-result" data-afx-ayah="' + r.si + ':' + r.ai + '">' +
-        '<b>' + esc(r.title) + '</b><span>' + esc(r.snippet) + '</span></button>';
-    }).join('') + (res.length >= 30 ? '<p class="afx-sub">প্রথম ' + bn(30) + 'টি ফলাফল দেখানো হচ্ছে — খোঁজ আরও নির্দিষ্ট করুন।</p>' : '');
+    var q = kidsQuiz.qs[kidsQuiz.pos];
+    host.innerHTML = '<div class="card gd-kidcard"><p class="sub">প্রশ্ন ' + B(kidsQuiz.pos + 1) + ' / ' + B(kidsQuiz.qs.length) + ' — নম্বর: ' + B(kidsQuiz.score) + '</p>' +
+      '<p class="gd-kidbig">' + E(q[0]) + '</p>' +
+      q[1].map(function (o, i) { return '<button type="button" class="gd-kidopt" data-gd-kq="' + i + '">' + E(o) + '</button>'; }).join('') +
+      '<p class="gd-kidtext gd-center" id="gdKidsQuizMsg"></p></div>';
+    host.querySelectorAll('[data-gd-kq]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (kidsQuiz.answered) return;
+        kidsQuiz.answered = true;
+        var pick = +b.getAttribute('data-gd-kq');
+        var right = pick === q[2];
+        if (right) kidsQuiz.score++;
+        host.querySelectorAll('[data-gd-kq]').forEach(function (x) {
+          var xi = +x.getAttribute('data-gd-kq');
+          if (xi === q[2]) x.classList.add('gd-right');
+          else if (xi === pick) x.classList.add('gd-wrong');
+          x.disabled = true;
+        });
+        el('gdKidsQuizMsg').textContent = right ? 'মাশাআল্লাহ! ঠিক উত্তর।' : 'সঠিক উত্তর সবুজ রঙে দেখানো হয়েছে।';
+        setTimeout(function () { kidsQuiz.pos++; kidsQuiz.answered = false; kidsQuizRender(); }, 1500);
+      });
+    });
   }
-  card.addEventListener('click', function(e){
-    var b = e.target.closest('[data-afx-ayah]');
-    if (!b) return;
-    var p = b.getAttribute('data-afx-ayah').split(':');
-    goAyah(+p[0], +p[1]);
-  });
-  window.__afxRenderMarksList = function(){
-    var box = $('afxMarksBox'); if (!box) return;
-    var marks = qMarks(), keys = Object.keys(marks);
-    if (!keys.length){ box.innerHTML = ''; return; }
-    keys.sort(function(a, b){ return (marks[b].ts || 0) - (marks[a].ts || 0); });
-    box.innerHTML = '<p class="afx-sub" style="margin:12px 0 0"><b>রঙ / নোট করা আয়াত (' + bn(keys.length) + 'টি)</b></p>' +
-      '<div class="afx-results">' + keys.slice(0, 20).map(function(k){
-        var p = k.split(':'), si = +p[0], ai = +p[1], m = marks[k];
-        var sura = (typeof SURA_BN !== 'undefined' && SURA_BN[si]) || ('সূরা ' + bn(si + 1));
-        return '<button type="button" class="afx-result" data-afx-ayah="' + si + ':' + ai + '">' +
-          '<b>সূরা ' + esc(sura) + ' — আয়াত ' + bn(ai + 1) + '</b>' +
-          (m.note ? '<span>নোট: ' + esc(m.note) + '</span>' : '') + '</button>';
-      }).join('') + '</div>';
-  };
-  window.__afxRenderMarksList();
-
-  /* আয়াত highlight + নোট: readerBody-র প্রতিটি .ayah সাজানো */
-  var COLORS = [ ['yellow','হলুদ','#ffe082'], ['green','সবুজ','#a5d6a7'],
-                 ['blue','নীল','#90caf9'], ['pink','গোলাপি','#f8bbd0'],
-                 ['purple','বেগুনি','#ce93d8'] ];
-  var readerBody = $('readerBody');
-  if (!readerBody) return;
-  var suppressUntil = 0, io = null;
-  function ayahPos(node){
-    var lr = node.querySelector('[data-lr]');
-    if (!lr) return null;
-    var p = lr.getAttribute('data-lr').split(':');
-    return { si:+p[0], ai:+p[1] };
-  }
-  function applyMark(node){
-    var pos = ayahPos(node); if (!pos) return;
-    var m = qMarks()[pos.si + ':' + pos.ai];
-    if (m && m.c) node.setAttribute('data-afx-mark', m.c);
-    else node.removeAttribute('data-afx-mark');
-    var old = node.querySelector('.afx-notebox');
-    if (old) old.remove();
-    if (m && m.note){
-      var nb = el('div', 'afx-notebox', '<b>আমার নোট</b>' + esc(m.note));
-      node.appendChild(nb);
+  function mountKids() {
+    if (el('sub-kids')) return;
+    var main = document.querySelector('main');
+    if (!main) return;
+    var d = document.createElement('div');
+    d.id = 'sub-kids'; d.className = 'subview hidden';
+    d.innerHTML = '<h2 class="sec">শিশুদের বিভাগ</h2>' +
+      '<p class="sub">ছোটদের দোয়া, কালিমা, নবীদের গল্প, হরফ খেলা আর ছোট কুইজ — বড় হরফে, সহজ ভাষায়।</p>' +
+      '<div class="seg gd-seg gd-kidseg" role="group" aria-label="শিশুদের অংশ">' +
+      '<button type="button" data-gd-kids="dua" aria-pressed="true">দোয়া ও কালিমা</button>' +
+      '<button type="button" data-gd-kids="story" aria-pressed="false">গল্প</button>' +
+      '<button type="button" data-gd-kids="letter" aria-pressed="false">হরফ খেলা</button>' +
+      '<button type="button" data-gd-kids="quiz" aria-pressed="false">কুইজ</button></div>' +
+      '<div id="gdKidsBody"></div>';
+    main.appendChild(d);
+    d.querySelectorAll('[data-gd-kids]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        d.querySelectorAll('[data-gd-kids]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        kidsRender(b.getAttribute('data-gd-kids'));
+      });
+    });
+    kidsRender('dua');
+    var grid = el('featureGridBibidh');
+    if (grid && !grid.querySelector('[data-sub="kids"]')) {
+      var t = document.createElement('button');
+      t.className = 'htile'; t.setAttribute('data-sub', 'kids');
+      t.innerHTML = '<span class="hic c4">' + ICON_KIDS + '</span><span>শিশুদের বিভাগ</span>';
+      grid.appendChild(t);
     }
   }
-  function decorate(){
-    var nodes = readerBody.querySelectorAll('.ayah');
-    nodes.forEach(function(node){
-      applyMark(node);
-      if (node.querySelector('.afx-ayah-tools')) return;
-      var tools = el('div', 'afx-ayah-tools',
-        '<button type="button" class="afx-mini" data-afx-markbtn="1">রঙ / নোট</button>');
-      node.appendChild(tools);
-    });
-    if (io) io.disconnect();
-    if ('IntersectionObserver' in window){
-      io = new IntersectionObserver(function(entries){
-        if (Date.now() < suppressUntil) return;
-        var rw = $('readerWrap');
-        if (!rw || rw.classList.contains('hidden')) return;
-        entries.forEach(function(en){
-          if (!en.isIntersecting) return;
-          var pos = ayahPos(en.target); if (!pos) return;
-          var mode = (typeof readerState !== 'undefined' && readerState.mode) || 'surah';
-          var idx = (typeof readerState !== 'undefined' && typeof readerState.idx === 'number') ? readerState.idx : pos.si;
-          qSaveLast(mode, idx, pos.si, pos.ai);
-          if (typeof LASTREAD !== 'undefined'){
-            LASTREAD = { mode:mode, idx:idx, si:pos.si, ai:pos.ai };
-            if (typeof renderLastRead === 'function') renderLastRead();
-          }
-        });
-      }, { threshold:0, rootMargin:'-45% 0px -45% 0px' });
-      nodes.forEach(function(node){ io.observe(node); });
+
+  /* ==========================================================
+     24. আসমাউল হুসনা অডিও ও মুখস্থ মোড
+     Mount: panel inserted inside #sub-names, BEFORE #namesGrid
+     (existing grid render untouched).
+     AUDIO: verified URL from features/data-audio.md §3 —
+     Wikimedia Commons CC0 full recitation (~211s, 4.9MB).
+     Per-name Arabic TTS (speechSynthesis) is the fallback
+     if the file fails to load. Set ASMA_AUDIO_URL='' to
+     force TTS-only.
+     Keys: di_f27_gd_names_best
+     ========================================================== */
+  var ASMA_AUDIO_URL = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Asma_Ul_Husna.ogg/Asma_Ul_Husna.ogg.mp3'; /* CC0, Wikimedia Commons (data-audio.md) */
+  var asma = { playing: false, idx: 0, audio: null, quiz: null };
+  function asmaHighlight(i) {
+    var grid = el('namesGrid'); if (!grid) return;
+    grid.querySelectorAll('.name-card').forEach(function (c, j) { c.classList.toggle('gd-now', j === i); });
+  }
+  function asmaStatus(txt) { var s = el('gdAsmaStatus'); if (s) s.textContent = txt; }
+  function asmaStop() {
+    asma.playing = false;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (asma.audio) { asma.audio.pause(); }
+    asmaHighlight(-1);
+    var b = el('gdAsmaPlay'); if (b) b.textContent = 'শুনুন (সব নাম)';
+    asmaStatus('');
+  }
+  function asmaSpeakNext() {
+    if (!asma.playing) return;
+    if (typeof NAMES99 === 'undefined' || asma.idx >= NAMES99.length) { asmaStop(); T('আসমাউল হুসনা শোনা শেষ'); return; }
+    var n = NAMES99[asma.idx];
+    asmaHighlight(asma.idx);
+    asmaStatus(B(asma.idx + 1) + ' / ' + B(NAMES99.length) + ' — ' + n[1] + ' (' + n[2] + ')');
+    if (!window.speechSynthesis) { T('এই ফোনে অডিও শোনা যাচ্ছে না'); asmaStop(); return; }
+    var u = new SpeechSynthesisUtterance(n[0]);
+    u.lang = 'ar-SA'; u.rate = 0.75;
+    var voices = speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) { if (/^ar/i.test(voices[i].lang)) { u.voice = voices[i]; break; } }
+    u.onend = function () { if (asma.playing) { asma.idx++; setTimeout(asmaSpeakNext, 350); } };
+    u.onerror = function () { if (asma.playing) { asma.idx++; setTimeout(asmaSpeakNext, 350); } };
+    speechSynthesis.speak(u);
+  }
+  function asmaTogglePlay() {
+    if (asma.playing) { asmaStop(); return; }
+    asma.playing = true; asma.idx = 0;
+    el('gdAsmaPlay').textContent = 'বন্ধ করুন';
+    if (ASMA_AUDIO_URL) {
+      if (!asma.audio) { asma.audio = new Audio(ASMA_AUDIO_URL); asma.audio.preload = 'none'; }
+      asma.audio.currentTime = 0;
+      asmaStatus('অডিও চলছে…');
+      asma.audio.onended = function () { asmaStop(); };
+      asma.audio.onerror = function () { T('অডিও লোড হয়নি — কণ্ঠে শোনানো হচ্ছে'); asmaSpeakNext(); };
+      var p = asma.audio.play();
+      if (p && p.catch) p.catch(function () { asmaSpeakNext(); });
+    } else {
+      asmaSpeakNext();
     }
   }
-  var moTimer = null;
-  new MutationObserver(function(){
-    suppressUntil = Date.now() + 800;
-    clearTimeout(moTimer);
-    moTimer = setTimeout(decorate, 60);
-  }).observe(readerBody, { childList:true });
-  decorate();
-
-  readerBody.addEventListener('click', function(e){
-    var btn = e.target.closest('[data-afx-markbtn]');
-    if (!btn) return;
-    var node = btn.closest('.ayah'); if (!node) return;
-    var pos = ayahPos(node); if (!pos) return;
-    var oldPanel = readerBody.querySelector('.afx-markpanel');
-    if (oldPanel) oldPanel.remove();
-    var key = pos.si + ':' + pos.ai;
-    var cur = qMarks()[key] || {};
-    var panel = el('div', 'afx-card afx-markpanel',
-      '<h3>আয়াতের রঙ ও নোট</h3>' +
-      '<p class="afx-sub">রঙ বেছে নিন, চাইলে ছোট নোট লিখুন — দুটোই এই ফোনে সংরক্ষিত থাকবে।</p>' +
-      '<div class="afx-markbar">' + COLORS.map(function(c){
-        return '<button type="button" class="afx-swatch" data-afx-color="' + c[0] + '" title="' + c[1] +
-          '" aria-label="' + c[1] + ' রঙ" aria-pressed="' + (cur.c === c[0]) + '" style="background:' + c[2] + '"></button>';
-      }).join('') +
-      '<button type="button" class="afx-mini" data-afx-color="">রঙ মুছুন</button></div>' +
-      '<textarea class="afx-input" id="afxNoteText" rows="3" style="margin-top:10px" ' +
-      'placeholder="এই আয়াত নিয়ে ছোট নোট লিখুন…">' + esc(cur.note || '') + '</textarea>' +
-      '<div class="afx-row" style="margin-top:10px">' +
-      '<button type="button" class="afx-btn afx-btn-primary" data-afx-notesave="1">সংরক্ষণ করুন</button>' +
-      '<button type="button" class="afx-btn" data-afx-noteclose="1">বন্ধ করুন</button></div>');
-    node.appendChild(panel);
-    panel.scrollIntoView({ block:'center' });
-    panel.addEventListener('click', function(ev){
-      var sw = ev.target.closest('[data-afx-color]');
-      if (sw){
-        var marks = qMarks();
-        marks[key] = marks[key] || {};
-        if (sw.getAttribute('data-afx-color')) marks[key].c = sw.getAttribute('data-afx-color');
-        else delete marks[key].c;
-        marks[key].ts = Date.now();
-        if (!marks[key].c && !marks[key].note) delete marks[key];
-        lsSet(Q_MARK_KEY, marks);
-        panel.querySelectorAll('[data-afx-color]').forEach(function(x){
-          if (x.classList.contains('afx-swatch'))
-            x.setAttribute('aria-pressed', String(x === sw && !!sw.getAttribute('data-afx-color')));
+  function asmaQuizRender() {
+    var host = el('gdAsmaQuiz'); if (!host) return;
+    var q = asma.quiz;
+    if (!q) { host.innerHTML = ''; return; }
+    if (q.pos >= q.total) {
+      var best = store('di_f27_gd_names_best') || 0;
+      if (q.score > best) { best = q.score; store('di_f27_gd_names_best', best); }
+      host.innerHTML = '<p class="gd-kidbig gd-center">স্কোর: ' + B(q.score) + ' / ' + B(q.total) + ' — সেরা: ' + B(best) + '</p>' +
+        '<p class="gd-center"><button class="btn gold" type="button" id="gdAsmaQuizAgain">আবার খেলুন</button></p>';
+      el('gdAsmaQuizAgain').addEventListener('click', asmaQuizStart);
+      return;
+    }
+    var target = NAMES99[q.order[q.pos]];
+    host.innerHTML = '<p class="sub gd-center">প্রশ্ন ' + B(q.pos + 1) + ' / ' + B(q.total) + ' — স্কোর: ' + B(q.score) + '</p>' +
+      '<p class="gd-center">অর্থ: <b class="gd-meaning">' + E(target[2]) + '</b><br><span class="sub">কোন নামটির অর্থ এটি?</span></p>' +
+      q.opts.map(function (oi) {
+        return '<button type="button" class="gd-kidopt" data-gd-asma="' + oi + '"><span class="ar">' + E(NAMES99[oi][0]) + '</span> ' + E(NAMES99[oi][1]) + '</button>';
+      }).join('') + '<p class="gd-center" id="gdAsmaQuizMsg"></p>';
+    host.querySelectorAll('[data-gd-asma]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.answered) return;
+        q.answered = true;
+        var pick = +b.getAttribute('data-gd-asma');
+        var right = pick === q.order[q.pos];
+        if (right) q.score++;
+        host.querySelectorAll('[data-gd-asma]').forEach(function (x) {
+          var xi = +x.getAttribute('data-gd-asma');
+          if (xi === q.order[q.pos]) x.classList.add('gd-right');
+          else if (xi === pick) x.classList.add('gd-wrong');
+          x.disabled = true;
         });
-        applyMark(node);
-        if (window.__afxRenderMarksList) window.__afxRenderMarksList();
-        return;
-      }
-      if (ev.target.closest('[data-afx-notesave]')){
-        var marks2 = qMarks();
-        var note = ($('afxNoteText').value || '').trim();
-        marks2[key] = marks2[key] || {};
-        if (note) marks2[key].note = note; else delete marks2[key].note;
-        marks2[key].ts = Date.now();
-        if (!marks2[key].c && !marks2[key].note) delete marks2[key];
-        lsSet(Q_MARK_KEY, marks2);
-        applyMark(node);
-        if (window.__afxRenderMarksList) window.__afxRenderMarksList();
-        panel.remove();
-        toast('নোট সংরক্ষণ করা হয়েছে');
-        return;
-      }
-      if (ev.target.closest('[data-afx-noteclose]')) panel.remove();
+        el('gdAsmaQuizMsg').textContent = right ? 'মাশাআল্লাহ! ঠিক হয়েছে।' : 'সঠিক উত্তর: ' + target[1];
+        setTimeout(function () { q.pos++; q.answered = false; asmaQuizNext(); }, 1400);
+      });
     });
-  });
-});
+  }
+  function asmaQuizNext() {
+    var q = asma.quiz; if (!q) return;
+    if (q.pos < q.total) {
+      var target = q.order[q.pos];
+      var pool = shuffle(NAMES99.map(function (n, i) { return i; }).filter(function (i) { return i !== target; })).slice(0, 3);
+      pool.push(target);
+      q.opts = shuffle(pool);
+    }
+    asmaQuizRender();
+  }
+  function asmaQuizStart() {
+    if (typeof NAMES99 === 'undefined') return;
+    asma.quiz = { order: shuffle(NAMES99.map(function (n, i) { return i; })).slice(0, 10), pos: 0, score: 0, total: 10, opts: [], answered: false };
+    asmaQuizNext();
+  }
+  function mountNames() {
+    var host = el('sub-names'), grid = el('namesGrid');
+    if (!host || !grid || el('gdAsmaPanel')) return;
+    var best = store('di_f27_gd_names_best') || 0;
+    var d = document.createElement('div');
+    d.id = 'gdAsmaPanel'; d.className = 'card gd-asma';
+    d.innerHTML =
+      '<h3 class="gd-h" style="margin-top:0">শুনুন ও মুখস্থ করুন</h3>' +
+      '<p class="sub">সব নাম একটানা শুনুন, নাম লুকিয়ে অর্থ দেখে অনুমান করুন, অথবা কুইজে যাচাই করুন। হাদিসে এসেছে: আল্লাহর ৯৯টি নাম যে মুখস্থ ও ধারণ করবে, সে জান্নাতে প্রবেশ করবে (সহিহ বুখারি: ২৭৩৬; সহিহ মুসলিম: ২৬৭৭)। অডিও সূত্র: Wikimedia Commons (CC0)।' +
+      (best ? ' আপনার সেরা কুইজ স্কোর: ' + B(best) + ' / ' + B(10) + '।' : '') + '</p>' +
+      '<div class="gd-btnrow">' +
+      '<button class="btn gold" type="button" id="gdAsmaPlay">শুনুন (সব নাম)</button>' +
+      '<button class="btn ghost" type="button" id="gdAsmaHide" aria-pressed="false">নাম লুকান</button>' +
+      '<button class="btn" type="button" id="gdAsmaQuizStart">মুখস্থ কুইজ</button></div>' +
+      '<p class="sub gd-center" id="gdAsmaStatus"></p>' +
+      '<div id="gdAsmaQuiz"></div>';
+    host.insertBefore(d, grid);
+    el('gdAsmaPlay').addEventListener('click', asmaTogglePlay);
+    el('gdAsmaHide').addEventListener('click', function () {
+      var on = grid.classList.toggle('gd-hide-names');
+      this.setAttribute('aria-pressed', on ? 'true' : 'false');
+      this.textContent = on ? 'নাম দেখান' : 'নাম লুকান';
+      if (on) T('অর্থ দেখে নাম অনুমান করুন — কার্ডে চাপ দিলে নাম দেখা যাবে');
+    });
+    grid.addEventListener('click', function (e) {
+      if (!grid.classList.contains('gd-hide-names')) return;
+      var card = e.target.closest('.name-card');
+      if (card) card.classList.toggle('gd-reveal');
+    });
+    el('gdAsmaQuizStart').addEventListener('click', asmaQuizStart);
+  }
 
-/* ================= ২. তিলাওয়াত: ঘুমের টাইমার, গতি, ডেটার আকার ================= */
-safeInit('tilawat', function(){
-  var view = $('view-tilawat'), player = $('player');
-  if (!view || !player) return;
-  var prefs = lsGet('di_til_prefs_v1', { rate:1 });
-  var card = el('div', 'afx-card',
-    '<h3>শোনার সুবিধা</h3>' +
-    '<p class="afx-sub">ঘুমের টাইমার দিলে নির্দিষ্ট সময় পর তিলাওয়াত নিজে থেকে বন্ধ হয়ে যাবে। গতি বদলালে সব তিলাওয়াত ও আয়াতের অডিও সেই গতিতে বাজবে।</p>' +
-    '<p class="afx-sub" style="margin-bottom:6px"><b>ঘুমের টাইমার</b> <span id="afxSleepLeft"></span></p>' +
-    '<div class="afx-row" id="afxSleepRow">' +
-    [0,15,30,60].map(function(m){
-      return '<button type="button" class="afx-btn" data-afx-sleep="' + m + '" aria-pressed="' + (m === 0) + '">' +
-        (m === 0 ? 'বন্ধ' : bn(m) + ' মিনিট') + '</button>';
+  /* ---------- init (DOM is parsed: script sits at end of body) ---------- */
+  function init() {
+    mountShikkha();
+    mountSeerah();
+    mountFlashcard();
+    mountKids();
+    mountNames();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+
+<script>
+/* ===== 1.0.3 features group E ===== */
+/* ============================================================
+   Muslim Path — Group E, single IIFE.
+   Paste into a <script> block at the END of <body> (after every
+   existing script), with groupE.css.txt in a <style> block.
+   Features:
+     7  রুকইয়াহ বিভাগ        — section appended inside #view-dua
+     8  দোয়ার অডিও-রিপিট     — listen row on every #duaList card
+     12 হালাল খাবার/নামাজের জায়গা — card inside #view-findmosque
+     20 সদকা খাতা + যাকাত বছর + ফিতরা সহায়ক — cards in #sub-zakat
+     27 ক্যামেরা কিবলা (AR)    — card inside #view-qibla
+   Globals used (all optional-guarded): bn, $, esc, toast,
+   showView, openReader, curLoc, qiblaBearing, deviceHeading,
+   compassOn, startCompass, hijriOf, hijriBD, HIJRI_MONTHS_BD,
+   player, playAudioSmart, stopAudio, openExternalUrl, DUAS,
+   currentView. Storage prefix di_f27_ (see groupE-notes.md).
+   Audio URLs: ONLY the HEAD-verified links in data-audio.md.
+   ============================================================ */
+(function () {
+'use strict';
+var ROOT = (typeof window !== 'undefined') ? window : globalThis;
+if (ROOT.__f27GroupE) return;
+ROOT.__f27GroupE = true;
+
+/* ---------- small helpers ---------- */
+function byId(id) { return document.getElementById(id); }
+function BN(n) { return (typeof bn === 'function') ? bn(n) : String(n); }
+function ESC(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function say(msg) { if (typeof toast === 'function') toast(msg); }
+function lsGet(key, fallback) {
+  try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch (e) { return fallback; }
+}
+function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function todayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+var BN_MONTHS_G = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই',
+  'আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function fmtDateBn(s) { /* 'YYYY-MM-DD' -> '১৪ ডিসেম্বর ২০২৬' */
+  var p = String(s || '').split('-');
+  if (p.length !== 3) return ESC(s);
+  return BN(+p[2]) + ' ' + (BN_MONTHS_G[+p[1] - 1] || '') + ' ' + BN(p[0]);
+}
+function fmtTaka(n) {
+  var v = Math.round((+n || 0) * 100) / 100;
+  var s = (v % 1 === 0) ? String(v) : v.toFixed(2);
+  return '৳ ' + BN(s.replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+}
+/* SVG line icons: viewBox 24, stroke currentColor, width 1.8. */
+function ic(paths) {
+  return '<span class="ge-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    paths + '</svg></span>';
+}
+var IC = {
+  shield: ic('<path d="M12 3l7 2.5V11c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.5L12 3z"/>' +
+    '<path d="M15.5 8.5a4.2 4.2 0 1 0 0 7 5 5 0 0 1 0-7z"/>'),
+  play: ic('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>'),
+  stop: ic('<circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/>'),
+  book: ic('<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a1 1 0 0 1 1-1h13"/>'),
+  pin: ic('<path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/>' +
+    '<circle cx="12" cy="10.5" r="2.4"/>'),
+  food: ic('<path d="M6 3v7a2 2 0 0 0 2 2v9"/><path d="M6 3v4M10 3v4M8 3v4"/>' +
+    '<path d="M17 3c-1.6 1.8-2.4 4.4-2.4 7 0 1.7.8 2.6 2.4 2.6V21"/>'),
+  hand: ic('<path d="M4 13.5c2.8-.4 5.2.2 7.4 1.8 1.2.9 2.6 1.2 4.1.9l2.4-.5c.8-.2 1.5.5 1.3 1.3-.3 1.5-1.7 2.7-3.4 3.1' +
+    '-3.4.8-7.1.2-10-1.7L4 17v-3.5z"/><circle cx="15.5" cy="7" r="3.4"/><path d="M15.5 5.2v3.6M14.2 6h2.6"/>'),
+  cal: ic('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>'),
+  cam: ic('<path d="M4 8h2.5L8.6 5h6.8L17.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>' +
+    '<circle cx="12" cy="14" r="3.6"/>'),
+  trash: ic('<path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/>')
+};
+function openSurah(si, globalAyah) {
+  if (typeof showView === 'function') showView('quran');
+  if (typeof openReader === 'function') {
+    openReader('surah', si);
+    if (globalAyah) { /* reader loads async; retry-scroll to the ayah */
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        var el = byId('ayah-' + globalAyah);
+        if (el) { el.scrollIntoView({ block: 'center' }); clearInterval(iv); }
+        else if (tries > 25) clearInterval(iv);
+      }, 200);
+    }
+  }
+}
+
+/* ============================================================
+   7. রুকইয়াহ বিভাগ (inside dua view, after #duaList)
+   Core texts offline. Full Arabic ONLY for the short, certain
+   ones (Fatiha, 3 Qul; Ayat al-Kursi text is taken from the
+   app's own DUAS entry so it is never re-transcribed here).
+   Baqarah 285-286 and the extended list: reference + reader
+   button + Bengali note, no re-typed Arabic.
+   ============================================================ */
+var RQ_AUDIO = [
+  { t: 'রুকইয়াহ — আহমাদ আল-আজমি', m: 'প্রায় ৭৮ মিনিট · ১৪ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-AhmadAjmy-ruqyahbd.org.mp3' },
+  { t: 'রুকইয়াহ — মিশারি রশিদ আলাফাসি', m: 'প্রায় ৭৪ মিনিট · ৯ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-Mishary-ruqyahbd.org.mp3' },
+  { t: 'রুকইয়াহ — আব্দুর রহমান আস-সুদাইস', m: 'প্রায় ৪৩ মিনিট · ৮ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-Sudais-ruqyahbd.org.mp3' },
+  { t: 'রুকইয়াহ — মুহাম্মাদ আল-লুহাইদান', m: 'প্রায় ৪৪ মিনিট · ৮ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-Luhaidan-ruqyahbd.org.mp3' },
+  { t: 'তিন কুল (ইখলাস, ফালাক, নাস — বারবার)', m: 'প্রায় ৩০ মিনিট · ৭ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-3Kul-ruqyahbd.org.mp3' },
+  { t: 'আল-মানজিল — সাদ আল-গামিদি', m: 'প্রায় ১৫ মিনিট · ৩.৭ মেগাবাইট',
+    u: 'https://archive.org/download/manzil64/al-manzil-by-saad-al-ghamdi-1.mp3' },
+  { t: 'আয়াতুশ শিফা (সংক্ষিপ্ত)', m: 'প্রায় দেড় মিনিট · ১.৬ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/ayat-shifa-ruqyahbd.org.mp3' }
+];
+var rqPlayingUrl = null;
+function rqRefreshButtons() {
+  var rows = document.querySelectorAll('[data-ge-rq-audio]');
+  for (var i = 0; i < rows.length; i++) {
+    var on = rqPlayingUrl === rows[i].getAttribute('data-ge-rq-audio') &&
+      (typeof player !== 'undefined') && player && !player.paused;
+    rows[i].classList.toggle('ge-playing', !!on);
+    var b = rows[i].querySelector('button');
+    if (b) b.innerHTML = on ? (IC.stop + ' থামান') : (IC.play + ' শুনুন');
+  }
+}
+function mountRuqyah() {
+  var view = byId('view-dua'), list = byId('duaList');
+  if (!view || !list || byId('geRuqyah')) return;
+  var kursiAr = '';
+  if (typeof DUAS !== 'undefined' && DUAS && DUAS.length) {
+    for (var i = 0; i < DUAS.length; i++) {
+      if (DUAS[i].t === 'আয়াতুল কুরসি') { kursiAr = DUAS[i].ar; break; }
+    }
+  }
+  function rqBlock(title, ar, note, ref, si, g) {
+    return '<div class="ge-rq"><h4>' + title + '</h4>' +
+      (ar ? '<p class="ge-ar">' + ar + '</p>' : '') +
+      '<p>' + note + '</p><p class="ge-ref">সূত্র: ' + ref + '</p>' +
+      '<button type="button" class="btn ghost" data-ge-surah="' + si + '"' +
+      (g ? ' data-ge-ayah="' + g + '"' : '') + '>' + IC.book + ' কুরআন রিডারে খুলুন</button></div>';
+  }
+  var sec = document.createElement('div');
+  sec.id = 'geRuqyah';
+  sec.innerHTML =
+    '<div class="ge-sec-h">' + IC.shield + '<h2 class="sec">রুকইয়াহ</h2></div>' +
+    '<p class="sub">কুরআনের আয়াত ও মাসনুন দোয়া পড়ে আল্লাহর কাছে আরোগ্য ও সুরক্ষা চাওয়াই রুকইয়াহ। ' +
+    'নিচে মূল আয়াতগুলো অফলাইনে দেওয়া আছে — নিজে পড়াই সবচেয়ে উত্তম।</p>' +
+    rqBlock('সূরা আল-ফাতিহা (১:১–৭)',
+      'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾',
+      'রাসূলুল্লাহ ﷺ সূরা ফাতিহাকে রুকইয়াহ হিসেবে অনুমোদন দিয়েছেন। অসুস্থের গায়ে হাত রেখে বা পানিতে ফুঁ দিয়ে পড়া যায়।',
+      'সহিহ বুখারি: ৫৭৩৬', 0, 1) +
+    rqBlock('আয়াতুল কুরসি (২:২৫৫)', kursiAr,
+      'রাতে পড়লে সকাল পর্যন্ত আল্লাহর পক্ষ থেকে একজন রক্ষক থাকে এবং শয়তান কাছে আসতে পারে না।',
+      'সহিহ বুখারি: ২৩১১', 1, 262) +
+    rqBlock('সূরা আল-বাকারার শেষ দুই আয়াত (২:২৮৫–২৮৬)', '',
+      'রাতে এই দুই আয়াত পড়লে তা পাঠকারীর জন্য যথেষ্ট হয়ে যায়। পুরো আরবি পাঠ রিডারে খুলে পড়ুন।',
+      'সহিহ বুখারি: ৫০০৯; সহিহ মুসলিম: ৮০৭', 1, 292) +
+    rqBlock('সূরা আল-ইখলাস (১১২)',
+      'قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾',
+      'তিন কুল মিলিয়ে দুই হাতের তালুতে ফুঁ দিয়ে শরীরে হাত বুলানো সুন্নত; সকাল-সন্ধ্যায় তিনবার করে।',
+      'সহিহ বুখারি: ৫০১৭; সুনানে আবু দাউদ: ৫০৮২', 111, 6222) +
+    rqBlock('সূরা আল-ফালাক (১১৩)',
+      'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾',
+      'হিংসুকের হিংসা ও সব অনিষ্ট থেকে আশ্রয় চাওয়ার সূরা।',
+      'সহিহ বুখারি: ৫০১৭', 112, 6226) +
+    rqBlock('সূরা আন-নাস (১১৪)',
+      'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾',
+      'মানুষের অন্তরে কুমন্ত্রণা দেওয়া শয়তানের অনিষ্ট থেকে আশ্রয় চাওয়ার সূরা।',
+      'সহিহ বুখারি: ৫০১৭', 113, 6231) +
+    '<div class="card ge-card"><h3>আরও যেসব আয়াত রুকইয়াহতে পড়া হয়</h3>' +
+    '<p class="ge-sub">নিচের তালিকাটি প্রচলিত রুকইয়াহ সংকলনগুলোতে থাকে — সংকলকভেদে তালিকা ভিন্ন হতে পারে। ' +
+    'প্রতিটির পাশের বোতামে চাপ দিলে কুরআন রিডারে সেই সূরা খুলবে।</p>' +
+    [
+      ['সূরা আল-বাকারা: ১০২', 'যাদুর প্রসঙ্গে আয়াত — যাদুর রুকইয়াহতে পড়া হয়।', 1, 109],
+      ['সূরা আল-আরাফ: ১১৭–১২২', 'মূসা (আ.)-এর লাঠি যাদুকরদের মিথ্যা গিলে ফেলার বর্ণনা।', 6, 0],
+      ['সূরা ইউনুস: ৮১–৮২', '“যাদুকররা সফল হয় না” — যাদু বাতিলের আয়াত।', 9, 0],
+      ['সূরা ত্বহা: ৬৯', 'যাদুকর যেখানেই যাক, সফল হয় না।', 19, 0],
+      ['সূরা আল-ইসরা: ৮২', 'কুরআন মুমিনদের জন্য আরোগ্য ও রহমত।', 16, 0],
+      ['সূরা আশ-শুআরা: ৮০', '“আমি অসুস্থ হলে তিনিই আমাকে আরোগ্য দেন।”', 25, 0],
+      ['সূরা ইউনুস: ৫৭', 'অন্তরের রোগের আরোগ্য ও হিদায়াত।', 9, 0],
+      ['সূরা আন-নাহল: ৬৯', 'মধুতে মানুষের জন্য আরোগ্য রয়েছে।', 15, 0]
+    ].map(function (r) {
+      return '<div class="ge-row" style="align-items:flex-start">' +
+        '<div class="ge-grow"><b>' + r[0] + '</b><div class="ge-ref">' + r[1] + '</div></div>' +
+        '<button type="button" class="btn ghost" data-ge-surah="' + r[2] + '"' +
+        (r[3] ? ' data-ge-ayah="' + r[3] + '"' : '') + '>রিডারে খুলুন</button></div>';
     }).join('') + '</div>' +
-    '<p class="afx-sub" style="margin:12px 0 6px"><b>তিলাওয়াতের গতি</b></p>' +
-    '<div class="afx-row" id="afxRateRow">' +
-    [[0.75,'০.৭৫×'],[1,'১×'],[1.25,'১.২৫×']].map(function(r){
-      return '<button type="button" class="afx-btn" data-afx-rate="' + r[0] + '" aria-pressed="' + (prefs.rate === r[0]) + '">' + r[1] + '</button>';
-    }).join('') + '</div>');
-  var controls = view.querySelector('.controls');
-  if (controls) view.insertBefore(card, controls); else view.appendChild(card);
-
-  function applyRate(){
-    try { player.playbackRate = prefs.rate; player.defaultPlaybackRate = prefs.rate; } catch (e){}
+    '<div class="card ge-card"><h3>রুকইয়াহ অডিও শুনুন</h3>' +
+    '<p class="ge-sub">অডিও ইন্টারনেট থেকে বাজে; ফাইলগুলো বড়, তাই ওয়াই-ফাইয়ে শোনাই ভালো। ' +
+    'শোনার পাশাপাশি নিজে পড়ার চেষ্টা করুন — নিজে পড়াই উত্তম।</p>' +
+    RQ_AUDIO.map(function (a) {
+      return '<div class="ge-au" data-ge-rq-audio="' + ESC(a.u) + '">' +
+        '<div class="ge-grow"><div class="ge-t">' + a.t + '</div>' +
+        '<div class="ge-m">' + a.m + '</div></div>' +
+        '<button type="button" class="btn">' + IC.play + ' শুনুন</button></div>';
+    }).join('') +
+    '<p class="ge-src">তিলাওয়াত: সংশ্লিষ্ট ক্বারী · সূত্র: archive.org / ruqyahbd.org</p></div>' +
+    '<div class="card ge-card"><h3>রুকইয়াহ করার নিয়ম</h3>' +
+    '<p>১. <b>নিজে পড়া উত্তম।</b> নিজের জন্য নিজে, আর সন্তান বা অসুস্থের জন্য পরিবারের কেউ পড়ে দিতে পারেন।</p>' +
+    '<p>২. দুই হাতের তালু একত্র করে তিন কুল পড়ে ফুঁ দিন, তারপর হাত দুটি শরীরে বুলান — রাতে ঘুমানোর আগে তিনবার (সহিহ বুখারি: ৫০১৭)।</p>' +
+    '<p>৩. পানিতে ফুঁ দিয়ে সেই পানি পান করা বা গায়ে ছিটানো যায়; আয়াত পড়ে ব্যথার জায়গায় হাত রেখেও দোয়া করা যায়।</p>' +
+    '<p>৪. সকাল ও সন্ধ্যায় আয়াতুল কুরসি ও তিন কুল (তিনবার) পড়া দিন-রাতের সুরক্ষা।</p>' +
+    '<p>৫. রুকইয়াহর পাশাপাশি চিকিৎসা নেওয়াও সুন্নত — অসুস্থ হলে ডাক্তারের পরামর্শ নিন, ওষুধ বন্ধ করবেন না।</p>' +
+    '<p class="ge-note">সতর্কতা: যারা টাকা-পয়সার বিনিময়ে তাবিজ-কবজ, জিন হাজির করা বা গায়েবের খবর দেওয়ার দাবি করে, ' +
+    'তাদের থেকে দূরে থাকুন। রুকইয়াহ শুধু কুরআন-হাদিসের আয়াত ও দোয়া দিয়েই হয়।</p></div>';
+  list.parentNode.insertBefore(sec, list.nextSibling);
+  sec.addEventListener('click', function (e) {
+    var sb = e.target.closest('[data-ge-surah]');
+    if (sb) {
+      openSurah(+sb.getAttribute('data-ge-surah'),
+        +(sb.getAttribute('data-ge-ayah') || 0) || 0);
+      return;
+    }
+    var row = e.target.closest('[data-ge-rq-audio]');
+    if (!row || !e.target.closest('button')) return;
+    var url = row.getAttribute('data-ge-rq-audio');
+    if (rqPlayingUrl === url && typeof player !== 'undefined' && player && !player.paused) {
+      if (typeof stopAudio === 'function') stopAudio(); else player.pause();
+      rqPlayingUrl = null;
+    } else {
+      rqPlayingUrl = url;
+      say('রুকইয়াহ অডিও চালু হচ্ছে…');
+      if (typeof playAudioSmart === 'function') playAudioSmart(url);
+      else if (typeof player !== 'undefined' && player) { player.src = url; player.play(); }
+    }
+    setTimeout(rqRefreshButtons, 150);
+  });
+  var ds = byId('duaSearch');
+  if (ds) ds.addEventListener('input', function () {
+    sec.style.display = ds.value.trim() ? 'none' : '';
+  });
+  if (typeof player !== 'undefined' && player && player.addEventListener) {
+    player.addEventListener('play', rqRefreshButtons);
+    player.addEventListener('pause', rqRefreshButtons);
+    player.addEventListener('ended', function () { rqPlayingUrl = null; rqRefreshButtons(); });
   }
-  applyRate();
-  player.addEventListener('play', applyRate);
-  player.addEventListener('loadedmetadata', applyRate);
-  $('afxRateRow').addEventListener('click', function(e){
-    var b = e.target.closest('[data-afx-rate]'); if (!b) return;
-    prefs.rate = parseFloat(b.getAtt
+}
+
+/* ============================================================
+   8. দোয়ার অডিও শুনুন + রিপিট (enhances #duaList cards)
+   A MutationObserver adds a listen row to every card renderDuas
+   produces (bookmark button untouched). Only the Hisnul Muslim
+   numbers HEAD-verified in data-audio.md are mapped; every other
+   dua uses Arabic TTS *only* when the device really has an
+   Arabic voice, otherwise an honest toast. Playback uses our
+   OWN Audio element (never the shared #player), chained for
+   the chosen repeat count (1/3/7/10).
+   ============================================================ */
+var HISN_MAP = { /* dua title (exact DUAS[].t) -> verified Hisn no. */
+  'ঘুম থেকে জাগার দোয়া': 1,
+  'আয়াতুল কুরসি': 75,          /* সকাল-সন্ধ্যার যিকির #১ */
+  'খাবার শুরুর দোয়া': 178,
+  'খাবার শেষের দোয়া': 180,
+  'সফরের দোয়া': 207
+};
+var duaAudio = null, duaPlay = null; /* {title,left,total,mode} */
+function duaStop(silent) {
+  if (duaAudio) { try { duaAudio.pause(); duaAudio.removeAttribute('src'); duaAudio.load(); } catch (e) {} }
+  if (ROOT.speechSynthesis) { try { ROOT.speechSynthesis.cancel(); } catch (e) {} }
+  duaPlay = null;
+  duaRefreshRows();
+  if (!silent) say('দোয়ার অডিও বন্ধ করা হয়েছে');
+}
+function duaRefreshRows() {
+  var rows = document.querySelectorAll('#duaList .ge-dua-row');
+  for (var i = 0; i < rows.length; i++) {
+    var title = rows[i].getAttribute('data-ge-dua');
+    var on = duaPlay && duaPlay.title === title;
+    var btn = rows[i].querySelector('[data-ge-dua-play]');
+    var stat = rows[i].querySelector('.ge-dua-stat');
+    var stop = rows[i].querySelector('[data-ge-dua-stop]');
+    if (btn) btn.innerHTML = on ? (IC.stop + ' চলছে…') : (IC.play + ' শুনুন');
+    if (stop) stop.style.display = on ? '' : 'none';
+    if (stat) stat.textContent = on
+      ? (BN(duaPlay.total - duaPlay.left + 1) + ' / ' + BN(duaPlay.total) + ' বার')
+      : '';
+  }
+}
+function arVoice() {
+  if (!ROOT.speechSynthesis || !ROOT.speechSynthesis.getVoices) return null;
+  var vs = ROOT.speechSynthesis.getVoices() || [];
+  for (var i = 0; i < vs.length; i++) {
+    if (/^ar([-_]|$)/i.test(vs[i].lang || '')) return vs[i];
+  }
+  return null;
+}
+function duaPlayOnce() {
+  if (!duaPlay) return;
+  if (duaPlay.mode === 'mp3') {
+    if (!duaAudio) {
+      duaAudio = new Audio();
+      duaAudio.preload = 'auto';
+      duaAudio.addEventListener('ended', duaNext);
+      duaAudio.addEventListener('error', function () {
+        if (!duaPlay) return;
+        duaPlay = null; duaRefreshRows();
+        say('অডিও লোড হয়নি — ইন্টারনেট সংযোগ দেখুন');
+      });
+    }
+    duaAudio.src = 'https://www.hisnmuslim.com/audio/ar/' + duaPlay.no + '.mp3';
+    var p = duaAudio.play();
+    if (p && p.catch) p.catch(function () {
+      if (duaPlay) { duaPlay = null; duaRefreshRows(); }
+      say('অডিও চালানো যায়নি — ইন্টারনেট সংযোগ দেখুন');
+    });
+  } else { /* tts */
+    var u = new SpeechSynthesisUtterance(duaPlay.ar);
+    u.voice = duaPlay.voice; u.lang = duaPlay.voice.lang; u.rate = 0.85;
+    u.onend = duaNext;
+    u.onerror = function () { if (duaPlay) { duaPlay = null; duaRefreshRows(); } };
+    ROOT.speechSynthesis.speak(u);
+  }
+  duaRefreshRows();
+}
+function duaNext() {
+  if (!duaPlay) return;
+  duaPlay.left--;
+  if (duaPlay.left > 0) { duaPlayOnce(); }
+  else { duaPlay = null; duaRefreshRows(); }
+}
+function duaStart(title, repeat) {
+  var dua = null;
+  if (typeof DUAS !== 'undefined' && DUAS) {
+    for (var i = 0; i < DUAS.length; i++) if (DUAS[i].t === title) { dua = DUAS[i]; break; }
+  }
+  if (!dua) { say('দোয়াটি পাওয়া যায়নি'); return; }
+  duaStop(true);
+  var no = HISN_MAP[title];
+  if (no) {
+    duaPlay = { title: title, no: no, mode: 'mp3', left: repeat, total: repeat };
+    say('দোয়ার অডিও চালু হচ্ছে…');
+    duaPlayOnce();
+    return;
+  }
+  var v = arVoice();
+  if (!v) {
+    say('এই দোয়ার রেকর্ড করা অডিও এখনো নেই, আর এই ফোনে আরবি কণ্ঠও নেই — নিজে পড়ে শুনুন');
+    return;
+  }
+  duaPlay = { title: title, ar: dua.ar, voice: v, mode: 'tts', left: repeat, total: repeat };
+  duaPlayOnce();
+}
+function duaEnhanceCard(card) {
+  if (!card || card.querySelector('.ge-dua-row')) return;
+  var h = card.querySelector('h3');
+  if (!h) return;
+  /* title = h3 text minus the count badge (.cnt) */
+  var title = '';
+  for (var i = 0; i < h.childNodes.length; i++) {
+    if (h.childNodes[i].nodeType === 3) title += h.childNodes[i].textContent;
+  }
+  title = title.trim();
+  if (!title) return;
+  var row = document.createElement('div');
+  row.className = 'ge-dua-row';
+  row.setAttribute('data-ge-dua', title);
+  row.innerHTML =
+    '<button type="button" class="btn" data-ge-dua-play>' + IC.play + ' শুনুন</button>' +
+    '<label>রিপিট <select data-ge-dua-repeat aria-label="কতবার শুনবেন">' +
+    '<option value="1">১ বার</option><option value="3">৩ বার</option>' +
+    '<option value="7">৭ বার</option><option value="10">১০ বার</option></select></label>' +
+    '<button type="button" class="btn ghost" data-ge-dua-stop style="display:none">' +
+    IC.stop + ' থামান</button>' +
+    '<span class="ge-dua-stat"></span>' +
+    (HISN_MAP[title] ? '' : '<span class="ge-dua-stat">(ফোনের আরবি কণ্ঠে)</span>');
+  card.appendChild(row);
+}
+function mountDuaAudio() {
+  var list = byId('duaList');
+  if (!list || list.__geDuaAudio) return;
+  list.__geDuaAudio = true;
+  var note = document.createElement('p');
+  note.className = 'ge-dua-note';
+  note.textContent = 'প

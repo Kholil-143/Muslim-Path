@@ -1,997 +1,946 @@
-ribute('data-afx-rate')) || 1;
-    lsSet('di_til_prefs_v1', prefs);
-    applyRate();
-    card.querySelectorAll('[data-afx-rate]').forEach(function(x){
-      x.setAttribute('aria-pressed', String(x === b));
-    });
-    toast('তিলাওয়াতের গতি বদলানো হয়েছে');
-  });
-
-  var sleepDeadline = 0, sleepIv = null;
-  function sleepTick(){
-    var left = $('afxSleepLeft');
-    if (!sleepDeadline){ if (left) left.textContent = ''; return; }
-    var ms = sleepDeadline - Date.now();
-    if (ms <= 0){
-      sleepDeadline = 0;
-      clearInterval(sleepIv); sleepIv = null;
-      try { player.pause(); } catch (e){}
-      card.querySelectorAll('[data-afx-sleep]').forEach(function(x){
-        x.setAttribute('aria-pressed', String(x.getAttribute('data-afx-sleep') === '0'));
-      });
-      if (left) left.textContent = '';
-      toast('ঘুমের টাইমার শেষ — তিলাওয়াত বন্ধ করা হয়েছে');
-      return;
+্রতিটি দোয়ার নিচে “শুনুন” বোতাম আছে — রিপিট বেছে নিলে ততবার বাজবে। ' +
+    'রেকর্ড করা অডিও: হিসনুল মুসলিম · hisnmuslim.com (কণ্ঠ: হামাদ আদ-দুরাইহিম); ' +
+    'বাকিগুলো ফোনে আরবি কণ্ঠ থাকলে সেই কণ্ঠে শোনা যাবে।';
+  list.parentNode.insertBefore(note, list);
+  function scan() {
+    var cards = list.querySelectorAll('article.hcard');
+    for (var i = 0; i < cards.length; i++) duaEnhanceCard(cards[i]);
+    duaRefreshRows();
+  }
+  scan();
+  if (typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(function () { scan(); });
+    mo.observe(list, { childList: true });
+  }
+  list.addEventListener('click', function (e) {
+    var row = e.target.closest('.ge-dua-row');
+    if (!row) return;
+    var title = row.getAttribute('data-ge-dua');
+    if (e.target.closest('[data-ge-dua-stop]')) { duaStop(false); return; }
+    if (e.target.closest('[data-ge-dua-play]')) {
+      if (duaPlay && duaPlay.title === title) { duaStop(false); return; }
+      var sel = row.querySelector('[data-ge-dua-repeat]');
+      duaStart(title, sel ? (+sel.value || 1) : 1);
     }
-    var totalSec = Math.ceil(ms / 1000);
-    if (left) left.textContent = '— বাকি ' + bn(Math.floor(totalSec / 60)) + ' মিনিট ' + bn(totalSec % 60) + ' সেকেন্ড';
-  }
-  $('afxSleepRow').addEventListener('click', function(e){
-    var b = e.target.closest('[data-afx-sleep]'); if (!b) return;
-    var mins = +b.getAttribute('data-afx-sleep');
-    card.querySelectorAll('[data-afx-sleep]').forEach(function(x){
-      x.setAttribute('aria-pressed', String(x === b));
-    });
-    if (sleepIv){ clearInterval(sleepIv); sleepIv = null; }
-    if (!mins){ sleepDeadline = 0; sleepTick(); toast('ঘুমের টাইমার বন্ধ করা হয়েছে'); return; }
-    sleepDeadline = Date.now() + mins * 60000;
-    sleepIv = setInterval(sleepTick, 1000);
-    sleepTick();
-    toast(bn(mins) + ' মিনিট পর তিলাওয়াত বন্ধ হয়ে যাবে');
   });
-});
-
-/* ডাউনলোড করা তিলাওয়াতের আকার — সেটিংসে */
-safeInit('settings-size', function(){
-  var view = $('view-settings');
-  if (!view) return;
-  var card = el('div', 'afx-card',
-    '<h3>ডাউনলোড করা তিলাওয়াতের আকার</h3>' +
-    '<p class="afx-sub" id="afxDlSize">হিসাব করা হচ্ছে…</p>' +
-    '<button type="button" class="afx-btn" id="afxDlSizeBtn">আবার হিসাব করুন</button>');
-  var clearBtn = $('clearDlBtn');
-  var anchor = clearBtn ? clearBtn.closest('.card') : null;
-  if (anchor && anchor.nextSibling) view.insertBefore(card, anchor.nextSibling);
-  else view.appendChild(card);
-
-  function cacheSize(name){
-    if (!('caches' in window)) return Promise.resolve({ count:0, bytes:0, tilBytes:0, tilCount:0 });
-    return caches.open(name).then(function(c){ return c.keys(); }).then(function(reqs){
-      var out = { count:reqs.length, bytes:0, tilBytes:0, tilCount:0 };
-      /* একে একে হিসাব — সব blob একসাথে মেমরিতে তুললে বড় ডাউনলোডে অ্যাপ আটকাতে পারে।
-         content-length header থাকলে blob পড়াই লাগে না। */
-      var chain = Promise.resolve();
-      reqs.forEach(function(req){
-        chain = chain.then(function(){
-          return caches.open(name).then(function(c){ return c.match(req); })
-            .then(function(res){
-              if (!res) return null;
-              var len = parseInt(res.headers && res.headers.get('content-length'), 10);
-              if (len > 0) return len;
-              return res.blob().then(function(b){ return b.size; });
-            })
-            .then(function(size){
-              if (!size) return;
-              out.bytes += size;
-              if (/mp3quran|audio-surah/.test(req.url)){ out.tilBytes += size; out.tilCount++; }
-            }).catch(function(){});
-        });
-      });
-      return chain.then(function(){ return out; });
-    }).catch(function(){ return { count:0, bytes:0, tilBytes:0, tilCount:0 }; });
-  }
-  function compute(){
-    var box = $('afxDlSize');
-    box.textContent = 'হিসাব করা হচ্ছে…';
-    var audioName = (typeof AUDIO_CACHE !== 'undefined' && AUDIO_CACHE) || 'di-audio-v1';
-    var kitabName = (typeof KITAB_CACHE !== 'undefined' && KITAB_CACHE) || 'di-kitab-v2';
-    Promise.all([cacheSize(audioName), cacheSize(kitabName),
-      (navigator.storage && navigator.storage.estimate)
-        ? navigator.storage.estimate().catch(function(){ return {}; })
-        : Promise.resolve({})
-    ]).then(function(r){
-      var a = r[0], k = r[1], est = r[2] || {};
-      var lines = [];
-      lines.push('পূর্ণ সূরার তিলাওয়াত: ' + bn(a.tilCount) + 'টি ফাইল, প্রায় ' + bn(afxFormatBytes(a.tilBytes)));
-      lines.push('সব অডিও (আয়াতের অডিওসহ): ' + bn(a.count) + 'টি ফাইল, প্রায় ' + bn(afxFormatBytes(a.bytes)));
-      if (k.count) lines.push('কিতাবের পৃষ্ঠা (ক্যাশ): ' + bn(k.count) + 'টি, প্রায় ' + bn(afxFormatBytes(k.bytes)));
-      if (est.usage) lines.push('অ্যাপের মোট ব্যবহৃত জায়গা (আনুমানিক): ' + bn(afxFormatBytes(est.usage)));
-      if (!a.count && !k.count) lines.push('এখনো কিছু ডাউনলোড করা হয়নি।');
-      box.innerHTML = lines.map(esc).join('<br>');
-    });
-  }
-  $('afxDlSizeBtn').addEventListener('click', compute);
-  compute();
-  document.addEventListener('click', function(e){
-    if (e.target.closest && e.target.closest('[data-til-dl]')) setTimeout(compute, 4000);
-  });
-});
-
-/* ================= ৩. কিতাব: মরা লিংক, অগ্রগতি, অফলাইন =================
-   বিদ্যমান পথ: native AppUpdate.downloadFile (app-private ফাইলে স্ট্রিম,
-   নোটিফিকেশনে শতাংশ) + kitabStatus (শুধু হয়েছে/হয়নি)। JS থেকে byte-level
-   অগ্রগতি বা resume পাওয়া যায় না — তার জন্য native-এ
-   kitabDownloadStatus + .part রেখে Range resume লাগবে (রিপোর্টে exact spec)।
-   এই snippet: (ক) অফলাইনে আগেই থামিয়ে পরিষ্কার কারণ, (খ) archive.org
-   metadata দিয়ে মরা লিংক ধরা ও চিহ্নিত করা, (গ) অগ্রগতির কার্ড —
-   native kitabDownloadStatus থাকলে আসল শতাংশ, না থাকলে চলমান অবস্থা +
-   মোট আকার + নোটিফিকেশনের দিকে নির্দেশ। */
-safeInit('kitab', function(){
-  var view = $('view-kitab'), list = $('kitabList');
-  if (!view || !list || typeof KITAB_ALL === 'undefined') return;
-  var DEAD_KEY = 'di_kitab_dead_v1';
-  function deadMap(){ return lsGet(DEAD_KEY, {}); }
-  function setDead(idx, state, msg, size){
-    var m = deadMap();
-    m[idx] = { state:state, msg:msg || '', size:size || 0, ts:Date.now() };
-    lsSet(DEAD_KEY, m);
-    applyBadges();
-  }
-  var banner = el('div', 'afx-warn', '');
-  banner.style.display = 'none';
-  var progCard = el('div', 'afx-card',
-    '<h3 id="afxKitabProgTitle">কিতাব ডাউনলোড</h3>' +
-    '<p class="afx-sub" id="afxKitabProgMsg"></p>' +
-    '<div class="afx-bar afx-bar-indet" id="afxKitabProgBar"><div></div></div>');
-  progCard.style.display = 'none';
-  var checkCard = el('div', 'afx-card',
-    '<h3>কিতাবের লিংক যাচাই</h3>' +
-    '<p class="afx-sub">এখন তালিকায় দেখা যাচ্ছে এমন কিতাবগুলোর ডাউনলোড লিংক কাজ করছে কিনা যাচাই করুন। মরা লিংক থাকলে কিতাবের পাশে চিহ্ন দেখা যাবে।</p>' +
-    '<button type="button" class="afx-btn" id="afxKitabCheckBtn">দেখা যাচ্ছে এমন কিতাবের লিংক যাচাই করুন</button>' +
-    '<p class="afx-sub" id="afxKitabCheckMsg" style="margin:8px 0 0"></p>');
-  var listWrap = $('kitabListWrap');
-  if (listWrap){
-    var seg = listWrap.querySelector('.seg');
-    if (seg){ listWrap.insertBefore(banner, seg); listWrap.insertBefore(progCard, seg); listWrap.insertBefore(checkCard, seg); }
-    else { listWrap.appendChild(banner); listWrap.appendChild(progCard); listWrap.appendChild(checkCard); }
-  }
-  function offlineMsg(){
-    return 'ইন্টারনেট সংযোগ নেই — কিতাব ডাউনলোড করতে ইন্টারনেট লাগবে। ' +
-      'আগে ডাউনলোড করা কিতাব "অফলাইন" তালিকা থেকে নেট ছাড়াই পড়া যাবে।';
-  }
-  function paintOffline(){
-    if (navigator.onLine === false){
-      banner.style.display = '';
-      banner.textContent = offlineMsg();
-    } else banner.style.display = 'none';
-  }
-  window.addEventListener('online', paintOffline);
-  window.addEventListener('offline', paintOffline);
-  paintOffline();
-
-  function applyBadges(){
-    var m = deadMap();
-    list.querySelectorAll('[data-krow]').forEach(function(row){
-      var idx = row.getAttribute('data-krow');
-      var old = row.querySelector('.afx-badge');
-      if (old) old.remove();
-      var info = m[idx];
-      if (info && info.state === 'dead'){
-        var name = row.querySelector('.kname') || row;
-        var b = el('span', 'afx-badge', 'লিংক কাজ করছে না');
-        b.title = info.msg || '';
-        name.appendChild(b);
-      }
-    });
-  }
-  if (typeof renderKitab === 'function' && !renderKitab.__afx){
-    var origRenderKitab = renderKitab;
-    var wrappedKitab = function(){ origRenderKitab(); applyBadges(); };
-    wrappedKitab.__afx = true;
-    renderKitab = wrappedKitab;
-  }
-  applyBadges();
-
-  function kitabUrls(idx){
-    var k = KITAB_ALL[idx];
-    if (!k || typeof kitabSrc !== 'function') return null;
-    return kitabSrc(k);
-  }
-  /* archive.org: metadata API-তে ফাইলের তালিকা থাকে (CORS আছে) — ফাইল
-     না থাকলেই লিংক মরা। অন্য সাইটে HEAD চেষ্টা; CORS-এ আটকালে 'unknown'। */
-  function checkLink(idx){
-    var srcs = kitabUrls(idx);
-    if (!srcs || !srcs.length) return Promise.resolve({ state:'dead', msg:'এই কিতাবের পিডিএফ লিংক নেই' });
-    if (navigator.onLine === false) return Promise.resolve({ state:'offline', msg:offlineMsg() });
-    var url = srcs[0];
-    var m = /archive\.org\/download\/([^\/]+)\/(.+)$/.exec(url);
-    if (m){
-      var item = m[1], file = m[2];
-      try { file = decodeURIComponent(file); } catch (e){}
-      return fetch('https://archive.org/metadata/' + item)
-        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function(d){
-          var files = (d && d.files) || [];
-          for (var i = 0; i < files.length; i++){
-            if (files[i].name === file)
-              return { state:'ok', size:parseInt(files[i].size, 10) || 0 };
-          }
-          return { state:'dead', msg:'সার্ভারে এই কিতাবের ফাইলটি আর নেই — লিংকটি কাজ করছে না' };
-        })
-        .catch(function(){ return { state:'unknown', msg:'লিংক যাচাই করা যায়নি — ইন্টারনেট সংযোগ দেখুন' }; });
+  if (ROOT.speechSynthesis && ROOT.speechSynthesis.getVoices) {
+    ROOT.speechSynthesis.getVoices(); /* warm the async voice list */
+    if ('onvoiceschanged' in ROOT.speechSynthesis) {
+      ROOT.speechSynthesis.onvoiceschanged = function () {};
     }
-    return fetch(url, { method:'HEAD' }).then(function(r){
-      if (r.ok) return { state:'ok', size:parseInt(r.headers.get('content-length'), 10) || 0 };
-      if (r.status === 404 || r.status === 410)
-        return { state:'dead', msg:'সার্ভারে ফাইলটি পাওয়া যাচ্ছে না (HTTP ' + r.status + ') — লিংকটি কাজ করছে না' };
-      return { state:'unknown', msg:'লিংক যাচাইয়ে সার্ভার সাড়া দিয়েছে HTTP ' + r.status };
-    }).catch(function(){
-      return { state:'unknown', msg:'লিংক যাচাই করা যায়নি — ডাউনলোড করে দেখুন' };
-    });
   }
-  window.__afxCheckKitabLink = checkLink;
+  /* stop when the user leaves the dua view */
+  setInterval(function () {
+    if (duaPlay && typeof currentView !== 'undefined' && currentView !== 'dua') duaStop(true);
+  }, 700);
+}
 
-  $('afxKitabCheckBtn').addEventListener('click', function(){
-    var msg = $('afxKitabCheckMsg');
-    if (navigator.onLine === false){ msg.textContent = offlineMsg(); return; }
-    var rows = Array.prototype.slice.call(list.querySelectorAll('[data-krow]')).slice(0, 30);
-    if (!rows.length){ msg.textContent = 'যাচাই করার মতো কিতাব তালিকায় নেই — আগে কোনো জামাত বা তালিকা খুলুন।'; return; }
-    var btn = this; btn.disabled = true;
-    var done = 0, dead = 0;
-    msg.textContent = 'যাচাই চলছে… ' + bn(0) + '/' + bn(rows.length);
-    var chain = Promise.resolve();
-    rows.forEach(function(row){
-      chain = chain.then(function(){
-        var idx = +row.getAttribute('data-krow');
-        return checkLink(idx).then(function(r){
-          done++;
-          if (r.state === 'dead'){ dead++; setDead(idx, 'dead', r.msg, r.size); }
-          else if (r.state === 'ok') setDead(idx, 'ok', '', r.size);
-          msg.textContent = 'যাচাই চলছে… ' + bn(done) + '/' + bn(rows.length);
-        });
-      });
-    });
-    chain.then(function(){
-      btn.disabled = false;
-      msg.textContent = dead
-        ? bn(rows.length) + 'টির মধ্যে ' + bn(dead) + 'টি কিতাবের লিংক কাজ করছে না — সেগুলোর পাশে লাল চিহ্ন দেওয়া হয়েছে।'
-        : bn(rows.length) + 'টি কিতাবের লিংকই ঠিক আছে, আলহামদুলিল্লাহ।';
-    });
-  });
-
-  /* ডাউনলোড অগ্রগতি: native kitabDownloadStatus থাকলে আসল শতাংশ,
-     না থাকলে চলমান অবস্থা + কেটে যাওয়া সময় + মোট আকার। */
-  var progTimer = null;
-  function showProgress(idx, sizeHint){
-    var k = KITAB_ALL[idx];
-    progCard.style.display = '';
-    $('afxKitabProgTitle').textContent = 'ডাউনলোড হচ্ছে: ' + (k ? k.t : '');
-    var bar = $('afxKitabProgBar'), fill = bar.querySelector('div'), msg = $('afxKitabProgMsg');
-    var started = Date.now(), tries = 0;
-    if (progTimer) clearInterval(progTimer);
-    function tick(){
-      tries++;
-      var elapsed = Math.round((Date.now() - started) / 1000);
-      var base = 'কেটে যাওয়া সময়: ' + bn(Math.floor(elapsed / 60)) + ' মিনিট ' + bn(elapsed % 60) + ' সেকেন্ড' +
-        (sizeHint ? ' • মোট আকার: প্রায় ' + bn(afxFormatBytes(sizeHint)) : '') +
-        ' • শতাংশ ফোনের নোটিফিকেশনেও দেখা যাবে।';
-      var doneLocal = false;
-      try { doneLocal = (typeof kitabAllLocal === 'function') && kitabAllLocal(k); } catch (e){}
-      if (doneLocal){
-        clearInterval(progTimer); progTimer = null;
-        bar.classList.remove('afx-bar-indet'); fill.style.width = '100%';
-        msg.textContent = 'ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে। ' + base;
-        setTimeout(function(){ progCard.style.display = 'none'; }, 6000);
+/* ============================================================
+   12. হালাল খাবার ও নামাজের জায়গা (card in #view-findmosque)
+   OpenStreetMap Overpass API (free, no key). GPS fix first
+   (short timeout), else the app's curLoc(). Honest empty state:
+   BD OSM data is sparse — always offer a Google Maps search.
+   ============================================================ */
+var PLACE_KINDS = {
+  halal: {
+    label: 'হালাল রেস্টুরেন্ট', radius: 5000, mapsQ: 'halal restaurant',
+    query: function (lat, lng, r) {
+      return '[out:json][timeout:25];(' +
+        'node["amenity"~"^(restaurant|fast_food|cafe)$"]["diet:halal"~"^(yes|only)$"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["amenity"~"^(restaurant|fast_food|cafe)$"]["diet:halal"~"^(yes|only)$"](around:' + r + ',' + lat + ',' + lng + ');' +
+        ');out center tags 40;';
+    },
+    empty: 'আশেপাশে ৫ কিমির মধ্যে মানচিত্রে (OpenStreetMap) হালাল বলে চিহ্নিত কোনো রেস্টুরেন্ট পাওয়া যায়নি। ' +
+      'বাংলাদেশে এই তথ্য এখনো কম — তার মানে এই নয় যে আশেপাশে হালাল খাবার নেই। নিচের বোতামে গুগল ম্যাপসে খুঁজে দেখুন, ' +
+      'আর খাওয়ার আগে দোকানিকে হালাল কিনা জিজ্ঞেস করে নিশ্চিত হোন।'
+  },
+  prayer: {
+    label: 'নামাজের জায়গা', radius: 5000, mapsQ: 'mosque',
+    query: function (lat, lng, r) {
+      return '[out:json][timeout:25];(' +
+        'node["amenity"="place_of_worship"]["religion"="muslim"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["amenity"="place_of_worship"]["religion"="muslim"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'node["amenity"="prayer_room"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["amenity"="prayer_room"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'node["prayer_room"="yes"](around:' + r + ',' + lat + ',' + lng + ');' +
+        'way["prayer_room"="yes"](around:' + r + ',' + lat + ',' + lng + ');' +
+        ');out center tags 40;';
+    },
+    empty: 'আশেপাশে ৫ কিমির মধ্যে মানচিত্রে (OpenStreetMap) কোনো মসজিদ বা নামাজের জায়গা পাওয়া যায়নি। ' +
+      'বাংলাদেশের সব মসজিদ এখনো মানচিত্রে ওঠেনি — নিচের বোতামে গুগল ম্যাপসে খুঁজে দেখুন।'
+  }
+};
+function havKm(lat1, lng1, lat2, lng2) {
+  var R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function bearingDeg(lat1, lng1, lat2, lng2) {
+  var dLng = (lng2 - lng1) * Math.PI / 180;
+  var y = Math.sin(dLng) * Math.cos(lat2 * Math.PI / 180);
+  var x = Math.cos(lat1 * Math.PI / 180) * Math.sin(lat2 * Math.PI / 180) -
+    Math.sin(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.cos(dLng);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+var DIR_BN = ['উত্তরে','উত্তর-পূর্বে','পূর্বে','দক্ষিণ-পূর্বে','দক্ষিণে','দক্ষিণ-পশ্চিমে','পশ্চিমে','উত্তর-পশ্চিমে'];
+function fmtDist(km) {
+  if (km < 1) return BN(Math.round(km * 1000)) + ' মিটার';
+  return BN((Math.round(km * 10) / 10).toFixed(1)) + ' কিমি';
+}
+function placeLoc(cb) {
+  function fallback(why) {
+    var c = (typeof curLoc === 'function') ? curLoc() : null;
+    if (c && typeof c.lat === 'number') cb({ lat: c.lat, lng: c.lng, name: c.name || '', gps: false, why: why });
+    else cb(null);
+  }
+  if (!navigator.geolocation) { fallback('GPS নেই'); return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    cb({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: 'আপনার বর্তমান অবস্থান', gps: true });
+  }, function () { fallback('GPS পাওয়া যায়নি'); },
+  { enableHighAccuracy: false, timeout: 8000, maximumAge: 120000 });
+}
+function mountPlaces() {
+  var view = byId('view-findmosque');
+  if (!view || byId('gePlaces')) return;
+  var card = document.createElement('div');
+  card.className = 'card ge-card';
+  card.id = 'gePlaces';
+  card.innerHTML =
+    '<div class="ge-head">' + IC.food + '<h3>হালাল খাবার ও নামাজের জায়গা</h3></div>' +
+    '<p class="ge-sub">আপনার অবস্থানের আশেপাশে (৫ কিমির মধ্যে) হালাল রেস্টুরেন্ট ও নামাজ পড়ার জায়গা খুঁজুন — ' +
+    'তথ্য আসে OpenStreetMap থেকে। সফরে বা অপরিচিত জায়গায় কাজে লাগবে, ইনশাআল্লাহ।</p>' +
+    '<div class="ge-row">' +
+    '<button type="button" class="btn gold" data-ge-place="halal">' + IC.food + ' হালাল রেস্টুরেন্ট</button>' +
+    '<button type="button" class="btn" data-ge-place="prayer">' + IC.pin + ' নামাজের জায়গা</button>' +
+    '</div><div id="gePlaceOut"></div>';
+  var famous = view.querySelector('h3');
+  if (famous) view.insertBefore(card, famous); else view.appendChild(card);
+  var out = card.querySelector('#gePlaceOut');
+  var busy = false;
+  function mapsBtn(kind, loc) {
+    var url = 'https://www.google.com/maps/search/' +
+      encodeURIComponent(PLACE_KINDS[kind].mapsQ) + '/@' + loc.lat + ',' + loc.lng + ',15z';
+    return '<p style="margin:12px 0 0"><button type="button" class="btn ghost" data-ge-maps="' +
+      ESC(url) + '">গুগল ম্যাপসে খুঁজুন</button></p>';
+  }
+  function search(kind) {
+    if (busy) return;
+    busy = true;
+    out.innerHTML = '<p class="ge-note">অবস্থান নেওয়া হচ্ছে…</p>';
+    placeLoc(function (loc) {
+      if (!loc) {
+        busy = false;
+        out.innerHTML = '<div class="ge-empty">অবস্থান পাওয়া যায়নি। ফোনের GPS চালু করুন, ' +
+          'অথবা অ্যাপে জেলা/অবস্থান ঠিক করে আবার চেষ্টা করুন।</div>';
         return;
       }
-      if (tries > 60){ /* প্রায় ৩ মিনিট */
-        clearInterval(progTimer); progTimer = null;
-        msg.textContent = 'ডাউনলোড এখনো শেষ হয়নি। ইন্টারনেট সংযোগ দেখুন; লিংক মরা হলে ওপরে ' +
-          '"লিংক যাচাই" করে দেখুন। বড় কিতাবে আরও সময় লাগতে পারে — নোটিফিকেশনে অগ্রগতি দেখুন। ' + base;
-        return;
-      }
-      msg.textContent = base;
-      if (typeof kitabRefreshLocal === 'function') kitabRefreshLocal(false);
-      /* ভবিষ্যৎ native: আসল শতাংশ */
-      try {
-        var C = window.Capacitor;
-        if (C && C.nativePromise && typeof kitabFileName === 'function'){
-          var srcs = kitabUrls(idx) || [];
-          C.nativePromise('AppUpdate', 'kitabDownloadStatus',
-            { fileName: kitabFileName(k, 0, srcs.length || 1) }).then(function(s){
-            if (s && typeof s.percent === 'number' && s.percent >= 0){
-              bar.classList.remove('afx-bar-indet');
-              fill.style.width = Math.min(100, s.percent) + '%';
-              msg.textContent = 'ডাউনলোড হয়েছে ' + bn(Math.round(s.percent)) + '% — ' + base;
-            }
-            if (s && s.state === 'failed'){
-              clearInterval(progTimer); progTimer = null;
-              msg.textContent = 'ডাউনলোড ব্যর্থ হয়েছে' + (s.error ? ' (' + s.error + ')' : '') +
-                ' — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
-            }
-          }).catch(function(){});
+      out.innerHTML = '<p class="ge-note">' + ESC(loc.name) + ' থেকে খোঁজা হচ্ছে…' +
+        (loc.gps ? '' : ' (' + ESC(loc.why || '') + ' — অ্যাপের অবস্থান ধরা হয়েছে)') + '</p>';
+      var q = PLACE_KINDS[kind].query(loc.lat.toFixed(5), loc.lng.toFixed(5), PLACE_KINDS[kind].radius);
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+      fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'data=' + encodeURIComponent(q),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        if (timer) clearTimeout(timer);
+        busy = false;
+        var items = [];
+        ((data && data.elements) || []).forEach(function (el) {
+          var la = (typeof el.lat === 'number') ? el.lat : (el.center && el.center.lat);
+          var ln = (typeof el.lon === 'number') ? el.lon : (el.center && el.center.lon);
+          if (typeof la !== 'number' || typeof ln !== 'number') return;
+          var tags = el.tags || {};
+          items.push({
+            name: tags['name:bn'] || tags.name || '',
+            addr: tags['addr:street'] || tags['addr:city'] || '',
+            lat: la, lng: ln,
+            km: havKm(loc.lat, loc.lng, la, ln),
+            dir: DIR_BN[Math.round(bearingDeg(loc.lat, loc.lng, la, ln) / 45) % 8]
+          });
+        });
+        items.sort(function (a, b) { return a.km - b.km; });
+        items = items.slice(0, 15);
+        if (!items.length) {
+          out.innerHTML = '<div class="ge-empty">' + PLACE_KINDS[kind].empty + '</div>' + mapsBtn(kind, loc);
+          return;
         }
-      } catch (e){}
-    }
-    tick();
-    progTimer = setInterval(tick, 3000);
-  }
-
-  document.addEventListener('click', function(e){
-    var dlBtn = e.target.closest && e.target.closest('[data-kdl]');
-    if (!dlBtn) return;
-    var idx = +dlBtn.getAttribute('data-kdl');
-    var k = KITAB_ALL[idx]; if (!k) return;
-    var alreadyLocal = false;
-    try { alreadyLocal = (typeof kitabAllLocal === 'function') && kitabAllLocal(k); } catch (err){}
-    if (alreadyLocal) return; /* পড়ুন বোতাম — বিদ্যমান পথেই খুলবে */
-    if (navigator.onLine === false){
-      e.preventDefault(); e.stopPropagation();
-      paintOffline();
-      banner.scrollIntoView({ block:'center' });
-      toast(offlineMsg());
-      return;
-    }
-    var info = deadMap()[idx];
-    if (info && info.state === 'dead' && (Date.now() - (info.ts || 0)) < 7 * 86400000){
-      e.preventDefault(); e.stopPropagation();
-      toast('এই কিতাবের লিংক কাজ করছে না — ' + (info.msg || 'সার্ভারে ফাইলটি নেই'));
-      return;
-    }
-    /* ডাউনলোড বিদ্যমান native পথেই যাবে; পাশাপাশি লিংক যাচাই + অগ্রগতি */
-    showProgress(idx, info && info.size);
-    checkLink(idx).then(function(r){
-      if (r.state === 'dead'){
-        setDead(idx, 'dead', r.msg, r.size);
-        toast('এই কিতাবের লিংক কাজ করছে না — ' + r.msg);
-      } else if (r.state === 'ok'){
-        setDead(idx, 'ok', '', r.size);
-        if (r.size) showProgress(idx, r.size);
-      }
-    });
-  }, true);
-});
-
-/* ================= ৪. আমল: ইতিহাস, সাপ্তাহিক/মাসিক সারসংক্ষেপ, streak =================
-   ইতিহাস আগে ছিল না — আজ থেকে জমা শুরু। di_amal_state-এ আগের একদিনের
-   আসল তথ্য থাকলে সেটুকুই ইতিহাসে তোলা হয়; পুরনো দিন বানানো হয় না। */
-safeInit('amal-history', function(){
-  var view = $('view-amal'), body = $('amalBody');
-  if (!view || !body) return;
-  var HIST_KEY = 'di_amal_history_v1';
-  function history(){ return lsGet(HIST_KEY, {}); }
-  function snapshotToday(){
-    var h = history(), today = afxDateStr(new Date());
-    var snap = null;
-    if (typeof tracker !== 'undefined' && typeof amal !== 'undefined')
-      snap = afxAmalSnapshot(tracker, amal);
-    else {
-      var saved = lsGet('di_amal_state', null);
-      if (saved && saved.date === today) snap = afxAmalSnapshot(saved.tracker, saved.amal);
-    }
-    if (!snap) return;
-    h[today] = snap;
-    lsSet(HIST_KEY, h);
-  }
-  /* di_amal_state-এ থাকা আগের দিনের আসল তথ্য একবার ইতিহাসে তোলা */
-  (function archivePrevious(){
-    var saved = lsGet('di_amal_state', null);
-    if (!saved || !saved.date) return;
-    var h = history();
-    if (!h[saved.date]){
-      h[saved.date] = afxAmalSnapshot(saved.tracker, saved.amal);
-      lsSet(HIST_KEY, h);
-    }
-  })();
-  snapshotToday();
-
-  var card = el('div', 'afx-card', '<h3>আমলের সারসংক্ষেপ</h3><div id="afxAmalStats"></div>');
-  if (body.nextSibling) view.insertBefore(card, body.nextSibling);
-  else view.appendChild(card);
-
-  function statBox(big, label){
-    return '<div class="afx-stat"><b>' + esc(big) + '</b><span>' + esc(label) + '</span></div>';
-  }
-  function renderStats(){
-    var box = $('afxAmalStats'); if (!box) return;
-    var today = afxDateStr(new Date());
-    var st = afxAmalStats(history(), today);
-    var html = '';
-    html += '<div class="afx-statgrid">' +
-      statBox(bn(st.streak) + ' দিন', 'টানা পাঁচ ওয়াক্ত নামাজের ধারা (streak)') +
-      statBox(bn(st.activeStreak) + ' দিন', 'টানা অন্তত একটি আমলের ধারা') +
-      statBox(bn(st.week.done) + '/' + bn(st.week.recorded * 9),
-        'গত ৭ দিনে মোট আমল (' + bn(st.week.recorded) + ' দিনের হিসাব আছে)') +
-      statBox(bn(st.month.done) + '/' + bn(st.month.recorded * 9),
-        'গত ৩০ দিনে মোট আমল (' + bn(st.month.recorded) + ' দিনের হিসাব আছে)') +
-      '</div>';
-    html += '<p class="afx-sub" style="margin-top:12px">' +
-      'গত ৭ দিন: নামাজ ' + bn(st.week.prayer) + '/' + bn(st.week.recorded * 5) + ' ওয়াক্ত, ' +
-      'কুরআন তিলাওয়াত মোট ' + bn(st.week.quranMin) + ' মিনিট, রোজা ' + bn(st.week.roza) + ' দিন, ' +
-      'তাহাজ্জুদ ' + bn(st.week.tahajjud) + ' দিন, সদকা ' + bn(st.week.sadaka) + ' দিন, ' +
-      'পূর্ণ আমলের দিন (৯/৯) ' + bn(st.week.full) + 'টি।<br>' +
-      'গত ৩০ দিন: নামাজ ' + bn(st.month.prayer) + '/' + bn(st.month.recorded * 5) + ' ওয়াক্ত, ' +
-      'কুরআন তিলাওয়াত মোট ' + bn(st.month.quranMin) + ' মিনিট, রোজা ' + bn(st.month.roza) + ' দিন, ' +
-      'তাহাজ্জুদ ' + bn(st.month.tahajjud) + ' দিন, সদকা ' + bn(st.month.sadaka) + ' দিন, ' +
-      'পূর্ণ আমলের দিন (৯/৯) ' + bn(st.month.full) + 'টি।</p>';
-    if (st.firstDate){
-      html += '<p class="afx-sub">ইতিহাস জমা শুরু: ' + esc(bn(st.firstDate)) +
-        ' থেকে (মোট ' + bn(st.recordedTotal) + ' দিনের হিসাব)। এর আগের দিনের হিসাব এই ফোনে ছিল না, তাই দেখানো হচ্ছে না।</p>';
-    }
-    box.innerHTML = html;
-  }
-  renderStats();
-  if (typeof renderAmal === 'function' && !renderAmal.__afx){
-    var origRenderAmal = renderAmal;
-    var wrappedAmal = function(){
-      origRenderAmal();
-      snapshotToday();
-      renderStats();
-    };
-    wrappedAmal.__afx = true;
-    renderAmal = wrappedAmal;
-  }
-  setInterval(function(){ snapshotToday(); renderStats(); }, 60000);
-  document.addEventListener('visibilitychange', function(){
-    if (!document.hidden){ snapshotToday(); renderStats(); }
-  });
-});
-
-/* ================= ৫. হোমে global search (আয়াত + কিতাব যোগ) ও শর্টকাট সাজানো =================
-   বিদ্যমান #globalSearch ইতিমধ্যে সূরা/হাদিস/দোয়া/নাম খোঁজে; এই অংশ তার
-   নিচে আয়াতের বাংলা অর্থ ও কিতাবের ফলাফল যোগ করে — একসাথে সব খোঁজা হয়। */
-safeInit('global-search', function(){
-  var input = $('globalSearch'), results = $('globalResults');
-  if (!input || !results) return;
-  var extra = el('div', 'afx-results', '');
-  extra.id = 'afxGlobalExtra';
-  results.parentNode.insertBefore(extra, results.nextSibling);
-  var timer = null;
-  function run(){
-    var q = input.value;
-    if (afxNorm(q).length < 2){ extra.innerHTML = ''; return; }
-    var data = {
-      quran:(typeof QURAN !== 'undefined' ? QURAN : null),
-      suraBn:(typeof SURA_BN !== 'undefined' ? SURA_BN : null),
-      hadiths:(typeof gsResults === 'function' ? [] : (typeof HADITHS !== 'undefined' ? HADITHS : [])),
-      duas:(typeof gsResults === 'function' ? [] : (typeof DUAS !== 'undefined' ? DUAS : [])),
-      kitabs:(typeof KITAB_ALL !== 'undefined' ? KITAB_ALL : [])
-    };
-    var r = afxSearchAll(data, q, 8);
-    var html = '';
-    r.ayah.forEach(function(x){
-      html += '<button type="button" class="afx-result" data-afx-gayah="' + x.si + ':' + x.ai + '">' +
-        '<span class="afx-cat">আয়াত</span><b>' + esc(x.title) + '</b><span>' + esc(x.snippet) + '</span></button>';
-    });
-    r.hadith.forEach(function(x){
-      html += '<button type="button" class="afx-result" data-afx-ghadith="' + x.idx + '">' +
-        '<span class="afx-cat">হাদিস</span><b>' + esc(x.title) + '</b><span>' + esc(x.snippet) + '</span></button>';
-    });
-    r.dua.forEach(function(x){
-      html += '<button type="button" class="afx-result" data-afx-gdua="' + x.idx + '">' +
-        '<span class="afx-cat">দোয়া</span><b>' + esc(x.title) + '</b><span>' + esc(x.snippet) + '</span></button>';
-    });
-    r.kitab.forEach(function(x){
-      html += '<button type="button" class="afx-result" data-afx-gkitab="' + x.idx + '">' +
-        '<span class="afx-cat">কিতাব</span><b>' + esc(x.title) + '</b><span>' + esc(x.snippet) + '</span></button>';
-    });
-    extra.innerHTML = html;
-    if (!data.quran && typeof loadQuran === 'function')
-      loadQuran(function(){ if (afxNorm(input.value).length >= 2) run(); });
-  }
-  input.addEventListener('input', function(){
-    clearTimeout(timer);
-    timer = setTimeout(run, 200);
-  });
-  extra.addEventListener('click', function(e){
-    var a = e.target.closest('[data-afx-gayah]');
-    if (a){ var p = a.getAttribute('data-afx-gayah').split(':'); goAyah(+p[0], +p[1]); return; }
-    var h = e.target.closest('[data-afx-ghadith]');
-    if (h && typeof HADITHS !== 'undefined'){
-      if (typeof showView === 'function') showView('hadith');
-      var hs = $('hadithSearch');
-      if (hs){ hs.value = HADITHS[+h.getAttribute('data-afx-ghadith')].t; hs.dispatchEvent(new Event('input')); }
-      return;
-    }
-    var d = e.target.closest('[data-afx-gdua]');
-    if (d && typeof DUAS !== 'undefined'){
-      if (typeof showView === 'function') showView('dua');
-      var ds = $('duaSearch');
-      if (ds){ ds.value = DUAS[+d.getAttribute('data-afx-gdua')].t; ds.dispatchEvent(new Event('input')); }
-      return;
-    }
-    var k = e.target.closest('[data-afx-gkitab]');
-    if (k && typeof KITAB_ALL !== 'undefined'){
-      var book = KITAB_ALL[+k.getAttribute('data-afx-gkitab')];
-      if (typeof showView === 'function') showView('kitab');
-      var ks = $('kitabSearch');
-      if (ks && book){ ks.value = book.t; ks.dispatchEvent(new Event('input')); }
-      window.scrollTo({ top:0 });
-    }
-  });
-});
-
-/* হোম শর্টকাট: লম্বা চাপে সাজানো / লুকানো (ক্রম ও লুকানো অবস্থা সংরক্ষিত) */
-safeInit('home-layout', function(){
-  var grids = [$('featureGridIlm'), $('featureGridSeba'), $('featureGridBibidh')].filter(Boolean);
-  if (!grids.length) return;
-  var LAYOUT_KEY = 'di_home_layout_v1';
-  function layout(){ return lsGet(LAYOUT_KEY, { order:[], hidden:[] }); }
-  function tileKey(tile){
-    return tile.getAttribute('data-goto') || tile.getAttribute('data-sub') || tile.textContent.trim();
-  }
-  function allTiles(){
-    var out = [];
-    grids.forEach(function(g){
-      Array.prototype.forEach.call(g.querySelectorAll('.htile'), function(t){ out.push(t); });
-    });
-    return out;
-  }
-  function applyLayout(){
-    var lay = layout();
-    grids.forEach(function(g){
-      var tiles = Array.prototype.slice.call(g.querySelectorAll('.htile'));
-      var keys = tiles.map(tileKey);
-      var ordered = afxOrderKeys(keys, lay.order);
-      ordered.forEach(function(key){
-        var t = tiles[keys.indexOf(key)];
-        if (t) g.appendChild(t);
+        out.innerHTML = '<p class="ge-note">' + ESC(loc.name) + ' থেকে সবচেয়ে কাছের ' +
+          BN(items.length) + 'টি ' + PLACE_KINDS[kind].label + ' — নামে চাপ দিলে মানচিত্রে খুলবে:</p>' +
+          items.map(function (it) {
+            var nm = it.name || (kind === 'halal' ? 'নামহীন হালাল রেস্টুরেন্ট' : 'নামহীন মসজিদ / নামাজের জায়গা');
+            var url = 'https://www.google.com/maps/search/?api=1&query=' +
+              encodeURIComponent((it.name ? it.name + ' ' : '') + it.lat + ',' + it.lng);
+            return '<button type="button" class="ge-place" data-ge-maps="' + ESC(url) + '">' +
+              '<span class="ge-grow"><span class="ge-t">' + ESC(nm) + '</span>' +
+              (it.addr ? '<span class="ge-m" style="display:block">' + ESC(it.addr) + '</span>' : '') +
+              '</span><span class="ge-d">' + fmtDist(it.km) + '<small>' + it.dir + '</small></span></button>';
+          }).join('') + mapsBtn(kind, loc);
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        busy = false;
+        out.innerHTML = '<div class="ge-empty">খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, ' +
+          'অথবা সরাসরি গুগল ম্যাপসে খুঁজুন।</div>' + mapsBtn(kind, loc);
       });
     });
-    allTiles().forEach(function(t){
-      t.classList.toggle('afx-hidden-tile', lay.hidden.indexOf(tileKey(t)) > -1);
-    });
   }
-  function saveLayoutFromDom(hidden){
-    var order = allTiles().map(tileKey);
-    lsSet(LAYOUT_KEY, { order:order, hidden:hidden || layout().hidden });
-  }
-  applyLayout();
-
-  var home = $('view-home');
-  var hint = el('p', 'afx-sub',
-    'শর্টকাট সাজাতে বা লুকাতে যেকোনো শর্টকাটে লম্বা চাপ দিন। ' +
-    '<button type="button" class="afx-mini" id="afxLayoutBtn">শর্টকাট সাজান</button>');
-  hint.style.margin = '14px 0 0';
-  var daily = home ? home.querySelector('.daily') : null;
-  if (home && daily) home.insertBefore(hint, daily);
-  else if (home) home.appendChild(hint);
-
-  var suppressClick = false;
-  function openEditor(){
-    var lay = layout();
-    var overlay = el('div', 'afx-overlay', '');
-    var sheet = el('div', 'afx-sheet',
-      '<h3>শর্টকাট সাজান</h3>' +
-      '<p class="afx-sub">উপরে/নিচে বোতামে ক্রম বদলান, দরকার না হলে লুকিয়ে রাখুন। সব পছন্দ এই ফোনে সংরক্ষিত থাকবে।</p>' +
-      '<div id="afxEditList"></div>' +
-      '<div class="afx-row" style="margin-top:14px">' +
-      '<button type="button" class="afx-btn afx-btn-primary" id="afxEditDone">হয়ে গেছে</button>' +
-      '<button type="button" class="afx-btn" id="afxEditReset">আগের মতো করে দিন</button></div>');
-    overlay.appendChild(sheet);
-    document.body.appendChild(overlay);
-    function renderList(){
-      var cur = layout();
-      $('afxEditList').innerHTML = allTiles().map(function(t){
-        var key = tileKey(t);
-        var label = t.textContent.trim();
-        var hidden = cur.hidden.indexOf(key) > -1;
-        return '<div class="afx-editrow"><span class="nm">' + esc(label) +
-          (hidden ? '<small>লুকানো আছে</small>' : '') + '</span>' +
-          '<button type="button" class="afx-mini" data-afx-move="' + esc(key) + ':-1" aria-label="উপরে নিন">↑</button>' +
-          '<button type="button" class="afx-mini" data-afx-move="' + esc(key) + ':1" aria-label="নিচে নিন">↓</button>' +
-          '<button type="button" class="afx-mini" data-afx-hide="' + esc(key) + '">' +
-          (hidden ? 'দেখান' : 'লুকান') + '</button></div>';
-      }).join('');
-    }
-    renderList();
-    sheet.addEventListener('click', function(e){
-      var mv = e.target.closest('[data-afx-move]');
-      if (mv){
-        var parts = mv.getAttribute('data-afx-move').split(':');
-        var key = parts.slice(0, -1).join(':'), dir = +parts[parts.length - 1];
-        var tiles = allTiles();
-        var tile = null;
-        tiles.forEach(function(t){ if (tileKey(t) === key) tile = t; });
-        if (!tile) return;
-        var sib = dir < 0 ? tile.previousElementSibling : tile.nextElementSibling;
-        if (!sib || !sib.classList.contains('htile')) return;
-        if (dir < 0) tile.parentNode.insertBefore(tile, sib);
-        else tile.parentNode.insertBefore(sib, tile);
-        saveLayoutFromDom();
-        applyLayout();
-        renderList();
-        return;
-      }
-      var hd = e.target.closest('[data-afx-hide]');
-      if (hd){
-        var k2 = hd.getAttribute('data-afx-hide');
-        var cur = layout();
-        var i = cur.hidden.indexOf(k2);
-        if (i > -1) cur.hidden.splice(i, 1); else cur.hidden.push(k2);
-        saveLayoutFromDom(cur.hidden);
-        applyLayout();
-        renderList();
-        return;
-      }
-      if (e.target.closest('#afxEditReset')){
-        try { localStorage.removeItem(LAYOUT_KEY); } catch (err){}
-        location.reload();
-        return;
-      }
-      if (e.target.closest('#afxEditDone')) overlay.remove();
-    });
-    overlay.addEventListener('click', function(e){ if (e.target === overlay) overlay.remove(); });
-  }
-  var layoutBtn = $('afxLayoutBtn');
-  if (layoutBtn) layoutBtn.addEventListener('click', openEditor);
-
-  var pressTimer = null, pressX = 0, pressY = 0;
-  grids.forEach(function(g){
-    g.addEventListener('pointerdown', function(e){
-      var tile = e.target.closest('.htile'); if (!tile) return;
-      pressX = e.clientX; pressY = e.clientY;
-      clearTimeout(pressTimer);
-      pressTimer = setTimeout(function(){
-        suppressClick = true;
-        if (navigator.vibrate) navigator.vibrate(30);
-        openEditor();
-      }, 550);
-    });
-    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
-      g.addEventListener(ev, function(){ clearTimeout(pressTimer); });
-    });
-    g.addEventListener('pointermove', function(e){
-      if (Math.abs(e.clientX - pressX) > 12 || Math.abs(e.clientY - pressY) > 12)
-        clearTimeout(pressTimer);
-    });
-    g.addEventListener('contextmenu', function(e){
-      if (e.target.closest('.htile')) e.preventDefault();
-    });
-  });
-  document.addEventListener('click', function(e){
-    if (suppressClick && e.target.closest && e.target.closest('.htile')){
-      e.preventDefault(); e.stopPropagation();
-      suppressClick = false;
-    }
-  }, true);
-});
-
-/* ================= ৬. আমার মসজিদ: একাধিক মসজিদ + ছবি কার্ড শেয়ার =================
-   সক্রিয় মসজিদের তথ্য বিদ্যমান MYMOSQUE / di_my_mosque field-এই mirror
-   করা হয়, তাই native ঘোষণা (syncMosqueReminder) আগের মতোই চলে। */
-safeInit('mosques', function(){
-  var view = $('view-mymosque');
-  if (!view || !$('mmSave')) return;
-  var LIST_KEY = 'di_mosques_v1';
-  var WAQTS = ['ফজর','যোহর','আসর','মাগরিব','এশা','জুমা'];
-  function store(){ return lsGet(LIST_KEY, { activeId:null, list:[] }); }
-  function saveStore(s){ lsSet(LIST_KEY, s); }
-  function newId(){ return 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
-  /* পুরনো একক মসজিদ থেকে migration */
-  (function migrate(){
-    var s = store();
-    if (s.list && s.list.length) return;
-    var old = null;
-    if (typeof MYMOSQUE !== 'undefined' && MYMOSQUE) old = MYMOSQUE;
-    else old = lsGet('di_my_mosque', null);
-    if (old && old.name){
-      var entry = { id:newId(), name:old.name, area:old.area || '',
-                    leadMinutes:old.leadMinutes || 5, times:old.times || {} };
-      saveStore({ activeId:entry.id, list:[entry] });
-    }
-  })();
-  var editingId = store().activeId;
-
-  var card = el('div', 'afx-card',
-    '<h3>আমার মসজিদসমূহ</h3>' +
-    '<p class="afx-sub">একাধিক মসজিদ সংরক্ষণ করে যেকোনো একটিকে সক্রিয় করুন — জামাতের রিমাইন্ডার ও ঘোষণা সক্রিয় মসজিদের সময় অনুযায়ী আসবে।</p>' +
-    '<div id="afxMosqueList"></div>' +
-    '<div class="afx-row" style="margin-top:12px">' +
-    '<button type="button" class="afx-btn" id="afxMosqueNew">নতুন মসজিদ যোগ করুন</button>' +
-    '<button type="button" class="afx-btn afx-btn-primary" id="afxMosqueShare">জামাতের সময় ছবি কার্ডে শেয়ার করুন</button>' +
-    '</div>');
-  var display = $('mmDisplay');
-  if (display) view.insertBefore(card, display);
-  else view.appendChild(card);
-
-  function mirrorActive(entry){
-    if (typeof MYMOSQUE !== 'undefined') MYMOSQUE = afxMosqueMirror(entry);
-    var key = (typeof MM_KEY !== 'undefined' && MM_KEY) || 'di_my_mosque';
-    if (entry) lsSet(key, afxMosqueMirror(entry));
-    else { try { localStorage.removeItem(key); } catch (e){} }
-    if (typeof fillMyMosqueForm === 'function') fillMyMosqueForm();
-    if (typeof renderMyMosque === 'function') renderMyMosque();
-    if (typeof renderMmLead === 'function') renderMmLead();
-    if (typeof syncMosqueReminder === 'function') syncMosqueReminder();
-  }
-  function renderList(){
-    var s = store(), box = $('afxMosqueList');
-    if (!s.list.length){
-      box.innerHTML = '<p class="afx-sub">এখনো কোনো মসজিদ সংরক্ষণ করা হয়নি — উপরের ফর্মে তথ্য লিখে "সংরক্ষণ করুন" চাপুন।</p>';
+  card.addEventListener('click', function (e) {
+    var mb = e.target.closest('[data-ge-maps]');
+    if (mb) {
+      var url = mb.getAttribute('data-ge-maps');
+      if (typeof openExternalUrl === 'function') openExternalUrl(url);
+      else { try { ROOT.open(url, '_system'); } catch (err) {} }
       return;
     }
-    box.innerHTML = s.list.map(function(m){
-      var active = m.id === s.activeId;
-      return '<div class="afx-mosque-row"><span class="nm"><b>' + esc(m.name) +
-        (active ? '<span class="afx-badge afx-badge-ok">সক্রিয়</span>' : '') + '</b>' +
-        '<span>' + esc(m.area || '') + '</span></span>' +
-        (active ? '' : '<button type="button" class="afx-mini" data-afx-mactive="' + m.id + '">সক্রিয় করুন</button>') +
-        '<button type="button" class="afx-mini" data-afx-medit="' + m.id + '">সম্পাদনা</button>' +
-        '<button type="button" class="afx-mini" data-afx-mdel="' + m.id + '">মুছুন</button></div>';
-    }).join('');
-  }
-  renderList();
+    var b = e.target.closest('[data-ge-place]');
+    if (b) search(b.getAttribute('data-ge-place'));
+  });
+}
 
-  card.addEventListener('click', function(e){
-    var act = e.target.closest('[data-afx-mactive]');
-    var ed = e.target.closest('[data-afx-medit]');
-    var del = e.target.closest('[data-afx-mdel]');
-    var s = store();
-    if (act){
-      var entry = null;
-      s.list.forEach(function(m){ if (m.id === act.getAttribute('data-afx-mactive')) entry = m; });
-      if (!entry) return;
-      s.activeId = entry.id; editingId = entry.id;
-      saveStore(s); mirrorActive(entry); renderList();
-      toast('সক্রিয় মসজিদ: ' + entry.name);
+/* ============================================================
+   20. সদকা খাতা + যাকাত বছর-তারিখ + ফিতরা সহায়ক
+   Appended as new cards at the END of #sub-zakat, below the
+   existing calculators and Q&A (nothing existing is touched).
+   The fitra helper only works out the per-person amount from
+   item + kg + price and can fill the existing fPer/fCount
+   fields — the existing fCalc stays the calculator of record.
+   ============================================================ */
+var KEY_SADAQAH = 'di_f27_sadaqah_v1';   /* [{id,d:'YYYY-MM-DD',a:amount,n:note}] */
+var KEY_ZAKYEAR = 'di_f27_zakyear_v1';   /* {start:'YYYY-MM-DD'} */
+var KEY_FITRA = 'di_f27_fitra_v1';       /* {item,price,count} */
+function hijriLabel(d) {
+  var h = (typeof hijriOf === 'function') ? hijriOf(d) : null;
+  if (!h) return '';
+  var months = (typeof HIJRI_MONTHS_BD !== 'undefined' && HIJRI_MONTHS_BD)
+    ? HIJRI_MONTHS_BD
+    : ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি',
+       'রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+  return BN(h.day) + ' ' + months[h.month - 1] + ' ' + BN(h.year) + ' হিজরি';
+}
+function mountZakatExtras() {
+  var sub = byId('sub-zakat');
+  if (!sub || byId('geSadaqah')) return;
+
+  /* ---- সদকা খাতা ---- */
+  var led = document.createElement('div');
+  led.className = 'card ge-card';
+  led.id = 'geSadaqah';
+  led.innerHTML =
+    '<div class="ge-head">' + IC.hand + '<h3>সদকা খাতা</h3></div>' +
+    '<p class="ge-sub">নিজের দেওয়া সদকার হিসাব এখানে লিখে রাখুন — শুধু এই ফোনেই থাকে, কোথাও পাঠানো হয় না। ' +
+    'গোপনে দান করা উত্তম; খাতাটা শুধু নিজের নিয়মিত দানের অভ্যাস ধরে রাখার জন্য।</p>' +
+    '<div class="zform">' +
+    '<label>তারিখ<input type="date" id="geSadDate" /></label>' +
+    '<label>পরিমাণ (৳)<input type="number" min="0" id="geSadAmt" placeholder="যেমন: ১০০" /></label>' +
+    '<label>নোট (ঐচ্ছিক)<input type="text" id="geSadNote" placeholder="যেমন: মসজিদে দান" /></label>' +
+    '</div>' +
+    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geSadAdd">খাতায় যোগ করুন</button></p>' +
+    '<div class="ge-stats" id="geSadStats"></div>' +
+    '<div id="geSadList"></div>';
+  sub.appendChild(led);
+
+  function sadLoad() {
+    var v = lsGet(KEY_SADAQAH, []);
+    return Array.isArray(v) ? v.filter(function (x) { return x && x.d && +x.a > 0; }) : [];
+  }
+  function sadRender() {
+    var rows = sadLoad().slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+    var now = new Date(), ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+    var mTot = 0, yTot = 0, allTot = 0;
+    rows.forEach(function (r) {
+      allTot += +r.a;
+      if (r.d.indexOf(ym) === 0) mTot += +r.a;
+      if (r.d.indexOf(String(now.getFullYear())) === 0) yTot += +r.a;
+    });
+    byId('geSadStats').innerHTML =
+      '<div class="ge-stat"><b>' + fmtTaka(mTot) + '</b><span>এই মাসে</span></div>' +
+      '<div class="ge-stat"><b>' + fmtTaka(yTot) + '</b><span>এই বছরে</span></div>' +
+      '<div class="ge-stat"><b>' + fmtTaka(allTot) + '</b><span>সব মিলিয়ে (' + BN(rows.length) + ' বার)</span></div>';
+    byId('geSadList').innerHTML = rows.length ? rows.slice(0, 30).map(function (r) {
+      return '<div class="ge-led"><div class="ge-grow"><span class="ge-amt">' + fmtTaka(r.a) + '</span>' +
+        '<div class="ge-m">' + fmtDateBn(r.d) + (r.n ? ' · ' + ESC(r.n) : '') + '</div></div>' +
+        '<button type="button" class="btn ghost" data-ge-sad-del="' + ESC(r.id) + '" aria-label="মুছে ফেলুন">' +
+        IC.trash + ' মুছুন</button></div>';
+    }).join('') + (rows.length > 30
+      ? '<p class="ge-note">সর্বশেষ ৩০টি দেখানো হচ্ছে; মোট হিসাবে সবগুলোই ধরা আছে।</p>' : '')
+      : '<p class="ge-note">এখনো কোনো সদকা লেখা হয়নি। প্রথম দানটি লিখে শুরু করুন — অল্প হলেও নিয়মিত দান আল্লাহর কাছে প্রিয়।</p>';
+  }
+  byId('geSadDate').value = todayStr();
+  byId('geSadAdd').addEventListener('click', function () {
+    var d = byId('geSadDate').value || todayStr();
+    var a = parseFloat(byId('geSadAmt').value) || 0;
+    var n = byId('geSadNote').value.trim().slice(0, 80);
+    if (a <= 0) { say('সদকার পরিমাণ লিখুন'); return; }
+    var rows = sadLoad();
+    rows.push({ id: Date.now() + '-' + Math.floor(Math.random() * 1e6), d: d, a: a, n: n });
+    lsSet(KEY_SADAQAH, rows);
+    byId('geSadAmt').value = ''; byId('geSadNote').value = '';
+    sadRender();
+    say('সদকা খাতায় যোগ হয়েছে — আল্লাহ কবুল করুন');
+  });
+  led.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ge-sad-del]');
+    if (!b) return;
+    var id = b.getAttribute('data-ge-sad-del');
+    lsSet(KEY_SADAQAH, sadLoad().filter(function (r) { return String(r.id) !== id; }));
+    sadRender();
+    say('খাতা থেকে মুছে ফেলা হয়েছে');
+  });
+  sadRender();
+
+  /* ---- যাকাত বছর-তারিখ ---- */
+  var zy = document.createElement('div');
+  zy.className = 'card ge-card';
+  zy.id = 'geZakYear';
+  zy.innerHTML =
+    '<div class="ge-head">' + IC.cal + '<h3>যাকাতের বছর-তারিখ</h3></div>' +
+    '<p class="ge-sub">যেদিন আপনার সম্পদ প্রথম নিসাব পরিমাণ হয়েছে, সেই তারিখটি বসান। ' +
+    'প্রতি হিজরি বছর সেই একই তারিখে যাকাতের হিসাব করতে হয় — এখানে পরের তারিখ ও বাকি দিন দেখা যাবে।</p>' +
+    '<div class="zform"><label>নিসাব পূর্ণ হওয়ার তারিখ<input type="date" id="geZyDate" /></label></div>' +
+    '<p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap">' +
+    '<button type="button" class="btn gold" id="geZySave">তারিখ রাখুন</button>' +
+    '<button type="button" class="btn ghost" id="geZyClear">মুছে ফেলুন</button></p>' +
+    '<div id="geZyOut"></div>';
+  sub.appendChild(zy);
+
+  function zyRender() {
+    var out = byId('geZyOut');
+    var saved = lsGet(KEY_ZAKYEAR, null);
+    if (!saved || !saved.start) {
+      out.innerHTML = '<p class="ge-note">এখনো তারিখ রাখা হয়নি। তারিখ রাখলে যাকাতের দিন ভুলে যাওয়ার ভয় থাকবে না, ইনশাআল্লাহ।</p>';
       return;
     }
-    if (ed){
-      var entry2 = null;
-      s.list.forEach(function(m){ if (m.id === ed.getAttribute('data-afx-medit')) entry2 = m; });
-      if (!entry2) return;
-      editingId = entry2.id;
-      var t = entry2.times || {};
-      $('mmName').value = entry2.name || '';
-      $('mmArea').value = entry2.area || '';
-      $('mmFajr').value = t['ফজর'] || ''; $('mmDhuhr').value = t['যোহর'] || '';
-      $('mmAsr').value = t['আসর'] || ''; $('mmMaghrib').value = t['মাগরিব'] || '';
-      $('mmIsha').value = t['এশা'] || ''; $('mmJumuah').value = t['জুমা'] || '';
-      var lead = $('mmLead'); if (lead) lead.value = entry2.leadMinutes || 5;
-      $('mmName').scrollIntoView({ block:'center' });
-      toast('তথ্য বদলে "সংরক্ষণ করুন" চাপুন');
+    byId('geZyDate').value = saved.start;
+    var p = saved.start.split('-');
+    var start = new Date(+p[0], +p[1] - 1, +p[2]);
+    var hStart = (typeof hijriOf === 'function') ? hijriOf(start) : null;
+    if (!hStart) {
+      out.innerHTML = '<p class="ge-note">হিজরি তারিখ হিসাব করা যায়নি — তারিখটি আবার বসান।</p>';
       return;
     }
-    if (del){
-      var id = del.getAttribute('data-afx-mdel');
-      var victim = null;
-      s.list.forEach(function(m){ if (m.id === id) victim = m; });
-      if (!victim || !confirm('"' + victim.name + '" মুছে ফেলবেন?')) return;
-      s.list = s.list.filter(function(m){ return m.id !== id; });
-      if (s.activeId === id){
-        s.activeId = s.list.length ? s.list[0].id : null;
-        editingId = s.activeId;
-        saveStore(s);
-        mirrorActive(s.list.length ? s.list[0] : null);
-      } else saveStore(s);
-      renderList();
-      toast('মসজিদ মুছে ফেলা হয়েছে');
+    /* next Hijri anniversary (same month+day) on/after today,
+       strictly after the start date itself */
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var found = null;
+    for (var i = 0; i < 420; i++) {
+      var dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      if (dt <= start) continue;
+      var h = hijriOf(dt);
+      var hit = h && h.month === hStart.month && h.year > hStart.year &&
+        (h.day === hStart.day || (hStart.day === 30 && h.day === 29 &&
+          (function () { var tm = hijriOf(new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1));
+            return tm && tm.month !== h.month; })()));
+      if (hit) { found = { date: dt, away: i, h: h }; break; }
     }
+    var head = '<p style="margin:12px 0 0">নিসাব পূর্ণ হয়েছিল: <b>' + fmtDateBn(saved.start) + '</b>' +
+      ' (' + hijriLabel(start) + ')</p>';
+    if (!found) { out.innerHTML = head; return; }
+    var when = found.away === 0 ? 'আজই যাকাতের তারিখ — আজই হিসাব করে যাকাত আদায় করুন।'
+      : found.away === 1 ? 'আগামীকাল যাকাতের তারিখ।'
+      : 'আর ' + BN(found.away) + ' দিন বাকি।';
+    out.innerHTML = head +
+      '<p class="ge-big">পরের যাকাতের তারিখ: ' +
+      BN(found.date.getDate()) + ' ' + BN_MONTHS_G[found.date.getMonth()] + ' ' +
+      BN(found.date.getFullYear()) + '</p>' +
+      '<p style="margin:0">(' + hijriLabel(found.date) + ') — <b>' + when + '</b></p>' +
+      '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য সম্পদের ২.৫% যাকাত দিতে হবে — ' +
+      'উপরের যাকাত হিসাবের ঘরগুলো দিয়ে হিসাব করুন। আগাম যাকাত দেওয়াও জায়েজ। ' +
+      'এই তারিখটি শুধু মনে করিয়ে দেওয়ার জন্য; সম্পদ মাঝপথে নিসাবের নিচে নেমে গেলে আলেমের পরামর্শ নিন।</p>';
+  }
+  byId('geZySave').addEventListener('click', function () {
+    var v = byId('geZyDate').value;
+    if (!v) { say('তারিখ বেছে নিন'); return; }
+    lsSet(KEY_ZAKYEAR, { start: v });
+    zyRender();
+    say('যাকাতের তারিখ রাখা হয়েছে');
   });
-  $('afxMosqueNew').addEventListener('click', function(){
-    editingId = null;
-    ['mmName','mmArea','mmFajr','mmDhuhr','mmAsr','mmMaghrib','mmIsha','mmJumuah']
-      .forEach(function(id){ var n = $(id); if (n) n.value = ''; });
-    $('mmName').scrollIntoView({ block:'center' });
-    $('mmName').focus();
-    toast('নতুন মসজিদের তথ্য লিখে "সংরক্ষণ করুন" চাপুন');
+  byId('geZyClear').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY_ZAKYEAR); } catch (e) {}
+    byId('geZyDate').value = '';
+    zyRender();
   });
-  /* বিদ্যমান mmSave handler-এর আগে (capture) তালিকা আপডেট; তারপর বিদ্যমান
-     handler MYMOSQUE + di_my_mosque + native sync আগের মতোই করে। */
-  document.addEventListener('click', function(e){
-    if (!e.target.closest || !e.target.closest('#mmSave')) return;
-    var name = ($('mmName').value || '').trim();
-    if (!name) return;
-    var leadEl = $('mmLead');
-    var entry = {
-      id: editingId || newId(),
-      name:name,
-      area:($('mmArea').value || '').trim(),
-      leadMinutes: Math.max(1, Math.min(30, parseInt(leadEl && leadEl.value, 10) || 5)),
-      times:{ 'ফজর':$('mmFajr').value, 'যোহর':$('mmDhuhr').value, 'আসর':$('mmAsr').value,
-              'মাগরিব':$('mmMaghrib').value, 'এশা':$('mmIsha').value, 'জুমা':$('mmJumuah').value }
-    };
-    var s = store(), found = false;
-    s.list = s.list.map(function(m){ if (m.id === entry.id){ found = true; return entry; } return m; });
-    if (!found) s.list.push(entry);
-    s.activeId = entry.id; editingId = entry.id;
-    saveStore(s);
-    setTimeout(renderList, 60);
-  }, true);
+  zyRender();
 
-  /* জামাতের সময়ের ছবি কার্ড (canvas) */
-  function activeMosque(){
-    var s = store(), found = null;
-    s.list.forEach(function(m){ if (m.id === s.activeId) found = m; });
-    if (found) return found;
-    if (typeof MYMOSQUE !== 'undefined' && MYMOSQUE) return MYMOSQUE;
-    return null;
-  }
-  function fmtT(v){
-    if (!v) return '—';
-    if (typeof fmtClockVal === 'function') return fmtClockVal(v);
-    return bn(v);
-  }
-  function makeMosqueCard(m){
-    var W = 1080, H = 1350;
-    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    var ctx = cv.getContext('2d');
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#0B3D2E'); g.addColorStop(0.55, '#06231C'); g.addColorStop(1, '#03150F');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#C9A24B'; ctx.lineWidth = 5; ctx.strokeRect(36, 36, W - 72, H - 72);
-    ctx.lineWidth = 1.6; ctx.strokeRect(54, 54, W - 108, H - 108);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#E7C873';
-    ctx.font = '700 40px "Hind Siliguri", sans-serif';
-    ctx.fillText('জামাতের সময়সূচি', W / 2, 150);
-    ctx.fillStyle = '#ffffff';
-    var nameSize = 64;
-    ctx.font = '700 ' + nameSize + 'px "Hind Siliguri", sans-serif';
-    while (ctx.measureText(m.name).width > 900 && nameSize > 34){
-      nameSize -= 4;
-      ctx.font = '700 ' + nameSize + 'px "Hind Siliguri", sans-serif';
-    }
-    ctx.fillText(m.name, W / 2, 240);
-    if (m.area){
-      ctx.fillStyle = '#BFE9D8';
-      ctx.font = '400 38px "Hind Siliguri", sans-serif';
-      ctx.fillText(m.area, W / 2, 305);
-    }
-    var rows = WAQTS.filter(function(w){ return m.times && m.times[w]; });
-    var y = 420;
-    rows.forEach(function(w){
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 52px "Hind Siliguri", sans-serif';
-      ctx.fillText(w + ' জামাত', W / 2 + 60, y);
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#E7C873';
-      ctx.fillText(fmtT(m.times[w]), W / 2 + 110, y);
-      ctx.strokeStyle = 'rgba(201,162,75,.45)'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.moveTo(150, y + 34); ctx.lineTo(W - 150, y + 34); ctx.stroke();
-      y += 118;
-    });
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#BFE9D8';
-    ctx.font = '400 34px "Hind Siliguri", sans-serif';
-    ctx.fillText('জামাতের আগে মসজিদে পৌঁছানোর চেষ্টা করুন', W / 2, H - 170);
-    ctx.fillStyle = '#E7C873';
-    ctx.font = '700 36px "Hind Siliguri", sans-serif';
-    ctx.fillText('Muslim Path', W / 2, H - 105);
-    return cv;
-  }
-  function mosqueText(m){
-    var lines = [m.name + (m.area ? ' (' + m.area + ')' : ''), 'জামাতের সময়:'];
-    WAQTS.forEach(function(w){
-      if (m.times && m.times[w]) lines.push(w + ' জামাত: ' + fmtT(m.times[w]));
-    });
-    return lines.join('\n');
-  }
-  $('afxMosqueShare').addEventListener('click', function(){
-    var m = activeMosque();
-    if (!m){ toast('আগে মসজিদের তথ্য সংরক্ষণ করুন'); return; }
-    var draw = function(){
-      var cv = makeMosqueCard(m);
-      var dataUrl = cv.toDataURL('image/png');
-      var text = mosqueText(m);
-      /* ভবিষ্যৎ native ছবি-শেয়ার থাকলে সেটাই; না হলে preview + ডাউনলোড/লেখা শেয়ার */
-      var C = window.Capacitor;
-      if (C && C.nativePromise){
-        C.nativePromise('Share', 'shareImage', {
-          base64:dataUrl.split(',')[1], fileName:'jamaat-times.png',
-          title:m.name, text:text
-        }).then(function(){}, function(){ showCardPreview(dataUrl, text, m); });
-        return;
-      }
-      if (navigator.share && navigator.canShare && cv.toBlob){
-        cv.toBlob(function(blob){
-          var file = new File([blob], 'jamaat-times.png', { type:'image/png' });
-          if (navigator.canShare({ files:[file] })){
-            navigator.share({ files:[file], title:m.name, text:text }).catch(function(){
-              showCardPreview(dataUrl, text, m);
-            });
-          } else showCardPreview(dataUrl, text, m);
-        }, 'image/png');
-        return;
-      }
-      showCardPreview(dataUrl, text, m);
-    };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-    else draw();
-  });
-  function showCardPreview(dataUrl, text, m){
-    var overlay = el('div', 'afx-overlay', '');
-    var sheet = el('div', 'afx-sheet',
-      '<h3>জামাতের সময়ের কার্ড</h3>' +
-      '<p class="afx-sub">ছবিটি ডাউনলোড করে শেয়ার করুন, অথবা লেখা আকারে সরাসরি শেয়ার করুন।</p>' +
-      '<img alt="জামাতের সময়ের কার্ড" style="width:100%;border-radius:14px;border:1.5px solid var(--ink-2)" />' +
-      '<div class="afx-row" style="margin-top:14px">' +
-      '<a class="afx-btn afx-btn-primary" id="afxCardDl" download="jamaat-times.png" style="text-decoration:none">ছবি ডাউনলোড করুন</a>' +
-      '<button type="button" class="afx-btn" id="afxCardTextShare">লেখা শেয়ার করুন</button>' +
-      '<button type="button" class="afx-btn" id="afxCardClose">বন্ধ করুন</button></div>');
-    overlay.appendChild(sheet);
-    document.body.appendChild(overlay);
-    sheet.querySelector('img').src = dataUrl;
-    sheet.querySelector('#afxCardDl').href = dataUrl;
-    sheet.querySelector('#afxCardClose').addEventListener('click', function(){ overlay.remove(); });
-    overlay.addEventListener('click', function(e){ if (e.target === overlay) overlay.remove(); });
-    sheet.querySelector('#afxCardTextShare').addEventListener('click', function(){
-      var C = window.Capacitor;
-      if (C && C.nativePromise){
-        C.nativePromise('Share', 'share', { title:m.name, text:text, url:'' })
-          .then(function(){}, function(){ toast('শেয়ার করা যায়নি'); });
-      } else if (navigator.share){
-        navigator.share({ title:m.name, text:text }).catch(function(){});
-      } else if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){ toast('জামাতের সময় কপি হয়েছে'); });
-      }
-    });
-  }
-});
+  /* ---- ফিতরা সহায়ক (item-wise; fills the existing calculator) ---- */
+  var FITRA_ITEMS = [
+    { id: 'rice', t: 'চাল', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
+    { id: 'wheat', t: 'গম / আটা', kg: 1.64, note: 'অর্ধ সা’ ≈ ১.৬৪ কেজি (হানাফি মতে)' },
+    { id: 'date', t: 'খেজুর', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
+    { id: 'barley', t: 'যব', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' }
+  ];
+  var ft = document.createElement('div');
+  ft.className = 'card ge-card';
+  ft.id = 'geFitra';
+  ft.innerHTML =
+    '<div class="ge-head">' + IC.hand + '<h3>ফিতরা — পণ্য ধরে হিসাবের সহায়ক</h3></div>' +
+    '<p class="ge-sub">কোন পণ্যের দামে ফিতরা দেবেন তা বেছে, প্রতি কেজির বাজারদাম লিখুন — ' +
+    'জনপ্রতি পরিমাণ বের হয়ে যাবে। তারপর চাইলে উপরের মূল ফিতরা হিসাবে বসিয়ে দিন।</p>' +
+    '<div class="chips" id="geFtChips">' + FITRA_ITEMS.map(function (it) {
+      return '<button type="button" class="chip" data-ge-ft-item="' + it.id + '">' + it.t + '</button>';
+    }).join('') + '</div>' +
+    '<p class="ge-note" id="geFtNote" style="margin-top:8px"></p>' +
+    '<div class="zform" style="margin-top:10px">' +
+    '<label>প্রতি কেজির দাম (৳)<input type="number" min="0" id="geFtPrice" placeholder="যেমন: ৭০" /></label>' +
+    '<label>পরিবারের সদস্য সংখ্যা<input type="number" min="1" id="geFtCount" placeholder="যেমন: ৫" /></label>' +
+    '</div>' +
+    '<div id="geFtOut"></div>' +
+    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geFtFill">উপরের ফিতরা হিসাবে বসান</button></p>';
+  sub.appendChild(ft);
 
-/* ================= ৭. কিবলা: নির্ভুলতার রঙ-নির্দেশক ও চুম্বকীয় সতর্কতা ================= */
-safeInit('qibla-accuracy', function(){
-  var view = $('view-qibla'), msg = $('compassMsg');
-  if (!view || !msg) return;
-  var box = el('div', '',
-    '<p style="text-align:center;margin:12px 0 0;font-weight:700">' +
-    '<span class="afx-dot" id="afxQiblaDot"></span><span id="afxQiblaLbl">কম্পাসের নির্ভুলতা: কম্পাস চালু করুন</span></p>' +
-    '<div class="afx-warn" id="afxQiblaWarn" style="display:none"></div>');
-  msg.parentNode.insertBefore(box, msg.nextSibling);
-  var samples = [], jumps = [], lastHeading = null, lastAt = 0;
-  var lastAccuracy = null, sawAbsolute = false, sawRelativeOnly = false, redSince = 0;
-  function angDiff(a, b){ return ((a - b + 540) % 360) - 180; }
-  function paint(){
-    var dot = $('afxQiblaDot'), lbl = $('afxQiblaLbl'), warn = $('afxQiblaWarn');
-    var now = Date.now();
-    samples = samples.filter(function(s){ return now - s.t < 2500; });
-    jumps = jumps.filter(function(t){ return now - t < 5000; });
-    var hasData = samples.length >= 3;
-    var stats = afxHeadingStats(samples.map(function(s){ return s.h; }));
-    var level = afxQiblaLevel({
-      hasData:hasData, accuracy:lastAccuracy, sd:stats.sd,
-      jumps:jumps.length, absolute: sawAbsolute ? true : (sawRelativeOnly ? false : undefined)
+  var ftState = lsGet(KEY_FITRA, { item: 'rice', price: '', count: '' }) || {};
+  function ftItem() {
+    for (var i = 0; i < FITRA_ITEMS.length; i++) {
+      if (FITRA_ITEMS[i].id === ftState.item) return FITRA_ITEMS[i];
+    }
+    return FITRA_ITEMS[0];
+  }
+  function ftRender() {
+    var it = ftItem();
+    var chips = ft.querySelectorAll('[data-ge-ft-item]');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle('ge-chip-on', chips[i].getAttribute('data-ge-ft-item') === it.id);
+      chips[i].setAttribute('aria-pressed',
+        chips[i].getAttribute('data-ge-ft-item') === it.id ? 'true' : 'false');
+    }
+    byId('geFtNote').textContent = it.t + ': জনপ্রতি ' + it.note + '।';
+    var price = parseFloat(byId('geFtPrice').value) || 0;
+    var count = parseInt(byId('geFtCount').value, 10) || 0;
+    var per = price * it.kg;
+    byId('geFtOut').innerHTML = (price > 0)
+      ? '<p class="ge-big">জনপ্রতি ফিতরা: ' + fmtTaka(per) + '</p>' +
+        (count > 0 ? '<p style="margin:0">' + BN(count) + ' জনের মোট: <b>' + fmtTaka(per * count) + '</b></p>' : '') +
+        '<p class="ge-note">বাজারদাম যাচাই করে লিখুন — কম করে হিসাব করবেন না। ঈদের নামাজের আগেই আদায় করুন।</p>'
+      : '<p class="ge-note">প্রতি কেজির দাম লিখলেই জনপ্রতি ফিতরা দেখা যাবে।</p>';
+    lsSet(KEY_FITRA, { item: it.id, price: byId('geFtPrice').value, count: byId('geFtCount').value });
+    return { per: per, count: count };
+  }
+  if (ftState.price) byId('geFtPrice').value = ftState.price;
+  if (ftState.count) byId('geFtCount').value = ftState.count;
+  ft.addEventListener('click', function (e) {
+    var chip = e.target.closest('[data-ge-ft-item]');
+    if (chip) { ftState.item = chip.getAttribute('data-ge-ft-item'); ftRender(); }
+  });
+  byId('geFtPrice').addEventListener('input', ftRender);
+  byId('geFtCount').addEventListener('input', ftRender);
+  byId('geFtFill').addEventListener('click', function () {
+    var r = ftRender();
+    if (!(r.per > 0)) { say('আগে প্রতি কেজির দাম লিখুন'); return; }
+    var fPer = byId('fPer'), fCount = byId('fCount'), fCalc = byId('fCalc');
+    if (fPer) fPer.value = Math.round(r.per);
+    if (fCount && r.count > 0) fCount.value = r.count;
+    if (fCalc) fCalc.click();
+    if (fPer) fPer.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    say('উপরের ফিতরা হিসাবে বসানো হয়েছে');
+  });
+  ftRender();
+}
+
+/* ============================================================
+   27. ক্যামেরা কিবলা (AR) — card in #view-qibla
+   Camera starts ONLY on tap (getUserMedia, rear camera).
+   Overlay arrow rotates by (qiblaBearing - deviceHeading);
+   when the phone faces the Qibla the arrow points up and turns
+   green. Auto-stops when leaving the qibla view. Nothing is
+   recorded or uploaded — the stream never leaves the device.
+   ============================================================ */
+var arStream = null, arTimer = null, arRotShown = null;
+function arStop(silent) {
+  if (arTimer) { clearInterval(arTimer); arTimer = null; }
+  if (arStream) {
+    arStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    arStream = null;
+  }
+  var wrap = byId('geArWrap'), video = byId('geArVideo');
+  if (video) { try { video.pause(); video.srcObject = null; } catch (e) {} }
+  if (wrap) wrap.style.display = 'none';
+  var btn = byId('geArBtn');
+  if (btn) btn.innerHTML = IC.cam + ' ক্যামেরা কিবলা চালু করুন';
+  arRotShown = null;
+  if (!silent) say('ক্যামেরা কিবলা বন্ধ করা হয়েছে');
+}
+function arTick() {
+  if (typeof currentView !== 'undefined' && currentView !== 'qibla') { arStop(true); return; }
+  if (!arStream) return;
+  var c = (typeof curLoc === 'function') ? curLoc() : null;
+  if (!c || typeof qiblaBearing !== 'function') return;
+  var b = qiblaBearing(c.lat, c.lng);
+  var heading = (typeof deviceHeading !== 'undefined') ? deviceHeading : null;
+  var arrow = byId('geArArrow'), bar = byId('geArBar'), kaaba = byId('geArKaaba');
+  if (!arrow || !bar) return;
+  if (heading === null || heading === undefined || isNaN(heading)) {
+    arrow.style.transform = 'rotate(' + b + 'deg)';
+    arrow.classList.remove('ge-aligned');
+    if (kaaba) kaaba.textContent = 'কিবলা ' + BN(Math.round(b)) + '° (উত্তর থেকে)';
+    bar.innerHTML = '<span>কম্পাস চালু নেই — উপরের <b>“কম্পাস চালু করুন”</b> বোতাম চাপুন, ' +
+      'তাহলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</span>';
+    return;
+  }
+  var rel = b - heading;
+  if (arRotShown === null) arRotShown = rel;
+  else arRotShown += (((rel - arRotShown + 540) % 360) - 180);
+  arrow.style.transform = 'rotate(' + arRotShown + 'deg)';
+  var diff = ((rel + 540) % 360) - 180;
+  var aligned = Math.abs(diff) <= 5;
+  arrow.classList.toggle('ge-aligned', aligned);
+  if (kaaba) kaaba.textContent = aligned ? 'আপনি কিবলামুখী আছেন'
+    : 'কিবলা ' + (diff > 0 ? 'ডানে' : 'বাঁয়ে') + ' ' + BN(Math.round(Math.abs(diff))) + '° ঘুরুন';
+  bar.innerHTML = '<span>হেডিং <b>' + BN(Math.round(heading)) + '°</b></span>' +
+    '<span>কিবলা <b>' + BN(Math.round(b)) + '°</b></span>' +
+    (aligned ? '<span><b>ঠিক দিকে আছেন</b></span>' : '');
+}
+function mountArQibla() {
+  var view = byId('view-qibla');
+  if (!view || byId('geArQibla')) return;
+  var card = document.createElement('div');
+  card.className = 'card ge-card';
+  card.id = 'geArQibla';
+  card.innerHTML =
+    '<div class="ge-head">' + IC.cam + '<h3>ক্যামেরা কিবলা</h3></div>' +
+    '<p class="ge-sub">ক্যামেরা চালু করে ফোনটি চারদিকে ঘোরান — পর্দার তীরটি কিবলার দিকে দেখাবে। ' +
+    'তীর সোজা উপরে উঠে সবুজ হলে আপনি কিবলামুখী। ক্যামেরা শুধু আপনার চাপেই চালু হয়; ' +
+    'কোনো ছবি তোলা বা রেকর্ড হয় না, কোথাও পাঠানোও হয় না।</p>' +
+    '<div class="ge-row">' +
+    '<button type="button" class="btn gold" id="geArBtn">' + IC.cam + ' ক্যামেরা কিবলা চালু করুন</button>' +
+    '</div>' +
+    '<div class="ge-ar-wrap" id="geArWrap" style="display:none">' +
+    '<video id="geArVideo" autoplay muted playsinline></video>' +
+    '<div class="ge-ar-hud">' +
+    '<div class="ge-ar-arrow" id="geArArrow" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 21V5"/><path d="M5.5 11.5L12 4l6.5 7.5"/></svg></div>' +
+    '<div class="ge-ar-kaaba">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<rect x="4.5" y="6" width="15" height="13" rx="1"/><path d="M4.5 10h15M14.5 19v-5.5h-3V19"/></svg>' +
+    '<span id="geArKaaba">কিবলা</span></div>' +
+    '</div>' +
+    '<div class="ge-ar-bar" id="geArBar"></div>' +
+    '</div>' +
+    '<p class="ge-note" id="geArMsg"></p>' +
+    '<p class="ge-note">টিপ: কম্পাস নির্ভুল রাখতে ফোনটি ইংরেজি 8-এর মতো করে একবার ঘুরিয়ে নিন, ' +
+    'আর ধাতব জিনিস ও চুম্বক থেকে দূরে থাকুন। ক্যামেরা না চললেও উপরের কম্পাস দিয়েই কিবলা মেলানো যাবে।</p>';
+  view.appendChild(card);
+  byId('geArBtn').addEventListener('click', function () {
+    if (arStream) { arStop(false); return; }
+    var msg = byId('geArMsg');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      msg.textContent = 'এই ডিভাইসে ক্যামেরা ব্যবহার করা যাচ্ছে না — উপরের কম্পাস দিয়েই কিবলা মিলিয়ে নিন।';
+      return;
+    }
+    /* make sure the compass is running so the arrow can track */
+    if ((typeof deviceHeading === 'undefined' || deviceHeading === null) &&
+        typeof startCompass === 'function' &&
+        !(typeof compassOn !== 'undefined' && compassOn)) {
+      try { startCompass(); } catch (e) {}
+    }
+    msg.textContent = 'ক্যামেরা চালু হচ্ছে… অনুমতি চাইলে অনুমতি দিন।';
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' } }, audio: false
+    }).then(function (stream) {
+      arStream = stream;
+      var wrap = byId('geArWrap'), video = byId('geArVideo');
+      wrap.style.display = '';
+      video.srcObject = stream;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      byId('geArBtn').innerHTML = IC.stop + ' ক্যামেরা বন্ধ করুন';
+      msg.textContent = 'ফোনটি ধীরে ধীরে ঘোরান — তীর উপরে উঠে সবুজ হলেই কিবলামুখী।';
+      arTick();
+      if (arTimer) clearInterval(arTimer);
+      arTimer = setInterval(arTick, 200);
+    }).catch(function (err) {
+      arStream = null;
+      msg.textContent = (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError'))
+        ? 'ক্যামেরার অনুমতি দেওয়া হয়নি। অনুমতি দিতে: সেটিংস → অ্যাপ → Muslim Path → Permissions → Camera। ' +
+          'ততক্ষণ উপরের কম্পাস দিয়েই কিবলা মিলিয়ে নিন।'
+        : 'ক্যামেরা চালু করা যায়নি — উপরের কম্পাস দিয়েই কিবলা মিলিয়ে নিন।';
     });
-    dot.className = 'afx-dot' + (level === 'grey' ? '' : ' afx-dot-' + level);
-    var text = {
-      grey:'কম্পাসের নির্ভুলতা: কম্পাস চালু করুন',
-      green:'কম্পাসের নির্ভুলতা: ভালো — এই দিকের ওপর ভরসা করা যায়',
-      yellow:'কম্পাসের নির্ভুলতা: মাঝারি — ফোনটি স্থির ধরে আবার দেখুন',
-      red:'কম্পাসের নির্ভুলতা: কম — দিক ভুল হতে পারে'
-    }[level];
-    lbl.textContent = text;
-    if (level === 'red'){
-      if (!redSince) redSince = now;
-      if (now - redSince > 1200){
-        warn.style.display = '';
-        warn.innerHTML = '<b>চুম্বকীয় বাধা থাকতে পারে।</b> ধাতব জিনিস, চুম্বক, স্পিকার ও ' +
-          'বৈদ্যুতিক তার থেকে দূরে যান। তারপর ফোনটা ইংরেজি ৮-আকৃতিতে কয়েকবার ঘুরিয়ে ' +
-          'কম্পাস ঠিক করুন, ফোনটি সমতল ধরে স্থির হয়ে আবার দিক দেখুন।';
-      }
-    } else {
-      redSince = 0;
-      warn.style.display = 'none';
-    }
-  }
-  function onOrient(e){
-    var h = null;
-    if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)){
-      h = e.webkitCompassHeading;
-      if (typeof e.webkitCompassAccuracy === 'number') lastAccuracy = e.webkitCompassAccuracy;
-      sawAbsolute = true;
-    } else if (e.alpha !== null && e.alpha !== undefined){
-      h = 360 - e.alpha;
-      if (e.type === 'deviceorientationabsolute' || e.absolute === true) sawAbsolute = true;
-      else if (!sawAbsolute) sawRelativeOnly = true;
-    }
-    if (h === null || isNaN(h)) return;
-    h = ((h % 360) + 360) % 360;
-    var now = Date.now();
-    if (lastHeading !== null && now - lastAt < 300 && Math.abs(angDiff(h, lastHeading)) > 40)
-      jumps.push(now);
-    lastHeading = h; lastAt = now;
-    samples.push({ h:h, t:now });
-    if (samples.length > 60) samples.shift();
-  }
-  window.addEventListener('deviceorientationabsolute', onOrient);
-  window.addEventListener('deviceorientation', onOrient);
-  setInterval(paint, 400);
-  paint();
-});
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && arStream) arStop(true);
+  });
+}
+
+/* ---------- init (DOM is ready: pasted at end of body) ---------- */
+function init() {
+  try { mountRuqyah(); } catch (e) {}
+  try { mountDuaAudio(); } catch (e) {}
+  try { mountPlaces(); } catch (e) {}
+  try { mountZakatExtras(); } catch (e) {}
+  try { mountArQibla(); } catch (e) {}
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else { init(); }
 })();
+
 </script>
 
+<script>
+/* ===== 1.0.3 features group F ===== */
+/* Muslim Path 1.0.3 — integrator module (group F)
+   Home grid finalisation (Khalilur 2026-12-14): এলেম ও আমল 12, সেবা 12,
+   বিবিধ 16 — every section a multiple of 4. New filler features:
+   জানাজা ও দাফন গাইড, ইসলামিক ওয়ালপেপার, হালাল উপার্জন গাইড.
+   Runs AFTER groups A-E (their tiles/cards already mounted). */
+(function(){
+'use strict';
+if (window.__f27GroupF) return; window.__f27GroupF = true;
+function $(id){ return document.getElementById(id); }
+function bn(n){ return (typeof window.bn === 'function') ? window.bn(n) : String(n); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function toast(m){ if (typeof window.toast === 'function') window.toast(m); }
+function icon(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
+var IC = {
+  seerah: icon('<path d="M4 19c4-1 5-4 8-4s4 3 8 2"/><circle cx="5" cy="18.6" r="1.6"/><circle cx="12" cy="15" r="1.6"/><circle cx="19" cy="16.6" r="1.6"/><path d="M12 4v4M9.5 6h5"/>'),
+  kids: icon('<path d="M12 6.2C10.1 4.7 7.4 4.2 4.5 4.5v13.4c2.9-.3 5.6.2 7.5 1.7 1.9-1.5 4.6-2 7.5-1.7V4.5c-2.9-.3-5.6.2-7.5 1.7z"/><path d="M12 6.2v13.4"/><path d="M12 9.2l.85 1.75 1.95.3-1.4 1.4.35 1.95L12 13.65l-1.75.95.35-1.95-1.4-1.4 1.95-.3z"/>'),
+  ruqyah: icon('<path d="M12 3l7 2.5v5.5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5z"/><path d="M15.6 9.2a3.4 3.4 0 1 0 1.6 5.6 2.7 2.7 0 0 1-1.6-5.6z"/>'),
+  shikkha: icon('<rect x="5.5" y="3.5" width="13" height="16" rx="1.5"/><path d="M9 17.6v-4.9a3 3 0 0 1 6 0v4.9"/><path d="M7.6 19.5v1.6M12 19.5v1.6M16.4 19.5v1.6"/>'),
+  qaza: icon('<path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 12H2.8M4.5 12l1.7-1.7"/><path d="M12 8v4.2l3 1.8"/>'),
+  khatam: icon('<path d="M12 6.2C10.1 4.7 7.4 4.2 4.5 4.5v13.4c2.9-.3 5.6.2 7.5 1.7 1.9-1.5 4.6-2 7.5-1.7V4.5c-2.9-.3-5.6.2-7.5 1.7z"/><path d="M12 6.2v13.4"/><path d="M8.5 13.5l2.3 2.3 4-4.3"/>'),
+  halalfood: icon('<path d="M12 21s-6.5-5.3-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.7 12 21 12 21z"/><path d="M9.5 8.5v3M12 8.5v3M10.7 11.5v2.5M14.8 8.5c-.8 1-.8 2.6 0 3.6v2.4"/>'),
+  halalearn: icon('<path d="M9.3 3.2h5.4l-1.1 3.1h-3.2z"/><path d="M12 6.3c3.9 0 6.7 3 6.7 6.8 0 4.1-3 7.7-6.7 7.7s-6.7-3.6-6.7-7.7c0-3.8 2.8-6.8 6.7-6.8z"/><path d="M9.6 13.2l1.8 1.8 3.2-3.6"/>'),
+  kalima: icon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>'),
+  adhkar: icon('<circle cx="12" cy="9.8" r="6.6" stroke-width="2.7" stroke-dasharray="0.1 3.04"/><path d="M12 16.4v1.5"/><path d="M10.9 21.5l1.1-3.6 1.1 3.6"/>'),
+  janaza: icon('<path d="M12 3.5v3M10.5 5h3"/><path d="M4 20.5h16"/><path d="M5.5 20.5v-6a6.5 6.5 0 0 1 13 0v6"/><path d="M9 20.5v-3.5a3 3 0 0 1 6 0v3.5"/>'),
+  wallpaper: icon('<rect x="7" y="2.8" width="10" height="18.4" rx="2"/><path d="M15.8 8.2a3.2 3.2 0 1 0 1.5 5.3 2.6 2.6 0 0 1-1.5-5.3z"/><path d="M10.5 18.8h3"/>'),
+  muhasaba: icon('<circle cx="10" cy="8" r="3.2"/><path d="M4.5 19.5c.8-3 2.9-4.5 5.5-4.5 1.5 0 2.8.5 3.8 1.4"/><path d="M14.5 18.5l2 2 3.5-4"/>'),
+  flashcard: icon('<rect x="7" y="7" width="13" height="13" rx="2.5"/><path d="M17 7V5.5A1.5 1.5 0 0 0 15.5 4h-9A1.5 1.5 0 0 0 5 5.5v9A1.5 1.5 0 0 0 6.5 16H7"/><path d="M10.5 11.5h6M10.5 15h4"/>')
+};
+function goScroll(view, id){
+  if (typeof showView === 'function') showView(view);
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    var el = id && $(id);
+    if (el){ clearInterval(iv); el.scrollIntoView({ block:'start', behavior:'smooth' }); }
+    else if (tries > 25) clearInterval(iv);
+  }, 160);
+}
+function tile(grid, col, ic, label, attrs){
+  if (!grid) return null;
+  var key = attrs['data-f27goto'] || attrs['data-sub'];
+  var ex = grid.querySelector('[data-f27goto="' + key + '"],[data-sub="' + key + '"]');
+  if (ex) return ex;
+  var b = document.createElement('button');
+  b.className = 'htile'; b.type = 'button';
+  for (var k in attrs) b.setAttribute(k, attrs[k]);
+  b.innerHTML = '<span class="hic c' + col + '">' + ic + '</span><span>' + label + '</span>';
+  grid.appendChild(b);
+  return b;
+}
+function findTile(grid, sel){ return grid ? grid.querySelector(sel) : null; }
+
+/* ---------- new subviews: janaza, wallpaper, halalearn ---------- */
+function makeSub(id, title, sub, bodyHTML){
+  if ($(id)) return $(id);
+  var main = document.querySelector('main'); if (!main) return null;
+  var d = document.createElement('div');
+  d.id = id; d.className = 'subview hidden';
+  d.innerHTML = '<h2 class="sec">' + title + '</h2><p class="sub">' + sub + '</p>' + bodyHTML;
+  main.appendChild(d);
+  return d;
+}
+function acc(title, body, open){
+  return '<details class="acc"' + (open ? ' open' : '') + '><summary>' + title + '</summary><div class="body">' + body + '</div></details>';
+}
+try {
+  makeSub('sub-janaza', 'জানাজা ও দাফন গাইড',
+    'মৃত্যু থেকে দাফন পর্যন্ত করণীয় — হানাফি মাজহাব অনুযায়ী, কুরআন-হাদিসের সূত্রসহ। জটিল ক্ষেত্রে নির্ভরযোগ্য আলেমের পরামর্শ নিন।',
+    acc('মৃত্যু আসন্ন হলে ও মৃত্যুর পরপরই করণীয়',
+      '<p>মুমূর্ষু ব্যক্তির কাছে কালিমা তালকিন করুন — তাঁকে জোর করে বলতে বলবেন না, পাশে বসে নিজে পড়ুন (সহিহ মুসলিম: ৯১৬)। মৃত্যুর পর চোখ বন্ধ করে দিন, মুখ ঢেকে দিন, ঋণ ও ওসিয়তের বিষয়টি দ্রুত নিষ্পত্তির ব্যবস্থা করুন — মুমিনের রুহ ঋণের কারণে ঝুলন্ত থাকে (সুনানে তিরমিযি: ১০৭৮)। মৃতের জন্য দোয়া করুন: “হে আল্লাহ, তাঁকে ক্ষমা করুন, তাঁর মর্যাদা বাড়িয়ে দিন।” (সহিহ মুসলিম: ৯২০)</p>', true) +
+    acc('মৃতকে গোসল দেওয়া',
+      '<p>গোসল দেওয়া ফরজে কিফায়া। বেজোড় সংখ্যায় (তিন, পাঁচ বা প্রয়োজনে বেশি) গোসল দিন; শেষবার কপূর মেশানো পানি ব্যবহার উত্তম। ডান দিক ও ওজুর অঙ্গ থেকে শুরু করুন, লজ্জাস্থান ঢেকে রাখুন। স্বামী স্ত্রীকে ও স্ত্রী স্বামীকে গোসল দিতে পারবেন (হানাফি মতে স্ত্রী স্বামীকে গোসল দিতে পারবেন; স্বামীর ক্ষেত্রে মতভেদ আছে — প্রচলিত ফতোয়া অনুযায়ী আলেমের পরামর্শ নিন)। (সহিহ বুখারি: ১২৫৩; সহিহ মুসলিম: ৯৩৯)</p>') +
+    acc('কাফন',
+      '<p>পুরুষের জন্য তিনটি কাপড় (ইজার, কামিজ, লিফাফা), মহিলার জন্য পাঁচটি (ইজার, কামিজ, ওড়না, বুকবন্ধনী, লিফাফা) সুন্নাত পরিমাণ; সাদা কাপড় উত্তম। রাসূলুল্লাহ ﷺ-কে তিনটি সাদা কাপড়ে কাফন দেওয়া হয়েছিল (সহিহ বুখারি: ১২৬৪)। অপচয় ও জাঁকজমক পরিহার করুন।</p>') +
+    acc('জানাজার নামাজ — ধাপে ধাপে',
+      '<p>জানাজার নামাজ ফরজে কিফায়া; এতে রুকু-সিজদা নেই, চার তাকবির।</p><ol class="steps">' +
+      '<li>প্রথম তাকবিরের পর সানা (সুবহানাকাল্লাহুম্মা...) পড়ুন।</li>' +
+      '<li>দ্বিতীয় তাকবিরের পর দরূদে ইবরাহিম পড়ুন।</li>' +
+      '<li>তৃতীয় তাকবিরের পর মৃতের জন্য দোয়া পড়ুন: “আল্লাহুম্মাগফির লি হাইয়্যিনা ওয়া মাইয়্যিতিনা...” (সুনানে আবু দাউদ: ৩২০১; সুনানে তিরমিযি: ১০২৪)।</li>' +
+      '<li>চতুর্থ তাকবিরের পর ডানে-বাঁয়ে সালাম ফিরান।</li></ol>' +
+      '<p>ইমাম পুরুষ মৃতের বুক বরাবর ও মহিলা মৃতের মাঝখান বরাবর দাঁড়াবেন (হানাফি মত)। জানাজায় অংশ নিলে এক কিরাত, দাফন পর্যন্ত থাকলে দুই কিরাত সওয়াব (সহিহ বুখারি: ১৩২৫)।</p>') +
+    acc('দাফন',
+      '<p>কবর গভীর ও প্রশস্ত করা, লাহদ (পাশে গর্ত) থাকলে উত্তম। মৃতকে কিবলামুখী ডান কাতে শোয়ান; রাখার সময় বলুন: “বিসমিল্লাহি ওয়া আলা মিল্লাতি রাসূলিল্লাহ” (সুনানে আবু দাউদ: ৩২১৩)। কবরে তিন মুঠো মাটি দেওয়া সুন্নাত। কবর উঁচু করা, পাকা করা, ওপরে বসা বা নামাজ পড়া নিষেধ (সহিহ মুসলিম: ৯৭০, ৯৭১)।</p>') +
+    acc('কবর জিয়ারত ও মৃতের জন্য আমল',
+      '<p>কবর জিয়ারত আখিরাত স্মরণ করায় (সহিহ মুসলিম: ৯৭৬)। সালাম দিন: “আসসালামু আলাইকুম আহলাদ দিয়ারি মিনাল মুমিনিনা ওয়াল মুসলিমিন...” মৃতের পক্ষ থেকে সদকা, দোয়া ও ঋণ পরিশোধ তাঁর উপকারে আসে (সহিহ বুখারি: ২৭৫৬; সহিহ মুসলিম: ১৬৩১)।</p>') +
+    acc('শোক, সান্ত্বনা ও বর্জনীয়',
+      '<p>তিন দিনের বেশি শোক পালন জায়েজ নয় (সহিহ বুখারি: ১২৮০)। চিৎকার করে কান্না, বুক চাপড়ানো, জামা ছেঁড়া নিষেধ (সহিহ বুখারি: ১২৯৪); চোখের পানি ও অন্তরের দুঃখ স্বাভাবিক। শোকাহত পরিবারের জন্য খাবার পাঠানো সুন্নাত (সুনানে আবু দাউদ: ৩১৩২)।</p>'));
+} catch(e){}
+
+try {
+  makeSub('sub-halalearn', 'হালাল উপার্জন গাইড',
+    'হালাল রিজিকের নীতি, হারাম উপার্জনের ধরন ও দৈনন্দিন সতর্কতা — কুরআন-হাদিসের সূত্রসহ।',
+    acc('হালাল উপার্জন কেন জরুরি',
+      '<p>আল্লাহ বলেন: “হে রাসূলগণ! পবিত্র (হালাল) খাও এবং সৎকাজ করো।” (সূরা আল-মুমিনুন: ৫১) হারাম খেয়ে দোয়া করলে দোয়া কবুল হয় না বলে হাদিসে এসেছে (সহিহ মুসলিম: ১০১৫)। নিজের হাতের উপার্জনই সর্বোত্তম খাবার (সহিহ বুখারি: ২০৭২)।</p>', true) +
+    acc('হারাম উপার্জনের প্রধান ধরন',
+      '<ul><li><b>সুদ (রিবা):</b> কুরআনে সুদ হারাম ঘোষিত (সূরা আল-বাকারা: ২৭৫)। সুদখোর, সুদদাতা, লেখক ও সাক্ষী — সবার ওপর লানতের কথা হাদিসে এসেছে (সহিহ মুসলিম: ১৫৯৮)।</li>' +
+      '<li><b>ঘুষ:</b> ঘুষদাতা ও গ্রহীতা উভয়ের ওপর লানত (সুনানে তিরমিযি: ১৩৩৭)।</li>' +
+      '<li><b>প্রতারণা ও ওজনে কম দেওয়া:</b> “যে প্রতারণা করে সে আমাদের অন্তর্ভুক্ত নয়” (সহিহ মুসলিম: ১০২); ওজনে কম দেওয়ার বিরুদ্ধে সূরা আল-মুতাফফিফিন।</li>' +
+      '<li><b>জুয়া ও লটারি:</b> হারাম (সূরা আল-মায়িদা: ৯০)।</li>' +
+      '<li><b>চুরি, ডাকাতি, অন্যের হক আত্মসাৎ, মদ-মাদক ও হারাম পণ্যের ব্যবসা, মিথ্যা শপথে পণ্য বিক্রি</b> (সহিহ বুখারি: ২০৮৭)।</li></ul>') +
+    acc('ব্যবসায় সততা',
+      '<p>সত্যবাদী ও আমানতদার ব্যবসায়ী নবী, সিদ্দিক ও শহীদদের সঙ্গে থাকবেন (সুনানে তিরমিযি: ১২০৯)। পণ্যের দোষ গোপন করা হারাম; দাম ও ওজন স্পষ্ট রাখুন, অঙ্গীকার রক্ষা করুন, শ্রমিকের মজুরি ঘাম শুকানোর আগেই দিয়ে দিন (সুনানে ইবনে মাজাহ: ২৪৪৩)।</p>') +
+    acc('চাকরি ও পেশা বাছাই',
+      '<p>যে কাজে সরাসরি হারামে সহায়তা করতে হয় (সুদের হিসাব, মদ পরিবেশন ইত্যাদি) তা এড়িয়ে চলুন। সন্দেহজনক বিষয় থেকে বেঁচে থাকাই দ্বীন ও সম্মান রক্ষা করে (সহিহ বুখারি: ৫২)। উপার্জনে যাকাতের নিসাব পূর্ণ হলে বছর শেষে যাকাত দিন — অ্যাপের “যাকাত ফিতরা ও সদকা” অংশে হিসাব আছে।</p>') +
+    acc('রিজিকের বরকতের আমল',
+      '<p>তাকওয়া অবলম্বন করলে আল্লাহ অপ্রত্যাশিত জায়গা থেকে রিজিক দেন (সূরা আত-তালাক: ২–৩)। আত্মীয়তার সম্পর্ক রক্ষা ও সদকা রিজিকে বরকত আনে (সহিহ বুখারি: ৫৯৮৬)। দোয়া: “আল্লাহুম্মাকফিনি বিহালালিকা আন হারামিক, ওয়া আগনিনি বিফাদলিকা আম্মান সিওয়াক” — হে আল্লাহ, হারামের বদলে হালাল দিয়ে আমাকে যথেষ্ট করুন (সুনানে তিরমিযি: ৩৫৬৩)।</p>') +
+    '<div class="card"><h3 style="margin-top:0">নিজের যাচাই তালিকা</h3>' +
+    ['আমার আয়ের উৎস স্পষ্ট ও হালাল','সুদ/ঘুষের সঙ্গে কোনো লেনদেন নেই','ওজন, দাম ও পণ্যের তথ্যে প্রতারণা করি না','শ্রমিক/কর্মচারীর হক সময়মতো দিই','যাকাতের হিসাব রাখি'].map(function(t){
+      return '<label class="gf-check"><input type="checkbox" /> ' + t + '</label>';
+    }).join('') + '</div>');
+} catch(e){}
+
+try {
+  var QUOTES = [
+    ['নিশ্চয় কষ্টের সঙ্গে স্বস্তি রয়েছে।','সূরা আশ-শারহ: ৬'],
+    ['আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্ত হয়।','সূরা আর-রা’দ: ২৮'],
+    ['ধৈর্য ধরো, নিশ্চয় আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।','সূরা আল-বাকারা: ১৫৩'],
+    ['তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।','সূরা আল-বাকারা: ১৫২'],
+    ['আল্লাহর ওপর ভরসা করো; কর্মবিধায়ক হিসেবে আল্লাহই যথেষ্ট।','সূরা আল-আহজাব: ৩'],
+    ['সব কাজের ফল নিয়তের ওপর নির্ভরশীল।','সহিহ বুখারি: ১'],
+    ['পবিত্রতা ঈমানের অর্ধেক।','সহিহ মুসলিম: ২২৩'],
+    ['সর্বোত্তম মানুষ সে, যে মানুষের উপকার করে।','আল-মু’জামুল আওসাত'],
+    ['দোয়াই ইবাদত।','সুনানে তিরমিযি: ২৯৬৯'],
+    ['যে আল্লাহর জন্য বিনয়ী হয়, আল্লাহ তাকে উঁচু করেন।','সহিহ মুসলিম: ২৫৮৮']
+  ];
+  var THEMES = [
+    ['গাঢ় সবুজ','#052E22','#0E6B4F','#F5D67B'],
+    ['রাজকীয় বেগুনি','#220A42','#542084','#F5D67B'],
+    ['গভীর নীল','#081C3A','#14508C','#F5D67B'],
+    ['মেরুন','#2B0714','#6E1430','#F8E3C9'],
+    ['টিল','#04262B','#0B5563','#BFEFFF'],
+    ['সাদা-কালো','#111111','#333333','#FFFFFF']
+  ];
+  var wpBody = '<div class="card"><h3 style="margin-top:0">ওয়ালপেপার বানান</h3>' +
+    '<p class="sub">আয়াত/হাদিসের বাণী দিয়ে ফোনের ওয়ালপেপার ছবি তৈরি করুন — ডাউনলোড করে ওয়ালপেপার হিসেবে সেট করুন।</p>' +
+    '<div class="zform"><label>বাণী<select id="gfWpQuote">' +
+    QUOTES.map(function(q,i){ return '<option value="' + i + '">' + esc(q[0]) + '</option>'; }).join('') +
+    '</select></label><label>রঙের ধরন<select id="gfWpTheme">' +
+    THEMES.map(function(t,i){ return '<option value="' + i + '">' + t[0] + '</option>'; }).join('') +
+    '</select></label></div>' +
+    '<p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="gfWpMake" type="button">ছবি তৈরি করুন</button>' +
+    '<button class="btn" id="gfWpDl" type="button" disabled>ডাউনলোড করুন</button></p>' +
+    '<div id="gfWpPreview" style="margin-top:14px; text-align:center"></div></div>';
+  makeSub('sub-wallpaper', 'ইসলামিক ওয়ালপেপার', 'আয়াত ও হাদিসের বাণীসহ সুন্দর ওয়ালপেপার ছবি — নিজে বানিয়ে ডাউনলোড করুন।', wpBody);
+  var wpCanvas = null;
+  function wrap(ctx, text, maxW){
+    var words = text.split(/\s+/), lines = [], cur = '';
+    words.forEach(function(w){
+      var t = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('#gfWpMake')){
+      var q = QUOTES[+($('gfWpQuote') || {}).value || 0];
+      var th = THEMES[+($('gfWpTheme') || {}).value || 0];
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+      var x = c.getContext('2d');
+      var g = x.createLinearGradient(0, 0, 0, 1920);
+      g.addColorStop(0, th[1]); g.addColorStop(1, th[2]);
+      x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+      x.strokeStyle = th[3]; x.globalAlpha = 0.16; x.lineWidth = 2;
+      for (var i = -8; i < 18; i++){
+        x.beginPath(); x.arc(540, 960, 120 + i * 90, 0, Math.PI * 2); x.stroke();
+      }
+      x.globalAlpha = 0.9; x.lineWidth = 4;
+      x.strokeRect(48, 48, 984, 1824);
+      x.globalAlpha = 1; x.textAlign = 'center';
+      x.fillStyle = th[3];
+      x.font = '700 150px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+      x.fillText('☪', 540, 430);
+      x.fillStyle = '#ffffff';
+      x.font = '700 74px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+      var lines = wrap(x, q[0], 840);
+      var y = 960 - (lines.length - 1) * 52;
+      lines.forEach(function(l){ x.fillText(l, 540, y); y += 104; });
+      x.fillStyle = th[3];
+      x.font = '600 44px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+      x.fillText('— ' + q[1], 540, y + 50);
+      x.font = '600 40px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+      x.fillText('Muslim Path — মুসলিম পথ', 540, 1780);
+      wpCanvas = c;
+      var prev = $('gfWpPreview');
+      if (prev) prev.innerHTML = '<img alt="ওয়ালপেপার প্রিভিউ" style="width:min(300px,80%); border-radius:16px; border:1px solid var(--line)" src="' + c.toDataURL('image/png') + '" />';
+      var dl = $('gfWpDl'); if (dl) dl.disabled = false;
+      toast('ওয়ালপেপার তৈরি হয়েছে');
+    }
+    if (e.target.closest('#gfWpDl') && wpCanvas){
+      var a = document.createElement('a');
+      a.href = wpCanvas.toDataURL('image/png');
+      a.download = 'muslim-path-wallpaper.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('ডাউনলোড শুরু হয়েছে — গ্যালারি থেকে ওয়ালপেপার সেট করুন');
+    }
+  });
+} catch(e){}
+
+/* ---------- home grid finalisation ---------- */
+function finaliseGrid(){
+try {
+  var ilm = $('featureGridIlm'), seba = $('featureGridSeba'), bibidh = $('featureGridBibidh');
+  /* dedupe kids (group D appends its own on DOMContentLoaded) */
+  var allKids = document.querySelectorAll('#featureGridIlm [data-sub="kids"], #featureGridBibidh [data-sub="kids"]');
+  for (var ki = 1; ki < allKids.length; ki++) allKids[ki].remove();
+  /* flashcard: no home tile (lives in কুরআন শিক্ষা + search + আরও) */
+  var fc = findTile(ilm, '[data-sub="flashcard"]');
+  if (fc) fc.remove();
+  /* kids: move বিবিধ -> এলেম ও আমল */
+  var kids = findTile(bibidh, '[data-sub="kids"]') || findTile(ilm, '[data-sub="kids"]');
+  if (kids && ilm) ilm.appendChild(kids);
+  else tile(ilm, 4, IC.kids, 'শিশুদের বিভাগ', { 'data-sub':'kids' });
+  tile(ilm, 6, IC.seerah, 'সীরাত', { 'data-f27goto':'nobi:gdSeerah' });
+  tile(ilm, 3, IC.ruqyah, 'রুকইয়াহ', { 'data-f27goto':'dua:geRuqyah' });
+  tile(ilm, 7, IC.shikkha, 'নামাজ শিক্ষা', { 'data-sub':'shikkha' });
+  /* seba: groupC may have appended qaza+muhasaba; muhasaba leaves home grid */
+  var mh = findTile(seba, '[data-sub="muhasaba"]');
+  if (mh) mh.remove();
+  var qz = findTile(seba, '[data-sub="qaza"]');
+  if (qz){ var lbl = qz.querySelector('span:last-child'); if (lbl) lbl.textContent = 'কাযা নামাজের হিসাব'; }
+  else tile(seba, 3, IC.qaza, 'কাযা নামাজের হিসাব', { 'data-sub':'qaza' });
+  tile(seba, 1, IC.khatam, 'খতম প্ল্যানার', { 'data-f27goto':'quran:f27KhatmCard' });
+  tile(seba, 5, IC.halalfood, 'হালাল খাবার খোঁজা', { 'data-f27goto':'findmosque:gePlaces' });
+  tile(seba, 6, IC.halalearn, 'হালাল উপার্জন গাইড', { 'data-sub':'halalearn' });
+  /* bibidh +4 */
+  tile(bibidh, 2, IC.kalima, 'ছয় কালিমা', { 'data-sub':'kalima' });
+  tile(bibidh, 4, IC.adhkar, 'যিকির ও আমল', { 'data-sub':'adhkar' });
+  tile(bibidh, 8, IC.janaza, 'জানাজা ও দাফন গাইড', { 'data-sub':'janaza' });
+  tile(bibidh, 7, IC.wallpaper, 'ইসলামিক ওয়ালপেপার', { 'data-sub':'wallpaper' });
+  /* chips = real counts */
+  [['hsec-ilm', ilm], ['hsec-seba', seba], ['hsec-bibidh', bibidh]].forEach(function(p){
+    var h = document.querySelector('.' + p[0] + ' .hchip');
+    if (h && p[1]) h.textContent = bn(p[1].querySelectorAll('.htile').length) + 'টি';
+  });
+  window.__f27GridCounts = {
+    ilm: ilm ? ilm.querySelectorAll('.htile').length : -1,
+    seba: seba ? seba.querySelectorAll('.htile').length : -1,
+    bibidh: bibidh ? bibidh.querySelectorAll('.htile').length : -1
+  };
+} catch(e){}
+}
+finaliseGrid();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', finaliseGrid);
+setTimeout(finaliseGrid, 600);
+setTimeout(finaliseGrid, 1800);
+
+/* entry points for features without home tiles */
+try {
+  var qs = $('view-qshikkha');
+  if (qs && !$('gfFlashEntry')){
+    var d1 = document.createElement('div');
+    d1.className = 'card'; d1.id = 'gfFlashEntry';
+    d1.innerHTML = '<h3 style="margin-top:0">' + IC.flashcard + ' কুরআনি আরবি শব্দ</h3>' +
+      '<p class="sub">কুরআনে সবচেয়ে বেশি আসা ২০০ শব্দ ফ্ল্যাশকার্ডে শিখুন — জানি/জানি না অনুযায়ী আবার দেখানো হবে।</p>' +
+      '<button class="btn gold" type="button" data-sub="flashcard">ফ্ল্যাশকার্ড খুলুন</button>';
+    qs.appendChild(d1);
+  }
+  var amal = $('view-amal');
+  if (amal && !$('gfMuhasabaEntry')){
+    var d2 = document.createElement('div');
+    d2.className = 'card'; d2.id = 'gfMuhasabaEntry';
+    d2.innerHTML = '<h3 style="margin-top:0">' + IC.muhasaba + ' মুহাসাবা — দৈনিক আত্মহিসাব</h3>' +
+      '<p class="sub">দিনশেষে নিজের আমলের হিসাব নিন — চেকলিস্ট, নোট ও সাপ্তাহিক স্কোর।</p>' +
+      '<button class="btn gold" type="button" data-sub="muhasaba">মুহাসাবা খুলুন</button>';
+    amal.appendChild(d2);
+  }
+  /* আরও জানুন tiles */
+  var more = $('moreGrid');
+  if (more){
+    [['janaza','জানাজা ও দাফন গাইড','গোসল, কাফন, জানাজা ও দাফন',IC.janaza],
+     ['wallpaper','ইসলামিক ওয়ালপেপার','বাণীসহ ওয়ালপেপার ছবি বানান',IC.wallpaper],
+     ['halalearn','হালাল উপার্জন গাইড','হালাল রিজিকের নীতি ও সতর্কতা',IC.halalearn],
+     ['flashcard','কুরআনি শব্দ','২০০ শব্দ ফ্ল্যাশকার্ডে শিখুন',IC.flashcard],
+     ['kids','শিশুদের বিভাগ','দোয়া, গল্প, হরফ খেলা ও কুইজ',IC.kids]].forEach(function(t){
+      if (more.querySelector('[data-sub="' + t[0] + '"]')) return;
+      var b = document.createElement('button');
+      b.className = 'tile'; b.setAttribute('data-sub', t[0]);
+      b.innerHTML = '<span class="ic">' + t[3] + '</span>' + t[1] + '<small>' + t[2] + '</small>';
+      more.appendChild(b);
+    });
+  }
+} catch(e){}
+
+/* data-f27goto navigation */
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-f27goto]');
+  if (!g) return;
+  var p = g.getAttribute('data-f27goto').split(':');
+  goScroll(p[0], p[1]);
+});
+
+/* ---------- global search: feature entries with icons ---------- */
+try {
+  var FEATS = [
+    ['কাযা নামাজের হিসাব','qaza kaza কাজা',IC.qaza,function(){ openSub('qaza'); }],
+    ['খতম প্ল্যানার','khatam খতম',IC.khatam,function(){ goScroll('quran','f27KhatmCard'); }],
+    ['হিফজ মোড','hifz হিফজ মুখস্থ',IC.flashcard,function(){ goScroll('quran','f27ReaderTools'); }],
+    ['শব্দে শব্দে অর্থ','word by word শব্দার্থ',IC.flashcard,function(){ goScroll('quran','f27ReaderTools'); }],
+    ['তাফসির','tafsir তাফসীর',IC.seerah,function(){ showView('quran'); }],
+    ['বাংলা উচ্চারণ','pronunciation উচ্চারণ',IC.kids,function(){ goScroll('quran','f27ReaderTools'); }],
+    ['রঙিন তাজউইদ','tajwid তাজবীদ',IC.wallpaper,function(){ goScroll('quran','f27ReaderTools'); }],
+    ['রুকইয়াহ','ruqyah রুকিয়া',IC.ruqyah,function(){ goScroll('dua','geRuqyah'); }],
+    ['দোয়ার অডিও','dua audio দোয়া শুনুন',IC.adhkar,function(){ showView('dua'); }],
+    ['সফর ও কসর নামাজ','qasr safar কসর সফর',IC.shikkha,function(){ goScroll('prayer','gc-qasr-card'); }],
+    ['মাসিক সময়সূচি ছবি','monthly schedule ছবি',IC.wallpaper,function(){ goScroll('calendar','gc-monthly-cal'); }],
+    ['হালাল খাবার ও নামাজের জায়গা','halal food হালাল',IC.halalfood,function(){ goScroll('findmosque','gePlaces'); }],
+    ['নামাজ শিক্ষা','namaz shikkha ওজু',IC.shikkha,function(){ openSub('shikkha'); }],
+    ['পড়ার স্ট্রিক ও লক্ষ্য','streak স্ট্রিক',IC.khatam,function(){ goScroll('quran','f27StreakCard'); }],
+    ['বিস্তারিত নামাজ ট্র্যাকার','tracker ট্র্যাকার জামাত',IC.muhasaba,function(){ goScroll('amal','gc-detail-card'); }],
+    ['সীরাত','seerah সিরাত',IC.seerah,function(){ goScroll('nobi','gdSeerah'); }],
+    ['কুরআনি শব্দ ফ্ল্যাশকার্ড','flashcard শব্দ',IC.flashcard,function(){ openSub('flashcard'); }],
+    ['নফল নামাজের সময়','nafal নফল ইশরাক চাশত তাহাজ্জুদ',IC.qaza,function(){ goScroll('prayer','gc-nafal-live'); }],
+    ['সুন্নত রোজা','sunnah roja রোজা',IC.adhkar,function(){ goScroll('ramadan','gc-sunnahfast-card'); }],
+    ['সদকা খাতা','sadaqah সদকা যাকাত বছর',IC.halalearn,function(){ goScroll('sub-zakat','geSadaqah'); }],
+    ['বিষয়ভিত্তিক আয়াত','topics বিষয় ধৈর্য রিজিক',IC.seerah,function(){ goScroll('quran','f27TopicsCard'); }],
+    ['শিশুদের বিভাগ','kids শিশু বাচ্চা',IC.kids,function(){ openSub('kids'); }],
+    ['৯৯ নাম অডিও ও মুখস্থ','asma নাম মুখস্থ',IC.ruqyah,function(){ openSub('names'); }],
+    ['অটোস্ক্রল রিডার','autoscroll অটোস্ক্রল',IC.flashcard,function(){ goScroll('quran','f27ReaderTools'); }],
+    ['মুহাসাবা','muhasaba আত্মহিসাব',IC.muhasaba,function(){ openSub('muhasaba'); }],
+    ['ক্যামেরা কিবলা','ar qibla ক্যামেরা কিবলা',IC.halalfood,function(){ goScroll('qibla','geArQibla'); }],
+    ['জানাজা ও দাফন গাইড','janaza জানাজা দাফন কাফন',IC.janaza,function(){ openSub('janaza'); }],
+    ['ইসলামিক ওয়ালপেপার','wallpaper ওয়ালপেপার',IC.wallpaper,function(){ openSub('wallpaper'); }],
+    ['হালাল উপার্জন গাইড','halal income উপার্জন সুদ ঘুষ',IC.halalearn,function(){ openSub('halalearn'); }],
+    ['ছয় কালিমা','kalima কালিমা',IC.kalima,function(){ openSub('kalima'); }],
+    ['যিকির ও আমল','adhkar যিকির',IC.adhkar,function(){ openSub('adhkar'); }]
+  ];
+  var input = $('globalSearch');
+  if (input && !$('gfFeatResults')){
+    var box = document.createElement('div');
+    box.id = 'gfFeatResults';
+    var anchor = $('afxGlobalExtra') || $('globalResults');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    var norm = function(s){ return String(s).toLowerCase().replace(/ী/g,'ি').replace(/ূ/g,'ু'); };
+    input.addEventListener('input', function(){
+      var q = norm(input.value.trim());
+      if (q.length < 2){ box.innerHTML = ''; return; }
+      var hits = FEATS.filter(function(f){ return norm(f[0] + ' ' + f[1]).indexOf(q) > -1; }).slice(0, 6);
+      box.innerHTML = hits.length ? '<div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">' +
+        hits.map(function(f){
+          return '<button type="button" class="bmk" data-gf-feat="' + FEATS.indexOf(f) + '">' +
+            '<span class="gf-feat-ic">' + f[2] + '</span><span class="cat" style="margin:0">ফিচার</span><span>' + esc(f[0]) + '</span></button>';
+        }).join('') + '</div>' : '';
+    });
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('[data-gf-feat]'); if (!b) return;
+      var f = FEATS[+b.getAttribute('data-gf-feat')];
+      if (f) f[3]();
+    });
+  }
+} catch(e){}
+})();
+
+</script>
 </body>
 </html>
