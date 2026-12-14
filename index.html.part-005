@@ -1,42 +1,4 @@
-holil1430" target="_blank" rel="noopener">@Kholil1430</a></p>
-      <p style="margin:0 0 4px"><b>ফেসবুক</b></p>
-      <p style="margin:0 0 14px"><a href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener">Hafez Khalilur Rahman</a></p>
-      <p style="margin:0 0 4px"><b>ওয়েবসাইট</b></p>
-      <p style="margin:0"><a href="https://khalilur.vercel.app/" target="_blank" rel="noopener">khalilur.vercel.app</a></p>
-      <p style="margin:16px 0 0; display:flex; gap:8px; flex-wrap:wrap">
-        <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none">📞 কল করুন</a>
-        <a class="btn" href="https://wa.me/8801910664497" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
-        <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a>
-        <a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= ABOUT (v4.2, from Profile) ================= -->
-  <section class="view" id="view-about">
-    <h2 class="sec">আমাদের সম্পর্কে</h2>
-    <div class="card">
-      <h3 style="margin-top:0">হাফেজ খলিলুর রহমান</h3>
-      <p>হাফেজ খলিলুর রহমান একজন কুরআনের হাফেজ ও মাদরাসা শিক্ষার্থী (জন্ম: ২০০২)। তাঁর বাড়ি নড়াইল জেলার লোহাগাড়া উপজেলার লাহুড়িয়া গ্রামে; বর্তমানে তিনি ফরিদপুরের ভাঙা উপজেলার একটি দাওরায়ে হাদিস মাদরাসায় অধ্যয়নরত।</p>
-      <p>দ্বীনি শিক্ষার পাশাপাশি প্রযুক্তির প্রতি তাঁর গভীর আগ্রহ রয়েছে। সাধারণ মুসলিমদের দৈনন্দিন ইবাদত সহজ করার উদ্দেশ্যেই তিনি তৈরি করেছেন Muslim Path — নামাজের সময় ও আজান, পূর্ণাঙ্গ কুরআন ও তিলাওয়াত, হাদিস, দোয়া, কিতাব, তাসবিহসহ প্রয়োজনীয় প্রায় সব ফিচার এক অ্যাপে।</p>
-      <p style="margin-bottom:0">অ্যাপটি সম্পূর্ণ ফ্রি ও সবার জন্য উন্মুক্ত। কোনো ভুল চোখে পড়লে বা পরামর্শ থাকলে প্রোফাইলের "যোগাযোগ করুন" অংশ থেকে জানালে কৃতজ্ঞ থাকব। আল্লাহ তাআলা এই ক্ষুদ্র প্রচেষ্টা কবুল করুন — আমিন।</p>
-    </div>
-  </section>
-
-  <!-- ================= MORE APPS (v4.2, from Profile) ================= -->
-  <section class="view" id="view-moreapps">
-    <h2 class="sec">আরো অ্যাপসমূহ</h2>
-    <p class="sub">আমাদের তৈরি আরো কিছু অ্যাপ ও ব্লগ — আশা করি এগুলোও আপনার উপকারে আসবে, ইনশাআল্লাহ।</p>
-    <div style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:12px 0; box-shadow:0 4px 14px rgba(5,150,105,.12)">
-      <img src="assets/logo-hafezi-192.png" alt="Hafezi Quran অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
-      <div style="flex:1; min-width:0">
-        <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Hafezi Quran</p>
-        <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">হাফেজি কোরআন শরীফ — সম্পূর্ণ ৬১০ পৃষ্ঠার বাংলাদেশি হাফেজি ছাপা, সম্পূর্ণ অফলাইন।</p>
-        <a href="https://github.com/Kholil-143/Hafezi-Quran/releases/latest/download/Hafezi-Quran.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
-      </div>
-    </div>
-    <div style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:12px 0; box-shadow:0 4px 14px rgba(5,150,105,.12)">
-      <img src="data:image/png;base64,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" alt="Amar PDF অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
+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" alt="Amar PDF অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
       <div style="flex:1; min-width:0">
         <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Amar PDF</p>
         <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">PDF টুলস — PDF তৈরি, মার্জ, স্প্লিট ও কমপ্রেসসহ অনেকগুলো টুল, সম্পূর্ণ অফলাইন।</p>
@@ -360,4 +322,133 @@ holil1430" target="_blank" rel="noopener">@Kholil1430</a></p>
       <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
       <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
       <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
-      <p style="margin-top:14px"><span cl
+      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
+      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px">
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 112)">সূরা আল-ফালাক</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 113)">সূরা আন-নাস</button>
+      </div>
+      <p class="sub" style="margin-bottom:0">প্রতিটি সূরা প্রথমে ধীরে ধীরে নিজে পড়ুন, তারপর রিডারের অডিও চালিয়ে শুনে শুনে নিজের পড়া মিলিয়ে নিন।</p>
+        <p style="margin-top:14px"><b>ঘ) চার সপ্তাহের নির্দেশিত পাঠ-পরিকল্পনা:</b></p>
+        <ol class="steps">
+          <li><b>সপ্তাহ ১:</b> প্রতিদিন সূরা আল-ফাতিহা ও আল-ইখলাস — ধীরে ধীরে, প্রয়োজনে হরফ ভেঙে ভেঙে।</li>
+          <li><b>সপ্তাহ ২:</b> আল-ফালাক, আন-নাস ও আল-কাওসার — তাজউইদের চিহ্নগুলো খেয়াল করে পড়ুন।</li>
+          <li><b>সপ্তাহ ৩:</b> আল-আসর, আন-নাসর, আল-কাফিরুন ও আল-ফিল — গতি সামান্য বাড়িয়ে।</li>
+          <li><b>সপ্তাহ ৪:</b> জুজ আম্মার বাকি ছোট সূরাগুলো (আল-হুমাজা, কুরাইশ, আল-মাউন, আল-কাউসার পুনরায়) একে একে; প্রতিটি সূরা অন্তত তিনবার করে পড়ুন।</li>
+        </ol>
+    </div>
+    <div class="card" style="padding:12px 14px; border-color:var(--gold)">
+      <b>🎓 এবার পূর্ণ কুরআন শরীফ</b>
+      <p style="margin:6px 0 10px">ছোট সূরাগুলো সাবলীল হলে আপনি পূর্ণ কুরআন পড়ার জন্য তৈরি। অ্যাপের কুরআন রিডারে হাফেজি পৃষ্ঠা অনুযায়ী পুরো কুরআন শরীফ পড়তে পারবেন — প্রতিদিন নির্দিষ্ট কয়েক পৃষ্ঠা করে পড়ে এগিয়ে যান।</p>
+      <button class="btn gold" type="button" onclick="showView('quran')">📖 কুরআন (হাফেজি পৃষ্ঠা) রিডারে যান</button>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৯: অগ্রগতি যাচাই</h3><label class="qs-done"><input type="checkbox" data-qs-step="9"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">প্রতিটি ধাপ শেষ করে উপরের "শেখা শেষ" ঘরে টিক দিয়েছেন তো? এই পেজের একদম ওপরে আপনার মোট অগ্রগতি দেখা যাবে। সব ধাপ সম্পন্ন হলে নিজেকে পরীক্ষা করুন: জুজ আম্মার যেকোনো ছোট সূরা না দেখে-শুনে নিজে পড়তে পারছেন কিনা।</p>
+      <p>সবচেয়ে গুরুত্বপূর্ণ কথা: এই পাঠ শুধু শুরু। সহিহ তিলাওয়াতের জন্য একজন যোগ্য কারি/শিক্ষকের কাছে নিয়মিত তিলাওয়াত শুনিয়ে যাচাই করানো অপরিহার্য — মাখরাজ ও তাজউইদের সূক্ষ্ম ভুল নিজে ধরা কঠিন।</p>
+      <button class="btn" type="button" id="qsReset">↺ অগ্রগতি মুছে আবার শুরু করুন</button>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>📗 হিফজ (মুখস্থ) করার সহজ পদ্ধতি</b>
+      <p style="margin:6px 0 0">পড়া শেখার পর মুখস্থ শুরু করুন ছোট সূরা দিয়ে — জুজ আম্মা থেকে। মাদরাসায় যুগ যুগ ধরে চলে আসা কার্যকর পদ্ধতিটি হলো <b>সবক – সবকি – মঞ্জিল</b>:</p>
+      <ol class="steps">
+        <li><b>সবক (নতুন পাঠ):</b> প্রতিদিন নির্দিষ্ট অল্প অংশ (যেমন ৩–৫ আয়াত) নতুন মুখস্থ করুন। প্রথমে আয়াতটি ১০–১৫ বার দেখে দেখে পড়ুন, তারপর না দেখে বলার চেষ্টা করুন; আটকে গেলে আবার দেখে নিন। প্রতিটি নতুন আয়াত আগের আয়াতের সঙ্গে জুড়ে পড়ুন।</li>
+        <li><b>সবকি (সাত সবক):</b> গত সাত দিনে শেখা অংশটুকু প্রতিদিন একবার করে পড়ে/শুনিয়ে নিন — এতে নতুন পাঠ পাকাপোক্ত হয়।</li>
+        <li><b>মঞ্জিল (পুরনো পাঠ):</b> আগে মুখস্থ করা অংশ থেকে প্রতিদিন নির্দিষ্ট পরিমাণ (যেমন ১ পৃষ্ঠা) তিলাওয়াত করুন, যাতে পুরনো হিফজ ভুলে না যান।</li>
+      </ol>
+      <p><b>সহায়ক অভ্যাস:</b> ফজরের পরের সময় মুখস্থের জন্য সবচেয়ে উপযোগী। একই অংশের তিলাওয়াত বারবার শুনুন — অ্যাপের তিলাওয়াত অংশে প্রতিটি সূরার অডিও আছে; শুনে শুনে মুখস্থ অনেক সহজ হয়। মুখস্থ করা আয়াতগুলো নামাজে পড়ুন। রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা কুরআনের নিয়মিত যত্ন (আবৃত্তি) করো; যাঁর হাতে আমার প্রাণ তাঁর শপথ — এটি বাঁধন থেকে ছুটে যাওয়া উটের চেয়েও দ্রুত ছুটে যায়" (সহিহ বুখারি: ৫০৩৩)। তাই নিয়মিত পুনরাবৃত্তিই হিফজ ধরে রাখার একমাত্র উপায়।</p>
+      <p style="margin-bottom:0">ছোট লক্ষ্য নিন — প্রতিদিন অল্প অল্প করে এগোনোই টেকসই। সম্ভব হলে একজন হাফেজ/শিক্ষকের কাছে নিয়মিত শুনিয়ে যাচাই করান।</p>
+    </div>
+  </section>
+
+  <!-- ================= TALEEM ================= -->
+  <section class="view" id="view-taleem">
+    <h2 class="sec">তালিম — দৈনন্দিন দ্বীনি পাঠ</h2>
+    <p class="sub">প্রতিদিনের ছোট্ট একটি তালিম — কুরআনের আয়াত বা হাদিসের আলোকে জীবনঘনিষ্ঠ শিক্ষা। পরিবারের সবাই মিলে পড়ার অভ্যাস করুন।</p>
+    <div id="taleemToday"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">সব তালিমের তালিকা</h3>
+    <div id="taleemList"></div>
+  </section>
+
+  <!-- ================= AMAL TRACKER ================= -->
+  <section class="view" id="view-amal">
+    <h2 class="sec">আমল ট্র্যাকার</h2>
+    <p class="sub">প্রতিদিনের আমলের হিসাব রাখুন — নামাজ, রোজা, কুরআন তিলাওয়াত, যিকির, সদকা ও তাহাজ্জুদ। (হিসাব প্রতিদিন নতুন করে শুরু হয়।)</p>
+    <div class="card" id="amalBody"></div>
+  </section>
+
+
+  <!-- ================= SUNNAH ================= -->
+  <section class="view" id="view-sunnah">
+    <h2 class="sec">সুন্নাহ — দৈনন্দিন সুন্নাহ আমল</h2>
+    <p class="sub">রাসূলুল্লাহ ﷺ-এর দৈনন্দিন জীবনের সুন্নাহগুলো — ছোট ছোট আমল, অথচ সওয়াব অসীম।</p>
+    <div id="sunnahList"></div>
+  </section>
+
+  <!-- ================= MY MOSQUE ================= -->
+  <section class="view" id="view-mymosque">
+    <h2 class="sec">আমার মসজিদ</h2>
+    <p class="sub">নিজের মহল্লার মসজিদের নাম ও জামাতের সময় লিখে রাখুন — জামাত ধরতে সুবিধা হবে। এখানে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা দিয়ে জানিয়ে দেওয়া হবে। (তথ্য স্থায়ীভাবে সংরক্ষিত থাকবে।)</p>
+    <div class="card">
+      <div class="tk-row" style="border-top:0; padding-top:0">
+        <span class="nm">জামাতের রিমাইন্ডার<span class="sub" style="display:block; font-weight:400; margin-top:3px">অন থাকলে নিচে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে। ডিফল্টভাবে এটি বন্ধ থাকে।</span></span>
+        <button class="tk" id="mmReminderBtn" aria-pressed="false">রিমাইন্ডার অফ</button>
+      </div>
+      <div class="zform" style="margin-top:12px">
+        <label>মসজিদের নাম<input type="text" id="mmName" placeholder="যেমন: বায়তুল আমান জামে মসজিদ" /></label>
+        <label>এলাকা / ঠিকানা<input type="text" id="mmArea" placeholder="যেমন: মিরপুর ১০, ঢাকা" /></label>
+        <label>ফজর জামাত<input type="time" id="mmFajr" /></label>
+        <label>যোহর জামাত<input type="time" id="mmDhuhr" /></label>
+        <label>আসর জামাত<input type="time" id="mmAsr" /></label>
+        <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
+        <label>এশা জামাত<input type="time" id="mmIsha" /></label>
+        <label>জুম'আ জামাত<input type="time" id="mmJumuah" /></label>
+      </div>
+      <div class="tk-row" style="margin-top:6px">
+        <span class="nm">ঘোষণার আগাম সময়<span class="sub" style="display:block; font-weight:400; margin-top:3px">জামাতের কত মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে (১–৩০ মিনিট)। এখন: <b id="mmLeadShow">৫ মিনিট আগে</b></span></span>
+        <span style="display:flex; align-items:center; gap:8px">
+          <button type="button" class="tk" id="mmLeadMinus" aria-label="আগাম সময় কমান" style="min-width:44px; padding-left:0; padding-right:0">−</button>
+          <input type="number" id="mmLead" min="1" max="30" step="1" value="5" aria-label="ঘোষণার আগাম মিনিট" style="width:72px; text-align:center" />
+          <button type="button" class="tk" id="mmLeadPlus" aria-label="আগাম সময় বাড়ান" style="min-width:44px; padding-left:0; padding-right:0">+</button>
+          <span class="tm">মিনিট</span>
+        </span>
+      </div>
+      <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
+    </div>
+    <div id="mmDisplay" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ================= FIND MOSQUE ================= -->
+  <section class="view" id="view-findmosque">
+    <h2 class="sec">মসজিদ খুঁজি</h2>
+    <p class="sub">আপনার অবস্থানের কাছাকাছি মসজিদ মানচিত্রে দেখুন — নামাজের সময় বাইরে থাকলেও জামাত খুঁজে পাবেন।</p>
+    <div class="card" style="text-align:center; padding:22px 18px">
+      <p style="margin-top:0">নিচের বোতামে চাপ দিলে মানচিত্রে আপনার এলাকার মসজিদগুলো দেখা যাবে।</p>
+      <p style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:0">
+        <button class="btn gold" id="fmGpsBtn">GPS দিয়ে কাছাকাছি মসজিদ</button>
+        <button class="btn" id="fmCityBtn">বর্তমান জেলায় মসজিদ দেখুন</button>
+      </p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
+    <div id="famousMosques"></div>
+  </section>
+
+  <!-- ================= BAYAN ================= -->
+  <section class="view" id="view-bayan">
+    <h2 class="sec">বয়ান — লিখিত ও অডিও বয়ান</h2>
+    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুম'আর বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "অডিও বয়ান" অংশে অডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
+    <div class="seg" role="group" aria-label="বয়ানের ধরন">
+      <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
+      <button type="button" id="btabMedia" aria-pressed="false">অডিও বয়ান</button>
+    </div>
+    <div id="bayanWritten"></div>
+    <div id="bayanMedia" class="hidden"><div id="bayanList"></div></div>
+  </section>
+
+  <!-- ================= SUPPORT ================= -->
+  <section class="view" id="view-suppor

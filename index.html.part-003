@@ -1,158 +1,280 @@
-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) format("woff2");
-    font-weight:400 900; font-style:normal; font-display:swap;
-    unicode-range:U+09E6-09EF;
-  }
-  body, button, input, select, textarea, h1, h2, h3, h4{
-    font-family:"MPBnDigits","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
-  }
-  .owner-name{ font-family:"MPBnDigits","Noto Serif Bengali","Noto Sans Bengali",serif; }
-  /* Bengali text size: root font-size scale (saved as di_text_scale) */
-  :root{ --mp-ts:1; }
-  :root[data-textscale="s"]{ --mp-ts:.92; font-size:14.7px; }
-  :root[data-textscale="m"]{ --mp-ts:1; font-size:16px; }
-  :root[data-textscale="l"]{ --mp-ts:1.14; font-size:18.2px; }
-  body{ font-size:calc(16px * var(--mp-ts)); }
-  body .sub{ font-size:calc(15px * var(--mp-ts)); }
-  body .card p:not(.sub), body .card li{ font-size:calc(16px * var(--mp-ts)); }
-  body button, body input, body select, body textarea{ font-size:calc(15.5px * var(--mp-ts)); }
-  body .sitem .tt b{ font-size:calc(16.5px * var(--mp-ts)); }
-  /* small-text sweep: places that were <=13px, raised reasonably */
-  body .tile small{ font-size:14px; }
-  body .sitem .tt span{ font-size:14px; }
-  body .hcard .cat{ font-size:13.5px; }
-  body .hcard .cnt{ font-size:14px; }
-  body .hcard .src, body .daily .src{ font-size:14.5px; }
-  body .name-card .n{ font-size:13.5px; }
-  body .dayrow .dt span{ font-size:13px; }
-  body .pstats .st span{ font-size:13.5px; }
-  body .hchip{ font-size:13px; }
-  body .htile{ font-size:14px; }
-  body .bottomnav button{ font-size:13.5px; }
-  body .krow .kname small{ font-size:13px; }
-  body .hb-sub{ font-size:12.5px; }
-  body .nh-label, body .nh-cur{ font-size:13.5px; }
-  body .nh-ring-lab{ font-size:11.5px; }
-  body .wq-live{ font-size:12.5px; }
-  body .wq-ends, body .wq-end, body .wq-next, body .waqt-card .wq-nafl{ font-size:12.5px; }
-  body .hero-prayer .hp-city{ font-size:12.5px; }
-  body .hero-prayer .hp-loc button, body .hero-prayer .hp-foot button{ font-size:13px; }
-  body .pstrip .pn{ font-size:11px; }
-  body .pstrip .pcell .now{ font-size:10.5px; }
-  body .ptable .badge{ font-size:11.5px; }
-  body .caltable th, body .caltable td{ font-size:12px; }
-  body .caltable thead th{ font-size:11px; }
-  body .rtog{ font-size:13.5px; }
-  body footer p.ftag{ font-size:12.5px; }
-  /* audit UI — theme-safe colours only (ink/bg/surface vars invert per theme) */
-  .mp-btn{ background:var(--surface-2); color:var(--ink); border:1.5px solid var(--ink-2);
-    border-radius:12px; padding:11px 16px; font-weight:700; cursor:pointer; }
-  .mp-btn.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
-  .mp-btn:disabled{ opacity:.55; cursor:default; }
-  .mp-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-  .mp-row .mp-btn{ flex:1 1 150px; }
-  .mp-status{ font-weight:700; }
-  .mp-ok{ color:#12714e; } .mp-bad{ color:#b3372f; } .mp-warn{ color:#9a6206; }
-  :root[data-theme="dark"] .mp-ok, :root[data-theme="purple"] .mp-ok,
-  :root[data-theme="emerald"] .mp-ok, :root[data-theme="coffee"] .mp-ok{ color:#5fc493; }
-  :root[data-theme="dark"] .mp-bad, :root[data-theme="purple"] .mp-bad,
-  :root[data-theme="emerald"] .mp-bad, :root[data-theme="coffee"] .mp-bad{ color:#ff9d94; }
-  :root[data-theme="dark"] .mp-warn, :root[data-theme="purple"] .mp-warn,
-  :root[data-theme="emerald"] .mp-warn, :root[data-theme="coffee"] .mp-warn{ color:#f2c14e; }
-  .mp-pill{ display:inline-block; border:1.5px solid currentColor; border-radius:999px;
-    padding:1px 11px; font-weight:800; font-size:13.5px; white-space:nowrap; }
-  .mp-check-row{ display:flex; gap:12px; align-items:flex-start; padding:14px 2px;
-    border-top:1px solid var(--ink-2); }
-  .mp-check-row:first-of-type{ border-top:0; }
-  .mp-check-row .grow{ flex:1; min-width:0; }
-  .mp-check-row h3{ margin:0 0 4px; font-size:17px; }
-  .mp-check-row p{ margin:0; }
-  .mp-modal{ display:none; position:fixed; inset:0; z-index:1300; background:rgba(6,10,8,.66);
-    align-items:center; justify-content:center; padding:18px; }
-  .mp-modal.open{ display:flex; }
-  .mp-modal-card{ background:var(--surface); color:var(--ink); border:1.5px solid var(--ink-2);
-    border-radius:18px; max-width:440px; width:100%; max-height:92vh; overflow:auto;
-    padding:22px 20px 18px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
-  .mp-dots{ display:flex; gap:8px; margin:0 0 14px; }
-  .mp-dots i{ width:34px; height:6px; border-radius:99px; background:var(--ink-2); opacity:.35; }
-  .mp-dots i.on{ opacity:1; background:var(--ink); }
-  .mp-prep label{ display:flex; gap:10px; align-items:flex-start; padding:9px 2px;
-    border-top:1px solid var(--ink-2); cursor:pointer; }
-  .mp-prep label:first-of-type{ border-top:0; }
-  .mp-prep input{ width:20px; height:20px; margin-top:3px; flex:none; }
-  .mp-prep .done span{ text-decoration:line-through; opacity:.75; }
-  .mp-note{ border:1.5px solid var(--ink-2); border-radius:12px; padding:12px 14px; margin-top:12px; }
-  .mp-note p{ margin:0 0 8px; } .mp-note p:last-child{ margin-bottom:0; }
-</style>
-<style>/* contrast-fixes 1.0.0 */
-/* ============================================================
-   Muslim Path 1.0.0 - contrast fixes (prepared, NOT yet applied)
-   Paste as a <style> block AFTER all existing theme blocks
-   (i.e. just before </head>), so these win the cascade.
-   Full audit: contrast-report.md (same folder).
-   Every pair below was < 4.5:1 for normal text before, and is
-   >= 4.5:1 after (ratios in comments: before -> after).
-   ============================================================ */
+ify-content:space-between; gap:10px; font-size:14px; color:var(--ink-2); margin-top:14px; }
+.gc-bar-lbl b{ color:var(--ink); }
 
-/* 1. মেরুন (maroon): secondary text --ink-2 was too light on the
-      cream page/surface-2 (.sub 13.5px, tile small, .src, krow small).
-      #8A6A52 -> #7D5E45
-      on --bg #F6EDDA:       4.23 -> 5.07
-      on --surface #FFFDF6:  4.84 -> 5.80
-      on --surface-2 #FAF1DC: 4.38 -> 5.25
-      .hb-sub has the old colour hard-coded (line ~1516), so it is
-      overridden explicitly too. */
-:root[data-theme="maroon"]{ --ink-2:#7D5E45; }
-:root[data-theme="maroon"] .hb-sub{ color:#7D5E45; }
+/* stat tiles */
+.gc-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; margin-top:12px; }
+.gc-stat{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--surface); text-align:center; }
+.gc-stat b{ display:block; font-size:22px; line-height:1.3; font-variant-numeric:tabular-nums; }
+.gc-stat span{ color:var(--ink-2); font-size:13px; }
 
-/* 2. মেরুন (maroon): --gold as TEXT (color:var(--gold) headings,
-      12px calendar weekday names, details summary marker) was
-      too light; darkening it alone would strand .rtog.on's dark
-      text on a darker gold, so that pill gets the theme's light
-      gold fill explicitly (same #D9B45C as maroon .btn.gold).
-      --gold #8C6D1F -> #7F6218
-      gold text on --bg:        4.17 -> 4.93
-      gold text on --surface-2: 4.32 -> 5.10
-      gold text on --surface:   5.63 (was 4.77)
-      .rtog.on #241a05 on gold: 3.53 -> 8.68 (on #D9B45C)
-      Maroon .btn.gold / themepick already use an explicit
-      #D9B45C->#B98A2F gradient and are unaffected. */
-:root[data-theme="maroon"]{ --gold:#7F6218; }
-:root[data-theme="maroon"] .rtog.on{
-  background:#D9B45C; border-color:#A87F27; color:#241a05;
+/* form bits (sit inside .zform where possible) */
+.gc-field{ display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:15px; }
+.gc-field small{ font-weight:400; color:var(--ink-2); }
+.gc-field input,.gc-field select,.gc-field textarea{
+  font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); min-height:2.5rem; width:100%; }
+.gc-field textarea{ min-height:4.5rem; resize:vertical; line-height:1.7; }
+.gc-grid2{ display:grid; gap:12px; }
+@media (min-width:640px){ .gc-grid2{ grid-template-columns:1fr 1fr; } }
+.gc-grid3{ display:grid; gap:10px; grid-template-columns:repeat(3,1fr); }
+
+/* selectable chips row (waqt / status / reason pickers) */
+.gc-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.gc-chip{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+  border-radius:999px; padding:7px 14px; font-weight:600; font-size:14.5px; min-height:2.5rem; }
+.gc-chip[aria-pressed="true"]{ background:var(--green-700); border-color:var(--green-700); color:#ffffff; } /* white on --green-700, same as .tk.done */
+.gc-chip.gc-chip-sm{ padding:5px 11px; font-size:13.5px; min-height:2.25rem; }
+
+/* +/- stepper */
+.gc-step{ display:inline-flex; align-items:center; gap:8px; }
+.gc-step button{ width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line);
+  background:var(--surface); color:var(--ink); font-size:20px; font-weight:700; line-height:1; }
+.gc-step button:disabled{ opacity:.45; }
+.gc-step b{ min-width:52px; text-align:center; font-size:19px; font-variant-numeric:tabular-nums; }
+
+/* list rows inside cards */
+.gc-item{ display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+.gc-item:first-of-type{ border-top:0; }
+.gc-item .gc-nm{ flex:1 1 auto; min-width:0; font-weight:600; }
+.gc-item .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
+.gc-item .gc-tm{ color:var(--ink-2); font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.gc-item.gc-done .gc-nm{ color:var(--ink-2); }
+.gc-del{ border:1px solid var(--line); background:transparent; color:var(--danger);
+  border-radius:999px; padding:5px 12px; font-size:13.5px; font-weight:600; min-height:2.25rem; }
+
+/* checkbox-style toggle row (muhasaba / sunnah fast / excused) */
+.gc-check{ display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+  background:transparent; border:0; border-top:1px solid var(--line); padding:11px 2px;
+  color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+.gc-check:first-of-type{ border-top:0; }
+.gc-box{ flex:0 0 auto; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line);
+  display:grid; place-items:center; color:#ffffff; background:var(--surface); }
+.gc-box svg{ width:16px; height:16px; opacity:0; }
+.gc-check[aria-pressed="true"] .gc-box{ background:var(--green-700); border-color:var(--green-700); }
+.gc-check[aria-pressed="true"] .gc-box svg{ opacity:1; }
+.gc-check[aria-pressed="true"] .gc-nm{ color:var(--ink-2); }
+.gc-check .gc-nm{ flex:1 1 auto; min-width:0; }
+.gc-check .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
+
+/* big live readout (nafal guide / qasr today) */
+.gc-live{ border:1.5px solid var(--gold); border-radius:14px; padding:14px 16px; background:var(--surface); }
+.gc-live .gc-live-name{ font-size:21px; font-weight:700; margin:0; }
+.gc-live .gc-live-sub{ color:var(--ink-2); margin:2px 0 0; font-size:14.5px; }
+.gc-live .gc-live-cd{ font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin:6px 0 0; }
+
+/* compact table inside cards (qaza remaining, qasr rakats) */
+.gc-table{ width:100%; border-collapse:collapse; }
+.gc-table th,.gc-table td{ padding:8px 10px; text-align:left; border-top:1px solid var(--line); }
+.gc-table thead th{ border-top:0; color:var(--ink-2); font-size:13.5px; }
+.gc-table td.gc-num{ font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
+.gc-scroll{ overflow-x:auto; }
+
+/* week dots (muhasaba / detailed tracker mini history) */
+.gc-week{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-top:10px; }
+.gc-day{ border:1px solid var(--line); border-radius:12px; padding:8px 2px; text-align:center; background:var(--surface); }
+.gc-day b{ display:block; font-size:16px; font-variant-numeric:tabular-nums; }
+.gc-day span{ color:var(--ink-2); font-size:12px; }
+.gc-day.gc-today{ border-color:var(--gold); border-width:1.5px; }
+
+/* discreet card (excused break) — deliberately plain, no accent colour */
+.gc-discreet{ border-style:dashed; }
+.gc-discreet h3{ font-size:16px; }
+
+/* image preview modal (monthly schedule) */
+.gc-modal{ position:fixed; inset:0; background:rgba(0,0,0,.62); z-index:9999;
+  display:flex; align-items:flex-end; justify-content:center; }
+.gc-sheet{ background:var(--bg); color:var(--ink); width:100%; max-width:560px; max-height:92vh;
+  overflow:auto; border-radius:18px 18px 0 0; padding:16px; }
+.gc-sheet h3{ margin:0 0 4px; }
+.gc-sheet img{ width:100%; height:auto; border:1px solid var(--line); border-radius:12px; display:block; margin-top:10px; }
+.gc-sheet .gc-row{ margin-top:12px; }
+.gc-sheet .btn{ flex:1 1 auto; }
+
+@media (prefers-reduced-motion: reduce){
+  .gc-bar i{ transition:none; }
 }
 
-/* 3. সবুজ (emerald): --danger was too dark on card surfaces.
-      #e08079 -> #F0A49E
-      on --surface #0B3D2E:   4.38 -> 6.11
-      on --surface-2 #0E4A38: 3.67 -> 5.11
-      on --bg #06231C:        5.96 -> 8.31 */
-:root[data-theme="emerald"]{ --danger:#F0A49E; }
+/* ===== group D ===== */
+/* Muslim Path v1.0.3 — Group D styles (gd- prefix only).
+   Paste into the main <style> (or a second <style> before </head>).
+   CSS vars only; light theme stays white/black via existing vars. */
+.gd-h{ margin:22px 0 8px; font-size:19px; }
+.gd-center{ text-align:center; }
+.gd-seg{ margin:12px 0; flex-wrap:wrap; }
+.gd-btnrow{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 0; }
+.gd-btnrow .btn{ flex:1 1 140px; max-width:260px; }
+.gd-smallrow .btn{ flex:0 1 auto; font-size:14px; }
 
-/* 4. সবুজ (emerald): --gold text on --surface-2 only.
-      #C9A24B -> #D0AA55 (slightly lighter gold)
-      on --surface-2: 4.26 -> 4.65; on --surface: 5.09 -> 5.56;
-      on --bg: 6.92 -> 7.56. Dark text on gold buttons also
-      improves: #231a04 on --gold 7.17 -> 7.83. */
-:root[data-theme="emerald"]{ --gold:#D0AA55; }
+/* 13 postures */
+.gd-postures{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:10px 0 14px; }
+@media (min-width:640px){ .gd-postures{ grid-template-columns:repeat(4,1fr); } }
+.gd-postures figure{ margin:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--card-shadow); padding:12px; text-align:center; color:var(--ink); }
+.gd-posture{ width:84px; height:76px; }
+.gd-postures figcaption b{ display:block; margin:6px 0 4px; }
+.gd-postures figcaption span{ display:block; font-size:13.5px; color:var(--ink-2); line-height:1.55; text-align:left; }
 
-/* 5. কফি (coffee): --danger on --surface-2 only.
-      #e08079 -> #E68A83
-      on --surface-2 #4A2F16: 4.41 -> 4.87
-      on --surface #3D2712:   5.03 -> 5.56
-      on --bg #241407:        6.39 -> 7.07 */
-:root[data-theme="coffee"]{ --danger:#E68A83; }
+/* 16 seerah */
+.gd-dailyq{ margin:12px 0; }
+.gd-dailyq p{ margin:8px 0; }
+.gd-answer{ font-weight:700; border-top:1px dashed var(--line); padding-top:8px; }
+.gd-timeline{ position:relative; margin:6px 0 4px 8px; padding-left:18px; border-left:2px solid var(--line); display:grid; gap:12px; }
+.gd-tl-item{ position:relative; }
+.gd-tl-item::before{ content:""; position:absolute; left:-25px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); }
+.gd-tl-year{ display:inline-block; font-size:13px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:1px 10px; color:var(--ink-2); background:var(--surface); }
+.gd-tl-body{ background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--card-shadow); padding:12px 14px; margin-top:6px; }
+.gd-tl-body p{ margin:4px 0 0; }
 
-/* 6. (Recommended, optional) --card is used in 8 places
-      (.qs-chip, letterGrid tiles, .qshort button, .cal-arrow,
-      .rtog, ...) but never defined, so those backgrounds are
-      transparent and show whatever is behind them. Contrast
-      currently passes either way; defining it as the theme
-      surface makes the tiles/chips look as intended in every
-      theme. Verified after: .qs-letter on surface =
-      সাদা 9.11, কালো 18.88, বেগুনি 15.06, মেরুন 13.15,
-      সবুজ 9.51, কফি 9.76. Drop this block if the transparent
-      look is preferred - nothing else depends on it. */
-:root{ --card:var(--surface); }
+/* 17 flashcard */
+.gd-progress{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14.5px; color:var(--ink-2); }
+.gd-bar{ height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--line); margin:8px 0 14px; overflow:hidden; }
+.gd-bar > div{ height:100%; background:var(--ink); border-radius:99px; transition:width .3s ease; }
+.gd-flashcard{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; width:100%; min-height:220px; padding:24px 16px; background:var(--surface); color:var(--ink); border:1.5px solid var(--ink); border-radius:18px; box-shadow:var(--card-shadow); cursor:pointer; font-family:inherit; }
+.gd-flash-ar{ font-family:"Amiri",serif; font-size:56px; line-height:1.6; direction:rtl; }
+.gd-flash-tr{ font-size:19px; font-weight:700; }
+.gd-flash-mean{ font-size:22px; font-weight:700; }
+.gd-flash-hint{ color:var(--ink-2); font-size:15px; }
+
+/* 23 kids */
+.gd-kidseg{ display:flex; }
+.gd-kidseg button{ flex:1 1 40%; padding:12px 8px; font-size:16.5px; }
+.gd-kidcard{ margin-bottom:12px; }
+.gd-kidtext{ font-size:18.5px; line-height:1.85; }
+.gd-kidar{ font-size:30px !important; line-height:2; }
+.gd-kidbig{ font-size:23px; font-weight:700; line-height:1.6; }
+.gd-kidbtn{ font-size:18px; padding:14px 26px; }
+.gd-letters{ display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:12px 0; }
+@media (min-width:640px){ .gd-letters{ grid-template-columns:repeat(7,1fr); } }
+.gd-letter{ font-family:"Amiri",serif; font-size:34px; line-height:1.5; padding:10px 0; background:var(--surface); color:var(--ink); border:1.5px solid var(--ink); border-radius:14px; box-shadow:var(--card-shadow); cursor:pointer; }
+.gd-letter:active{ transform:scale(.96); }
+.gd-letteropts{ grid-template-columns:repeat(4,1fr); }
+.gd-kidopt{ display:block; width:100%; text-align:left; margin:9px 0; padding:15px 16px; font-size:18.5px; font-weight:600; font-family:inherit; background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-radius:14px; cursor:pointer; }
+.gd-kidopt .ar{ font-size:24px; }
+.gd-kidopt.gd-right{ border-color:var(--ok); outline:2px solid var(--ok); }
+.gd-kidopt.gd-wrong{ border-color:var(--danger); outline:2px solid var(--danger); }
+.gd-kidopt:disabled{ opacity:.85; cursor:default; }
+
+/* 24 asma */
+.gd-asma{ margin-bottom:14px; }
+.gd-meaning{ font-size:21px; }
+#namesGrid .name-card.gd-now{ outline:2.5px solid var(--ink); outline-offset:2px; }
+#namesGrid.gd-hide-names .name-card{ cursor:pointer; }
+#namesGrid.gd-hide-names .name-card .a,
+#namesGrid.gd-hide-names .name-card .t{ visibility:hidden; }
+#namesGrid.gd-hide-names .name-card.gd-reveal .a,
+#namesGrid.gd-hide-names .name-card.gd-reveal .t{ visibility:visible; }
+@media (prefers-reduced-motion:reduce){ .gd-bar > div{ transition:none; } .gd-letter:active{ transform:none; } }
+
+/* ===== group E ===== */
+/* ============================================================
+   Muslim Path — Group E feature styles
+   Features: 7 রুকইয়াহ · 8 দোয়ার অডিও-রিপিট ·
+   12 হালাল খাবার ও নামাজের জায়গা · 20 সদকা খাতা/যাকাত বছর/
+   ফিতরা সহায়ক · 27 ক্যামেরা কিবলা (AR).
+   Paste inside the existing <style> (or a new <style> in <head>).
+   ONLY existing CSS vars are used (light theme stays white/black
+   through the vars); every class is ge- prefixed.
+   ============================================================ */
+
+.ge-card{ margin-top:14px; }
+.ge-card h3{ margin:0 0 6px; }
+.ge-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ge-head h3{ margin:0; }
+.ge-ic{ width:22px; height:22px; flex:0 0 auto; color:var(--gold); }
+.ge-ic svg{ width:22px; height:22px; display:block; }
+.ge-sub{ color:var(--ink-2); font-size:14.5px; margin:4px 0 10px; line-height:1.75; }
+.ge-note{ color:var(--ink-2); font-size:13.5px; margin:10px 0 0; line-height:1.8; }
+.ge-src{ color:var(--ink-2); font-size:13px; margin:12px 0 0; border-top:1px dashed var(--line); padding-top:8px; line-height:1.8; }
+.ge-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ge-row + .ge-row{ margin-top:10px; }
+.ge-grow{ flex:1 1 auto; min-width:0; }
+.ge-hr{ border:0; border-top:1px solid var(--line); margin:16px 0; }
+.ge-sec-h{ display:flex; align-items:center; gap:10px; margin:26px 0 4px; }
+.ge-sec-h .ge-ic{ width:26px; height:26px; }
+.ge-sec-h .ge-ic svg{ width:26px; height:26px; }
+.ge-sec-h h2{ margin:0; }
+
+/* ruqyah text blocks */
+.ge-rq{ border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:12px 14px; margin-top:10px; }
+.ge-rq h4{ margin:0 0 4px; font-size:16.5px; }
+.ge-rq .ge-ar{ font-size:21px; line-height:2; text-align:right; direction:rtl; margin:6px 0; }
+.ge-rq p{ margin:4px 0; line-height:1.8; }
+.ge-ref{ color:var(--ink-2); font-size:13.5px; }
+.ge-rq .btn{ margin-top:8px; }
+
+/* audio list rows (ruqyah recitations) */
+.ge-au{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface);
+  padding:10px 12px; margin-top:10px; }
+.ge-au .ge-t{ font-weight:700; }
+.ge-au .ge-m{ color:var(--ink-2); font-size:13px; }
+.ge-au .btn{ margin-left:auto; }
+.ge-au.ge-playing{ border-color:var(--gold); }
+
+/* dua-card listen row (feature 8) */
+.ge-dua-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); }
+.ge-dua-row .btn{ padding:7px 14px; font-size:14px; }
+.ge-dua-row label{ color:var(--ink-2); font-size:13.5px; display:flex; align-items:center; gap:6px; }
+.ge-dua-row select{ font:inherit; font-size:14px; color:var(--ink); background:var(--surface);
+  border:1px solid var(--line); border-radius:10px; padding:6px 8px; }
+.ge-dua-stat{ color:var(--ink-2); font-size:13px; }
+.ge-dua-note{ color:var(--ink-2); font-size:13px; margin:0 0 12px; line-height:1.8; }
+
+/* halal / prayer-place results */
+.ge-place{ display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface);
+  color:var(--ink); font:inherit; padding:11px 13px; margin-top:10px; cursor:pointer; }
+.ge-place .ge-t{ font-weight:700; }
+.ge-place .ge-m{ color:var(--ink-2); font-size:13.5px; }
+.ge-place .ge-d{ margin-left:auto; text-align:right; white-space:nowrap; font-weight:700; }
+.ge-place .ge-d small{ display:block; color:var(--ink-2); font-weight:400; font-size:12.5px; }
+.ge-empty{ border:1px dashed var(--line); border-radius:14px; padding:14px; margin-top:12px;
+  color:var(--ink-2); line-height:1.8; background:var(--surface); }
+
+/* sadaqah ledger / zakat year / fitra helper */
+.ge-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; margin-top:12px; }
+.ge-stat{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--surface); text-align:center; }
+.ge-stat b{ display:block; font-size:19px; }
+.ge-stat span{ color:var(--ink-2); font-size:12.5px; }
+.ge-led{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface);
+  padding:10px 12px; margin-top:10px; }
+.ge-led .ge-amt{ font-weight:700; white-space:nowrap; }
+.ge-led .ge-m{ color:var(--ink-2); font-size:13.5px; }
+.ge-led .btn{ margin-left:auto; padding:6px 12px; font-size:13.5px; }
+.ge-chip-on{ border-color:var(--gold) !important; font-weight:700; }
+/* keep the selected fitra chip on theme vars (light = black on white) */
+.ge-card .chips button[aria-pressed="true"]{ background:var(--gold); color:var(--surface); border-color:var(--gold); }
+.ge-big{ font-size:20px; font-weight:700; margin:8px 0 2px; }
+
+/* camera qibla (AR) */
+.ge-ar-wrap{ position:relative; margin-top:12px; border-radius:16px; overflow:hidden;
+  border:1px solid var(--line); background:var(--surface-2); }
+.ge-ar-wrap video{ display:block; width:100%; max-height:62vh; object-fit:cover; background:var(--surface-2); }
+.ge-ar-hud{ position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; pointer-events:none; }
+.ge-ar-arrow{ width:120px; height:120px; color:var(--gold); transition:transform .18s linear;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+.ge-ar-arrow svg{ width:120px; height:120px; display:block; }
+.ge-ar-arrow.ge-aligned{ color:var(--ok); }
+.ge-ar-kaaba{ margin-top:2px; background:var(--surface); color:var(--ink); opacity:.94;
+  border:1.5px solid var(--gold); border-radius:999px; padding:3px 14px;
+  font-weight:700; font-size:14px; display:flex; align-items:center; gap:7px; }
+.ge-ar-kaaba svg{ width:18px; height:18px; }
+.ge-ar-bar{ position:absolute; left:0; right:0; bottom:0; background:var(--surface);
+  color:var(--ink); opacity:.94; padding:8px 12px; font-size:14px;
+  display:flex; gap:12px; flex-wrap:wrap; justify-content:center; text-align:center; }
+.ge-ar-bar b{ font-size:16px; }
+
+/* ===== group F ===== */
+/* group F integrator */
+.gf-check{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.gf-check:first-of-type{border-top:0}
+.gf-check input{width:20px;height:20px;accent-color:var(--green-700)}
+.gf-feat-ic{display:inline-flex;width:22px;height:22px;flex:none;color:var(--ink)}
+.gf-feat-ic svg{width:22px;height:22px}
+#gfFlashEntry h3 svg,#gfMuhasabaEntry h3 svg{width:22px;height:22px;vertical-align:-4px}
+.tile .ic svg{width:26px;height:26px}
 
 </style>
 </head>
@@ -241,11 +363,11 @@ AAAAAAAAAAAAAAAAMAAQAEAtQCWAAFAAACigJYAAAASwKKAlgAAAFeADIBQgAAAgsHAgQFBAICBAABAA
         <div class="mp-prep" id="mpRamPrep" style="margin-top:6px"></div>
       </details>
     </div>
-    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">৮টি</span></h2>
+    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">১২টি</span></h2>
     <div class="hgrid" id="featureGridIlm"></div>
-    <h2 class="hsec hsec-seba">সেবা <span class="hchip">৮টি</span></h2>
+    <h2 class="hsec hsec-seba">সেবা <span class="hchip">১২টি</span></h2>
     <div class="hgrid" id="featureGridSeba"></div>
-    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১২টি</span></h2>
+    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১৬টি</span></h2>
     <div class="hgrid" id="featureGridBibidh"></div>
 
     <div class="daily">
@@ -616,4 +738,8 @@ AAAAAAAAAAAAAAAAMAAQAEAtQCWAAFAAACigJYAAAASwKKAlgAAAFeADIBQgAAAgsHAgQFBAICBAABAA
         <p>প্রশ্ন: ফিতরা কি টাকা দিয়ে দেওয়া যাবে?</p>
         <p>উত্তর: হ্যাঁ, হানাফি মাজহাব অনুযায়ী খাদ্যশস্যের বদলে তার বাজারমূল্য টাকা দিয়ে ফিতরা আদায় করা জায়েজ আছে এবং তাতে ফিতরা আদায় হয়ে যাবে। বরং টাকা পেলে গরিব নিজের প্রয়োজনমতো খরচ করতে পারে বলে অনেক আলেমের মতে বর্তমান যুগে টাকা দেওয়াই বেশি উপকারী। তবে মূল্য নির্ধারণে কম করা যাবে না — যে খাদ্যের ভিত্তিতে হিসাব করবেন, তার পূর্ণ বাজারদামই দিতে হবে। (হেদায়া; ফতোয়ায়ে আলমগিরি; বাহারে শরিয়ত)</p>
         <p>প্রশ্ন: সদকার ফজিলত কী?</p>
-        <p>উত্তর: সদকা আল্লাহ তাআলার প্রিয় আমলগুলোর একটি। রাসূলুল্লাহ ﷺ বলেছেন, সদকা করলে সম্পদ কমে না (সহিহ মুসলিম: ২৫৮৮)। প্রতিদিন সকালে দুই ফেরেশতা অবতরণ করেন; তাদের একজন দোয়া করেন — হে আল্লাহ, দানকারীকে তার দানের বিনিময় দান করুন (সহিহ বুখারি: ১৪৪২)। সদকা গুনাহ মুছে দেয়, বিপদ-আপদ দূর করে এবং রিজিকে বরকত আনে। তাই সাধ্য অনুযায়ী অল্প হলেও নিয়মিত সদকা করার অভ্যা
+        <p>উত্তর: সদকা আল্লাহ তাআলার প্রিয় আমলগুলোর একটি। রাসূলুল্লাহ ﷺ বলেছেন, সদকা করলে সম্পদ কমে না (সহিহ মুসলিম: ২৫৮৮)। প্রতিদিন সকালে দুই ফেরেশতা অবতরণ করেন; তাদের একজন দোয়া করেন — হে আল্লাহ, দানকারীকে তার দানের বিনিময় দান করুন (সহিহ বুখারি: ১৪৪২)। সদকা গুনাহ মুছে দেয়, বিপদ-আপদ দূর করে এবং রিজিকে বরকত আনে। তাই সাধ্য অনুযায়ী অল্প হলেও নিয়মিত সদকা করার অভ্যাস করা উচিত।</p>
+        <p>প্রশ্ন: গোপনে সদকা করা কেন উত্তম?</p>
+        <p>উত্তর: গোপনে সদকা করলে রিয়া (লোকদেখানো) থেকে রক্ষা পাওয়া যায় এবং আল্লাহর সন্তুষ্টি অর্জন সহজ হয়। আল্লাহ তাআলা বলেন, তোমরা যদি প্রকাশ্যে সদকা করো, তবে তা ভালো; আর যদি গোপনে গরিবদের দাও, তবে তা তোমাদের জন্য আরও উত্তম। (সূরা আল-বাকারা: ২৭১) কিয়ামতের দিন আল্লাহর (আরশের) ছায়া পাবে এমন সাত শ্রেণির এক শ্রেণি হলো সেই ব্যক্তি, যে এত গোপনে সদকা করে যে তার ডান হাত যা ব্যয় করে, বাম হাত তা জানে না। (সহিহ বুখারি: ১৪২৩; সহিহ মুসলিম: ১০৩১)</p>
+        <p>প্রশ্ন: মৃত ব্যক্তির পক্ষ থেকে সদকা করলে কি তিনি সওয়াব পান?</p>
+        <p>উত্তর: হ্যাঁ, পান। হজরত সা'দ ইবনে উবাদা (রা.)-এর মা মারা গেলে তিনি রাস

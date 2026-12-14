@@ -1,133 +1,4 @@
-ass="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
-      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
-      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
-      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px">
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 112)">সূরা আল-ফালাক</button>
-        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 113)">সূরা আন-নাস</button>
-      </div>
-      <p class="sub" style="margin-bottom:0">প্রতিটি সূরা প্রথমে ধীরে ধীরে নিজে পড়ুন, তারপর রিডারের অডিও চালিয়ে শুনে শুনে নিজের পড়া মিলিয়ে নিন।</p>
-        <p style="margin-top:14px"><b>ঘ) চার সপ্তাহের নির্দেশিত পাঠ-পরিকল্পনা:</b></p>
-        <ol class="steps">
-          <li><b>সপ্তাহ ১:</b> প্রতিদিন সূরা আল-ফাতিহা ও আল-ইখলাস — ধীরে ধীরে, প্রয়োজনে হরফ ভেঙে ভেঙে।</li>
-          <li><b>সপ্তাহ ২:</b> আল-ফালাক, আন-নাস ও আল-কাওসার — তাজউইদের চিহ্নগুলো খেয়াল করে পড়ুন।</li>
-          <li><b>সপ্তাহ ৩:</b> আল-আসর, আন-নাসর, আল-কাফিরুন ও আল-ফিল — গতি সামান্য বাড়িয়ে।</li>
-          <li><b>সপ্তাহ ৪:</b> জুজ আম্মার বাকি ছোট সূরাগুলো (আল-হুমাজা, কুরাইশ, আল-মাউন, আল-কাউসার পুনরায়) একে একে; প্রতিটি সূরা অন্তত তিনবার করে পড়ুন।</li>
-        </ol>
-    </div>
-    <div class="card" style="padding:12px 14px; border-color:var(--gold)">
-      <b>🎓 এবার পূর্ণ কুরআন শরীফ</b>
-      <p style="margin:6px 0 10px">ছোট সূরাগুলো সাবলীল হলে আপনি পূর্ণ কুরআন পড়ার জন্য তৈরি। অ্যাপের কুরআন রিডারে হাফেজি পৃষ্ঠা অনুযায়ী পুরো কুরআন শরীফ পড়তে পারবেন — প্রতিদিন নির্দিষ্ট কয়েক পৃষ্ঠা করে পড়ে এগিয়ে যান।</p>
-      <button class="btn gold" type="button" onclick="showView('quran')">📖 কুরআন (হাফেজি পৃষ্ঠা) রিডারে যান</button>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৯: অগ্রগতি যাচাই</h3><label class="qs-done"><input type="checkbox" data-qs-step="9"> শেখা শেষ</label></div>
-    <div class="card" style="padding:12px 14px">
-      <p style="margin-top:0">প্রতিটি ধাপ শেষ করে উপরের "শেখা শেষ" ঘরে টিক দিয়েছেন তো? এই পেজের একদম ওপরে আপনার মোট অগ্রগতি দেখা যাবে। সব ধাপ সম্পন্ন হলে নিজেকে পরীক্ষা করুন: জুজ আম্মার যেকোনো ছোট সূরা না দেখে-শুনে নিজে পড়তে পারছেন কিনা।</p>
-      <p>সবচেয়ে গুরুত্বপূর্ণ কথা: এই পাঠ শুধু শুরু। সহিহ তিলাওয়াতের জন্য একজন যোগ্য কারি/শিক্ষকের কাছে নিয়মিত তিলাওয়াত শুনিয়ে যাচাই করানো অপরিহার্য — মাখরাজ ও তাজউইদের সূক্ষ্ম ভুল নিজে ধরা কঠিন।</p>
-      <button class="btn" type="button" id="qsReset">↺ অগ্রগতি মুছে আবার শুরু করুন</button>
-    </div>
-    <div class="card" style="padding:12px 14px; margin-top:12px">
-      <b>📗 হিফজ (মুখস্থ) করার সহজ পদ্ধতি</b>
-      <p style="margin:6px 0 0">পড়া শেখার পর মুখস্থ শুরু করুন ছোট সূরা দিয়ে — জুজ আম্মা থেকে। মাদরাসায় যুগ যুগ ধরে চলে আসা কার্যকর পদ্ধতিটি হলো <b>সবক – সবকি – মঞ্জিল</b>:</p>
-      <ol class="steps">
-        <li><b>সবক (নতুন পাঠ):</b> প্রতিদিন নির্দিষ্ট অল্প অংশ (যেমন ৩–৫ আয়াত) নতুন মুখস্থ করুন। প্রথমে আয়াতটি ১০–১৫ বার দেখে দেখে পড়ুন, তারপর না দেখে বলার চেষ্টা করুন; আটকে গেলে আবার দেখে নিন। প্রতিটি নতুন আয়াত আগের আয়াতের সঙ্গে জুড়ে পড়ুন।</li>
-        <li><b>সবকি (সাত সবক):</b> গত সাত দিনে শেখা অংশটুকু প্রতিদিন একবার করে পড়ে/শুনিয়ে নিন — এতে নতুন পাঠ পাকাপোক্ত হয়।</li>
-        <li><b>মঞ্জিল (পুরনো পাঠ):</b> আগে মুখস্থ করা অংশ থেকে প্রতিদিন নির্দিষ্ট পরিমাণ (যেমন ১ পৃষ্ঠা) তিলাওয়াত করুন, যাতে পুরনো হিফজ ভুলে না যান।</li>
-      </ol>
-      <p><b>সহায়ক অভ্যাস:</b> ফজরের পরের সময় মুখস্থের জন্য সবচেয়ে উপযোগী। একই অংশের তিলাওয়াত বারবার শুনুন — অ্যাপের তিলাওয়াত অংশে প্রতিটি সূরার অডিও আছে; শুনে শুনে মুখস্থ অনেক সহজ হয়। মুখস্থ করা আয়াতগুলো নামাজে পড়ুন। রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা কুরআনের নিয়মিত যত্ন (আবৃত্তি) করো; যাঁর হাতে আমার প্রাণ তাঁর শপথ — এটি বাঁধন থেকে ছুটে যাওয়া উটের চেয়েও দ্রুত ছুটে যায়" (সহিহ বুখারি: ৫০৩৩)। তাই নিয়মিত পুনরাবৃত্তিই হিফজ ধরে রাখার একমাত্র উপায়।</p>
-      <p style="margin-bottom:0">ছোট লক্ষ্য নিন — প্রতিদিন অল্প অল্প করে এগোনোই টেকসই। সম্ভব হলে একজন হাফেজ/শিক্ষকের কাছে নিয়মিত শুনিয়ে যাচাই করান।</p>
-    </div>
-  </section>
-
-  <!-- ================= TALEEM ================= -->
-  <section class="view" id="view-taleem">
-    <h2 class="sec">তালিম — দৈনন্দিন দ্বীনি পাঠ</h2>
-    <p class="sub">প্রতিদিনের ছোট্ট একটি তালিম — কুরআনের আয়াত বা হাদিসের আলোকে জীবনঘনিষ্ঠ শিক্ষা। পরিবারের সবাই মিলে পড়ার অভ্যাস করুন।</p>
-    <div id="taleemToday"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">সব তালিমের তালিকা</h3>
-    <div id="taleemList"></div>
-  </section>
-
-  <!-- ================= AMAL TRACKER ================= -->
-  <section class="view" id="view-amal">
-    <h2 class="sec">আমল ট্র্যাকার</h2>
-    <p class="sub">প্রতিদিনের আমলের হিসাব রাখুন — নামাজ, রোজা, কুরআন তিলাওয়াত, যিকির, সদকা ও তাহাজ্জুদ। (হিসাব প্রতিদিন নতুন করে শুরু হয়।)</p>
-    <div class="card" id="amalBody"></div>
-  </section>
-
-
-  <!-- ================= SUNNAH ================= -->
-  <section class="view" id="view-sunnah">
-    <h2 class="sec">সুন্নাহ — দৈনন্দিন সুন্নাহ আমল</h2>
-    <p class="sub">রাসূলুল্লাহ ﷺ-এর দৈনন্দিন জীবনের সুন্নাহগুলো — ছোট ছোট আমল, অথচ সওয়াব অসীম।</p>
-    <div id="sunnahList"></div>
-  </section>
-
-  <!-- ================= MY MOSQUE ================= -->
-  <section class="view" id="view-mymosque">
-    <h2 class="sec">আমার মসজিদ</h2>
-    <p class="sub">নিজের মহল্লার মসজিদের নাম ও জামাতের সময় লিখে রাখুন — জামাত ধরতে সুবিধা হবে। এখানে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা দিয়ে জানিয়ে দেওয়া হবে। (তথ্য স্থায়ীভাবে সংরক্ষিত থাকবে।)</p>
-    <div class="card">
-      <div class="tk-row" style="border-top:0; padding-top:0">
-        <span class="nm">জামাতের রিমাইন্ডার<span class="sub" style="display:block; font-weight:400; margin-top:3px">অন থাকলে নিচে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে। ডিফল্টভাবে এটি বন্ধ থাকে।</span></span>
-        <button class="tk" id="mmReminderBtn" aria-pressed="false">রিমাইন্ডার অফ</button>
-      </div>
-      <div class="zform" style="margin-top:12px">
-        <label>মসজিদের নাম<input type="text" id="mmName" placeholder="যেমন: বায়তুল আমান জামে মসজিদ" /></label>
-        <label>এলাকা / ঠিকানা<input type="text" id="mmArea" placeholder="যেমন: মিরপুর ১০, ঢাকা" /></label>
-        <label>ফজর জামাত<input type="time" id="mmFajr" /></label>
-        <label>যোহর জামাত<input type="time" id="mmDhuhr" /></label>
-        <label>আসর জামাত<input type="time" id="mmAsr" /></label>
-        <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
-        <label>এশা জামাত<input type="time" id="mmIsha" /></label>
-        <label>জুম'আ জামাত<input type="time" id="mmJumuah" /></label>
-      </div>
-      <div class="tk-row" style="margin-top:6px">
-        <span class="nm">ঘোষণার আগাম সময়<span class="sub" style="display:block; font-weight:400; margin-top:3px">জামাতের কত মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে (১–৩০ মিনিট)। এখন: <b id="mmLeadShow">৫ মিনিট আগে</b></span></span>
-        <span style="display:flex; align-items:center; gap:8px">
-          <button type="button" class="tk" id="mmLeadMinus" aria-label="আগাম সময় কমান" style="min-width:44px; padding-left:0; padding-right:0">−</button>
-          <input type="number" id="mmLead" min="1" max="30" step="1" value="5" aria-label="ঘোষণার আগাম মিনিট" style="width:72px; text-align:center" />
-          <button type="button" class="tk" id="mmLeadPlus" aria-label="আগাম সময় বাড়ান" style="min-width:44px; padding-left:0; padding-right:0">+</button>
-          <span class="tm">মিনিট</span>
-        </span>
-      </div>
-      <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
-    </div>
-    <div id="mmDisplay" style="margin-top:12px"></div>
-  </section>
-
-  <!-- ================= FIND MOSQUE ================= -->
-  <section class="view" id="view-findmosque">
-    <h2 class="sec">মসজিদ খুঁজি</h2>
-    <p class="sub">আপনার অবস্থানের কাছাকাছি মসজিদ মানচিত্রে দেখুন — নামাজের সময় বাইরে থাকলেও জামাত খুঁজে পাবেন।</p>
-    <div class="card" style="text-align:center; padding:22px 18px">
-      <p style="margin-top:0">নিচের বোতামে চাপ দিলে মানচিত্রে আপনার এলাকার মসজিদগুলো দেখা যাবে।</p>
-      <p style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:0">
-        <button class="btn gold" id="fmGpsBtn">GPS দিয়ে কাছাকাছি মসজিদ</button>
-        <button class="btn" id="fmCityBtn">বর্তমান জেলায় মসজিদ দেখুন</button>
-      </p>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
-    <div id="famousMosques"></div>
-  </section>
-
-  <!-- ================= BAYAN ================= -->
-  <section class="view" id="view-bayan">
-    <h2 class="sec">বয়ান — লিখিত ও অডিও-ভিডিও বয়ান</h2>
-    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুম'আর বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "ভিডিও ও অডিও বয়ান" অংশে আগের অডিও-ভিডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
-    <div class="seg" role="group" aria-label="বয়ানের ধরন">
-      <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
-      <button type="button" id="btabMedia" aria-pressed="false">ভিডিও ও অডিও বয়ান</button>
-    </div>
-    <div id="bayanWritten"></div>
-    <div id="bayanMedia" class="hidden"><div id="bayanList"></div></div>
-  </section>
-
-  <!-- ================= SUPPORT ================= -->
-  <section class="view" id="view-support">
+t">
     <h2 class="sec">সাপোর্ট — সাহায্য ও যোগাযোগ</h2>
     <div class="card" style="text-align:center; padding:24px 20px">
       <img src="assets/logo-muslimpath-512.png" alt="Muslim Path লোগো" style="width:min(320px,88%); height:auto; border-radius:16px; border:2px solid var(--gold)" />
@@ -372,4 +243,220 @@ ass="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(ক�
       </div>
     </details>
     <details class="acc">
-      <summary>কুরবানির পশু হারিয়ে গ
+      <summary>কুরবানির পশু হারিয়ে গেলে বা মারা গেলে কী করণীয়?</summary>
+      <div class="body">
+        <p>উত্তর: যার ওপর কুরবানি ওয়াজিব, তার কেনা পশু হারিয়ে গেলে বা মারা গেলে তাকে আরেকটি পশু কিনে কুরবানি করতে হবে। পরে হারানো পশুটি পাওয়া গেলে সেটিও জবাই করা তার জন্য উত্তম বিধান অনুযায়ী করণীয় হবে। আর যার ওপর ওয়াজিব ছিল না (নফল কুরবানি), তার পশু হারালে নতুন পশু কেনা জরুরি নয়।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>ভুলে ঈদের নামাজের আগে জবাই হয়ে গেলে কী হবে?</summary>
+      <div class="body">
+        <p>উত্তর: ঈদের নামাজ হয় এমন এলাকায় নামাজের আগে জবাই করলে কুরবানি আদায় হবে না; ওই গোশত নিজে খেতে পারবে, তবে কুরবানির সময়ের মধ্যে আরেকটি পশু কুরবানি করতে হবে। তাই শহরে অবশ্যই ঈদের জামাত শেষ হওয়ার পর জবাই শুরু করতে হবে।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>আকিকার সঙ্গে কি একই পশুতে ভাগ দেওয়া যাবে?</summary>
+      <div class="body">
+        <p>উত্তর: হ্যাঁ, যাবে। গরু, মহিষ বা উটের সাত ভাগের মধ্যে কেউ কুরবানির ভাগ ও কেউ আকিকার ভাগ নিলে উভয়টাই আদায় হবে, কারণ দুটোই আল্লাহর নৈকট্যের ইবাদত। তবে প্রত্যেকের নিয়ত স্পষ্ট থাকতে হবে। (বাহারে শরিয়ত)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>প্রবাসে থেকে দেশে টাকা পাঠিয়ে কুরবানি করানো যাবে কি?</summary>
+      <div class="body">
+        <p>উত্তর: হ্যাঁ, যাবে। নিজে উপস্থিত না থাকলে বিশ্বস্ত কাউকে প্রতিনিধি (ওকিল) বানিয়ে অন্য শহর বা দেশে কুরবানি করানো জায়েজ আছে। তবে খেয়াল রাখতে হবে, যেখানে পশু জবাই হবে সেখানকার হিসাবে কুরবানির সময়ের (১০ জিলহজ ঈদের নামাজের পর থেকে ১২ জিলহজ সূর্যাস্ত) মধ্যেই জবাই হতে হবে। তাই সময়ের ব্যবধান আছে এমন দেশে কুরবানি পাঠালে আগে থেকে সময় হিসাব করে নেওয়া জরুরি। (বাহারে শরিয়ত)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>কুরবানির গোশত ফ্রিজে রেখে অনেকদিন খাওয়া যাবে কি?</summary>
+      <div class="body">
+        <p>উত্তর: হ্যাঁ, যাবে। প্রথম যুগে রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম অভাবের কারণে তিন দিনের বেশি গোশত জমা রাখতে নিষেধ করেছিলেন, পরে সেই নিষেধাজ্ঞা তুলে দিয়ে বলেছেন, “এখন খাও, জমা রাখো এবং সদকা করো।” (সহিহ মুসলিম: ১৯৭১) তাই ফ্রিজে রেখে দীর্ঘদিন খাওয়ায় কোনো অসুবিধা নেই; তবে গরিব-মিসকিনের ভাগ দেওয়ার আগেই সব রেখে দেওয়া অনুচিত।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>জিলহজের চাঁদ দেখার পর কুরবানিদাতার জন্য নখ-চুল কাটা যাবে কি?</summary>
+      <div class="body">
+        <p>উত্তর: কুরবানির নিয়তকারী ব্যক্তির জন্য জিলহজের প্রথম দশকে ঈদের দিন কুরবানি করা পর্যন্ত নখ ও চুল না কাটা মুস্তাহাব। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, তোমাদের কেউ কুরবানির ইচ্ছা করলে সে যেন (দশক শুরু হলে) চুল ও নখ না কাটে। (সহিহ মুসলিম: ১৯৭৭) তবে কেউ ভুলে বা প্রয়োজনে কেটে ফেললে তার কুরবানি বাতিল হবে না; এটি ওয়াজিব নয়, মুস্তাহাব আমল।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>কুরবানি না করে পশুর দামের টাকা গরিবদের সদকা করে দিলে চলবে কি?</summary>
+      <div class="body">
+        <p>উত্তর: না, চলবে না। যার ওপর কুরবানি ওয়াজিব, তাকে পশু জবাই করেই তা আদায় করতে হবে; সমমূল্যের টাকা সদকা করলে ওয়াজিব আদায় হবে না। তবে কেউ অবহেলায় কুরবানির দিনগুলো পার করে ফেললে, তাকে একটি কুরবানির উপযুক্ত পশুর মূল্য সদকা করে দিতে হবে এবং তওবা করতে হবে। (বাহারে শরিয়ত, ফতোয়ায়ে আলমগিরি)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>পরিবারের পক্ষ থেকে একটি ছাগল কুরবানি করলেই কি সবার হয়ে যাবে?</summary>
+      <div class="body">
+        <p>উত্তর: একটি ছাগল বা ভেড়া কেবল একজনের পক্ষ থেকেই কুরবানি হয়। পরিবারের কর্তা নিজের পক্ষ থেকে করলে শুধু তার নিজের ওয়াজিব আদায় হবে; পরিবারের অন্য কোনো প্রাপ্তবয়স্ক সদস্য (যেমন স্ত্রী বা উপার্জনক্ষম সন্তান) নিজে নিসাবের মালিক হলে তার ওপর আলাদা কুরবানি ওয়াজিব হবে। তবে পরিবারের সবাইকে সওয়াবের নিয়তে শরিক করা যায়, যা নফল সওয়াব হিসেবে গণ্য হবে। (ফতোয়ায়ে আলমগিরি)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>কুরবানির গোশত অমুসলিম আত্মীয় বা প্রতিবেশীকে দেওয়া যাবে কি?</summary>
+      <div class="body">
+        <p>উত্তর: হ্যাঁ, যাবে। কুরবানির গোশত অমুসলিম আত্মীয়, প্রতিবেশী বা পরিচিতজনকে হাদিয়া হিসেবে দেওয়া জায়েজ আছে; এতে সম্পর্ক ভালো হয় ও ইসলামের সৌন্দর্য প্রকাশ পায়। তবে যাকাত বা ওয়াজিব সদকার টাকা দেওয়ার বিধান আলাদা, তা শুধু মুসলিম অভাবীদেরই দেওয়া যায়। (বাহারে শরিয়ত)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>পশু কেনার পর বড় কোনো ত্রুটি দেখা দিলে কী করণীয়?</summary>
+      <div class="body">
+        <p>উত্তর: কেনার সময় পশু সুস্থ ছিল, পরে ক্রেতার কোনো দোষ ছাড়াই বড় ত্রুটি (যেমন খোঁড়া হয়ে যাওয়া বা চোখ নষ্ট হওয়া) দেখা দিলে — যার ওপর কুরবানি ওয়াজিব, তাকে সেই পশু বদলে আরেকটি সুস্থ পশু কিনতে হবে। আর যিনি নফল কুরবানি করছেন (ওয়াজিব নয়), তিনি ওই পশু দিয়েই কুরবানি করতে পারবেন। আর কেনার সময়ই ত্রুটি বিদ্যমান থাকলে বিক্রেতার কাছ থেকে পশু ফেরত বা বদলি নেওয়ার অধিকার থাকে। (বাহারে শরিয়ত, ফতোয়ায়ে আলমগিরি)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>কুরবানির জন্য কেনা পশু জবাইয়ের আগে বাচ্চা দিলে কী করতে হবে?</summary>
+      <div class="body">
+        <p>উত্তর: কেনার পর পশু বাচ্চা প্রসব করলে সেই বাচ্চাটিও মায়ের সঙ্গে কুরবানি করে দেওয়া উত্তম; কেউ চাইলে জীবিত অবস্থায় সদকাও করে দিতে পারে, তবে নিজে পালন বা বিক্রি করা যাবে না। আর কুরবানির পশুর দুধ নিজে পান করা মাকরূহ; দুধ দোহন করলে তা গরিবদের সদকা করে দিতে হবে। (ফতোয়ায়ে আলমগিরি)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>মহিলা কি নিজে পশু জবাই করতে পারবেন?</summary>
+      <div class="body">
+        <p>উত্তর: হ্যাঁ, পারবেন। প্রাপ্তবয়স্ক মুসলিম নারী সঠিক নিয়মে বিসমিল্লাহ বলে জবাই করলে সেই পশুর গোশত সম্পূর্ণ হালাল। হজরত কাব ইবনে মালিক রাদিয়াল্লাহু আনহুর এক দাসী পাথর দিয়ে ছাগল জবাই করেছিলেন, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তা খেতে অনুমতি দিয়েছিলেন। (সহিহ বুখারি: ৫৫০৫) তবে কষ্টসাধ্য মনে হলে অন্য কাউকে দিয়ে জবাই করানোই স্বাভাবিক পদ্ধতি।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>ঈদুল আজহার দিন কুরবানির গোশত দিয়ে প্রথম খাবার খাওয়া কি সুন্নাত?</summary>
+      <div class="body">
+        <p>উত্তর: হ্যাঁ, এটি একটি সুন্দর সুন্নাতি আমল। হজরত বুরাইদা রাদিয়াল্লাহু আনহু বর্ণনা করেন, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম ঈদুল ফিতরের দিন কিছু না খেয়ে (নামাজে) বের হতেন না, আর ঈদুল আজহার দিন কুরবানি না করা পর্যন্ত কিছু খেতেন না — অর্থাৎ নিজের কুরবানির গোশত দিয়েই প্রথম আহার করতেন। (সুনানে তিরমিজি: ৫৪২) তবে এটি ওয়াজিব নয়; কারো পক্ষে অপেক্ষা করা কষ্টকর হলে আগে খেয়ে নিলেও কোনো গুনাহ নেই।</p>
+      </div>
+    </details>
+
+    <div class="card">
+      <p>পরিশেষে, কুরবানির আসল উদ্দেশ্য গোশত খাওয়া নয়, বরং আল্লাহর হুকুমের সামনে নিজের ইচ্ছাকে বিসর্জন দেওয়া ও তাকওয়া অর্জন করা। আল্লাহ তাআলা আমাদের সবার কুরবানি কবুল করুন। আমিন।</p>
+    </div>
+</div>
+</section>
+
+  <!-- ================= NOBIDER JIBONI (v4.2 NEW) ================= -->
+  <section class="view" id="view-nobi">
+    <h2 class="sec">নবীদের জীবনী</h2>
+    <p class="sub" id="nobiIntro"></p>
+    <div id="nobiDetail"></div>
+    <div class="slist" id="nobiList"></div>
+  </section>
+</main>
+<nav class="bottomnav" aria-label="নিচের মেনু">
+  <button data-view="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>হোম</span></button>
+  <button data-view="prayer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>নামাযের সময়</span></button>
+  <button data-view="quran" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 7l.9 1.8 2 .3-1.45 1.4.35 2L12 11.6l-1.8.95.35-2L9.1 9.1l2-.3z" fill="currentColor" stroke="none"/></svg><span>কুরআন</span></button>
+  <button data-view="qibla" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.3 4.7-4.7 2.3 2.3-4.7z"/></svg><span>কিবলা</span></button>
+  <button data-view="profile" aria-selected="false" id="bnProfileBtn"><span class="bn-pic" id="bnProfilePic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span>প্রোফাইল</span></button>
+</nav>
+<div id="alarmBanner" class="hidden" role="alert" style="position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:999; width:min(94vw,480px); background:#171410; color:#fff; border:1.5px solid var(--gold); border-radius:16px; padding:16px 18px; box-shadow:0 14px 44px rgba(0,0,0,.45); text-align:center">
+  <div style="font-size:19px; font-weight:700" id="alarmBannerTxt"></div>
+  <p style="margin:12px 0 0"><button class="btn gold" id="alarmBannerStop">বন্ধ করুন</button></p>
+</div>
+<div id="cardModal" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.68); align-items:center; justify-content:center; padding:16px">
+  <div style="background:var(--card); border-radius:18px; padding:16px; max-width:430px; width:100%; text-align:center; max-height:92vh; overflow:auto">
+    <h3 style="margin:0 0 10px">ছবির কার্ড — শেয়ার করুন</h3>
+    <img id="cardImg" alt="আয়াত/হাদিসের ছবির কার্ড" style="width:100%; border-radius:12px; border:1px solid var(--line)" />
+    <p class="sub" style="margin:12px 0 0">কার্ডের ব্যাকগ্রাউন্ড বেছে নিন</p>
+    <div id="cardBgRow" style="display:flex; gap:9px; justify-content:center; flex-wrap:wrap; margin:8px 0 0" role="group" aria-label="কার্ডের ব্যাকগ্রাউন্ড"></div>
+    <p style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0 0">
+      <a class="btn gold" id="cardDownload" download="daily-islam-card.png" style="text-decoration:none">ডাউনলোড করুন</a>
+      <button class="btn" id="cardClose">বন্ধ করুন</button>
+    </p>
+    <p class="sub" style="margin:10px 0 0">ডাউনলোড করা ছবিটি Facebook, WhatsApp বা যেকোনো জায়গায় শেয়ার করতে পারবেন।</p>
+  </div>
+</div>
+
+<footer>
+  <div class="in">
+    <div class="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+    <p class="ftag"><b>Muslim Path</b> — কুরআন, হাদিস, দোয়া ও নামাজের সময়ের বিশ্বস্ত সঙ্গী।</p>
+    <p>কুরআনের বাংলা অনুবাদ: মুহিউদ্দীন খান • তিলাওয়াত: মিশারি রাশিদ আল-আফাসি • নামাজের সময়: আপনার বেছে নেওয়া লোকেশনের স্থানাঙ্ক অনুযায়ী জ্যোতির্বিজ্ঞানের হিসাব (ডিফল্ট: ভাঙা, ফরিদপুর; ইসলামিক ফাউন্ডেশন বাংলাদেশের সময়ের কাছাকাছি; স্থানীয় মসজিদের ঘোষণা অনুসরণ করুন)।</p>
+    <p>আল্লাহ আমাদের সবাইকে কুরআন-সুন্নাহ অনুযায়ী জীবন গড়ার তাওফিক দিন। আমিন।</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<audio id="player" preload="none"></audio>
+<script>
+/* ================= Helpers ================= */
+var BN_D = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN_D[+d]; }); }
+function $(id){ return document.getElementById(id); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function dhakaNow(){ return new Date(new Date().toLocaleString('en-US', { timeZone:'Asia/Dhaka' })); }
+
+/* ================= Bengali calendar (Bangladesh) ================= */
+var BN_MONTHS = ['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+function bengaliDate(d){
+  var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  var startYear = (m > 3 || (m === 3 && day >= 14)) ? y : y - 1;
+  var start = new Date(startYear, 3, 14);
+  var offset = Math.round((new Date(y, m, day) - start) / 86400000);
+  var febYear = startYear + 1;
+  var leap = (febYear % 4 === 0 && febYear % 100 !== 0) || febYear % 400 === 0;
+  var lens = [31,31,31,31,31,31,30,30,30,30, leap ? 30 : 29, 30];
+  var mi = 0; while (offset >= lens[mi]){ offset -= lens[mi]; mi++; }
+  return { day: offset + 1, month: BN_MONTHS[mi], year: startYear - 593 };
+}
+
+var EN_MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var HIJRI_MONTHS_BD = ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+/* Hijri date by Bangladesh local moon sighting: Umm al-Qura minus one day (same method as his blog) */
+function hijriBD(d){
+  try {
+    /* 1.0.0: user Hijri offset (-1/0/+1 day, di_hijri_offset) — the
+       Bangladesh reckoning itself is unchanged; only the displayed
+       date shifts, for users whose local moon sighting differs. */
+    var _off = (typeof window !== 'undefined' && window.__mpHijriOffset) ? window.__mpHijriOffset : 0;
+    var prev = new Date(d.getTime() + (_off - 1) * 86400000);
+    var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' }).formatToParts(prev);
+    var o = {}; parts.forEach(function(p){ o[p.type] = +p.value; });
+    if (!o.month || o.month < 1 || o.month > 12) return null;
+    return { day: o.day, month: HIJRI_MONTHS_BD[o.month - 1], monthNum: o.month, year: o.year };
+  } catch(e){ return null; }
+}
+/* Maghrib-rule Hijri display (Khalilur's design): the Hijri day begins at
+   Maghrib. From Maghrib to midnight the OLD day number is shown struck
+   through in red with the NEW day number beside it, and the month/year are
+   the NEW date's; from midnight to the next Maghrib the date shows plain.
+   Maghrib comes from the same prayerTimes() used everywhere else. */
+var _hjEveCache = null;
+function hijriDateHTML(now){
+  var info = null;
+  try {
+    var c = curLoc();
+    var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate() + '|' + c.lat + '|' + c.lng + '|' + c.tz + '|' + (window.__mpHijriOffset || 0);
+    if (!_hjEveCache || _hjEveCache.key !== key){
+      var t = prayerTimes(now, c.lat, c.lng, c.tz);
+      var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      _hjEveCache = { key: key, magMs: timeToDate(now, t.maghrib).getTime(), oldH: hijriBD(now), newH: hijriBD(tom) };
+    }
+    info = _hjEveCache;
+  } catch(e){ info = null; }
+  var oldH = info ? info.oldH : hijriBD(now);
+  if (!oldH) return '';
+  if (info && info.newH && now.getTime() >= info.magMs){
+    return '<span style="color:#d32f2f;text-decoration:line-through;text-decoration-color:#d32f2f">' + bn(oldH.day) + '</span> ' + bn(info.newH.day) + ' ' + info.newH.month + ' ' + bn(info.newH.year) + ' হিজরি';
+  }
+  return bn(oldH.day) + ' ' + oldH.month + ' ' + bn(oldH.year) + ' হিজরি';
+}
+
+/* ================= Clock & dates ================= */
+function periodWord(h){
+  if (h < 4) return 'রাত';
+  if (h < 6) return 'ভোর';
+  if (h < 11) return 'সকাল';
+  if (h < 15) return 'দুপুর';
+  if (h < 17) return 'বিকেল';
+  if (h < 19) return 'সন্ধ্যা';
+  return 'রাত';
+}
+function fmtClock(d){
+  var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  /* v4.6 (Khalilur): seconds shown the SAME size as hours:minutes —
+     the .wq-sec span is sized 1em by the v4.6 clock CSS block. */
+  return bn(h12) + ':' + bn(pad2(m)) + '<small class="wq-sec">:' + bn(pad2(s)) + '</small> <small>' + periodWord(h) + '</small>';
+}
+function bnSeason(monthName){
+  var map = { 'বৈশাখ':'গ্রীষ্মকাল', 'জ্যৈষ্ঠ':'গ্রীষ্মকাল', 'আষাঢ়':'বর্ষাকাল', 'শ্রাবণ':'বর

@@ -1,256 +1,4 @@
-hild(3), #view-prayer table.ptable.sched td:nth-child(3){ width:40%; }
-  #view-prayer table.ptable.sched td{ font-size:13.5px; }
-  #view-prayer table.ptable.sched td.time{ font-size:13.5px; white-space:nowrap; }
-  #view-prayer table.ptable.sched td.end{ white-space:normal; line-height:1.35; }
-  #view-prayer table.ptable.sched td.end small{ font-size:10.5px; white-space:nowrap; }
-  #view-prayer table.ptable.sched .badge{
-    display:inline-block; white-space:nowrap; font-size:10px; padding:0 6px; line-height:1.7; vertical-align:1px;
-  }
-  /* v4.4 FIX 5+6: the permanent calendar is zoomed out so the WHOLE
-     month — all days and all columns (now incl. সাহরি + ইফতার) — fits
-     the phone width with NO horizontal scrolling. */
-  .caltable th, .caltable td{ padding:2px 2px; font-size:10.5px; }
-  .caltable thead th{ white-space:normal; line-height:1.2; font-size:9.5px; padding:3px 1px; }
-  .caltable td.day{ font-weight:700; }
-  /* v4.4: the alarm rows' azan <select>s sized themselves to their
-     longest option (~323px) and pushed the whole prayer page sideways;
-     cap them so the page never scrolls horizontally. */
-  #view-prayer #alarmRows .tk-row{ flex-wrap:wrap; }
-  #view-prayer #alarmRows .tk-row > span{ min-width:0; max-width:100%; }
-  #view-prayer #alarmRows select{ flex:1 1 128px; min-width:0; max-width:168px; }
-  /* v4.4: with the two year steppers added, keep the calendar head on
-     one line at phone width. */
-  .cal-head{ gap:6px; }
-  .cal-arrow{ width:38px; }
-  .cal-title{ white-space:nowrap; font-size:17.5px; }
-  /* v4.4 FIX 7 (Khalilur): the home tiles' icon chips keep the WHITE
-     theme's vivid colours in EVERY theme — "হোয়াইট থিমে যেমন আছে,
-     ওই রকম"। Tile card surfaces still follow the theme; only the
-     icon chips are pinned (light-theme values, incl. chip shape). */
-  .htile .hic{ border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.18); color:#ffffff; }
-  .hic.c1{ background:#059669; }
-  .hic.c2{ background:#0d9488; }
-  .hic.c3{ background:#2563eb; }
-  .hic.c4{ background:#0284c7; }
-  .hic.c5{ background:#f59e0b; }
-  .hic.c6{ background:#ea580c; }
-  .hic.c7{ background:#e11d48; }
-  .hic.c8{ background:#7c3aed; }
-  /* v4.4 FIX 8 (Khalilur): (a) the footer Bismillah is BLACK in the
-     white theme (a v4.3 rule had turned it gold #fbbf24); dark/green
-     themes keep their gold. (b) The tagline sits on ONE centred line;
-     the bold app name is white on dark/green, black on white. */
-  :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) footer .ar{ color:#000000; }
-  footer p.ftag{ white-space:nowrap; font-size:11px; letter-spacing:-.2px; }
-  footer p.ftag b{ color:#ffffff; }
-  :root[data-theme="light"] footer p.ftag b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) footer p.ftag b{ color:#000000; }
-  /* v4.4 FIX 3 PRO (Khalilur: "আরেকটু প্রফেশনাল"): degree ring with
-     ticks every 15° (long at cardinals) + degree numbers, a needle
-     with a counterweight tail gliding on cumulative rotation, the
-     Kaaba marker as a black-and-gold badge ON the ring, a centred
-     readout (heading / qibla / distance) and a green ALIGNED state. */
-  .compass .dial svg{ position:absolute; inset:0; width:100%; height:100%; }
-  .compass .needle{ transition:transform .15s linear; }
-  .compass .needle::after{
-    content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
-    border:5px solid transparent; border-bottom:0; border-top:17px solid var(--ink-2); opacity:.8;
-  }
-  .compass .qmark .qm-icon{
-    width:37px; height:37px; margin:0 auto; display:grid; place-items:center; font-size:21px;
-    background:#171208; border:2px solid var(--gold); border-radius:50%;
-  }
-  .qread{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:12px; font-size:13.5px; color:var(--ink-2); }
-  .qread b{ color:var(--ink); font-size:15.5px; }
-  .qaligned{ text-align:center; margin:9px 0 0; font-weight:700; font-size:16.5px; color:#15803d; }
-  :root[data-theme="dark"] .qaligned, :root[data-theme="purple"] .qaligned{ color:#4ade80; }
-  .compass.aligned .ring{ border-color:#22c55e; box-shadow:0 0 0 5px rgba(34,197,94,.22), var(--card-shadow); }
-  .compass.aligned .qmark .qm-icon{ border-color:#22c55e; box-shadow:0 0 16px rgba(34,197,94,.7); }
-  .compass.aligned .qmark .qm-lbl{ background:#15803d; border-color:#22c55e; }
-  /* v4.4 FIX 2 EXTENDED (Khalilur's clarification): the HOME screen's
-     চলমান hero card and the home prayer-times block get the same
-     compact treatment as the prayer page — smaller arc and clock,
-     tighter rows — readable, never cramped. */
-  .waqt-card{ padding:1px 6px 2px; border-radius:12px; }
-  .wq-clock{ font-size:14.5px; }
-  .arcwrap{ max-width:106px; }
-  .wq-name{ font-size:clamp(13.5px,3.6vw,16px); }
-  .wq-cd{ font-size:11.5px; }
-  .hero-prayer{ padding:4px 7px 3px; }
-  .hero-prayer .ptable td{ padding:1.2px 4px; }
-  .hero-prayer .ptable td:first-child{ font-size:12px; }
-  .hero-prayer .ptable td.time{ font-size:13px; }
-  .hero-prayer .hp-loc button{ padding:4px 10px; font-size:12px; }
-  /* ==== v4.5 FIX 3 (Khalilur): calendar "today" highlights in the
-     WHITE theme. The Hijri grid's today cell used inline
-     background:var(--gold) — but in the light theme --gold is #111111,
-     so the cell rendered SOLID BLACK with near-black text and the
-     date was invisible. Explicit per-theme colours now: dark/green
-     keep a real gold cell with dark text; light gets a light gold
-     tint with pure black bold text. (Scan of every other
-     var(--gold)-background + dark-text rule — nav tabs, .ptable
-     .badge, .btn.gold, .play.playing, .rtog.on, .wq-live — showed
-     each already has an explicit light-theme override; the theme
-     picker's pressed button did NOT, so it is fixed here too.) ==== */
-  .hj-today{ background:#c9a24b; color:#231a04; font-weight:700; }
-  :root[data-theme="light"] .hj-today, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hj-today{ background:#ffe9a8; color:#000000; }
-  /* Ramadan calendar's today row was rgba(255,255,255,.14) — invisible
-     on white; same light gold tint in the light theme. (The permanent
-     calendar's tr.today is rgba(201,162,75,.22) — already a visible
-     gold tint on white with dark text; verified, left unchanged.) */
-  :root[data-theme="light"] tr.ramtoday td, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) tr.ramtoday td{ background:#ffe9a8; }
-  :root[data-theme="light"] .themepick button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .themepick button[aria-pressed="true"]{ background:linear-gradient(180deg, #fbbf24, #f59e0b); border-color:#f59e0b; color:#3a2503; }
-  /* ==== v4.5 FIX 4 (Khalilur): HOME চলমান card — the TEXTS get a
-     clear step bigger while the card keeps its v4.4 compact
-     footprint (padding grows only slightly). The .waqt-card lives
-     only in the home hero, so the prayer page is untouched. The
-     clock is made harmonious: hour/minute at 18px, the seconds at
-     .82em (~15px — was .68em ≈ 10px and looked tiny), the period
-     word at .72em; tabular digits already apply, so no jitter. ==== */
-  .waqt-card{ padding:4px 8px 5px; }
-  .wq-live{ font-size:12.5px; }
-  .wq-clock{ font-size:18px; }
-  .wq-clock .wq-sec{ font-size:.82em; font-weight:700; opacity:1; }
-  .wq-clock small{ font-size:.72em; }
-  .wq-name{ font-size:clamp(17px,4.4vw,20px); }
-  .wq-cd{ font-size:15px; }
-  .wq-end{ font-size:13px; }
-  .wq-next{ font-size:13px; }
-  .wq-ends{ font-size:12px; }
-  .wq-nafl{ font-size:12.5px; }
-  /* v4.5 FIX 6 (Khalilur): the HOME date sub-line (.hb-sub — the
-     বাংলা + ইংরেজি dates under the Hijri line) wrapped the year
-     (২০২৬) onto a second line at 12.5px (measured 392px of text in
-     a 306px box at 360px viewport). Smaller + tighter so the whole
-     line fits on ONE line; the Hijri line itself is untouched. */
-  .hb-sub{ font-size:10px; letter-spacing:-.4px; }
-  /* v4.5 FIX 8 (Khalilur): GREEN theme — remove the black/dark
-     patches so the theme reads as one clean uniform green. All
-     rules below are GREEN-SCOPED only; dark and light themes are
-     untouched. (1) card shadows were pure black rgba(0,0,0,...) —
-     now deep-green tints. (2) hero/চলমান card shadow likewise.
-     (3) the theme button and refresh button had warm-black
-     translucent backgrounds (visible black circles) — now the
-     theme's own white-glass tint. (4) .btn.gold lost its gold
-     gradient to the green .btn override and showed dark text on
-     flat green — gold restored. (5) toast + alarm banner were
-     near-black #171410 — now deep green. */
-  :root[data-theme="purple"]{ --card-shadow:0 2px 10px rgba(23,5,44,.45), 0 10px 30px rgba(23,5,44,.32); }
-  :root[data-theme="purple"] .waqt-card, :root[data-theme="purple"] .hero-prayer{ box-shadow:0 14px 34px rgba(23,5,44,.5), inset 0 1px 0 rgba(255,255,255,.28); }
-  :root[data-theme="purple"] .htile{ box-shadow:0 4px 12px rgba(23,5,44,.35), inset 0 1px 0 rgba(255,255,255,.16); }
-  :root[data-theme="purple"] .theme-mini, :root[data-theme="purple"] .refresh-btn{ background:rgba(255,255,255,.14); }
-  :root[data-theme="purple"] .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#231a04; border-color:var(--gold); }
-  :root[data-theme="purple"] .toast{ background:#2a0a4a; color:#ffffff; box-shadow:0 10px 30px rgba(23,5,44,.5); }
-  :root[data-theme="purple"] #alarmBanner{ background:#34125e !important; box-shadow:0 14px 44px rgba(23,5,44,.55) !important; }
-  /* ==== v4.6 (Khalilur): চলমান card LIVE CLOCK — noticeably BIGGER
-     so it catches the eye (18px → 26px), and ALL digits the SAME
-     size: hour, minute AND second equal (the seconds span goes to
-     1em, overriding the v4.5 .82em and the older .68em). Only the
-     clock changes — the period word keeps its smaller size, nothing
-     else in the card grows, and the card keeps its compact padding.
-     This block is the LAST word in the stylesheet so it wins over
-     every earlier .wq-clock rule; the single #clock element is
-     rendered by fmtClock() and styled by .wq-clock wherever the
-     চলমান card shows. ==== */
-  .wq-clock{ font-size:26px; }
-  .wq-clock .wq-sec{ font-size:1em; font-weight:700; opacity:1; }
-  /* ==== v4.6 icons update (Khalilur): the home section headings'
-     diamond marks get ONE COLOUR PER SECTION (they were all the
-     same black): এলেম ও আমল green, সেবা blue, বিবিধ deep orange.
-     Scoped to #view-home with the per-section classes on the three
-     home h2.hsec elements, appended at the very end so it wins in
-     every theme; nothing else about the headers changes. ==== */
-  #view-home .hsec.hsec-ilm::before{ background:#059669; border-color:#059669; }
-  #view-home .hsec.hsec-seba::before{ background:#2563eb; border-color:#2563eb; }
-  #view-home .hsec.hsec-bibidh::before{ background:#ea580c; border-color:#ea580c; }
-
-  /* ==== v4.7 (Khalilur): purple-theme uniformity + icon contrast —
-     (1) .ramcd kept its green gradient in every theme; under the purple
-     theme it now uses the purple gradient (the light theme already makes
-     it white; the dark theme keeps its own accent). (2) The violet
-     feature-icon chips (col 8 — দুআ, আমার মসজিদ, রমজান ও রোজা, #7c3aed)
-     blended into the purple tiles; under the purple theme ONLY they get
-     the app's gold gradient so they stay clearly visible. White/black
-     themes keep the violet chip. ==== */
-  :root[data-theme="purple"] .ramcd{ background:linear-gradient(135deg, #6a35ad, #421a75 45%, #220A42); }
-  :root[data-theme="purple"] .htile .hic.c8{ background:linear-gradient(180deg, #e3c878, #c9a24b); }
-  /* ============================================================
-     v4.9 PROFESSIONAL POLISH — one presentation pass over every
-     section: consistent headers, card geometry, typography rhythm,
-     buttons, lists and tables. Presentation only — no content or
-     feature changes; colours come from the theme variables so all
-     four themes inherit it. (Original design, in this app's own
-     style — not copied from any other app.)
-     ============================================================ */
-  h2.sec{ font-size:21px; font-weight:800; letter-spacing:.2px; margin:6px 2px 8px; line-height:1.45; }
-  .sub{ font-size:13.5px; line-height:1.75; }
-  .view p{ line-height:1.8; }
-  .view li{ line-height:1.8; margin-bottom:5px; }
-  .card, .sub-card, .more-card, .section-card, .kitab-card{ border-radius:18px; }
-  .card h3, .sub-card h3, .section-card h3{ font-size:16.5px; font-weight:800; line-height:1.5; margin:0 0 8px; }
-  .btn{ border-radius:999px; font-weight:700; letter-spacing:.2px; padding:10px 18px; }
-  .chip{ border-radius:999px; }
-  .seg{ border-radius:14px; }
-  .seg button{ border-radius:10px; font-weight:700; }
-  input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], select, textarea{ border-radius:12px; padding:10px 12px; }
-  .ptable th, .ptable td{ padding:9px 10px; }
-  details{ border-radius:14px; }
-  details summary{ font-weight:700; line-height:1.6; padding:4px 0; cursor:pointer; }
-  .view > .card, .view > .sub-card, .view > .section-card{ margin-bottom:12px; }
-  .katha{ border-radius:16px; line-height:1.85; }
-
-  /* ================= v4.9 — NEW HOME UI + FOUR THEMES =================
-     Approved samples: sample-home-v3 (design), sample-home-v3-white-navy
-     (white theme hero), sample-home-v3-black (dark = TRUE neutral
-     black), sample-home-v3-dark (purple), sample-home-v3-theme4
-     (রাজকীয় মেরুন — Royal Maroon & Gold). The waqt card becomes the
-     hero: next waqt in large type + gold countdown ring; the home
-     prayer list becomes the 7-cell strip (ফজর, সূর্যোদয়, যোহর, আসর,
-     সূর্যাস্ত, মাগরিব, এশা) overlapping the hero; the daily ayat card
-     takes the gold card; home tiles take the v3 gradient chips. */
-
-  /* ---- dark = true neutral black (app-wide variables) ---- */
-  :root[data-theme="dark"]{
-    --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
-    --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
-    --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
-    --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme]){
-      --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
-      --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
-      --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
-      --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
-    }
-  }
-
-  /* ---- রাজকীয় মেরুন (Royal Maroon & Gold) variables ---- */
-  :root[data-theme="maroon"]{
-    color-scheme:light;
-    --bg:#F6EDDA; --surface:#FFFDF6; --surface-2:#FAF1DC;
-    --ink:#401019; --ink-2:#8A6A52; --line:#EDDCB8; --linkc:#7A1E2B;
-    --gold:#8C6D1F; --gold-2:#57182A; --gold-soft:#F6DC96;
-    --green-950:#2A040B; --green-900:#38060F; --green-800:#4A0A18;
-    --green-700:#5E1220; --green-600:#7A1E2B; --green-500:#8C2434;
-    --card-shadow:0 2px 8px rgba(87,24,42,.08), 0 10px 26px rgba(87,24,42,.08);
-    --danger:#b3372f; --ok:#14663c;
-  }
-  :root[data-theme="maroon"] .hb-main{ color:#57182A; text-shadow:none; }
-  :root[data-theme="maroon"] .hb-sub{ color:#8A6A52; text-shadow:none; }
-  :root[data-theme="maroon"] .hijri-banner{ border-color:#C9A24B; }
-
-  /* ---- hero (waqt card) ---- */
-  .waqt-card{
-    position:relative; overflow:hidden; text-align:left;
-    margin:10px auto 0; padding:18px 18px 44px; border:0; border-radius:28px;
-    background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%);
-    box-shadow:0 14px 30px rgba(8,26,62,.35);
-    backdrop-filter:none;
-  }
-  :root[data-theme="light"] .waqt-card{ background:#ffffff; box-shadow:0 14px 30px rgba(0,0,0,.12); }
-  :root[data-theme="dark"] .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); } }
-  :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box-shadow:0 14px 30px rgba(34,10,66,.35); }
+dow:0 14px 30px rgba(34,10,66,.35); }
   :root[data-theme="maroon"] .waqt-card{ background:linear-gradient(150deg, #38060F 0%, #5E1220 52%, #8C2434 100%); box-shadow:0 14px 30px rgba(56,6,15,.38); }
   .nh-dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.3px); background-size:22px 22px; opacity:.5; }
   .nh-medal{ position:absolute; right:-52px; top:-52px; opacity:.07; }
@@ -762,4 +510,469 @@ hild(3), #view-prayer table.ptable.sched td:nth-child(3){ width:40%; }
   /* ===== 1.0.0 audit additions ===== */
   @font-face{
     font-family:"MPBnDigits";
-    src:url(data:font/woff2;base64,AAEAAAAMAIAAAwBARFNJRwAAAAEAAAeYAAAACE9TLzJy9Wm3AAABSAAAAGBjbWFwAAwKQgAAAcQAAAA0Z2FzcAAAABAAAAeQAAAACGdseWZt/UbIAAACEAAABVhoZWFkE/l+bgAAAMwAAAA2aGhlYQbmAHcAAAEEAAAAJGhtdHgF0QFAAAABqAAAABpsb2NhBmQHwwAAAfgAAAAYbWF4cAAcAUAAAAEoAAAAIG5hbWUABgAAAAAHaAAAAAZwb3N0/58AMgAAB3AAAAAgAAEAAAACAELqOTd6Xw889QAHA+gAAAAA1YOqpQAAAADcC5Cj/Sv+bAYjA5UAAAAGAAIAAAAAAAAAAQAAA5X+aAAABhn9K/vzBiMAAQAAAAAAAAAAAAAAAAAAAAIAAQAAAAsApAAIAJoABQABAA
+    src:url(data:font/woff2;base64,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) format("woff2");
+    font-weight:400 900; font-style:normal; font-display:swap;
+    unicode-range:U+09E6-09EF;
+  }
+  body, button, input, select, textarea, h1, h2, h3, h4{
+    font-family:"MPBnDigits","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+  }
+  .owner-name{ font-family:"MPBnDigits","Noto Serif Bengali","Noto Sans Bengali",serif; }
+  /* Bengali text size: root font-size scale (saved as di_text_scale) */
+  :root{ --mp-ts:1; }
+  :root[data-textscale="s"]{ --mp-ts:.92; font-size:14.7px; }
+  :root[data-textscale="m"]{ --mp-ts:1; font-size:16px; }
+  :root[data-textscale="l"]{ --mp-ts:1.14; font-size:18.2px; }
+  body{ font-size:calc(16px * var(--mp-ts)); }
+  body .sub{ font-size:calc(15px * var(--mp-ts)); }
+  body .card p:not(.sub), body .card li{ font-size:calc(16px * var(--mp-ts)); }
+  body button, body input, body select, body textarea{ font-size:calc(15.5px * var(--mp-ts)); }
+  body .sitem .tt b{ font-size:calc(16.5px * var(--mp-ts)); }
+  /* small-text sweep: places that were <=13px, raised reasonably */
+  body .tile small{ font-size:14px; }
+  body .sitem .tt span{ font-size:14px; }
+  body .hcard .cat{ font-size:13.5px; }
+  body .hcard .cnt{ font-size:14px; }
+  body .hcard .src, body .daily .src{ font-size:14.5px; }
+  body .name-card .n{ font-size:13.5px; }
+  body .dayrow .dt span{ font-size:13px; }
+  body .pstats .st span{ font-size:13.5px; }
+  body .hchip{ font-size:13px; }
+  body .htile{ font-size:14px; }
+  body .bottomnav button{ font-size:13.5px; }
+  body .krow .kname small{ font-size:13px; }
+  body .hb-sub{ font-size:12.5px; }
+  body .nh-label, body .nh-cur{ font-size:13.5px; }
+  body .nh-ring-lab{ font-size:11.5px; }
+  body .wq-live{ font-size:12.5px; }
+  body .wq-ends, body .wq-end, body .wq-next, body .waqt-card .wq-nafl{ font-size:12.5px; }
+  body .hero-prayer .hp-city{ font-size:12.5px; }
+  body .hero-prayer .hp-loc button, body .hero-prayer .hp-foot button{ font-size:13px; }
+  body .pstrip .pn{ font-size:11px; }
+  body .pstrip .pcell .now{ font-size:10.5px; }
+  body .ptable .badge{ font-size:11.5px; }
+  body .caltable th, body .caltable td{ font-size:12px; }
+  body .caltable thead th{ font-size:11px; }
+  body .rtog{ font-size:13.5px; }
+  body footer p.ftag{ font-size:12.5px; }
+  /* audit UI — theme-safe colours only (ink/bg/surface vars invert per theme) */
+  .mp-btn{ background:var(--surface-2); color:var(--ink); border:1.5px solid var(--ink-2);
+    border-radius:12px; padding:11px 16px; font-weight:700; cursor:pointer; }
+  .mp-btn.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .mp-btn:disabled{ opacity:.55; cursor:default; }
+  .mp-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .mp-row .mp-btn{ flex:1 1 150px; }
+  .mp-status{ font-weight:700; }
+  .mp-ok{ color:#12714e; } .mp-bad{ color:#b3372f; } .mp-warn{ color:#9a6206; }
+  :root[data-theme="dark"] .mp-ok, :root[data-theme="purple"] .mp-ok,
+  :root[data-theme="emerald"] .mp-ok, :root[data-theme="coffee"] .mp-ok{ color:#5fc493; }
+  :root[data-theme="dark"] .mp-bad, :root[data-theme="purple"] .mp-bad,
+  :root[data-theme="emerald"] .mp-bad, :root[data-theme="coffee"] .mp-bad{ color:#ff9d94; }
+  :root[data-theme="dark"] .mp-warn, :root[data-theme="purple"] .mp-warn,
+  :root[data-theme="emerald"] .mp-warn, :root[data-theme="coffee"] .mp-warn{ color:#f2c14e; }
+  .mp-pill{ display:inline-block; border:1.5px solid currentColor; border-radius:999px;
+    padding:1px 11px; font-weight:800; font-size:13.5px; white-space:nowrap; }
+  .mp-check-row{ display:flex; gap:12px; align-items:flex-start; padding:14px 2px;
+    border-top:1px solid var(--ink-2); }
+  .mp-check-row:first-of-type{ border-top:0; }
+  .mp-check-row .grow{ flex:1; min-width:0; }
+  .mp-check-row h3{ margin:0 0 4px; font-size:17px; }
+  .mp-check-row p{ margin:0; }
+  .mp-modal{ display:none; position:fixed; inset:0; z-index:1300; background:rgba(6,10,8,.66);
+    align-items:center; justify-content:center; padding:18px; }
+  .mp-modal.open{ display:flex; }
+  .mp-modal-card{ background:var(--surface); color:var(--ink); border:1.5px solid var(--ink-2);
+    border-radius:18px; max-width:440px; width:100%; max-height:92vh; overflow:auto;
+    padding:22px 20px 18px; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  .mp-dots{ display:flex; gap:8px; margin:0 0 14px; }
+  .mp-dots i{ width:34px; height:6px; border-radius:99px; background:var(--ink-2); opacity:.35; }
+  .mp-dots i.on{ opacity:1; background:var(--ink); }
+  .mp-prep label{ display:flex; gap:10px; align-items:flex-start; padding:9px 2px;
+    border-top:1px solid var(--ink-2); cursor:pointer; }
+  .mp-prep label:first-of-type{ border-top:0; }
+  .mp-prep input{ width:20px; height:20px; margin-top:3px; flex:none; }
+  .mp-prep .done span{ text-decoration:line-through; opacity:.75; }
+  .mp-note{ border:1.5px solid var(--ink-2); border-radius:12px; padding:12px 14px; margin-top:12px; }
+  .mp-note p{ margin:0 0 8px; } .mp-note p:last-child{ margin-bottom:0; }
+</style>
+<style>/* contrast-fixes 1.0.0 */
+/* ============================================================
+   Muslim Path 1.0.0 - contrast fixes (prepared, NOT yet applied)
+   Paste as a <style> block AFTER all existing theme blocks
+   (i.e. just before </head>), so these win the cascade.
+   Full audit: contrast-report.md (same folder).
+   Every pair below was < 4.5:1 for normal text before, and is
+   >= 4.5:1 after (ratios in comments: before -> after).
+   ============================================================ */
+
+/* 1. মেরুন (maroon): secondary text --ink-2 was too light on the
+      cream page/surface-2 (.sub 13.5px, tile small, .src, krow small).
+      #8A6A52 -> #7D5E45
+      on --bg #F6EDDA:       4.23 -> 5.07
+      on --surface #FFFDF6:  4.84 -> 5.80
+      on --surface-2 #FAF1DC: 4.38 -> 5.25
+      .hb-sub has the old colour hard-coded (line ~1516), so it is
+      overridden explicitly too. */
+:root[data-theme="maroon"]{ --ink-2:#7D5E45; }
+:root[data-theme="maroon"] .hb-sub{ color:#7D5E45; }
+
+/* 2. মেরুন (maroon): --gold as TEXT (color:var(--gold) headings,
+      12px calendar weekday names, details summary marker) was
+      too light; darkening it alone would strand .rtog.on's dark
+      text on a darker gold, so that pill gets the theme's light
+      gold fill explicitly (same #D9B45C as maroon .btn.gold).
+      --gold #8C6D1F -> #7F6218
+      gold text on --bg:        4.17 -> 4.93
+      gold text on --surface-2: 4.32 -> 5.10
+      gold text on --surface:   5.63 (was 4.77)
+      .rtog.on #241a05 on gold: 3.53 -> 8.68 (on #D9B45C)
+      Maroon .btn.gold / themepick already use an explicit
+      #D9B45C->#B98A2F gradient and are unaffected. */
+:root[data-theme="maroon"]{ --gold:#7F6218; }
+:root[data-theme="maroon"] .rtog.on{
+  background:#D9B45C; border-color:#A87F27; color:#241a05;
+}
+
+/* 3. সবুজ (emerald): --danger was too dark on card surfaces.
+      #e08079 -> #F0A49E
+      on --surface #0B3D2E:   4.38 -> 6.11
+      on --surface-2 #0E4A38: 3.67 -> 5.11
+      on --bg #06231C:        5.96 -> 8.31 */
+:root[data-theme="emerald"]{ --danger:#F0A49E; }
+
+/* 4. সবুজ (emerald): --gold text on --surface-2 only.
+      #C9A24B -> #D0AA55 (slightly lighter gold)
+      on --surface-2: 4.26 -> 4.65; on --surface: 5.09 -> 5.56;
+      on --bg: 6.92 -> 7.56. Dark text on gold buttons also
+      improves: #231a04 on --gold 7.17 -> 7.83. */
+:root[data-theme="emerald"]{ --gold:#D0AA55; }
+
+/* 5. কফি (coffee): --danger on --surface-2 only.
+      #e08079 -> #E68A83
+      on --surface-2 #4A2F16: 4.41 -> 4.87
+      on --surface #3D2712:   5.03 -> 5.56
+      on --bg #241407:        6.39 -> 7.07 */
+:root[data-theme="coffee"]{ --danger:#E68A83; }
+
+/* 6. (Recommended, optional) --card is used in 8 places
+      (.qs-chip, letterGrid tiles, .qshort button, .cal-arrow,
+      .rtog, ...) but never defined, so those backgrounds are
+      transparent and show whatever is behind them. Contrast
+      currently passes either way; defining it as the theme
+      surface makes the tiles/chips look as intended in every
+      theme. Verified after: .qs-letter on surface =
+      সাদা 9.11, কালো 18.88, বেগুনি 15.06, মেরুন 13.15,
+      সবুজ 9.51, কফি 9.76. Drop this block if the transparent
+      look is preferred - nothing else depends on it. */
+:root{ --card:var(--surface); }
+
+</style>
+<style>
+/* 1.0.3 new features (27+filler) */
+/* ===== group A ===== */
+/* ============================================================
+   Muslim Path — Group A (Quran): খতম প্ল্যানার, হিফজ মোড,
+   পড়ার স্ট্রিক ও দৈনিক লক্ষ্য, বিষয়ভিত্তিক আয়াত, অটোস্ক্রল।
+   Paste into a <style> block. Uses theme vars only; borders use
+   --ink-2 (like .afx-card) because --line/--gold are white in the
+   default light theme and would be invisible.
+   ============================================================ */
+
+/* ---------- shared ---------- */
+#f27QuranCards{ margin:14px 0 4px; }
+.f27-card{
+  background:var(--surface); color:var(--ink);
+  border:1.5px solid var(--ink-2); border-radius:16px;
+  box-shadow:var(--card-shadow); padding:16px; margin:0 0 14px;
+}
+.f27-card h3{
+  margin:0; font-size:17.5px; line-height:1.5;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.f27-card h3 svg{ width:20px; height:20px; flex:none; color:var(--ink-2); }
+.f27-sub{ color:var(--ink-2); font-size:13.5px; line-height:1.65; margin:6px 0 10px; }
+.f27-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.f27-row + .f27-row{ margin-top:10px; }
+.f27-spacer{ flex:1; }
+.f27-btn{
+  font:inherit; font-weight:700; font-size:14px; line-height:1.4;
+  border-radius:999px; padding:8px 16px; min-height:2.5rem; cursor:pointer;
+  background:var(--surface); color:var(--ink); border:1.5px solid var(--ink-2);
+  display:inline-flex; align-items:center; gap:7px; justify-content:center;
+}
+.f27-btn svg{ width:17px; height:17px; flex:none; }
+.f27-btn[aria-pressed="true"]{ background:var(--green-700); color:#ffffff; border-color:var(--ink); }
+.f27-btn-primary{ background:var(--green-700); color:#ffffff; border-color:var(--ink); }
+.f27-btn-danger{ background:var(--surface); color:var(--danger); border-color:var(--danger); }
+.f27-btn:disabled{ opacity:.5; cursor:default; }
+.f27-btn:focus-visible, .f27-chip:focus-visible{ outline:2px solid var(--ok); outline-offset:2px; }
+.f27-chip{
+  font:inherit; font-weight:700; font-size:13.5px; line-height:1.4;
+  border-radius:999px; padding:7px 14px; min-height:2.5rem; cursor:pointer;
+  background:var(--surface); color:var(--ink); border:1.5px solid var(--ink-2);
+  display:inline-flex; align-items:center; gap:6px;
+}
+.f27-chip svg{ width:15px; height:15px; flex:none; }
+.f27-chip[aria-pressed="true"]{ background:var(--green-700); color:#ffffff; border-color:var(--ink); }
+.f27-bar{
+  height:12px; border-radius:8px; overflow:hidden;
+  background:var(--surface); border:1.5px solid var(--ink-2);
+}
+.f27-bar > i{ display:block; height:100%; width:0; background:var(--ok); transition:width .4s ease; }
+.f27-statgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+@media (min-width:640px){ .f27-statgrid{ grid-template-columns:repeat(4,1fr); } }
+.f27-stat{ border:1.5px solid var(--ink-2); border-radius:14px; padding:10px 12px; background:var(--surface); }
+.f27-stat b{ font-size:19px; display:block; line-height:1.35; }
+.f27-stat span{ font-size:12.5px; color:var(--ink-2); line-height:1.45; display:block; }
+.f27-field{ display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:14px; }
+.f27-field small{ font-weight:400; color:var(--ink-2); }
+.f27-input{
+  font:inherit; padding:8px 10px; border-radius:10px; min-height:2.5rem;
+  border:1.5px solid var(--ink-2); background:var(--surface); color:var(--ink);
+}
+.f27-note{
+  border:1.5px dashed var(--ink-2); border-radius:12px;
+  padding:10px 12px; margin-top:12px; line-height:1.65; font-size:14.5px;
+}
+.f27-note b{ color:var(--ink); }
+.f27-done-line{ color:var(--ok); font-weight:800; }
+.f27-warn-line{ color:var(--danger); font-weight:700; }
+
+/* ---------- streak ---------- */
+.f27-streak-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  border:1.5px solid var(--ink-2); border-radius:999px;
+  padding:4px 12px; font-size:13px; font-weight:800; color:var(--ink);
+  background:var(--surface); vertical-align:middle;
+}
+.f27-streak-chip svg{ width:15px; height:15px; color:var(--ok); }
+.f27-week{
+  display:grid; grid-template-columns:repeat(7,1fr); gap:8px;
+  align-items:end; margin-top:14px; padding-top:12px;
+  border-top:1.5px dashed var(--ink-2);
+}
+.f27-day{ display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; }
+.f27-day .f27-day-val{ font-size:11.5px; font-weight:700; color:var(--ink-2); line-height:1.3; }
+.f27-day .f27-day-track{
+  width:100%; max-width:34px; height:72px; border-radius:8px;
+  border:1.5px solid var(--ink-2); background:var(--surface);
+  display:flex; align-items:flex-end; overflow:hidden;
+}
+.f27-day .f27-day-fill{ width:100%; background:var(--ok); opacity:.45; min-height:0; transition:height .4s ease; }
+.f27-day.f27-met .f27-day-fill{ opacity:1; }
+.f27-day.f27-today .f27-day-track{ outline:2px solid var(--ok); outline-offset:2px; }
+.f27-day .f27-day-name{ font-size:12px; font-weight:700; color:var(--ink-2); line-height:1.3; }
+.f27-day.f27-today .f27-day-name{ color:var(--ink); }
+
+/* ---------- topics ---------- */
+.f27-topic-list{ display:grid; gap:10px; margin-top:12px; }
+.f27-ayah-item{
+  border:1.5px solid var(--ink-2); border-radius:14px;
+  padding:12px 14px; background:var(--surface);
+}
+.f27-ayah-item .f27-ref{ font-weight:800; font-size:14.5px; }
+.f27-ayah-item .f27-ayah-bn{
+  margin:5px 0 10px; font-size:15px; line-height:1.75; color:var(--ink);
+}
+.f27-ayah-item .f27-ayah-wait{ color:var(--ink-2); font-size:13.5px; }
+.f27-pin-btn[aria-pressed="true"]{ background:var(--green-700); color:#ffffff; border-color:var(--ink); }
+
+/* ---------- reader toolbar (shared mount: #f27ReaderTools) ---------- */
+#f27ReaderTools{
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  margin:10px 0 4px; padding:10px 0;
+  position:sticky; top:0; z-index:60; background:var(--bg);
+  border-top:1.5px dashed var(--ink-2); border-bottom:1.5px dashed var(--ink-2);
+}
+#f27ReaderTools .f27-tool-label{ font-size:13px; font-weight:800; color:var(--ink-2); }
+#f27ReaderTools .f27-speed{ display:inline-flex; gap:4px; }
+#f27ReaderTools .f27-speed .f27-chip{ padding:7px 11px; }
+
+/* ---------- hifz panel + modes ---------- */
+#f27HifzPanel{
+  border:1.5px solid var(--ink-2); border-radius:16px;
+  background:var(--surface); color:var(--ink);
+  padding:14px 16px; margin:10px 0 4px;
+}
+#f27HifzPanel h4{ margin:0 0 4px; font-size:16px; display:flex; align-items:center; gap:8px; }
+#f27HifzPanel h4 svg{ width:19px; height:19px; color:var(--ink-2); }
+.f27-hifz-hidden{
+  filter:blur(10px); opacity:.4; cursor:pointer;
+  -webkit-user-select:none; user-select:none;
+  transition:filter .25s ease, opacity .25s ease;
+}
+.f27-hifz-hidden.f27-revealed{ filter:none; opacity:1; }
+.f27-word{ border-radius:6px; }
+.f27-word-hidden{
+  filter:blur(7px); opacity:.45; cursor:pointer;
+  -webkit-user-select:none; user-select:none;
+  transition:filter .25s ease, opacity .25s ease;
+}
+.f27-word-hidden.f27-revealed{ filter:none; opacity:1; }
+.ayah.f27-focus{ outline:2px solid var(--ok); outline-offset:-2px; border-radius:14px; }
+.ayah.f27-flash{ outline:2px solid var(--ok); outline-offset:-2px; border-radius:14px; }
+
+/* ---------- modal sheet (overlay class is .afx-overlay) ---------- */
+.f27-sheet{
+  background:var(--surface); color:var(--ink);
+  width:100%; max-width:560px; max-height:86vh; overflow:auto;
+  border-radius:20px 20px 0 0; padding:18px; box-sizing:border-box;
+  border-top:2px solid var(--ink-2);
+}
+.f27-sheet h3{ margin:0 0 6px; font-size:17.5px; }
+.f27-sheet p{ margin:0 0 14px; line-height:1.7; color:var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce){
+  .f27-bar > i, .f27-day .f27-day-fill,
+  .f27-hifz-hidden, .f27-word-hidden{ transition:none; }
+}
+
+/* ===== group B ===== */
+/* ============================================================
+   Muslim Path — Group B reader features (4 শব্দে শব্দে অর্থ ·
+   5 তাফসির · 6 উচ্চারণ (সহায়ক) · 22 রঙিন তাজউইদ).
+   Paste into a <style> block. Uses app CSS vars only, except
+   the official AlQuran Cloud tajweed colours (lightened on
+   dark themes so blues/purples stay readable on black).
+   ============================================================ */
+.f27-gb-row{ margin:10px 0 2px; }
+.f27-gb-btns{ display:flex; flex-wrap:wrap; gap:8px; }
+.f27-gb-toggle{ font-size:14.5px; padding:8px 14px; }
+.f27-gb-toggle[aria-pressed="true"]{
+  background:var(--ink); border-color:var(--ink); color:var(--surface);
+}
+.f27-gb-note{ color:var(--ink-2); font-size:13.5px; line-height:1.65; margin:8px 0 0; }
+.f27-gb-credit{ color:var(--ink-2); font-size:12.5px; line-height:1.6; margin:8px 0 0; }
+.f27-gb-loading{ color:var(--ink-2); font-size:14px; margin:8px 0; }
+.f27-gb-err{ color:var(--danger); font-size:14.5px; line-height:1.65; margin:8px 0; }
+.f27-gb-spin{
+  display:inline-block; width:14px; height:14px; margin-right:8px;
+  vertical-align:-2px; border-radius:50%;
+  border:2px solid var(--line); border-top-color:var(--ink);
+  animation:f27-gb-rot .8s linear infinite;
+}
+@keyframes f27-gb-rot{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .f27-gb-spin{ animation:none; } }
+
+/* 6. উচ্চারণ (সহায়ক) */
+.f27-pron{ font-size:17px; line-height:1.9; color:var(--ink); margin:2px 0 6px; }
+.f27-pron-lbl{ color:var(--ink-2); font-size:13px; font-weight:700; }
+
+/* 4. শব্দে শব্দে অর্থ */
+.f27-wbw{ margin:10px 0 4px; }
+.f27-wbw-chips{ display:flex; flex-wrap:wrap; gap:7px; direction:rtl; }
+.f27-wbw-chip{
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  border:1px solid var(--line);
+  border-color:color-mix(in srgb, var(--ink) 22%, transparent);
+  background:var(--surface);
+  background:color-mix(in srgb, var(--ink) 4%, var(--surface));
+  border-radius:11px; padding:6px 10px 5px; min-width:52px;
+}
+.f27-wbw-ar{ font-family:"Amiri",serif; font-size:20px; line-height:1.7; color:var(--ink); }
+.f27-wbw-bn{ font-size:13.5px; line-height:1.5; color:var(--ink-2); text-align:center; }
+
+/* 5. তাফসির */
+.f27-tf-panel{
+  margin-top:10px; padding:12px 14px; border-radius:12px;
+  border:1px dashed var(--line);
+  border-color:color-mix(in srgb, var(--ink) 30%, transparent);
+  background:var(--surface);
+  background:color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.f27-tf-sel{ justify-content:flex-start; margin-bottom:10px; }
+.f27-tf-sel button[aria-pressed="true"]{
+  background:var(--ink); border-color:var(--ink); color:var(--surface);
+}
+.f27-tf-body{ font-size:15.5px; line-height:1.85; color:var(--ink); }
+.f27-tf-body p{ margin:0 0 10px; }
+.f27-tf-body p:last-child{ margin-bottom:0; }
+
+/* 22. রঙিন তাজউইদ — legend card */
+.f27-gb-legend{ margin-top:10px; padding:12px 14px; }
+.f27-gb-legend-title{ margin:0 0 8px; font-weight:800; font-size:15px; color:var(--ink); }
+.f27-gb-legend-items{ display:flex; flex-wrap:wrap; gap:7px 16px; }
+.f27-gb-legend-item{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:13.5px; color:var(--ink-2);
+}
+.f27-gb-dot{
+  width:13px; height:13px; border-radius:50%; flex:none;
+  background:currentColor;
+  border:1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+/* Tajweed rule colours (AlQuran Cloud legend, light theme) */
+.f27-tj-h{ color:var(--f27c-h,#AAAAAA); }
+.f27-tj-s{ color:var(--f27c-s,#AAAAAA); }
+.f27-tj-l{ color:var(--f27c-l,#AAAAAA); }
+.f27-tj-n{ color:var(--f27c-n,#537FFF); }
+.f27-tj-p{ color:var(--f27c-p,#4050FF); }
+.f27-tj-m{ color:var(--f27c-m,#000EBC); }
+.f27-tj-o{ color:var(--f27c-o,#2144C1); }
+.f27-tj-q{ color:var(--f27c-q,#DD0008); }
+.f27-tj-c{ color:var(--f27c-c,#D500B7); }
+.f27-tj-f{ color:var(--f27c-f,#9400A8); }
+.f27-tj-w{ color:var(--f27c-w,#58B800); }
+.f27-tj-i{ color:var(--f27c-i,#26BFFD); }
+.f27-tj-a{ color:var(--f27c-a,#169777); }
+.f27-tj-u{ color:var(--f27c-u,#169200); }
+.f27-tj-d{ color:var(--f27c-d,#A1A1A1); }
+.f27-tj-b{ color:var(--f27c-b,#A1A1A1); }
+.f27-tj-g{ color:var(--f27c-g,#FF7E1E); }
+/* Dark themes: lighten blues/purples/reds so they read on black */
+:root[data-theme="dark"], :root[data-theme="purple"],
+:root[data-theme="maroon"], :root[data-theme="emerald"],
+:root[data-theme="coffee"]{
+  --f27c-h:#BDBDBD; --f27c-s:#BDBDBD; --f27c-l:#BDBDBD;
+  --f27c-n:#8FB0FF; --f27c-p:#7C8CFF; --f27c-m:#6E7BFF; --f27c-o:#6E93FF;
+  --f27c-q:#FF6B6B; --f27c-c:#FF5FD2; --f27c-f:#C86BFF; --f27c-w:#8FE388;
+  --f27c-i:#5FD4FF; --f27c-a:#2FD3A6; --f27c-u:#5FD35F;
+  --f27c-d:#BDBDBD; --f27c-b:#BDBDBD; --f27c-g:#FFA04D;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --f27c-h:#BDBDBD; --f27c-s:#BDBDBD; --f27c-l:#BDBDBD;
+    --f27c-n:#8FB0FF; --f27c-p:#7C8CFF; --f27c-m:#6E7BFF; --f27c-o:#6E93FF;
+    --f27c-q:#FF6B6B; --f27c-c:#FF5FD2; --f27c-f:#C86BFF; --f27c-w:#8FE388;
+    --f27c-i:#5FD4FF; --f27c-a:#2FD3A6; --f27c-u:#5FD35F;
+    --f27c-d:#BDBDBD; --f27c-b:#BDBDBD; --f27c-g:#FFA04D;
+  }
+}
+
+/* ===== group C ===== */
+/* ============================================================
+   Muslim Path — Group C (prayer / amal) feature styles
+   Features: 1 qaza, 9 qasr, 10 excused break, 11 monthly image,
+   15 detailed prayer tracker, 18 nafal live guide,
+   19 sunnah fasting, 26 muhasaba.
+   Paste inside the existing <style> (or a new <style> in <head>).
+   Uses ONLY the approved CSS vars; all classes are gc- prefixed
+   so nothing here can collide with the existing stylesheet.
+   ============================================================ */
+
+.gc-card{ margin-top:14px; }
+.gc-card h3{ margin:0 0 6px; }
+.gc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.gc-head h3{ margin:0; }
+.gc-sub{ color:var(--ink-2); font-size:14.5px; margin:4px 0 10px; }
+.gc-note{ color:var(--ink-2); font-size:13.5px; margin:10px 0 0; line-height:1.75; }
+.gc-src{ color:var(--ink-2); font-size:13px; margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px; line-height:1.8; }
+.gc-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.gc-row + .gc-row{ margin-top:10px; }
+.gc-grow{ flex:1 1 auto; min-width:0; }
+.gc-end{ margin-left:auto; }
+.gc-hr{ border:0; border-top:1px solid var(--line); margin:14px 0; }
+.gc-ic{ width:20px; height:20px; flex:0 0 auto; vertical-align:-4px; }
+.gc-ic svg{ width:20px; height:20px; display:block; }
+
+/* badges / pills */
+.gc-badge{ display:inline-block; border:1.5px solid var(--gold); background:var(--surface); color:var(--ink);
+  border-radius:999px; padding:1px 10px; font-size:12.5px; font-weight:700; white-space:nowrap; }
+.gc-badge.gc-on{ border-color:var(--ok); color:var(--ok); }
+.gc-badge.gc-warn{ border-color:var(--danger); color:var(--danger); }
+
+/* progress bar */
+.gc-bar{ height:12px; border-radius:99px; background:var(--bg); border:1px solid var(--line); overflow:hidden; margin-top:6px; }
+.gc-bar i{ display:block; height:100%; width:0; background:var(--gold); border-radius:99px; transition:width .3s ease; }
+.gc-bar-lbl{ display:flex; just

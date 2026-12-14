@@ -1,588 +1,477 @@
-'আনি': ['শরহে বেকায়া জামাত'],
-  'শরহে বেকায়া খণ্ড ১': ['শরহে বেকায়া জামাত'],
-  'শরহে বেকায়া খণ্ড ২': ['শরহে বেকায়া জামাত'],
-  'মাকামাতে হারিরী': ['শরহে বেকায়া জামাত'],
-  'ইসলামী অর্থনীতি': ['জালালাইন জামাত'],
-  'শরহুল আকায়েদ খণ্ড ১': ['মিশকাত জামাত'],
-  'শরহুল আকায়েদ খণ্ড ২': ['মিশকাত জামাত'],
-  'নুখবাতুল ফিকার': ['মিশকাত জামাত'],
-  'মুয়াত্তা ইমাম মুহাম্মদ': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'বেহেশতী গাওহার': ['তাইসির জামাত', 'মিজান জামাত'],
-  'পাঞ্জেগঞ্জ': ['নাহবেমির জামাত'],
-  'ইলমুস সরফ': ['নাহবেমির জামাত'],
-  'মালাবুদ্দা মিনহু': ['নাহবেমির জামাত'],
-  'তারিখে মিল্লাত (২য় খণ্ড)': ['কাফিয়া জামাত'],
-  'সিরাজী': ['শরহে বেকায়া জামাত'],
-  'আল ফাউজুল কাবির': ['জালালাইন জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ১': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ২': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৩': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৪': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৫': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৬': ['মিশকাত জামাত'],
-  'মিশকাতুল মাসাবিহ খণ্ড ৭': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ১': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ২': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৩': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৪': ['জালালাইন জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৫': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৬': ['মিশকাত জামাত'],
-  'আশরাফুল হিদায়া খণ্ড ৯': ['মিশকাত জামাত'],
-  'নুরুল ইজাহ': ['হেদায়াতুন্নাহু জামাত'],
-  'আকীদাতুত তাহাবী': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ১': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ২': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৩': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৪': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৫': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৬': ['জালালাইন জামাত'],
-  'তাফসিরে জালালাইন খণ্ড ৭': ['জালালাইন জামাত'],
-  'হেদায়েতুন নাহু': ['হেদায়াতুন্নাহু জামাত'],
-  'কাফিয়া': ['কাফিয়া জামাত'],
-  'মিযানুস সরফ': ['মিজান জামাত'],
-  'তালিমুল ইসলাম': ['তাইসির জামাত'],
-  'নুরুল আনওয়ার (কিতাবুল্লাহ)': ['শরহে বেকায়া জামাত'],
-  'নুরুল আনওয়ার (কিতাবুস সুন্নাহ)': ['জালালাইন জামাত'],
-  /* v5.1 (2026-12-08): Kitab audit additions */
-  'নাহবেমির': ['নাহবেমির জামাত'],
-  'মুখতাসারুল কুদুরী': ['হেদায়াতুন্নাহু জামাত'],
-  'মুয়াত্তা ইমাম মালিক খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'মুয়াত্তা ইমাম মালিক খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'শরহু মাআনিল আসার খণ্ড ১': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'শরহু মাআনিল আসার খণ্ড ২': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'শরহু মাআনিল আসার খণ্ড ৩': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'শরহু মাআনিল আসার খণ্ড ৪': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'শরহু মাআনিল আসার খণ্ড ৫': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'শামায়েলে তিরমিযি': ['দাওরায়ে হাদিস (তাকমিল)'],
-  'মুখতারাত (১ম খণ্ড)': ['শরহে বেকায়া জামাত'],
-  'মুখতারাত (২য় খণ্ড)': ['জালালাইন জামাত'],
-  'ইসলামি তাহযিব': ['তাইসির জামাত'],
-  'রিয়াদুস সালেহিন খণ্ড ১': ['জালালাইন জামাত'],
-  'রিয়াদুস সালেহিন খণ্ড ২': ['জালালাইন জামাত'],
-  'রিয়াদুস সালেহিন খণ্ড ৩': ['জালালাইন জামাত'],
-  'রিয়াদুস সালেহিন খণ্ড ৪': ['জালালাইন জামাত'],
- 'আঁধার রাতের বন্দিনী খণ্ড ১': ['উপন্যাস'],
- 'আঁধার রাতের বন্দিনী খণ্ড ২': ['উপন্যাস'],
- 'আঁধার রাতের বন্দিনী খণ্ড ৩': ['উপন্যাস'],
- 'আঁধার রাতের বন্দিনী খণ্ড ৪': ['উপন্যাস'],
- 'আঁধার রাতের বন্দিনী খণ্ড ৫': ['উপন্যাস'],
- 'সীমান্ত ঈগল': ['উপন্যাস'],
- 'হেজাযের কাফেলা': ['উপন্যাস'],
- 'কায়সার ও কিসরা': ['উপন্যাস'],
- 'মুহম্মদ ইবন কাসিম': ['উপন্যাস'],
- 'ভেঙে গেল তলোয়ার': ['উপন্যাস'],
- 'খুন রাঙা পথ': ['উপন্যাস'],
- 'ইউসুফ বিন তাশফিন': ['উপন্যাস'],
- 'আখেরি চটান': ['উপন্যাস'],
- 'দাস্তানে মুজাহিদ': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ১': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ২': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ৩': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ৪': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ৫': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ৬': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ৭': ['উপন্যাস'],
- 'ঈমানদীপ্ত দাস্তান খণ্ড ৮': ['উপন্যাস'],
- 'নাঙ্গা তলোয়ার খণ্ড ১': ['উপন্যাস'],
- 'নাঙ্গা তলোয়ার খণ্ড ২': ['উপন্যাস'],
- 'নাঙ্গা তলোয়ার খণ্ড ৩ ও ৪ (একত্রে)': ['উপন্যাস'],
- 'নাঙ্গা তলোয়ার খণ্ড ৫': ['উপন্যাস'],
- 'নাঙ্গা তলোয়ার খণ্ড ৬': ['উপন্যাস'],
- 'ভারত অভিযান খণ্ড ১': ['উপন্যাস'],
- 'ভারত অভিযান খণ্ড ২': ['উপন্যাস'],
- 'ভারত অভিযান খণ্ড ৩': ['উপন্যাস'],
- 'ভারত অভিযান খণ্ড ৪': ['উপন্যাস'],
- 'ভারত অভিযান খণ্ড ৫': ['উপন্যাস'],
- 'অনিঃশেষ আলো খণ্ড ১': ['উপন্যাস'],
- 'অনিঃশেষ আলো খণ্ড ২': ['উপন্যাস'],
- 'অনিঃশেষ আলো খণ্ড ৩': ['উপন্যাস'],
- 'অনিঃশেষ আলো খণ্ড ৪': ['উপন্যাস'],
- 'হেজায়ের তুফান খণ্ড ১': ['উপন্যাস'],
- 'হেজায়ের তুফান খণ্ড ২': ['উপন্যাস'],
- 'শয়তানের বেহেশত খণ্ড ১': ['উপন্যাস'],
- 'শয়তানের বেহেশত খণ্ড ২': ['উপন্যাস'],
- 'শেষ আঘাত খণ্ড ১': ['উপন্যাস'],
- 'শেষ আঘাত খণ্ড ২': ['উপন্যাস'],
- 'শেষ আঘাত খণ্ড ৩': ['উপন্যাস'],
- 'শেষ আঘাত খণ্ড ৪': ['উপন্যাস'],
- 'স্পেনের রূপসী কন্যা খণ্ড ১': ['উপন্যাস'],
- 'স্পেনের রূপসী কন্যা খণ্ড ২': ['উপন্যাস'],
- 'আন্দালুসিয়ার সমুদ্র সৈকতে': ['উপন্যাস'],
- 'আরব কন্যার আর্তনাদ': ['উপন্যাস'],
- 'দামেশকের কারাগারে': ['উপন্যাস'],
- 'কাল নাগিনী': ['উপন্যাস'],
- 'প্রেম যুদ্ধ': ['উপন্যাস'],
- 'পীর ও পুলিশ': ['উপন্যাস'],
- 'সিংহশাবক': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১ – গাজী সালাহউদ্দীনের দুঃসাহসিক অভিযান': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২ – সালাহউদ্দীন আয়ুবীর কমান্ডো অভিযান': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৩ – সুবাক দুর্গে আক্রমণ': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৪ – ভয়ংকর ষড়যন্ত্র': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৫ – ভয়াল রজনী': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৬ – আবারো সংঘাত': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৭ – দূর্গ পতন': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৮ – ফেরাউনের গুপ্তধন': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৯ – উপকূলে সংঘর্ষ': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১০ – সর্প কেল্লার খুনী': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১১ – চারদিকে চক্রান্ত': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১২ – গোপন বিদ্রোহী': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১৩ – পাপের ফল': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১৪ – তুমুল লড়াই': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১৫ – উমরু দরবেশ': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১৬ – টার্গেট ফিলিস্তিন': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১৭ – গাদ্দার': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১৮ – বিষাক্ত ছোবল': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ১৯ – খুনী চক্রের আস্তানায়': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২০ – পাল্টা ধাওয়া': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২১ – ধাপ্পাবাজ': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২২ – হেমসের যোদ্ধা': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৩ – ইহুদী কন্যা': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৪ – সামনে বৈরুত': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৫ – দুর্গম পাহাড়': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৬ – ভন্ডপীর': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৭ – ছোট বেগম': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৮ – রক্তস্রোত': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৯ – রিচার্ডের নৌবহর': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ৩০ – মহাসমর': ['উপন্যাস'],
- 'তারিক ইবনে যিয়াদ': ['উপন্যাস'],
- 'আরব দূহিতা': ['উপন্যাস'],
- 'আফ্রিকার দুলহান': ['উপন্যাস'],
- 'ইসাবেলা': ['উপন্যাস'],
- 'মরুসিংহ': ['উপন্যাস'],
- 'গজনবীর দেশ থেকে সোমনাথের পথে': ['উপন্যাস'],
- 'বিষাদ সিন্ধু': ['উপন্যাস'],
-};
-var kitabClass = null;
-var kitabOpenIdx = -1;
-window.kitabClassOpen = false;
-function kitabClassesOf(k){ var c = KITAB_CLASS_OF[k.t]; return c ? c.slice() : []; }
-function kitabClassOf(k){ var c = kitabClassesOf(k); return c.length ? c[0] : null; }
-window.kitabCloseClass = function(){ kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); };
-kitabRefreshLocal(false);
-/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
-   archive.org does NOT send CORS headers for its PDF files, so the PDFs
-   themselves cannot be fetched into the app. The reader therefore uses
-   archive.org's BookReader page images (the same scans the PDFs were
-   made from): page images load as plain <img> (no CORS needed) and, for
-   offline use, are stored in Cache Storage ('di-kitab-v2') through
-   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
-   whose page images archive.org does not provide. */
-var KITAB_CACHE = 'di-kitab-v2';
-var kitabTab = 'all', kitabAuthor = '';
-var kitabDl = {}, kitabProg = {}, kitabBmk = {};
-try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk_v2') || '{}'); } catch (e) { kitabBmk = {}; }
-try { kitabDl = JSON.parse(localStorage.getItem('di_kitab_dl_v2') || '{}'); } catch (e) { kitabDl = {}; }
-function kitabSaveDl(){ try { localStorage.setItem('di_kitab_dl_v2', JSON.stringify(kitabDl)); } catch (e) {} }
-function kitabSaveBmk(){ try { localStorage.setItem('di_kitab_bmk_v2', JSON.stringify(kitabBmk)); } catch (e) {} }
-function kitabSrc(k){
-  if (k.pdfs) return k.pdfs.slice();
-  if (k.pdf) return [k.pdf];
-  var p = KITAB_PDF[k.t];
-  if (!p) return null;
-  return p.pdfs ? p.pdfs.slice() : [p.pdf];
+র অংশ; অতিথির বিশেষ আপ্যায়ন এক দিন ও এক রাত, আর মেহমানদারির মেয়াদ তিন দিন — এর বেশি হলে তা অতিথির পক্ষ থেকে সদকা হিসেবে গণ্য হয়।', s:'সহিহ বুখারি: ৬১৩৫; সহিহ মুসলিম: ৪৮', h:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ جَائِزَتَهُ قَالُوا وَمَا جَائِزَتُهُ يَا رَسُولَ اللَّهِ قَالَ يَوْمٌ وَلَيْلَةٌ وَالضِّيَافَةُ ثَلَاثَةُ أَيَّامٍ فَمَا كَانَ وَرَاءَ ذَلِكَ فَهُوَ صَدَقَةٌ عَلَيْهِ', hm:'যে ব্যক্তি আল্লাহ ও আখিরাতের দিনে বিশ্বাস করে, সে যেন তার অতিথিকে সম্মান করে তার প্রাপ্য আপ্যায়ন দেয়। সাহাবিগণ বললেন: হে আল্লাহর রাসূল! তার প্রাপ্য কী? তিনি বললেন: এক দিন ও এক রাত (বিশেষ আপ্যায়ন); আর মেহমানদারি তিন দিন — এর বেশি হলে তা তার জন্য সদকা।' }
+];
+var RAMADAN_HADITH = [
+ { t:'রমজান এলে রহমতের দরজা খোলা হয়', d:'রমজান মাস শুরু হলেই আসমানের দরজাগুলো খুলে দেওয়া হয়, জাহান্নামের দরজাগুলো বন্ধ করে দেওয়া হয় এবং শয়তানদের শৃঙ্খলাবদ্ধ করা হয়। তাই এই মাসে নেক আমল করা সহজ হয় — এই সুযোগ কাজে লাগিয়ে ইবাদতে মনোযোগ বাড়ানো উচিত।', s:'সহিহ বুখারি: ১৮৯৯; সহিহ মুসলিম: ১০৭৯', h:'إِذَا دَخَلَ شَهْرُ رَمَضَانَ فُتِّحَتْ أَبْوَابُ السَّمَاءِ وَغُلِّقَتْ أَبْوَابُ جَهَنَّمَ وَسُلْسِلَتِ الشَّيَاطِينُ', hm:'যখন রমজান মাস আসে, আসমানের দরজাগুলো খুলে দেওয়া হয়, জাহান্নামের দরজাগুলো বন্ধ করে দেওয়া হয় এবং শয়তানদের শৃঙ্খলে আবদ্ধ করা হয়।' },
+ { t:'রোজাদারের দুটি আনন্দ', d:'রোজাদারের জন্য দুটি বিশেষ আনন্দের মুহূর্ত রয়েছে — একটি ইফতারের সময়, অপরটি কিয়ামতে আল্লাহর সঙ্গে সাক্ষাতের সময়। আর রোজাদারের মুখের গন্ধ আল্লাহর কাছে মেশকের সুগন্ধির চেয়েও প্রিয়।', s:'সহিহ বুখারি: ১৯০৪', h:'وَالَّذِي نَفْسُ مُحَمَّدٍ بِيَدِهِ لَخُلُوفُ فَمِ الصَّائِمِ أَطْيَبُ عِنْدَ اللَّهِ مِنْ رِيحِ الْمِسْكِ لِلصَّائِمِ فَرْحَتَانِ يَفْرَحُهُمَا إِذَا أَفْطَرَ فَرِحَ وَإِذَا لَقِيَ رَبَّهُ فَرِحَ بِصَوْمِهِ', hm:'সেই সত্তার শপথ, যাঁর হাতে মুহাম্মদের প্রাণ! রোজাদারের মুখের গন্ধ আল্লাহর কাছে মেশকের সুগন্ধির চেয়েও অধিক প্রিয়। রোজাদারের জন্য দুটি আনন্দ রয়েছে, যা সে লাভ করবে: যখন সে ইফতার করে, তখন আনন্দিত হয়; আর যখন সে তার রবের সঙ্গে সাক্ষাৎ করবে, তখন তার রোজার কারণে আনন্দিত হবে।' },
+ { t:'রোজা জাহান্নাম থেকে ঢাল', d:'রোজা গুনাহ ও জাহান্নামের আগুন থেকে রক্ষাকারী ঢালস্বরূপ। তাই রোজা অবস্থায় অশ্লীল কথা ও মূর্খতাসুলভ আচরণ থেকে বিরত থাকতে হয়; কেউ ঝগড়া বা গালাগালি করতে এলে "আমি রোজাদার" বলে সরে যেতে হয়।', s:'সহিহ বুখারি: ১৮৯৪', h:'الصِّيَامُ جُنَّةٌ فَلَا يَرْفُثْ وَلَا يَجْهَلْ وَإِنِ امْرُؤٌ قَاتَلَهُ أَوْ شَاتَمَهُ فَلْيَقُلْ إِنِّي امْرُؤٌ صَائِمٌ مَرَّتَيْنِ', hm:'রোজা হলো ঢাল। (রোজা অবস্থায়) কেউ যেন অশ্লীল কথা না বলে এবং মূর্খের মতো আচরণ না করে। আর কোনো ব্যক্তি যদি তার সঙ্গে ঝগড়া করে বা তাকে গালি দেয়, তাহলে সে যেন দুবার বলে: "আমি রোজাদার ব্যক্তি।"' },
+ { t:'রোজাদারদের জন্য রাইয়ান দরজা', d:'জান্নাতে "রাইয়ান" নামে একটি বিশেষ দরজা রয়েছে, যা দিয়ে শুধু রোজাদাররাই প্রবেশ করবে। রোজাদাররা সবাই প্রবেশ শেষ করলে দরজাটি বন্ধ করে দেওয়া হবে — এ হলো রোজাদারদের জন্য আল্লাহর বিশেষ সম্মান।', s:'সহিহ বুখারি: ১৮৯৬', h:'إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ لَا يَدْخُلُ مِنْهُ أَحَدٌ غَيْرُهُمْ يُقَالُ أَيْنَ الصَّائِمُونَ فَيَقُومُونَ لَا يَدْخُلُ مِنْهُ أَحَدٌ غَيْرُهُمْ فَإِذَا دَخَلُوا أُغْلِقَ فَلَمْ يَدْخُلْ مِنْهُ أَحَدٌ', hm:'জান্নাতে একটি দরজা আছে, যার নাম "রাইয়ান"। কিয়ামতের দিন রোজাদাররা সেই দরজা দিয়ে প্রবেশ করবে; তারা ছাড়া অন্য কেউ তা দিয়ে প্রবেশ করতে পারবে না। বলা হবে: রোজাদাররা কোথায়? তখন তারা দাঁড়িয়ে যাবে; তারা ছাড়া কেউ তা দিয়ে প্রবেশ করবে না। তারা প্রবেশ করলে দরজাটি বন্ধ করে দেওয়া হবে, ফলে আর কেউ তা দিয়ে প্রবেশ করতে পারবে না।' },
+ { t:'ঈমানসহ রোজায় আগের গুনাহ মাফ', d:'যে ব্যক্তি ঈমানের সঙ্গে এবং শুধু আল্লাহর সওয়াবের আশায় রমজানের রোজা রাখে, তার আগের সব (সগিরা) গুনাহ মাফ করে দেওয়া হয়। তাই লোকদেখানোর জন্য নয়, আন্তরিক নিয়ত ও ইখলাসের সঙ্গে রোজা রাখা জরুরি।', s:'সহিহ বুখারি: ১৯০১', h:'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', hm:'যে ব্যক্তি ঈমানের সঙ্গে ও সওয়াবের আশায় রমজানের রোজা রাখল, তার আগের সব গুনাহ মাফ করে দেওয়া হলো।' },
+ { t:'লাইলাতুল কদর অন্বেষণ', d:'লাইলাতুল কদর হাজার মাসের চেয়ে উত্তম রাত; এই রাতটি রমজানের শেষ দশকের বেজোড় রাতগুলোতে (২১, ২৩, ২৫, ২৭, ২৯) খুঁজতে হয়। তাই শেষ দশকের প্রতিটি রাতেই — বিশেষ করে বেজোড় রাতগুলোতে — বেশি বেশি নামাজ, তিলাওয়াত ও দোয়া করা উচিত।', s:'সহিহ বুখারি: ২০১৭', h:'تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الْأَوَاخِرِ مِنْ رَمَضَانَ', hm:'তোমরা রমজানের শেষ দশকের বেজোড় রাতগুলোতে লাইলাতুল কদর অন্বেষণ করো।' },
+ { t:'রোজাদারকে ইফতার করানোর সওয়াব', d:'কোনো রোজাদারকে ইফতার করালে ইফতারদানকারীও রোজাদারের সমান সওয়াব পায়, অথচ রোজাদারের সওয়াব থেকে কিছুই কমে না। সামান্য খেজুর বা এক গ্লাস পানি দিয়েও এই সওয়াব অর্জন করা যায়।', s:'সুনানে তিরমিযি: ৮০৭', h:'مَنْ فَطَّرَ صَائِمًا كَانَ لَهُ مِثْلُ أَجْرِهِ غَيْرَ أَنَّهُ لَا يَنْقُصُ مِنْ أَجْرِ الصَّائِمِ شَيْئًا', hm:'যে ব্যক্তি কোনো রোজাদারকে ইফতার করাল, সে তার (রোজাদারের) সমান সওয়াব পাবে; তবে রোজাদারের সওয়াব থেকে কিছুই কমানো হবে না।' },
+ { t:'শেষ দশকে ইবাদতে কোমর বাঁধা', d:'রমজানের শেষ দশক শুরু হলে রাসূলুল্লাহ ﷺ ইবাদতে পূর্ণ মনোযোগ দিতেন — রাত জেগে ইবাদত করতেন এবং পরিবারের লোকদেরও জাগিয়ে দিতেন। তাঁর সুন্নাত অনুসরণ করে এই দশকে ইতিকাফ করা ও পরিবারসহ ইবাদতে সময় বাড়ানো উত্তম।', s:'সহিহ বুখারি: ২০২৪', h:'كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا دَخَلَ الْعَشْرُ شَدَّ مِئْزَرَهُ وَأَحْيَا لَيْلَهُ وَأَيْقَظَ أَهْلَهُ', hm:'নবী ﷺ-এর অভ্যাস ছিল, যখন (রমজানের) শেষ দশক শুরু হতো, তিনি কোমর বেঁধে নিতেন (ইবাদতে পূর্ণ উদ্যম নিতেন), রাত জেগে ইবাদত করতেন এবং তাঁর পরিবারের লোকদেরও জাগিয়ে দিতেন।' },
+ { t:'রমজানে উমরা হজের সমান', d:'রমজান মাসে উমরা আদায় করলে একটি হজের সমান সওয়াব পাওয়া যায়। সামর্থ্য থাকলে রমজানে উমরার পরিকল্পনা করা অত্যন্ত ফজিলতপূর্ণ আমল, তবে এটি ফরজ হজের বিকল্প নয়।', s:'সহিহ বুখারি: ১৭৮২', h:'فَإِنَّ عُمْرَةً فِي رَمَضَانَ تَقْضِي حَجَّةً أَوْ حَجَّةً مَعِي', hm:'কেননা রমজানে একটি উমরা একটি হজের সমান (সওয়াবের দিক থেকে) — অথবা (বর্ণনাকারীর সন্দেহ) আমার সঙ্গে হজ করার সমান।' },
+ { t:'রোজা ও কুরআনের সুপারিশ', d:'কিয়ামতের দিন রোজা ও কুরআন — দুটোই বান্দার জন্য আল্লাহর কাছে সুপারিশ করবে এবং তাদের সুপারিশ কবুল করা হবে। তাই রোজার পাশাপাশি রমজানে বেশি বেশি কুরআন তিলাওয়াতের অভ্যাস করা উচিত।', s:'মুসনাদে আহমাদ', h:'الصِّيَامُ وَالْقُرْآنُ يَشْفَعَانِ لِلْعَبْدِ يَوْمَ الْقِيَامَةِ يَقُولُ الصِّيَامُ أَيْ رَبِّ مَنَعْتُهُ الطَّعَامَ وَالشَّهَوَاتِ بِالنَّهَارِ فَشَفِّعْنِي فِيهِ وَيَقُولُ الْقُرْآنُ مَنَعْتُهُ النَّوْمَ بِاللَّيْلِ فَشَفِّعْنِي فِيهِ قَالَ فَيُشَفَّعَانِ', hm:'রোজা ও কুরআন কিয়ামতের দিন বান্দার জন্য সুপারিশ করবে। রোজা বলবে: হে আমার রব! আমি দিনের বেলা তাকে খাবার ও কামনা-বাসনা থেকে বিরত রেখেছিলাম, তাই তার ব্যাপারে আমার সুপারিশ কবুল করুন। কুরআন বলবে: আমি রাতে তাকে ঘুম থেকে বিরত রেখেছিলাম, তাই তার ব্যাপারে আমার সুপারিশ কবুল করুন। তখন দুটোরই সুপারিশ কবুল করা হবে।' },
+ { t:'রমজানে নবীজির দানশীলতা', d:'রাসূলুল্লাহ ﷺ ছিলেন মানুষের মধ্যে সবচেয়ে দানশীল, আর রমজান এলে তাঁর দানশীলতা আরও বেড়ে যেত — মুক্ত বাতাসের চেয়েও বেশি। এই মাসে জিবরাইল (আ.) প্রতি রাতে তাঁর সঙ্গে সাক্ষাৎ করে কুরআন শোনাতেন। তাই রমজানে সদকা ও দানের পরিমাণ বাড়িয়ে দেওয়া নবীজির সুন্নাত।', s:'সহিহ বুখারি: ৬', h:'كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَجْوَدَ النَّاسِ وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ حِينَ يَلْقَاهُ جِبْرِيلُ وَكَانَ جِبْرِيلُ عَلَيْهِ السَّلَامُ يَلْقَاهُ كُلَّ لَيْلَةٍ فِي رَمَضَانَ حَتَّى يَنْسَلِخَ يَعْرِضُ عَلَيْهِ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ الْقُرْآنَ فَإِذَا لَقِيَهُ جِبْرِيلُ عَلَيْهِ السَّلَامُ كَانَ أَجْوَدَ بِالْخَيْرِ مِنَ الرِّيحِ الْمُرْسَلَةِ', hm:'নবী ﷺ ছিলেন মানুষের মধ্যে সবচেয়ে দানশীল; আর রমজানে, যখন জিবরাইল (আ.) তাঁর সঙ্গে সাক্ষাৎ করতেন, তখন তিনি সবচেয়ে বেশি দানশীল হতেন। জিবরাইল (আ.) রমজানের প্রতি রাতে মাস শেষ না হওয়া পর্যন্ত তাঁর সঙ্গে সাক্ষাৎ করতেন এবং নবী ﷺ তাঁকে কুরআন শোনাতেন। জিবরাইল (আ.) তাঁর সঙ্গে সাক্ষাৎ করলে তিনি কল্যাণ বিতরণে মুক্ত প্রবাহিত বাতাসের চেয়েও বেশি দানশীল হয়ে যেতেন।' },
+ { t:'কদরের রাতে কিয়ামে গুনাহ মাফ', d:'যে ব্যক্তি ঈমান ও সওয়াবের আশায় লাইলাতুল কদরে রাত জেগে নামাজ ও ইবাদত করে, তার আগের সব গুনাহ মাফ করে দেওয়া হয়। তাই শেষ দশকের রাতগুলোতে তাহাজ্জুদ, তিলাওয়াত ও দোয়ায় সময় কাটানো উচিত।', s:'সহিহ বুখারি: ২০১৪', h:'مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', hm:'যে ব্যক্তি ঈমানের সঙ্গে ও সওয়াবের আশায় লাইলাতুল কদরে (নামাজে) দাঁড়ায়, তার আগের সব গুনাহ মাফ করে দেওয়া হয়।' },
+ { t:'নামাজ ও রোজা গুনাহের কাফফারা', d:'পাঁচ ওয়াক্ত নামাজ, এক জুমআ থেকে পরের জুমআ এবং এক রমজান থেকে পরের রমজান — মাঝখানের গুনাহগুলোর কাফফারা হয়ে যায়, যদি কবিরা গুনাহ থেকে বেঁচে থাকা হয়। অর্থাৎ নিয়মিত ইবাদতই গুনাহ মোচনের ধারাবাহিক মাধ্যম।', s:'সহিহ মুসলিম: ২৩৩', h:'الصَّلَوَاتُ الْخَمْسُ وَالْجُمُعَةُ إِلَى الْجُمُعَةِ وَرَمَضَانُ إِلَى رَمَضَانَ مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ', hm:'পাঁচ ওয়াক্ত নামাজ, এক জুমআ থেকে আরেক জুমআ এবং এক রমজান থেকে আরেক রমজান — এগুলো মাঝখানের (গুনাহগুলোর) কাফফারা, যদি কবিরা গুনাহ থেকে বিরত থাকা হয়।' },
+ { t:'তিন ব্যক্তির দোয়া ফেরত হয় না', d:'তিন ব্যক্তির দোয়া ফেরত দেওয়া হয় না — ন্যায়পরায়ণ শাসক, রোজাদার (ইফতারের সময় পর্যন্ত) এবং মজলুম ব্যক্তি। তাই ইফতারের আগের মুহূর্তগুলো নিজের ও অন্যের জন্য দোয়া করে কাটানো উচিত।', s:'সুনানে তিরমিযি: ২৫২৬', h:'ثَلَاثَةٌ لَا تُرَدُّ دَعْوَتُهُمْ الْإِمَامُ الْعَادِلُ وَالصَّائِمُ حَتَّى يُفْطِرَ وَدَعْوَةُ الْمَظْلُومِ', hm:'তিন ব্যক্তির দোয়া ফেরত দেওয়া হয় না: ন্যায়পরায়ণ শাসক, রোজাদার — ইফতার করা পর্যন্ত, এবং মজলুম (নির্যাতিত) ব্যক্তির দোয়া।' },
+ { t:'সফরে রোজা ভাঙার ছাড়', d:'সফরে রোজা রাখা বা ভাঙা — দুটোই জায়েজ; নবীজির সফরসঙ্গীদের কেউ রোজা রাখতেন, কেউ রাখতেন না, কিন্তু কেউ কারও ওপর আপত্তি করতেন না। কষ্ট বেশি হলে ছাড়ের সুবিধা নেওয়াই সহজ ও সুন্নাতসম্মত পথ।', s:'সহিহ বুখারি: ১৯৪৬', h:'كُنَّا نُسَافِرُ مَعَ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَلَمْ يَعِبِ الصَّائِمُ عَلَى الْمُفْطِرِ وَلَا الْمُفْطِرُ عَلَى الصَّائِمِ', hm:'আমরা নবী ﷺ-এর সঙ্গে সফর করতাম; তখন রোজাদার রোজা-ভাঙনকারীর ওপর আপত্তি করত না, আর রোজা-ভাঙনকারীও রোজাদারের ওপর আপত্তি করত না।' },
+ { t:'ভুলে খেয়ে ফেললে রোজা ভাঙে না', d:'রোজা অবস্থায় ভুলে কিছু খেয়ে বা পান করে ফেললে রোজা ভেঙে যায় না — রোজা পূর্ণ করতে হয়, কাজা লাগে না। কারণ আল্লাহই তাকে খাইয়েছেন ও পান করিয়েছেন; তবে মনে পড়ার সঙ্গে সঙ্গে খাওয়া-পান বন্ধ করতে হবে।', s:'সহিহ বুখারি: ১৯৩৩', h:'إِذَا نَسِيَ فَأَكَلَ وَشَرِبَ فَلْيُتِمَّ صَوْمَهُ فَإِنَّمَا أَطْعَمَهُ اللَّهُ وَسَقَاهُ', hm:'কেউ যদি ভুলে গিয়ে খেয়ে ফেলে বা পান করে ফেলে, সে যেন তার রোজা পূর্ণ করে; কেননা আল্লাহই তাকে খাইয়েছেন ও পান করিয়েছেন।' },
+ { t:'রোজাদারের কুলি ও নাকে পানিতে সতর্কতা', d:'ওযুতে ভালোভাবে কুলি করা ও নাকে পানি দেওয়া সুন্নাত, কিন্তু রোজা অবস্থায় নাকে পানি দেওয়ার ক্ষেত্রে অতিরঞ্জন করা যাবে না — যাতে পানি গলায় পৌঁছে না যায়। রোজা ছাড়া অন্য সময় পূর্ণভাবে ইস্তিনশাক করাই সুন্নাত।', s:'সুনানে তিরমিযি: ৭৮৮; সুনানে আবু দাউদ: ১৪২', h:'أَسْبِغِ الْوُضُوءَ وَخَلِّلْ بَيْنَ الْأَصَابِعِ وَبَالِغْ فِي الِاسْتِنْشَاقِ إِلَّا أَنْ تَكُونَ صَائِمًا', hm:'তুমি পূর্ণরূপে ওযু করো, আঙুলগুলোর মাঝে খিলাল করো এবং নাকে পানি দেওয়ার ক্ষেত্রে ভালোভাবে করো — তবে রোজা অবস্থায় থাকলে নয়।' },
+ { t:'শাওয়ালের ছয় রোজা', d:'রমজানের রোজা রাখার পর শাওয়াল মাসে আরও ছয়টি রোজা রাখলে সারা বছর রোজা রাখার সওয়াব পাওয়া যায়। এই ছয় রোজা শাওয়ালের যেকোনো দিনে — একটানা বা ভাগ করে — রাখা যায়।', s:'সহিহ মুসলিম: ১১৬৪', h:'مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ', hm:'যে ব্যক্তি রমজানের রোজা রাখল, তারপর এর সঙ্গে শাওয়ালের ছয়টি রোজা যোগ করল, তা সারা বছর রোজা রাখার সমান হবে।' },
+ { t:'আরাফা ও আশুরার রোজার ফজিলত', d:'আরাফার দিনের (৯ জিলহজ) রোজা আগের ও পরের — দুই বছরের গুনাহের কাফফারা, আর আশুরার দিনের (১০ মুহাররম) রোজা আগের এক বছরের গুনাহের কাফফারা। তবে হজে থাকা ব্যক্তির জন্য আরাফার দিন রোজা না রাখাই উত্তম।', s:'সহিহ মুসলিম: ১১৬২', h:'صِيَامُ يَوْمِ عَرَفَةَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ وَالسَّنَةَ الَّتِي بَعْدَهُ وَصِيَامُ يَوْمِ عَاشُورَاءَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ', hm:'আরাফার দিনের রোজা সম্পর্কে আমি আল্লাহর কাছে আশা করি, তিনি এর বিনিময়ে আগের বছর ও পরের বছরের গুনাহ মাফ করে দেবেন। আর আশুরার দিনের রোজা সম্পর্কে আমি আল্লাহর কাছে আশা করি, তিনি এর বিনিময়ে আগের বছরের গুনাহ মাফ করে দেবেন।' },
+ { t:'মুহাররম মাসের রোজা', d:'রমজানের পর সবচেয়ে উত্তম রোজা হলো আল্লাহর মাস মুহাররমের রোজা; এই মাসে বেশি বেশি নফল রোজা রাখা উচিত। আর ফরজ নামাজের পর সবচেয়ে উত্তম নামাজ হলো রাতের নামাজ (তাহাজ্জুদ)।', s:'সহিহ মুসলিম: ১১৬৩', h:'أَفْضَلُ الصِّيَامِ بَعْدَ رَمَضَانَ شَهْرُ اللَّهِ الْمُحَرَّمُ وَأَفْضَلُ الصَّلَاةِ بَعْدَ الْفَرِيضَةِ صَلَاةُ اللَّيْلِ', hm:'রমজানের পর সবচেয়ে উত্তম রোজা হলো আল্লাহর মাস মুহাররমের রোজা; আর ফরজ নামাজের পর সবচেয়ে উত্তম নামাজ হলো রাতের নামাজ।' }
+];
+$('sunnahList').innerHTML = SUNNAH.map(function(x){
+  var hb = x.h ? '<div style="background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:10px; padding:9px 12px; margin:0 0 8px"><p class="ar" style="margin:0 0 5px; font-size:19px; line-height:1.9">' + x.h + '</p><p style="margin:0; font-size:14.5px"><b>হাদিসের অর্থ:</b> ' + x.hm + '</p></div>' : '';
+  return '<article class="hcard"><h3>' + x.t + '</h3><p>' + x.d + '</p>' + hb + '<p class="src">সূত্র: ' + x.s + '</p></article>';
+}).join('');
+
+/* ---------- Ramadan hadith (v5.1) ---------- */
+var rhl = $('ramadanHadithList');
+if (rhl){
+  rhl.innerHTML = RAMADAN_HADITH.map(function(x){
+    var hb = x.h ? '<div style="background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:10px; padding:9px 12px; margin:0 0 8px"><p class="ar" style="margin:0 0 5px; font-size:19px; line-height:1.9">' + x.h + '</p><p style="margin:0; font-size:14.5px"><b>হাদিসের অর্থ:</b> ' + x.hm + '</p></div>' : '';
+    return '<article class="hcard"><h3>' + x.t + '</h3><p>' + x.d + '</p>' + hb + '<p class="src">সূত্র: ' + x.s + '</p></article>';
+  }).join('');
 }
-function kitabItemOf(url){ var m = /archive\.org\/download\/([^\/]+)\//.exec(url || ''); return m ? m[1] : null; }
-function kitabStemOf(url){ var f = (url || '').split('/').pop(); try { f = decodeURIComponent(f); } catch (e) {} return f.replace(/\.pdf$/i, ''); }
-function kitabMarker(idx){ return 'https://muslimpath.kitab/book-' + idx; }
-var kitabMeta = {};
-try { kitabMeta = JSON.parse(localStorage.getItem('di_kitab_meta') || '{}'); } catch (e) { kitabMeta = {}; }
-function kitabGetMeta(item){
-  if (kitabMeta[item] && kitabMeta[item].server) return Promise.resolve(kitabMeta[item]);
-  return fetch('https://archive.org/metadata/' + item).then(function(r){ return r.json(); }).then(function(d){
-    var m = { server: d.server, dir: d.dir };
-    kitabMeta[item] = m;
-    try { localStorage.setItem('di_kitab_meta', JSON.stringify(kitabMeta)); } catch (e) {}
-    return m;
-  });
+
+/* ---------- Amal tracker ---------- */
+var amal = { roza: false, tahajjud: false, sadaka: false, quranMin: 0 };
+/* 1.0.0 smart amal reminder: "done" = the tracker's own completion
+   definition — all 9 items (5 waqt + roza + tahajjud + sadaka +
+   Quran >= 10 min), i.e. the 100% progress bar below. The state is
+   pushed to the native side (DailyNotify.setAmalDone) whenever it
+   changes and once at app start, so the 21:30 reminder can stay
+   silent on a completed day. Today's ticks also persist locally
+   (di_amal_state, device-local date — the same date the native
+   receiver checks) so a restart does not wipe a completed day and
+   re-arm the reminder; a new date starts fresh. */
+function amalLocalDate(){
+  var d = new Date();
+  function p2(x){ return (x < 10 ? '0' : '') + x; }
+  return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
 }
-function kitabPageUrl(meta, item, stem, leaf){
-  var p = ('0000' + leaf).slice(-4);
-  return 'https://' + meta.server + '/BookReader/BookReaderImages.php?zip=' + meta.dir + '/' + encodeURIComponent(stem) + '_jp2.zip&file=' + encodeURIComponent(stem) + '_jp2/' + encodeURIComponent(stem) + '_' + p + '.jp2&id=' + item + '&scale=4&rotate=0';
+function amalDoneCount(){
+  var n = 0;
+  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){ if (tracker[k]) n++; });
+  ['roza','tahajjud','sadaka'].forEach(function(k){ if (amal[k]) n++; });
+  if (amal.quranMin >= 10) n++;
+  return n;
 }
-var kitabPages = {};
-try { kitabPages = JSON.parse(localStorage.getItem('di_kitab_pages') || '{}'); } catch (e) { kitabPages = {}; }
-function kitabLeafOk(url){ return fetch(url).then(function(r){ return r.ok; }).catch(function(){ return false; }); }
-function kitabPageCount(item, stem){
-  var key = item + '/' + stem;
-  if (kitabPages[key]) return Promise.resolve(kitabPages[key]);
-  return kitabGetMeta(item).then(function(meta){
-    function url(l){ return kitabPageUrl(meta, item, stem, l); }
-    return kitabLeafOk(url(0)).then(function(ok0){
-      if (!ok0) { kitabPages[key] = 0; return 0; }
-      var lo = 0, hi = 1;
-      function grow(){
-        return kitabLeafOk(url(hi)).then(function(ok){
-          if (ok){ lo = hi; hi *= 2; if (hi > 8192) return lo + 1; return grow(); }
-          return null;
-        });
-      }
-      return grow().then(function(){
-        function bs(){
-          if (hi - lo <= 1) return lo + 1;
-          var mid = Math.floor((lo + hi) / 2);
-          return kitabLeafOk(url(mid)).then(function(ok){ if (ok) lo = mid; else hi = mid; return bs(); });
-        }
-        return bs();
-      }).then(function(count){
-        kitabPages[key] = count;
-        try { localStorage.setItem('di_kitab_pages', JSON.stringify(kitabPages)); } catch (e) {}
-        return count;
-      });
-    });
-  });
-}
-function kitabRowHtml(x){
-  var k = x.k, i = x.i, srcs = kitabSrc(k);
-  var item = srcs ? kitabItemOf(srcs[0]) : null;
-  var got = kitabLocalReady && kitabAllLocal(k);
-  var dlSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4.5 20h15"/></svg>';
-  var openSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.3 4.7 7.9 4.1 4.5 4.3v13.4c3.4-.2 5.8.4 7.5 1.9 1.7-1.5 4.1-2.1 7.5-1.9V4.3c-3.4-.2-5.8.4-7.5 1.9z"/><path d="M12 6.2v13.4"/></svg>';
-  var html = '<div class="krow' + (got ? ' gotdl' : '') + '" data-krow="' + i + '">' +
-    '<span class="kcov">' + ICONS.book + '<img src="assets/kitab-cover-' + i + '.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'" />' + '</span>' +
-    '<span class="kname">' + k.t + '</span>' +
-    (srcs ? '<button type="button" class="kdl' + (got ? ' got' : '') + '" data-kdl="' + i + '" aria-label="' + (got ? 'ডাউনলোড করা আছে — খুলুন' : 'ডাউনলোড') + '">' + (got ? openSvg + '<span>পড়ুন</span>' : dlSvg) + '</button>' : '') +
-    '</div>';
-  if (got && srcs && srcs.length > 1 && kitabOpenIdx === i){
-    html += '<div class="kvols">' + srcs.map(function(u, vi){
-      return '<button type="button" class="btn gold" style="padding:7px 13px; font-size:13.5px" data-kvol="' + i + ':' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>';
-    }).join('') + '</div>';
-  }
-  return html;
-}
-function renderKitab(){
-  var q = (($('kitabSearch') || {}).value || '').trim();
-  var all = KITAB_ALL.map(function(k, i){ return { k: k, i: i }; });
-  var list = all.filter(function(x){
-    if (kitabTab === 'offline' && !kitabDl[x.i] && !(kitabLocalReady && kitabAllLocal(x.k))) return false;
-    if (kitabAuthor && x.k.a !== kitabAuthor) return false;
-    return !q || (x.k.t + ' ' + x.k.a).indexOf(q) > -1;
-  });
-  var box = $('kitabList');
-  var browsing = (kitabTab === 'all' && !kitabAuthor && !q);
-  if (browsing && kitabClass === null){
-    var html = '';
-    KITAB_CLASSES.forEach(function(cn){
-      var members = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(cn) > -1; });
-      if (!members.length) return;
-      html += '<div class="krow" data-kclass="' + cn + '" role="button" tabindex="0">' +
-        '<span class="kcov">' + ICONS.book + '</span>' +
-        '<span class="kname">' + cn + '<small>' + bn(members.length) + 'টি কিতাব</small></span>' +
-        '<span class="kchev">›</span></div>';
-    });
-    var novels = all.filter(function(x){ return kitabClassesOf(x.k).indexOf('উপন্যাস') > -1; });
-    if (novels.length) html += '<div class="krow" data-kclass="উপন্যাস" role="button" tabindex="0" style="background:linear-gradient(135deg,#F6C453,#E89B0C);border:1.5px solid #B97A06;color:#3A2503"><span class="kcov" style="background:rgba(255,255,255,.35);color:#3A2503">' + ICONS.book + '</span><span class="kname" style="color:#3A2503">উপন্যাস<small style="color:#6B4E00">' + bn(novels.length) + 'টি উপন্যাস</small></span><span class="kchev" style="color:#3A2503">›</span></div>';
-    var rest = all.filter(function(x){ return !kitabClassesOf(x.k).length; });
-    if (rest.length) html += '<h3 class="ksec-head">আরো কিতাব</h3>' + rest.map(kitabRowHtml).join('');
-    box.innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
-    return;
-  }
-  if (browsing && kitabClass){
-    var members2 = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(kitabClass) > -1; });
-    box.innerHTML = '<div class="krow" data-kback="1" role="button" tabindex="0"><span class="kname">← সব জামাত</span></div>' +
-      '<h3 class="ksec-head">' + kitabClass + '</h3>' +
-      (members2.length ? members2.map(kitabRowHtml).join('') : '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>');
-    return;
-  }
-  box.innerHTML = list.length ? list.map(kitabRowHtml).join('') : '<p class="loadmsg">' + (kitabTab === 'offline' ? 'এখনো কোনো বই ডাউনলোড করা হয়নি — "সকল" তালিকা থেকে ডাউনলোড করুন।' : 'কিছু পাওয়া যায়নি।') + '</p>';
-}
-$('kitabSearch').addEventListener('input', renderKitab);
-document.querySelectorAll('[data-ktab]').forEach(function(b){ b.addEventListener('click', function(){
-  kitabTab = b.getAttribute('data-ktab');
-  kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1;
-  document.querySelectorAll('[data-ktab]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-  renderKitab();
-}); });
-(function(){
-  var sel = $('kitabAuthor'); if (!sel) return;
-  var seen = {}, opts = '<option value="">সকল লেখক</option>';
-  KITAB_ALL.forEach(function(k){ if (!seen[k.a]){ seen[k.a] = 1; opts += '<option value="' + esc(k.a) + '">' + esc(k.a) + '</option>'; } });
-  sel.innerHTML = opts;
-  sel.addEventListener('change', function(){ kitabAuthor = sel.value; kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); });
-})();
-$('kitabList').addEventListener('click', function(e){
-  var volBtn = e.target.closest('[data-kvol]');
-  if (volBtn){
-    var vp = volBtn.getAttribute('data-kvol').split(':');
-    kitabOpenFile(+vp[0], +vp[1]);
-    return;
-  }
-  var crow = e.target.closest('[data-kclass]');
-  if (crow){
-    kitabClass = crow.getAttribute('data-kclass');
-    window.kitabClassOpen = true;
-    kitabOpenIdx = -1;
-    renderKitab();
-    window.scrollTo({ top: 0 });
-    return;
-  }
-  if (e.target.closest('[data-kback]')){ window.kitabCloseClass(); return; }
-  var row = e.target.closest('[data-krow]');
-  if (!row) return;
-  var idx = +row.getAttribute('data-krow');
-  var k = KITAB_ALL[idx]; if (!k) return;
-  /* v3.1 (owner's rule): tapping a book's NAME never starts a download —
-     only the download button beside the name downloads. A downloaded
-     book opens from the row / its পড়ুন button. */
-  /* v3.2 (owner's rule, tightened): tapping the book NAME does nothing
-     at all — no toast, no ripple, no action. Only the download icon
-     downloads, and only the পড়ুন button (once downloaded) opens. */
-  var dlBtn = e.target.closest('[data-kdl]');
-  if (!dlBtn) return;
-  if (kitabLocalReady && kitabAllLocal(k)){ kitabOpenLocal(idx); return; }
-  kitabNativeDownload(idx);
-});
-/* v3.0: downloaded-PDF state. The local filename rule is exactly the
-   one v2.9 already saved under (book title + " - খণ্ড N" for
-   multi-volume books, then the native sanitize step), so a book
-   downloaded once can be found again after any restart. The state
-   itself lives in the system DownloadManager / Downloads folder
-   (checked natively), never in localStorage, so it cannot go stale. */
-var kitabLocalState = {};
-var kitabLocalReady = false;
-function kitabFileName(k, vi, n){
-  var raw = k.t + (n > 1 ? ' - খণ্ড ' + bn(vi + 1) : '') + '.pdf';
-  return raw.replace(/[\/:*?"<>|]/g, '_');
-}
-function kitabAllLocal(k){
-  var s2 = kitabSrc(k); if (!s2 || !s2.length) return false;
-  for (var i = 0; i < s2.length; i++){ if (!kitabLocalState[kitabFileName(k, i, s2.length)]) return false; }
-  return true;
-}
-function kitabRefreshLocal(rerender){
-  if (!(window.Capacitor && Capacitor.nativePromise)){ kitabLocalReady = true; return Promise.resolve(); }
-  var names = [];
-  KITAB_ALL.forEach(function(k){ var sx = kitabSrc(k); if (sx) sx.forEach(function(u, i){ names.push(kitabFileName(k, i, sx.length)); }); });
-  return Capacitor.nativePromise('AppUpdate', 'kitabStatus', { names: names }).then(function(r){
-    kitabLocalState = (r && r.results) || {};
-    kitabLocalReady = true;
-    if (rerender) renderKitab();
-  }).catch(function(){ kitabLocalReady = true; });
-}
-function kitabWatchDl(idx){
-  var k = KITAB_ALL[idx]; if (!k) return;
-  var tries = 0;
-  var iv = setInterval(function(){
-    tries++;
-    kitabRefreshLocal(false).then(function(){
-      if (kitabAllLocal(k)){
-        clearInterval(iv);
-        renderKitab();
-        toast('✓ ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
-      } else if (tries >= 45){ clearInterval(iv); }
-    });
-  }, 4000);
-}
-function kitabOpenLocal(idx){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
-  if (srcs.length > 1){
-    kitabOpenIdx = (kitabOpenIdx === idx) ? -1 : idx;
-    renderKitab();
-    if (kitabOpenIdx === idx) toast('যে খণ্ডটি পড়তে চান সেটিতে চাপ দিন');
-    return;
-  }
-  kitabOpenFile(idx, 0);
-}
-function kitabOpenFile(idx, vi){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs || !srcs[vi]) return;
+var _amalSent = '';
+function syncAmalDone(){
+  var date = amalLocalDate(), done = amalDoneCount() >= 9;
   try {
-    Capacitor.nativePromise('AppUpdate', 'kitabOpenInApp', { name: kitabFileName(k, vi, srcs.length), title: k.t }).catch(function(){
-      toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন');
-    });
-  } catch (err){ toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন'); }
+    localStorage.setItem('di_amal_state', JSON.stringify({ date: date, tracker: tracker, amal: amal }));
+  } catch(e){}
+  var key = date + '|' + done;
+  if (key === _amalSent) return;
+  _amalSent = key;
+  try {
+    var C = window.Capacitor;
+    if (!C || !C.nativePromise) return;
+    C.nativePromise('DailyNotify', 'setAmalDone', { date: date, done: done })
+      .catch(function(){ _amalSent = ''; });
+  } catch(e){ _amalSent = ''; }
 }
-window.kitabOnShow = function(){ kitabRefreshLocal(true); };
-function kitabNativeDownload(idx){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k);
-  if (!srcs || !srcs.length){ toast('এই বইয়ের পিডিএফ পাওয়া যায়নি'); return; }
-  var started = false;
-  srcs.forEach(function(u, vi){
-    var fname = kitabFileName(k, vi, srcs.length);
-    try {
-      Capacitor.nativePromise('AppUpdate', 'downloadFile', { url: u, fileName: fname, title: k.t }).then(function(){
-        if (!started){ started = true; toast('ডাউনলোড শুরু হয়েছে — নোটিফিকেশনে অগ্রগতি দেখুন'); kitabWatchDl(idx); }
-      }).catch(function(){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); });
-    } catch (err){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); }
-  });
-}
-function kitabDownload(idx){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
-  if (kitabProg[idx] != null || kitabDl[idx]) return;
-  kitabProg[idx] = 0; renderKitab();
-  var counts = [], totalPages = 0, donePages = 0;
-  var chain = Promise.resolve();
-  srcs.forEach(function(u, vi){
-    chain = chain.then(function(){ return kitabPageCount(kitabItemOf(u), kitabStemOf(u)).then(function(c){ counts[vi] = c; totalPages += c; }); });
-  });
-  chain.then(function(){
-    if (!totalPages){ delete kitabProg[idx]; renderKitab(); toast('এই বইয়ের পৃষ্ঠা পাওয়া যায়নি — কার্ডে চাপ দিয়ে ব্রাউজারে খুলে পড়ুন'); return null; }
-    if (!confirm('"' + k.t + '" ডাউনলোড হবে — মোট ' + bn(totalPages) + ' পৃষ্ঠা। পৃষ্ঠার ছবি ডাউনলোড হওয়ায় আকার বড় হতে পারে। চালিয়ে যাবেন?')){ delete kitabProg[idx]; renderKitab(); return null; }
-    return caches.open(KITAB_CACHE).then(function(cache){
-      var seq = Promise.resolve();
-      srcs.forEach(function(u, vi){
-        if (!counts[vi]) return;
-        var item = kitabItemOf(u), stem = kitabStemOf(u);
-        seq = seq.then(function(){ return kitabGetMeta(item); }).then(function(meta){
-          var pseq = Promise.resolve();
-          for (var leaf = 0; leaf < counts[vi]; leaf++){
-            (function(lf){
-              pseq = pseq.then(function(){
-                var pu = kitabPageUrl(meta, item, stem, lf);
-                return cache.match(pu).then(function(hit){
-                  if (hit){ donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages); return; }
-                  return fetch(pu, { mode: 'no-cors' }).then(function(resp){ return cache.put(pu, resp); }).then(function(){
-                    donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages);
-                    if (donePages % 5 === 0 || donePages === totalPages) renderKitab();
-                  });
-                });
-              });
-            })(leaf);
-          }
-          return pseq;
-        });
-      });
-      return seq.then(function(){ return cache.put(kitabMarker(idx), new Response('ok')); });
-    }).then(function(){
-      delete kitabProg[idx]; kitabDl[idx] = true; kitabSaveDl();
-      toast('ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
-      renderKitab();
-    });
-  }).catch(function(){
-    delete kitabProg[idx]; renderKitab();
-    toast('ডাউনলোড ব্যর্থ হয়েছে — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');
-  });
-}
-/* ----- in-app reader ----- */
-var kitabReader = null, kitabObjUrl = null;
-window.kitabReaderOpen = false;
-function openKitabReader(idx, vol){
-  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
-  vol = vol || 0;
-  var item = kitabItemOf(srcs[vol]), stem = kitabStemOf(srcs[vol]);
-  kitabReader = { idx: idx, vol: vol, page: 0, count: 0, item: item, stem: stem, meta: null };
-  window.kitabReaderOpen = true;
-  $('kitabListWrap').classList.add('hidden');
-  $('kitabReader').classList.remove('hidden');
-  window.scrollTo({ top: 0 });
-  renderKitabReaderHead();
-  $('kitabPageMsg').classList.remove('hidden');
-  $('kitabPageImg').removeAttribute('src');
-  kitabPageCount(item, stem).then(function(c){
-    if (!kitabReader || kitabReader.idx !== idx || kitabReader.vol !== vol) return null;
-    kitabReader.count = c;
-    return kitabGetMeta(item);
-  }).then(function(meta){
-    if (!kitabReader) return;
-    kitabReader.meta = meta;
-    if (!kitabReader.count){ showKitabReaderFallback(); return; }
-    try { var lp = JSON.parse(localStorage.getItem('di_kitab_last_v2') || '{}'); if (lp.idx === idx && lp.vol === vol && lp.page > 0 && lp.page < kitabReader.count) kitabReader.page = lp.page; } catch (e) {}
-    showKitabPage();
-  }).catch(function(){ showKitabReaderFallback(); });
-}
-function renderKitabReaderHead(){
-  var R = kitabReader; if (!R) return;
-  var k = KITAB_ALL[R.idx]; var srcs = kitabSrc(k);
-  $('kitabReaderTitle').textContent = k.t;
-  $('kitabVolChips').innerHTML = srcs.length > 1 ? srcs.map(function(u, vi){ return '<button type="button" class="btn' + (vi === R.vol ? ' gold' : ' ghost') + '" data-kvol="' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>'; }).join('') : '';
-}
-function showKitabPage(){
-  var R = kitabReader; if (!R || !R.meta || !R.count) return;
-  var url = kitabPageUrl(R.meta, R.item, R.stem, R.page);
-  $('kitabPageInfo').textContent = 'পৃষ্ঠা ' + bn(R.page + 1) + ' / ' + bn(R.count);
-  $('kitabFallback').classList.add('hidden');
-  var img = $('kitabPageImg'), msg = $('kitabPageMsg');
-  msg.classList.remove('hidden'); img.style.opacity = '.35';
-  try { localStorage.setItem('di_kitab_last_v2', JSON.stringify({ idx: R.idx, vol: R.vol, page: R.page })); } catch (e) {}
-  img.onload = function(){ msg.classList.add('hidden'); img.style.opacity = ''; };
-  img.onerror = function(){ msg.classList.add('hidden'); img.style.opacity = ''; showKitabReaderFallback(); };
-  if (kitabDl[R.idx] && 'caches' in window){
-    caches.open(KITAB_CACHE).then(function(c){ return c.match(url); }).then(function(m){
-      if (!kitabReader) return;
-      if (m) m.blob().then(function(b){ if (!kitabReader) return; if (kitabObjUrl) URL.revokeObjectURL(kitabObjUrl); kitabObjUrl = URL.createObjectURL(b); img.src = kitabObjUrl; });
-      else img.src = url;
-    }).catch(function(){ img.src = url; });
-  } else img.src = url;
-}
-function showKitabReaderFallback(){
-  var fb = $('kitabFallback'); if (!fb) return;
-  fb.classList.remove('hidden');
-  $('kitabPageMsg').classList.add('hidden');
-  var R = kitabReader;
-  if (R){ var srcs = kitabSrc(KITAB_ALL[R.idx]); $('kitabExtLink').href = srcs[R.vol]; }
-}
-function closeKitabReader(){
-  kitabReader = null; window.kitabReaderOpen = false;
-  if (kitabObjUrl){ URL.revokeObjectURL(kitabObjUrl); kitabObjUrl = null; }
-  $('kitabReader').classList.add('hidden');
-  $('kitabListWrap').classList.remove('hidden');
-  window.scrollTo({ top: 0 });
-}
-window.closeKitabReader = closeKitabReader;
-$('kitabBackBtn').addEventListener('click', closeKitabReader);
-$('kitabVolChips').addEventListener('click', function(e){ var b = e.target.closest('[data-kvol]'); if (b && kitabReader) openKitabReader(kitabReader.idx, +b.getAttribute('data-kvol')); });
-$('kitabJumpBtn').addEventListener('click', function(){
-  if (!kitabReader) return;
-  var v = parseInt($('kitabJump').value, 10);
-  if (isNaN(v) || v < 1 || v > kitabReader.count){ toast('সঠিক পৃষ্ঠা নম্বর লিখুন (১ – ' + bn(kitabReader.count) + ')'); return; }
-  kitabReader.page = v - 1; showKitabPage();
-});
-renderKitab();
-/* Verify download markers against the real cache (cache is the truth). */
-if ('caches' in window){
-  caches.open(KITAB_CACHE).then(function(cache){
-    return Promise.all(KITAB_ALL.map(function(k, i){
-      if (!kitabSrc(k)) return null;
-      return cache.match(kitabMarker(i)).then(function(m){ if (m) kitabDl[i] = true; else if (kitabDl[i]) delete kitabDl[i]; });
-    }));
-  }).then(function(){ kitabSaveDl(); renderKitab(); }).catch(function(){});
-}
-
-
-/* ----- Settings (v2.16): Arabic font size + clear downloads ----- */
-function applyAfont(v){
-  document.documentElement.setAttribute('data-afont', v);
-  document.querySelectorAll('#afontPick [data-afont]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-afont') === v ? 'true' : 'false'); });
-}
-(function(){
-  var v = 'm';
-  try { v = localStorage.getItem('di_afont') || 'm'; } catch (e) {}
-  if (['s', 'm', 'l'].indexOf(v) < 0) v = 'm';
-  applyAfont(v);
-  var pk = $('afontPick');
-  if (pk) pk.addEventListener('click', function(e){
-    var b = e.target.closest('[data-afont]'); if (!b) return;
-    var nv = b.getAttribute('data-afont');
-    try { localStorage.setItem('di_afont', nv); } catch (e) {}
-    applyAfont(nv);
-    toast('আরবি হরফের আকার বদলানো হয়েছে');
-  });
-  var cb = $('clearDlBtn');
-  if (cb) cb.addEventListener('click', function(){
-    if (!confirm('ডাউনলোড করা সব অডিও ও কিতাবের পৃষ্ঠা মুছে ফেলবেন?')) return;
-    var jobs = [];
-    if ('caches' in window){
-      jobs.push(caches.open(AUDIO_CACHE).then(function(c){ return c.keys(); }).then(function(ks){ var n = ks.length; return caches.delete(AUDIO_CACHE).then(function(){ return n; }); }).catch(function(){ return 0; }));
-      jobs.push(caches.open(KITAB_CACHE).then(function(c){ return c.keys(); }).then(function(ks){ var n = ks.length; return caches.delete(KITAB_CACHE).then(function(){ return n; }); }).catch(function(){ return 0; }));
+try {
+  var _amalSaved = JSON.parse(localStorage.getItem('di_amal_state') || 'null');
+  if (_amalSaved && _amalSaved.date === amalLocalDate()){
+    if (_amalSaved.tracker) for (var _tk in tracker) tracker[_tk] = !!_amalSaved.tracker[_tk];
+    if (_amalSaved.amal){
+      amal.roza = !!_amalSaved.amal.roza;
+      amal.tahajjud = !!_amalSaved.amal.tahajjud;
+      amal.sadaka = !!_amalSaved.amal.sadaka;
+      amal.quranMin = Math.max(0, parseInt(_amalSaved.amal.quranMin, 10) || 0);
     }
-    Promise.all(jobs).then(function(ns){
-      var total = 0; ns.forEach(function(n){ total += n; });
-      kitabDl = {}; kitabSaveDl();
-      tilRefreshCache(function(){ if (currentView === 'tilawat') buildTilawat(); });
-      renderKitab();
-      toast(total > 0 ? bn(total) + 'টি ডাউনলোড করা ফাইল মোছা হয়েছে' : 'মোছা হয়েছে — কোনো ডাউনলোড করা ফাইল ছিল না');
-    });
+    if (typeof renderTracker === 'function') renderTracker();
+  }
+} catch(e){}
+function renderAmal(){
+  var box = $('amalBody'); if (!box) return;
+  var now = nowFrame(); var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  var list = [['fajr','ফজর'],['dhuhr','যোহর'],['asr','আসর'],['maghrib','মাগরিব'],['isha','এশা']];
+  var done = 0, html = '<p style="margin-top:0"><b>' + new Intl.DateTimeFormat('bn-BD', { weekday:'long', day:'numeric', month:'long' }).format(now) + '</b> — পাঁচ ওয়াক্ত নামাজ</p>';
+  list.forEach(function(p){
+    if (tracker[p[0]]) done++;
+    html += '<div class="tk-row"><span class="nm">' + waqtLbl(p[0], p[1], now) + '</span><span class="tm">' + fmtTime(t[p[0]]) + '</span><button class="tk' + (tracker[p[0]] ? ' done' : '') + '" data-tk="' + p[0] + '">' + (tracker[p[0]] ? '✓ পড়েছি' : 'পড়া হয়নি') + '</button></div>';
   });
+  var extras = [['roza','আজকের রোজা / নফল রোজা'],['tahajjud','তাহাজ্জুদ'],['sadaka','সদকা / দান']];
+  html += '<p style="margin:16px 0 6px"><b>অন্যান্য আমল</b></p>';
+  extras.forEach(function(x){
+    if (amal[x[0]]) done++;
+    html += '<div class="tk-row"><span class="nm">' + x[1] + '</span><button class="tk' + (amal[x[0]] ? ' done' : '') + '" data-amal="' + x[0] + '">' + (amal[x[0]] ? '✓ হয়েছে' : 'হয়নি') + '</button></div>';
+  });
+  if (amal.quranMin >= 10) done++;
+  html += '<div class="tk-row"><span class="nm">কুরআন তিলাওয়াত (মিনিট)</span><span><input type="number" id="amalMin" min="0" value="' + amal.quranMin + '" style="width:80px" /> <button class="tk" id="amalMinSave">রাখুন</button></span></div>';
+  html += '<div class="tk-row"><span class="nm">আজকের যিকির (তাসবিহ থেকে)</span><span class="tm">' + bn(tasbih.total) + ' বার</span></div>';
+  var pct = Math.round(done / 9 * 100);
+  html += '<div style="margin-top:16px"><div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-2)"><span>আজকের আমলের অগ্রগতি</span><b>' + bn(pct) + '%</b></div><div style="height:12px; border-radius:8px; background:var(--line); overflow:hidden; margin-top:6px"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg, var(--green-700), var(--gold)); border-radius:8px"></div></div><p class="sub" style="margin:8px 0 0">মোট ৯টি আমলের মধ্যে ' + bn(done) + 'টি সম্পন্ন। আল্লাহ আপনার আমল কবুল করুন।</p></div>';
+  box.innerHTML = html;
+  syncAmalDone();
+}
+$('amalBody').addEventListener('click', function(e){
+  var tk = e.target.closest('[data-tk]');
+  if (tk){ var k = tk.getAttribute('data-tk'); tracker[k] = !tracker[k]; renderAmal(); renderTracker(); return; }
+  var am = e.target.closest('[data-amal]');
+  if (am){ var k2 = am.getAttribute('data-amal'); amal[k2] = !amal[k2]; renderAmal(); return; }
+  if (e.target.closest('#amalMinSave')){ amal.quranMin = Math.max(0, parseInt($('amalMin').value, 10) || 0); renderAmal(); toast('তিলাওয়াতের সময় রাখা হয়েছে'); }
+});
+document.addEventListener('click', function(e){ if (e.target.closest('[data-goto="amal"]')) setTimeout(renderAmal, 40); });
+renderAmal();
+
+/* ---------- Roza view ---------- */
+$('rozaViewList').innerHTML = ROZA.map(function(r){
+  return '<article class="hcard"><h3>' + r.t + '</h3><p>' + r.d + '</p><p class="src">সূত্র: ' + r.s + '</p></article>';
+}).join('');
+$('rozaDuas').innerHTML = DUAS.filter(function(d){ return d.t.indexOf('সাহরি') === 0 || d.t.indexOf('ইফতার') === 0; }).map(duaCard).join('');
+function tickRoza(){
+  var sEl = $('rozaSehri'); if (!sEl) return;
+  var now = nowFrame(); var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  sEl.textContent = fmtTime(t.fajr - 10/60);
+  $('rozaIftar').textContent = fmtTime(t.maghrib);
+  var hp = (typeof hijriParts === 'function') ? hijriParts(now) : null;
+  $('rozaNote').innerHTML = 'লোকেশন: ' + c.name + (hp ? ' • আজ হিজরি ' + hijriDateHTML(now) : '');
+}
+setInterval(tickRoza, 1000); tickRoza();
+
+/* ---------- Dua bookmarks + profile open ---------- */
+document.addEventListener('click', function(e){
+  var db = e.target.closest('[data-bmd]');
+  if (db){
+    toggleBookmark({ key: 'dua:' + db.getAttribute('data-bmd'), type: 'dua', idx: 0, label: db.getAttribute('data-bmd'), sub: 'দোয়া' });
+    renderDuas($('duaSearch').value.trim());
+    return;
+  }
+  var ob = e.target.closest('[data-open-bmk]');
+  if (ob){
+    var b = BOOKMARKS[+ob.getAttribute('data-open-bmk')];
+    if (b && b.type === 'dua'){ showView('dua'); $('duaSearch').value = b.label; renderDuas(b.label); }
+  }
+});
+
+/* ---------- Last read ---------- */
+var LASTREAD = null;
+function setLastRead(mode, idx, si, ai){ LASTREAD = { mode: mode, idx: idx, si: si, ai: ai }; renderLastRead(); }
+function renderLastRead(){
+  var box = $('lastReadBox'); if (!box) return;
+  if (!LASTREAD){ box.innerHTML = ''; return; }
+  var label = LASTREAD.mode === 'surah' ? ('সূরা ' + SURA_BN[LASTREAD.idx]) : ('পারা ' + bn(LASTREAD.idx + 1) + ' — ' + JUZ_NAMES[LASTREAD.idx]);
+  box.innerHTML = '<div class="card" style="margin-bottom:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap"><div style="flex:1; min-width:210px"><b>শেষ পড়া</b><br><span style="color:var(--ink-2)">' + label + ' — আয়াত ' + bn(LASTREAD.ai + 1) + ' পর্যন্ত পড়েছেন (এই সেশনে)</span></div><button class="btn gold" id="resumeBtn">পড়া চালিয়ে যান</button></div>';
+  $('resumeBtn').addEventListener('click', function(){
+    var lr = LASTREAD; showView('quran'); openReader(lr.mode, lr.idx);
+    setTimeout(function(){
+      var el = $('ayah-' + globalAyah(lr.si, lr.ai));
+      if (el){ el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--gold)'; setTimeout(function(){ el.style.outline = ''; }, 2600); }
+    }, 800);
+  });
+}
+$('readerBody').addEventListener('click', function(e){
+  var b = e.target.closest('[data-lr]'); if (!b) return;
+  var p = b.getAttribute('data-lr').split(':');
+  setLastRead(readerState.mode, readerState.idx, +p[0], +p[1]);
+  toast('থামার চিহ্ন রাখা হয়েছে — প্রোফাইলে পাবেন');
+});
+
+/* ---------- Hijri calendar ---------- */
+(function renderHijriCal(){
+  var box = $('hijriCal'); if (!box) return;
+  var now = dhakaNow(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var h0 = hijriOf(today); if (!h0) return;
+  var first = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (h0.day - 1));
+  for (var adj = -2; adj <= 2; adj++){
+    var cand = new Date(first.getFullYear(), first.getMonth(), first.getDate() + adj);
+    var hc = hijriOf(cand);
+    if (hc && hc.day === 1 && hc.month === h0.month){ first = cand; break; }
+  }
+  $('hijriCalTitle').textContent = HIJRI_MONTHS_BD[h0.month - 1] + ' ' + bn(h0.year) + ' হিজরি';
+  var wd = ['রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি'];
+  var cells = wd.map(function(w){ return '<div style="text-align:center; font-weight:700; font-size:12px; color:var(--gold); padding:4px 0">' + w + '</div>'; }).join('');
+  for (var e = 0; e < first.getDay(); e++) cells += '<div></div>';
+  for (var k = 0; k < 31; k++){
+    var d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + k);
+    var hh = hijriOf(d); if (!hh || hh.month !== h0.month) break;
+    var isToday = d.getTime() === today.getTime();
+    var special = SPECIAL_DAYS.some(function(sd){ return sd.m === hh.month && sd.d === hh.day; });
+    cells += '<div' + (isToday ? ' class="hj-today"' : '') + ' style="text-align:center; padding:6px 2px; border-radius:9px;' + (special && !isToday ? 'border:1.5px solid var(--gold);' : '') + '"><div style="font-size:16px; line-height:1.15">' + bn(hh.day) + '</div><div style="font-size:10.5px; opacity:.75">' + bn(d.getDate()) + '</div></div>';
+  }
+  box.innerHTML = '<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px">' + cells + '</div><p class="sub" style="margin:8px 0 0; text-align:center">সোনালি ঘের দেওয়া ঘর = বিশেষ দিবস • ছোট সংখ্যা = ইংরেজি তারিখ</p>';
 })();
 
-/* ---------- Articles ---------- */
-var ARTICLES = [
- { t:'তাওহিদ: ঈমানের ভিত্তি', b:'তাওহিদ অর্থ আল্লাহকে তাঁর সত্তা, গুণাবলি, কাজ ও ইবাদতে এক ও অদ্বিতীয় মানা। সব নবী-রাসূলের দাওয়াতের মূল কথাই ছিল এটি: "তোমরা আল্লাহর ইবাদত করো, তিনি ছাড়া তোমাদের কোনো ইলাহ নেই।" (সূরা আল-আরাফ: ৫৯)\nতাওহিদ শুধু মুখের স্বীকৃতি নয় — ইবাদতের প্রতিটি কাজ (নামাজ, রোজা, দোয়া, কুরবানি, মানত) শুধু আল্লাহর জন্য নির্দিষ্ট করা এবং সাহায্য ও ভরসা একমাত্র তাঁর ওপর রাখাই এর প্রাণ। যে অন্তরে তাওহিদ প্রতিষ্ঠিত, সে অন্তরে সৃষ্টির ভয় ও লোভ জায়গা পায় না।' },
- { t:'নামাজ: মুমিনের মিরাজ', b:'পাঁচ ওয়াক্ত নামাজ ইসলামের দ্বিতীয় স্তম্ভ এবং মিরাজের রাতে উম্মতকে দেওয়া আল্লাহর বিশেষ উপহার। আল্লাহ বলেন, "নিশ্চয় নামাজ অশ্লীল ও মন্দ কাজ থেকে বিরত রাখে।" (সূরা আল-আনকাবুত: ৪৫)\nনামাজ শুধু একটি আচার নয় — এটি দিনে পাঁচবার আল্লাহর সামনে দাঁড়িয়ে নিজের হিসাব নেওয়ার সুযোগ। যে নামাজ খুশু-খুযুসহ আদায় করা হয়, তা মানুষের চরিত্র বদলে দেয়: সময়নিষ্ঠা, পবিত্রতা, ধৈর্য ও বিনয় — সব গুণই নামাজ থেকে জন্ম নেয়। তাই হাদিসে এসেছে, কিয়ামতের দিন সর্বপ্রথম নামাজের হিসাব নেওয়া হবে। (সুনানে তিরমিযি: ৪১৩)' },
- { t:'পিতামাতার হক ও খেদমত', b:'আল্লাহ তাঁর নিজের ইবাদতের নির্দেশের ঠিক পরেই পিতামাতার প্রতি সদ্ব্যবহারের নির্দেশ দিয়েছেন (সূরা আল-ইসরা: ২৩) — এ থেকেই বোঝা যায় এই হকের মর্যাদা কত উচ্চ। এমনকি তাঁদের কোনো কথায় "উফ" শব্দটুকুও বলতে নিষেধ করা হয়েছে।\nরাসূলুল্লাহ ﷺ বলেছেন, "পিতা-মাতার সন্তুষ্টিতেই আল্লাহর সন্তুষ্টি, আর তাঁদের অসন্তুষ্টিতে আল্লাহর অসন্তুষ্টি।" (সুনানে তিরমিযি: ১৮৯৯) বৃদ্ধ বয়সে তাঁদের খেদমত জান্নাত লাভের সবচেয়ে সহজ পথগুলোর একটি — যে পিতামাতা উভয়কে বা একজনকে বৃদ্ধ অবস্থায় পেয়েও জান্নাত অর্জন করতে পারল না, তার জন্য হাদিসে দুঃখ প্রকাশ করা হয়েছে। (সহিহ মুসলিম: ২৫৫১)' },
- { t:'সদকা: যে দানে সম্পদ বাড়ে', b:'সদকা শুধু টাকা দেওয়া নয় — প্রতিটি ভালো কাজই সদকা: মুখের হাসি, পথ থেকে কষ্টদায়ক জিনিস সরানো, ভালো কথা বলা — সবই সদকার অন্তর্ভুক্ত। (সহিহ মুসলিম: ১০০৯) আল্লাহ প্রতিশ্রুতি দিয়েছেন, সদকার বিনিময়ে তিনি বহুগুণ বাড়িয়ে দেবেন (সূরা আল-বাকারা: ২৬১)।\nরাসূলুল্লাহ ﷺ বলেছেন, "সদকা করলে সম্পদ কমে না।" (সহিহ মুসলিম: ২৫৮৮) গোপনে দান করা সর্বোত্তম, কারণ তা রিয়া থেকে মুক্ত; আর নিয়মিত ছোট দান আল্লাহর কাছে প্রিয় — "আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা কম হয়।" (সহিহ বুখারি: ৬৪৬৪)' },
- { t:'রমজান: আত্মশুদ্ধির প্রশিক্ষণের মাস', b:'রমজান কেবল না-খেয়ে থাকার মাস নয় — এটি তাকওয়া অর্জনের প্রশিক্ষণকাল। আল্লাহ বলেন, "তোমাদের ওপর রোজা ফরজ করা হয়েছে, যেমন ফরজ করা হয়েছিল তোমাদের পূর্ববর্তীদের ওপর — যাতে তোমরা তাকওয়া অর্জন করতে পারো।" (সূরা আল-বাকারা: ১৮৩)\nএই মাসে কুরআন নাজিল হয়েছে, এই মাসেই লাইলাতুল কদর — হাজার মাসের চেয়ে উত্তম এক রাত। রোজাদারের জন্য জান্নাতে রয়েছে বিশেষ দরজা "রাইয়ান" (সহিহ বুখারি: ১৮৯৬)। রমজানকে কাজে লাগানোর উপায়: পাঁচ ওয়াক্ত নামাজ জামাতে, প্রতিদিন কুরআন তিলাওয়াত, তারাবি, শেষ দশকে ইতিকাফ ও কদর অন্বেষণ, বেশি বেশি দোয়া ও সদকা।' },
- { t:"তাওবার মর্যাদা ও গ্রহণযোগ্যতা", b:"মানুষ ভুলের ঊর্ধ্বে নয়। গুনাহ হয়ে গেলেই হতাশ হওয়া মুমিনের কাজ নয়, বরং সঙ্গে সঙ্গে আল্লাহর দিকে ফিরে আসাই ঈমানের দাবি। আল্লাহ তাআলা বলেন, হে আমার বান্দারা, যারা নিজেদের ওপর জুলুম করেছ, তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয় আল্লাহ সব গুনাহ ক্ষমা করে দেন (সূরা আয-যুমার: ৫৩)। এই আয়াত তাওবার দরজা যে কত প্রশস্ত, তার সবচেয়ে বড় সান্ত্বনা। গুনাহ যত বড়ই হোক, আন্তরিক তাওবার কাছে তা তুচ্ছ।\nখাঁটি তাওবার শর্ত হলো গুনাহ ছেড়ে দেওয়া, অতীতের জন্য অনুতপ্ত হওয়া এবং ভবিষ্যতে আর না করার দৃঢ় সংকল্প করা। কারো হক নষ্ট হয়ে থাকলে তা ফিরিয়ে দেওয়াও জরুরি। আল্লাহ তাআলা নির্দেশ দিয়েছেন, হে মুমিনগণ, তোমরা সবাই আল্লাহর কাছে খাঁটি তাওবা করো, যাতে তোমরা সফল হতে পারো (সূরা আত-তাহরিম: ৮)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, বান্দা তাওবা করলে আল্লাহ এত বেশি খুশি হন, যা বর্ণনা করা যায় না (সহিহ মুসলিম)।\nতাই তাওবায় দেরি করা উচিত নয়। মৃত্যুর ফেরেশতা আসার আগেই, সূর্য পশ্চিম দিক থেকে ওঠার আগেই এই সুযোগ কাজে লাগাতে হবে। প্রতিদিনের ছোট ছোট গুনাহের জন্যও নিয়মিত ইস্তিগফার করা নবীজির সুন্নত। যে ব্যক্তি সকালে ও সন্ধ্যায় মন থেকে ক্ষমা চায়, আল্লাহ তার জন্য মুক্তির পথ খুলে দেন। আসুন, আজই আমরা আন্তরিক তাওবার মাধ্যমে নতুন জীবন শুরু করি।" },
- { t:"সবর ও শুকরিয়া: মুমিনের দুই ডানা", b:"মুমিনের জীবন দুই অবস্থার মধ্যে ঘোরে — কখনো নেয়ামত, কখনো পরীক্ষা। নেয়ামতের সময় শুকরিয়া আর বিপদের সময় সবর — এই দুই গুণই তাকে আল্লাহর প্রিয় বান্দায় পরিণত করে। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, মুমিনের অবস্থা সত্যিই বিস্ময়কর; তার সব অবস্থাই কল্যাণকর। সুখ এলে সে শুকরিয়া আদায় করে, তা তার জন্য কল্যাণ হয়; কষ্ট এলে সে সবর করে, তাও তার জন্য কল্যাণ হয় (সহিহ মুসলিম: ২৯৯৯)।\nআল্লাহ তাআলা ধৈর্যশীলদের বিশেষ মর্যাদা দিয়েছেন। তিনি বলেন, হে মুমিনগণ, তোমরা সবর ও নামাজের মাধ্যমে সাহায্য চাও; নিশ্চয় আল্লাহ সবরকারীদের সঙ্গে আছেন (সূরা আল-বাকারা: ১৫৩)। অপরদিকে শুকরিয়া নেয়ামত বাড়িয়ে দেয়। আল্লাহর ঘোষণা, তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব (সূরা ইবরাহিম: ৭)। অকৃতজ্ঞতা নেয়ামত ছিনিয়ে নেয়, আর কৃতজ্ঞতা সাধারণ জীবনকেও বরকতময় করে তোলে।\nবাস্তব জীবনে সবর মানে শুধু চুপ থাকা নয়, বরং গুনাহ থেকে বেঁচে থাকা, ইবাদতে অটল থাকা এবং বিপদে অভিযোগ না করে আল্লাহর ফয়সালায় সন্তুষ্ট থাকা। আর শুকরিয়া শুধু মুখের কথা নয়, নেয়ামতকে আল্লাহর পথে ব্যবহার করাই প্রকৃত কৃতজ্ঞতা। এই দুই ডানায় ভর করে মুমিন দুনিয়ার আকাশে শান্তিতে উড়তে পারে এবং আখিরাতে পায় মহা পুরস্কার।" },
- { t:"প্রতিবেশীর হক ও সদাচার", b:"ইসলাম শুধু মসজিদের ইবাদতের ধর্ম নয়, এটি মানুষের সঙ্গে সুন্দর আচরণেরও ধর্ম। প্রতিবেশীর হক তার বড় প্রমাণ। আল্লাহ তাআলা বলেন, তোমরা আল্লাহর ইবাদত করো, তাঁর সঙ্গে কাউকে শরিক করো না এবং পিতামাতা, আত্মীয়, এতিম, মিসকিন, নিকট প্রতিবেশী ও দূর প্রতিবেশীর সঙ্গে সদাচরণ করো (সূরা আন-নিসা: ৩৬)। ধর্ম, বর্ণ বা ধনী-গরিব নির্বিশেষে সব প্রতিবেশীই এই হকের অন্তর্ভুক্ত।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম প্রতিবেশীর বিষয়ে এত গুরুত্ব দিয়েছেন যে সাহাবিগণ মনে করেছিলেন, হয়তো তাকে ওয়ারিশ বানিয়ে দেওয়া হবে (সহিহ বুখারি)। তিনি আরও বলেছেন, যে ব্যক্তি আল্লাহ ও শেষ দিবসের প্রতি ঈমান রাখে, সে যেন প্রতিবেশীকে কষ্ট না দেয় (সহিহ বুখারি: ৬০১৮)। প্রতিবেশীকে কষ্ট দেওয়া, তার অনুপস্থিতিতে গীবত করা, জোরে শব্দে বিরক্ত করা কিংবা বিপদে পাশে না দাঁড়ানো ঈমানের দুর্বলতার লক্ষণ।\nভালো প্রতিবেশী হওয়ার সহজ উপায় হলো সালাম দেওয়া, খাবার রান্না হলে সামান্য পাঠিয়ে দেওয়া, অসুস্থ হলে খোঁজ নেওয়া এবং আনন্দ-বেদনায় শরিক হওয়া। আমাদের সমাজে আজ প্রতিবেশীর সঙ্গে দূরত্ব বাড়ছে; পাশের বাসার মানুষের খবরই অনেকে রাখে না। আসুন, নবীজির শিক্ষা অনুযায়ী প্রতিবেশীর হক আদায় করি, তাহলে পরিবার ও সমাজে শান্তি, ভালোবাসা ও নিরাপত্তা ফিরে আসবে ইনশাআল্লাহ।" },
- { t:"সময়ের মূল্য: জীবনের আসল পুঁজি", b:"মানুষের আসল পুঁজি টাকা-পয়সা নয়, তার সময়। টাকা হারালে আবার উপার্জন করা যায়, কিন্তু চলে যাওয়া একটি মুহূর্তও আর ফিরে আসে না। এজন্যই আল্লাহ তাআলা সময়ের শপথ করে বলেছেন, সময়ের শপথ! নিশ্চয় মানুষ ক্ষতির মধ্যে রয়েছে; তারা ছাড়া যারা ঈমান এনেছে, সৎকাজ করেছে, পরস্পরকে হকের উপদেশ দিয়েছে ও সবরের উপদেশ দিয়েছে (সূরা আল-আসর: ১-৩)। এই ছোট সূরাটি সময় কাজে লাগানোর পূর্ণাঙ্গ দিকনির্দেশনা।\nরাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম সতর্ক করে বলেছেন, দুটি নেয়ামতের ব্যাপারে অনেক মানুষ ধোঁকায় পড়ে আছে — সুস্থতা ও অবসর সময় (সহিহ বুখারি: ৬৪১২)। কিয়ামতের দিন বান্দাকে তার জীবন ও যৌবন কীভাবে কাটিয়েছে, সে সম্পর্কেও প্রশ্ন করা হবে (তিরমিজি)। অর্থাৎ প্রতিটি ঘণ্টার হিসাব দিতে হবে। অথচ আমরা ঘণ্টার পর ঘণ্টা মোবাইল, আড্ডা আর অনর্থক কাজে সময় নষ্ট করি, পরে আফসোস করি।\nসময়ের মূল্য বুঝতে হলে প্রতিদিনের একটি রুটিন করা জরুরি। ফজর থেকে দিন শুরু করা, ইবাদত, পড়াশোনা, কাজ ও পরিবারের জন্য নির্দিষ্ট সময় রাখা এবং ঘুমানোর আগে সারাদিনের হিসাব নেওয়া উপকারী অভ্যাস। মৃত্যুর সময় মানুষ আরেকটু সময় চাইবে, কিন্তু তখন সুযোগ থাকবে না। তাই আজকের এই মুহূর্তটাই আমাদের সম্পদ; একে নেক আমলে কাজে লাগাই।" },
- { t:"যুবকদের প্রতি নসিহত", b:"যৌবন আল্লাহর দেওয়া সবচেয়ে মূল্যবান সময়। এই সময়ে শক্তি, মেধা ও উদ্যম সবই থাকে পূর্ণমাত্রায়। যে যুবক এই বয়সে আল্লাহর পথে চলে, তার মর্যাদা অনেক উঁচু। কিয়ামতের দিন আল্লাহর আরশের ছায়া পাবে এমন সাত শ্রেণির এক শ্রেণি হলো সেই যুবক, যে যৌবনকাল আল্লাহর ইবাদতে কাটিয়েছে (সহিহ বুখারি: ৬৬০)। আসহাবে কাহফের যুবকদের প্রশংসা করে আল্লাহ বলেন, তারা ছিল কয়েকজন যুবক, তারা তাদের রবের প্রতি ঈমান এনেছিল (সূরা আল-কাহফ: ১৩)।\nআজ যুবসমাজের সামনে ফিতনা অনেক। মোবাইল, ইন্টারনেট, মাদক, খারাপ বন্ধু ও হতাশা অনেককে ধ্বংসের দিকে টেনে নিচ্ছে। এসব থেকে বাঁচার উপায় হলো পাঁচ ওয়াক্ত নামাজে যত্নবান হওয়া, কুরআনের সঙ্গে সম্পর্ক রাখা, নেককার বন্ধু বেছে নেওয়া এবং বাবা-মায়ের দোয়া নেওয়া। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, পাঁচটি জিনিসকে পাঁচটির আগে গনিমত মনে করো, তার একটি হলো বার্ধক্যের আগে যৌবনকে (তিরমিজি)।\nপ্রিয় যুবক ভাই, তোমার সময় ও শক্তিকে পড়াশোনা, হালাল উপার্জনের প্রস্তুতি, দ্বীন শেখা ও মানুষের সেবায় কাজে লাগাও। গুনাহের আনন্দ ক্ষণিকের, কিন্তু তার অনুশোচনা দীর্ঘদিনের। আর নেক আমলের কষ্টও ক্ষণিকের, কিন্তু তার সুখ চিরস্থায়ী। আজ থেকে একটি ভালো অভ্যাস শুরু করো, একটি খারাপ অভ্যাস ছেড়ে দাও — এভাবেই বদলে যাবে তোমার জীবন।" },
- { t:"রিজিক ও তাওয়াক্কুল", b:"রিজিক নিয়ে দুশ্চিন্তা মানুষের স্বভাব, অথচ রিজিকের মালিক আল্লাহ নিজেই। তিনি বলেন, ভূপৃষ্ঠে বিচরণকারী এমন কোনো প্রাণী নেই, যার রিজিকের দায়িত্ব আল্লাহর ওপর নয় (সূরা হুদ: ৬)। পাখি সকালে খালি পেটে বের হয়, সন্ধ্যায় ভরা পেটে ফেরে; গাছের ফল, মায়ের বুকের দুধ — সবই তাঁর নিখুঁত ব্যবস্থাপনার প্রমাণ। বান্দার কাজ হলো হালাল পথে চেষ্টা করা, ফলাফল আল্লাহর হাতে ছেড়ে দেওয়া।\nএই বিশ্বাসের নাম তাওয়াক্কুল। আল্লাহ তাআলা বলেন, যে ব্যক্তি আল্লাহর ওপর ভরসা করে, আল্লাহই তার জন্য যথেষ্ট (সূরা আত-তালাক: ৩)। রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, তোমরা যদি আল্লাহর ওপর যথাযথ ভরসা করতে, তাহলে তিনি তোমাদের সেভাবেই রিজিক দিতেন, যেভাবে পাখিকে দেন (তিরমিজি: ২৩৪৪)
+/* ---------- Fitra ---------- */
+$('fCalc').addEventListener('click', function(){
+  var per = parseFloat($('fPer').value) || 0, cnt = parseInt($('fCount').value, 10) || 0;
+  var box = $('fResult'); box.classList.remove('hidden');
+  if (per <= 0 || cnt <= 0){ box.innerHTML = 'সঠিক পরিমাণ ও সদস্য সংখ্যা লিখুন।'; return; }
+  box.innerHTML = 'মোট ফিতরা: <b>৳ ' + bn(String(per * cnt)) + '</b> — ' + bn(cnt) + ' জন সদস্যের জন্য (জনপ্রতি ৳ ' + bn(String(per)) + ' করে)। ঈদের নামাজের আগেই গরিব-মিসকিনের কাছে পৌঁছে দিন।';
+});
+
+/* ---------- My mosque ---------- */
+var MYMOSQUE = null;
+var MM_KEY = 'di_my_mosque';
+function fmtClockVal(v){
+  if (!v) return '—';
+  var p = v.split(':'); var h = +p[0]; var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return periodWord(h) + ' ' + bn(h12) + ':' + bn(p[1]);
+}
+/* 1.0.0: custom announcement lead time (minutes before jamaat).
+   Saved in MYMOSQUE.leadMinutes and sent to the native rules as
+   leadMinutes on save; old saved data without the field means 5. */
+function mmLeadMinutes(){
+  var v = MYMOSQUE ? parseInt(MYMOSQUE.leadMinutes, 10) : NaN;
+  if (isNaN(v)) v = 5;
+  return Math.max(1, Math.min(30, v));
+}
+function mmLeadInputVal(){
+  var el = $('mmLead');
+  var v = el ? parseInt(el.value, 10) : NaN;
+  if (isNaN(v)) v = mmLeadMinutes();
+  return Math.max(1, Math.min(30, v));
+}
+function renderMmLead(){
+  var v = mmLeadMinutes();
+  var el = $('mmLead'); if (el) el.value = v;
+  var sh = $('mmLeadShow'); if (sh) sh.textContent = bn(v) + ' মিনিট আগে';
+  var vals = document.querySelectorAll('.mmLeadVal');
+  for (var i = 0; i < vals.length; i++) vals[i].textContent = bn(v);
+}
+function renderMyMosque(){
+  var box = $('mmDisplay'); if (!box) return;
+  if (!MYMOSQUE){ box.innerHTML = ''; return; }
+  var rows = '';
+  for (var k in MYMOSQUE.times){ if (!MYMOSQUE.times[k]) continue; rows += '<div class="tk-row"><span class="nm">' + k + ' জামাত</span><span class="tm">' + fmtClockVal(MYMOSQUE.times[k]) + '</span></div>'; }
+  rows += '<div class="tk-row"><span class="nm">ঘোষণার আগাম সময়</span><span class="tm">জামাতের ' + bn(mmLeadMinutes()) + ' মিনিট আগে</span></div>';
+  box.innerHTML = '<div class="card"><h3 style="margin-top:0">' + esc(MYMOSQUE.name) + '</h3>' + (MYMOSQUE.area ? '<p class="sub" style="margin-top:0">' + esc(MYMOSQUE.area) + '</p>' : '') + rows + '</div>';
+}
+/* v4.0: master switch for the jamaat reminder (the button at the
+   top of this section). DEFAULT OFF for everyone: the localStorage
+   key is absent until the user turns the switch on, and the native
+   side defaults off as well, so after this update nobody gets the
+   reminder card/announcement until they opt in here. Toggling
+   reaches the native scheduler immediately — no form save needed —
+   and the form save below also carries the current switch state. */
+var JR_KEY = 'di_jamaat_reminder_on';
+function jamaatReminderOn(){
+  try { return localStorage.getItem(JR_KEY) === '1'; } catch (e) { return false; }
+}
+function renderMmReminderBtn(){
+  var b = $('mmReminderBtn'); if (!b) return;
+  var on = jamaatReminderOn();
+  b.className = 'tk' + (on ? ' done' : '');
+  b.textContent = on ? '✓ রিমাইন্ডার অন' : 'রিমাইন্ডার অফ';
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function syncJamaatReminderEnabled(){
+  try {
+    var C = window.Capacitor;
+    if (!C || !C.nativePromise) return;
+    C.nativePromise('DailyNotify', 'setJamaatReminderEnabled', {
+      enabled: jamaatReminderOn()
+    }).catch(function(){});
+  } catch (e) {}
+}
+/* v3.6: the times saved here drive the native jamaat reminder — the
+   plugin writes them into the reminder rules and rebuilds the
+   schedule, so the announcement + full-screen card come 5 minutes
+   before each of these jamaat times. An empty field turns that
+   waqt's reminder off. Only this explicit save touches the rules;
+   rules saved by the old settings UI keep working untouched until
+   the user saves here. */
+function syncMosqueReminder(){
+  try {
+    var C = window.Capacitor;
+    if (!C || !C.nativePromise) return;
+    var t = (MYMOSQUE && MYMOSQUE.times) || {};
+    C.nativePromise('DailyNotify', 'setMosqueJamaat', {
+      fajr: t['ফজর'] || '', dhuhr: t['যোহর'] || '', asr: t['আসর'] || '',
+      maghrib: t['মাগরিব'] || '', isha: t['এশা'] || '', jumuah: t['জুমা'] || '',
+      leadMinutes: mmLeadMinutes(),
+      enabled: jamaatReminderOn()
+    }).catch(function(){});
+  } catch (e) {}
+}
+function fillMyMosqueForm(){
+  renderMmLead();
+  if (!MYMOSQUE) return;
+  var t = MYMOSQUE.times || {};
+  try {
+    $('mmName').value = MYMOSQUE.name || '';
+    $('mmArea').value = MYMOSQUE.area || '';
+    $('mmFajr').value = t['ফজর'] || '';
+    $('mmDhuhr').value = t['যোহর'] || '';
+    $('mmAsr').value = t['আসর'] || '';
+    $('mmMaghrib').value = t['মাগরিব'] || '';
+    $('mmIsha').value = t['এশা'] || '';
+    $('mmJumuah').value = t['জুমা'] || '';
+  } catch (e) {}
+}
+/* v3.6: My Mosque data persists (localStorage) — reload it on start,
+   pre-fill the form and render the saved card. */
+try {
+  var mmSaved = JSON.parse(localStorage.getItem(MM_KEY) || 'null');
+  if (mmSaved && mmSaved.name) MYMOSQUE = mmSaved;
+} catch (e) {}
+fillMyMosqueForm();
+renderMyMosque();
+/* v4.0: reflect the stored switch state and wire the toggle. */
+renderMmReminderBtn();
+var _mmReminderBtn = $('mmReminderBtn');
+if (_mmReminderBtn) _mmReminderBtn.addEventListener('click', function(){
+  var on = !jamaatReminderOn();
+  try { localStorage.setItem(JR_KEY, on ? '1' : '0'); } catch (e) {}
+  renderMmReminderBtn();
+  syncJamaatReminderEnabled();
+  toast(on ? 'জামাতের রিমাইন্ডার চালু করা হয়েছে' : 'জামাতের রিমাইন্ডার বন্ধ করা হয়েছে');
+});
+/* 1.0.0: lead-minutes stepper — adjusts the input only; the value is
+   saved (and sent to the native rules) with the form save below. */
+(function(){
+  function step(d){
+    var el = $('mmLead'); if (!el) return;
+    el.value = Math.max(1, Math.min(30, mmLeadInputVal() + d));
+    var sh = $('mmLeadShow'); if (sh) sh.textContent = bn(+el.value) + ' মিনিট আগে';
+  }
+  var minus = $('mmLeadMinus'), plus = $('mmLeadPlus'), input = $('mmLead');
+  if (minus) minus.addEventListener('click', function(){ step(-1); });
+  if (plus) plus.addEventListener('click', function(){ step(1); });
+  if (input) input.addEventListener('change', function(){
+    input.value = mmLeadInputVal();
+    var sh = $('mmLeadShow'); if (sh) sh.textContent = bn(+input.value) + ' মিনিট আগে';
+  });
+})();
+$('mmSave').addEventListener('click', function(){
+  var name = $('mmName').value.trim();
+  if (!name){ toast('আগে মসজিদের নাম লিখুন'); $('mmName').focus(); return; }
+  MYMOSQUE = { name: name, area: $('mmArea').value.trim(), leadMinutes: mmLeadInputVal(), times: { 'ফজর': $('mmFajr').value, 'যোহর': $('mmDhuhr').value, 'আসর': $('mmAsr').value, 'মাগরিব': $('mmMaghrib').value, 'এশা': $('mmIsha').value, 'জুমা': $('mmJumuah').value } };
+  try { localStorage.setItem(MM_KEY, JSON.stringify(MYMOSQUE)); } catch (e) {}
+  renderMmLead();
+  renderMyMosque();
+  syncMosqueReminder();
+  toast('মসজিদের তথ্য সংরক্ষণ করা হয়েছে');
+});
+
+/* ---------- Find mosque ---------- */
+var FAMOUS = [
+ { n:'বায়তুল মোকাররম জাতীয় মসজিদ', a:'পল্টন, ঢাকা', d:'বাংলাদেশের জাতীয় মসজিদ — কাবা শরিফের আকৃতির অনুকরণে নির্মিত বিশাল মসজিদ কমপ্লেক্স।' },
+ { n:'তারা মসজিদ', a:'আরমানিটোলা, ঢাকা', d:'মোগল আমলের মসজিদ; দেয়ালে চিনি-টিকরি ও নীল তারার অলংকরণের জন্য বিখ্যাত।' },
+ { n:'ষাট গম্বুজ মসজিদ', a:'বাগেরহাট', d:'খান জাহান আলী (রহ.) নির্মিত পঞ্চদশ শতকের মসজিদ; ইউনেস্কো বিশ্ব ঐতিহ্যের অংশ।' },
+ { n:'ছোট সোনা মসজিদ', a:'শিবগঞ্জ, চাঁপাইনবাবগঞ্জ', d:'সুলতানি আমলের (আনুমানিক ১৪৯৩–১৫১৯ খ্রি.) মসজিদ; গম্বুজে একসময় সোনালি গিল্টি ছিল।' },
+ { n:'কুসুম্বা মসজিদ', a:'মান্দা, নওগাঁ', d:'১৫৫৮–৫৯ খ্রিস্টাব্দে নির্মিত কালো পাথরের প্রাচীন মসজিদ, মান্দা দিঘির পাড়ে অবস্থিত।' },
+ { n:'আতিয়া জামে মসজিদ', a:'দেলদুয়ার, টাঙ্গাইল', d:'১৬০৯ খ্রিস্টাব্দে নির্মিত মোগল স্থাপত্যের সুন্দর নিদর্শন।' }
+];
+$('famousMosques').innerHTML = FAMOUS.map(function(f){
+  var link = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.n + ' ' + f.a);
+  return '<article class="hcard"><h3>' + f.n + '</h3><p style="margin:0 0 4px; color:var(--gold); font-weight:600">' + f.a + '</p><p style="margin:0 0 10px">' + f.d + '</p><a class="btn fm-link" target="_blank" rel="noopener" href="' + link + '" style="text-decoration:none">মানচিত্রে দেখুন</a></article>';
+}).join('');
+/* v4.4 FIX 12 (Khalilur): মসজিদ খুঁজি was dead end-to-end — (1) the
+   GPS call had no enableHighAccuracy and one weak attempt, and the
+   app had no location permission in the manifest (FIX 1 adds it);
+   (2) window.open(url, '_blank') goes nowhere inside this Capacitor
+   WebView. External links that WORK in this app (e.g. the update
+   popup's download fallback) use window.open(url, '_system'), which
+   hands the URL to the phone's browser — all Maps opens now go
+   through that same channel, with an anchor-style fallback. */
+function openExternalUrl(url){
+  try { var w = window.open(url, '_system'); if (w) return; } catch (e) {}
+  try { window.open(url, '_blank'); } catch (e) {}
+}
+/* v4.5 FIX 2 (Khalilur): the old URL was
+   ".../maps/search/?api=1&query=mosque+near+" + lat + "," + lng — the
+   query literally read "mosque near+23.37,90.02", so Google ignored
+   the coordinates and ranked mosques by prominence: famous far-away
+   mosques showed instead of the ones around him. The
+   /search/mosque/@<lat>,<lng>,<zoom>z form CENTRES the map on the
+   exact point at close zoom, so the nearest mosques come first. */
+function openMosqueMap(lat, lng, zoom){ openExternalUrl('https://www.google.com/maps/search/mosque/@' + lat + ',' + lng + ',' + (zoom || 16) + 'z'); }
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a.fm-link');
+  if (!a) return;
+  e.preventDefault();
+  openExternalUrl(a.getAttribute('href'));
+});
+$('fmCityBtn').addEventListener('click', function(){ var c = curLoc(); toast(c.name + ' — আশেপাশের মসজিদ দেখানো হচ্ছে'); openMosqueMap(c.lat, c.lng, 14); });
+$('fmGpsBtn').addEventListener('click', function(){
+  if (!navigator.geolocation){ toast('এই ডিভাইসে GPS সুবিধা নেই — "বর্তমান জেলায় মসজিদ দেখুন" বোতামটি ব্যবহার করুন'); return; }
+  toast('লোকেশন নেওয়া হচ্ছে… অনুমতি দিন');
+  function ok(pos){
+    /* v4.5 FIX 2: centre the map on THIS fresh fix and say whose
+       location it is (the v4.4 reverse-geocoded name when we have
+       one), so he can see the search really used his position. */
+    var nm = (gpsLoc && gpsLoc.name) ? gpsLoc.name : 'আপনার বর্তমান অবস্থান';
+    toast('আপনার অবস্থান: ' + nm + ' — আশেপাশের মসজিদ দেখানো হচ্ছে');
+    openMosqueMap(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5), 16);
+  }
+  function fail(err){
+    if (err && err.code === 1) toast('লোকেশন পাওয়া যায়নি — অনুমতি দিন: সেটিংস → অ্যাপ → Muslim Path → Permissions → Location; অথবা জেলা দিয়ে খুঁজুন');
+    else toast('লোকেশন পাওয়া যায়নি — ফোনের GPS চালু করে আবার চেষ্টা করুন, অথবা "বর্তমান জেলায় মসজিদ দেখুন" চাপুন');
+  }
+  /* Same two-attempt GPS path as FIX 1 (high accuracy first, one
+     network retry on TIMEOUT / POSITION_UNAVAILABLE) — but v4.5
+     FIX 2 takes a FRESH fix (maximumAge 0, then 60s on the retry),
+     never a minutes-old cached position, so the map centres where
+     he actually is now. */
+  navigator.geolocation.getCurrentPosition(ok, function(err){
+    if (err && (err.code === 2 || err.code === 3)){
+      navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
+    } else fail(err);
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+});
+
+/* ---------- Bayan (verified YouTube links) ---------- */
+var BAYAN = [
+ { t:'নবীজি ﷺ-এর জীবনী', sp:'ড. মিজানুর রহমান আজহারী', topic:'সীরাত', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Biography_of_Prophet_Muhammad_By_Mizanur_Rahman_Azhari.mp3' },
+ { t:'কিয়ামতের ময়দান', sp:'ড. মিজানুর রহমান আজহারী', topic:'আখিরাত', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Kiyamoter_Moydan_By_Mizanur_Rahman_Azhari.mp3' },
+ { t:'কুরআনের জন্য মরণ', sp:'ড. মিজানুর রহমান আজহারী', topic:'কুরআন', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Quraner_Jonno_Moron_By_Mizanur_Rahman_Azhari.mp3' },
+ { t:'স্বামী-স্ত্রীর সম্পর্ক', sp:'ড. মিজানুর রহমান আজহারী', topic:'পরিবার', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Shami_Strir_Shomporke_By_Mizanur_Rahman_Azhari.mp3' },
+ { t:'সূরা যিলযালের তাফসির', sp:'ড. মিজানুর রহমান আজহারী', topic:'তাফসির', audio:'https://archive.org/download/mizanurrahmanazharimahfilaudiocollection1/Tafsir_of_Surah_Zilzal_By_Mizanur_Rahman_Azhari.mp3' },
+ { t:'আপনার রোজা হচ্ছে না — শুনুন কেন', sp:'শায়খ আহমাদুল্লাহ', topic:'রোজা', audio:'https://archive.org/download/BYSheikAhmadullah/%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%B0%E0%A7%8B%E0%A6%9C%E0%A6%BE%20%E0%A6%B9%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A7%87%E0%A6%A8%E0%A6%BE%20%21%20%E0%A6%B6%E0%A7%81%E0%A6%A8%E0%A7%81%E0%A6%A8%20%E0%A6%95%E0%A7%87%E0%A6%A8%20...%20BY%20Sheik%20Ahmadullah.mp3' },
+ { t:'মেঘদূত যুব সংঘ ওয়াজ মাহফিল ২০১৭', sp:'মুফতি কাজী মুহাম্মদ ইব্রাহিম', topic:'সাধারণ বয়ান', audio:'https://archive.org/download/429BanglaWazMeghdutJuboSonghoWajMahfil2017ByMuftiKaziMuhammadIbrahimwww.tawhidmedia.com/429%20Bangla%20Waz%20Meghdut%20Jubo%20Songho%20Waj%20Mahfil%202017%20by%20Mufti%20Kazi%20Muhammad%20Ibrahim%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'সমাজে অশ্লীলতা ও মাদকদ্রব্যের ভয়াবহতা', sp:'মুজাফফর বিন মুহসিন', topic:'সমাজ', audio:'https://archive.org/download/388BanglaWajSomajeOslilotaOMadokDrobber......ByMujafforBinMuhsinwww.tawhidmedia.com/388%20Bangla%20Waj%20Somaje%20Oslilota%20O%20Madok%20Drobber......%20by%20Mujaffor%20bin%20Muhsin%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'রমজান মাসে আমাদের করণীয় ও বর্জনীয়', sp:'ড. আবু বকর মুহাম্মদ জাকারিয়া', topic:'রমজান', audio:'https://archive.org/download/48JumarKhutbaRamazanMaseAmaderKoroniyoOBorjoniyoByDrAbuBokorMuhammadZakariawww.tawhidmedia.com/48%20Jumar%20Khutba%20Ramazan%20Mase%20Amader%20Koroniyo%20O%20Borjoniyo%20by%20Dr%20abu%20Bokor%20Muhammad%20Zakaria%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'নামাজ পরিত্যাগের পরিণাম', sp:'শায়খ আহসান উল্লাহ', topic:'নামাজ', audio:'https://archive.org/download/415BanglaWazNamazPoritagerPorinamByShaikhAhsanUllahwww.tawhidmedia.com/415%20Bangla%20Waz%20Namaz%20Poritager%20Porinam%20by%20Shaikh%20Ahsan%20Ullah%20%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'আকিদা ও আমল', sp:'শায়খ আমানুল্লাহ মাদানি', topic:'আকিদা', audio:'https://archive.org/download/484BanglaWazAqidaOAmalByShaikhAmanullahMadaniwww.tawhidmedia.com/484%20Bangla%20Waz%20Aqida%20O%20Amal%20by%20Shaikh%20Amanullah%20Madani%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'সুন্নতের মূল্যায়ন ও এর পথে বাধা', sp:'মুজাফফর বিন মুহসিন', topic:'সুন্নাহ', audio:'https://archive.org/download/446BanglaWazSunnaterMullayonOErPotheBadhaByMujafforBinMuhsinwww.tawhidmedia.com/446%20Bangla%20Waz%20Sunnater%20Mullayon%20O%20Er%20Pothe%20Badha%20by%20Mujaffor%20bin%20Muhsin%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'ধর্ম নিয়ে বাড়াবাড়ি', sp:'রাহুল হোসেন', topic:'সাধারণ বয়ান', audio:'https://archive.org/download/BanglaWazDhormoNiyeBarabariByBrRahulHossainFreeBanglaWazwww.tawhidmedia.com/Bangla%20Waz%20Dhormo%20Niye%20Barabari%20by%20Br%20Rahul%20Hossain%20Free%20Bangla%20Waz%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'ওমরা ও হজ প্রশিক্ষণ', sp:'ড. মুহাম্মদ মুসলেহ উদ্দিন', topic:'হজ', audio:'https://archive.org/download/479BanglaWazUmrahOHajjProshikkhon2017ByDrMuhammadMuslehUddinwww.tawhidmedia.com/479%20Bangla%20Waz%20Umrah%20O%20Hajj%20Proshikkhon%20-%202017%20by%20Dr%20Muhammad%20Musleh%20Uddin%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'অবক্ষয়', sp:'ড. মুহাম্মদ সাইফুল্লাহ', topic:'সমাজ', audio:'https://archive.org/download/488BanglaWazObokkhoyByDrMuhammadSifullahwww.tawhidmedia.com/488%20Bangla%20Waz%20Obokkhoy%20by%20Dr%20Muhammad%20Sifullah%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'অন্ধ অনুসরণ', sp:'মুজাফফর বিন মুহসিন', topic:'সাধারণ বয়ান', audio:'https://archive.org/download/BanglaWazOndhoOnusoronByMujafforBinMohsinwww.tawhidmedia.com/Bangla%20Waz%20Ondho%20Onusoron%20by%20Mujaffor%20bin%20Mohsin%5Bwww.tawhidmedia.com%5D.mp3' },
+ { t:'জান্নাতে যাওয়ার সহজ পথ', sp:'আল্লামা নুরুল ইসলাম ওলীপুরী', topic:'আখিরাত', audio:'https://archive.org/download/olipuri/Ahle-Sunnat-Wal-Jamat-Jannate-Jawar-Sohoj-Poth-2017.mp3' },
+ { t:'বুখারির প্রথম হাদিস', sp:'মুফতি মিজানুর রহমান সাঈদ', topic:'হাদিস', audio:'https://archive.org/download/muftimizan/Bukharir-Prothom-Hadis-2015.mp3' },
+ { t:'চক্রবৃদ্ধিসহ সব সুদ হারাম', sp:'মুফতি মিজানুর রহমান সাঈদ', topic:'হালাল-হারাম', audio:'https://archive.org/download/muftimizan/Chokro-Briddhi-Shoho-Shob-Sud-Haram-2016.mp3' },
+ { t:'আল্লাহর প্রতি ঈমান', sp:'আল্লামা দেলাওয়ার হোসাইন সাঈদী', topic:'ঈমান', audio:'https://archive.org/download/allah-er-proti-iman-by-delwar-hossain-sayeedi/Allah_er_Proti_Iman_By_Delwar_Hossain_Sayeedi.mp3' },
+ { t:'আল্লাহর নেয়ামত', sp:'আল্লামা দেলাওয়ার হোসাইন সাঈদী', topic:'শুকরিয়া', audio:'https://archive.org/download/allah-er-neyamot-by-delwar-hossain-sayeedi/Allah_er_Neyamot_By_Delwar_Hossain_Sayeedi.mp3' },
+ { t:'তাওবা ও ইস্তেগফার', sp:'শায়খ আব্দুর রাজ্জাক বিন ইউসুফ', topic:'তওবা', audio:'https://archive.org/download/AbdurRazzakBinYousuf_20170209_1422/05%20Tawba%20O%20Estagfar%20By%20Abdur%20Razzak%20Bin%20Yousuf.mp3' },
+ { t:'গীবত ও পরনিন্দা', sp:'শায়খ আব্দুর রাজ্জাক বিন ইউসুফ', topic:'চরিত্র', audio:'https://archive.org/download/AbdurRazzakBinYousuf_20170209_1343/04%20Gibot%20O%20Poroninda%20By%20%20Abdur%20Razzak%20Bin%20Yousuf.mp3' },
+ { t:'আল্লাহর কাছে সবচেয়ে প্রিয় দুটি কথা', sp:'ড. মিজানুর রহমান আজহারী', topic:'যিকির', audio:'https://archive.org/download/two-words-that-are-most-beloved-to-allah-by-mizanur-rahman-azhari/Two%20Words%20that%20are%20Most%20Beloved%20to%20Allah%20by%20Mizanur%20Rahman%20Azhari.mp3' }
+];
+var boyanIdx = -1;
+function renderBayan(){
+  $('bayanList').innerHTML = BAYAN.map(function(b, i){
+    var playing = boyanIdx === i && !player.paused;
+    var audioBtn = b.audio ? '<button class="btn" data-bayan-play="' + i + '">' + (playing ? '⏸ চলছে…' : '▶ অডিও শুনুন') + '</button>' : '';
+    var btns = audioBtn ? '<p style="margin:0; display:flex; gap:8px; flex-wrap:wrap">' + audioBtn + '</p>' : '';
+    return '<article class="hcard"><span class="cat">' + b.topic + '</span><h3>' + b.t + '</h3><p style="margin:0 0 10px; color:var(--ink-2)">বক্তা: ' + b.sp + '</p>' + btns + '</article>';
+  }).join('');
+}
+renderBayan();
+$('bayanList').addEventListener('click', function(e){
+  var btn = e.target.closest('[data-bayan-play]'); if (!btn) return;
+  var i = +btn.getAttribute('data-bayan-play');
+  if (boyanIdx === i && !player.paused){ player.pause(); }
+  else {
+    stopAudio();
+    if (tilSurah){ tilSurah = null; buildTilawat(); }
+    boyanIdx = i;
+    playAudioSmart(BAYAN[i].audio);
+  }
+  setTimeout(renderBayan, 80);
+});
+player.addEventListener('ended', function(){ if (boyanIdx >= 0){ boyanIdx = -1; renderBayan(); } });
+player.addEventListener('pause', function(){ if (boyanIdx >= 0 && currentView === 'bayan') setTimeout(renderBayan, 80); });
+/* ---------- Written boyans (v2.18): 52 weekly, Hijri month -> week ---------- */
+var HIJRI_MONTHS_B = ['মহররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শা\'বান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+var WRITTEN_BOYANS = [
+ { m:0, w:1, t:"হিজরি নববর্ষ: আত্মপর্যালোচনা ও নতুন সংকল্প", b:"খুতবা — إِنَّ الْحَمْدَ لِلَّهِ، نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ\nيَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ (সূরা আলে ইমরান: ১০২)\nأَمَّا بَعْدُ، فَإِنَّ خَيْرَ الْحَدِيثِ كِتَابُ اللَّهِ، وَخَيْرَ الْهَدْيِ هَدْيُ مُحَمَّدٍ، وَشَرَّ الْأُمُورِ مُحْدَثَاتُهَا، وَكُلَّ بِدْعَةٍ ضَلَالَةٌ\nখুতবার অর্থ — নিশ্চয়ই সমস্ত প্রশংসা আল্লাহর জন্য। আমরা তাঁরই প্রশংসা করি, তাঁরই কাছে সাহায্য চাই, তাঁরই কাছে ক্ষমা প্রার্থনা করি এবং আমাদের নফসের অনিষ্ট ও আমাদের মন্দ আমল থেকে আল্লাহর কাছে আশ্রয় চাই। আল্লাহ যাকে হেদায়াত দেন, তাকে কেউ পথভ্রষ্ট করতে পারে না; আর যাকে তিনি পথভ্রষ্ট করেন, তাকে কেউ হেদায়াত দিতে পারে না। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো ইলাহ নেই — তিনি এক, তাঁর কোনো শরিক নেই; এবং আমি সাক্ষ্য দিচ্ছি যে, মুহাম্মদ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তাঁর বান্দা ও রাসূল। হে মুমিনগণ! তোমরা আল্লাহকে যথাযথভাবে ভয় করো এবং মুসলিম না হয়ে মৃত্যুবরণ করো না। অতঃপর, সর্বোত্তম বাণী হলো আল্লাহর কিতাব এবং সর্বোত্তম পথনির্দেশ হলো মুহাম্মদ সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের পথনির্দেশ; আর সবচেয়ে নিকৃষ্ট বিষয় হলো দ্বীনে নতুন উদ্ভাবিত বিষয়সমূহ, এবং প্রতিটি বিদআতই পথভ্রষ্টতা।\nভূমিকা — আলহামদুলিল্লাহ, মহান আল্লাহ তাআলা আমাদেরকে আরেকটি হিজরি নববর্ষে পৌঁছে দিয়েছেন। সময় আল্লাহর এক মহান নেয়ামত, আর বছর ঘুরে নতুন বছরের আগমন মানে আমাদের হায়াতের খাতা থেকে আরও একটি বছর ঝরে গেল। মুহাররম মাস দিয়ে হিজরি বছরের সূচনা হয়; এটি সেই চারটি সম্মানিত মাসের একটি, যেগুলোকে আল্লাহ তাআলা বিশেষ মর্যাদা দিয়েছেন। নতুন বছরের এই মুহূর্তে আনন্দ-উল্লাসের চেয়ে বেশি জরুরি হলো থমকে দাঁড়িয়ে নিজের জীবনের হিসাব মেলানো — গত বছর আমি আল্লাহর কতটা কাছাকাছি গেলাম, আর কতটা দূরে সরে গেলাম। আজকের বয়ানে আমরা আত্মপর্যালোচনা ও নতুন সংকল্পের গুরুত্ব নিয়ে আলোচনা করব ইনশাআল্লাহ।\nমূল আলোচনা — আল্লাহ তাআলা বলেন, মাসের সংখ্যা আল্লাহর কাছে বারোটি, যার মধ্যে চারটি সম্মানিত মাস (সূরা আত-তাওবা: ৩৬)। মুহাররম সেই সম্মানিত মাসগুলোর অন্যতম। আবার আল্লাহ তাআলা মুমিনদেরকে আত্মপর্যালোচনার নির্দেশ দিয়ে বলেন, হে মুমিনগণ, তোমরা আল্লাহকে ভয় করো এবং প্রত্যেকেই যেন লক্ষ্য করে, আগামীকাল অর্থাৎ পরকালের জন্য সে কী অগ্রিম পাঠিয়েছে (সূরা আল-হাশর: ১৮)। এই আয়াত আমাদের শেখায়, প্রতিটি নতুন বছর, প্রতিটি নতুন দিন হলো নিজের আমলের হিসাব নেওয়ার সুযোগ। হযরত উমর রাদিয়াল্লাহু আনহু বলতেন, তোমাদের হিসাব নেওয়ার আগেই তোমরা নিজেদের হিসাব নাও। এই বাণীটি তিরমিজিসহ হাদিসের কিতাবগুলোতে বর্ণিত হয়েছে। যে ব্যক্তি নিজে হিসাব নেয়, কিয়ামতের দিন তার হিসাব সহজ হয়।\nগত বছরের দিকে ফিরে তাকালে আমরা দেখতে পাই, কত নামাজ কাজা হয়েছে, কতদিন কুরআন খোলা হয়নি, কত মানুষের হক নষ্ট হয়েছে, কত গুনাহ চোখ, কান ও জিহ্বা দিয়ে হয়েছে। আত্মপর্যালোচন
