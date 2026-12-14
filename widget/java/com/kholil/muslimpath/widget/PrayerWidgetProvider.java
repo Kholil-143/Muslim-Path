@@ -240,9 +240,12 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.tv_dates, dates);
         views.setTextViewText(R.id.tv_district, district + " — বদলাতে এখানে ট্যাপ করুন");
 
-        // Five waqt cards (v1.0.0 card language): equal cards, the
-        // next one gold with dark text + পরবর্তী chip, passed ones
-        // green-ticked. Sunrise/sunset are quiet chips below.
+        // Five waqt cards (v1.0.0 card language): equal cards.
+        // 1.0.3 (Khalilur, sample v2 approved 2026-12-14): the next
+        // card has NO yellow/gold fill — near-black with a double
+        // teal border, small teal dot above the name, white name,
+        // mint time and an outline-only পরবর্তী pill. No ticks.
+        // Sunrise/sunset are quiet chips below.
         double[] five = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
         double nowHours = now.get(Calendar.HOUR_OF_DAY)
                 + now.get(Calendar.MINUTE) / 60.0
@@ -256,18 +259,22 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
                 R.id.tv_maghrib, R.id.tv_isha};
         int[] markIds = {R.id.tv_fajr_mark_w1, R.id.tv_dhuhr_mark_w1, R.id.tv_asr_mark_w1,
                 R.id.tv_maghrib_mark_w1, R.id.tv_isha_mark_w1};
+        int[] dotIds = {R.id.tv_fajr_dot_w1, R.id.tv_dhuhr_dot_w1, R.id.tv_asr_dot_w1,
+                R.id.tv_maghrib_dot_w1, R.id.tv_isha_dot_w1};
         for (int p = 0; p < five.length; p++) {
             views.setTextViewText(timeIds[p], BengaliDate.formatTime(five[p]));
             if (p == nextPos) {
                 views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_w1_card_next);
-                views.setTextColor(lblIds[p], 0xFF5C4300);
-                views.setTextColor(timeIds[p], 0xFF211D17);
+                views.setTextColor(lblIds[p], 0xFFFFFFFF);
+                views.setTextColor(timeIds[p], 0xFF5EEAD4);
+                views.setViewVisibility(dotIds[p], View.VISIBLE);
             } else {
+                views.setViewVisibility(dotIds[p], View.INVISIBLE);
                 views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_w1_card);
                 // 1.0.1: explicitly reset label/time colours every
                 // update. RemoteViews actions accumulate on the
                 // launcher's existing view hierarchy, so a card that
-                // was gold (dark text) kept dark text on black after
+                // was highlighted kept its colours on black after
                 // its waqt passed and was unreadable. Label teal and
                 // time white/black follow the layout defaults; white
                 // time is set via the colour resource below.
@@ -277,7 +284,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
             }
             applyMark(views, markIds[p], markState(p, nextPos, five[p], nowHours),
                     COL_TICK, R.drawable.widget_card_mark_none,
-                    0xFFE8BE54, R.drawable.widget_w4_chip);
+                    0xFF5EEAD4, R.drawable.widget_w1_mark_next);
         }
         views.setTextViewText(R.id.tv_dhuhr_lbl_w1, prayerName(2, now));
         views.setTextViewText(R.id.tv_sunrise,
