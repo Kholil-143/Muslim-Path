@@ -1,131 +1,4 @@
-     });
-      });
-      next.textContent = 'পরের ধাপ';
-    } else {
-      title.textContent = 'ধাপ ৩: আজানের অনুমতি';
-      body.innerHTML =
-        '<p style="margin:0 0 10px">অ্যাপ বন্ধ থাকলেও ওয়াক্তের ঠিক মুহূর্তে আজান বাজাতে “ঠিক সময়ে অ্যালার্ম”-এর অনুমতি লাগে। বেশিরভাগ ফোনে এটি আগেই দেওয়া থাকে।</p>' +
-        '<div class="mp-row"><button class="mp-btn primary" id="mpSetupExact" type="button">আজানের অনুমতি যাচাই করুন</button></div>' +
-        '<p class="sub" style="margin:12px 0 0">সব ঠিক আছে কিনা পরে সেটিংসের “আজান ঠিকমতো বাজবে তো?” পেজে যেকোনো সময় দেখতে পারবেন।</p>';
-      var xBtn = el('mpSetupExact');
-      if (xBtn) xBtn.addEventListener('click', function(){
-        mpDn('checkExactAlarm').then(function(r){
-          if (r && r.granted){ setupStatus('✓ আজানের অনুমতি ঠিক আছে।'); return; }
-          setupStatus('অনুমতির পেজ খুলছে — সেখানে Muslim Path-কে অনুমতি দিন।');
-          return mpDn('requestExactAlarm');
-        }).catch(function(){
-          setupStatus('এখন যাচাই করা যায়নি — পরে সেটিংস থেকে দেখা যাবে।');
-        });
-      });
-      next.textContent = 'শেষ করুন';
-      skip.textContent = 'বাদ দিন';
-    }
-  }
-  function openSetup(){
-    setupStep = 0;
-    renderSetup();
-    var modal = el('mpSetupModal');
-    if (modal) modal.classList.add('open');
-  }
-  function closeSetup(markDone){
-    if (markDone) lsSet('di_setup_done_v100', '1');
-    var modal = el('mpSetupModal');
-    if (modal) modal.classList.remove('open');
-  }
-  window.mpOpenSetup = openSetup;
-  var setupOpenBtn = el('mpSetupOpenBtn');
-  if (setupOpenBtn) setupOpenBtn.addEventListener('click', openSetup);
-  var setupNext = el('mpSetupNext'), setupSkip = el('mpSetupSkip'), setupSkipAll = el('mpSetupSkipAll');
-  function advanceSetup(){
-    if (setupStep >= 2){ closeSetup(true); toast('সেটআপ শেষ — আল্লাহ কবুল করুন'); return; }
-    setupStep++;
-    renderSetup();
-  }
-  if (setupNext) setupNext.addEventListener('click', advanceSetup);
-  if (setupSkip) setupSkip.addEventListener('click', advanceSetup);
-  if (setupSkipAll) setupSkipAll.addEventListener('click', function(){ closeSetup(true); });
-
-  /* first launch only: no setup flag and no sign of prior use */
-  if (!lsGet('di_setup_done_v100') && !lsGet('di_city') && !lsGet('di_loc_mode') &&
-      !lsGet('di_theme') && !lsGet('di_profile') && !lsGet('di_alarms') && !lsGet('di_my_mosque')){
-    setTimeout(openSetup, 900);
-  }
-})();
-</script>
-<!-- ============================================================
-  Muslim Path 1.0.0 — audit features snippet (standalone, DOM-injection)
-  বসানোর জায়গা: index-এর </body>-এর ঠিক আগে, সব বিদ্যমান <script>-এর পরে।
-  index-এর কোনো অংশ বদলাতে হবে না; এই ফাইলের <style> ও <script> 그대로 বসালেই চলবে।
-
-  বিদ্যমান global/function-এর ওপর নির্ভরতা (সবই typeof-check করে ব্যবহার করা;
-  কোনোটা না থাকলে সেই অংশটুকু চুপচাপ বাদ যাবে, বাকিগুলো চলবে):
-    Helpers : $, bn, esc, toast
-    Nav     : showView, openSub (ঐচ্ছিক)
-    Quran   : QURAN, SURA_BN, loadQuran, openReader, globalAyah, readerState,
-              LASTREAD, setLastRead, renderLastRead (শেষ তিনটি wrap করা হয়)
-    Data    : HADITHS, DUAS, KITAB_ALL, kitabSrc, kitabFileName,
-              kitabAllLocal, kitabRefreshLocal, renderKitab (wrap করা হয়)
-    Amal    : tracker, amal, renderAmal (wrap করা হয়), di_amal_state
-    Mosque  : MYMOSQUE, MM_KEY ('di_my_mosque'), fillMyMosqueForm,
-              renderMyMosque, renderMmLead, syncMosqueReminder, fmtClockVal
-    Audio   : #player element, AUDIO_CACHE ('di-audio-v1'), KITAB_CACHE
-    DOM id  : view-home/globalSearch/globalResults/featureGridIlm|Seba|Bibidh,
-              view-quran/quranListWrap/readerWrap/readerBody,
-              view-tilawat/tilList, view-kitab/kitabListWrap/kitabList/kitabSearch,
-              view-amal/amalBody, view-mymosque/mmName..mmJumuah/mmSave/mmDisplay,
-              view-qibla/compassBtn/compassMsg, view-settings/clearDlBtn
-
-  Native-এর ওপর ঐচ্ছিক (থাকলে ব্যবহার হবে, না থাকলে fallback):
-    AppUpdate.kitabDownloadStatus({fileName}) -> {state,percent,bytesDone,totalBytes,error}
-    Share.shareImage({base64,fileName,title,text})
-  এ দুটো এখন native-এ নেই — exact প্রয়োজন রিপোর্টে দেওয়া আছে।
-
-  নতুন localStorage key (সব di_ prefix, পুরনো key ছোঁয়া হয় না):
-    di_quran_last_v2, di_quran_marks_v1, di_til_prefs_v1, di_kitab_dead_v1,
-    di_amal_history_v1, di_home_layout_v1, di_mosques_v1
-============================================================ -->
-<style>
-.afx-card{background:var(--surface);border:1.5px solid var(--ink-2);border-radius:16px;box-shadow:var(--card-shadow);padding:14px 16px;margin:12px 0;color:var(--ink)}
-.afx-card h3{margin:0 0 6px;font-size:17px}
-.afx-sub{color:var(--ink-2);font-size:13.5px;line-height:1.55;margin:0 0 10px}
-.afx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.afx-btn{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2)}
-.afx-btn[aria-pressed="true"]{background:var(--green-700);color:#ffffff;border-color:var(--ink)}
-.afx-btn-primary{background:var(--green-700);color:#ffffff;border:1.5px solid var(--ink)}
-.afx-btn-danger{background:#9c2b24;color:#ffffff;border:1.5px solid var(--ink)}
-.afx-resume{width:100%;text-align:left;font:inherit;cursor:pointer;border-radius:18px;padding:18px;margin:14px 0 6px;background:var(--green-700);color:#ffffff;border:2px solid var(--ink);box-shadow:var(--card-shadow)}
-.afx-resume b{font-size:19px;display:block}
-.afx-resume span{font-size:14px;opacity:.92}
-.afx-input{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--ink-2);background:var(--surface);color:var(--ink);box-sizing:border-box}
-.afx-results{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.afx-result{font:inherit;text-align:left;cursor:pointer;border-radius:12px;padding:10px 12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--ink-2);line-height:1.5}
-.afx-result b{display:block;font-size:14.5px}
-.afx-result span{font-size:13.5px;color:var(--ink-2)}
-.afx-cat{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:4px;background:var(--green-700);color:#ffffff}
-.afx-markbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.afx-swatch{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid var(--ink);padding:0}
-.afx-swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--ink)}
-.afx-notebox{margin-top:8px;border:1.5px dashed var(--ink-2);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.55;color:var(--ink);background:var(--surface-2)}
-.afx-notebox b{display:block;font-size:12.5px;color:var(--ink-2)}
-.afx-ayah-tools{margin-top:6px}
-.ayah[data-afx-mark]{border-radius:14px;padding-left:10px;padding-right:10px}
-.ayah[data-afx-mark] .arabic,.ayah[data-afx-mark] .bangla{color:#17251d}
-.ayah[data-afx-mark="yellow"]{background:#ffe082}
-.ayah[data-afx-mark="green"]{background:#a5d6a7}
-.ayah[data-afx-mark="blue"]{background:#90caf9}
-.ayah[data-afx-mark="pink"]{background:#f8bbd0}
-.ayah[data-afx-mark="purple"]{background:#ce93d8}
-.afx-bar{height:12px;border-radius:8px;background:var(--surface-2);border:1.5px solid var(--ink-2);overflow:hidden}
-.afx-bar>div{height:100%;background:var(--ok);width:0%;transition:width .4s}
-.afx-bar-indet>div{width:35%!important;animation:afxslide 1.2s ease-in-out infinite alternate}
-@keyframes afxslide{from{margin-left:0}to{margin-left:65%}}
-.afx-badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#9c2b24;color:#ffffff;margin-left:8px;vertical-align:middle}
-.afx-badge-ok{background:#0d5c3f;color:#ffffff}
-.afx-statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-@media(min-width:640px){.afx-statgrid{grid-template-columns:repeat(4,1fr)}}
-.afx-stat{border:1.5px solid var(--ink-2);border-radius:14px;padding:10px 12px;background:var(--surface-2)}
-.afx-stat b{font-size:21px;display:block}
-.afx-stat span{font-size:12.5px;color:var(--ink-2);line-height:1.4;display:block}
+e-height:1.4;display:block}
 .afx-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
 .afx-sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;box-sizing:border-box;border-top:2px solid var(--ink-2)}
 .afx-sheet h3{margin:0 0 4px}
@@ -1327,4 +1200,200 @@ safeInit('mosques', function(){
     box.innerHTML = s.list.map(function(m){
       var active = m.id === s.activeId;
       return '<div class="afx-mosque-row"><span class="nm"><b>' + esc(m.name) +
-        (active ? '<span class="afx-badge afx-ba
+        (active ? '<span class="afx-badge afx-badge-ok">সক্রিয়</span>' : '') + '</b>' +
+        '<span>' + esc(m.area || '') + '</span></span>' +
+        (active ? '' : '<button type="button" class="afx-mini" data-afx-mactive="' + m.id + '">সক্রিয় করুন</button>') +
+        '<button type="button" class="afx-mini" data-afx-medit="' + m.id + '">সম্পাদনা</button>' +
+        '<button type="button" class="afx-mini" data-afx-mdel="' + m.id + '">মুছুন</button></div>';
+    }).join('');
+  }
+  renderList();
+
+  card.addEventListener('click', function(e){
+    var act = e.target.closest('[data-afx-mactive]');
+    var ed = e.target.closest('[data-afx-medit]');
+    var del = e.target.closest('[data-afx-mdel]');
+    var s = store();
+    if (act){
+      var entry = null;
+      s.list.forEach(function(m){ if (m.id === act.getAttribute('data-afx-mactive')) entry = m; });
+      if (!entry) return;
+      s.activeId = entry.id; editingId = entry.id;
+      saveStore(s); mirrorActive(entry); renderList();
+      toast('সক্রিয় মসজিদ: ' + entry.name);
+      return;
+    }
+    if (ed){
+      var entry2 = null;
+      s.list.forEach(function(m){ if (m.id === ed.getAttribute('data-afx-medit')) entry2 = m; });
+      if (!entry2) return;
+      editingId = entry2.id;
+      var t = entry2.times || {};
+      $('mmName').value = entry2.name || '';
+      $('mmArea').value = entry2.area || '';
+      $('mmFajr').value = t['ফজর'] || ''; $('mmDhuhr').value = t['যোহর'] || '';
+      $('mmAsr').value = t['আসর'] || ''; $('mmMaghrib').value = t['মাগরিব'] || '';
+      $('mmIsha').value = t['এশা'] || ''; $('mmJumuah').value = t['জুমা'] || '';
+      var lead = $('mmLead'); if (lead) lead.value = entry2.leadMinutes || 5;
+      $('mmName').scrollIntoView({ block:'center' });
+      toast('তথ্য বদলে "সংরক্ষণ করুন" চাপুন');
+      return;
+    }
+    if (del){
+      var id = del.getAttribute('data-afx-mdel');
+      var victim = null;
+      s.list.forEach(function(m){ if (m.id === id) victim = m; });
+      if (!victim || !confirm('"' + victim.name + '" মুছে ফেলবেন?')) return;
+      s.list = s.list.filter(function(m){ return m.id !== id; });
+      if (s.activeId === id){
+        s.activeId = s.list.length ? s.list[0].id : null;
+        editingId = s.activeId;
+        saveStore(s);
+        mirrorActive(s.list.length ? s.list[0] : null);
+      } else saveStore(s);
+      renderList();
+      toast('মসজিদ মুছে ফেলা হয়েছে');
+    }
+  });
+  $('afxMosqueNew').addEventListener('click', function(){
+    editingId = null;
+    ['mmName','mmArea','mmFajr','mmDhuhr','mmAsr','mmMaghrib','mmIsha','mmJumuah']
+      .forEach(function(id){ var n = $(id); if (n) n.value = ''; });
+    $('mmName').scrollIntoView({ block:'center' });
+    $('mmName').focus();
+    toast('নতুন মসজিদের তথ্য লিখে "সংরক্ষণ করুন" চাপুন');
+  });
+  /* বিদ্যমান mmSave handler-এর আগে (capture) তালিকা আপডেট; তারপর বিদ্যমান
+     handler MYMOSQUE + di_my_mosque + native sync আগের মতোই করে। */
+  document.addEventListener('click', function(e){
+    if (!e.target.closest || !e.target.closest('#mmSave')) return;
+    var name = ($('mmName').value || '').trim();
+    if (!name) return;
+    var leadEl = $('mmLead');
+    var entry = {
+      id: editingId || newId(),
+      name:name,
+      area:($('mmArea').value || '').trim(),
+      leadMinutes: Math.max(1, Math.min(30, parseInt(leadEl && leadEl.value, 10) || 5)),
+      times:{ 'ফজর':$('mmFajr').value, 'যোহর':$('mmDhuhr').value, 'আসর':$('mmAsr').value,
+              'মাগরিব':$('mmMaghrib').value, 'এশা':$('mmIsha').value, 'জুমা':$('mmJumuah').value }
+    };
+    var s = store(), found = false;
+    s.list = s.list.map(function(m){ if (m.id === entry.id){ found = true; return entry; } return m; });
+    if (!found) s.list.push(entry);
+    s.activeId = entry.id; editingId = entry.id;
+    saveStore(s);
+    setTimeout(renderList, 60);
+  }, true);
+
+  /* জামাতের সময়ের ছবি কার্ড (canvas) */
+  function activeMosque(){
+    var s = store(), found = null;
+    s.list.forEach(function(m){ if (m.id === s.activeId) found = m; });
+    if (found) return found;
+    if (typeof MYMOSQUE !== 'undefined' && MYMOSQUE) return MYMOSQUE;
+    return null;
+  }
+  function fmtT(v){
+    if (!v) return '—';
+    if (typeof fmtClockVal === 'function') return fmtClockVal(v);
+    return bn(v);
+  }
+  function makeMosqueCard(m){
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0B3D2E'); g.addColorStop(0.55, '#06231C'); g.addColorStop(1, '#03150F');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#C9A24B'; ctx.lineWidth = 5; ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.lineWidth = 1.6; ctx.strokeRect(54, 54, W - 108, H - 108);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#E7C873';
+    ctx.font = '700 40px "Hind Siliguri", sans-serif';
+    ctx.fillText('জামাতের সময়সূচি', W / 2, 150);
+    ctx.fillStyle = '#ffffff';
+    var nameSize = 64;
+    ctx.font = '700 ' + nameSize + 'px "Hind Siliguri", sans-serif';
+    while (ctx.measureText(m.name).width > 900 && nameSize > 34){
+      nameSize -= 4;
+      ctx.font = '700 ' + nameSize + 'px "Hind Siliguri", sans-serif';
+    }
+    ctx.fillText(m.name, W / 2, 240);
+    if (m.area){
+      ctx.fillStyle = '#BFE9D8';
+      ctx.font = '400 38px "Hind Siliguri", sans-serif';
+      ctx.fillText(m.area, W / 2, 305);
+    }
+    var rows = WAQTS.filter(function(w){ return m.times && m.times[w]; });
+    var y = 420;
+    rows.forEach(function(w){
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 52px "Hind Siliguri", sans-serif';
+      ctx.fillText(w + ' জামাত', W / 2 + 60, y);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#E7C873';
+      ctx.fillText(fmtT(m.times[w]), W / 2 + 110, y);
+      ctx.strokeStyle = 'rgba(201,162,75,.45)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(150, y + 34); ctx.lineTo(W - 150, y + 34); ctx.stroke();
+      y += 118;
+    });
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#BFE9D8';
+    ctx.font = '400 34px "Hind Siliguri", sans-serif';
+    ctx.fillText('জামাতের আগে মসজিদে পৌঁছানোর চেষ্টা করুন', W / 2, H - 170);
+    ctx.fillStyle = '#E7C873';
+    ctx.font = '700 36px "Hind Siliguri", sans-serif';
+    ctx.fillText('Muslim Path', W / 2, H - 105);
+    return cv;
+  }
+  function mosqueText(m){
+    var lines = [m.name + (m.area ? ' (' + m.area + ')' : ''), 'জামাতের সময়:'];
+    WAQTS.forEach(function(w){
+      if (m.times && m.times[w]) lines.push(w + ' জামাত: ' + fmtT(m.times[w]));
+    });
+    return lines.join('\n');
+  }
+  $('afxMosqueShare').addEventListener('click', function(){
+    var m = activeMosque();
+    if (!m){ toast('আগে মসজিদের তথ্য সংরক্ষণ করুন'); return; }
+    var draw = function(){
+      var cv = makeMosqueCard(m);
+      var dataUrl = cv.toDataURL('image/png');
+      var text = mosqueText(m);
+      /* ভবিষ্যৎ native ছবি-শেয়ার থাকলে সেটাই; না হলে preview + ডাউনলোড/লেখা শেয়ার */
+      var C = window.Capacitor;
+      if (C && C.nativePromise){
+        C.nativePromise('Share', 'shareImage', {
+          base64:dataUrl.split(',')[1], fileName:'jamaat-times.png',
+          title:m.name, text:text
+        }).then(function(){}, function(){ showCardPreview(dataUrl, text, m); });
+        return;
+      }
+      if (navigator.share && navigator.canShare && cv.toBlob){
+        cv.toBlob(function(blob){
+          var file = new File([blob], 'jamaat-times.png', { type:'image/png' });
+          if (navigator.canShare({ files:[file] })){
+            navigator.share({ files:[file], title:m.name, text:text }).catch(function(){
+              showCardPreview(dataUrl, text, m);
+            });
+          } else showCardPreview(dataUrl, text, m);
+        }, 'image/png');
+        return;
+      }
+      showCardPreview(dataUrl, text, m);
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    else draw();
+  });
+  function showCardPreview(dataUrl, text, m){
+    var overlay = el('div', 'afx-overlay', '');
+    var sheet = el('div', 'afx-sheet',
+      '<h3>জামাতের সময়ের কার্ড</h3>' +
+      '<p class="afx-sub">ছবিটি ডাউনলোড করে শেয়ার করুন, অথবা লেখা আকারে সরাসরি শেয়ার করুন।</p>' +
+      '<img alt="জামাতের সময়ের কার্ড" style="width:100%;border-radius:14px;border:1.5px solid var(--ink-2)" />' +
+      '<div class="afx-row" style="margin-top:14px">' +
+      '<a class="afx-btn afx-btn-primary" id="afxCardDl" download="jamaat-times.png" style="text-decoration:none">ছবি ডাউনলোড করুন</a>' +
+      '<button type="button" class="afx-btn" id="afxCardTextShare">লেখা শেয়ার করুন</button>' +
+      '<button type="button" class="afx-btn" id="afxCardClose">বন্ধ করুন</

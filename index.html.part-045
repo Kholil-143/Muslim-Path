@@ -1,11 +1,4 @@
-্রথম দানটি লিখে শুরু করুন — অল্প হলেও নিয়মিত দান আল্লাহর কাছে প্রিয়।</p>';
-  }
-  byId('geSadDate').value = todayStr();
-  byId('geSadAdd').addEventListener('click', function () {
-    var d = byId('geSadDate').value || todayStr();
-    var a = parseFloat(byId('geSadAmt').value) || 0;
-    var n = byId('geSadNote').value.trim().slice(0, 80);
-    if (a <= 0) { say('সদকার পরিমাণ লিখুন'); return; }
+পরিমাণ লিখুন'); return; }
     var rows = sadLoad();
     rows.push({ id: Date.now() + '-' + Math.floor(Math.random() * 1e6), d: d, a: a, n: n });
     lsSet(KEY_SADAQAH, rows);
@@ -509,7 +502,7 @@ try {
     if (cur) lines.push(cur);
     return lines;
   }
-  function gfWpRender(){
+  function gfWpRender(announce){
     try {
       var q = QUOTES[+($('gfWpQuote') || {}).value || 0];
       var th = THEMES[+($('gfWpTheme') || {}).value || 0];
@@ -519,8 +512,12 @@ try {
       g.addColorStop(0, th[1]); g.addColorStop(1, th[2]);
       x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
       x.strokeStyle = th[3]; x.globalAlpha = 0.16; x.lineWidth = 2;
-      for (var i = -8; i < 18; i++){
-        x.beginPath(); x.arc(540, 960, 120 + i * 90, 0, Math.PI * 2); x.stroke();
+      /* 1.0.6 ROOT-CAUSE FIX: this loop used to start at i=-8, so the
+         first arc radius was 120-720 = -600. Canvas arc() THROWS on a
+         negative radius, the catch below swallowed it, and no preview
+         ever appeared / download stayed disabled (1.0.5 bug). */
+      for (var r = 120; r <= 1560; r += 90){
+        x.beginPath(); x.arc(540, 960, r, 0, Math.PI * 2); x.stroke();
       }
       x.globalAlpha = 0.9; x.lineWidth = 4;
       x.strokeRect(48, 48, 984, 1824);
@@ -542,25 +539,24 @@ try {
       x.fillText('— ' + q[1], 540, y + 50);
       x.font = '600 40px "Noto Sans Bengali","Hind Siliguri",sans-serif';
       x.fillText('Muslim Path — মুসলিম পথ', 540, 1780);
-      wpCanvas = c;
+      wpCanvas = c; wpBlob = null;
       var prev = $('gfWpPreview');
       function showWp(url){
         if (prev) prev.innerHTML = '<img alt="ওয়ালপেপার প্রিভিউ" style="display:block; margin:0 auto; width:min(300px,100%); max-width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; border-radius:16px; border:1px solid var(--line); box-sizing:border-box" src="' + url + '" />';
         var dl = $('gfWpDl'); if (dl) dl.disabled = false;
+        if (announce) toast('ওয়ালপেপার তৈরি হয়েছে');
       }
-      /* JPEG via toBlob (small, fast on phones); dataURL fallback */
+      /* Preview synchronously from a dataURL (always works in the
+         WebView); toBlob only prepares the share/download file. */
+      showWp(c.toDataURL('image/jpeg', 0.92));
       if (c.toBlob){
-        c.toBlob(function(blob){
-          if (blob && window.URL && URL.createObjectURL){ wpBlob = blob; showWp(URL.createObjectURL(blob)); }
-          else { try { showWp(c.toDataURL('image/jpeg', 0.92)); } catch(e2){ toast('ছবি তৈরি করা যায়নি'); } }
-        }, 'image/jpeg', 0.92);
-      } else {
-        try { showWp(c.toDataURL('image/jpeg', 0.92)); } catch(e3){ toast('ছবি তৈরি করা যায়নি'); }
+        try { c.toBlob(function(blob){ if (blob) wpBlob = blob; }, 'image/jpeg', 0.92); } catch(e2){}
       }
     } catch(err){ toast('ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন'); }
   }
   function gfWpDownload(){
-    if (!wpCanvas){ gfWpRender(); }
+    if (!wpCanvas){ gfWpRender(false); }
+    if (!wpCanvas){ toast('ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন'); return; }
     function anchorDl(url){
       var a = document.createElement('a');
       a.href = url; a.download = 'muslim-path-wallpaper.jpg';
@@ -571,7 +567,9 @@ try {
       if (wpBlob && navigator.share && window.File){
         var file = null;
         try { file = new File([wpBlob], 'muslim-path-wallpaper.jpg', { type: 'image/jpeg' }); } catch(e){}
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })){
+        var canShareFiles = false;
+        try { canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch(e4){}
+        if (canShareFiles){
           navigator.share({ files: [file], title: 'ইসলামিক ওয়ালপেপার' }).catch(function(err){
             if (err && err.name === 'AbortError') return;
             anchorDl(URL.createObjectURL(wpBlob));
@@ -584,12 +582,20 @@ try {
     } catch(err){ toast('ছবি সংরক্ষণ করা যায়নি — প্রিভিউ ছবিতে চেপে ধরে সেভ করুন'); }
   }
   var _wpMake = $('gfWpMake'), _wpDl = $('gfWpDl');
-  if (_wpMake) _wpMake.addEventListener('click', function(){ gfWpRender(); toast('ওয়ালপেপার তৈরি হয়েছে'); });
+  /* Success toast only after a real render (inside gfWpRender). */
+  if (_wpMake) _wpMake.addEventListener('click', function(){ gfWpRender(true); });
   if (_wpDl) _wpDl.addEventListener('click', gfWpDownload);
   document.addEventListener('change', function(e){
-    if (e.target && (e.target.id === 'gfWpQuote' || e.target.id === 'gfWpTheme')) gfWpRender();
+    if (e.target && (e.target.id === 'gfWpQuote' || e.target.id === 'gfWpTheme')) gfWpRender(false);
   });
-  gfWpRender();
+  /* Re-render when the page is opened, so the preview is always
+     there on arrival (fonts loaded by then, too). */
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-sub="wallpaper"]') : null;
+    if (t) setTimeout(function(){ gfWpRender(false); }, 0);
+  });
+  gfWpRender(false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ gfWpRender(false); });
 } catch(e){}
 
 /* ---------- home grid finalisation ---------- */
@@ -694,7 +700,7 @@ try {
     ['শব্দে শব্দে অর্থ','word by word শব্দার্থ',IC.flashcard,function(){ goScroll('quran','f27ReaderTools'); }],
     ['তাফসির','tafsir তাফসীর',IC.seerah,function(){ showView('quran'); }],
     ['বাংলা উচ্চারণ','pronunciation উচ্চারণ',IC.kids,function(){ goScroll('quran','f27ReaderTools'); }],
-    ['রঙিন তাজউইদ','tajwid তাজবীদ',IC.wallpaper,function(){ goScroll('quran','f27ReaderTools'); }],
+    ['রঙিন তাজবীদ','tajwid তাজবীদ',IC.wallpaper,function(){ goScroll('quran','f27ReaderTools'); }],
     ['রুকইয়াহ','ruqyah রুকিয়া',IC.ruqyah,function(){ showView('ruqyah'); }],
     ['দোয়ার অডিও','dua audio দোয়া শুনুন',IC.adhkar,function(){ showView('dua'); }],
     ['সফর ও কসর নামাজ','qasr safar কসর সফর',IC.shikkha,function(){ goScroll('prayer','gc-qasr-card'); }],
