@@ -1,65 +1,4 @@
-্ষাকাল', 'ভাদ্র':'শরৎকাল', 'আশ্বিন':'শরৎকাল', 'কার্তিক':'হেমন্তকাল', 'অগ্রহায়ণ':'হেমন্তকাল', 'পৌষ':'শীতকাল', 'মাঘ':'শীতকাল', 'ফাল্গুন':'বসন্তকাল', 'চৈত্র':'বসন্তকাল' };
-  return map[monthName] || '';
-}
-function updateClock(){
-  var now = dhakaNow();
-  var clockEl = $('clock'); if (clockEl) clockEl.innerHTML = fmtClock(now);
-  var bd = bengaliDate(now);
-  var wd = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][now.getDay()];
-  var chip = $('topDateChip');
-  if (chip) chip.textContent = EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getDate());
-  var hb = $('hijriBig'), hs = $('hijriSub');
-  if (hb) hb.innerHTML = hijriDateHTML(now);
-  if (hs) hs.textContent = 'বাংলা: ' + bn(bd.day) + ' ' + bd.month + ' ' + bn(bd.year) + ' • ' + wd + ' • ' + bnSeason(bd.month) + ' • ইংরেজি: ' + bn(now.getDate()) + ' ' + EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getFullYear());
-  updateCountdown(now);
-  if (typeof updateWaqtCard === 'function') updateWaqtCard();
-}
-
-/* ================= Navigation ================= */
-var currentView = 'home';
-/* v4 in-app back navigation: a view-history stack + history.pushState, so the
-   Android back button steps back one screen at a time (option -> previous
-   view -> home) and only leaves the app from Home. Capacitor's backButton
-   event is hooked too when the native bridge is present. */
-var navStack = ['home'];
-var navFromBack = false;
-function navPush(v){
-  if (navFromBack) return;
-  if (navStack[navStack.length - 1] !== v) navStack.push(v);
-  try { history.pushState({ diView: v }, ''); } catch (e) {}
-}
-/* v2.19: per-view scroll memory. Leaving a view saves its scroll position;
-   returning to it via Back restores that position (e.g. Home returns to the
-   spot where the user tapped a section) instead of jumping to the top. */
-var viewScrollPos = {};
-function applyView(v){
-  if (currentView !== v){
-    viewScrollPos[currentView] = window.scrollY || (document.documentElement ? document.documentElement.scrollTop : 0) || 0;
-  }
-  currentView = v;
-  var secs = document.querySelectorAll('main section.view');
-  for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].id === 'view-' + v);
-  /* v2.8: the eleven feature blocks (sub-*) are top-level blocks now, no
-     longer nested inside #view-more. A subview is visible only while it
-     IS the current view (openSub passes v = its own 'sub-<name>' id);
-     every other view change hides them all, so a feature can never
-     linger above or below a section view. */
-  var subBlocks = document.querySelectorAll('.subview');
-  for (var k = 0; k < subBlocks.length; k++) subBlocks[k].classList.toggle('hidden', subBlocks[k].id !== v);
-  var tabs = document.querySelectorAll('.bottomnav button');
-  for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-view') === v ? 'true' : 'false');
-  if (v !== 'quran'){ stopAudio(); $('readerWrap').classList.add('hidden'); $('quranListWrap').classList.remove('hidden'); }
-  /* v4: waqt / prayer-time hero interface is Home-only */
-  if (document.body) document.body.classList.toggle('not-home', v !== 'home');
-  /* v2.16: every section opens like its own page — the home header stack
-     (hero) is shown ONLY on Home. */
-  var heroEl = document.querySelector('header.hero');
-  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
-  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
-  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
-  /* v4.4: the Qibla compass starts listening when its page opens and
-     stops when the user leaves it (functions live in the Qibla block). */
-  if (v === 'qibla' && typeof compassAutoStart === 'function') compassAutoStart();
+sAutoStart();
   if (v !== 'qibla' && typeof stopCompass === 'function') stopCompass();
   /* v4.4 FIX 10 (Khalilur): নবীদের জীবনী always opens at the prophets
      LIST — a previously opened bio detail must not linger when the
@@ -990,4 +929,66 @@ function searchPlace(){
   var st = $('placeStatus');
   if (!q){ toast('আগে জায়গার নাম লিখুন'); $('placeSearch').focus(); return; }
   st.textContent = 'খোঁজা হচ্ছে…';
-  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q=' + 
+  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q=' + encodeURIComponent(q))
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res || !res.length){ st.textContent = 'পাওয়া যায়নি — নামটি ইংরেজিতে লিখে আবার চেষ্টা করুন, অথবা নিচে অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; return; }
+      var p = res[0];
+      var lat = parseFloat(p.lat), lng = parseFloat(p.lon);
+      var nm = String(p.display_name || q).split(',').slice(0, 2).join(', ');
+      st.textContent = '';
+      setCustomLoc(nm, lat, lng);
+      toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
+    })
+    .catch(function(){ st.textContent = 'খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখুন, অথবা অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; });
+}
+function buildLocSelect(sel){
+  var og = document.createElement('option'); og.value = '-1'; og.textContent = 'আমার বর্তমান অবস্থান (GPS)'; sel.appendChild(og);
+  var oc = document.createElement('option'); oc.value = '-2'; oc.textContent = 'খোঁজা জায়গা (নাম লিখে খুঁজুন)'; sel.appendChild(oc);
+  CITIES.forEach(function(c, i){ var o = document.createElement('option'); o.value = i; o.textContent = c[0]; sel.appendChild(o); });
+  sel.value = String(cityIdx);
+  sel.addEventListener('change', function(){ onLocSelect(sel); });
+}
+(function initPrayer(){
+  buildLocSelect($('citySel'));
+  buildLocSelect($('homeCitySel'));
+  buildLocSelect($('setCitySel'));
+  $('gpsBtn').addEventListener('click', requestGps);
+  $('homeGpsBtn').addEventListener('click', requestGps);
+  $('homeSearchBtn').addEventListener('click', function(){
+    showView('prayer');
+    setTimeout(function(){ var ps = $('placeSearch'); if (ps){ ps.focus(); ps.scrollIntoView({ block: 'center' }); } }, 60);
+  });
+  $('placeSearchBtn').addEventListener('click', searchPlace);
+  $('placeSearch').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); searchPlace(); } });
+  $('customApply').addEventListener('click', function(){
+    var lat = parseFloat($('customLat').value), lng = parseFloat($('customLng').value);
+    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ toast('সঠিক অক্ষাংশ ও দ্রাঘিমাংশ লিখুন'); return; }
+    var nm = $('customName').value.trim() || 'কাস্টম লোকেশন';
+    setCustomLoc(nm, lat, lng);
+    toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
+  });
+  var now = nowFrame();
+  $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  $('prayerDate').addEventListener('change', renderPrayer);
+  $('todayBtn').addEventListener('click', function(){
+    var n = nowFrame();
+    $('prayerDate').value = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+    renderPrayer();
+  });
+  syncLocSelects();
+  renderPrayer();
+  /* v4.5: location state was restored before this init ran — push it to
+     the widgets once at start so they match the app from the outset. */
+  pushWidgetLocation();
+  /* v4.4: GPS mode was on at last use — refresh the position quietly in
+     the background; the saved coords keep showing if the refresh fails. */
+  if (locMode === 'gps' && gpsLoc) setTimeout(function(){ requestGps(true); }, 1500);
+})();
+setInterval(updateClock, 1000);
+updateClock();
+setInterval(function(){ renderPrayer(); }, 60000);
+</script>
+<script>
+/* ================= Quran ================= */
+var SURA_BN = ['আল-ফাতিহা','আল-বাকারা','আলে-ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হুদ','ইউসুফ','আর-রাদ','ইবরাহিম','আল-হিজর','আন-নাহল','আল-ইসরা','আল-কাহফ','মারইয়াম','ত্ব-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কলম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত

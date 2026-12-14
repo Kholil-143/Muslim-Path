@@ -178,7 +178,7 @@ try{
   .tile .ic svg{ width:27px; height:27px; }
   .tile small{ font-weight:400; color:var(--ink-2); font-size:13px; line-height:1.4; }
 
-  .card{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--card-shadow); padding:18px; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--card-shadow); padding:18px; max-width:100%; box-sizing:border-box; overflow:hidden; }
   .daily{ margin-top:18px; display:grid; gap:12px; }
   @media (min-width:760px){ .daily{ grid-template-columns:1fr 1fr; } }
   .daily .card h3{ margin:0 0 8px; font-size:16px; color:var(--green-700); display:flex; gap:8px; align-items:center; }
@@ -196,10 +196,11 @@ try{
   .ptable td.time{ font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
   .ptable .badge{ font-size:12px; background:var(--gold); color:#231a04; border-radius:999px; padding:1px 9px; font-weight:700; }
   .controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:0 0 14px; }
-  .controls label{ display:flex; flex-direction:column; gap:4px; font-size:14px; font-weight:600; }
-  select,input[type="date"],input[type="number"],input[type="text"]{
+  .controls label{ display:flex; flex-direction:column; gap:4px; font-size:14px; font-weight:600; flex:1 1 140px; min-width:0; }
+  select,input[type="date"],input[type="number"],input[type="text"],input[type="search"],input[type="tel"],input[type="email"],textarea{
     font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--line);
     background:var(--surface); color:var(--ink); min-height:2.5rem;
+    width:100%; max-width:100%; min-width:0; box-sizing:border-box;
   }
   .btn{
     border:1px solid var(--green-800); background:var(--green-800); color:#ffffff;
@@ -346,9 +347,9 @@ try{
   .name-card .m{ font-size:13.5px; color:var(--ink-2); line-height:1.5; }
 
   /* ---------- Zakat / forms ---------- */
-  .zform{ display:grid; gap:12px; }
-  @media (min-width:640px){ .zform{ grid-template-columns:1fr 1fr; } }
-  .zform label{ display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:15px; }
+  .zform{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; max-width:100%; }
+  @media (min-width:640px){ .zform{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  .zform label{ display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:15px; min-width:0; max-width:100%; }
   .zform label small{ font-weight:400; color:var(--ink-2); }
   .zresult{ margin-top:16px; border:1.5px solid var(--gold); border-radius:14px; padding:16px; background:rgba(255,255,255,.09); font-size:16.5px; }
   .zresult .amt{ font-size:30px; font-weight:700; color:var(--green-800); }
@@ -929,4 +930,8 @@ try{
 :root[data-theme="light"] .card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .card, :root[data-theme="light"] .hcard, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hcard, :root[data-theme="light"] .sitem, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .sitem, :root[data-theme="light"] .name-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .name-card, :root[data-theme="light"] details.acc, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) details.acc, :root[data-theme="light"] .steps li, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .steps li, :root[data-theme="light"] .krow, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .krow{ border-color:#000000; }
 :root[data-theme="light"] .krow .kdl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .krow .kdl{ border-color:#000000; }
 :root[data-theme="light"] .btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .btn{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
-:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .seg button[aria-pressed="true"], :root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([
+:root[data-theme="light"] .seg button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .seg button[aria-pressed="true"], :root[data-theme="light"] .chips button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .chips button[aria-pressed="true"], :root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .tk.done{ background:#ffffff; color:#000000; border-color:#000000; }
+:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hcard .cat{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .steps li::before{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
+:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .toast{ background:#ffffff; color:#000000; border:1px solid #000000; }
+:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .date-chip, :root[data-theme="light"] .dates span, :root:not([data-theme="dark"]):not([da

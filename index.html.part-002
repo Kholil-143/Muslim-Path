@@ -1,40 +1,4 @@
-dow:0 14px 30px rgba(34,10,66,.35); }
-  :root[data-theme="maroon"] .waqt-card{ background:linear-gradient(150deg, #38060F 0%, #5E1220 52%, #8C2434 100%); box-shadow:0 14px 30px rgba(56,6,15,.38); }
-  .nh-dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.3px); background-size:22px 22px; opacity:.5; }
-  .nh-medal{ position:absolute; right:-52px; top:-52px; opacity:.07; }
-  .nh-mosque{ position:absolute; left:0; right:0; bottom:-2px; width:100%; opacity:.34; }
-  :root[data-theme="dark"] .nh-mosque path, :root[data-theme="purple"] .nh-mosque path{ fill:#0a0418; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .nh-mosque path{ fill:#000000; } }
-  :root[data-theme="maroon"] .nh-mosque path{ fill:#2A040B; }
-  .nh-in{ position:relative; z-index:2; }
-  .waqt-card .wq-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  .waqt-card .wq-live{ background:rgba(255,217,122,.14); color:#FFD97A; border:1px solid rgba(255,217,122,.45); }
-  .waqt-card .wq-live .dot{ background:#E8B84B; }
-  .waqt-card .wq-clock{ color:#ffffff; font-size:17px; }
-  .waqt-card .wq-clock small{ color:#FFD97A; }
-  .nh-main{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
-  .nh-label{ font-size:12.5px; font-weight:700; color:#FFD97A; letter-spacing:.4px; }
-  .nh-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:41px; font-weight:700; line-height:1.12; color:#ffffff; margin-top:1px; }
-  .nh-sub{ font-size:13.5px; color:#F7E9D2; font-weight:600; margin-top:3px; }
-  .nh-cur{ font-size:12.5px; color:#E3C9A0; font-weight:600; margin-top:7px; }
-  .nh-cur #wqName{ color:#ffffff; font-weight:700; }
-  .nh-ring{ position:relative; width:98px; height:98px; flex:0 0 auto; }
-  .nh-ring svg{ display:block; }
-  .nh-ring-txt{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .nh-ring-time{ font-size:15.5px; font-weight:700; color:#ffffff; letter-spacing:.3px; font-variant-numeric:tabular-nums; }
-  .nh-ring-lab{ font-size:10px; color:#E3C9A0; font-weight:600; margin-top:1px; }
-  .waqt-card .wq-bar{ height:6px; background:rgba(255,255,255,.16); margin:14px 0 0; }
-  .waqt-card .wq-bar i{ background:linear-gradient(90deg, #E8B84B, #FFD97A); }
-  .waqt-card .wq-nafl{ color:#E3C9A0; font-size:11.5px; margin-top:8px; line-height:1.5; }
-
-  /* ---- prayer strip (replaces the home prayer table) ---- */
-  .hero-prayer{ background:transparent; border:0; box-shadow:none; backdrop-filter:none; padding:0 4px; margin-top:-26px; z-index:3; }
-  :root[data-theme="light"] .hero-prayer{ background:transparent; }
-  .pstrip{ display:flex; background:#ffffff; border-radius:20px; box-shadow:0 10px 24px rgba(42,10,74,.16); padding:12px 6px 10px; }
-  .pstrip .pcell{ flex:1; text-align:center; padding:6px 0 4px; border-radius:14px; min-width:0; }
-  .pstrip .pn{ font-size:10.5px; font-weight:700; color:#6E5A8C; white-space:nowrap; }
-  .pstrip .pt{ font-size:13px; font-weight:700; color:#241335; margin-top:1px; white-space:nowrap; }
-  .pstrip .pcell.next{ background:linear-gradient(160deg, #143370, #1F4E9E); margin:-6px 2px -4px; padding-top:12px; box-shadow:0 6px 14px rgba(20,51,112,.35); }
+ .pstrip .pcell.next{ background:linear-gradient(160deg, #143370, #1F4E9E); margin:-6px 2px -4px; padding-top:12px; box-shadow:0 6px 14px rgba(20,51,112,.35); }
   .pstrip .pcell.next .pn{ color:#FFD97A; }
   .pstrip .pcell.next .pt{ color:#ffffff; }
   .pstrip .pcell .now{ display:block; font-size:9px; font-weight:700; color:#B07FE8; margin-top:0; }
@@ -599,7 +563,43 @@ dow:0 14px 30px rgba(34,10,66,.35); }
 /* ============================================================
    Muslim Path 1.0.0 - contrast fixes (prepared, NOT yet applied)
    Paste as a <style> block AFTER all existing theme blocks
-   (i.e. just before </head>), so these win the cascade.
+   (i.e. just before <style>
+/* v1.0.4 (Khalilur 2026-12-14): every table fits ONE display width —
+   no horizontal scrolling. Fixed layout + small padding/font. */
+table{ max-width:100%; }
+.ptable,.ramtable,.caltable,.qs-table,.rakat{ width:100% !important; max-width:100%; table-layout:fixed; }
+.ptable th,.ptable td{ padding:8px 6px; overflow-wrap:break-word; }
+body .ramtable th,body .ramtable td{ padding:5px 2px !important; font-size:12px !important; white-space:normal; text-align:center; overflow-wrap:break-word; }
+body .ramtable thead th{ font-size:11.5px !important; line-height:1.25; }
+.ramtable th:nth-child(1),.ramtable td:nth-child(1){ width:11%; }
+.ramtable th:nth-child(2),.ramtable td:nth-child(2){ width:19%; }
+.ramtable th:nth-child(3),.ramtable td:nth-child(3){ width:17%; }
+.ramtable th:nth-child(4),.ramtable td:nth-child(4){ width:17%; }
+.ramtable th:nth-child(5),.ramtable td:nth-child(5){ width:18%; }
+.ramtable th:nth-child(6),.ramtable td:nth-child(6){ width:18%; }
+body .rtog{ width:100%; max-width:100%; padding:4px 1px !important; font-size:11.5px !important; white-space:nowrap; box-sizing:border-box; }
+#ramadanCalWrap{ overflow-x:hidden !important; max-width:100%; }
+body .caltable th,body .caltable td{ padding:3px 1px !important; font-size:10px !important; white-space:normal; overflow-wrap:break-word; }
+body .caltable thead th{ font-size:9px !important; line-height:1.2; }
+body .qs-table th,body .qs-table td{ padding:5px 3px; font-size:12.5px; overflow-wrap:break-word; }
+body .rakat th,body .rakat td{ padding:6px 3px; font-size:13px; overflow-wrap:break-word; }
+.gc-scroll{ overflow-x:hidden; max-width:100%; }
+
+/* v1.0.4: no page can be pushed sideways (Khalilur: hadith page pan) */
+html,body{ max-width:100vw; overflow-x:hidden; overscroll-behavior-x:none; }
+@supports (overflow-x:clip){ html,body{ overflow-x:clip; } }
+body{ position:relative; }
+.wrap,main,section.view,.subview,footer,nav.tabs{ max-width:100%; }
+img,video,canvas,iframe,svg{ max-width:100%; }
+pre{ white-space:pre-wrap; overflow-wrap:anywhere; }
+.hcard,.card,.sitem,.krow,details.acc .body{ overflow-wrap:break-word; }
+.hcard a,.card a,p a{ overflow-wrap:anywhere; }
+table{ max-width:100%; }
+select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
+.tilallbar{ height:12px; border-radius:999px; background:rgba(127,127,127,.25); overflow:hidden; margin:8px 0; }
+.tilallbar>i{ display:block; height:100%; width:0; background:var(--gold,#c9a227); transition:width .3s; }
+</style>
+</head>), so these win the cascade.
    Full audit: contrast-report.md (same folder).
    Every pair below was < 4.5:1 for normal text before, and is
    >= 4.5:1 after (ratios in comments: before -> after).
@@ -975,4 +975,39 @@ dow:0 14px 30px rgba(34,10,66,.35); }
 /* progress bar */
 .gc-bar{ height:12px; border-radius:99px; background:var(--bg); border:1px solid var(--line); overflow:hidden; margin-top:6px; }
 .gc-bar i{ display:block; height:100%; width:0; background:var(--gold); border-radius:99px; transition:width .3s ease; }
-.gc-bar-lbl{ display:flex; just
+.gc-bar-lbl{ display:flex; justify-content:space-between; gap:10px; font-size:14px; color:var(--ink-2); margin-top:14px; }
+.gc-bar-lbl b{ color:var(--ink); }
+
+/* stat tiles */
+.gc-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; margin-top:12px; }
+.gc-stat{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--surface); text-align:center; }
+.gc-stat b{ display:block; font-size:22px; line-height:1.3; font-variant-numeric:tabular-nums; }
+.gc-stat span{ color:var(--ink-2); font-size:13px; }
+
+/* form bits (sit inside .zform where possible) */
+.gc-field{ display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:15px; min-width:0; max-width:100%; }
+.gc-field small{ font-weight:400; color:var(--ink-2); }
+.gc-field input,.gc-field select,.gc-field textarea{
+  font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); min-height:2.5rem; width:100%; max-width:100%; min-width:0; box-sizing:border-box; }
+.gc-field textarea{ min-height:4.5rem; resize:vertical; line-height:1.7; }
+.gc-grid2{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; max-width:100%; }
+@media (min-width:640px){ .gc-grid2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.gc-grid3{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:100%; }
+
+/* selectable chips row (waqt / status / reason pickers) */
+.gc-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.gc-chip{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+  border-radius:999px; padding:7px 14px; font-weight:600; font-size:14.5px; min-height:2.5rem; }
+.gc-chip[aria-pressed="true"]{ background:var(--green-700); border-color:var(--green-700); color:#ffffff; } /* white on --green-700, same as .tk.done */
+.gc-chip.gc-chip-sm{ padding:5px 11px; font-size:13.5px; min-height:2.25rem; }
+
+/* +/- stepper */
+.gc-step{ display:inline-flex; align-items:center; gap:8px; }
+.gc-step button{ width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line);
+  background:var(--surface); color:var(--ink); font-size:20px; font-weight:700; line-height:1; }
+.gc-step button:disabled{ opacity:.45; }
+.gc-step b{ min-width:52px; text-align:center; font-size:19px; font-variant-numeric:tabular-nums; }
+
+/* list rows inside cards */
+.gc-item{ display:f

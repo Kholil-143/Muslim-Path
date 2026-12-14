@@ -1,25 +1,4 @@
-ের প্রথম খণ্ড।', pdf:'https://archive.org/download/altamash/Saitaner-Beheast-1.pdf' },
- { t:'শয়তানের বেহেশত খণ্ড ২', a:'এনায়েতুল্লাহ আলতামাশ (রূপান্তর: মুজাহিদ হুসাইন ইয়াসীন)', d:'আলতামাশের ঐতিহাসিক উপন্যাস "শয়তানের বেহেশত"-এর দ্বিতীয় ও শেষ খণ্ড। ষড়যন্ত্রের মুখোশ উন্মোচন আর চরিত্রদের পরিণতি নিয়ে সমাপ্ত হয় কাহিনীটি।', pdf:'https://archive.org/download/altamash/Saitaner-Beheast-2.pdf' },
- { t:'শেষ আঘাত খণ্ড ১', a:'এনায়েতুল্লাহ আলতামাশ (রূপান্তর: মুজাহিদ হুসাইন ইয়াসীন)', d:'কিংবদন্তী বীর সেনানী হযরত আমর ইবনুল আস (রা.)-এর ইতিহাসখ্যাত রোম অভিযানের চমকপ্রদ কাহিনী সম্বলিত ঐতিহাসিক উপন্যাস। মিসর বিজয়ের পটভূমিতে রচিত চার খণ্ডের প্রথম খণ্ড, আল-এছহাক প্রকাশনী প্রকাশিত।', pdf:'https://archive.org/download/altamash/Shash-Agath-1.pdf' },
- { t:'শেষ আঘাত খণ্ড ২', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুজাহিদ হুসাইন ইয়াসীন)', d:'হযরত আমর ইবনুল আস (রা.)-এর রোম ও মিসর অভিযানের কাহিনীভিত্তিক ঐতিহাসিক উপন্যাস সিরিজের দ্বিতীয় খণ্ড। ধারাবাহিক যুদ্ধ ও কূটনৈতিক টানাপোড়েনের বর্ণনা।', pdf:'https://archive.org/download/altamash/Shesh-Aghat-02.pdf' },
- { t:'শেষ আঘাত খণ্ড ৩', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুজাহিদ হুসাইন ইয়াসীন)', d:'হযরত আমর ইবনুল আস (রা.)-এর অভিযানভিত্তিক ঐতিহাসিক উপন্যাস সিরিজের তৃতীয় খণ্ড। মুসলিম বাহিনীর অগ্রযাত্রা আর শত্রুপক্ষের প্রতিরোধের রোমাঞ্চকর কাহিনী।', pdf:'https://archive.org/download/altamash/Shesh-Aghat-03.pdf' },
- { t:'শেষ আঘাত খণ্ড ৪', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুজাহিদ হুসাইন ইয়াসীন)', d:'হযরত আমর ইবনুল আস (রা.)-এর অভিযানভিত্তিক ঐতিহাসিক উপন্যাস সিরিজের চতুর্থ ও শেষ খণ্ড। বিজয়ের চূড়ান্ত আঘাতের মধ্য দিয়ে সমাপ্ত হয় মহাকাব্যিক এই কাহিনী।', pdf:'https://archive.org/download/altamash/Shesh-Aghat-04.pdf' },
- { t:'স্পেনের রূপসী কন্যা খণ্ড ১', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: শহীদুল ইসলাম)', d:'মুসলিম স্পেনের (আন্দালুস) পটভূমিতে রচিত আলতামাশের ঐতিহাসিক উপন্যাস। প্রেম, ষড়যন্ত্র আর বীরত্বের টানটান কাহিনী নিয়ে দুই খণ্ডের প্রথম খণ্ড, কিতাব কেন্দ্র প্রকাশিত।', pdf:'https://archive.org/download/altamash/Spaner-Ruposi-Konna-1.pdf' },
- { t:'স্পেনের রূপসী কন্যা খণ্ড ২', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: শহীদুল ইসলাম)', d:'মুসলিম স্পেনের পটভূমিতে রচিত আলতামাশের ঐতিহাসিক উপন্যাস "স্পেনের রূপসী কন্যা"-এর দ্বিতীয় ও শেষ খণ্ড। ধারাবাহিক কাহিনীর চূড়ান্ত পরিণতি ঘটে এই খণ্ডে।', pdf:'https://archive.org/download/altamash/Spain-Er-Ruposhi-Konna-2.pdf' },
- { t:'আন্দালুসিয়ার সমুদ্র সৈকতে', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুহাম্মদ শফিউল আলম)', d:'আন্দালুস (মুসলিম স্পেন) বিষয়ক আলতামাশের ঐতিহাসিক উপন্যাস। সমুদ্র সৈকতকেন্দ্রিক অভিযান, প্রেম আর ষড়যন্ত্রের কাহিনী, মদীনা পাবলিকেশন্স প্রকাশিত একক খণ্ডের পূর্ণাঙ্গ উপন্যাস।', pdf:'https://archive.org/download/altamash/Andalusiar-Shomudro-Shoikote.pdf' },
- { t:'আরব কন্যার আর্তনাদ', a:'এনায়েতুল্লাহ আলতামাশ (রূপান্তর: শহীদুল ইসলাম)', d:'এনায়েতুল্লাহ আলতামাশের ঐতিহাসিক উপন্যাসের বাংলা রূপান্তর। অত্যাচার আর অবিচারের বিরুদ্ধে এক আরব কন্যার আর্তনাদকে কেন্দ্র করে গড়ে ওঠা হৃদয়স্পর্শী ও রোমাঞ্চকর কাহিনী, আকিক পাবলিকেশন প্রকাশিত।', pdf:'https://archive.org/download/altamash/Arab-Konnar-Artonad.pdf' },
- { t:'দামেশকের কারাগারে', a:'এনায়েতুল্লাহ আলতামাশ (ভাষান্তর: জহীর ইবনে মুসলিম)', d:'আলতামাশের উর্দু উপন্যাস "দামিশক কে কায়দি খানে মেঁ"-এর বাংলা ভাষান্তর। দামেশকের কারাগারে বন্দী মুসলিম বীরের মুক্তি-সংগ্রাম আর ত্যাগের ঐতিহাসিক উপন্যাস, আল-এছহাক প্রকাশনী প্রকাশিত।', pdf:'https://archive.org/download/altamash/Dameshker-Karagare.pdf' },
- { t:'কাল নাগিনী', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুজাহিদ হুসাইন ইয়াসীন)', d:'আলতামাশের উর্দু উপন্যাস "আন্দালুস কী নাগিন"-এর রূপান্তরিত বাংলা নাম "কাল নাগিনী"। স্পেনে মুসলিম শাসনামলের পটভূমিতে রচিত ঐতিহাসিক উপন্যাস — ষড়যন্ত্র আর প্রতিশোধের টানটান কাহিনী।', pdf:'https://archive.org/download/altamash/KalNagini.pdf' },
- { t:'প্রেম যুদ্ধ', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুজাহিদ হুসাইন ইয়াসীন)', d:'এনায়েতুল্লাহ আলতামাশের ঐতিহাসিক উপন্যাসের বাংলা অনুবাদ। প্রেম আর যুদ্ধের দ্বন্দ্বে জড়ানো চরিত্রদের নিয়ে রচিত রোমাঞ্চকর কাহিনী, বাড কালিটি এন্ড পাবলিকেশন প্রকাশিত।', pdf:'https://archive.org/download/altamash/Prem-Juddo.pdf' },
- { t:'পীর ও পুলিশ', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: মুজাহিদ হুসাইন ইয়াসীন)', d:'এনায়েতুল্লাহ আলতামাশের উপন্যাসের বাংলা অনুবাদ। পীর ও পুলিশকে কেন্দ্র করে গড়ে ওঠা ব্যতিক্রমী কাহিনী, বাড কালিটি এন্ড পাবলিকেশন প্রকাশিত।', pdf:'https://archive.org/download/altamash/Pri-O-Police.pdf' },
- { t:'সিংহশাবক', a:'এনায়েতুল্লাহ আলতামাশ (অনুবাদ: ফজলুদ্দীন শিবলী)', d:'এনায়েতুল্লাহ আলতামাশের ঐতিহাসিক উপন্যাস। তরুণ মুজাহিদের বীরত্ব আর আত্মত্যাগের কাহিনী নিয়ে রচিত এই উপন্যাসটি আল-এছহাক প্রকাশনী থেকে প্রকাশিত।', pdf:'https://archive.org/download/altamash/Singho-Shabok.pdf' },
- { t:'ক্রুসেড সিরিজ খণ্ড ১ – গাজী সালাহউদ্দীনের দুঃসাহসিক অভিযান', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ১তম খণ্ড \'গাজী সালাহউদ্দীনের দুঃসাহসিক অভিযান\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%A7.%20%E0%A6%97%E0%A6%BE%E0%A6%9C%E0%A7%80%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B9%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A7%80%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%A6%E0%A7%81%E0%A6%83%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%B8%E0%A6%BF%E0%A6%95%20%E0%A6%85%E0%A6%AD%E0%A6%BF%E0%A6%AF%E0%A6%BE%E0%A6%A8.pdf' },
- { t:'ক্রুসেড সিরিজ খণ্ড ২ – সালাহউদ্দীন আয়ুবীর কমান্ডো অভিযান', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ২তম খণ্ড \'সালাহউদ্দীন আয়ুবীর কমান্ডো অভিযান\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬১ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%A8.%20%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%B9%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A7%80%E0%A6%A8%20%E0%A6%86%E0%A7%9F%E0%A7%81%E0%A6%AC%E0%A7%80%E0%A6%B0%20%E0%A6%95%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%8B%20%E0%A6%85%E0%A6%AD%E0%A6%BF%E0%A6%AF%E0%A6%BE%E0%A6%A8.pdf' },
- { t:'ক্রুসেড সিরিজ খণ্ড ৩ – সুবাক দুর্গে আক্রমণ', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ৩তম খণ্ড \'সুবাক দুর্গে আক্রমণ\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬১ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%A9.%20%E0%A6%B8%E0%A7%81%E0%A6%AC%E0%A6%BE%E0%A6%95%20%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%87%20%E0%A6%86%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE%E0%A6%A3.pdf' },
- { t:'ক্রুসেড সিরিজ খণ্ড ৪ – ভয়ংকর ষড়যন্ত্র', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ৪তম খণ্ড \'ভয়ংকর ষড়যন্ত্র\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%AA.%20%E0%A6%AD%E0%A7%9F%E0%A6%82%E0%A6%95%E0%A6%B0%20%E0%A6%B7%E0%A7%9C%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%B0.pdf' },
- { t:'ক্রুসেড সিরিজ খণ্ড ৫ – ভয়াল রজনী', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ৫তম খণ্ড \'ভয়াল রজনী\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৪৫ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%AB.%20%E0%A6%AD%E0%A7%9F%E0%A6%BE%E0%A6%B2%20%E0%A6%B0%E0%A6%9C%E0%A6%A8%E0%A7%80.pdf' },
- { t:'ক্রুসেড সিরিজ খণ্ড ৬ – আবারো সংঘাত', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ৬তম খণ্ড \'আবারো সংঘাত\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%AC.%20%E0%A6%86%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A7%8B%20%E0%A6%B8%E0%A6%82%E0%A6%98%E0%A6%BE%E0%A6%A4.pdf' },
- { t:'ক্রুসেড সিরিজ খণ্ড ৭ – দূর্গ পতন', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ৭তম খণ্ড \'দূর্গ পতন\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%AD.%20%E0%A6%A6%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%97%20%E0%A6%AA%E0%A6%A4%E0%A6%A8.pdf' },
+ন\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%AD.%20%E0%A6%A6%E0%A7%82%E0%A6%B0%E0%A7%8D%E0%A6%97%20%E0%A6%AA%E0%A6%A4%E0%A6%A8.pdf' },
  { t:'ক্রুসেড সিরিজ খণ্ড ৮ – ফেরাউনের গুপ্তধন', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ৮তম খণ্ড \'ফেরাউনের গুপ্তধন\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%AE.%20%E0%A6%AB%E0%A7%87%E0%A6%B0%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%97%E0%A7%81%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%A7%E0%A6%A8.pdf' },
  { t:'ক্রুসেড সিরিজ খণ্ড ৯ – উপকূলে সংঘর্ষ', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ৯তম খণ্ড \'উপকূলে সংঘর্ষ\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%AF.%20%E0%A6%89%E0%A6%AA%E0%A6%95%E0%A7%82%E0%A6%B2%E0%A7%87%20%E0%A6%B8%E0%A6%82%E0%A6%98%E0%A6%B0%E0%A7%8D%E0%A6%B7.pdf' },
  { t:'ক্রুসেড সিরিজ খণ্ড ১০ – সর্প কেল্লার খুনী', a:'আসাদ বিন হাফিজ', d:'আসাদ বিন হাফিজের বিশ্ববিখ্যাত ঐতিহাসিক উপন্যাসমালা \'ক্রুসেড সিরিজ\'-এর ১০তম খণ্ড \'সর্প কেল্লার খুনী\' — গাজী সালাহউদ্দীন আইয়ুবীর নেতৃত্বে ক্রুসেডারদের বিরুদ্ধে মুসলিম প্রতিরোধ, গুপ্তচরবৃত্তি ও লোমহর্ষক অভিযানের ইতিহাস-আশ্রিত রোমাঞ্চকর কাহিনি। প্রীতি প্রকাশন সংস্করণ, ১৬৩ পৃষ্ঠা।', pdf:'https://archive.org/download/asadbinhafizbooks/%E0%A7%A7%E0%A7%A6.%20%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%AA%20%E0%A6%95%E0%A7%87%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B0%20%E0%A6%96%E0%A7%81%E0%A6%A8%E0%A7%80.pdf' },
@@ -270,4 +249,332 @@ var KITAB_CLASS_OF = {
  'ক্রুসেড সিরিজ খণ্ড ২৬ – ভন্ডপীর': ['উপন্যাস'],
  'ক্রুসেড সিরিজ খণ্ড ২৭ – ছোট বেগম': ['উপন্যাস'],
  'ক্রুসেড সিরিজ খণ্ড ২৮ – রক্তস্রোত': ['উপন্যাস'],
- 'ক্রুসেড সিরিজ খণ্ড ২৯ – রিচার্ডের নৌবহ
+ 'ক্রুসেড সিরিজ খণ্ড ২৯ – রিচার্ডের নৌবহর': ['উপন্যাস'],
+ 'ক্রুসেড সিরিজ খণ্ড ৩০ – মহাসমর': ['উপন্যাস'],
+ 'তারিক ইবনে যিয়াদ': ['উপন্যাস'],
+ 'আরব দূহিতা': ['উপন্যাস'],
+ 'আফ্রিকার দুলহান': ['উপন্যাস'],
+ 'ইসাবেলা': ['উপন্যাস'],
+ 'মরুসিংহ': ['উপন্যাস'],
+ 'গজনবীর দেশ থেকে সোমনাথের পথে': ['উপন্যাস'],
+ 'বিষাদ সিন্ধু': ['উপন্যাস'],
+};
+var kitabClass = null;
+var kitabOpenIdx = -1;
+window.kitabClassOpen = false;
+function kitabClassesOf(k){ var c = KITAB_CLASS_OF[k.t]; return c ? c.slice() : []; }
+function kitabClassOf(k){ var c = kitabClassesOf(k); return c.length ? c[0] : null; }
+window.kitabCloseClass = function(){ kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); };
+kitabRefreshLocal(false);
+/* ----- Kitab library (v2.16): in-app reader + offline downloads -----
+   archive.org does NOT send CORS headers for its PDF files, so the PDFs
+   themselves cannot be fetched into the app. The reader therefore uses
+   archive.org's BookReader page images (the same scans the PDFs were
+   made from): page images load as plain <img> (no CORS needed) and, for
+   offline use, are stored in Cache Storage ('di-kitab-v2') through
+   no-cors fetches. A "ব্রাউজারে খুলুন" fallback remains for any volume
+   whose page images archive.org does not provide. */
+var KITAB_CACHE = 'di-kitab-v2';
+var kitabTab = 'all', kitabAuthor = '';
+var kitabDl = {}, kitabProg = {}, kitabBmk = {};
+try { kitabBmk = JSON.parse(localStorage.getItem('di_kitab_bmk_v2') || '{}'); } catch (e) { kitabBmk = {}; }
+try { kitabDl = JSON.parse(localStorage.getItem('di_kitab_dl_v2') || '{}'); } catch (e) { kitabDl = {}; }
+function kitabSaveDl(){ try { localStorage.setItem('di_kitab_dl_v2', JSON.stringify(kitabDl)); } catch (e) {} }
+function kitabSaveBmk(){ try { localStorage.setItem('di_kitab_bmk_v2', JSON.stringify(kitabBmk)); } catch (e) {} }
+function kitabSrc(k){
+  if (k.pdfs) return k.pdfs.slice();
+  if (k.pdf) return [k.pdf];
+  var p = KITAB_PDF[k.t];
+  if (!p) return null;
+  return p.pdfs ? p.pdfs.slice() : [p.pdf];
+}
+function kitabItemOf(url){ var m = /archive\.org\/download\/([^\/]+)\//.exec(url || ''); return m ? m[1] : null; }
+function kitabStemOf(url){ var f = (url || '').split('/').pop(); try { f = decodeURIComponent(f); } catch (e) {} return f.replace(/\.pdf$/i, ''); }
+function kitabMarker(idx){ return 'https://muslimpath.kitab/book-' + idx; }
+var kitabMeta = {};
+try { kitabMeta = JSON.parse(localStorage.getItem('di_kitab_meta') || '{}'); } catch (e) { kitabMeta = {}; }
+function kitabGetMeta(item){
+  if (kitabMeta[item] && kitabMeta[item].server) return Promise.resolve(kitabMeta[item]);
+  return fetch('https://archive.org/metadata/' + item).then(function(r){ return r.json(); }).then(function(d){
+    var m = { server: d.server, dir: d.dir };
+    kitabMeta[item] = m;
+    try { localStorage.setItem('di_kitab_meta', JSON.stringify(kitabMeta)); } catch (e) {}
+    return m;
+  });
+}
+function kitabPageUrl(meta, item, stem, leaf){
+  var p = ('0000' + leaf).slice(-4);
+  return 'https://' + meta.server + '/BookReader/BookReaderImages.php?zip=' + meta.dir + '/' + encodeURIComponent(stem) + '_jp2.zip&file=' + encodeURIComponent(stem) + '_jp2/' + encodeURIComponent(stem) + '_' + p + '.jp2&id=' + item + '&scale=4&rotate=0';
+}
+var kitabPages = {};
+try { kitabPages = JSON.parse(localStorage.getItem('di_kitab_pages') || '{}'); } catch (e) { kitabPages = {}; }
+function kitabLeafOk(url){ return fetch(url).then(function(r){ return r.ok; }).catch(function(){ return false; }); }
+function kitabPageCount(item, stem){
+  var key = item + '/' + stem;
+  if (kitabPages[key]) return Promise.resolve(kitabPages[key]);
+  return kitabGetMeta(item).then(function(meta){
+    function url(l){ return kitabPageUrl(meta, item, stem, l); }
+    return kitabLeafOk(url(0)).then(function(ok0){
+      if (!ok0) { kitabPages[key] = 0; return 0; }
+      var lo = 0, hi = 1;
+      function grow(){
+        return kitabLeafOk(url(hi)).then(function(ok){
+          if (ok){ lo = hi; hi *= 2; if (hi > 8192) return lo + 1; return grow(); }
+          return null;
+        });
+      }
+      return grow().then(function(){
+        function bs(){
+          if (hi - lo <= 1) return lo + 1;
+          var mid = Math.floor((lo + hi) / 2);
+          return kitabLeafOk(url(mid)).then(function(ok){ if (ok) lo = mid; else hi = mid; return bs(); });
+        }
+        return bs();
+      }).then(function(count){
+        kitabPages[key] = count;
+        try { localStorage.setItem('di_kitab_pages', JSON.stringify(kitabPages)); } catch (e) {}
+        return count;
+      });
+    });
+  });
+}
+function kitabRowHtml(x){
+  var k = x.k, i = x.i, srcs = kitabSrc(k);
+  var item = srcs ? kitabItemOf(srcs[0]) : null;
+  var got = kitabLocalReady && kitabAllLocal(k);
+  var dlSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4.5 20h15"/></svg>';
+  var openSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.3 4.7 7.9 4.1 4.5 4.3v13.4c3.4-.2 5.8.4 7.5 1.9 1.7-1.5 4.1-2.1 7.5-1.9V4.3c-3.4-.2-5.8.4-7.5 1.9z"/><path d="M12 6.2v13.4"/></svg>';
+  var html = '<div class="krow' + (got ? ' gotdl' : '') + '" data-krow="' + i + '">' +
+    '<span class="kcov">' + ICONS.book + '<img src="assets/kitab-cover-' + i + '.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'" />' + '</span>' +
+    '<span class="kname">' + k.t + '</span>' +
+    (srcs ? '<button type="button" class="kdl' + (got ? ' got' : '') + '" data-kdl="' + i + '" aria-label="' + (got ? 'ডাউনলোড করা আছে — খুলুন' : 'ডাউনলোড') + '">' + (got ? openSvg + '<span>পড়ুন</span>' : dlSvg) + '</button>' : '') +
+    '</div>';
+  if (got && srcs && srcs.length > 1 && kitabOpenIdx === i){
+    html += '<div class="kvols">' + srcs.map(function(u, vi){
+      return '<button type="button" class="btn gold" style="padding:7px 13px; font-size:13.5px" data-kvol="' + i + ':' + vi + '">খণ্ড ' + bn(vi + 1) + '</button>';
+    }).join('') + '</div>';
+  }
+  return html;
+}
+function renderKitab(){
+  var q = (($('kitabSearch') || {}).value || '').trim();
+  var all = KITAB_ALL.map(function(k, i){ return { k: k, i: i }; });
+  var list = all.filter(function(x){
+    if (kitabTab === 'offline' && !kitabDl[x.i] && !(kitabLocalReady && kitabAllLocal(x.k))) return false;
+    if (kitabAuthor && x.k.a !== kitabAuthor) return false;
+    return !q || (x.k.t + ' ' + x.k.a).indexOf(q) > -1;
+  });
+  var box = $('kitabList');
+  var browsing = (kitabTab === 'all' && !kitabAuthor && !q);
+  if (browsing && kitabClass === null){
+    var html = '';
+    KITAB_CLASSES.forEach(function(cn){
+      var members = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(cn) > -1; });
+      if (!members.length) return;
+      html += '<div class="krow" data-kclass="' + cn + '" role="button" tabindex="0">' +
+        '<span class="kcov">' + ICONS.book + '</span>' +
+        '<span class="kname">' + cn + '<small>' + bn(members.length) + 'টি কিতাব</small></span>' +
+        '<span class="kchev">›</span></div>';
+    });
+    var novels = all.filter(function(x){ return kitabClassesOf(x.k).indexOf('উপন্যাস') > -1; });
+    if (novels.length) html += '<div class="krow" data-kclass="উপন্যাস" role="button" tabindex="0" style="background:linear-gradient(135deg,#F6C453,#E89B0C);border:1.5px solid #B97A06;color:#3A2503"><span class="kcov" style="background:rgba(255,255,255,.35);color:#3A2503">' + ICONS.book + '</span><span class="kname" style="color:#3A2503">উপন্যাস<small style="color:#6B4E00">' + bn(novels.length) + 'টি উপন্যাস</small></span><span class="kchev" style="color:#3A2503">›</span></div>';
+    var rest = all.filter(function(x){ return !kitabClassesOf(x.k).length; });
+    if (rest.length) html += '<h3 class="ksec-head">আরো কিতাব</h3>' + rest.map(kitabRowHtml).join('');
+    box.innerHTML = html || '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>';
+    return;
+  }
+  if (browsing && kitabClass){
+    var members2 = all.filter(function(x){ return kitabClassesOf(x.k).indexOf(kitabClass) > -1; });
+    box.innerHTML = '<div class="krow" data-kback="1" role="button" tabindex="0"><span class="kname">← সব জামাত</span></div>' +
+      '<h3 class="ksec-head">' + kitabClass + '</h3>' +
+      (members2.length ? members2.map(kitabRowHtml).join('') : '<p class="loadmsg">কিছু পাওয়া যায়নি।</p>');
+    return;
+  }
+  box.innerHTML = list.length ? list.map(kitabRowHtml).join('') : '<p class="loadmsg">' + (kitabTab === 'offline' ? 'এখনো কোনো বই ডাউনলোড করা হয়নি — "সকল" তালিকা থেকে ডাউনলোড করুন।' : 'কিছু পাওয়া যায়নি।') + '</p>';
+}
+$('kitabSearch').addEventListener('input', renderKitab);
+document.querySelectorAll('[data-ktab]').forEach(function(b){ b.addEventListener('click', function(){
+  kitabTab = b.getAttribute('data-ktab');
+  kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1;
+  document.querySelectorAll('[data-ktab]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  renderKitab();
+}); });
+(function(){
+  var sel = $('kitabAuthor'); if (!sel) return;
+  var seen = {}, opts = '<option value="">সকল লেখক</option>';
+  KITAB_ALL.forEach(function(k){ if (!seen[k.a]){ seen[k.a] = 1; opts += '<option value="' + esc(k.a) + '">' + esc(k.a) + '</option>'; } });
+  sel.innerHTML = opts;
+  sel.addEventListener('change', function(){ kitabAuthor = sel.value; kitabClass = null; window.kitabClassOpen = false; kitabOpenIdx = -1; renderKitab(); });
+})();
+$('kitabList').addEventListener('click', function(e){
+  var volBtn = e.target.closest('[data-kvol]');
+  if (volBtn){
+    var vp = volBtn.getAttribute('data-kvol').split(':');
+    kitabOpenFile(+vp[0], +vp[1]);
+    return;
+  }
+  var crow = e.target.closest('[data-kclass]');
+  if (crow){
+    kitabClass = crow.getAttribute('data-kclass');
+    window.kitabClassOpen = true;
+    kitabOpenIdx = -1;
+    renderKitab();
+    window.scrollTo({ top: 0 });
+    return;
+  }
+  if (e.target.closest('[data-kback]')){ window.kitabCloseClass(); return; }
+  var row = e.target.closest('[data-krow]');
+  if (!row) return;
+  var idx = +row.getAttribute('data-krow');
+  var k = KITAB_ALL[idx]; if (!k) return;
+  /* v3.1 (owner's rule): tapping a book's NAME never starts a download —
+     only the download button beside the name downloads. A downloaded
+     book opens from the row / its পড়ুন button. */
+  /* v3.2 (owner's rule, tightened): tapping the book NAME does nothing
+     at all — no toast, no ripple, no action. Only the download icon
+     downloads, and only the পড়ুন button (once downloaded) opens. */
+  var dlBtn = e.target.closest('[data-kdl]');
+  if (!dlBtn) return;
+  if (kitabLocalReady && kitabAllLocal(k)){ kitabOpenLocal(idx); return; }
+  kitabNativeDownload(idx);
+});
+/* v3.0: downloaded-PDF state. The local filename rule is exactly the
+   one v2.9 already saved under (book title + " - খণ্ড N" for
+   multi-volume books, then the native sanitize step), so a book
+   downloaded once can be found again after any restart. The state
+   itself lives in the system DownloadManager / Downloads folder
+   (checked natively), never in localStorage, so it cannot go stale. */
+var kitabLocalState = {};
+var kitabLocalReady = false;
+function kitabFileName(k, vi, n){
+  var raw = k.t + (n > 1 ? ' - খণ্ড ' + bn(vi + 1) : '') + '.pdf';
+  return raw.replace(/[\/:*?"<>|]/g, '_');
+}
+function kitabAllLocal(k){
+  var s2 = kitabSrc(k); if (!s2 || !s2.length) return false;
+  for (var i = 0; i < s2.length; i++){ if (!kitabLocalState[kitabFileName(k, i, s2.length)]) return false; }
+  return true;
+}
+function kitabRefreshLocal(rerender){
+  if (!(window.Capacitor && Capacitor.nativePromise)){ kitabLocalReady = true; return Promise.resolve(); }
+  var names = [];
+  KITAB_ALL.forEach(function(k){ var sx = kitabSrc(k); if (sx) sx.forEach(function(u, i){ names.push(kitabFileName(k, i, sx.length)); }); });
+  return Capacitor.nativePromise('AppUpdate', 'kitabStatus', { names: names }).then(function(r){
+    kitabLocalState = (r && r.results) || {};
+    kitabLocalReady = true;
+    if (rerender) renderKitab();
+  }).catch(function(){ kitabLocalReady = true; });
+}
+function kitabWatchDl(idx){
+  var k = KITAB_ALL[idx]; if (!k) return;
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    kitabRefreshLocal(false).then(function(){
+      if (kitabAllLocal(k)){
+        clearInterval(iv);
+        renderKitab();
+        toast('✓ ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
+      } else if (tries >= 45){ clearInterval(iv); }
+    });
+  }, 4000);
+}
+function kitabOpenLocal(idx){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
+  if (srcs.length > 1){
+    kitabOpenIdx = (kitabOpenIdx === idx) ? -1 : idx;
+    renderKitab();
+    if (kitabOpenIdx === idx) toast('যে খণ্ডটি পড়তে চান সেটিতে চাপ দিন');
+    return;
+  }
+  kitabOpenFile(idx, 0);
+}
+function kitabOpenFile(idx, vi){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs || !srcs[vi]) return;
+  try {
+    Capacitor.nativePromise('AppUpdate', 'kitabOpenInApp', { name: kitabFileName(k, vi, srcs.length), title: k.t }).catch(function(){
+      toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন');
+    });
+  } catch (err){ toast('পিডিএফ খোলা যায়নি — আবার চেষ্টা করুন'); }
+}
+window.kitabOnShow = function(){ kitabRefreshLocal(true); };
+function kitabNativeDownload(idx){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k);
+  if (!srcs || !srcs.length){ toast('এই বইয়ের পিডিএফ পাওয়া যায়নি'); return; }
+  var started = false;
+  srcs.forEach(function(u, vi){
+    var fname = kitabFileName(k, vi, srcs.length);
+    try {
+      Capacitor.nativePromise('AppUpdate', 'downloadFile', { url: u, fileName: fname, title: k.t }).then(function(){
+        if (!started){ started = true; toast('ডাউনলোড শুরু হয়েছে — নোটিফিকেশনে অগ্রগতি দেখুন'); kitabWatchDl(idx); }
+      }).catch(function(){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); });
+    } catch (err){ toast('ডাউনলোড শুরু করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন'); }
+  });
+}
+function kitabDownload(idx){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
+  if (kitabProg[idx] != null || kitabDl[idx]) return;
+  kitabProg[idx] = 0; renderKitab();
+  var counts = [], totalPages = 0, donePages = 0;
+  var chain = Promise.resolve();
+  srcs.forEach(function(u, vi){
+    chain = chain.then(function(){ return kitabPageCount(kitabItemOf(u), kitabStemOf(u)).then(function(c){ counts[vi] = c; totalPages += c; }); });
+  });
+  chain.then(function(){
+    if (!totalPages){ delete kitabProg[idx]; renderKitab(); toast('এই বইয়ের পৃষ্ঠা পাওয়া যায়নি — কার্ডে চাপ দিয়ে ব্রাউজারে খুলে পড়ুন'); return null; }
+    if (!confirm('"' + k.t + '" ডাউনলোড হবে — মোট ' + bn(totalPages) + ' পৃষ্ঠা। পৃষ্ঠার ছবি ডাউনলোড হওয়ায় আকার বড় হতে পারে। চালিয়ে যাবেন?')){ delete kitabProg[idx]; renderKitab(); return null; }
+    return caches.open(KITAB_CACHE).then(function(cache){
+      var seq = Promise.resolve();
+      srcs.forEach(function(u, vi){
+        if (!counts[vi]) return;
+        var item = kitabItemOf(u), stem = kitabStemOf(u);
+        seq = seq.then(function(){ return kitabGetMeta(item); }).then(function(meta){
+          var pseq = Promise.resolve();
+          for (var leaf = 0; leaf < counts[vi]; leaf++){
+            (function(lf){
+              pseq = pseq.then(function(){
+                var pu = kitabPageUrl(meta, item, stem, lf);
+                return cache.match(pu).then(function(hit){
+                  if (hit){ donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages); return; }
+                  return fetch(pu, { mode: 'no-cors' }).then(function(resp){ return cache.put(pu, resp); }).then(function(){
+                    donePages++; kitabProg[idx] = Math.floor(donePages * 100 / totalPages);
+                    if (donePages % 5 === 0 || donePages === totalPages) renderKitab();
+                  });
+                });
+              });
+            })(leaf);
+          }
+          return pseq;
+        });
+      });
+      return seq.then(function(){ return cache.put(kitabMarker(idx), new Response('ok')); });
+    }).then(function(){
+      delete kitabProg[idx]; kitabDl[idx] = true; kitabSaveDl();
+      toast('ডাউনলোড সম্পূর্ণ — এখন অফলাইনেও পড়া যাবে');
+      renderKitab();
+    });
+  }).catch(function(){
+    delete kitabProg[idx]; renderKitab();
+    toast('ডাউনলোড ব্যর্থ হয়েছে — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');
+  });
+}
+/* ----- in-app reader ----- */
+var kitabReader = null, kitabObjUrl = null;
+window.kitabReaderOpen = false;
+function openKitabReader(idx, vol){
+  var k = KITAB_ALL[idx]; var srcs = kitabSrc(k); if (!srcs) return;
+  vol = vol || 0;
+  var item = kitabItemOf(srcs[vol]), stem = kitabStemOf(srcs[vol]);
+  kitabReader = { idx: idx, vol: vol, page: 0, count: 0, item: item, stem: stem, meta: null };
+  window.kitabReaderOpen = true;
+  $('kitabListWrap').classList.add('hidden');
+  $('kitabReader').classList.remove('hidden');
+  window.scrollTo({ top: 0 });
+  renderKitabReaderHead();
+  $('kitabPageMsg').classList.remove('hidden');
+  $('kitabPageImg').removeAttribute('src');
+  kitabPageCount(item, stem).then(function(c){
+    if (!kitabReader || kitabReader.idx !== idx || kitabReader.vol !== vol) return null;
+    kitabReader.count = c;
+    return kitabGetMeta(item);
+  }).then(

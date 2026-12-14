@@ -1,8 +1,4 @@
-data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .chips button[aria-pressed="true"], :root[data-theme="light"] .tk.done, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .tk.done{ background:#ffffff; color:#000000; border-color:#000000; }
-:root[data-theme="light"] .hcard .cat, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hcard .cat{ background:#ffffff; color:#000000; border:1px solid #000000; }
-:root[data-theme="light"] .steps li::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .steps li::before{ background:#ffffff; color:#000000; border:1px solid #000000; box-shadow:none; }
-:root[data-theme="light"] .toast, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .toast{ background:#ffffff; color:#000000; border:1px solid #000000; }
-:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .date-chip, :root[data-theme="light"] .dates span, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .dates span, :root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .profile-chip, :root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill, :root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .theme-mini, :root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .refresh-btn{ background:#ffffff; color:#000000; border:1px solid #000000; }
+ta-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .dates span, :root[data-theme="light"] .profile-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .profile-chip, :root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill, :root[data-theme="light"] .theme-mini, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .theme-mini, :root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .refresh-btn{ background:#ffffff; color:#000000; border:1px solid #000000; }
 :root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill select{ color:#000000; }
 :root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #000000; box-shadow:none; }
 :root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) nav.tabs button{ color:#000000; }
@@ -604,4 +600,40 @@ data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .ch
   :root[data-theme="light"] .waqt-card{ background:#ffffff; box-shadow:0 14px 30px rgba(0,0,0,.12); }
   :root[data-theme="dark"] .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); }
   @media (prefers-color-scheme: dark){ :root:not([data-theme]) .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); } }
-  :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box-sha
+  :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box-shadow:0 14px 30px rgba(34,10,66,.35); }
+  :root[data-theme="maroon"] .waqt-card{ background:linear-gradient(150deg, #38060F 0%, #5E1220 52%, #8C2434 100%); box-shadow:0 14px 30px rgba(56,6,15,.38); }
+  .nh-dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.3px); background-size:22px 22px; opacity:.5; }
+  .nh-medal{ position:absolute; right:-52px; top:-52px; opacity:.07; }
+  .nh-mosque{ position:absolute; left:0; right:0; bottom:-2px; width:100%; opacity:.34; }
+  :root[data-theme="dark"] .nh-mosque path, :root[data-theme="purple"] .nh-mosque path{ fill:#0a0418; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .nh-mosque path{ fill:#000000; } }
+  :root[data-theme="maroon"] .nh-mosque path{ fill:#2A040B; }
+  .nh-in{ position:relative; z-index:2; }
+  .waqt-card .wq-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .waqt-card .wq-live{ background:rgba(255,217,122,.14); color:#FFD97A; border:1px solid rgba(255,217,122,.45); }
+  .waqt-card .wq-live .dot{ background:#E8B84B; }
+  .waqt-card .wq-clock{ color:#ffffff; font-size:17px; }
+  .waqt-card .wq-clock small{ color:#FFD97A; }
+  .nh-main{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
+  .nh-label{ font-size:12.5px; font-weight:700; color:#FFD97A; letter-spacing:.4px; }
+  .nh-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:41px; font-weight:700; line-height:1.12; color:#ffffff; margin-top:1px; }
+  .nh-sub{ font-size:13.5px; color:#F7E9D2; font-weight:600; margin-top:3px; }
+  .nh-cur{ font-size:12.5px; color:#E3C9A0; font-weight:600; margin-top:7px; }
+  .nh-cur #wqName{ color:#ffffff; font-weight:700; }
+  .nh-ring{ position:relative; width:98px; height:98px; flex:0 0 auto; }
+  .nh-ring svg{ display:block; }
+  .nh-ring-txt{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .nh-ring-time{ font-size:15.5px; font-weight:700; color:#ffffff; letter-spacing:.3px; font-variant-numeric:tabular-nums; }
+  .nh-ring-lab{ font-size:10px; color:#E3C9A0; font-weight:600; margin-top:1px; }
+  .waqt-card .wq-bar{ height:6px; background:rgba(255,255,255,.16); margin:14px 0 0; }
+  .waqt-card .wq-bar i{ background:linear-gradient(90deg, #E8B84B, #FFD97A); }
+  .waqt-card .wq-nafl{ color:#E3C9A0; font-size:11.5px; margin-top:8px; line-height:1.5; }
+
+  /* ---- prayer strip (replaces the home prayer table) ---- */
+  .hero-prayer{ background:transparent; border:0; box-shadow:none; backdrop-filter:none; padding:0 4px; margin-top:-26px; z-index:3; }
+  :root[data-theme="light"] .hero-prayer{ background:transparent; }
+  .pstrip{ display:flex; background:#ffffff; border-radius:20px; box-shadow:0 10px 24px rgba(42,10,74,.16); padding:12px 6px 10px; }
+  .pstrip .pcell{ flex:1; text-align:center; padding:6px 0 4px; border-radius:14px; min-width:0; }
+  .pstrip .pn{ font-size:10.5px; font-weight:700; color:#6E5A8C; white-space:nowrap; }
+  .pstrip .pt{ font-size:13px; font-weight:700; color:#241335; margin-top:1px; white-space:nowrap; }
+ 
