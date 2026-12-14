@@ -1,4 +1,5 @@
-      '<span>' + esc(m.area || '') + '</span></span>' +
+dge-ok">সক্রিয়</span>' : '') + '</b>' +
+        '<span>' + esc(m.area || '') + '</span></span>' +
         (active ? '' : '<button type="button" class="afx-mini" data-afx-mactive="' + m.id + '">সক্রিয় করুন</button>') +
         '<button type="button" class="afx-mini" data-afx-medit="' + m.id + '">সম্পাদনা</button>' +
         '<button type="button" class="afx-mini" data-afx-mdel="' + m.id + '">মুছুন</button></div>';
@@ -1418,5 +1419,4 @@ function convertUnits(units, pause) {
     }
     var ch = u.ch;
     if (ch === 'ا' || ch === 'ى') {
-      if (ch === 'ى' && f.sh) { /* ٱلْحَىُّ written with alif maksura */
-        out += (i === 0 ? 'ইয়
+      if (ch === 'ى' && f.sh) { /* ٱلْحَىُّ written with ali

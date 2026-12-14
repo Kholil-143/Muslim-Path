@@ -1,4 +1,4 @@
-ম দানটি লিখে শুরু করুন — অল্প হলেও নিয়মিত দান আল্লাহর কাছে প্রিয়।</p>';
+্রথম দানটি লিখে শুরু করুন — অল্প হলেও নিয়মিত দান আল্লাহর কাছে প্রিয়।</p>';
   }
   byId('geSadDate').value = todayStr();
   byId('geSadAdd').addEventListener('click', function () {

@@ -1,4 +1,6 @@
-';
+     });
+      });
+      next.textContent = 'পরের ধাপ';
     } else {
       title.textContent = 'ধাপ ৩: আজানের অনুমতি';
       body.innerHTML =
@@ -1325,5 +1327,4 @@ safeInit('mosques', function(){
     box.innerHTML = s.list.map(function(m){
       var active = m.id === s.activeId;
       return '<div class="afx-mosque-row"><span class="nm"><b>' + esc(m.name) +
-        (active ? '<span class="afx-badge afx-badge-ok">সক্রিয়</span>' : '') + '</b>' +
-  
+        (active ? '<span class="afx-badge afx-ba
