@@ -1,442 +1,434 @@
-ফ','মারইয়াম','ত্ব-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কলম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত-তাকভীর','আল-ইনফিতার','আল-মুতাফফিফিন','আল-ইনশিকাক','আল-বুরুজ','আত-তারিক','আল-আলা','আল-গাশিয়া','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আশ-শারহ','আত-তীন','আল-আলাক','আল-কদর','আল-বাইয়্যিনা','আয-যালযালা','আল-আদিয়াত','আল-কারিয়া','আত-তাকাসুর','আল-আসর','আল-হুমাযা','আল-ফীল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরুন','আন-নাসর','আল-মাসাদ','আল-ইখলাস','আল-ফালাক','আন-নাস'];
-var JUZ_NAMES = ['আলিফ লাম মীম','সায়াকুল','তিলকার রুসুল','লান তানালু','ওয়াল মুহসানাত','লা ইউহিব্বুল্লাহ','ওয়া ইযা সামিউ','ওয়া লাও আন্নানা','কালাল মালা','ওয়ালামু','ইয়া আয়্যুহা','ওয়া মা মিন দাব্বা','ওয়া মা উবাররি','রুবামা','সুবহানাল্লাযি','কালাল্লাযি','ইকতারাবা','কাদ আফলাহা','ওয়া কালাল্লাযিনা','আম্মান খালাকা','উতলু মা উহিয়া','ওয়া মান ইয়াকনুত','ওয়া মা লিয়া','ফামান আজলাম','ইলাইহি ইউরাদ্দু','হা মীম','কালা ফামা খাতবুকুম','কাদ সামিউল্লাহ','তাবারাকাল্লাযি','আম্মা ইয়াতাসাআলুন'];
-var QURAN = null, quranTab = 'surah';
-var readerState = { mode: 'surah', idx: 0 };
-var player = $('player');
-var playCtx = null;
+>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>হরফে মুকাত্তায়াত (বিচ্ছিন্ন হরফ)</b>
+      <p style="margin:6px 0 0">কিছু সূরার শুরুতে এমন হরফ আছে, যেগুলো জোড়া না লাগিয়ে প্রতিটি হরফের নাম ধরে আলাদা আলাদা পড়া হয়: <span class="qs-ar">الم</span> (আলিফ-লাম-মিম — সূরা আল-বাকারার শুরু), <span class="qs-ar">يس</span> (ইয়া-সিন), <span class="qs-ar">طه</span> (ত্বা-হা), <span class="qs-ar">حم</span> (হা-মিম), <span class="qs-ar">كهيعص</span> (কাফ-হা-ইয়া-আইন-সাদ — সূরা মারইয়াম)। এগুলোর প্রকৃত অর্থ আল্লাহই ভালো জানেন; আমাদের কাজ শুধু সঠিকভাবে পড়া।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ২: হরকত (জবর, জের, পেশ)</h3><label class="qs-done"><input type="checkbox" data-qs-step="2"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">হরফের ওপর-নিচের ছোট চিহ্নগুলোই হরকত। <b>জবর (ফাতহা)</b> — হরফের ওপরে তির্যক দাগ, উচ্চারণ "আ"-কার; <b>জের (কাসরা)</b> — হরফের নিচে তির্যক দাগ, উচ্চারণ "ই"-কার; <b>পেশ (দাম্মা)</b> — হরফের ওপরে ছোট ওয়াও-আকৃতির চিহ্ন, উচ্চারণ "উ"-কার।</p>
+      <table class="qs-table"><thead><tr><th>হরফ</th><th>জবর দিয়ে</th><th>জের দিয়ে</th><th>পেশ দিয়ে</th></tr></thead><tbody>
+        <tr><td>বা</td><td><span class="qs-ar">بَ</span> (বা)</td><td><span class="qs-ar">بِ</span> (বি)</td><td><span class="qs-ar">بُ</span> (বু)</td></tr>
+        <tr><td>তা</td><td><span class="qs-ar">تَ</span> (তা)</td><td><span class="qs-ar">تِ</span> (তি)</td><td><span class="qs-ar">تُ</span> (তু)</td></tr>
+        <tr><td>নুন</td><td><span class="qs-ar">نَ</span> (না)</td><td><span class="qs-ar">نِ</span> (নি)</td><td><span class="qs-ar">نُ</span> (নু)</td></tr>
+        <tr><td>মিম</td><td><span class="qs-ar">مَ</span> (মা)</td><td><span class="qs-ar">مِ</span> (মি)</td><td><span class="qs-ar">مُ</span> (মু)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">মিলিত উদাহরণ: <span class="qs-ar">كَتَبَ</span> (কাতাবা — সে লিখল), <span class="qs-ar">قَرَأَ</span> (ক্বারাআ — সে পড়ল), <span class="qs-ar">عَلِمَ</span> (আলিমা — সে জানল)। প্রতিটি হরফে তিনটি হরকত দিয়ে জোরে জোরে পড়ে অনুশীলন করুন।</p>
+        <p><b>খাড়া হরকত:</b> কোথাও জবর খাড়া (লম্বালম্বি ছোট আলিফের মতো) দেওয়া থাকে — খাড়া জবর থাকলে সেই হরফ এক আলিফ পরিমাণ টেনে পড়া হয়, যেমন <span class="qs-ar">ذَٰلِكَ</span> (যা—লিকা), <span class="qs-ar">مَٰلِكِ</span> (মা—লিকি)। কোনো কোনো মুসহাফে খাড়া জের ও উল্টা পেশও একইভাবে টানার ইঙ্গিত দেয়।</p>
+        <p style="margin-bottom:0"><b>হামজার দুই রূপ:</b> <b>হামজাতুল কাত্ব</b> (<span class="qs-ar">ء</span>) সবসময় পড়া হয়। <b>হামজাতুল ওয়াসল</b> (<span class="qs-ar">ٱ</span>) শব্দের শুরুতে থাকলে পড়া হয়, কিন্তু আগের শব্দের সঙ্গে মিলিয়ে পড়লে বাদ পড়ে যায় — যেমন <span class="qs-ar">بِسْمِ ٱللَّهِ</span> পড়া হয় "বিসমিল্লাহ" (মাঝের হামজার আওয়াজ শোনা যায় না)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৩: হরফ মিলিয়ে পড়া</h3><label class="qs-done"><input type="checkbox" data-qs-step="3"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>স্তর ১ — দুই হরফের মিলন:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">بَا</span><small>বা</small></span>
+        <span class="qs-chip"><span class="qs-ar">تُو</span><small>তূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">نِي</span><small>নী</small></span>
+        <span class="qs-chip"><span class="qs-ar">يَا</span><small>ইয়া</small></span>
+        <span class="qs-chip"><span class="qs-ar">مُو</span><small>মূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">سِي</span><small>সী</small></span>
+      </div>
+      <p><b>স্তর ২ — সহজ শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">كِتَاب</span><small>কিতাব — বই</small></span>
+        <span class="qs-chip"><span class="qs-ar">قَلَم</span><small>ক্বলাম — কলম</small></span>
+        <span class="qs-chip"><span class="qs-ar">بَيْت</span><small>বাইত — ঘর</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+        <span class="qs-chip"><span class="qs-ar">مَاء</span><small>মা — পানি</small></span>
+        <span class="qs-chip"><span class="qs-ar">نَار</span><small>নার — আগুন</small></span>
+        <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
+        <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
+      </div>
+      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="qs-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
+        <p><b>বিশেষ জোড়া রূপ:</b> লাম ও আলিফ মিললে হয় <span class="qs-ar">لَا</span> (লা)। শব্দের শেষের গোল তা <span class="qs-ar">ة</span> (তায়ে মারবুতা) চালিয়ে পড়লে "ত", থামলে "হ" হয় — যেমন <span class="qs-ar">رَحْمَة</span>। শেষে <span class="qs-ar">ى</span> (আলিফে মাকসুরা) থাকলে তা আলিফের মতো পড়া হয় — যেমন <span class="qs-ar">هُدَىٰ</span> (হুদা)। আর "আল"-এর লাম পরের হরফ শামসি হলে মিলে যায় (<span class="qs-ar">الشَّمْس</span> — আশ-শামস), কামারি হলে স্পষ্ট থাকে (<span class="qs-ar">الْقَمَر</span> — আল-কামার)।</p>
+        <p><b>আরও অনুশীলন (মিশ্র শব্দ):</b></p>
+        <div class="qs-drills">
+          <span class="qs-chip"><span class="qs-ar">مَسْجِد</span><small>মসজিদ</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَعْلَمُ</span><small>ইয়া'লামু</small></span>
+          <span class="qs-chip"><span class="qs-ar">أَنْزَلَ</span><small>আনযালা</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَشْرَبُ</span><small>ইয়াশরাবু</small></span>
+          <span class="qs-chip"><span class="qs-ar">مُسْلِم</span><small>মুসলিম</small></span>
+          <span class="qs-chip"><span class="qs-ar">الْقَمَر</span><small>আল-কামার</small></span>
+          <span class="qs-chip"><span class="qs-ar">الشَّمْس</span><small>আশ-শামস</small></span>
+        </div>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৪: তানউইন, সুকুন ও তাশদিদ</h3><label class="qs-done"><input type="checkbox" data-qs-step="4"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>তানউইন (দ্বৈত হরকত):</b> হরকত দ্বিগুণ হলে শেষে "ন"-এর আওয়াজ যুক্ত হয়। দুই জবর <span class="qs-ar">كِتَابًا</span> (কিতাবান), দুই জের <span class="qs-ar">كِتَابٍ</span> (কিতাবিন), দুই পেশ <span class="qs-ar">كِتَابٌ</span> (কিতাবুন)।</p>
+      <p><b>সুকুন (জযম):</b> হরফের ওপরে ছোট চিহ্ন ( ْ ) থাকলে সেই হরফ হরকত ছাড়া, আগের হরফের সঙ্গে মিলিয়ে পড়া হয়। উদাহরণ: <span class="qs-ar">مِنْ</span> (মিন — থেকে), <span class="qs-ar">عَنْ</span> (আন — সম্পর্কে), <span class="qs-ar">قُلْ</span> (কুল — বলুন), <span class="qs-ar">لَمْ يَلِدْ</span> (লাম ইয়ালিদ — তিনি জন্ম দেননি)।</p>
+      <p style="margin-bottom:0"><b>তাশদিদ (শাদ্দা):</b> হরফের ওপরে ( ّ ) চিহ্ন থাকলে হরফটি দ্বিগুণ করে জোর দিয়ে পড়া হয় — প্রথমটি সাকিন, দ্বিতীয়টি হরকতযুক্ত। উদাহরণ: <span class="qs-ar">رَبّ</span> (রব্ব), <span class="qs-ar">إِنَّ</span> (ইন্না), <span class="qs-ar">مُحَمَّد</span> (মুহাম্মাদ)। নুন ও মিমে শাদ্দা থাকলে গুন্নাহ (নাকের আওয়াজ) করতে হয়।</p>
+        <p><b>কলকলা:</b> <span class="qs-ar">ق ط ب ج د</span> — এই পাঁচ হরফে সুকুন থাকলে (বা থামার কারণে সাকিন হলে) উচ্চারণে হালকা প্রতিধ্বনি বা ঝাঁকুনি হয়, একেই কলকলা বলে। শব্দের মাঝখানে হলে হালকা (কলকলায়ে সুগরা), শব্দের শেষে থেমে পড়লে জোরালো (কলকলায়ে কুবরা)। উদাহরণ: <span class="qs-ar">قَدْ</span> (ক্বদ), <span class="qs-ar">يَجْعَلُ</span> (ইয়াজ-আলু), <span class="qs-ar">أَحَد</span> (থামলে: আহাদ্)।</p>
+        <p style="margin-bottom:0"><b>তাশদিদের অনুশীলন:</b> <span class="qs-ar">بَّ</span> (ব্বা), <span class="qs-ar">بِّ</span> (ব্বি), <span class="qs-ar">بُّ</span> (ব্বু) — একইভাবে অন্য হরফেও শাদ্দা দিয়ে অনুশীলন করুন; যেমন <span class="qs-ar">حَقّ</span> (হাক্ক), <span class="qs-ar">شَدِيد</span> (শাদিদ)।</p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif; margin-top:22px">তাজবীদের মূল নিয়ম</h3>
+    <p class="sub">(এই সারসংক্ষেপটি ধাপ ৫, ৬ ও ৭-এর বিষয়বস্তু — বিস্তারিত ব্যাখ্যা ও আরও উদাহরণ ঠিক এর পরের ধাপগুলোতে দেওয়া আছে।)</p>
+    <div id="tajwidBody">
+      <details class="acc"><summary>নূন সাকিনা ও তানভিনের বিধান (৪টি)</summary><div class="body">
+        <p><b>১. ইজহার (স্পষ্ট করা):</b> নূন সাকিনা/তানভিনের পর حلقي হরফ (ء ه ع ح غ خ) এলে নূন স্পষ্ট উচ্চারণ হয়। উদাহরণ: مِنْ هَادٍ</p>
+        <p><b>২. ইদগাম (মিলিয়ে দেওয়া):</b> পরের হরফ (ي ر م ل و ن) হলে নূন মিলে যায়; ي م و ن-এর সঙ্গে গুন্নাহসহ, ل ر-এর সঙ্গে গুন্নাহ ছাড়া। উদাহরণ: مَنْ يَعْمَلُ</p>
+        <p><b>৩. ইকলাব (বদলে দেওয়া):</b> পরের হরফ ب হলে নূন م-এ বদলে গুন্নাহসহ পড়া হয়। উদাহরণ: مِنْ بَعْدِ</p>
+        <p><b>৪. ইখফা (গোপন করা):</b> বাকি ১৫ হরফের আগে নূন হালকা গুন্নাহসহ গোপন করে পড়া হয়। উদাহরণ: مِنْ قَبْلُ</p>
+      </div></details>
+      <details class="acc"><summary>মদ্দ (টেনে পড়া)</summary><div class="body">
+        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয়। <b>মদ্দে তাবিয়ি:</b> স্বাভাবিক ১ আলিফ (প্রায় ২ হরকত) টানা। <b>মদ্দে মুত্তাসিল:</b> একই শব্দে মদ্দের পর হামজা এলে ৪–৫ হরকত। <b>মদ্দে মুনফাসিল:</b> আলাদা শব্দে হামজা এলে ২–৫ হরকত। <b>মদ্দে লাজিম:</b> ৬ হরকত টানা ওয়াজিব।</p>
+      </div></details>
+      <details class="acc"><summary>ওয়াকফ (থামা) ও গুন্নাহ</summary><div class="body">
+        <p><b>গুন্নাহ:</b> নূন ও মিমের নাকের আওয়াজ — শদ্দা থাকলে (نّ مّ) এবং ইখফা-ইদগামে গুন্নাহ করতে হয়, পরিমাণ প্রায় ২ হরকত।</p>
+        <p><b>ওয়াকফের চিহ্ন:</b> مـ (থামা উত্তম/লাজিম), ط (থামা যায়), ج (থামা বা চালিয়ে যাওয়া দুটোই যায়), لا (থামবে না), صلى/قلى (চালিয়ে যাওয়া/থামা উত্তম)। আয়াতের শেষে থামাই নিয়ম।</p>
+        <p><b>মাখরাজ:</b> প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ। শিক্ষকের কাছে মুখে মুখে শেখাই এর সঠিক উপায়।</p>
+      </div></details>
+      <details class="acc"><summary>কিভাবে শুরু করবেন</summary><div class="body">
+        <ol class="steps">
+          <li>প্রথমে ২৯টি হরফ চিনুন ও প্রতিটির উচ্চারণ শিখুন (নূরানি কায়দা দিয়ে শুরু করা সবচেয়ে সহজ)।</li>
+          <li>হরকত (জবর, জের, পেশ) ও তানভিন শিখে ছোট ছোট শব্দ পড়া অনুশীলন করুন।</li>
+          <li>হরফ জোড়া দিয়ে শব্দ ও বাক্য পড়া শিখুন; প্রতিদিন অন্তত ১৫–২০ মিনিট অনুশীলন করুন।</li>
+          <li>এরপর তাজবীদের নিয়মসহ ধীরে ধীরে কুরআন পড়া শুরু করুন — প্রথমে ছোট সূরাগুলো (জুয আম্মা)।</li>
+          <li>সম্ভব হলে একজন কারি/শিক্ষকের কাছে তিলাওয়াত শুনিয়ে শুদ্ধ করুন — এটাই সহিহ শেখার পথ।</li>
+        </ol>
+      </div></details>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৫: মাদ্দের নিয়ম (বিস্তারিত)</h3><label class="qs-done"><input type="checkbox" data-qs-step="5"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">মাদ্দ মানে টেনে পড়া। মাদ্দের হরফ তিনটি: জবরের পর আলিফ, পেশের পর ওয়াও সাকিন, জেরের পর ইয়া সাকিন।</p>
+      <table class="qs-table"><thead><tr><th>মাদ্দের নাম</th><th>পরিমাণ</th><th>উদাহরণ</th></tr></thead><tbody>
+        <tr><td>মাদ্দে তাবেয়ি (আসলি)</td><td>২ হরকত (১ আলিফ)</td><td><span class="qs-ar">قَالَ</span> (ক্বা-লা), <span class="qs-ar">يَقُولُ</span> (ইয়াকূ-লু)</td></tr>
+        <tr><td>মাদ্দে মুনফাসিল</td><td>২–৫ হরকত</td><td><span class="qs-ar">يَا أَيُّهَا</span> (ইয়া— আইয়ুহা) — মাদ্দের পরের শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে মুত্তাসিল</td><td>৪–৫ হরকত</td><td><span class="qs-ar">جَاءَ</span> (জা—আ), <span class="qs-ar">سَمَاء</span> (সামা—) — একই শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে লাযিম</td><td>৬ হরকত (ওয়াজিব)</td><td><span class="qs-ar">الضَّالِّينَ</span> (আদ-দোয়া—ল্লীন) — মাদ্দের পর শাদ্দা/সুকুন</td></tr>
+        <tr><td>মাদ্দে লিন</td><td>থামলে ২–৬ হরকত</td><td><span class="qs-ar">خَوْف</span> (খাওফ), <span class="qs-ar">قُرَيْش</span> (কুরাইশ) — জবরের পর ওয়াও/ইয়া সাকিন</td></tr>
+        <tr><td>মাদ্দে আরিজ লিস-সুকুন</td><td>থামলে ২/৪/৬ হরকত</td><td><span class="qs-ar">الْعَالَمِينَ</span> — থামলে শেষ হরফ সাকিন হয়ে মাদ্দ হয়</td></tr>
+      </tbody></table>
+      <p><b>আরও অনুশীলন (চিপ ধরে ধরে পড়ুন):</b></p>
+        <div class="qs-drills">
+          <span class="qs-chip"><span class="qs-ar">قَالَ</span><small>তাবিয়ি — ২ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">شَاءَ</span><small>মুত্তাসিল — ৪–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">سُوءٌ</span><small>মুত্তাসিল — ৪–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَا أَيُّهَا</span><small>মুনফাসিল — ২–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">الضَّالِّينَ</span><small>লাযিম — ৬ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">خَوْفٍ</span><small>লিন</small></span>
+          <span class="qs-chip"><span class="qs-ar">الْعَالَمِينَ</span><small>থামলে আরিজ লিস-সুকুন</small></span>
+        </div>
+        <p style="margin-bottom:0">অনুশীলন: প্রতিটি উদাহরণ ধীরে ধীরে টেনে পড়ুন — টানার পরিমাণ আঙুল গুনে মাপতে পারেন (এক হরকত ≈ একটি আঙুল ভাঁজ করার সময়)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৬: নুন সাকিন, তানউইন ও মিম সাকিনের বিধান</h3><label class="qs-done"><input type="checkbox" data-qs-step="6"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>নুন সাকিন ও তানউইনের ৪ বিধান</b> (পরের হরফ অনুযায়ী):</p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইজহার (স্পষ্ট)</td><td>গলার হরফ ء ه ع ح غ خ-এর আগে</td><td><span class="qs-ar">مِنْ هَادٍ</span> (মিন হাদিন)</td></tr>
+        <tr><td>ইদগাম (মিলিয়ে)</td><td>ي ر م ل و ن-এর আগে — ي م و ن-এ গুন্নাহসহ, ل ر-এ গুন্নাহ ছাড়া</td><td><span class="qs-ar">مَنْ يَعْمَلُ</span> (মাই ইয়া'মালু), <span class="qs-ar">مِن رَّبِّهِمْ</span> (মির রব্বিহিম)</td></tr>
+        <tr><td>ইকলাব (বদলে)</td><td>ب-এর আগে — নুন মিম হয়ে গুন্নাহসহ</td><td><span class="qs-ar">مِنْ بَعْدِ</span> (মিম বাদি)</td></tr>
+        <tr><td>ইখফা (গোপন)</td><td>বাকি ১৫ হরফের আগে — হালকা গুন্নাহসহ</td><td><span class="qs-ar">مِنْ قَبْلُ</span> (মিন ক্ববলু)</td></tr>
+      </tbody></table>
+      <p><b>মিম সাকিনের ৩ বিধান:</b></p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইখফা শাফাবি</td><td>পরের হরফ ب হলে — গুন্নাহসহ গোপন</td><td><span class="qs-ar">تَرْمِيهِم بِحِجَارَةٍ</span> (তারমিহিম বিহিজারাহ)</td></tr>
+        <tr><td>ইদগাম শাফাবি</td><td>পরের হরফ م হলে — মিলিয়ে গুন্নাহসহ</td><td><span class="qs-ar">لَكُم مَّا كَسَبْتُمْ</span> (লাকুম মা কাসাবতুম)</td></tr>
+        <tr><td>ইজহার শাফাবি</td><td>বাকি সব হরফের আগে স্পষ্ট — و ও ف-এর আগে বিশেষ সতর্কতা</td><td><span class="qs-ar">عَلَيْهِمْ وَلَا</span> (আলাইহিম ওয়ালা)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">গুন্নাহর পরিমাণ প্রায় ২ হরকত — নাকের ভেতর আওয়াজ ধরে রাখা।</p>
+        <p><b>লামের বিধান:</b> "আল্লাহ" শব্দের লাম (লাফজুল জালালা) — তার আগের হরফে জবর বা পেশ থাকলে লাম মোটা (ভারী) করে পড়া হয়, যেমন <span class="qs-ar">هُوَ ٱللَّهُ</span> (হুওয়াল্লাহ), <span class="qs-ar">عَبْدُ ٱللَّهِ</span> (আব্দুল্লাহ); আর আগে জের থাকলে পাতলা হয়, যেমন <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ), <span class="qs-ar">لِلَّهِ</span> (লিল্লাহ)। অন্য সব লাম স্বাভাবিক পাতলা।</p>
+        <p style="margin-bottom:0"><b>রা-এর বিধান:</b> রা-তে জবর বা পেশ থাকলে মোটা করে পড়া হয় — <span class="qs-ar">رَسُول</span> (রসূল); জের থাকলে পাতলা — <span class="qs-ar">رِزْق</span> (রিয্ক)। রা সাকিন হলে আগের হরফের হরকত দেখা হয়: আগে জবর/পেশ হলে মোটা, জের হলে পাতলা — <span class="qs-ar">فِرْعَوْن</span> (ফিরআউন — পাতলা)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৭: ওয়াকফ (থামার নিয়ম ও চিহ্ন)</h3><label class="qs-done"><input type="checkbox" data-qs-step="7"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">তিলাওয়াতের সময় সঠিক জায়গায় থামা অর্থ ঠিক রাখার জন্য জরুরি। মুসহাফে ছোট ছোট চিহ্ন দিয়ে থামার নির্দেশনা দেওয়া থাকে:</p>
+      <table class="qs-table"><thead><tr><th>চিহ্ন</th><th>অর্থ</th></tr></thead><tbody>
+        <tr><td><span class="qs-ar">م</span></td><td>ওয়াকফে লাযিম — অবশ্যই থামতে হবে, না থামলে অর্থ বদলে যেতে পারে</td></tr>
+        <tr><td><span class="qs-ar">ط</span></td><td>থামা উত্তম</td></tr>
+        <tr><td><span class="qs-ar">ج</span></td><td>থামা ও চালিয়ে যাওয়া — দুটোই জায়েজ</td></tr>
+        <tr><td><span class="qs-ar">قلى</span></td><td>থামা উত্তম (চালানোর চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">صلى</span></td><td>চালিয়ে যাওয়া উত্তম (থামার চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">لا</span></td><td>থামা যাবে না — এখানে থামলে অর্থ বিকৃত হয়</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>মূল নিয়ম:</b> আয়াতের শেষে (۝ চিহ্নে) থামাই সুন্নাত। থামার সময় শেষ হরফটি সাধারণত সাকিন করে পড়া হয়। অর্থ অসম্পূর্ণ থাকে এমন জায়গায় থামা (ওয়াকফে কাবিহ) থেকে বিরত থাকুন। শ্বাস ফুরিয়ে গেলে এমন জায়গায় থামুন যেখানে অর্থ মোটামুটি পূর্ণ, তারপর একটু পেছন থেকে আবার শুরু করুন।</p>
+    
+        <p><b>ওয়াকফের প্রকার:</b> <b>তাম (পূর্ণ)</b> — অর্থ সম্পূর্ণ, পরের অংশের সঙ্গে সম্পর্ক নেই; <b>কাফি</b> — অর্থ পূর্ণ, তবে পরের অংশের সঙ্গে সম্পর্ক আছে; <b>হাসান</b> — এখানে থামা যায়, তবে এখান থেকে আবার শুরু করা ভালো নয়; <b>কাবিহ</b> — অর্থ বিকৃত হয় এমন জায়গায় থামা (যেমন "لَا إِلَٰهَ" বলে থেমে যাওয়া) সম্পূর্ণ নিষিদ্ধ।</p>
+        <p style="margin-bottom:0"><b>থামার সময় শেষ হরফের নিয়ম:</b> শেষ হরফটি সাকিন করে থামতে হয়। শেষে তানউইনে জবর থাকলে তা আলিফে বদলে যায় — <span class="qs-ar">عَلِيمًا</span> থামলে "আলিমা"; তায়ে মারবুতা (<span class="qs-ar">ة</span>) থামলে "হা" হয়ে যায় — <span class="qs-ar">رَحْمَة</span> থামলে "রহমাহ"।</p>
+      </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৮: অনুশীলন পাঠ — শব্দ থেকে সূরা</h3><label class="qs-done"><input type="checkbox" data-qs-step="8"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>ক) কুরআনের ছোট শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">ٱقْرَأْ</span><small>ইকরা — পড়ুন!</small></span>
+        <span class="qs-chip"><span class="qs-ar">خَلَقَ</span><small>খলাক্বা — সৃষ্টি করেছেন</small></span>
+        <span class="qs-chip"><span class="qs-ar">رَبّ</span><small>রব্ব — প্রতিপালক</small></span>
+        <span class="qs-chip"><span class="qs-ar">هُدًى</span><small>হুদা — হেদায়েত</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+      </div>
+      <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
+      <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
+      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px">
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 112)">সূরা আল-ফালাক</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 113)">সূরা আন-নাস</button>
+      </div>
+      <p class="sub" style="margin-bottom:0">প্রতিটি সূরা প্রথমে ধীরে ধীরে নিজে পড়ুন, তারপর রিডারের অডিও চালিয়ে শুনে শুনে নিজের পড়া মিলিয়ে নিন।</p>
+        <p style="margin-top:14px"><b>ঘ) চার সপ্তাহের নির্দেশিত পাঠ-পরিকল্পনা:</b></p>
+        <ol class="steps">
+          <li><b>সপ্তাহ ১:</b> প্রতিদিন সূরা আল-ফাতিহা ও আল-ইখলাস — ধীরে ধীরে, প্রয়োজনে হরফ ভেঙে ভেঙে।</li>
+          <li><b>সপ্তাহ ২:</b> আল-ফালাক, আন-নাস ও আল-কাওসার — তাজবীদের চিহ্নগুলো খেয়াল করে পড়ুন।</li>
+          <li><b>সপ্তাহ ৩:</b> আল-আসর, আন-নাসর, আল-কাফিরুন ও আল-ফিল — গতি সামান্য বাড়িয়ে।</li>
+          <li><b>সপ্তাহ ৪:</b> জুজ আম্মার বাকি ছোট সূরাগুলো (আল-হুমাজা, কুরাইশ, আল-মাউন, আল-কাউসার পুনরায়) একে একে; প্রতিটি সূরা অন্তত তিনবার করে পড়ুন।</li>
+        </ol>
+    </div>
+    <div class="card" style="padding:12px 14px; border-color:var(--gold)">
+      <b>🎓 এবার পূর্ণ কুরআন শরীফ</b>
+      <p style="margin:6px 0 10px">ছোট সূরাগুলো সাবলীল হলে আপনি পূর্ণ কুরআন পড়ার জন্য তৈরি। অ্যাপের কুরআন রিডারে হাফেজি পৃষ্ঠা অনুযায়ী পুরো কুরআন শরীফ পড়তে পারবেন — প্রতিদিন নির্দিষ্ট কয়েক পৃষ্ঠা করে পড়ে এগিয়ে যান।</p>
+      <button class="btn gold" type="button" onclick="showView('quran')">📖 কুরআন (হাফেজি পৃষ্ঠা) রিডারে যান</button>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৯: অগ্রগতি যাচাই</h3><label class="qs-done"><input type="checkbox" data-qs-step="9"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">প্রতিটি ধাপ শেষ করে উপরের "শেখা শেষ" ঘরে টিক দিয়েছেন তো? এই পেজের একদম ওপরে আপনার মোট অগ্রগতি দেখা যাবে। সব ধাপ সম্পন্ন হলে নিজেকে পরীক্ষা করুন: জুজ আম্মার যেকোনো ছোট সূরা না দেখে-শুনে নিজে পড়তে পারছেন কিনা।</p>
+      <p>সবচেয়ে গুরুত্বপূর্ণ কথা: এই পাঠ শুধু শুরু। সহিহ তিলাওয়াতের জন্য একজন যোগ্য কারি/শিক্ষকের কাছে নিয়মিত তিলাওয়াত শুনিয়ে যাচাই করানো অপরিহার্য — মাখরাজ ও তাজবীদের সূক্ষ্ম ভুল নিজে ধরা কঠিন।</p>
+      <button class="btn" type="button" id="qsReset">↺ অগ্রগতি মুছে আবার শুরু করুন</button>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>📗 হিফজ (মুখস্থ) করার সহজ পদ্ধতি</b>
+      <p style="margin:6px 0 0">পড়া শেখার পর মুখস্থ শুরু করুন ছোট সূরা দিয়ে — জুজ আম্মা থেকে। মাদরাসায় যুগ যুগ ধরে চলে আসা কার্যকর পদ্ধতিটি হলো <b>সবক – সবকি – মঞ্জিল</b>:</p>
+      <ol class="steps">
+        <li><b>সবক (নতুন পাঠ):</b> প্রতিদিন নির্দিষ্ট অল্প অংশ (যেমন ৩–৫ আয়াত) নতুন মুখস্থ করুন। প্রথমে আয়াতটি ১০–১৫ বার দেখে দেখে পড়ুন, তারপর না দেখে বলার চেষ্টা করুন; আটকে গেলে আবার দেখে নিন। প্রতিটি নতুন আয়াত আগের আয়াতের সঙ্গে জুড়ে পড়ুন।</li>
+        <li><b>সবকি (সাত সবক):</b> গত সাত দিনে শেখা অংশটুকু প্রতিদিন একবার করে পড়ে/শুনিয়ে নিন — এতে নতুন পাঠ পাকাপোক্ত হয়।</li>
+        <li><b>মঞ্জিল (পুরনো পাঠ):</b> আগে মুখস্থ করা অংশ থেকে প্রতিদিন নির্দিষ্ট পরিমাণ (যেমন ১ পৃষ্ঠা) তিলাওয়াত করুন, যাতে পুরনো হিফজ ভুলে না যান।</li>
+      </ol>
+      <p><b>সহায়ক অভ্যাস:</b> ফজরের পরের সময় মুখস্থের জন্য সবচেয়ে উপযোগী। একই অংশের তিলাওয়াত বারবার শুনুন — অ্যাপের তিলাওয়াত অংশে প্রতিটি সূরার অডিও আছে; শুনে শুনে মুখস্থ অনেক সহজ হয়। মুখস্থ করা আয়াতগুলো নামাজে পড়ুন। রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা কুরআনের নিয়মিত যত্ন (আবৃত্তি) করো; যাঁর হাতে আমার প্রাণ তাঁর শপথ — এটি বাঁধন থেকে ছুটে যাওয়া উটের চেয়েও দ্রুত ছুটে যায়" (সহিহ বুখারি: ৫০৩৩)। তাই নিয়মিত পুনরাবৃত্তিই হিফজ ধরে রাখার একমাত্র উপায়।</p>
+      <p style="margin-bottom:0">ছোট লক্ষ্য নিন — প্রতিদিন অল্প অল্প করে এগোনোই টেকসই। সম্ভব হলে একজন হাফেজ/শিক্ষকের কাছে নিয়মিত শুনিয়ে যাচাই করান।</p>
+    </div>
+  </section>
 
-var quranCbs = null;
-function loadQuran(cb, isRetry){
-  if (QURAN){ if (cb) cb(); return; }
-  if (quranCbs){ if (cb) quranCbs.push(cb); return; }
-  quranCbs = cb ? [cb] : [];
-  fetch('assets/quran-data.json').then(function(r){
-    if (!r.ok) throw new Error('quran-data ' + r.status);
-    return r.json();
-  }).then(function(j){
-    QURAN = j;
-    var cbs = quranCbs; quranCbs = null;
-    try { renderDailyAyah(); } catch(e){}
-    try { buildSurahList(); } catch(e){}
-    try { buildJuzList(); } catch(e){}
-    cbs.forEach(function(f){ try { f(); } catch(e){} });
-  }).catch(function(){
-    quranCbs = null;
-    if (!isRetry){ setTimeout(function(){ loadQuran(cb, true); }, 1500); return; }
-    var el = $('surahList');
-    if (el) el.innerHTML = '<p class="loadmsg">কুরআনের তথ্য লোড করা যায়নি। ' +
-      '<button type="button" onclick="loadQuran()">আবার চেষ্টা করুন</button></p>';
-  });
-}
-function globalAyah(surahIdx, ayahIdx){
-  var g = 1;
-  for (var i = 0; i < surahIdx; i++) g += QURAN.surahs[i].cnt;
-  return g + ayahIdx;
-}
-var SURA_MEAN = ['সূচনা','গাভী','ইমরানের পরিবার','নারীগণ','খাদ্যপূর্ণ দস্তরখান','গৃহপালিত পশু','উচ্চ স্থানসমূহ','যুদ্ধলব্ধ সম্পদ','অনুশোচনা','ইউনুস','হুদ','ইউসুফ','বজ্রপাত','ইব্রাহিম','পাথুরে উপত্যকা','মৌমাছি','রাতের যাত্রা','গুহা','মারইয়াম','ত্বা-হা','নবীগণ','হজ','মুমিনগণ','আলো','সত্য-মিথ্যার পার্থক্যকারী','কবিগণ','পিপীলিকা','কাহিনিসমূহ','মাকড়সা','রোমানগণ','লুকমান','সিজদা','সম্মিলিত বাহিনী','সাবা','স্রষ্টা','ইয়াসীন','সারিবদ্ধগণ','সোয়াদ','দলসমূহ','ক্ষমাকারী','বিশদ বর্ণিত','পরামর্শ','সোনার অলংকার','ধোঁয়া','হাঁটু গেড়ে বসা','বালির পাহাড়','মুহাম্মদ','বিজয়','কক্ষসমূহ','ক্বাফ','বিক্ষিপ্তকারী বায়ু','পর্বত','নক্ষত্র','চন্দ্র','পরম করুণাময়','অবশ্যম্ভাবী ঘটনা','লোহা','বিতর্ককারিণী','সমাবেশ','পরীক্ষিতা নারী','সারি','সমাবেশ (জুমা)','মুনাফিকগণ','পারস্পরিক ক্ষতি','তালাক','নিষিদ্ধকরণ','সার্বভৌমত্ব','কলম','অবশ্যম্ভাবী সত্য','সিঁড়িসমূহ','নূহ','জিন','বস্ত্রাচ্ছাদিত','চাদরাবৃত','পুনরুত্থান','মানুষ','প্রেরিত বায়ু','মহান সংবাদ','যারা টেনে বের করে','তিনি ভ্রুকুটি করলেন','গুটিয়ে নেওয়া','বিদীর্ণ হওয়া','ওজনে কম দেওয়া','খণ্ডিত হওয়া','বুরুজসমূহ','রাতের আগন্তুক','সর্বোচ্চ','আচ্ছাদনকারী','ঊষা','নগর','সূর্য','রাত','পূর্বাহ্ণ','প্রশস্ত করা','ডুমুর','জমাট রক্ত','মর্যাদার রাত','সুস্পষ্ট প্রমাণ','ভূমিকম্প','দ্রুতগামী অশ্ব','মহাপ্রলয়','প্রাচুর্যের প্রতিযোগিতা','সময়','নিন্দাকারী','হাতি','কুরাইশ','সাহায্য-সামগ্রী','প্রাচুর্য','অবিশ্বাসীগণ','সাহায্য','খেজুর পাতার দড়ি','একনিষ্ঠতা','ঊষা','মানুষ'];
-function buildSurahList(){
-  var html = '';
-  QURAN.surahs.forEach(function(s, i){
-    html += '<button class="sitem" data-surah="' + i + '"><span class="no"><i>' + bn(s.n) + '</i></span>' +
-      '<span class="tt"><b>সূরা ' + SURA_BN[i] + '</b><span>' + (SURA_MEAN[i] || '') + ' • ' + (s.rev === 'Makki' ? 'মাক্কী' : 'মাদানী') + ' • ' + bn(s.cnt) + ' আয়াত</span></span>' +
-      '<span class="arn">' + esc(s.ar) + '</span></button>';
-  });
-  $('surahList').innerHTML = html;
-}
-function juzSegments(){
-  var segs = [];
-  for (var j = 1; j <= 30; j++) segs.push([]);
-  QURAN.surahs.forEach(function(s, si){
-    for (var b = 0; b < s.juz.length; b++){
-      var start = s.juz[b][0], juz = s.juz[b][1];
-      var end = (b + 1 < s.juz.length) ? s.juz[b + 1][0] - 1 : s.cnt - 1;
-      segs[juz - 1].push({ s: si, from: start, to: end });
-    }
-  });
-  return segs;
-}
-var JUZ_SEGS = null;
-function buildJuzList(){
-  JUZ_SEGS = juzSegments();
-  var html = '';
-  JUZ_SEGS.forEach(function(seg, j){
-    var first = seg[0], fs = QURAN.surahs[first.s];
-    var cnt = 0; seg.forEach(function(x){ cnt += x.to - x.from + 1; });
-    html += '<button class="sitem" data-juzopen="' + j + '"><span class="no"><i>' + bn(j + 1) + '</i></span>' +
-      '<span class="tt"><b>পারা ' + bn(j + 1) + ' — ' + JUZ_NAMES[j] + '</b><span>শুরু: সূরা ' + SURA_BN[first.s] + ', আয়াত ' + bn(first.from + 1) + ' • মোট ' + bn(cnt) + ' আয়াত</span></span></button>';
-  });
-  $('juzList').innerHTML = html;
-}
-function switchQuranTab(tab){
-  quranTab = tab;
-  $('segSurah').setAttribute('aria-pressed', tab === 'surah' ? 'true' : 'false');
-  $('segJuz').setAttribute('aria-pressed', tab === 'juz' ? 'true' : 'false');
-  $('surahList').classList.toggle('hidden', tab !== 'surah');
-  $('juzList').classList.toggle('hidden', tab !== 'juz');
-  $('surahSearch').style.display = tab === 'surah' ? '' : 'none';
-  if (!QURAN) loadQuran();
-}
-$('segSurah').addEventListener('click', function(){ switchQuranTab('surah'); });
-$('segJuz').addEventListener('click', function(){ switchQuranTab('juz'); });
-$('surahSearch').addEventListener('input', function(){
-  var q = this.value.trim();
-  document.querySelectorAll('#surahList .sitem').forEach(function(el){
-    el.style.display = (!q || el.textContent.indexOf(q) > -1) ? '' : 'none';
-  });
-});
-$('surahList').addEventListener('click', function(e){
-  var b = e.target.closest('[data-surah]'); if (b) openReader('surah', +b.getAttribute('data-surah'));
-});
-$('juzList').addEventListener('click', function(e){
-  var b = e.target.closest('[data-juzopen]'); if (b) openReader('juz', +b.getAttribute('data-juzopen'));
-});
-/* v2.16: Quran landing shortcuts + quick links */
-document.querySelectorAll('[data-qsc]').forEach(function(b){ b.addEventListener('click', function(){
-  var k = b.getAttribute('data-qsc');
-  if (k === 'tilawat') showView('tilawat');
-  else if (k === 'search'){ switchQuranTab('surah'); var s = $('surahSearch'); if (s){ s.focus(); s.scrollIntoView({ block: 'center' }); } }
-  else if (k === 'tafsir'){
-    var ti = 0;
-    if (typeof TAFSIR !== 'undefined' && TAFSIR){ var ks = Object.keys(TAFSIR); if (ks.length && +ks[0] >= 0 && +ks[0] < 114) ti = +ks[0]; }
-    openReader('surah', ti);
-    toast('যেসব আয়াতের তাফসির আছে, অর্থের নিচে "তাফসির দেখুন" বোতাম পাবেন');
-  }
-  else if (k === 'bookmark'){
-    showView('profile');
-    setTimeout(function(){
-      var els = document.querySelectorAll('#view-profile h3, #view-profile h4, #view-profile b, #view-profile p');
-      for (var i = 0; i < els.length; i++){ if (els[i].textContent.indexOf('বুকমার্ক') > -1){ els[i].scrollIntoView({ block: 'start' }); break; } }
-    }, 150);
-  }
-}); });
-document.querySelectorAll('[data-qchip]').forEach(function(b){ b.addEventListener('click', function(){
-  var k = b.getAttribute('data-qchip');
-  if (k === 'yasin') openReader('surah', 35);
-  else if (k === 'kahf') openReader('surah', 17);
-  else if (k === 'rahman') openReader('surah', 54);
-  else if (k === 'waqiah') openReader('surah', 55);
-  else if (k === 'mulk') openReader('surah', 66);
-  else if (k === 'dukhan') openReader('surah', 43);
-  else if (k === 'sajdah') openReader('surah', 31);
-  else if (k === 'fath') openReader('surah', 47);
-  else if (k === 'naba') openReader('surah', 77);
-  else if (k === 'kursi'){
-    openReader('surah', 1);
-    var tries = 0;
-    var iv = setInterval(function(){
-      tries++;
-      var el = document.getElementById('ayah-' + globalAyah(1, 254));
-      if (el){ clearInterval(iv); el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--gold)'; el.style.borderRadius = '12px'; setTimeout(function(){ el.style.outline = ''; }, 4000); }
-      else if (tries > 40) clearInterval(iv);
-    }, 150);
-  }
-}); });
-function ayahHTML(si, ai){
-  var s = QURAN.surahs[si], a = s.a[ai];
-  var g = globalAyah(si, ai);
-  var tf = (typeof TAFSIR_AYAH !== 'undefined') ? TAFSIR_AYAH[(si + 1) + ':' + (ai + 1)] : null;
-  var tHtml = tf ? '<button class="play" data-tafsir="' + g + '">তাফসির দেখুন</button><div class="tfs hidden" id="tfs-' + g + '"><b>সংক্ষিপ্ত তাফসির:</b> ' + tf + '</div>' : '';
-  return '<div class="ayah" id="ayah-' + g + '"><div class="top"><span class="ano">' + bn(ai + 1) + '</span>' +
-    '<span><button class="play" data-lr="' + si + ':' + ai + '">থামার চিহ্ন</button> <button class="play" data-card-ayah="' + si + ':' + ai + '">ছবি কার্ড</button> <button class="play" data-play="' + g + '">▶ শুনুন</button></span></div>' +
-    '<p class="arabic">' + esc(a[0]) + ' ۝</p><p class="bangla">' + esc(a[1]) + '</p>' + tHtml + '</div>';
-}
-function openReader(mode, idx){
-  loadQuran(function(){
-    readerState = { mode: mode, idx: idx };
-    stopAudio();
-    $('quranListWrap').classList.add('hidden');
-    $('readerWrap').classList.remove('hidden');
-    var body = '', title = '', meta = '';
-    if (mode === 'surah'){
-      var s = QURAN.surahs[idx];
-      title = 'সূরা ' + SURA_BN[idx] + ' (' + s.ar + ')';
-      meta = 'সূরা নম্বর: ' + bn(s.n) + ' • ' + (s.rev === 'Makki' ? 'মাক্কী' : 'মাদানী') + ' • মোট ' + bn(s.cnt) + ' আয়াত';
-      if (idx !== 8 && idx !== 0) body += '<div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>';
-      if (idx === 0) body += '<p class="sub" style="text-align:center">সূরা আল-ফাতিহার প্রথম আয়াতটিই বিসমিল্লাহ।</p>';
-      if (typeof TAFSIR !== 'undefined' && TAFSIR[idx]) body += '<div class="quiz-exp" style="margin:12px 0"><b>সংক্ষিপ্ত তাফসির ও পরিচিতি:</b> ' + TAFSIR[idx] + '</div>';
-      for (var i = 0; i < s.cnt; i++) body += ayahHTML(idx, i);
-      body += '<div class="surah-end">صَدَقَ ٱللَّهُ ٱلْعَظِيم</div>';
-      playCtx = { mode: 'surah', list: [] };
-      for (var k = 0; k < s.cnt; k++) playCtx.list.push(globalAyah(idx, k));
-    } else {
-      var seg = JUZ_SEGS[idx];
-      title = 'পারা ' + bn(idx + 1) + ' — ' + JUZ_NAMES[idx];
-      meta = 'এই পারায় ' + bn(seg.length) + 'টি অংশ রয়েছে';
-      playCtx = { mode: 'juz', list: [] };
-      seg.forEach(function(part){
-        var s2 = QURAN.surahs[part.s];
-        body += '<h3 style="font-family:\'Noto Sans Bengali\',\'Hind Siliguri\',sans-serif; margin:18px 0 2px">সূরা ' + SURA_BN[part.s] + ' — আয়াত ' + bn(part.from + 1) + ' থেকে ' + bn(part.to + 1) + '</h3>';
-        if (part.from === 0 && part.s !== 8 && part.s !== 0) body += '<div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>';
-        for (var i2 = part.from; i2 <= part.to; i2++){ body += ayahHTML(part.s, i2); playCtx.list.push(globalAyah(part.s, i2)); }
-      });
-    }
-    $('readerTitle').textContent = title;
-    $('readerMeta').textContent = meta;
-    $('readerBody').innerHTML = body;
-    $('prevPartBtn').textContent = mode === 'surah' ? '← আগের সূরা' : '← আগের পারা';
-    $('nextPartBtn').textContent = mode === 'surah' ? 'পরের সূরা →' : 'পরের পারা →';
-    $('prevPartBtn').disabled = idx === 0;
-    if (typeof syncBookmarkBtn === 'function') syncBookmarkBtn();
-    if (typeof setLastRead === 'function'){
-      if (mode === 'surah') setLastRead(mode, idx, idx, 0);
-      else if (typeof JUZ_SEGS !== 'undefined' && JUZ_SEGS[idx] && JUZ_SEGS[idx][0]) setLastRead(mode, idx, JUZ_SEGS[idx][0].s, JUZ_SEGS[idx][0].from);
-    }
-    $('nextPartBtn').disabled = idx === (mode === 'surah' ? 113 : 29);
-    window.scrollTo({ top: 0 });
-  });
-}
-$('readerBack').addEventListener('click', function(){
-  stopAudio();
-  $('readerWrap').classList.add('hidden');
-  $('quranListWrap').classList.remove('hidden');
-});
-$('prevPartBtn').addEventListener('click', function(){ if (readerState.idx > 0) openReader(readerState.mode, readerState.idx - 1); });
-$('nextPartBtn').addEventListener('click', function(){
-  var max = readerState.mode === 'surah' ? 113 : 29;
-  if (readerState.idx < max) openReader(readerState.mode, readerState.idx + 1);
-});
+  <!-- ================= TALEEM ================= -->
+  <section class="view" id="view-taleem">
+    <h2 class="sec">তালিম — দৈনন্দিন দ্বীনি পাঠ</h2>
+    <p class="sub">প্রতিদিনের ছোট্ট একটি তালিম — কুরআনের আয়াত বা হাদিসের আলোকে জীবনঘনিষ্ঠ শিক্ষা। পরিবারের সবাই মিলে পড়ার অভ্যাস করুন।</p>
+    <div id="taleemToday"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">সব তালিমের তালিকা</h3>
+    <div id="taleemList"></div>
+  </section>
 
-/* ---- audio ---- */
-var playingG = null, playAllOn = false;
-var AUDIO_CACHE = 'di-audio-v1';
-function cacheAudio(url){
-  if (!('caches' in window)) return;
-  caches.open(AUDIO_CACHE).then(function(c){
-    c.match(url).then(function(m){ if (!m) c.add(url).catch(function(){}); });
-  }).catch(function(){});
-}
-function playAudioSmart(url){
-  function go(){ var p = player.play(); if (p && p.catch) p.catch(function(){ toast('অডিও চালানো যায়নি — ইন্টারনেট সংযোগ দেখুন'); }); }
-  if (!('caches' in window)){ player.src = url; go(); return; }
-  caches.open(AUDIO_CACHE).then(function(c){ return c.match(url); }).then(function(res){
-    if (res){ res.blob().then(function(b){ player.src = URL.createObjectURL(b); go(); }); }
-    else { player.src = url; go(); cacheAudio(url); }
-  }).catch(function(){ player.src = url; go(); });
-}
-var RECITER = 'ar.alafasy';
-function audioUrl(g){ return 'https://cdn.islamic.network/quran/audio/128/' + RECITER + '/' + g + '.mp3'; }
-$('reciterSel').addEventListener('change', function(){
-  RECITER = this.value;
-  if (playingG !== null){ var g = playingG, all = playAllOn; playAyah(g, all); }
-  toast('ক্বারী পরিবর্তন করা হয়েছে');
-});
-function markPlaying(){
-  document.querySelectorAll('.ayah .play[data-play]').forEach(function(b){
-    var on = +b.getAttribute('data-play') === playingG;
-    b.classList.toggle('playing', on);
-    b.innerHTML = on ? '⏸ চলছে…' : '▶ শুনুন';
-  });
-  $('playAllBtn').textContent = playAllOn ? '⏸ থামান' : '▶ পুরো অংশ শুনুন';
-}
-function playAyah(g, autoNext){
-  playingG = g; playAllOn = !!autoNext;
-  playAudioSmart(audioUrl(g));
-  if (playCtx && playCtx.list){ var ci = playCtx.list.indexOf(g); if (ci > -1){ for (var cj = ci + 1; cj < Math.min(ci + 4, playCtx.list.length); cj++) cacheAudio(audioUrl(playCtx.list[cj])); } }
-  markPlaying();
-  var el = $('ayah-' + g);
-  if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-}
-function stopAudio(){
-  player.pause(); playingG = null; playAllOn = false; markPlaying();
-}
-player.addEventListener('ended', function(){
-  if (playAllOn && playCtx && playingG){
-    var i = playCtx.list.indexOf(playingG);
-    if (i > -1 && i < playCtx.list.length - 1){ playAyah(playCtx.list[i + 1], true); return; }
-  }
-  playingG = null; playAllOn = false; markPlaying();
-});
-$('readerBody').addEventListener('click', function(e){
-  var b = e.target.closest('[data-play]'); if (!b) return;
-  var g = +b.getAttribute('data-play');
-  if (playingG === g && !player.paused){ stopAudio(); } else { playAyah(g, false); }
-});
-$('playAllBtn').addEventListener('click', function(){
-  if (playAllOn){ stopAudio(); return; }
-  if (playCtx && playCtx.list.length) playAyah(playCtx.list[0], true);
-});
-/* ---- daily ayah ---- */
-function dayIndex(){ var n = dhakaNow(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000); }
-function renderDailyAyah(){
-  if (!QURAN) return;
-  try {
-    var flat = [];
-    QURAN.surahs.forEach(function(s, si){ s.a.forEach(function(a, ai){ flat.push([si, ai]); }); });
-    var pick = flat[dayIndex() % flat.length];
-    var s = QURAN.surahs[pick[0]], a = s.a[pick[1]];
-    $('dailyAyahAr').textContent = a[0];
-    $('dailyAyahBn').textContent = a[1];
-    $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[pick[0]] + ', আয়াত ' + bn(pick[1] + 1);
-  } catch(e){
-    /* v3.5: never leave the card empty — fall back to flat[0],
-       the first ayah of the Quran (Al-Fatiha 1:1). */
-    try {
-      var fs = QURAN.surahs[0], fa = fs.a[0];
-      $('dailyAyahAr').textContent = fa[0];
-      $('dailyAyahBn').textContent = fa[1];
-      $('dailyAyahSrc').textContent = '— সূরা ' + SURA_BN[0] + ', আয়াত ' + bn(1);
-    } catch(e2){}
-  }
-}
-loadQuran();
-</script>
-<script>
-/* ================= Hadith ================= */
+  <!-- ================= AMAL TRACKER ================= -->
+  <section class="view" id="view-amal">
+    <h2 class="sec">আমল ট্র্যাকার</h2>
+    <p class="sub">প্রতিদিনের আমলের হিসাব রাখুন — নামাজ, রোজা, কুরআন তিলাওয়াত, যিকির, সদকা ও তাহাজ্জুদ। (হিসাব প্রতিদিন নতুন করে শুরু হয়।)</p>
+    <div class="card" id="amalBody"></div>
+  </section>
 
-/* ---------- Big hadith collections (v2.7): thousands of hadith in Bengali ---------- */
-var hbCache = {}, hbCur = 'ben-bukhari', hbShown = 0, hbFiltered = [], hbStarted = false;
-function hbFetch(id){
-  if (hbCache[id]) return Promise.resolve(hbCache[id]);
-  var url = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/' + id + '.json';
-  /* v2.18: every collection is bundled inside the app (assets/hadith/),
-     so the books work fully offline from first install. The CDN + cache
-     path below remains only as a fallback. */
-  var p = fetch('assets/hadith/' + id + '.json').then(function(r){
-    if (!r.ok) throw new Error('bundled copy missing');
-    return r.json();
-  }).catch(function(){
-    /* The four largest collections are bundled as .json.part-NNN chunks
-       (joined here in order) because of snapshot push size limits. */
-    var parts = [], idx = 0;
-    function next(){
-      return fetch('assets/hadith/' + id + '.json.part-' + ('00' + idx).slice(-3)).then(function(r){
-        if (!r.ok){
-          if (!parts.length) throw new Error('bundled copy missing');
-          return JSON.parse(parts.join(''));
-        }
-        return r.text().then(function(t){ parts.push(t); idx++; return next(); });
-      });
-    }
-    return next();
-  }).catch(function(){
-    if ('caches' in window){
-      return caches.open('di-hadith-v1').then(function(c){
-        return c.match(url).then(function(m){
-          if (m) return m.json();
-          return fetch(url).then(function(r){ try { c.put(url, r.clone()); } catch(e){} return r.json(); });
-        });
-      });
-    }
-    return fetch(url).then(function(r){ return r.json(); });
-  });
-  return p.then(function(d){ hbCache[id] = d; return d; });
-}
-function hbSections(d){
-  var secs = (d.metadata && d.metadata.sections) || {};
-  var html = '<option value="">সব অধ্যায়</option>';
-  Object.keys(secs).forEach(function(k){ if (secs[k]) html += '<option value="' + k + '">' + esc(secs[k]) + '</option>'; });
-  $('hbSecSel').innerHTML = html;
-}
-function hbApply(){
-  var d = hbCache[hbCur]; if (!d) return;
-  var sec = $('hbSecSel').value, q = ($('hbSearch').value || '').trim();
-  hbFiltered = (d.hadiths || []).filter(function(h){
-    if (sec && String((h.reference || {}).book) !== sec) return false;
-    if (q && (h.text || '').indexOf(q) === -1) return false;
-    return true;
-  });
-  hbShown = 0; $('hbList').innerHTML = ''; hbRenderMore();
-  $('hbStatus').textContent = 'মোট ' + bn(hbFiltered.length) + 'টি হাদিস পাওয়া গেছে';
-}
-function hbRenderMore(){
-  var d = hbCache[hbCur]; if (!d) return;
-  var secs = (d.metadata && d.metadata.sections) || {};
-  var chunk = hbFiltered.slice(hbShown, hbShown + 30); hbShown += chunk.length;
-  var html = chunk.map(function(h){
-    var ref = h.reference || {};
-    var secName = secs[ref.book] || '';
-    return '<article class="hcard"><p style="margin:0 0 6px"><b>হাদিস নং ' + bn(h.hadithnumber) + '</b>' + (secName ? ' <span class="src">' + esc(secName) + '</span>' : '') + '</p><p style="margin:0">' + esc(h.text || '') + '</p></article>';
-  }).join('');
-  $('hbList').insertAdjacentHTML('beforeend', html);
-  $('hbMore').style.display = hbShown < hbFiltered.length ? 'block' : 'none';
-}
-function hbLoadBook(id){
-  hbCur = id;
-  $('hbStatus').textContent = 'কিতাব লোড হচ্ছে… (প্রথমবার একটু সময় লাগতে পারে)';
-  $('hbList').innerHTML = ''; $('hbMore').style.display = 'none';
-  hbFetch(id).then(function(d){ hbSections(d); hbApply(); })
-    .catch(function(){ $('hbStatus').textContent = 'লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'; });
-}
-$('hbBookSel').addEventListener('change', function(){ hbLoadBook(this.value); });
-$('hbSecSel').addEventListener('change', hbApply);
-$('hbSearch').addEventListener('input', hbApply);
-$('hbMore').addEventListener('click', hbRenderMore);
-setInterval(function(){ if (!hbStarted && currentView === 'hadith'){ hbStarted = true; hbLoadBook('ben-bukhari'); } }, 800);
 
-var HADITHS = [
- { c:'ঈমান ও নিয়ত', t:'নিয়তের ওপর আমলের ভিত্তি', ar:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَىٰ', bn:'সব আমলের ফলাফল নিয়তের ওপর নির্ভরশীল, আর প্রত্যেক মানুষ তাই পাবে যার সে নিয়ত করেছে।', s:'সহিহ বুখারি: ১; সহিহ মুসলিম: ১৯০৭' },
- { c:'ঈমান ও নিয়ত', t:'দ্বীনের ভিত্তি কল্যাণকামিতা', ar:'الدِّينُ النَّصِيحَةُ', bn:'দ্বীন হলো কল্যাণকামিতা — আল্লাহর জন্য, তাঁর কিতাবের জন্য, তাঁর রাসূলের জন্য, মুসলিম শাসকদের জন্য এবং সর্বসাধারণ মুসলিমের জন্য।', s:'সহিহ মুসলিম: ৫৫' },
- { c:'চরিত্র ও আচরণ', t:'সেরা মুসলিম কে', ar:'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ', bn:'প্রকৃত মুসলিম সেই ব্যক্তি, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।', s:'সহিহ বুখারি: ১০; সহিহ মুসলিম: ৪০' },
- { c:'চরিত্র ও আচরণ', t:'নিজের জন্য যা পছন্দ, ভাইয়ের জন্যও তাই', ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّىٰ يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ', bn:'তোমাদের কেউ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে নিজের জন্য যা পছন্দ করে, তার ভাইয়ের জন্যও তা-ই পছন্দ করে।', s:'সহিহ বুখারি: ১৩; সহিহ মুসলিম: ৪৫' },
- { c:'চরিত্র ও আচরণ', t:'রাগ নিয়ন্ত্রণই প্রকৃত শক্তি', ar:'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ', bn:'কুস্তিতে জয়ী ব্যক্তি শক্তিশালী নয়; প্রকৃত শক্তিশালী সেই ব্যক্তি, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে।', s:'সহিহ বুখারি: ৬১১৪; সহিহ মুসলিম: ২৬০৯' },
- { c:'চরিত্র ও আচরণ', t:'সত্য ও মিথ্যা', ar:'إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ، وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ', bn:'সত্য সৎকর্মের দিকে পথ দেখায়, আর সৎকর্ম জান্নাতের দিকে নিয়ে যায়। আর মিথ্যা পাপের দিকে পথ দেখায়, আর পাপ জাহান্নামের দিকে নিয়ে যায়।', s:'সহিহ বুখারি: ৬০৯৪; সহিহ মুসলিম: ২৬০৭' },
- { c:'নামাজ', t:'নামাজ দ্বীনের স্তম্ভ', ar:'رَأْسُ الْأَمْرِ الْإِسْلَامُ، وَعَمُودُهُ الصَّلَاةُ، وَذِرْوَةُ سَنَامِهِ الْجِهَادُ', bn:'সবকিছুর মূল হলো ইসলাম, তার স্তম্ভ হলো নামাজ, আর তার সর্বোচ্চ শিখর হলো জিহাদ (আল্লাহর পথে সংগ্রাম)।', s:'সুনানে তিরমিযি: ২৬১৬ (সহিহ)' },
- { c:'নামাজ', t:'প্রথম হিসাব হবে নামাজের', ar:'إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ', bn:'কিয়ামতের দিন বান্দার আমলের মধ্যে সর্বপ্রথম নামাজের হিসাব নেওয়া হবে।', s:'সুনানে তিরমিযি: ৪১৩; সুনানে আবু দাউদ: ৮৬৪' },
- { c:'নামাজ', t:'জামাতে নামাজের ফজিলত', ar:'صَلَاةُ الْجَمَاعَةِ تَفْضُلُ صَلَاةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً', bn:'জামাতে নামাজ পড়া একাকী নামাজ পড়ার চেয়ে সাতাশ গুণ বেশি মর্যাদাপূর্ণ।', s:'সহিহ বুখারি: ৬৪৫; সহিহ মুসলিম: ৬৫০' },
- { c:'কুরআন', t:'কুরআন শেখা ও শেখানো', ar:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ', bn:'তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে কুরআন শেখে এবং শেখায়।', s:'সহিহ বুখারি: ৫০২৭' },
- { c:'কুরআন', t:'কুরআন পাঠের প্রতিদান', ar:'مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا', bn:'যে ব্যক্তি আল্লাহর কিতাব থেকে একটি হরফ পড়বে, তার জন্য একটি নেকি রয়েছে; আর প্রতিটি নেকি দশ গুণ বাড়িয়ে দেওয়া হয়।', s:'সুনানে তিরমিযি: ২৯১০ (সহিহ)' },
- { c:'কুরআন', t:'দুই আয়াতের আমল', ar:'الآيَتَانِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ، مَنْ قَرَأَهُمَا فِي لَيْلَةٍ كَفَتَاهُ', bn:'সূরা আল-বাকারার শেষ দুই আয়াত — যে ব্যক্তি রাতে তা পড়বে, তা তার জন্য যথেষ্ট হবে।', s:'সহিহ বুখারি: ৫০০৯; সহিহ মুসলিম: ৮০৭' },
- { c:'যিকির ও দোয়া', t:'সেরা যিকির', ar:'أَفْضَلُ الذِّكْرِ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَفْضَلُ الدُّعَاءِ الْحَمْدُ لِلَّهِ', bn:'সর্বোত্তম যিকির হলো "লা ইলাহা ইল্লাল্লাহ", আর সর্বোত্তম দোয়া হলো "আলহামদুলিল্লাহ"।', s:'সুনানে তিরমিযি: ৩৩৮৩' },
- { c:'যিকির ও দোয়া', t:'হালকা অথচ ভারী দুটি বাক্য', ar:'كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَٰنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', bn:'দুটি বাক্য জিহ্বায় হালকা, মিজানে (পাল্লায়) ভারী এবং দয়াময়ের কাছে প্রিয়: "সুবহানাল্লাহি ওয়া বিহামদিহি" ও "সুবহানাল্লাহিল আজিম"।', s:'সহিহ বুখারি: ৬৬৮২; সহিহ মুসলিম: ২৬৯৪' },
- { c:'যিকির ও দোয়া', t:'দোয়া কবুলের সময়', ar:'إِنَّ فِي اللَّيْلِ لَسَاعَةً لَا يُوَافِقُهَا رَجُلٌ مُسْلِمٌ يَسْأَلُ اللَّهَ خَيْرًا مِنْ أَمْرِ الدُّنْيَا وَالْآخِرَةِ إِلَّا أَعْطَاهُ إِيَّاهُ', bn:'রাতের মধ্যে এমন একটি মুহূর্ত আছে, কোনো মুসলিম দুনিয়া-আখিরাতের কল্যাণ চেয়ে দোয়া করলে আল্লাহ তাকে তা দান করেন।', s:'সহিহ মুসলিম: ৭৫৭' },
- { c:'সদকা ও দান', t:'হাসিমুখও সদকা', ar:'كُلُّ مَعْرُوفٍ صَدَقَةٌ', bn:'প্রতিটি ভালো কাজই সদকা। (অন্য বর্ণনায়: ভাইয়ের সামনে হাসিমুখে থাকাও সদকা।)', s:'সহিহ বুখারি: ৬০২১; সহিহ মুসলিম: ১০০৫' },
- { c:'সদকা ও দান', t:'সদকায় সম্পদ কমে না', ar:'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ', bn:'সদকা করলে সম্পদ কমে না।', s:'সহিহ মুসলিম: ২৫৮৮' },
- { c:'পরিবার ও সমাজ', t:'মায়ের পায়ের নিচে জান্নাত', ar:'الْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ', bn:'জান্নাত মায়েদের পায়ের নিচে। (অর্থাৎ মায়ের সেবা ও সন্তুষ্টির মাধ্যমে জান্নাত লাভ হয়।)', s:'সুনানে নাসায়ি: ৩১০৪; মুসনাদে আহমাদ: ১৫৫৭৭' },
- { c:'পরিবার ও সমাজ', t:'প্রতিবেশীর হক', ar:'مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ حَتَّىٰ ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ', bn:'জিবরাইল (আ.) আমাকে প্রতিবেশী সম্পর্কে এত বেশি উপদেশ দিতে থাকলেন যে, আমি মনে করলাম তিনি প্রতিবেশীকে উত্তরাধিকারী বানিয়ে দেবেন।', s:'সহিহ বুখারি: ৬০১৪; সহিহ মুসলিম: ২৬২৪'.replace(/ih/g,'হি') },
- { c:'জ্ঞান', t:'জ্ঞান অন্বেষণ ফরজ', ar:'طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَىٰ كُلِّ مُسْلِمٍ', bn:'জ্ঞান অন্বেষণ করা প্রতিটি মুসলিমের ওপর ফরজ।', s:'সুনানে ইবনে মাজাহ: ২২৪ (সহিহ)' },
- { c:'জ্ঞান', t:'জ্ঞানীর মর্যাদা', ar:'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ', bn:'যে ব্যক্তি জ্ঞান অন্বেষণের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।', s:'সহিহ মুসলিম: ২৬৯৯' },
- { c:'তাওবা ও ক্ষমা', t:'আল্লাহর ক্ষমার হাত', ar:'إِنَّ اللَّهَ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ', bn:'আল্লাহ রাতে তাঁর হাত প্রসারিত করেন, যাতে দিনের পাপী তাওবা করে; আর দিনে হাত প্রসারিত করেন, যাতে রাতের পাপী তাওবা করে।', s:'সহিহ মুসলিম: ২৭৫৯'.replace(/ih/g,'হি') },
- { c:'ধৈর্য ও কৃতজ্ঞতা', t:'মুমিনের অবস্থা বিস্ময়কর', ar:'عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ', bn:'মুমিনের অবস্থা বিস্ময়কর! তার সব অবস্থাই কল্যাণকর: সুখ এলে সে কৃতজ্ঞতা প্রকাশ করে — তা তার জন্য কল্যাণ; আর দুঃখ এলে সে ধৈর্য ধারণ করে — তাও তার জন্য কল্যাণ।', s:'সহিহ মুসলিম: ২৯৯৯'.replace(/ih/g,'হি') },
- { c:'রোজা', t:'রোজাদারের জন্য বিশেষ দরজা', ar:'إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ', bn:'জান্নাতে "রাইয়ান" নামে একটি দরজা আছে; কিয়ামতের দিন সেই দরজা দিয়ে রোজাদাররা প্রবেশ করবে।', s:'সহিহ বুখারি: ১৮৯৬; সহিহ মুসলিম: ১১৫২' },
- { c:'ঈমান ও নিয়ত', t:'মুসলিমের ছয়টি হক', ar:'حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ سِتٌّ: إِذَا لَقِيتَهُ فَسَلِّمْ عَلَيْهِ، وَإِذَا دَعَاكَ فَأَجِبْهُ، وَإِذَا اسْتَنْصَحَكَ فَانْصَحْ لَهُ، وَإِذَا عَطَسَ فَحَمِدَ اللَّهَ فَسَمِّتْهُ، وَإِذَا مَرِضَ فَعُدْهُ، وَإِذَا مَاتَ فَاتَّبِعْهُ', bn:'এক মুসলিমের ওপর অন্য মুসলিমের ছয়টি হক: দেখা হলে সালাম দেওয়া, দাওয়াত দিলে গ্রহণ করা, পরামর্শ চাইলে সৎ পরামর্শ দেওয়া, হাঁচি দিয়ে আলহামদুলিল্লাহ বললে ইয়ারহামুকাল্লাহ বলা, অসুস্থ হলে দেখতে যাওয়া এবং মারা গেলে জানাজায় শরিক হওয়া।', s:'সহিহ মুসলিম: ২১৬২' },
- { c:'ঈমান ও নিয়ত', t:'আল্লাহ বান্দার ধারণা অনুযায়ী', ar:'أَنَا عِنْدَ ظَنِّ عَبْدِي بِي، وَأَنَا مَعَهُ إِذَا ذَكَرَنِي', bn:'আল্লাহ তাআলা বলেন: আমি আমার বান্দার ধারণা অনুযায়ী তার সঙ্গে আচরণ করি; সে যখন আমাকে স্মরণ করে, আমি তার সঙ্গে থাকি। (হাদিসে কুদসি)', s:'সহিহ বুখারি: ৭৪০৫' },
- { c:'ঈমান ও নিয়ত', t:'দ্বীন সহজ', ar:'إِنَّ الدِّينَ يُسْرٌ، وَلَنْ يُشَادَّ الدِّينَ أَحَدٌ إِلَّا غَلَبَهُ', bn:'নিশ্চয়ই দ্বীন সহজ। যে ব্যক্তি দ্বীনের ব্যাপারে অতিরিক্ত কঠোরতা করবে, দ্বীন তার ওপর জয়ী হবে (সে টিকতে পারবে না)।', s:'সহিহ বুখারি: ৩৯' },
- { c:'ঈমান ও নিয়ত', t:'নবীজিকে সবচেয়ে বেশি ভালোবাসা', ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّىٰ أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ وَالنَّاسِ أَجْمَعِينَ', bn:'তোমাদের কেউ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না আমি তার কাছে তার পিতা, সন্তান ও সব মানুষের চেয়ে বেশি প্রিয় হই।', s:'সহিহ বুখারি: ১৫' },
- { c:'কুরআন', t:'কুরআন কিয়ামতে সুপারিশ করবে', ar:'اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ', bn:'তোমরা কুরআন পড়ো; কেননা কিয়ামতের দিন তা তার পাঠকারীদের জন্য সুপারিশকারী হয়ে আসবে।', s:'সহিহ মুসলিম: ৮০৪' },
- { c:'কুরআন', t:'সূরা আল-মুলকের সুপারিশ', ar:'سُورَةٌ مِنَ الْقُرْآنِ ثَلَاثُونَ آيَةً شَفَعَتْ لِرَجُلٍ حَتَّىٰ غُفِرَ لَهُ، وَهِيَ سُورَةُ تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ', bn:'কুরআনের ত্রিশ আয়াতের একটি সূরা এক ব্যক্তির জন্য সুপারিশ করে তাকে ক্ষমা করিয়ে দেবে; সেটি হলো সূরা তাবারাকাল্লাজি বিয়াদিহিল মুলক (সূরা আল-মুলক)।', s:'সুনানে তিরমিযি: ২৮৯১' },
- { c:'কুরআন', t:'সূরা আল-ইখলাসের মর্যাদা', ar:'وَالَّذِي نَفْسِي بِيَدِهِ، إِنَّهَا لَتَعْدِلُ ثُلُثَ الْقُرْآنِ', bn:'সেই সত্তার শপথ, যাঁর হাতে আমার প্রাণ! নিশ্চয়ই এই সূরা (আল-ইখলাস) কুরআনের এক-তৃতীয়াংশের সমান।', s:'সহিহ বুখারি: ৫০১৩' },
- { c:'কুরআন', t:'সূরা আল-কাহফ ও দাজ্জাল', ar:'مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ', bn:'যে ব্যক্তি সূরা আল-কাহফের প্রথম দশটি আয়াত মুখস্থ করবে, সে দাজ্জালের ফিতনা থেকে রক্ষা পাবে।', s:'সহিহ মুসলিম: ৮০৯' },
- { c:'কুরআন', t:'ঘুমের আগে আয়াতুল কুরসি', ar:'إِذَا أَوَيْتَ إِلَىٰ فِرَاشِكَ فَاقْرَأْ آيَةَ الْكُرْسِيِّ، لَنْ يَزَالَ عَلَيْكَ مِنَ اللَّهِ حَافِظٌ، وَلَا يَقْرَبُكَ شَيْطَانٌ حَتَّىٰ تُصْبِحَ', bn:'তুমি যখন শয্যায় যাবে, আয়াতুল কুরসি পড়বে; তাহলে আল্লাহর পক্ষ থেকে একজন রক্ষক সবসময় তোমার সঙ্গে থাকবে এবং সকাল পর্যন্ত শয়তান তোমার কাছে আসতে পারবে না।', s:'সহিহ বুখারি: ২৩১১' },
- { c:'নামাজ', t:'পাঁচ ওয়াক্ত নামাজের উদাহরণ', ar:'أَرَأَيْتُمْ لَوْ أَنَّ نَهْرًا بِبَابِ أَحَدِكُمْ يَغْتَسِلُ مِنْهُ كُلَّ يَوْمٍ خَمْسَ مَرَّاتٍ، هَلْ يَبْقَىٰ مِنْ دَرَنِهِ شَيْءٌ؟ قَالُوا: لَا يَبْقَىٰ مِنْ دَرَنِهِ شَيْءٌ، قَالَ: فَذَٰلِكَ مَثَلُ الصَّلَوَاتِ الْخَمْسِ، يَمْحُو اللَّهُ بِهِنَّ الْخَطَايَا', bn:'তোমরা কি মনে করো, তোমাদের কারো দরজার সামনে একটি নদী থাকলে এবং সে প্রতিদিন তাতে পাঁচবার গোসল করলে তার শরীরে কোনো ময়লা থাকবে? সাহাবিরা বললেন, না। তিনি বললেন, পাঁচ ওয়াক্ত নামাজের উদাহরণও তাই — আল্লাহ এগুলোর মাধ্যমে গুনাহসমূহ মুছে দেন।', s:'সহিহ মুসলিম: ৬৬৭' },
- { c:'নামাজ', t:'ফজর ও এশা মুনাফিকদের জন্য ভারী', ar:'إِنَّ أَثْقَلَ صَلَاةٍ عَلَى الْمُنَافِقِينَ صَلَاةُ الْعِشَاءِ وَصَلَاةُ الْفَجْرِ، وَلَوْ يَعْلَمُونَ مَا فِيهِمَا لَأَتَوْهُمَا وَلَوْ حَبْوًا', bn:'মুনাফিকদের জন্য সবচেয়ে ভারী নামাজ হলো এশা ও ফজরের নামাজ। তারা যদি জানত এ দুটিতে কত সওয়াব, তাহলে হামাগুড়ি দিয়ে হলেও আসত।', s:'সহিহ বুখারি: ৬৫৭' },
- { c:'নামাজ', t:'সিজদায় আল্লাহর সবচেয়ে নিকটে', ar:'أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ', bn:'বান্দা তার রবের সবচেয়ে নিকটবর্তী হয় যখন সে সিজদায় থাকে; সুতরাং (সিজদায়) বেশি বেশি দোয়া করো।', s:'সহিহ মুসলিম: ৪৮২' },
- { c:'নামাজ', t:'জুম\'আর দিন গোসল', ar:'غُسْلُ يَوْمِ الْجُمُعَةِ وَاجِبٌ عَلَىٰ كُلِّ مُحْتَلِمٍ', bn:'জুম\'আর দিন গোসল করা প্রত্যেক প্রাপ্তবয়স্ক (মুসলিমের) জন্য আবশ্যক।', s:'সহিহ বুখারি: ৮৭৯' },
- { c:'নামাজ', t:'মসজিদে যাতায়াতের প্রতিদান', ar:'مَنْ غَدَا إِلَى الْمَسْجِدِ أَوْ رَاحَ، أَعَدَّ اللَّهُ لَهُ فِي الْجَنَّةِ نُزُلًا كُلَّمَا غَدَا أَوْ رَاحَ', bn:'যে ব্যক্তি সকালে বা সন্ধ্যায় মসজিদে যায়, প্রতিবার যাতায়াতের জন্য আল্লাহ জান্নাতে তার মেহমানদারির ব্যবস্থা প্রস্তুত রাখেন।', s:'সহিহ বুখারি: ৬৬২' },
- { c:'নামাজ', t:'আজান ও প্রথম কাতারের ফজিলত', ar:'لَوْ يَعْلَمُ النَّاسُ مَا فِي النِّدَاءِ وَالصَّفِّ الْأَوَّلِ، ثُمَّ لَمْ يَجِدُوا إِلَّا أَنْ يَسْتَهِمُوا عَلَيْهِ لَاسْتَهَمُوا', bn:'মানুষ যদি জানত আজান দেওয়া ও প্রথম কাতারে কত সওয়াব, তারপর লটারি ছাড়া তা পাওয়ার উপায় না থাকত, তাহলে তারা লটারিই করত।', s:'সহিহ বুখারি: ৬১৫' },
- { c:'নামাজ', t:'এশা ও ফজর জামাতে পড়ার সওয়াব', ar:'مَنْ صَلَّى الْعِشَاءَ فِي جَمَاعَةٍ فَكَأَنَّمَا قَامَ نِصْفَ اللَّيْلِ، وَمَنْ صَلَّى الصُّبْحَ فِي جَمَاعَةٍ فَكَأَنَّمَا صَلَّى اللَّيْلَ كُلَّهُ', bn:'যে এশার নামাজ জামাতে পড়ল, সে যেন অর্ধেক রাত ইবাদত করল; আর যে ফজরের নামাজ জামাতে পড়ল, সে যেন সারা রাত নামাজ পড়ল।', s:'সহিহ মুসলিম: ৬৫৬' },
- { c:'চরিত্র ও আচরণ', t:'উত্তম চরিত্রের মর্যাদা', ar:'إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا', bn:'তোমাদের মধ্যে সর্বোত্তম তারাই, যাদের চরিত্র সবচেয়ে উত্তম।', s:'সহিহ বুখারি: ৩৫৫৯' },
- { c:'চরিত্র ও আচরণ', t:'গিবত কী', ar:'أَتَدْرُونَ مَا الْغِيبَةُ؟ قَالُوا: اللَّهُ وَرَسُولُهُ أَعْلَمُ، قَالَ: ذِكْرُكَ أَخَاكَ بِمَا يَكْرَهُ', bn:'তোমরা কি জানো গিবত কী? সাহাবিরা বললেন, আল্লাহ ও তাঁর রাসূলই ভালো জানেন। তিনি বললেন, তোমার ভাইয়ের এমন দোষ উল্লেখ করা, যা সে অপছন্দ করে।', s:'সহিহ মুসলিম: ২৫৮৯' },
- { c:'চরিত্র ও আচরণ', t:'হিংসার পরিণতি', ar:'إِيَّاكُمْ وَالْحَسَدَ، فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ', bn:'তোমরা হিংসা থেকে বেঁচে থাকো; কেননা হিংসা নেকিসমূহকে এমনভাবে খেয়ে ফেলে, যেমন আগুন শুকনো কাঠ খেয়ে ফেলে।', s:'সুনানে আবু দাউদ: ৪৯০৩' },
- { c:'চরিত্র ও আচরণ', t:'মুনাফিকের তিন আলামত', ar:'آيَةُ الْمُنَافِقِ ثَلَاثٌ: إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ', bn:'মুনাফিকের আলামত তিনটি: কথা বললে মিথ্যা বলে, ওয়াদা করলে ভঙ্গ করে এবং আমানত রাখলে খিয়ানত করে।', s:'সহিহ বুখারি: ৩৩' },
- { c:'চরিত্র ও আচরণ', t:'আল্লাহ সদয়, সদয়তা পছন্দ করেন', ar:'إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ', bn:'নিশ্চয়ই আল্লাহ সদয় ও নম্র; তিনি প্রতিটি কাজে নম্রতা ও সদয় আচরণ পছন্দ করেন।', s:'সহিহ বুখারি: ৬৯২৭' },
- { c:'চরিত্র ও আচরণ', t:'ভালো কথা অথবা চুপ থাকা', ar:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ', bn:'যে ব্যক্তি আল্লাহ ও আখিরাতের দিনে বিশ্বাস করে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।', s:'সহিহ বুখারি: ৬০১৮' },
- { c:'চরিত্র ও আচরণ', t:'অহংকারের পরিণতি', ar:'لَا يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ', bn:'যার অন্তরে সরিষার দানা পরিমাণ অহংকার থাকবে, সে জান্নাতে প্রবেশ করবে না।', s:'সহিহ মুসলিম: ৯১' },
- { c:'চরিত্র ও আচরণ', t:'ধোঁকাবাজ আমাদের দলভুক্ত নয়', ar:'مَنْ غَشَّنَا فَلَيْسَ مِنَّا، وَالْمَكْرُ وَالْخِدَاعُ فِي النَّارِ', bn:'যে আমাদের ধোঁকা দেয়, সে আমাদের দলভুক্ত নয়; আর প্রতারণা ও ধোঁকার ঠিকানা জাহান্নাম।', s:'সহিহ মুসলিম: ১০১' },
- { c:'চরিত্র ও আচরণ', t:'মুমিন একই গর্তে দুবার দংশিত হয় না', ar:'لَا يُلْدَغُ الْمُؤْمِنُ مِنْ جُحْرٍ وَاحِدٍ مَرَّتَيْنِ', bn:'মুমিন ব্যক্তি একই গর্ত থেকে দুবার দংশিত হয় না (একই ধোঁকায় দুবার পড়ে না)।', s:'সহিহ বুখারি: ৬১৩৩' },
- { c:'জ্ঞান', t:'যার কল্যাণ চান, তাকে দ্বীনের জ্ঞান দেন', ar:'مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ', bn:'আল্লাহ যার কল্যাণ চান, তাকে দ্বীনের গভীর জ্ঞান (ফিকহ) দান করেন।', s:'সহিহ বুখারি: ৭১' },
- { c:'জ্ঞান', t:'একটি আয়াত হলেও পৌঁছে দাও', ar:'بَلِّغُوا عَنِّي وَلَوْ آيَةً', bn:'আমার পক্ষ থেকে পৌঁছে দাও, যদিও তা একটি আয়াত হয়।', s:'সহিহ বুখারি: ৩৪৬১' },
- { c:'তাওবা ও ক্ষমা', t:'তাওবায় আল্লাহর খুশি', ar:'لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ مِنْ أَحَدِكُمْ سَقَطَ عَلَىٰ بَعِيرِهِ وَقَدْ أَضَلَّهُ فِي أَرْضِ فَلَاةٍ', bn:'আল্লাহ তাঁর বান্দার তাওবায় সেই ব্যক্তির চেয়েও বেশি খুশি হন, যে মরুভূমিতে হারানো উট (খাদ্য-পানিসহ) হঠাৎ খুঁজে পায়।', s:'সহিহ মুসলিম: ২৭৪৭' },
- { c:'তাওবা ও ক্ষমা', t:'সেরা পাপী তারাই যারা তাওবা করে', ar:'كُلُّ بَنِي آدَمَ خَطَّاءٌ، وَخَيْرُ الْخَطَّائِينَ التَّوَّابُونَ', bn:'প্রতিটি আদমসন্তানই পাপ করে; আর পাপকারীদের মধ্যে সর্বোত্তম তারাই, যারা তাওবা করে।', s:'সুনানে তিরমিযি: ২৪৯৯' },
- { c:'তাওবা ও ক্ষমা', t:'তাকওয়া ও নেকি দিয়ে গুনাহ মোচন', ar:'اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ', bn:'তুমি যেখানেই থাকো আল্লাহকে ভয় করো; গুনাহের পর নেক কাজ করো — তা গুনাহ মুছে দেবে; আর মানুষের সঙ্গে উত্তম আচরণ করো।', s:'সুনানে তিরমিযি: ১৯৮৭' },
- { c:'তাওবা ও ক্ষমা', t:'তাওবার দরজা খোলা থাকে', ar:'مَنْ تَابَ قَبْلَ أَنْ تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا تَابَ اللَّهُ عَلَيْهِ', bn:'সূর্য পশ্চিম দিক থেকে ওঠার আগ পর্যন্ত যে তাওবা করবে, আল্লাহ তার তাওবা কবুল করবেন।', s:'সহিহ মুসলিম: ২৭০৩' },
- { c:'ধৈর্য ও কৃতজ্ঞতা', t:'প্রকৃত ধৈর্য প্রথম ধাক্কায়', ar:'إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الْأُولَىٰ', bn:'প্রকৃত ধৈর্য হলো বিপদের প্রথম ধাক্কার সময় ধৈর্য ধারণ করা।', s:'সহিহ বুখারি: ১২৮৩' },
- { c:'ধৈর্য ও কৃতজ্ঞতা', t:'কষ্টে গুনাহ ঝরে যায়', ar:'مَا يُصِيبُ الْمُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ وَلَا هَمٍّ وَلَا حُزْنٍ وَلَا أَذًى وَلَا غَمٍّ، حَتَّى الشَّوْكَةِ يُشَاكُهَا، إِلَّا كَفَّرَ اللَّهُ بِهَا مِنْ خَطَايَاهُ', bn:'মুসলিমের ওপর যে ক্লান্তি, রোগ, দুশ্চিন্তা, দুঃখ, কষ্ট বা বিষণ্ণতাই আসুক না কেন — এমনকি কাঁটা বিঁধলেও — আল্লাহ এর বিনিময়ে তার গুনাহসমূহ মুছে দেন।', s:'সহিহ বুখারি: ৫৬৪১' },
- { c:'ধৈর্য ও কৃতজ্ঞতা', t:'ধৈর্য হলো আলো', ar:'وَالصَّبْرُ ضِيَاءٌ', bn:'আর ধৈর্য হলো আলো (যা পথ দেখায়)।', s:'সহিহ মুসলিম: ২২৩' },
- { c:'যিকির ও দোয়া', t:'দোয়াই ইবাদত', ar:'الدُّعَاءُ هُوَ الْعِبَادَةُ', bn:'দোয়াই হলো ইবাদতের মূল।', s:'সুনানে তিরমিযি: ৩৩৭২' },
- { c:'যিকির ও দোয়া', t:'যিকিরের মজলিসে ফেরেশতাদের ঘেরাও', ar:'لَا يَقْعُدُ قَوْمٌ يَذْكُرُونَ اللَّهَ إِلَّا حَفَّتْهُمُ الْمَلَائِكَةُ، وَغَشِيَتْهُمُ الرَّحْمَةُ، وَنَزَلَتْ عَلَيْهِمُ السَّكِينَةُ', bn:'কোনো দল আল্লাহর যিকিরে বসলে ফেরেশতারা তাদের ঘিরে ফেলে, রহমত তাদের ঢেকে ফেলে এবং তাদের ওপর প্রশান্তি নাজিল হয়।', s:'সহিহ মুসলিম: ২৭০০' },
- { c:'যিকির ও দোয়া', t:'সাইয়্যিদুল ইস্তিগফার', ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', bn:'হে আল্লাহ! তুমিই আমার রব, তুমি ছাড়া কোনো ইলাহ নেই। তুমি আমাকে সৃষ্টি করেছ, আমি তোমার বান্দা। আমি সাধ্যমতো তোমার অঙ্গীকার ও প্রতিশ্রুতির ওপর আছি। আমি যা করেছি তার অনিষ্ট থেকে তোমার কাছে আশ্রয় চাই। আমার ওপর তোমার নেয়ামত স্বীকার করছি, আমার গুনাহও স্বীকার করছি — আমাকে ক্ষমা করে দাও; কারণ তুমি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না। (এটিই সর্বশ্রেষ্ঠ ইস্তিগফার)', s:'সহিহ বুখারি: ৬৩০৬' },
- { c:'যিকির ও দোয়া', t:'আরাফার দিনের দোয়া সেরা', ar:'خَيْرُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ، وَخَيْرُ مَا قُلْتُ أَنَا وَالنَّبِيُّونَ مِنْ قَبْلِي: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', bn:'সর্বোত্তম দোয়া হলো আরাফার দিনের দোয়া। আর আমি ও আমার পূর্ববর্তী নবীগণ যা বলেছি তার মধ্যে সর্বোত্তম হলো: আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই; রাজত্ব তাঁরই, প্রশংসা তাঁরই; তিনি সবকিছুর ওপর সর্বশক্তিমান।', s:'সুনানে তিরমিযি: ৩৫৮৫' },
- { c:'যিকির ও দোয়া', t:'লা হাওলা — জান্নাতের ভান্ডার', ar:'أَلَا أَدُلُّكَ عَلَىٰ كَلِمَةٍ مِنْ كَنْزٍ مِنْ كُنُوزِ الْجَنَّةِ؟ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', bn:'আমি কি তোমাকে জান্নাতের ভান্ডারসমূহের একটি বাক্যের সন্ধান দেবো না? তা হলো: লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ (আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই)।', s:'সহিহ বুখারি: ৬৪০৯' },
- { c:'যিকির ও দোয়া', t:'আল্লাহর কাছে প্রিয় চারটি বাক্য', ar:'أَحَبُّ الْكَلَامِ إِلَى اللَّهِ أَرْبَعٌ: سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ', bn:'আল্লাহর কাছে সবচেয়ে প্রিয় বাক্য চারটি: সুবহানাল্লাহ, আলহামদুলিল্লাহ, লা ইলাহা ইল্লাল্লাহ ও আল্লাহু আকবার।', s:'সহিহ মুসলিম: ২১৩৭' },
- { c:'যিকির ও দোয়া', t:'জুম\'আর দিনের বিশেষ মুহূর্ত', ar:'إِنَّ فِي الْجُمُعَةِ لَسَاعَةً لَا يُوَافِقُهَا عَبْدٌ مُسْلِمٌ وَهُوَ قَائِمٌ يُصَلِّي يَسْأَلُ اللَّهَ تَعَالَىٰ شَيْئًا إِلَّا أَعْطَاهُ إِيَّاهُ', bn:'জুম\'আর দিনে এমন একটি মুহূর্ত আছে, কোনো মুসলিম বান্দা নামাজে দাঁড়িয়ে আল্লাহর কাছে কিছু চাইলে এবং তা সেই মুহূর্তে মিলে গেলে, আল্লাহ অবশ্যই তাকে তা দান করেন।', s:'সহিহ বুখারি: ৯৩৫' },
- { c:'রোজা', t:'রোজা হলো ঢাল', ar:'الصِّيَامُ جُنَّةٌ، فَلَا يَرْفُثْ وَلَا يَجْهَلْ، وَإِنِ امْرُؤٌ قَاتَلَهُ أَوْ شَاتَمَهُ فَلْيَقُلْ: إِنِّي امْرُؤٌ صَائِمٌ', bn:'রোজা হলো (জাহান্নাম থেকে রক্ষার) ঢাল। সুতরাং রোজাদার অশ্লীল কথা বলবে না, মূর্খের মতো আচরণ করবে না; কেউ তার সঙ্গে ঝগড়া বা গালাগালি করলে সে বলবে: আমি রোজাদার।', s:'সহিহ বুখারি: ১৮৯৪' },
- { c:'রোজা', t:'সাহরিতে বরকত', ar:'تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً', bn:'তোমরা সাহরি খাও; কেননা সাহরিতে বরকত রয়েছে।', s:'সহিহ বুখারি: ১৯২৩' },
- { c:'রোজা', t:'ইফতারে তাড়াতাড়ি করা', ar:'لَا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ', bn:'মানুষ ততদিন কল্যাণের ওপর থাকবে, যতদিন তারা ইফতারে তাড়াতাড়ি করবে (সময় হওয়ার সঙ্গে সঙ্গে ইফতার করবে)।', s:'সহিহ বুখারি: ১৯৫৭' },
- { c:'রোজা', t:'শাওয়ালের ছয় রোজা', ar:'مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ', bn:'যে রমজানের রোজা রাখল, এরপর শাওয়ালের ছয়টি রোজা রাখল, সে যেন সারা বছর রোজা রাখল।', s:'সহিহ মুসলিম: ১১৬৪' },
- { c:'রোজা', t:'সোম ও বৃহস্পতিবার আমল পেশ হয়', ar:'تُعْرَضُ الْأَعْمَالُ يَوْمَ الِاثْنَيْنِ وَالْخَمِيسِ، فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ', bn:'সোমবার ও বৃহস্পতিবার আমলসমূহ (আল্লাহর কাছে) পেশ করা হয়; আমি পছন্দ করি, আমার আমল এমন অবস্থায় পেশ হোক যখন আমি রোজাদার।', s:'সুনানে তিরমিযি: ৭৪৭' },
- { c:'রোজা', t:'আরাফার রোজার ফজিলত', ar:'صِيَامُ يَوْمِ عَرَفَةَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ وَالسَّنَةَ الَّتِي بَعْدَهُ', bn:'আরাফার দিনের রোজা সম্পর্কে আমি আল্লাহর কাছে আশা করি, তিনি এর মাধ্যমে আগের এক বছর ও পরের এক বছরের গুনাহ মাফ করে দেবেন।', s:'সহিহ মুসলিম: ১১৬২' },
- { c:'রোজা', t:'রোজাদারের দোয়া ফেরত যায় না', ar:'ثَلَاثَةٌ لَا تُرَدُّ دَعْوَتُهُمْ: الْإِمَامُ الْعَادِلُ، وَالصَّائِمُ حَتَّىٰ يُفْطِرَ، وَدَعْوَةُ الْمَظْلُومِ', bn:'তিন ব্যক্তির দোয়া ফেরত দেওয়া হয় না: ন্যায়পরায়ণ শাসক, রোজাদার — ইফতার না করা পর্যন্ত, এবং মজলুমের দোয়া।', s:'সুনানে তিরমিযি: ২৫২৬' },
- { c:'সদকা ও দান', t:'গোপন দানের মর্যাদা', ar:'رَجُلٌ تَصَدَّقَ بِصَدَقَةٍ فَأَخْفَاهَا حَتَّىٰ لَا تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ', bn:'(কিয়ামতে আরশের ছায়া পাওয়া সাত শ্রেণির একজন হলেন) সেই ব্যক্তি, যিনি এত গোপনে দান করেন যে, তাঁর বাম হাত জানে না ডান হাত কী খরচ করল।', s:'সহিহ বুখারি: ১৪২৩' },
- { c:'সদকা ও দান', t:'প্রতিদিন প্রতিটি জোড়ার সদকা', ar:'كُلُّ سُلَامَىٰ مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ', bn:'প্রতিদিন সূর্য ওঠার সঙ্গে সঙ্গে মানুষের প্রতিটি জোড়ার (হাড়ের সংযোগের) জন্য সদকা ওয়াজিব হয় (অর্থাৎ নেক কাজ করে তা আদায় করতে হয়)।', s:'সহিহ বুখারি: ২৭০৭' },
- { c:'সদকা ও দান', t:'অর্ধেক খেজুর হলেও দান', ar:'اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ', bn:'তোমরা জাহান্নামের আগুন থেকে বাঁচো, যদিও তা অর্ধেক খেজুর দান করার মাধ্যমেই হয়।', s:'সহিহ বুখারি: ১৪১৭' },
- { c:'সদকা ও দান', t:'সুস্থ অবস্থার দান উত্তম', ar:'أَنْ تَصَدَّقَ وَأَنْتَ صَحِيحٌ شَحِيحٌ تَخْشَى الْفَقْرَ وَتَأْمُلُ الْغِنَىٰ', bn:'(সর্বোত্তম সদকা হলো) তুমি সুস্
+  <!-- ================= SUNNAH ================= -->
+  <section class="view" id="view-sunnah">
+    <h2 class="sec">সুন্নাহ — দৈনন্দিন সুন্নাহ আমল</h2>
+    <p class="sub">রাসূলুল্লাহ ﷺ-এর দৈনন্দিন জীবনের সুন্নাহগুলো — ছোট ছোট আমল, অথচ সওয়াব অসীম।</p>
+    <div id="sunnahList"></div>
+  </section>
+
+  <!-- ================= MY MOSQUE ================= -->
+  <section class="view" id="view-mymosque">
+    <h2 class="sec">আমার মসজিদ</h2>
+    <p class="sub">নিজের মহল্লার মসজিদের নাম ও জামাতের সময় লিখে রাখুন — জামাত ধরতে সুবিধা হবে। এখানে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা দিয়ে জানিয়ে দেওয়া হবে। (তথ্য স্থায়ীভাবে সংরক্ষিত থাকবে।)</p>
+    <div class="card">
+      <div class="tk-row" style="border-top:0; padding-top:0">
+        <span class="nm">জামাতের রিমাইন্ডার<span class="sub" style="display:block; font-weight:400; margin-top:3px">অন থাকলে নিচে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে। ডিফল্টভাবে এটি বন্ধ থাকে।</span></span>
+        <button class="tk" id="mmReminderBtn" aria-pressed="false">রিমাইন্ডার অফ</button>
+      </div>
+      <div class="zform" style="margin-top:12px">
+        <label>মসজিদের নাম<input type="text" id="mmName" placeholder="যেমন: বায়তুল আমান জামে মসজিদ" /></label>
+        <label>এলাকা / ঠিকানা<input type="text" id="mmArea" placeholder="যেমন: মিরপুর ১০, ঢাকা" /></label>
+        <label>ফজর জামাত<input type="time" id="mmFajr" /></label>
+        <label>যোহর জামাত<input type="time" id="mmDhuhr" /></label>
+        <label>আসর জামাত<input type="time" id="mmAsr" /></label>
+        <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
+        <label>এশা জামাত<input type="time" id="mmIsha" /></label>
+        <label>জুম'আ জামাত<input type="time" id="mmJumuah" /></label>
+      </div>
+      <div class="tk-row" style="margin-top:6px">
+        <span class="nm">ঘোষণার আগাম সময়<span class="sub" style="display:block; font-weight:400; margin-top:3px">জামাতের কত মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে (১–৩০ মিনিট)। এখন: <b id="mmLeadShow">৫ মিনিট আগে</b></span></span>
+        <span style="display:flex; align-items:center; gap:8px">
+          <button type="button" class="tk" id="mmLeadMinus" aria-label="আগাম সময় কমান" style="min-width:44px; padding-left:0; padding-right:0">−</button>
+          <input type="number" id="mmLead" min="1" max="30" step="1" value="5" aria-label="ঘোষণার আগাম মিনিট" style="width:72px; text-align:center" />
+          <button type="button" class="tk" id="mmLeadPlus" aria-label="আগাম সময় বাড়ান" style="min-width:44px; padding-left:0; padding-right:0">+</button>
+          <span class="tm">মিনিট</span>
+        </span>
+      </div>
+      <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
+    </div>
+    <div id="mmDisplay" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ================= FIND MOSQUE ================= -->
+  <section class="view" id="view-findmosque">
+    <h2 class="sec">মসজিদ খুঁজি</h2>
+    <p class="sub">আপনার অবস্থানের কাছাকাছি মসজিদ মানচিত্রে দেখুন — নামাজের সময় বাইরে থাকলেও জামাত খুঁজে পাবেন।</p>
+    <div class="card" style="text-align:center; padding:22px 18px">
+      <p style="margin-top:0">নিচের বোতামে চাপ দিলে মানচিত্রে আপনার এলাকার মসজিদগুলো দেখা যাবে।</p>
+      <p style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:0">
+        <button class="btn gold" id="fmGpsBtn">GPS দিয়ে কাছাকাছি মসজিদ</button>
+        <button class="btn" id="fmCityBtn">বর্তমান জেলায় মসজিদ দেখুন</button>
+      </p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
+    <div id="famousMosques"></div>
+  </section>
+
+  <!-- ================= BAYAN ================= -->
+  <section class="view" id="view-bayan">
+    <h2 class="sec">বয়ান — লিখিত ও অডিও বয়ান</h2>
+    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুম'আর বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "অডিও বয়ান" অংশে অডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
+    <div class="seg" role="group" aria-label="বয়ানের ধরন">
+      <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
+      <button type="button" id="btabMedia" aria-pressed="false">অডিও বয়ান</button>
+    </div>
+    <div id="bayanWritten"></div>
+    <div id="bayanMedia" class="hidden"><div id="bayanList"></div></div>
+  </section>
+
+  <!-- ================= SUPPORT ================= -->
+  <section class="view" id="view-support">
+    <h2 class="sec">সাপোর্ট — সাহায্য ও যোগাযোগ</h2>
+    <div class="card" style="text-align:center; padding:24px 20px">
+      <img src="assets/logo-muslimpath-512.png" alt="Muslim Path লোগো" style="width:min(320px,88%); height:auto; border-radius:16px; border:2px solid var(--gold)" />
+      <h3 style="margin:10px 0 2px; font-size:20px">Muslim Path</h3>
+      <p class="sub" style="margin:0">অ্যাপ সম্পর্কে যেকোনো মতামত, ভুল ধরিয়ে দেওয়া বা পরামর্শের জন্য যোগাযোগ করুন।</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">সাধারণ জিজ্ঞাসা</h3>
+      <details class="acc"><summary>নামাজের সময় কিভাবে হিসাব করা হয়?</summary><div class="body"><p>আপনার বেছে নেওয়া জেলা বা GPS লোকেশনের অক্ষাংশ-দ্রাঘিমাংশ অনুযায়ী জ্যোতির্বিজ্ঞানের সূত্রে হিসাব করা হয় — ফজর ও এশায় সূর্যের ১৮° কোণ এবং আসরে হানাফি মাযহাব (ছায়া দ্বিগুণ) ধরা হয়। স্থানীয় মসজিদের আজানের সঙ্গে ২–৩ মিনিট পার্থক্য থাকতে পারে।</p></div></details>
+      <details class="acc"><summary>কুরআনের অডিও চলছে না কেন?</summary><div class="body"><p>অডিও ইন্টারনেট থেকে স্ট্রিম হয় — সংযোগ ঠিক আছে কিনা দেখুন। অন্য ক্বারী বেছে আবার চেষ্টা করুন।</p></div></details>
+      <details class="acc"><summary>কোনো ভুল তথ্য দেখলে কী করব?</summary><div class="body"><p>উপরের ইমেইল বা ফোনে জানালে যাচাই করে ঠিক করে দেওয়া হবে, ইনশাআল্লাহ। দ্বীনি বিষয়ে ভুল ধরিয়ে দেওয়া সদকায়ে জারিয়ার কাজ।</p></div></details>
+    </div>
+  </section>
+
+  <!-- ================= MIRAS / FARAYEZ (v4.2 NEW) ================= -->
+  <section class="view" id="view-miras">
+    <h2 class="sec">উত্তরাধিকার হিসাব</h2>
+    <p class="sub">কুরআনে বর্ণিত ফারায়েজ অনুযায়ী মৃত ব্যক্তির সম্পত্তিতে ওয়ারিশদের অংশের হিসাব। প্রথমে মৃতের ঋণ পরিশোধ ও ওসিয়ত (সর্বোচ্চ এক-তৃতীয়াংশ) বাদ দিয়ে যা থাকে, সেই পরিমাণটাই এখানে লিখুন।</p>
+    <div id="mirasWrap"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 4px">সম্পত্তি বণ্টনের মাসআলা — প্রশ্নোত্তর</h3>
+      <p class="sub" style="margin:0 0 12px">হানাফি মাজহাব অনুযায়ী মিরাস (উত্তরাধিকার) সম্পর্কে সাধারণ জিজ্ঞাসার উত্তর — প্রতিটির সঙ্গে কুরআন-হাদিসের দলিল দেওয়া হয়েছে। জটিল বা বিতর্কিত ক্ষেত্রে অবশ্যই একজন যোগ্য আলেম/মুফতির সঙ্গে পরামর্শ করুন।</p>
+      <p>প্রশ্ন: মৃত ব্যক্তির সম্পত্তি বণ্টনের আগে কোন কোন খরচ ও দায় বাদ দিতে হয়?</p>
+      <p>উত্তর: ক্রমানুসারে — প্রথমে কাফন-দাফনের স্বাভাবিক খরচ, তারপর মৃতের সব ঋণ পরিশোধ, এরপর বৈধ ওসিয়ত কার্যকর করা (সর্বোচ্চ এক-তৃতীয়াংশ পর্যন্ত), সবশেষে অবশিষ্ট সম্পত্তি ওয়ারিসদের মধ্যে বণ্টন হয়। আল্লাহ তাআলা বলেন, বণ্টন হবে "ওসিয়ত যা সে করে গেছে তা কার্যকর করার পর এবং ঋণ পরিশোধের পর" (সূরা আন-নিসা: ১১)।</p>
+      <p>প্রশ্ন: ছেলে ও মেয়ের অংশের অনুপাত কত?</p>
+      <p>উত্তর: ছেলে পাবে মেয়ের দ্বিগুণ — অর্থাৎ ছেলে দুই অংশ, মেয়ে এক অংশ। আল্লাহ তাআলা বলেন: "তোমাদের সন্তানদের সম্পর্কে আল্লাহ তোমাদের নির্দেশ দিচ্ছেন: পুরুষের জন্য দুই নারীর অংশের সমান" (সূরা আন-নিসা: ১১)।</p>
+      <p>প্রশ্ন: মৃত স্বামীর সম্পত্তিতে স্ত্রীর অংশ কত?</p>
+      <p>উত্তর: মৃতের সন্তান (বা ছেলের সন্তান) থাকলে স্ত্রী পাবেন মোট সম্পত্তির আট ভাগের এক ভাগ (১/৮); সন্তান না থাকলে চার ভাগের এক ভাগ (১/৪)। একাধিক স্ত্রী থাকলে এই অংশ তারা সকলে মিলে সমানভাবে ভাগ করে নেবেন (সূরা আন-নিসা: ১২)।</p>
+      <p>প্রশ্ন: মৃত স্ত্রীর সম্পত্তিতে স্বামীর অংশ কত?</p>
+      <p>উত্তর: স্ত্রীর সন্তান থাকলে স্বামী পাবেন চার ভাগের এক ভাগ (১/৪); সন্তান না থাকলে অর্ধেক (১/২) (সূরা আন-নিসা: ১২)।</p>
+      <p>প্রশ্ন: বাবা ও মায়ের অংশ কত?</p>
+      <p>উত্তর: মৃতের সন্তান থাকলে বাবা ও মা প্রত্যেকে পাবেন ছয় ভাগের এক ভাগ (১/৬ করে)। সন্তান না থাকলে মা পাবেন তিন ভাগের এক ভাগ (১/৩) — তবে মৃতের দুই বা ততোধিক ভাইবোন থাকলে মা পাবেন ১/৬। বাবা ক্ষেত্রবিশেষে অবশিষ্ট সম্পত্তিরও হকদার হন (সূরা আন-নিসা: ১১)।</p>
+      <p>প্রশ্ন: শুধু মেয়েরাই থাকলে (কোনো ছেলে না থাকলে) তাদের অংশ কত?</p>
+      <p>উত্তর: একমাত্র মেয়ে থাকলে সে পাবে অর্ধেক (১/২); দুই বা ততোধিক মেয়ে থাকলে তারা সকলে মিলে পাবে তিন ভাগের দুই ভাগ (২/৩) (সূরা আন-নিসা: ১১)। ভাইহীন বোনদের ক্ষেত্রেও একই ধরনের বিধান এসেছে (সূরা আন-নিসা: ১৭৬)।</p>
+      <p>প্রশ্ন: ওসিয়ত সর্বোচ্চ কতটুকু সম্পত্তির করা যায়?</p>
+      <p>উত্তর: সর্বোচ্চ এক-তৃতীয়াংশ (১/৩) সম্পত্তির ওসিয়ত করা যায়; এর বেশি করলে অতিরিক্ত অংশ ওয়ারিসদের সম্মতি ছাড়া কার্যকর হবে না। আর কোনো ওয়ারিসের পক্ষে ওসিয়ত করলে তা অন্য ওয়ারিসদের সম্মতি ছাড়া কার্যকর হয় না। সা'দ ইবনে আবি ওয়াক্কাস (রা.)-কে রাসূলুল্লাহ ﷺ বলেছিলেন: "এক-তৃতীয়াংশ (ওসিয়ত করো), আর এক-তৃতীয়াংশই অনেক" (সহিহ বুখারি: ২৭৪২)। তিনি আরও বলেছেন: "কোনো ওয়ারিসের জন্য ওসিয়ত নেই" (সুনানে তিরমিজি: ২১২০)।</p>
+      <p>প্রশ্ন: কোনো ওয়ারিসকে কি সম্পত্তি থেকে বঞ্চিত করা যায়?</p>
+      <p>উত্তর: না। মিরাসের অংশ আল্লাহ নিজে নির্ধারণ করে দিয়েছেন; কারো হক নষ্ট করা বা কাউকে বঞ্চিত করা গুরুতর গুনাহ। আল্লাহ বলেন: "পুরুষদের জন্য পিতামাতা ও নিকটাত্মীয়দের রেখে যাওয়া সম্পত্তিতে অংশ রয়েছে, এবং নারীদের জন্যও ... অংশ রয়েছে" (সূরা আন-নিসা: ৭)। এই নির্ধারিত সীমা লঙ্ঘনের কঠিন পরিণতির কথা বলা হয়েছে (সূরা আন-নিসা: ১৩-১৪)। উল্লেখ্য, হত্যাকারী নিহত ব্যক্তির মিরাস পায় না — রাসূলুল্লাহ ﷺ বলেছেন: "হত্যাকারীর জন্য মিরাসে কোনো অংশ নেই" (সুনানে ইবনে মাজাহ: ২৬৪৫)।</p>
+      <p>প্রশ্ন: জীবিত অবস্থায় সন্তানদের সম্পত্তি দিয়ে দেওয়া (হিবা) আর মিরাসের মধ্যে পার্থক্য কী?</p>
+      <p>উত্তর: হিবা হলো জীবিত অবস্থায় কাউকে উপহারস্বরূপ সম্পত্তি দিয়ে দেওয়া — দখল (কবজা) বুঝিয়ে দিলে তা পূর্ণ হয় এবং সাধারণত দাতা তা ফেরত নিতে পারেন না। আর মিরাস মৃত্যুর পরই কার্যকর হয় এবং আল্লাহর নির্ধারিত অংশ অনুযায়ী বণ্টিত হয়; জীবিত অবস্থায় মিরাস বণ্টন করা যায় না। হিবার ক্ষেত্রে সন্তানদের মধ্যে সমতা রক্ষা করা উচিত — নু'মান ইবনে বাশির (রা.)-এর পিতাকে রাসূলুল্লাহ ﷺ বলেছিলেন: "তুমি কি তোমার সব সন্তানকেই এমন (উপহার) দিয়েছ? ... আল্লাহকে ভয় করো এবং সন্তানদের মধ্যে ন্যায় করো" (সহিহ বুখারি: ২৫৮৭)।</p>
+      <p>প্রশ্ন: জমি বা বাড়ি ভাগ না করে সব ওয়ারিস মিলে যৌথভাবে রাখা যাবে কি?</p>
+      <p>উত্তর: সব ওয়ারিস প্রাপ্তবয়স্ক ও সম্মত থাকলে সম্পত্তি যৌথভাবে রাখা যায়। তবে কোনো ওয়ারিস নিজের অংশ আলাদা করে নিতে চাইলে তাকে তার অংশ বুঝিয়ে দিতে হবে — জমি মেপে আলাদা করা যায়; বাড়ির মতো অবিভাজ্য সম্পত্তির ক্ষেত্রে সবার সম্মতিতে মূল্য নির্ধারণ করে একজন নিয়ে বাকিদের অংশের মূল্য দিয়ে দেওয়া যায়। কাউকে তার হক থেকে জোর করে আটকে রাখা জায়েজ নয় (সূরা আন-নিসা: ৭; ফতোয়ায়ে আলমগিরি, কিতাবুল ফারায়েজ)।</p>
+      <p>প্রশ্ন: কোনো ওয়ারিস কি নিজের অংশ বিক্রি করতে পারে?</p>
+      <p>উত্তর: হ্যাঁ। নিজের নির্ধারিত অংশের পূর্ণ মালিক হিসেবে সে তা বিক্রি করতে পারে। তবে অবিভক্ত (যৌথ) সম্পত্তিতে কোনো অংশীদার নিজের অংশ বাইরের কারো কাছে বিক্রি করলে অন্য অংশীদারদের শুফআর (অগ্রক্রয়ের) হক জন্মে — হানাফি মাজহাব অনুযায়ী অংশীদার ও সম্পত্তিসংশ্লিষ্ট ব্যক্তি এই হকের দাবিদার হতে পারে। রাসূলুল্লাহ ﷺ বলেছেন: "যে সম্পত্তি এখনো ভাগ হয়নি, তাতে শুফআ প্রযোজ্য" (সহিহ বুখারি: ২২১৩)।</p>
+      <p>প্রশ্ন: মৃতের ঋণ সম্পত্তির চেয়ে বেশি হলে ওয়ারিসরা কী পাবে?</p>
+      <p style="margin-bottom:0">উত্তর: ঋণ পরিশোধ মিরাস বণ্টনের আগে ফরজ। সম্পত্তি দিয়ে সব ঋণ শোধ হয়ে যা বাঁচবে তাই বণ্টন হবে; ঋণ বেশি হলে ওয়ারিসরা কিছুই পাবে না — তবে মৃতের ঋণ নিজেদের পকেট থেকে শোধ করা তাদের ওপর ফরজ নয় (স্বেচ্ছায় শোধ করা সওয়াবের কাজ)। ঋণের গুরুত্ব সম্পর্কে রাসূলুল্লাহ ﷺ বলেছেন: "শহীদের সব গুনাহ ক্ষমা করা হয়, কিন্তু ঋণ নয়" (সহিহ মুসলিম: ১৮৮৬)।</p>
+    </div>
+  </section>
+
+  <!-- ================= QURBANI GUIDE (v4.2 NEW) ================= -->
+  <section class="view" id="view-qurbani">
+    <h2 class="sec">কুরবানি গাইড</h2>
+    <p class="sub">কুরবানির বিধি-বিধান, পশু নির্বাচন, ভাগ ও গোশত বণ্টনের পূর্ণাঙ্গ নির্দেশিকা — হানাফি মাজহাব অনুযায়ী।</p>
+    <!-- কুরবানি গাইড — restructured body (v4.9 prep). Replaces the old single <div class="card qurbani-body">…</div> block inside #view-qurbani. All original text preserved verbatim; see NOTES.md. -->
+<div class="qurbani-body">
+    <div class="card">
+      <p>কুরবানি ইসলামের একটি গুরুত্বপূর্ণ ইবাদত ও শিআর। সঠিক নিয়মে কুরবানি আদায়ের জন্য মাসআলাগুলো জেনে নেওয়া জরুরি। হানাফি মাজহাব অনুযায়ী বাংলাদেশে প্রচলিত ও নির্ভরযোগ্য বিধানগুলো এখানে সহজ ভাষায় তুলে ধরা হলো।</p>
+    </div>
+
+    <h3 class="qpart"><span class="qp-no">১</span> পার্ট ১ · কুরবানি কী ও তার গুরুত্ব</h3>
+    <details class="acc" open>
+      <summary>কুরবানি কী</summary>
+      <div class="body">
+        <p>আরবি ‘কুরবান’ শব্দের অর্থ নৈকট্য। আল্লাহ তাআলার নৈকট্য ও সন্তুষ্টি লাভের উদ্দেশ্যে জিলহজ মাসের নির্দিষ্ট দিনগুলোতে নির্দিষ্ট পশু জবাই করাকে কুরবানি বলে। এটি হজরত ইবরাহিম আলাইহিস সালামের মহান ত্যাগের স্মৃতি বহন করে, যিনি আল্লাহর হুকুমে প্রিয় পুত্রকে কুরবানি করতে প্রস্তুত হয়েছিলেন।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>কুরআনে কুরবানির নির্দেশনা</summary>
+      <div class="body">
+        <p>আল্লাহ তাআলা বলেন: “তাদের গোশত ও রক্ত আল্লাহর কাছে পৌঁছে না, বরং তাঁর কাছে পৌঁছে তোমাদের তাকওয়া।” (সূরা আল-হজ, ২২:৩৭) অন্য আয়াতে ইরশাদ হয়েছে: “অতএব তুমি তোমার রবের উদ্দেশ্যে নামাজ পড়ো এবং কুরবানি করো।” (সূরা আল-কাউসার, ১০৮:২)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>কুরবানির ফজিলত</summary>
+      <div class="body">
+        <p>কুরবানির ফজিলত সম্পর্কে রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বলেছেন, কুরবানির দিনে আদমসন্তানের কোনো আমল আল্লাহর কাছে পশুর রক্ত প্রবাহিত করার চেয়ে বেশি প্রিয় নয়; কিয়ামতের দিন কুরবানির পশু তার শিং, পশম ও খুরসহ উপস্থিত হবে এবং রক্ত মাটিতে পড়ার আগেই তা আল্লাহর কাছে কবুল হয়ে যায়। (তিরমিজি, ইবনে মাজাহ) সহিহ মুসলিমে বর্ণিত হয়েছে, রাসুলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম নিজে দুটি শিংওয়ালা, হৃষ্টপুষ্ট খাসি ভেড়া নিজ হাতে কুরবানি করেছেন। হানাফি মাজহাব অনুযায়ী সামর্থ্যবান ব্যক্তির ওপর কুরবানি করা ওয়াজিব।</p>
+      </div>
+    </details>
+
+    <h3 class="qpart"><span class="qp-no">২</span> পার্ট ২ · কার ওপর কুরবানি ওয়াজিব</h3>
+    <details class="acc">
+      <summary>ওয়াজিব হওয়ার শর্ত</summary>
+      <div class="body">
+        <p>হানাফি মাজহাব অনুযায়ী প্রত্যেক মুসলিম, আকিল (সুস্থ মস্তিষ্কসম্পন্ন), বালিগ (প্রাপ্তবয়স্ক) ও মুকিম (নিজ এলাকায় অবস্থানরত) ব্যক্তির ওপর কুরবানি ওয়াজিব হবে, যদি তিনি নিসাব পরিমাণ সম্পদের মালিক হন। মুসাফিরের ওপর কুরবানি ওয়াজিব নয়, তবে তিনি নফল হিসেবে করলে সওয়াব পাবেন। নারী-পুরুষ উভয়ের ক্ষেত্রেই একই বিধান; নিসাবের মালিক নারীর ওপরও কুরবানি ওয়াজিব। (ফতোয়ায়ে আলমগিরি, বাহারে শরিয়ত)</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>নিসাবের পরিমাণ</summary>
+      <div class="body">
+        <ul>
+<li>সাড়ে সাত তোলা (ভরি) সোনা, অথবা</li>
+<li>সাড়ে বাহান্ন তোলা (ভরি) রূপা, অথবা</li>
+<li>সোনা-রূপা, নগদ টাকা, ব্যবসার মাল ও প্রয়োজনের অতিরিক্ত সম্পদ মিলিয়ে সাড়ে বাহান্ন তোলা রূপার মূল্যের সমপরিমাণ সম্পদ।</li>
+</ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>নিসাব হিসাবের নিয়ম</summary>
+      <div class="body">
+        <p>এখানে ‘প্রয়োজন’ বলতে বোঝায় বসবাসের ঘর, পরিধেয় বস্ত্র, ঘরের প্রয়োজনীয় আসবাব, যানবাহন ইত্যাদি জীবনধারণের মৌলিক উপকরণ। এসবের বাইরে অতিরিক্ত সম্পদ নিসাব পরিমাণ হলেই কুরবানি ওয়াজিব। যাকাতের মতো এ সম্পদ এক বছর অতিবাহিত হওয়া শর্ত নয়; কুরবানির দিনগুলোতে নিসাবের মালিক থাকলেই ওয়াজিব হবে। ঋণ থাকলে তা বাদ দিয়ে হিসাব করতে হবে।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>টাকার অঙ্কে নিসাব বের করার পদ্ধতি</summary>
+      <div class="body">
+        <p>নিসাবের বর্তমান টাকার হিসাব বের করার পদ্ধতি: রূপার দাম ওঠানামা করে বলে নির্দিষ্ট টাকার অঙ্ক স্থির থাকে না। হিসাবের নিয়ম হলো — কুরবানির সময় বাজারে এক ভরি রূপার যে দাম চলছে, তাকে ৫২.৫ দিয়ে গুণ করলেই নিসাবের টাকার পরিমাণ পাওয়া যাবে। উদাহরণস্বরূপ, কোনো নির্ভরযোগ্য জুয়েলারি দোকান বা বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশনের ঘোষিত দর থেকে এক ভরি রূপার দাম জেনে নিয়ে এই গুণ করতে হবে। কারও কাছে সোনা থাকলে একইভাবে সাড়ে সাত ভরি সোনার দাম দিয়ে হিসাব করা যায়। সন্দেহ হলে স্থানীয় নির্ভরযোগ্য আলেমের কাছে জেনে নেওয়া উত্তম।</p>
+      </div>
+    </details>
+
+    <h3 class="qpart"><span class="qp-no">৩</span> পার্ট ৩ · কুরবানির সময়</h3>
+    <details class="acc">
+      <summary>কুরবানির দিন ও সময়সীমা</summary>
+      <div class="body">
+        <p>হানাফি মাজহাব অনুযায়ী কুরবানির সময় মোট তিন দিন: ১০ জিলহজ ঈদের নামাজের পর থেকে ১২ জিলহজ সূর্যাস্ত পর্যন্ত। এই সময়ের আগে বা পরে জবাই করলে কুরবানি আদায় হবে না। প্রথম দিন জবাই করা সবচেয়ে উত্তম, এরপর দ্বিতীয় দিন, এরপর তৃতীয় দিন।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>ঈদের নামাজের আগে জবাই ও রাতে জবাই</summary>
+      <div class="body">
+        <p>যেসব এলাকায় ঈদের নামাজ পড়া হয় (শহর ও ঈদের জামাত হয় এমন জনপদ), সেখানে ঈদের নামাজের আগে জবাই করা জায়েজ নেই। নামাজের আগে কেউ জবাই করলে তা কুরবানি হিসেবে গণ্য হবে না, সাধারণ জবাই হিসেবে গণ্য হবে এবং তাকে পুনরায় কুরবানি করতে হবে। হাদিসে এসেছে, যে ব্যক্তি ঈদের নামাজের আগে জবাই করল, সে নিজের খাওয়ার জন্য জবাই করল; আর যে নামাজের পরে জবাই করল, তার কুরবানি পূর্ণ হলো। (সহিহ বুখারি, সহিহ মুসলিম — হজরত বারা ইবনে আজিব রা. থেকে বর্ণিত) রাতে জবাই করা জায়েজ আছে, তবে ভুল-ত্রুটির আশঙ্কায় দিনের বেলা জবাই করাই ভালো।</p>
+      </div>
+    </details>
+
+    <h3 class="qpart"><span class="qp-no">৪</span> পার্ট ৪ · পশু নির্বাচন</h3>
+    <details class="acc">
+      <summary>যেসব পশু দিয়ে কুরবানি হয়</summary>
+      <div class="body">
+        <p>কুরবানি শুধুমাত্র গৃহপালিত নির্দিষ্ট পশু দিয়েই হয়: উট, গরু, মহিষ, ছাগল, ভেড়া ও দুম্বা। বন্য পশু বা হাঁস-মুরগি দিয়ে কুরবানি হয় না। পশু কেনার সময় বয়স ও সুস্থতার দিকে বিশেষ খেয়াল রাখতে হবে।</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>পশুর নির্ধারিত বয়স</summary>
+      <div class="body">
+        <ul>
+<li>উট: পূর্ণ ৫ বছর।</li>
+<li>গরু ও মহিষ: পূর্ণ ২ বছর।</li>
+<li>ছাগল: পূর্ণ ১ বছর।</li>
+<li>ভেড়া ও দুম্বা: পূর্ণ ১ বছর; তবে ৬ মাসের বেশি বয়সী ভেড়া বা দুম্বা যদি এত হৃষ্টপুষ্ট হয় যে দেখতে এক বছরের মতো মনে হয়, তাহলে তা দিয়ে কুরবানি জায়েজ আছে। ছাগলের ক্ষেত্রে এই ছাড় নেই, পূর্ণ এক বছর হতেই হবে।</li>
+</ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>যেসব বড় ত্রুটিতে কুরবানি হবে না</summary>
+      <div class="body">
+        <p>যেসব ত্রুটি থাকলে 
