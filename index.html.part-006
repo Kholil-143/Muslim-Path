@@ -1,4 +1,15 @@
-বিতর্কিত ক্ষেত্রে অবশ্যই একজন যোগ্য আলেম/মুফতির সঙ্গে পরামর্শ করুন।</p>
+া ফোনে জানালে যাচাই করে ঠিক করে দেওয়া হবে, ইনশাআল্লাহ। দ্বীনি বিষয়ে ভুল ধরিয়ে দেওয়া সদকায়ে জারিয়ার কাজ।</p></div></details>
+    </div>
+  </section>
+
+  <!-- ================= MIRAS / FARAYEZ (v4.2 NEW) ================= -->
+  <section class="view" id="view-miras">
+    <h2 class="sec">উত্তরাধিকার হিসাব</h2>
+    <p class="sub">কুরআনে বর্ণিত ফারায়েজ অনুযায়ী মৃত ব্যক্তির সম্পত্তিতে ওয়ারিশদের অংশের হিসাব। প্রথমে মৃতের ঋণ পরিশোধ ও ওসিয়ত (সর্বোচ্চ এক-তৃতীয়াংশ) বাদ দিয়ে যা থাকে, সেই পরিমাণটাই এখানে লিখুন।</p>
+    <div id="mirasWrap"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 4px">সম্পত্তি বণ্টনের মাসআলা — প্রশ্নোত্তর</h3>
+      <p class="sub" style="margin:0 0 12px">হানাফি মাজহাব অনুযায়ী মিরাস (উত্তরাধিকার) সম্পর্কে সাধারণ জিজ্ঞাসার উত্তর — প্রতিটির সঙ্গে কুরআন-হাদিসের দলিল দেওয়া হয়েছে। জটিল বা বিতর্কিত ক্ষেত্রে অবশ্যই একজন যোগ্য আলেম/মুফতির সঙ্গে পরামর্শ করুন।</p>
       <p>প্রশ্ন: মৃত ব্যক্তির সম্পত্তি বণ্টনের আগে কোন কোন খরচ ও দায় বাদ দিতে হয়?</p>
       <p>উত্তর: ক্রমানুসারে — প্রথমে কাফন-দাফনের স্বাভাবিক খরচ, তারপর মৃতের সব ঋণ পরিশোধ, এরপর বৈধ ওসিয়ত কার্যকর করা (সর্বোচ্চ এক-তৃতীয়াংশ পর্যন্ত), সবশেষে অবশিষ্ট সম্পত্তি ওয়ারিসদের মধ্যে বণ্টন হয়। আল্লাহ তাআলা বলেন, বণ্টন হবে "ওসিয়ত যা সে করে গেছে তা কার্যকর করার পর এবং ঋণ পরিশোধের পর" (সূরা আন-নিসা: ১১)।</p>
       <p>প্রশ্ন: ছেলে ও মেয়ের অংশের অনুপাত কত?</p>
@@ -504,21 +515,4 @@ function applyView(v){
   }
   currentView = v;
   var secs = document.querySelectorAll('main section.view');
-  for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].id === 'view-' + v);
-  /* v2.8: the eleven feature blocks (sub-*) are top-level blocks now, no
-     longer nested inside #view-more. A subview is visible only while it
-     IS the current view (openSub passes v = its own 'sub-<name>' id);
-     every other view change hides them all, so a feature can never
-     linger above or below a section view. */
-  var subBlocks = document.querySelectorAll('.subview');
-  for (var k = 0; k < subBlocks.length; k++) subBlocks[k].classList.toggle('hidden', subBlocks[k].id !== v);
-  var tabs = document.querySelectorAll('.bottomnav button');
-  for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-view') === v ? 'true' : 'false');
-  if (v !== 'quran'){ stopAudio(); $('readerWrap').classList.add('hidden'); $('quranListWrap').classList.remove('hidden'); }
-  /* v4: waqt / prayer-time hero interface is Home-only */
-  if (document.body) document.body.classList.toggle('not-home', v !== 'home');
-  /* v2.16: every section opens like its own page — the home header stack
-     (hero) is shown ONLY on Home. */
-  var heroEl = document.querySelector('header.hero');
-  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
-  if (v === 'ramadan' && typeof 
+  

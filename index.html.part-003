@@ -1,4 +1,30 @@
-); gap:8px; margin-top:10px; }
+:transparent; border:0; border-top:1px solid var(--line); padding:11px 2px;
+  color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
+.gc-check:first-of-type{ border-top:0; }
+.gc-box{ flex:0 0 auto; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line);
+  display:grid; place-items:center; color:#ffffff; background:var(--surface); }
+.gc-box svg{ width:16px; height:16px; opacity:0; }
+.gc-check[aria-pressed="true"] .gc-box{ background:var(--green-700); border-color:var(--green-700); }
+.gc-check[aria-pressed="true"] .gc-box svg{ opacity:1; }
+.gc-check[aria-pressed="true"] .gc-nm{ color:var(--ink-2); }
+.gc-check .gc-nm{ flex:1 1 auto; min-width:0; }
+.gc-check .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
+
+/* big live readout (nafal guide / qasr today) */
+.gc-live{ border:1.5px solid var(--gold); border-radius:14px; padding:14px 16px; background:var(--surface); }
+.gc-live .gc-live-name{ font-size:21px; font-weight:700; margin:0; }
+.gc-live .gc-live-sub{ color:var(--ink-2); margin:2px 0 0; font-size:14.5px; }
+.gc-live .gc-live-cd{ font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin:6px 0 0; }
+
+/* compact table inside cards (qaza remaining, qasr rakats) */
+.gc-table{ width:100%; border-collapse:collapse; }
+.gc-table th,.gc-table td{ padding:8px 10px; text-align:left; border-top:1px solid var(--line); }
+.gc-table thead th{ border-top:0; color:var(--ink-2); font-size:13.5px; }
+.gc-table td.gc-num{ font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
+.gc-scroll{ overflow-x:auto; }
+
+/* week dots (muhasaba / detailed tracker mini history) */
+.gc-week{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-top:10px; }
 .gc-day{ border:1px solid var(--line); border-radius:12px; padding:8px 2px; text-align:center; background:var(--surface); }
 .gc-day b{ display:block; font-size:16px; font-variant-numeric:tabular-nums; }
 .gc-day span{ color:var(--ink-2); font-size:12px; }
@@ -712,24 +738,4 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
       </div>
     </div>
 
-    <div id="sub-kalima" class="subview hidden">
-      <h2 class="sec">ছয় কালিমা</h2>
-      <p class="sub">আরবি পাঠ ও বাংলা অর্থসহ ছয়টি কালিমা।</p>
-      <div id="kalimaList"></div>
-    </div>
-
-    <div id="sub-shikkha" class="subview hidden">
-      <h2 class="sec">নামাজ শিক্ষা</h2>
-      <p class="sub">ওযুর নিয়ম, পাঁচ ওয়াক্ত নামাজের রাকাত সংখ্যা ও নামাজ পড়ার ধারাবাহিক ধাপ।</p>
-      <div id="shikkhaBody"></div>
-    </div>
-
-    <div id="sub-adhkar" class="subview hidden">
-      <h2 class="sec">সকাল-সন্ধ্যার যিকির ও নামাজের পরের আমল</h2>
-      <p class="sub">প্রতিদিনের মাসনুন যিকির — সংখ্যা ও সূত্রসহ। নিয়মিত আমলে অন্তর প্রশান্ত থাকে।</p>
-      <div id="adhkarList"></div>
-    </div>
-
-    <div id="sub-tracker" class="subview hidden">
-      <h2 class="sec">নামাজ ট্র্যাকার</h2>
-      <p class="sub">আজ কোন কোন ওয়াক্তের নামাজ পড়লেন, টিক দিয়ে রাখুন। ওয়াক্তের ব
+    <div id="sub-kalima" class="

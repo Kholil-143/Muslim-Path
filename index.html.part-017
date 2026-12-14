@@ -1,27 +1,4 @@
-ট ছাড়াই শোনা যাবে।');
-  if (tilAll.running){
-    var pct = tilAll.total ? Math.round((tilAll.done + tilAll.failed.length) * 100 / tilAll.total) : 0;
-    barW.classList.remove('hidden'); st.classList.remove('hidden');
-    bar.style.width = pct + '%';
-    st.textContent = 'ডাউনলোড হচ্ছে… ' + bn(tilDoneCount(rec)) + '/১১৪ সূরা (' + bn(pct) + '%)' +
-      (tilAll.cur.length ? ' — এখন: ' + tilAll.cur.map(function(n){ return 'সূরা ' + SURA_BN[n-1]; }).join(', ') : '');
-    btn.disabled = true; btn.textContent = 'ডাউনলোড চলছে…';
-    cancel.classList.remove('hidden'); retry.classList.add('hidden');
-  } else {
-    btn.disabled = remain === 0;
-    btn.textContent = remain === 0 ? '✓ সব সূরা ডাউনলোড হয়েছে' : (done ? '⬇ বাকি ' + bn(remain) + ' সূরা ডাউনলোড করুন' : '⬇ সব সূরা ডাউনলোড করুন');
-    cancel.classList.add('hidden');
-    if (tilAll.failed.length && tilAll.reciter === rec){
-      barW.classList.remove('hidden'); st.classList.remove('hidden');
-      bar.style.width = Math.round(done * 100 / 114) + '%';
-      st.textContent = bn(done) + '/১১৪ সূরা হয়েছে, ' + bn(tilAll.failed.length) + 'টি হয়নি।';
-      fail.classList.remove('hidden');
-      fail.textContent = 'হয়নি: ' + tilAll.failed.map(function(n){ return 'সূরা ' + SURA_BN[n-1]; }).join(', ');
-      retry.classList.remove('hidden');
-    } else {
-      fail.classList.add('hidden'); retry.classList.add('hidden');
-      if (done && remain){ barW.classList.remove('hidden'); bar.style.width = Math.round(done * 100 / 114) + '%'; st.classList.remove('hidden'); st.textContent = bn(done) + '/১১৪ সূরা ডাউনলোড হয়েছে — বাকিগুলোর জন্য বোতাম চাপুন।'; }
-      else { barW.classList.add('hidden'); st.classList.add('hidden'); }
+ssList.add('hidden'); st.classList.add('hidden'); }
     }
   }
 }
@@ -197,7 +174,7 @@ var KITAB_EXTRA = [
  { t:'ফার্সি কি পেহলি কিতাব', a:'ফার্সি ভাষার প্রাথমিক পাঠ্যবই', d:'ফার্সি শেখার প্রথম ধাপের প্রসিদ্ধ পাঠ্যবই — ফার্সি মূলপাঠ, উর্দু অনুবাদসহ সংস্করণ।', pdf:'https://archive.org/download/kawmi/T-bangla-urdo-farshe-pahelee%5BAlmodina.com%5D_text.pdf' },
  { t:'উর্দু কি পেহলি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার প্রথম পাঠ্যবই — মাদরাসার প্রাথমিক জামাতে বহুল পঠিত।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20ki%20paheli%20kitab.pdf' },
  { t:'উর্দু কি দোসরি কিতাব', a:'মাওলানা ইসমাইল মিরাঠি (রহ.)', d:'উর্দু শেখার দ্বিতীয় ধাপের পাঠ্যবই — পেহলি কিতাবের পরের স্তর।', pdf:'https://archive.org/download/learning-urdu-in-bangla-books/Urdu%20Ka%20Dusri%20Kitab%202.pdf' },
- { t:'সহজ নুজহাতুল কারী', a:'তাজউইদ ও ক্বিরাতের প্রাথমিক কিতাব', d:'কুরআন তিলাওয়াতের সহিহ উচ্চারণ ও তাজউইদ শেখার সহজ বাংলা কিতাব — কওমি মাদরাসার প্রাথমিক পাঠ্য।', pdf:'https://archive.org/download/kawmi/T-Nuzhatul-Kari%5BAlmodina.com%5D_text.pdf' },
+ { t:'সহজ নুজহাতুল কারী', a:'তাজবীদ ও ক্বিরাতের প্রাথমিক কিতাব', d:'কুরআন তিলাওয়াতের সহিহ উচ্চারণ ও তাজবীদ শেখার সহজ বাংলা কিতাব — কওমি মাদরাসার প্রাথমিক পাঠ্য।', pdf:'https://archive.org/download/kawmi/T-Nuzhatul-Kari%5BAlmodina.com%5D_text.pdf' },
  { t:'এসো আরবি শিখি (খণ্ড ১)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'বাংলা ভাষায় আরবি শেখার সবচেয়ে জনপ্রিয় বই — শুরু থেকে ধাপে ধাপে আরবি ভাষা ও ব্যাকরণ (১ম খণ্ড)।', pdf:'https://archive.org/download/3-easo-arbi-shikhi/3_easo_arbi_shikhi.pdf' },
  { t:'এসো আরবি শিখি (খণ্ড ২)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'এসো আরবি শিখি সিরিজের ২য় খণ্ড — ১ম খণ্ডের পরের ধাপের আরবি পাঠ ও ব্যাকরণ। দ্রষ্টব্য: অনলাইনে এই বইটি তিন খণ্ড একত্রে বাঁধাই করা একটিমাত্র স্ক্যান হিসেবেই পাওয়া যায়; এই ফাইলের ১০৩–২৫৪ পৃষ্ঠায় ২য় খণ্ডটি রয়েছে।', pdf:'https://archive.org/download/esho-arbi-shikhi/%E0%A6%8F%E0%A6%B8%E0%A7%8B%20%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B6%E0%A6%BF%E0%A6%96%E0%A6%BF%20(1).pdf' },
  { t:'এসো আরবি শিখি (খণ্ড ৩)', a:'মাওলানা আবু তাহের মিসবাহ (আদিব সাহেব হুজুর)', d:'এসো আরবি শিখি সিরিজের ৩য় (শেষ) খণ্ড — উন্নত আরবি পাঠ, রচনা ও ব্যাকরণ। দ্রষ্টব্য: অনলাইনে এই বইটি তিন খণ্ড একত্রে বাঁধাই করা একটিমাত্র স্ক্যান হিসেবেই পাওয়া যায়; এই ফাইলের ২৫৫–৪৪৬ পৃষ্ঠায় ৩য় খণ্ডটি রয়েছে।', pdf:'https://archive.org/download/esho-arbi-shikhi/%E0%A6%8F%E0%A6%B8%E0%A7%8B%20%E0%A6%86%E0%A6%B0%E0%A6%AC%E0%A6%BF%20%E0%A6%B6%E0%A6%BF%E0%A6%96%E0%A6%BF%20(1).pdf' },
@@ -253,4 +230,10 @@ var KITAB_EXTRA = [
  { t:'তাফসিরে জালালাইন খণ্ড ৩', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-3%29.pdf' },
  { t:'তাফসিরে জালালাইন খণ্ড ৪', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-4%29.pdf' },
  { t:'তাফসিরে জালালাইন খণ্ড ৫', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-5%29.pdf' },
- { t:'তাফসিরে জালালাইন খণ্ড ৬', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Taf
+ { t:'তাফসিরে জালালাইন খণ্ড ৬', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-6%29.pdf' },
+ { t:'তাফসিরে জালালাইন খণ্ড ৭', a:'জালালুদ্দিন মহল্লি ও জালালুদ্দিন সুয়ুতি (রহ.)', d:'দুই জালালুদ্দিনের রচিত সংক্ষিপ্ত ও প্রসিদ্ধ তাফসির — মাদরাসায় বহুল পঠিত।', pdf:'https://archive.org/download/Tafsir-Jalalain-Bangla/Tafsir%20Jalalain%20Bangla%20%28Part-7%29.pdf' },
+ { t:'হেদায়েতুন নাহু', a:'সরফ-নাহুর প্রসিদ্ধ কিতাব', d:'আরবি ব্যাকরণ (নাহু) শেখার প্রসিদ্ধ কিতাব — বাংলা ব্যাখ্যাসহ।', pdf:'https://archive.org/download/HedayatunNahuBangla/Hedayatun%20Nahu%20Bangla.pdf' },
+ { t:'কাফিয়া', a:'ইবনে হাজিব (রহ.)', d:'ইবনে হাজিবের নাহুর বিখ্যাত মতন — ব্যাকরণের গভীর অধ্যয়নের ভিত্তি।', pdf:'https://archive.org/download/kawmi/K-Kafia%5BAlmodina.com%5D_text.pdf' },
+ { t:'মিযানুস সরফ', a:'সরফের প্রাথমিক কিতাব', d:'আরবি সরফ (শব্দরূপ) শেখার প্রাথমিক কিতাব — প্রশ্নোত্তরে সাজানো।', pdf:'https://archive.org/download/proshnottore-mizanus-sorof-eleyas-salman/proshnottore-mizanus-sorof-eleyas-salman%20.pdf' },
+ { t:'তালিমুল ইসলাম', a:'মুফতি কিফায়াতুল্লাহ (রহ.)', d:'ঈমান, ইবাদত ও আখলাকের প্রাথমিক শিক্ষার প্রসিদ্ধ বই — প্রশ্নোত্তর আকারে।', pdf:'https://archive.org/download/madrasah_201610/talimul%20islam.pdf' },
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ১', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বি
