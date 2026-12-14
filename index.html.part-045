@@ -1,207 +1,4 @@
- <= 0) { say('সদকার পরিমাণ লিখুন'); return; }
-    var rows = sadLoad();
-    rows.push({ id: Date.now() + '-' + Math.floor(Math.random() * 1e6), d: d, a: a, n: n });
-    lsSet(KEY_SADAQAH, rows);
-    byId('geSadAmt').value = ''; byId('geSadNote').value = '';
-    sadRender();
-    say('সদকা খাতায় যোগ হয়েছে — আল্লাহ কবুল করুন');
-  });
-  led.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-ge-sad-del]');
-    if (!b) return;
-    var id = b.getAttribute('data-ge-sad-del');
-    lsSet(KEY_SADAQAH, sadLoad().filter(function (r) { return String(r.id) !== id; }));
-    sadRender();
-    say('খাতা থেকে মুছে ফেলা হয়েছে');
-  });
-  sadRender();
-
-  /* ---- যাকাত বছর-তারিখ ---- */
-  var zy = document.createElement('div');
-  zy.className = 'card ge-card';
-  zy.id = 'geZakYear';
-  zy.innerHTML =
-    '<div class="ge-head">' + IC.cal + '<h3>যাকাতের বছর-তারিখ</h3></div>' +
-    '<p class="ge-sub">যেদিন আপনার সম্পদ প্রথম নিসাব পরিমাণ হয়েছে, সেই তারিখটি বসান। ' +
-    'প্রতি হিজরি বছর সেই একই তারিখে যাকাতের হিসাব করতে হয় — এখানে পরের তারিখ ও বাকি দিন দেখা যাবে।</p>' +
-    '<div class="zform"><label>নিসাব পূর্ণ হওয়ার তারিখ<input type="date" id="geZyDate" /></label></div>' +
-    '<p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap">' +
-    '<button type="button" class="btn gold" id="geZySave">তারিখ রাখুন</button>' +
-    '<button type="button" class="btn ghost" id="geZyClear">মুছে ফেলুন</button></p>' +
-    '<div id="geZyOut"></div>';
-  sub.appendChild(zy);
-
-  function zyRender() {
-    var out = byId('geZyOut');
-    var saved = lsGet(KEY_ZAKYEAR, null);
-    if (!saved || !saved.start) {
-      out.innerHTML = '<p class="ge-note">এখনো তারিখ রাখা হয়নি। তারিখ রাখলে যাকাতের দিন ভুলে যাওয়ার ভয় থাকবে না, ইনশাআল্লাহ।</p>';
-      return;
-    }
-    byId('geZyDate').value = saved.start;
-    var p = saved.start.split('-');
-    var start = new Date(+p[0], +p[1] - 1, +p[2]);
-    var hStart = (typeof hijriOf === 'function') ? hijriOf(start) : null;
-    if (!hStart) {
-      out.innerHTML = '<p class="ge-note">হিজরি তারিখ হিসাব করা যায়নি — তারিখটি আবার বসান।</p>';
-      return;
-    }
-    /* next Hijri anniversary (same month+day) on/after today,
-       strictly after the start date itself */
-    var now = new Date();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var found = null;
-    for (var i = 0; i < 420; i++) {
-      var dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-      if (dt <= start) continue;
-      var h = hijriOf(dt);
-      var hit = h && h.month === hStart.month && h.year > hStart.year &&
-        (h.day === hStart.day || (hStart.day === 30 && h.day === 29 &&
-          (function () { var tm = hijriOf(new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1));
-            return tm && tm.month !== h.month; })()));
-      if (hit) { found = { date: dt, away: i, h: h }; break; }
-    }
-    var head = '<p style="margin:12px 0 0">নিসাব পূর্ণ হয়েছিল: <b>' + fmtDateBn(saved.start) + '</b>' +
-      ' (' + hijriLabel(start) + ')</p>';
-    if (!found) { out.innerHTML = head; return; }
-    var when = found.away === 0 ? 'আজই যাকাতের তারিখ — আজই হিসাব করে যাকাত আদায় করুন।'
-      : found.away === 1 ? 'আগামীকাল যাকাতের তারিখ।'
-      : 'আর ' + BN(found.away) + ' দিন বাকি।';
-    out.innerHTML = head +
-      '<p class="ge-big">পরের যাকাতের তারিখ: ' +
-      BN(found.date.getDate()) + ' ' + BN_MONTHS_G[found.date.getMonth()] + ' ' +
-      BN(found.date.getFullYear()) + '</p>' +
-      '<p style="margin:0">(' + hijriLabel(found.date) + ') — <b>' + when + '</b></p>' +
-      '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য সম্পদের ২.৫% যাকাত দিতে হবে — ' +
-      'উপরের যাকাত হিসাবের ঘরগুলো দিয়ে হিসাব করুন। আগাম যাকাত দেওয়াও জায়েজ। ' +
-      'এই তারিখটি শুধু মনে করিয়ে দেওয়ার জন্য; সম্পদ মাঝপথে নিসাবের নিচে নেমে গেলে আলেমের পরামর্শ নিন।</p>';
-  }
-  byId('geZySave').addEventListener('click', function () {
-    var v = byId('geZyDate').value;
-    if (!v) { say('তারিখ বেছে নিন'); return; }
-    lsSet(KEY_ZAKYEAR, { start: v });
-    zyRender();
-    say('যাকাতের তারিখ রাখা হয়েছে');
-  });
-  byId('geZyClear').addEventListener('click', function () {
-    try { localStorage.removeItem(KEY_ZAKYEAR); } catch (e) {}
-    byId('geZyDate').value = '';
-    zyRender();
-  });
-  zyRender();
-
-  /* ---- ফিতরা সহায়ক (item-wise; fills the existing calculator) ---- */
-  var FITRA_ITEMS = [
-    { id: 'rice', t: 'চাল', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
-    { id: 'wheat', t: 'গম / আটা', kg: 1.64, note: 'অর্ধ সা’ ≈ ১.৬৪ কেজি (হানাফি মতে)' },
-    { id: 'date', t: 'খেজুর', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
-    { id: 'barley', t: 'যব', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' }
-  ];
-  var ft = document.createElement('div');
-  ft.className = 'card ge-card';
-  ft.id = 'geFitra';
-  ft.innerHTML =
-    '<div class="ge-head">' + IC.hand + '<h3>ফিতরা — পণ্য ধরে হিসাবের সহায়ক</h3></div>' +
-    '<p class="ge-sub">কোন পণ্যের দামে ফিতরা দেবেন তা বেছে, প্রতি কেজির বাজারদাম লিখুন — ' +
-    'জনপ্রতি পরিমাণ বের হয়ে যাবে। তারপর চাইলে উপরের মূল ফিতরা হিসাবে বসিয়ে দিন।</p>' +
-    '<div class="chips" id="geFtChips">' + FITRA_ITEMS.map(function (it) {
-      return '<button type="button" class="chip" data-ge-ft-item="' + it.id + '">' + it.t + '</button>';
-    }).join('') + '</div>' +
-    '<p class="ge-note" id="geFtNote" style="margin-top:8px"></p>' +
-    '<div class="zform" style="margin-top:10px">' +
-    '<label>প্রতি কেজির দাম (৳)<input type="number" min="0" id="geFtPrice" placeholder="যেমন: ৭০" /></label>' +
-    '<label>পরিবারের সদস্য সংখ্যা<input type="number" min="1" id="geFtCount" placeholder="যেমন: ৫" /></label>' +
-    '</div>' +
-    '<div id="geFtOut"></div>' +
-    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geFtFill">উপরের ফিতরা হিসাবে বসান</button></p>';
-  sub.appendChild(ft);
-
-  var ftState = lsGet(KEY_FITRA, { item: 'rice', price: '', count: '' }) || {};
-  function ftItem() {
-    for (var i = 0; i < FITRA_ITEMS.length; i++) {
-      if (FITRA_ITEMS[i].id === ftState.item) return FITRA_ITEMS[i];
-    }
-    return FITRA_ITEMS[0];
-  }
-  function ftRender() {
-    var it = ftItem();
-    var chips = ft.querySelectorAll('[data-ge-ft-item]');
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].classList.toggle('ge-chip-on', chips[i].getAttribute('data-ge-ft-item') === it.id);
-      chips[i].setAttribute('aria-pressed',
-        chips[i].getAttribute('data-ge-ft-item') === it.id ? 'true' : 'false');
-    }
-    byId('geFtNote').textContent = it.t + ': জনপ্রতি ' + it.note + '।';
-    var price = parseFloat(byId('geFtPrice').value) || 0;
-    var count = parseInt(byId('geFtCount').value, 10) || 0;
-    var per = price * it.kg;
-    byId('geFtOut').innerHTML = (price > 0)
-      ? '<p class="ge-big">জনপ্রতি ফিতরা: ' + fmtTaka(per) + '</p>' +
-        (count > 0 ? '<p style="margin:0">' + BN(count) + ' জনের মোট: <b>' + fmtTaka(per * count) + '</b></p>' : '') +
-        '<p class="ge-note">বাজারদাম যাচাই করে লিখুন — কম করে হিসাব করবেন না। ঈদের নামাজের আগেই আদায় করুন।</p>'
-      : '<p class="ge-note">প্রতি কেজির দাম লিখলেই জনপ্রতি ফিতরা দেখা যাবে।</p>';
-    lsSet(KEY_FITRA, { item: it.id, price: byId('geFtPrice').value, count: byId('geFtCount').value });
-    return { per: per, count: count };
-  }
-  if (ftState.price) byId('geFtPrice').value = ftState.price;
-  if (ftState.count) byId('geFtCount').value = ftState.count;
-  ft.addEventListener('click', function (e) {
-    var chip = e.target.closest('[data-ge-ft-item]');
-    if (chip) { ftState.item = chip.getAttribute('data-ge-ft-item'); ftRender(); }
-  });
-  byId('geFtPrice').addEventListener('input', ftRender);
-  byId('geFtCount').addEventListener('input', ftRender);
-  byId('geFtFill').addEventListener('click', function () {
-    var r = ftRender();
-    if (!(r.per > 0)) { say('আগে প্রতি কেজির দাম লিখুন'); return; }
-    var fPer = byId('fPer'), fCount = byId('fCount'), fCalc = byId('fCalc');
-    if (fPer) fPer.value = Math.round(r.per);
-    if (fCount && r.count > 0) fCount.value = r.count;
-    if (fCalc) fCalc.click();
-    if (fPer) fPer.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    say('উপরের ফিতরা হিসাবে বসানো হয়েছে');
-  });
-  ftRender();
-}
-
-/* ============================================================
-   27. ক্যামেরা কিবলা (AR) — card in #view-qibla
-   Camera starts ONLY on tap (getUserMedia, rear camera).
-   Overlay arrow rotates by (qiblaBearing - deviceHeading);
-   when the phone faces the Qibla the arrow points up and turns
-   green. Auto-stops when leaving the qibla view. Nothing is
-   recorded or uploaded — the stream never leaves the device.
-   ============================================================ */
-var arStream = null, arTimer = null, arRotShown = null;
-function arStop(silent) {
-  if (arTimer) { clearInterval(arTimer); arTimer = null; }
-  if (arStream) {
-    arStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
-    arStream = null;
-  }
-  var wrap = byId('geArWrap'), video = byId('geArVideo');
-  if (video) { try { video.pause(); video.srcObject = null; } catch (e) {} }
-  if (wrap) wrap.style.display = 'none';
-  var btn = byId('geArBtn');
-  if (btn) btn.innerHTML = IC.cam + ' ক্যামেরা কিবলা চালু করুন';
-  arRotShown = null;
-  if (!silent) say('ক্যামেরা কিবলা বন্ধ করা হয়েছে');
-}
-function arTick() {
-  if (typeof currentView !== 'undefined' && currentView !== 'qibla') { arStop(true); return; }
-  if (!arStream) return;
-  var c = (typeof curLoc === 'function') ? curLoc() : null;
-  if (!c || typeof qiblaBearing !== 'function') return;
-  var b = qiblaBearing(c.lat, c.lng);
-  var heading = (typeof deviceHeading !== 'undefined') ? deviceHeading : null;
-  var arrow = byId('geArArrow'), bar = byId('geArBar'), kaaba = byId('geArKaaba');
-  if (!arrow || !bar) return;
-  if (heading === null || heading === undefined || isNaN(heading)) {
-    arrow.style.transform = 'rotate(' + b + 'deg)';
-    arrow.classList.remove('ge-aligned');
-    if (kaaba) kaaba.textContent = 'কিবলা ' + BN(Math.round(b)) + '° (উত্তর থেকে)';
-    bar.innerHTML = '<span>কম্পাস চালু নেই — উপরের <b>“কম্পাস চালু করুন”</b> বোতাম চাপুন, ' +
-      'তাহলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</span>';
+তাহলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</span>';
     return;
   }
   var rel = b - heading;
@@ -481,7 +278,24 @@ try {
     ['টিল','#04262B','#0B5563','#BFEFFF'],
     ['সাদা-কালো','#111111','#333333','#FFFFFF']
   ];
-  var wpBody = '<div class="card"><h3 style="margin-top:0">ওয়ালপেপার বানান</h3>' +
+  var WP_GALLERY = [];
+  for (var _wi = 1; _wi <= 40; _wi++){
+    WP_GALLERY.push('assets/wallpapers/wp' + (_wi < 10 ? '0' : '') + _wi + '.webp');
+  }
+  var wpGallery = '<div class="card"><h3 style="margin-top:0">তৈরি ওয়ালপেপার (৪০টি)</h3>' +
+    '<p class="sub">পছন্দের ছবিতে চাপ দিন — বড় করে দেখা যাবে, তারপর ডাউনলোড বা শেয়ার করুন। ডাউনলোড করে গ্যালারি থেকে ওয়ালপেপার সেট করুন।</p>' +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:100%;box-sizing:border-box">' +
+    WP_GALLERY.map(function(src, i){
+      return '<button type="button" class="gf-wp-thumb" data-wp="' + i + '" style="padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:none;cursor:pointer;min-width:0;max-width:100%">' +
+        '<img loading="lazy" alt="ওয়ালপেপার ' + (i + 1) + '" src="' + src + '" style="display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover" /></button>';
+    }).join('') + '</div></div>' +
+    '<div id="gfWpModal" class="hidden" style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;max-width:100vw;overflow:hidden">' +
+    '<img id="gfWpModalImg" alt="ওয়ালপেপার" style="max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:14px;object-fit:contain" />' +
+    '<p style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0 0;max-width:100%">' +
+    '<button class="btn gold" id="gfWpGalDl" type="button">ডাউনলোড করুন</button>' +
+    '<button class="btn" id="gfWpGalShare" type="button">শেয়ার করুন</button>' +
+    '<button class="btn" id="gfWpGalClose" type="button">বন্ধ করুন</button></p></div>';
+  var wpBody = wpGallery + '<div class="card"><h3 style="margin-top:0">ওয়ালপেপার বানান</h3>' +
     '<p class="sub">আয়াত/হাদিসের বাণী দিয়ে ফোনের ওয়ালপেপার ছবি তৈরি করুন — ডাউনলোড করে ওয়ালপেপার হিসেবে সেট করুন।</p>' +
     '<div class="zform"><label>বাণী<select id="gfWpQuote">' +
     QUOTES.map(function(q,i){ return '<option value="' + i + '">' + esc(q[0]) + '</option>'; }).join('') +
@@ -585,6 +399,68 @@ try {
   /* Success toast only after a real render (inside gfWpRender). */
   if (_wpMake) _wpMake.addEventListener('click', function(){ gfWpRender(true); });
   if (_wpDl) _wpDl.addEventListener('click', gfWpDownload);
+  /* --- 1.0.8 wallpaper gallery --- */
+  var _wpGalIdx = 0;
+  function gfWpGalOpen(i){
+    _wpGalIdx = i;
+    var m = $('gfWpModal'), im = $('gfWpModalImg');
+    if (!m || !im) return;
+    im.src = WP_GALLERY[i];
+    m.classList.remove('hidden');
+  }
+  function gfWpGalCloseFn(){
+    var m = $('gfWpModal');
+    if (m) m.classList.add('hidden');
+  }
+  function gfWpGalBlob(){
+    return fetch(WP_GALLERY[_wpGalIdx]).then(function(r){
+      if (!r.ok) throw new Error('fetch');
+      return r.blob();
+    });
+  }
+  function gfWpGalSave(shareOnly){
+    var name = 'muslim-path-wallpaper-' + (_wpGalIdx + 1) + '.webp';
+    gfWpGalBlob().then(function(blob){
+      var file = null;
+      try { file = new File([blob], name, { type: 'image/webp' }); } catch(e){}
+      var can = false;
+      try { can = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch(e2){}
+      if (can && navigator.share){
+        navigator.share({ files: [file], title: 'ইসলামিক ওয়ালপেপার' }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          if (!shareOnly) gfWpGalAnchor(blob, name);
+        });
+        return;
+      }
+      if (shareOnly){ toast('শেয়ার করা যায়নি — ডাউনলোড করে শেয়ার করুন'); return; }
+      gfWpGalAnchor(blob, name);
+    }).catch(function(){
+      /* direct anchor fallback to the bundled asset */
+      var a = document.createElement('a');
+      a.href = WP_GALLERY[_wpGalIdx];
+      a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('ডাউনলোড শুরু হয়েছে — গ্যালারি থেকে ওয়ালপেপার সেট করুন');
+    });
+  }
+  function gfWpGalAnchor(blob, name){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('ডাউনলোড শুরু হয়েছে — গ্যালারি থেকে ওয়ালপেপার সেট করুন');
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.gf-wp-thumb') : null;
+    if (t){ gfWpGalOpen(+t.getAttribute('data-wp') || 0); return; }
+    if (e.target && e.target.id === 'gfWpGalClose') gfWpGalCloseFn();
+    if (e.target && e.target.id === 'gfWpGalDl') gfWpGalSave(false);
+    if (e.target && e.target.id === 'gfWpGalShare') gfWpGalSave(true);
+    if (e.target && e.target.id === 'gfWpModal') gfWpGalCloseFn();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') gfWpGalCloseFn();
+  });
   document.addEventListener('change', function(e){
     if (e.target && (e.target.id === 'gfWpQuote' || e.target.id === 'gfWpTheme')) gfWpRender(false);
   });

@@ -1,464 +1,4 @@
-: 1; });
-      if (s.periods.length > 240) s.periods = s.periods.slice(-240);
-      save('excused', s); renderExcused(); renderDetailed();
-      toast('বিরতির তারিখ যোগ হয়েছে');
-    });
-    var del = byId('gcExcDelLast');
-    if (del) del.addEventListener('click', function () {
-      var s = excusedLoad();
-      s.periods.pop();
-      save('excused', s); renderExcused(); renderDetailed();
-      toast('শেষ রেকর্ডটি মুছে ফেলা হয়েছে');
-    });
-  }
-  function initExcused() {
-    var card = mountCard('view-amal', 'gc-excused-card', '');
-    if (!card) return;
-    card.classList.add('gc-discreet');
-    onShow('view-amal', renderExcused);
-    renderExcused();
-  }
-
-  /* ---------- 15) detailed prayer tracker ---------- */
-  var DETAIL_STATUS = [
-    { k: 'jamaat', t: 'জামাতে' }, { k: 'ontime', t: 'সময়মতো' },
-    { k: 'late', t: 'দেরিতে' }, { k: 'qaza', t: 'কাযা পড়েছি' },
-    { k: 'missed', t: 'বাদ গেছে' }
-  ];
-  var DETAIL_REASONS = [
-    { k: 'ghum', t: 'ঘুম' }, { k: 'kaj', t: 'কাজ/ব্যস্ততা' },
-    { k: 'osustho', t: 'অসুস্থতা' }, { k: 'onno', t: 'অন্য কারণ' }
-  ];
-  var PRAYED_STATUS = { jamaat: 1, ontime: 1, late: 1, qaza: 1 };
-  var detailDateKey = null; /* selected day; null = today */
-  function detailLoad() {
-    var s = load('prayerdetail', null) || {};
-    if (!s.days || typeof s.days !== 'object') s.days = {};
-    return s;
-  }
-  function detailDay(st, key) {
-    var d = st.days[key];
-    return (d && typeof d === 'object') ? d : {};
-  }
-  /* Prayed? Detailed status wins; for today, fall back to the app's
-     own tracker booleans so ticks made in the amal card above count. */
-  function detailPrayed(st, key, waqt) {
-    var rec = detailDay(st, key)[waqt];
-    if (rec && rec.s) return !!PRAYED_STATUS[rec.s];
-    if (key === todayKey()) {
-      try { return !!(window.tracker && window.tracker[waqt]); } catch (e) {}
-    }
-    return false;
-  }
-  function detailStreak(st) {
-    var streak = 0, excusedSkipped = 0;
-    var day = parseKey(todayKey());
-    for (var i = 0; i < 370; i++) {
-      var key = dateKey(day);
-      if (isExcusedDay(key)) { excusedSkipped++; day = addDays(day, -1); continue; }
-      var all = WAQTS.every(function (w) { return detailPrayed(st, key, w.k); });
-      if (all) { streak++; day = addDays(day, -1); continue; }
-      if (i === 0) { day = addDays(day, -1); continue; } /* today still in progress */
-      break;
-    }
-    return { streak: streak, excusedSkipped: excusedSkipped };
-  }
-  function renderDetailed() {
-    var card = byId('gc-detail-card'); if (!card) return;
-    var st = detailLoad();
-    var selKey = detailDateKey || todayKey();
-    var selDate = parseKey(selKey) || nowHere();
-    var isToday = selKey === todayKey();
-    var excused = isExcusedDay(selKey);
-    var dayRec = detailDay(st, selKey);
-    var t = timesFor(selDate);
-
-    var rows = WAQTS.map(function (w) {
-      var rec = dayRec[w.k] || {};
-      var trackerDone = false;
-      if (isToday) { try { trackerDone = !!(window.tracker && window.tracker[w.k]); } catch (e) {} }
-      var chips = DETAIL_STATUS.map(function (s) {
-        return '<button type="button" class="gc-chip gc-chip-sm" data-gc-dstatus="' + w.k + ':' + s.k +
-          '" aria-pressed="' + (rec.s === s.k) + '">' + s.t + '</button>';
-      }).join('');
-      var reasonHtml = '';
-      if (rec.s === 'late' || rec.s === 'missed' || rec.s === 'qaza') {
-        reasonHtml = '<div class="gc-chips" style="margin-top:8px" aria-label="কারণ (ঐচ্ছিক)">' +
-          '<span class="gc-tm" style="align-self:center">কারণ:</span>' +
-          DETAIL_REASONS.map(function (r) {
-            return '<button type="button" class="gc-chip gc-chip-sm" data-gc-dreason="' + w.k + ':' + r.k +
-              '" aria-pressed="' + (rec.r === r.k) + '">' + r.t + '</button>';
-          }).join('') + '</div>';
-      }
-      return '<div style="padding:10px 0; border-top:1px solid var(--line)">' +
-        '<div class="gc-row"><b class="gc-grow">' + waqtName(w.k, selDate) +
-        (t ? ' <span class="gc-tm" style="font-weight:400">' + fmtT(t[w.k]) + '</span>' : '') + '</b>' +
-        (!rec.s && trackerDone ? '<span class="gc-badge gc-on">পড়েছি ✓</span>' : '') +
-        (rec.s && PRAYED_STATUS[rec.s] ? '<span class="gc-badge gc-on">পড়েছি ✓</span>' : '') +
-        (rec.s === 'missed' ? '<span class="gc-badge gc-warn">বাদ</span>' : '') +
-        '</div>' +
-        '<div class="gc-chips" style="margin-top:8px">' + chips + '</div>' + reasonHtml + '</div>';
-    }).join('');
-
-    /* Month statistics for the selected day's month. */
-    var y = selDate.getFullYear(), m = selDate.getMonth();
-    var today = parseKey(todayKey());
-    var lastDay = new Date(y, m + 1, 0).getDate();
-    var upto = (y === today.getFullYear() && m === today.getMonth()) ? today.getDate() : lastDay;
-    var denomDays = 0, prayed = 0, jamaat = 0, missed = 0;
-    for (var d = 1; d <= upto; d++) {
-      var key = dateKey(new Date(y, m, d));
-      if (new Date(y, m, d) > today) break;
-      if (isExcusedDay(key)) continue;
-      denomDays++;
-      var recs = detailDay(st, key);
-      WAQTS.forEach(function (w) {
-        if (detailPrayed(st, key, w.k)) prayed++;
-        if (recs[w.k] && recs[w.k].s === 'jamaat') jamaat++;
-        if (recs[w.k] && recs[w.k].s === 'missed') missed++;
-      });
-    }
-    var denom = denomDays * 5;
-    var pct = denom ? Math.round(prayed / denom * 100) : 0;
-    var jamaatPct = prayed ? Math.round(jamaat / prayed * 100) : 0;
-    var streakInfo = detailStreak(st);
-
-    card.innerHTML =
-      '<div class="gc-head"><h3>' + ic('list') + ' বিস্তারিত নামাজ ট্র্যাকার</h3>' +
-        (streakInfo.streak ? '<span class="gc-badge gc-on">ধারাবাহিক ' + bn(streakInfo.streak) + ' দিন</span>' : '') + '</div>' +
-      '<p class="gc-sub">প্রতি ওয়াক্ত কীভাবে পড়লেন — জামাতে, সময়মতো, দেরিতে, নাকি কাযা — তা লিখে রাখুন। ' +
-      'উপরের আমল ট্র্যাকারের সঙ্গে হিসাব মিলে থাকবে।</p>' +
-      '<div class="gc-row">' +
-        '<button type="button" class="btn ghost" id="gcDetailPrev">‹ আগের দিন</button>' +
-        '<b class="gc-grow" style="text-align:center">' + bnDate(selDate) + (isToday ? ' (আজ)' : '') + '</b>' +
-        '<button type="button" class="btn ghost" id="gcDetailNext"' + (isToday ? ' disabled' : '') + '>পরের দিন ›</button>' +
-      '</div>' +
-      (excused ? '<p class="gc-note">এই দিনটি বিরতি হিসেবে চিহ্নিত — পরিসংখ্যান ও ধারাবাহিকতায় ধরা হবে না।</p>' : '') +
-      rows +
-      '<hr class="gc-hr">' +
-      '<p class="gc-sub" style="margin-top:0"><b>' + BN_MONTHS_G[m] + ' ' + bn(y) + ' — মাসের হিসাব</b>' +
-      (denomDays ? ' (' + bn(denomDays) + ' দিনের হিসাব, বিরতির দিন বাদে)' : '') + '</p>' +
-      '<div class="gc-stats">' +
-        '<div class="gc-stat"><b>' + bn(pct) + '%</b><span>নামাজ আদায়</span></div>' +
-        '<div class="gc-stat"><b>' + bn(jamaatPct) + '%</b><span>জামাতের হার</span></div>' +
-        '<div class="gc-stat"><b>' + bn(prayed) + '/' + bn(denom) + '</b><span>মোট ওয়াক্ত</span></div>' +
-        '<div class="gc-stat"><b>' + bn(missed) + '</b><span>বাদ গেছে</span></div>' +
-      '</div>' +
-      '<div class="gc-bar-lbl"><span>মাসের অগ্রগতি</span><b>' + bn(pct) + '%</b></div>' +
-      '<div class="gc-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="gc-note">জামাতে নামাজের সওয়াব একাকী নামাজের চেয়ে ২৭ গুণ বেশি (সহিহ বুখারি: ৬৪৫)। ' +
-      'আগের দিনের হিসাব বদলাতে "আগের দিন" চাপ দিয়ে সেই দিনে যান। হিসাব শুধু আপনার ফোনেই থাকে।</p>';
-
-    var prev = byId('gcDetailPrev'), next = byId('gcDetailNext');
-    if (prev) prev.addEventListener('click', function () {
-      detailDateKey = dateKey(addDays(selDate, -1)); renderDetailed();
-    });
-    if (next) next.addEventListener('click', function () {
-      var nd = addDays(selDate, 1);
-      detailDateKey = dateKey(nd) >= todayKey() ? null : dateKey(nd);
-      renderDetailed();
-    });
-  }
-  function initDetailed() {
-    var card = mountCard('view-amal', 'gc-detail-card', '');
-    if (!card) return;
-    card.addEventListener('click', function (e) {
-      var sBtn = e.target.closest('[data-gc-dstatus]');
-      var rBtn = e.target.closest('[data-gc-dreason]');
-      if (!sBtn && !rBtn) return;
-      var st = detailLoad();
-      var selKey = detailDateKey || todayKey();
-      st.days[selKey] = st.days[selKey] || {};
-      if (sBtn) {
-        var p = sBtn.getAttribute('data-gc-dstatus').split(':');
-        var cur = st.days[selKey][p[0]] || {};
-        if (cur.s === p[1]) delete st.days[selKey][p[0]]; /* tap again to clear */
-        else st.days[selKey][p[0]] = { s: p[1], r: cur.r || '' };
-        /* Sync today's app tracker booleans without breaking renderAmal. */
-        if (selKey === todayKey()) {
-          try {
-            if (window.tracker) {
-              var rec = st.days[selKey][p[0]];
-              window.tracker[p[0]] = !!(rec && PRAYED_STATUS[rec.s]);
-            }
-          } catch (err) {}
-        }
-      } else {
-        var q = rBtn.getAttribute('data-gc-dreason').split(':');
-        var rec2 = st.days[selKey][q[0]] || {};
-        rec2.r = (rec2.r === q[1]) ? '' : q[1];
-        st.days[selKey][q[0]] = rec2;
-      }
-      /* keep history bounded (~2 years) */
-      var cutoff = dateKey(addDays(nowHere(), -730));
-      Object.keys(st.days).forEach(function (d) { if (d < cutoff) delete st.days[d]; });
-      save('prayerdetail', st);
-      renderDetailed();
-      if (selKey === todayKey()) {
-        try { if (typeof window.renderAmal === 'function') window.renderAmal(); } catch (err) {}
-        try { if (typeof window.renderTracker === 'function') window.renderTracker(); } catch (err) {}
-      }
-    });
-    onShow('view-amal', renderDetailed);
-    /* Reflect ticks made in the amal card above (renderAmal rewrites
-       #amalBody) without touching the tracker ourselves. */
-    try {
-      var amalBody = byId('amalBody');
-      if (amalBody) {
-        var pending = false;
-        new MutationObserver(function () {
-          if (pending) return; pending = true;
-          setTimeout(function () { pending = false; renderDetailed(); }, 60);
-        }).observe(amalBody, { childList: true });
-      }
-    } catch (e) {}
-    renderDetailed();
-  }
-
-  /* ============================================================
-     19) সুন্নত রোজার ক্যালেন্ডার ও ট্র্যাকার  (card in #view-ramadan)
-     Next 60 days: সোম/বৃহস্পতি, আইয়ামে বীজ (১৩–১৫ হিজরি),
-     আশুরা (৯–১০ মুহাররম), আরাফা (৯ জিলহজ), শাওয়ালের ৬,
-     শাবান (বিশেষ করে ১৫ শাবান)। ঈদ ও তাশরিকের দিন বাদ।
-     ============================================================ */
-  function sunnahFastLoad() {
-    var s = load('sunnahfast', null) || {};
-    if (!s.done || typeof s.done !== 'object') s.done = {};
-    return s;
-  }
-  function sunnahFastReasons(date) {
-    var h = hijri(date);
-    if (!h) return null; /* hijri unavailable: caller shows a note */
-    /* Days on which fasting is forbidden — never list them. */
-    if (h.monthNum === 10 && h.day === 1) return [];            /* ঈদুল ফিতর */
-    if (h.monthNum === 12 && h.day >= 10 && h.day <= 13) return []; /* ঈদুল আজহা + তাশরিক */
-    if (h.monthNum === 9) return [];                            /* রমজান: ফরজ রোজার মাস */
-    var reasons = [];
-    var wd = date.getDay();
-    if (wd === 1) reasons.push('সোমবারের রোজা');
-    if (wd === 4) reasons.push('বৃহস্পতিবারের রোজা');
-    if (h.day >= 13 && h.day <= 15) reasons.push('আইয়ামে বীজ (' + bn(h.day) + ' ' + h.month + ')');
-    if (h.monthNum === 1 && (h.day === 9 || h.day === 10)) {
-      reasons.push(h.day === 10 ? 'আশুরা (১০ মুহাররম)' : 'আশুরার আগের দিন (৯ মুহাররম)');
-    }
-    if (h.monthNum === 12 && h.day === 9) reasons.push('আরাফার দিন (৯ জিলহজ)');
-    if (h.monthNum === 12 && h.day >= 1 && h.day <= 8) reasons.push('জিলহজের প্রথম দশক');
-    if (h.monthNum === 10 && h.day >= 2 && h.day <= 7) reasons.push('শাওয়ালের ছয় রোজা');
-    else if (h.monthNum === 10) reasons.push('শাওয়ালের ছয় রোজা (মাসের মধ্যে যেকোনো ৬ দিন)');
-    if (h.monthNum === 8 && h.day === 15) reasons.push('১৫ শাবান');
-    else if (h.monthNum === 8) reasons.push('শাবান মাসের রোজা');
-    return reasons;
-  }
-  function renderSunnahFast() {
-    var card = byId('gc-sunnahfast-card'); if (!card) return;
-    var st = sunnahFastLoad();
-    var today = parseKey(todayKey());
-    var rows = [], hijriOk = true;
-    var monthKept = 0, monthListed = 0;
-    for (var i = 0; i < 60; i++) {
-      var date = addDays(today, i);
-      var reasons = sunnahFastReasons(date);
-      if (reasons === null) { hijriOk = false; reasons = []; }
-      if (!reasons.length) continue;
-      var key = dateKey(date);
-      var kept = !!st.done[key];
-      var h = hijri(date);
-      if (date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear()) {
-        monthListed++; if (kept) monthKept++;
-      }
-      var t = timesFor(date);
-      rows.push(
-        '<button type="button" class="gc-check" data-gc-fast="' + key + '" aria-pressed="' + kept + '">' +
-          '<span class="gc-box">' + IC.check + '</span>' +
-          '<span class="gc-nm">' + bnDate(date) + (i === 0 ? ' — আজ' : '') +
-            '<small>' + esc(reasons.join(' • ')) +
-            (h ? ' • ' + bn(h.day) + ' ' + h.month + ' ' + bn(h.year) + ' হিজরি' : '') +
-            (t ? ' • সাহরি শেষ ' + fmtShort(t.fajr - 10 / 60) + ', ইফতার ' + fmtShort(t.maghrib) : '') +
-            '</small></span>' +
-          '<span class="gc-tm">' + (kept ? 'রেখেছি ✓' : 'রোজা রাখুন') + '</span>' +
-        '</button>');
-    }
-    /* This month's kept count includes days already past. */
-    var keptThisMonth = 0;
-    Object.keys(st.done).forEach(function (key) {
-      var d = parseKey(key);
-      if (st.done[key] && d && d.getMonth() === today.getMonth() && d.getFullYear() === today.getFullYear()) keptThisMonth++;
-    });
-    card.innerHTML =
-      '<div class="gc-head"><h3>' + ic('moon') + ' সুন্নত রোজার ক্যালেন্ডার</h3>' +
-        '<span class="gc-badge">এ মাসে রেখেছেন ' + bn(keptThisMonth) + 'টি</span></div>' +
-      '<p class="gc-sub">আগামী ৬০ দিনের সুন্নত ও নফল রোজার দিন — সোম ও বৃহস্পতিবার, আইয়ামে বীজ (প্রতি হিজরি মাসের ১৩–১৫), ' +
-      'আশুরা, আরাফা, শাওয়ালের ছয় ও শাবান মাসের রোজা। রোজা রাখলে দিনটিতে টিক দিয়ে রাখুন। ' +
-      'ঈদের দিন ও তাশরিকের দিনে (১১–১৩ জিলহজ) রোজা রাখা নিষিদ্ধ, তাই সেগুলো তালিকায় নেই।</p>' +
-      (hijriOk ? '' : '<p class="gc-note">হিজরি তারিখ হিসাব করা যাচ্ছে না, তাই শুধু সোম ও বৃহস্পতিবার দেখানো হচ্ছে।</p>') +
-      (rows.length ? rows.join('') : '<p class="gc-sub">আগামী ৬০ দিনে তালিকাভুক্ত কোনো দিন পাওয়া যায়নি।</p>') +
-      '<p class="gc-src">সূত্র: রাসূলুল্লাহ ﷺ সোম ও বৃহস্পতিবার রোজা রাখতেন (সুনানে তিরমিজি: ৭৪৫)। ' +
-      'প্রতি মাসে তিন দিন (আইয়ামে বীজ) রোজা সারা বছর রোজার সমান (সহিহ বুখারি: ১৯৮১)। ' +
-      'আশুরার রোজায় আগের বছরের গুনাহ মাফের আশা করা যায় (সহিহ মুসলিম: ১১৬২)। ' +
-      'আরাফার রোজায় আগের ও পরের বছরের গুনাহ মাফের আশা (সহিহ মুসলিম: ১১৬২)। ' +
-      'রমজানের পর শাওয়ালের ছয় রোজা সারা বছর রোজার সমান (সহিহ মুসলিম: ১১৬৪)। ' +
-      'শাবান মাসে রাসূলুল্লাহ ﷺ বেশি রোজা রাখতেন (সহিহ বুখারি: ১৯৬৯)। ' +
-      'হিজরি তারিখ বাংলাদেশের চাঁদ দেখার হিসাব অনুযায়ী, এক দিন এদিক-সেদিক হতে পারে।</p>';
-  }
-  function initSunnahFast() {
-    var card = mountCard('view-ramadan', 'gc-sunnahfast-card', '');
-    if (!card) return;
-    card.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-gc-fast]'); if (!b) return;
-      var key = b.getAttribute('data-gc-fast');
-      var st = sunnahFastLoad();
-      if (st.done[key]) delete st.done[key]; else st.done[key] = true;
-      var cutoff = dateKey(addDays(nowHere(), -730));
-      Object.keys(st.done).forEach(function (d) { if (d < cutoff) delete st.done[d]; });
-      save('sunnahfast', st);
-      renderSunnahFast();
-      if (st.done[key]) toast('রোজা রাখা লেখা হয়েছে — আল্লাহ কবুল করুন');
-    });
-    onShow('view-ramadan', renderSunnahFast);
-    renderSunnahFast();
-  }
-
-  /* ============================================================
-     26) মুহাসাবা — দৈনিক আত্মহিসাব  (sub-muhasaba, tile: সেবা)
-     ============================================================ */
-  var MUHASABA_DEFAULTS = [
-    { id: 'fajr-jamaat', t: 'ফজর জামাতে পড়েছি' },
-    { id: 'panch-waqt', t: 'পাঁচ ওয়াক্ত নামাজ সময়মতো পড়েছি' },
-    { id: 'quran', t: 'কুরআন তিলাওয়াত করেছি' },
-    { id: 'zikir', t: 'সকাল-সন্ধ্যার যিকির করেছি' },
-    { id: 'ghibat', t: 'গীবত ও মিথ্যা থেকে বেঁচে থেকেছি' },
-    { id: 'parents', t: 'পিতামাতার খেদমত / খোঁজখবর নিয়েছি' },
-    { id: 'sadaka', t: 'সদকা বা কারো উপকার করেছি' },
-    { id: 'chokh', t: 'চোখ ও জিহ্বা হেফাজত করেছি' }
-  ];
-  var muhasabaDateKey = null; /* selected day; null = today */
-  function muhasabaLoad() {
-    var s = load('muhasaba', null) || {};
-    if (!Array.isArray(s.items) || !s.items.length) s.items = MUHASABA_DEFAULTS.slice();
-    if (!s.days || typeof s.days !== 'object') s.days = {};
-    return s;
-  }
-  function muhasabaDayScore(st, key) {
-    var day = st.days[key] || {};
-    var done = 0;
-    st.items.forEach(function (it) { if (day.checks && day.checks[it.id]) done++; });
-    return { done: done, total: st.items.length, pct: st.items.length ? Math.round(done / st.items.length * 100) : 0 };
-  }
-  function renderMuhasaba() {
-    var body = byId('gc-muhasaba-body'); if (!body) return;
-    var st = muhasabaLoad();
-    var selKey = muhasabaDateKey || todayKey();
-    var selDate = parseKey(selKey) || nowHere();
-    var isToday = selKey === todayKey();
-    var day = st.days[selKey] || {};
-    var checks = day.checks || {};
-    var score = muhasabaDayScore(st, selKey);
-
-    var itemsHtml = st.items.map(function (it) {
-      var on = !!checks[it.id];
-      return '<div class="gc-row" style="border-top:1px solid var(--line)">' +
-        '<button type="button" class="gc-check gc-grow" style="border-top:0" data-gc-mcheck="' + esc(it.id) + '" aria-pressed="' + on + '">' +
-          '<span class="gc-box">' + IC.check + '</span><span class="gc-nm">' + esc(it.t) + '</span>' +
-        '</button>' +
-        (it.custom ? '<button type="button" class="gc-del" data-gc-mdel="' + esc(it.id) + '">মুছুন</button>' : '') +
-      '</div>';
-    }).join('');
-
-    /* Last 7 days (ending today) summary. */
-    var weekHtml = '', weekDone = 0, weekTotal = 0;
-    for (var i = 6; i >= 0; i--) {
-      var d = addDays(parseKey(todayKey()), -i);
-      var key = dateKey(d);
-      var sc = muhasabaDayScore(st, key);
-      weekDone += sc.done; weekTotal += sc.total;
-      weekHtml += '<div class="gc-day' + (i === 0 ? ' gc-today' : '') + '"><b>' + bn(sc.pct) + '%</b>' +
-        '<span>' + BN_WEEKDAYS[d.getDay()].replace('বার', '') + ' ' + bn(d.getDate()) + '</span></div>';
-    }
-    var weekPct = weekTotal ? Math.round(weekDone / weekTotal * 100) : 0;
-
-    body.innerHTML =
-      '<div class="card">' +
-        '<div class="gc-row">' +
-          '<button type="button" class="btn ghost" id="gcMuPrev">‹ আগের দিন</button>' +
-          '<b class="gc-grow" style="text-align:center">' + bnDate(selDate) + (isToday ? ' (আজ)' : '') + '</b>' +
-          '<button type="button" class="btn ghost" id="gcMuNext"' + (isToday ? ' disabled' : '') + '>পরের দিন ›</button>' +
-        '</div>' +
-        '<p class="gc-sub" style="margin-top:10px">দিন শেষে নিজের হিসাব নিজেই নিন — যেসব আমল হয়েছে, টিক দিন। ' +
-        'হযরত উমর (রা.) বলেছেন: "তোমাদের হিসাব নেওয়ার আগেই নিজেদের হিসাব নাও।" (সুনানে তিরমিজি: ২৪৫৯)</p>' +
-        itemsHtml +
-        '<div class="gc-bar-lbl"><span>আজকের স্কোর — ' + bn(score.done) + '/' + bn(score.total) + 'টি আমল</span><b>' + bn(score.pct) + '%</b></div>' +
-        '<div class="gc-bar"><i style="width:' + score.pct + '%"></i></div>' +
-        '<label class="gc-field" style="margin-top:16px">দিনের নোট (ঐচ্ছিক)' +
-          '<small>আজকের ভুল, শিক্ষা বা কালকের পরিকল্পনা লিখে রাখুন।</small>' +
-          '<textarea id="gcMuNote" maxlength="1000" placeholder="যেমন: আজ ফজরে দেরি হয়েছে, কাল আগে ঘুমাব ইনশাআল্লাহ…">' + esc(day.note || '') + '</textarea></label>' +
-        '<p style="margin:12px 0 0"><button type="button" class="btn gold" id="gcMuNoteSave">নোট সংরক্ষণ করুন</button></p>' +
-      '</div>' +
-
-      '<div class="card gc-card">' +
-        '<h3 style="margin-top:0">নিজের আমল যোগ করুন</h3>' +
-        '<div class="gc-row">' +
-          '<input class="search gc-grow" style="margin:0" type="text" id="gcMuNew" maxlength="80" placeholder="যেমন: তাহাজ্জুদ পড়েছি, বই পড়েছি…">' +
-          '<button type="button" class="btn" id="gcMuAdd">যোগ করুন</button>' +
-        '</div>' +
-        '<p class="gc-note">যোগ করা আমল উপরের তালিকায় থাকবে; পাশের "মুছুন" দিয়ে যেকোনো সময় বাদ দেওয়া যাবে।</p>' +
-      '</div>' +
-
-      '<div class="card gc-card">' +
-        '<div class="gc-head"><h3>সপ্তাহের হিসাব</h3><span class="gc-badge">গড় ' + bn(weekPct) + '%</span></div>' +
-        '<div class="gc-week">' + weekHtml + '</div>' +
-        '<p class="gc-note">শেষ ৭ দিনের প্রতিদিনের স্কোর। হিসাব শুধু আপনার ফোনেই থাকে — কারো সঙ্গে ভাগ হয় না।</p>' +
-      '</div>';
-
-    var prev = byId('gcMuPrev'), next = byId('gcMuNext');
-    if (prev) prev.addEventListener('click', function () {
-      muhasabaDateKey = dateKey(addDays(selDate, -1)); renderMuhasaba();
-    });
-    if (next) next.addEventListener('click', function () {
-      var nd = addDays(selDate, 1);
-      muhasabaDateKey = dateKey(nd) >= todayKey() ? null : dateKey(nd);
-      renderMuhasaba();
-    });
-  }
-  function muhasabaPrune(st) {
-    var cutoff = dateKey(addDays(nowHere(), -730));
-    Object.keys(st.days).forEach(function (d) { if (d < cutoff) delete st.days[d]; });
-  }
-  function initMuhasaba() {
-    if (!makeSubview('muhasaba', 'মুহাসাবা — দৈনিক আত্মহিসাব',
-      'প্রতিদিনের আমলের নিজের হিসাব নিজে নিন — চেকলিস্ট, দিনের নোট আর সপ্তাহের স্কোর।')) return;
-    var body = byId('gc-muhasaba-body');
-    body.addEventListener('click', function (e) {
-      var st = muhasabaLoad();
-      var selKey = muhasabaDateKey || todayKey();
-      /* Preserve an unsaved note across re-renders (check/add/delete). */
-      var noteEl = byId('gcMuNote');
-      if (noteEl) {
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].note = noteEl.value.slice(0, 1000);
-      }
-      var chk = e.target.closest('[data-gc-mcheck]');
-      if (chk) {
-        var id = chk.getAttribute('data-gc-mcheck');
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].checks = st.days[selKey].checks || {};
-        if (st.days[selKey].checks[id]) delete st.days[selKey].checks[id];
-        else st.days[selKey].checks[id] = true;
-        muhasabaPrune(st); save('muhasaba', st); renderMuhasaba();
-        return;
-      }
-      var del = e.target.closest('[data-gc-mdel]');
-      if (del) {
-        var did = del.getAttribute('data-gc-mdel');
-        st.items = st.items.filter(function (it) { return it.id !== did; });
-        save('muhasaba', st); renderMuhasaba();
-        toast('আমলটি তালিকা থেকে বাদ দেওয়া হয়েছে');
-        return;
-      }
-      if (e.target.closest('#gcMuNoteSave')) {
-        var note = byId('gcMuNote');
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].note = note ? note.value.slice(0, 1000) : '';
-        muhasabaPrune(st); save('muhasaba', st);
+st);
         toast('নোট সংরক্ষণ করা হয়েছে');
         return;
       }
@@ -725,4 +265,176 @@
     ['প্রথম মুয়াজ্জিন কে ছিলেন?', 'বিলাল ইবনে রাবাহ (রা.)।'],
     ['"আল-আমিন" উপাধি কেন দেওয়া হয়েছিল?', 'সততা ও আমানতদারির জন্য মক্কাবাসীরা এই উপাধি দেন।'],
     ['মদিনার আগের নাম কী ছিল?', 'ইয়াসরিব।'],
-    ['কিবলা কোন সনে কাবার দিকে পরি
+    ['কিবলা কোন সনে কাবার দিকে পরিবর্তিত হয়?', '২ হিজরিতে।'],
+    ['উহুদে শহিদ হন রাসূলুল্লাহ ﷺ-এর কোন চাচা?', 'হামজা ইবনে আবদুল মুত্তালিব (রা.)।'],
+    ['দারুল আরকাম কী ছিল?', 'গোপন দাওয়াতের সময় মুসলিমদের মিলন ও শিক্ষার কেন্দ্র।'],
+    ['তায়েফ থেকে ফেরার পথে রাসূলুল্লাহ ﷺ কী করেন?', 'আল্লাহর কাছে বিনীত দোয়া করেন এবং তায়েফবাসীর জন্য হিদায়াত কামনা করেন।'],
+    ['আকাবার বাইআত কাদের সঙ্গে হয়েছিল?', 'মদিনা (ইয়াসরিব) থেকে আগত প্রতিনিধিদের সঙ্গে।'],
+    ['মসজিদে নববি কোথায় নির্মিত হয়?', 'মদিনায়, হিজরতের পরপরই।'],
+    ['খায়বার বিজয় কোন সনে?', '৭ হিজরিতে।'],
+    ['"আমুল হুযন" বলতে কোন বছর বোঝায়?', 'খাদিজা (রা.) ও আবু তালিবের ইন্তেকালের বছর (আনুমানিক নবুওয়াতের ১০ম বছর)।'],
+    ['রাসূলুল্লাহ ﷺ-এর দাফন কোথায় হয়?', 'মদিনায় আয়েশা (রা.)-এর ঘরে, যেখানে তিনি ইন্তেকাল করেন।']
+  ];
+
+  /* Seerah expansion (Khalilur, 2026-12-14): chapters by period,
+     character, family and last days — fuller detail, sources,
+     আনুমানিক where dates are disputed. No images. */
+  var SEERAH_CHAPTERS = [
+    ['প্রথম অধ্যায়: জন্ম ও শৈশব (আনুমানিক ৫৭০–৫৭৬ খ্রি.)',
+     'হাতির বছরে (আমুল ফিল) রবিউল আউয়াল মাসে মক্কায় জন্ম; জন্মের তারিখ নিয়ে মতভেদ আছে, প্রসিদ্ধ মত ১২ রবিউল আউয়াল। পিতা আবদুল্লাহ জন্মের আগেই ইন্তেকাল করেন। আরবের প্রথা অনুযায়ী শিশুকালে বনু সাদ গোত্রে হালিমা সাদিয়ার (রা.) কাছে দুধপান ও লালন-পালন। মা আমিনা তাঁকে নিয়ে মদিনায় মামাবাড়ি যান; ফেরার পথে আবওয়ায় মায়ের ইন্তেকাল (আনুমানিক ৬ বছর বয়সে)। এরপর দাদা আবদুল মুত্তালিব, তাঁর ইন্তেকালের পর চাচা আবু তালিবের তত্ত্বাবধান। ছোটবেলায় মেষ চরাতেন — নবীদের সাধারণ অভ্যাস ছিল মেষ চরানো (সহিহ বুখারি: ২২৬২)।'],
+    ['দ্বিতীয় অধ্যায়: যৌবন ও বিবাহ (আনুমানিক ৫৮২–৬১০ খ্রি.)',
+     'কিশোর বয়সে চাচার সঙ্গে বাণিজ্য সফরে সিরিয়া যান। সততা ও আমানতদারির জন্য মক্কাবাসী উপাধি দেয় "আল-আমিন"। ২৫ বছর বয়সে খাদিজা বিনতে খুওয়াইলিদের (রা.) সঙ্গে বিবাহ; তিনি ছিলেন সম্ভ্রান্ত ও ধনাঢ্য ব্যবসায়ী নারী। হিলফুল ফুজুল নামক সেবামূলক চুক্তিতে অংশ নেন, যার উদ্দেশ্য ছিল মজলুমের পাশে দাঁড়ানো। ৩৫ বছর বয়সে কাবা সংস্কারের সময় হাজরে আসওয়াদ বসানো নিয়ে গোত্রগুলোর বিবাদে তাঁর প্রজ্ঞাপূর্ণ সমাধানে রক্তপাত এড়ানো যায়। নবুওয়াতের আগে হেরা গুহায় নির্জনে ইবাদত ও চিন্তায় সময় কাটাতেন।'],
+    ['তৃতীয় অধ্যায়: মক্কি জীবন — নবুওয়াত ও দাওয়াত (৬১০–৬২২ খ্রি.)',
+     '৪০ বছর বয়সে হেরা গুহায় প্রথম ওহি নাযিল হয়: "ইকরা বিসমি রাব্বিকাল্লাজি খালাক" (সূরা আল-আলাক: ১–৫)। প্রথম ঈমান আনেন খাদিজা (রা.); পুরুষদের মধ্যে আবু বকর (রা.), শিশুদের মধ্যে আলি (রা.), মুক্তদাসদের মধ্যে যায়েদ (রা.)। তিন বছর গোপন দাওয়াত, তারপর সাফা পাহাড় থেকে প্রকাশ্য আহ্বান। কুরাইশের বিরোধিতা, উপহাস ও নির্যাতন বাড়তে থাকে; দুর্বল মুসলিমদের একদল হাবশায় হিজরত করেন। বনু হাশিমের ওপর তিন বছরের সামাজিক বয়কট (শিআবে আবু তালিব)। আমুল হুযনে (দুঃখের বছর) খাদিজা (রা.) ও আবু তালিবের ইন্তেকাল। তায়েফে দাওয়াতে গিয়ে পাথর নিক্ষেপের শিকার হন, তবু তাদের ধ্বংসের দোয়া না করে হিদায়াতের দোয়া করেন। ইসরা ও মিরাজে পাঁচ ওয়াক্ত নামাজ ফরজ হয় (সময় নিয়ে মতভেদ আছে)। আকাবার দুই বাইআতের মাধ্যমে মদিনায় ইসলামের ভিত্তি তৈরি হয়।'],
+    ['চতুর্থ অধ্যায়: হিজরত ও মদিনায় রাষ্ট্র গঠন (১ হিজরি)',
+     'আবু বকরকে (রা.) সঙ্গে নিয়ে মদিনায় হিজরত; সাওর গুহায় তিন রাত অবস্থান — কুরআনে এই ঘটনার উল্লেখ আছে (সূরা আত-তাওবা: ৪০)। মদিনায় পৌঁছে মসজিদে নববি নির্মাণ, মুহাজির ও আনসারের মধ্যে ভ্রাতৃত্ব বন্ধন, এবং মুসলিম-অমুসলিম সবার অধিকার সংরক্ষণে মদিনা সনদ প্রণয়ন। আযানের বিধান চালু হয়। ২ হিজরিতে কিবলা বাইতুল মুকাদ্দাস থেকে কাবার দিকে পরিবর্তিত হয় এবং রমজানের রোজা ফরজ হয়।'],
+    ['পঞ্চম অধ্যায়: মাদানি জীবন — যুদ্ধ ও শান্তি (২–৮ হিজরি)',
+     'বদর (২ হিজরি): ৩১৩ জন মুসলিমের বিজয়; বন্দিদের সঙ্গে মানবিক আচরণ ও মুক্তিপণে শিক্ষাদানের শর্ত। উহুদ (৩ হিজরি): তীরন্দাজদের অবস্থান ছাড়ায় ক্ষতি, হামজা (রা.) শহিদ। বনু নাজিরের বহিষ্কার। খন্দক (৫ হিজরি): সালমান ফারসির (রা.) পরামর্শে পরিখা খনন, সম্মিলিত বাহিনীর ব্যর্থতা। হুদাইবিয়া (৬ হিজরি): আপাত কঠিন শর্তে সন্ধি, যাকে কুরআন "স্পষ্ট বিজয়" বলেছে (সূরা আল-ফাতহ: ১); এরপর শান্তিপূর্ণ দাওয়াতে ইসলাম দ্রুত ছড়িয়ে পড়ে এবং রাজা-শাসকদের কাছে দাওয়াতপত্র পাঠানো হয়। খায়বার (৭ হিজরি) বিজয়। মুতার যুদ্ধে (৮ হিজরি) বাইজেন্টাইনদের মুখোমুখি। মক্কা বিজয় (৮ হিজরি, রমজান): প্রায় রক্তপাতহীন প্রবেশ ও সাধারণ ক্ষমা — "আজ তোমাদের ওপর কোনো অভিযোগ নেই।" এরপর হুনাইন ও তায়েফ।'],
+    ['ষষ্ঠ অধ্যায়: শেষ বছরগুলো (৯–১১ হিজরি)',
+     'তাবুক অভিযান (৯ হিজরি) কঠিন গরম ও অভাবের মধ্যে; পেছনে থেকে যাওয়া তিন সাহাবির তাওবার ঘটনা কুরআনে এসেছে (সূরা আত-তাওবা: ১১৮)। "আমুল উফুদ" — আরবের বিভিন্ন গোত্রের প্রতিনিধিদল মদিনায় এসে ইসলাম গ্রহণ করে। ১০ হিজরিতে বিদায় হজ: আরাফার ময়দানে ঐতিহাসিক খুতবা — জান-মালের পবিত্রতা, নারীর হক, সুদের বিলোপ, বর্ণবৈষম্যের অবসান। সেখানেই নাযিল হয়: "আজ আমি তোমাদের জন্য তোমাদের দ্বীনকে পূর্ণাঙ্গ করলাম" (সূরা আল-মায়িদা: ৩)।'],
+    ['সপ্তম অধ্যায়: শেষ দিনগুলো ও ইন্তেকাল (১১ হিজরি)',
+     'সফর মাসের শেষ দিকে অসুস্থতা শুরু হয়। অসুস্থ অবস্থায়ও নামাজের গুরুত্বের ওসিয়ত করেন এবং আবু বকরকে (রা.) ইমামতি করতে বলেন। শেষ দিনগুলো আয়েশার (রা.) ঘরে কাটান। রবিউল আউয়াল মাসে, সোমবারে ইন্তেকাল করেন — তারিখ নিয়ে মতভেদ আছে, অধিকাংশের মতে ১২ রবিউল আউয়াল। আয়েশার (রা.) ঘরেই দাফন করা হয়, যেখানে তিনি ইন্তেকাল করেন। আবু বকর (রা.) খলিফা নির্বাচিত হন। তাঁর রেখে যাওয়া সম্পদ ছিল সামান্য; তিনি বলতেন, নবীদের সম্পদ উত্তরাধিকার হয় না, যা থাকে তা সদকা (সহিহ বুখারি: ৬৭২৭)।']
+  ];
+  var SEERAH_AKHLAQ = [
+    ['আখলাক ও চরিত্র',
+     'আয়েশা (রা.)-কে তাঁর চরিত্র সম্পর্কে জিজ্ঞেস করা হলে তিনি বলেন: "তাঁর চরিত্র ছিল কুরআন" (সহিহ মুসলিম: ৭৪৬)। আল্লাহ বলেন: "নিশ্চয়ই আপনি মহান চরিত্রের অধিকারী" (সূরা আল-কালাম: ৪) এবং "তোমাদের জন্য আল্লাহর রাসূলের মধ্যে রয়েছে উত্তম আদর্শ" (সূরা আল-আহযাব: ২১)। তিনি কখনো নিজের জন্য প্রতিশোধ নেননি; মক্কা বিজয়ের দিন শত্রুদের সাধারণ ক্ষমা করেন। শিশুদের সালাম দিতেন, তাদের সঙ্গে হাসিমুখে কথা বলতেন। চাকর-বাকরকে কখনো বকা দেননি — আনাস (রা.) দশ বছর সেবা করে বলেছেন, তিনি কখনো "উফ" পর্যন্ত বলেননি (সহিহ মুসলিম: ২৩০৯)।'],
+    ['দয়া ও কোমলতা',
+     'আল্লাহ তাঁকে "বিশ্বজগতের জন্য রহমত" করে পাঠিয়েছেন (সূরা আল-আম্বিয়া: ১০৭)। পশুপাখির প্রতিও দয়ার নির্দেশ দিতেন; অতিরিক্ত বোঝা চাপানো ও প্রাণীকে কষ্ট দেওয়া নিষেধ করেছেন। এতিমের মাথায় হাত বুলিয়ে দিতেন এবং এতিমের অভিভাবকের মর্যাদা বর্ণনা করেছেন (সহিহ বুখারি: ৬০০৫)। অসুস্থকে দেখতে যেতেন, জানাজায় অংশ নিতেন, দাওয়াত কবুল করতেন — ধনী-গরিব সবার।'],
+    ['সততা ও আমানতদারি',
+     'নবুওয়াতের আগেই মক্কাবাসী তাঁকে "আল-আমিন" বলত। হিজরতের রাতেও শত্রুদের আমানত ফেরত দেওয়ার ব্যবস্থা করে যান। ব্যবসায় প্রতারণা কঠোরভাবে নিষেধ করেছেন: "যে প্রতারণা করে, সে আমাদের দলভুক্ত নয়" (সহিহ মুসলিম: ১০২)।'],
+    ['পরিবার ও ঘরোয়া জীবন',
+     'স্ত্রীদের সঙ্গে উত্তম আচরণের ওসিয়ত করেছেন: "তোমাদের মধ্যে সর্বোত্তম সে, যে তার পরিবারের কাছে সর্বোত্তম" (সুনানে তিরমিযি: ৩৮৯৫)। ঘরের কাজে নিজে হাত লাগাতেন — জুতা সেলাই, কাপড়ে তালি, ঘর ঝাড়ু দেওয়ার বর্ণনা এসেছে (সহিহ বুখারি: ৬৭৬)। সন্তানদের মধ্যে কাসিম, আবদুল্লাহ, ইবরাহিম, যায়নাব, রুকাইয়া, উম্মে কুলসুম ও ফাতিমা (রা.)। ফাতিমা (রা.) এলে তিনি উঠে দাঁড়িয়ে স্বাগত জানাতেন। নাতি হাসান-হুসাইনকে (রা.) কোলে নিতেন, পিঠে চড়াতেন।'],
+    ['ইবাদত ও যুহদ (দুনিয়াবিমুখতা)',
+     'রাতে দীর্ঘ তাহাজ্জুদ পড়তেন; পা ফুলে যেত। জিজ্ঞেস করা হলে বলতেন: "আমি কি কৃতজ্ঞ বান্দা হব না?" (সহিহ বুখারি: ১১৩০)। খাবারে কখনো দোষ ধরতেন না; পছন্দ হলে খেতেন, না হলে ছেড়ে দিতেন (সহিহ বুখারি: ৫৪০৯)। তাঁর ঘরে অনেক সময় চুলায় আগুন জ্বলত না, খেজুর ও পানিতেই দিন কাটত (সহিহ বুখারি: ৬৪৫৯)।'],
+    ['নেতৃত্ব ও পরামর্শ',
+     'গুরুত্বপূর্ণ বিষয়ে সাহাবিদের সঙ্গে পরামর্শ করতেন — বদরে পানির কূপের অবস্থান, খন্দকে পরিখা, হুদাইবিয়ায় সন্ধি — সবই পরামর্শের ফল। আল্লাহর নির্দেশ: "কাজে তাদের সঙ্গে পরামর্শ করুন" (সূরা আলে ইমরান: ১৫৯)। ভুল হলে সংশোধন মেনে নিতেন; খেজুর গাছের পরাগায়নের ঘটনায় বলেছেন: "তোমাদের দুনিয়ার বিষয়ে তোমরাই ভালো জানো" (সহিহ মুসলিম: ২৩৬৩)।']
+  ];
+  function mountSeerah() {
+    var host = el('seerahMount');
+    if (!host || el('gdSeerah')) return;
+    var dayIdx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+    var q = DAILY_Q[dayIdx % DAILY_Q.length];
+    var d = document.createElement('div');
+    d.id = 'gdSeerah';
+    d.innerHTML =
+      '<h3 class="gd-h" style="margin-top:0">সীরাত টাইমলাইন ও সাহাবি পরিচিতি</h3>' +
+      '<p class="sub">সূত্র: সীরাতে ইবনে হিশাম, আর-রাহিকুল মাখতুমসহ প্রসিদ্ধ সীরাতগ্রন্থ। যেখানে তারিখে মতভেদ আছে, সেখানে "আনুমানিক" লেখা হয়েছে।</p>' +
+      '<div class="card gd-dailyq"><b>আজকের প্রশ্ন</b><p>' + E(q[0]) + '</p>' +
+      '<button class="btn gold" type="button" id="gdDailyQBtn">উত্তর দেখুন</button>' +
+      '<p class="gd-answer hidden" id="gdDailyQAns">' + E(q[1]) + '</p></div>' +
+      '<div class="seg gd-seg" role="group" aria-label="সীরাত অংশ">' +
+      '<button type="button" data-gd-seerah="time" aria-pressed="true">টাইমলাইন</button>' +
+      '<button type="button" data-gd-seerah="chapter" aria-pressed="false">অধ্যায়</button>' +
+      '<button type="button" data-gd-seerah="akhlaq" aria-pressed="false">আখলাক ও পরিবার</button>' +
+      '<button type="button" data-gd-seerah="sahabi" aria-pressed="false">সাহাবি পরিচিতি</button></div>' +
+      '<div id="gdSeerahTime" class="gd-timeline">' +
+        (function(){ var all=SEERAH.slice(); var pos=[4,5,12,17,19,21,23,25,28,32];
+          SEERAH_EXTRA.forEach(function(x,i){ all.splice(Math.min(pos[i],all.length),0,x); }); return all; })().map(function (s) {
+          return '<div class="gd-tl-item"><span class="gd-tl-year">' + E(s[0]) + '</span><div class="gd-tl-body"><b>' + E(s[1]) + '</b><p>' + E(s[2]) + '</p></div></div>';
+        }).join('') +
+      '</div>' +
+      '<div id="gdSeerahChapter" class="hidden">' +
+        SEERAH_CHAPTERS.map(function (s) {
+          return '<article class="hcard"><h3>' + E(s[0]) + '</h3><p>' + E(s[1]) + '</p></article>';
+        }).join('') +
+      '</div>' +
+      '<div id="gdSeerahAkhlaq" class="hidden">' +
+        SEERAH_AKHLAQ.map(function (s) {
+          return '<article class="hcard"><h3>' + E(s[0]) + '</h3><p>' + E(s[1]) + '</p></article>';
+        }).join('') +
+      '</div>' +
+      '<div id="gdSeerahSahabi" class="hidden">' +
+        SAHABI.map(function (s) {
+          return '<article class="hcard"><h3>' + E(s[0]) + '</h3><p>' + E(s[1]) + '</p></article>';
+        }).join('') +
+      '</div>';
+    host.appendChild(d);
+    el('gdDailyQBtn').addEventListener('click', function () {
+      el('gdDailyQAns').classList.remove('hidden');
+      this.classList.add('hidden');
+    });
+    d.querySelectorAll('[data-gd-seerah]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tab = b.getAttribute('data-gd-seerah');
+        d.querySelectorAll('[data-gd-seerah]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        el('gdSeerahTime').classList.toggle('hidden', tab !== 'time');
+        el('gdSeerahChapter').classList.toggle('hidden', tab !== 'chapter');
+        el('gdSeerahAkhlaq').classList.toggle('hidden', tab !== 'akhlaq');
+        el('gdSeerahSahabi').classList.toggle('hidden', tab !== 'sahabi');
+      });
+    });
+  }
+
+  /* ==========================================================
+     17. কুরআনি আরবি শব্দ ফ্ল্যাশকার্ড (Leitner spaced repetition)
+     Mount: own subview #sub-flashcard + tile in এলেম grid.
+     Word list: research worker's quran-frequent-words-200.json
+     (200 most frequent Quranic words, Bengali translit+meaning).
+     Keys: di_f27_gd_flash (boxes+due), di_f27_gd_flash_shuffle
+     ========================================================== */
+  var QWORDS = [
+    ['وَ','ওয়া','এবং, শপথে'],['ال','আল-','নির্দিষ্টবাচক (the)'],['لِ','লি','জন্য, প্রতি, নিশ্চয়ই'],['مِن','মিন','থেকে, হতে, কিছু'],
+    ['فَ','ফা','অতঃপর, তাই, এবং'],['مَا','মা','কী, যা'],['بِ','বি','দিয়ে, দ্বারা, মধ্যে'],['لَا','লা','না, নয়'],
+    ['فِي','ফী','মধ্যে, ভিতরে'],['إِنَّ','ইন্না','নিশ্চয়ই, অবশ্যই'],['الَّذِي','আল্লাযী','যে, যিনি, যা'],['عَلَى','আলা','উপর, উপরে'],
+    ['هُمْ','হুম','তারা, তাদের'],['إِلَى','ইলা','দিকে, প্রতি, পর্যন্ত'],['أَن','আন','যে, যাতে'],['إِلَّا','ইল্লা','ছাড়া, ব্যতীত, কেবল'],
+    ['ذَٰلِك','যালিক','ঐ, সেই'],['هُوَ','হুয়া','সে, তিনি, তা'],['عَن','আন','থেকে, সম্পর্কে, দূরে'],['إِذَا','ইযা','যখন, যখনই'],
+    ['قَد','ক্বাদ','নিশ্চয়ই, ইতিমধ্যে'],['كُلّ','কুল্ল','সব, প্রত্যেক'],['لَم','লাম','না (অতীতে)'],['ثُمَّ','ছুম্মা','তারপর, এরপর'],
+    ['هَٰذَا','হাযা','এই, এটি'],['أَو','আও','অথবা'],['بَيْن','বাইন','মাঝে, মধ্যে'],['قَبْل','ক্বাবল','আগে, পূর্বে'],
+    ['إِذ','ইয','যখন, যে সময়ে'],['أُولَٰٓئِك','উলাইক','তারা, ঐ সকল'],['لَو','লাও','যদি, যদি হতো'],['بَعْد','বা\'দ','পরে, এরপর'],
+    ['عِنْد','ইন্দ','কাছে, নিকটে, সাথে'],['مَع','মা\'আ','সাথে, সঙ্গে'],['بَعْض','বা\'দ','কিছু, অংশ'],['لَمَّا','লাম্মা','যখন, যখনই'],
+    ['أَيُّهَا','আইয়ুহা','হে, ওহে'],['غَيْر','গাইর','ছাড়া, অন্য, ব্যতীত'],['دُون','দূন','ছাড়া, ব্যতীত, নিচে'],['حَتَّى','হাত্তা','পর্যন্ত, এমনকি'],
+    ['قَالَ','ক্বালা','বললেন/বলা'],['كَانَ','কানা','ছিল/হওয়া'],['آمَنَ','আমানা','ঈমান আনল/বিশ্বাস করা'],['عَلِمَ','আলিমা','জানল/জানা'],
+    ['جَعَلَ','জা\'আলা','বানাল/করা, রাখা'],['كَفَرَ','কাফারা','কুফরি করল/অবিশ্বাস করা'],['جَاءَ','জাআ','আসল/আসা'],['عَمِلَ','আমিলা','কাজ করল/করা'],
+    ['آتَى','আতা','দিল/দেওয়া'],['رَأَى','রাআ','দেখল/দেখা'],['أَتَى','আতা','আসল/আসা'],['شَاءَ','শাআ','চাইল/ইচ্ছা করা'],
+    ['خَلَقَ','খালাক্বা','সৃষ্টি করল/সৃষ্টি করা'],['أَنْزَلَ','আনযালা','নাযিল করল/নামানো'],['كَذَّبَ','কাযযাবা','মিথ্যা বলল/অস্বীকার করা'],['دَعَا','দা\'আ','ডাকল/আহ্বান করা, দোয়া করা'],
+    ['اِتَّقَى','ইত্তাক্বা','তাকওয়া অবলম্বন করল/আল্লাহকে ভয় করা'],['هَدَى','হাদা','হিদায়াত দিল/পথ দেখানো'],['أَرَادَ','আরাদা','চাইল/ইচ্ছা করা'],['اتَّبَعَ','ইত্তাবা\'আ','অনুসরণ করল/মেনে চলা'],
+    ['أَرْسَلَ','আরসালা','পাঠাল/প্রেরণ করা'],['أَخَذَ','আখাযা','নিল/ধরা'],['اِتَّخَذَ','ইত্তাখাযা','গ্রহণ করল/বানিয়ে নেওয়া'],['عَبَدَ','আবাদা','ইবাদত করল/উপাসনা করা'],
+    ['ظَلَمَ','যালামা','যুলুম করল/অন্যায় করা'],['سَأَلَ','সাআলা','জিজ্ঞেস করল/চাওয়া'],['وَجَدَ','ওয়াজাদা','পেল/খুঁজে পাওয়া'],['أَخْرَجَ','আখরাজা','বের করল/বের করা'],
+    ['أَكَلَ','আকালা','খেল/খাওয়া'],['لَيْسَ','লাইসা','নয়, নেই'],['فَعَلَ','ফা\'আলা','করল/কাজ করা'],['نَظَرَ','নাযারা','তাকাল/দেখা, অপেক্ষা করা'],
+    ['ذَكَرَ','যাকারা','স্মরণ করল/উল্লেখ করা'],['قَتَلَ','ক্বাতালা','হত্যা করল'],['خَافَ','খাফা','ভয় পেল/ভয় করা'],['رَجَعَ','রাজা\'আ','ফিরল/ফিরে আসা'],
+    ['تَوَلَّى','তাওয়াল্লা','মুখ ফিরাল/বন্ধু বানাল'],['سَمِعَ','সামি\'আ','শুনল/শোনা'],['أَمَرَ','আমারা','আদেশ দিল'],['دَخَلَ','দাখালা','প্রবেশ করল'],
+    ['جَزَى','জাযা','প্রতিদান দিল'],['أَطَاعَ','আতা\'আ','আনুগত্য করল'],['أَوْحَى','আওহা','ওহী পাঠাল'],['أَلْقَى','আলক্বা','নিক্ষেপ করল/ফেলল'],
+    ['أَشْرَكَ','আশরাকা','শিরক করল/অংশীদার বানাল'],['وَعَدَ','ওয়া\'আদা','ওয়াদা করল/প্রতিশ্রুতি দিল'],['أَنْفَقَ','আনফাক্বা','খরচ করল/দান করল'],['غَفَرَ','গাফারা','ক্ষমা করল'],
+    ['أَضَلَّ','আদাল্লা','পথভ্রষ্ট করল'],['أَحَبَّ','আহাব্বা','ভালোবাসল'],['أَصَابَ','আসাবা','আঘাত করল/আপতিত হলো'],['تَابَ','তাবা','তাওবা করল/ফিরল'],
+    ['نَزَّلَ','নাযযালা','নাযিল করল (ধাপে ধাপে)'],['كَسَبَ','কাসাবা','উপার্জন করল/করল'],['رَزَقَ','রাযাক্বা','রিযিক দিল'],['تَلَا','তালা','তিলাওয়াত করল/পড়ল'],
+    ['نَصَرَ','নাসারা','সাহায্য করল'],['قَضَى','ক্বাদা','ফয়সালা করল/নির্ধারণ করল'],['صَبَرَ','সাবারা','ধৈর্য ধরল'],['جَرَى','জারা','প্রবাহিত হলো'],
+    ['مَسَّ','মাসসা','স্পর্শ করল/আপতিত হলো'],['ضَرَبَ','দারাবা','আঘাত করল/উপমা দিল/ভ্রমণ করল'],['قَاتَلَ','ক্বাতালা','যুদ্ধ করল'],['أَقَامَ','আক্বামা','প্রতিষ্ঠা করল/কায়েম করল'],
+    ['خَرَجَ','খারাজা','বের হলো'],['ضَلَّ','দাল্লা','পথভ্রষ্ট হলো'],['بَعَثَ','বা\'আছা','উঠাল/পাঠাল'],['تَذَكَّرَ','তাযাক্কারা','উপদেশ গ্রহণ করল/চিন্তা করল'],
+    ['أَحْيَا','আহইয়া','জীবন দিল/পুনরুজ্জীবিত করল'],['أَهْلَكَ','আহলাকা','ধ্বংস করল'],['اِفْتَرَى','ইফতারা','মিথ্যা রচনা করল'],['زَادَ','যাদা','বাড়াল/বৃদ্ধি পেল'],
+    ['كَتَبَ','কাতাবা','লিখল/বিধান দিল'],['عَقَلَ','আক্বালা','বুদ্ধি খাটাল/বোঝা'],['ظَنَّ','যান্না','ধারণা করল/মনে করল'],['نَبَّأَ','নাব্বাআ','সংবাদ দিল/জানাল'],
+    ['شَكَرَ','শাকারা','কৃতজ্ঞ হলো/শুকরিয়া করল'],['حَكَمَ','হাকামা','বিচার করল/শাসন করল'],['وَذَرَ','ওয়াযারা','ছেড়ে দিল'],['شَهِدَ','শাহিদা','সাক্ষ্য দিল/উপস্থিত হলো'],
+    ['اللَّه','আল্লাহ','আল্লাহ'],['رَبّ','রাব্ব','রব, মালিক, প্রতিপালক'],['أَرْض','আরদ','পৃথিবী, জমিন'],['يَوْم','ইয়াওম','দিন, সময়'],
+    ['قَوْم','ক্বাওম','জাতি, সম্প্রদায়, লোক'],['آيَة','আয়াহ','নিদর্শন, আয়াত, অলৌকিক'],['رَسُول','রাসূল','রাসূল, বার্তাবাহক'],['عَذَاب','আযাব','শাস্তি, আযাব'],
+    ['نَفْس','নাফস','প্রাণ, আত্মা, নিজ'],['شَيْء','শাই\'','জিনিস, বস্তু, কিছু'],['كِتَاب','কিতাব','কিতাব, গ্রন্থ'],['حَقّ','হাক্বক্ব','সত্য, অধিকার, প্রাপ্য'],
+    ['نَاس','নাস','মানুষ, মানবজাতি'],['مُؤْمِن','মু\'মিন','মুমিন, বিশ্বাসী'],['خَيْر','খাইর','কল্যাণ, ভালো, উত্তম'],['سَبِيل','সাবীল','পথ, রাস্তা'],
+    ['أَمْر','আমর','বিষয়, কাজ, আদেশ'],['عَلِيم','আলীম','সর্বজ্ঞ, সব জানেন'],['إِلَٰه','ইলাহ','ইলাহ, উপাস্য'],['جَنَّة','জান্নাহ','জান্নাত, বাগান'],
+    ['نَار','নার','আগুন, জাহান্নাম'],['مُوسَى','মূসা','মূসা (আ.)'],['قَلْب','ক্বালব','হৃদয়, অন্তর'],['عَبْد','আবদ','বান্দা, দাস, ইবাদতকারী'],
+    ['كَافِرُون','কাফিরূন','কাফিরগণ, অবিশ্বাসীরা'],['ظَالِم','যালিম','যালিম, অন্যায়কারী'],['أَهْل','আহল','পরিবার, লোকজন'],['يَد','ইয়াদ','হাত, ক্ষমতা'],
+    ['عَظِيم','আযীম','মহান, বিশাল'],['مُبِين','মুবীন','স্পষ্ট, প্রকাশ্য'],['رَحِيم','রাহীম','পরম দয়ালু'],['دُنْيَا','দুনইয়া','দুনিয়া, পার্থিব জীবন'],
+    ['رَحْمَة','রাহমাহ','রহমত, দয়া'],['عِلْم','ইলম','জ্ঞান'],['أَجْر','আজর','প্রতিদান, পুরস্কার, মজুরি'],['عَزِيز','আযীয','মহাপরাক্রমশালী, সম্মানিত'],
+    ['حَكِيم','হাকীম','প্রজ্ঞাময়'],['دِين','দীন','দ্বীন, জীবনবিধান, বিচার'],['قَوْل','ক্বাওল','কথা, বক্তব্য'],['غَفُور','গাফূর','অতি ক্ষমাশীল'],
+    ['مَلَك','মালাক','ফেরেশতা'],['مَثَل','মাছাল','উপমা, দৃষ্টান্ত'],['شَيْطَان','শাইতান','শয়তান'],['وَلِيّ','ওয়ালী','অভিভাবক, রক্ষক, বন্ধু'],
+    ['مَال','মাল','সম্পদ, ধন'],['هُدًى','হুদা','হিদায়াত, পথনির্দেশ'],['فَضْل','ফাদল','অনুগ্রহ, দয়া, মর্যাদা'],['لَيْل','লাইল','রাত'],
+    ['صَلَاة','সালাহ','সালাত, নামায, দরূদ'],['أَوَّل','আওয়াল','প্রথম'],['أَكْثَر','আকছার','অধিকাংশ, বেশি'],['أَصْحَاب','আসহাব','সঙ্গীগণ, লোকজন'],
+    ['جَهَنَّم','জাহান্নাম','জাহান্নাম'],['زَوْج','যাওজ','সঙ্গী, স্বামী/স্ত্রী, জোড়া'],['حَيَاة','হায়াত','জীবন'],['ذِكْر','যিকর','স্মরণ, যিকর, উপদেশ'],
+    ['نَبِيّ','নাবী','নবী, বার্তাবাহক'],['أَخ','আখ','ভাই'],['خَالِد','খালিদ','চিরস্থায়ী, অবস্থানকারী'],['فِرْعَوْن','ফিরআওন','ফিরআওন'],
+    ['أَحَد','আহাদ','এক, কেউ'],['عَالَمِين','আলামীন','জগৎসমূহ, সৃষ্টিজগৎ'],['أَلِيم','আলীম','যন্ত্রণাদায়ক'],['وَجْه','ওয়াজহ','মুখ, চেহারা, সত্তা'],
+    ['إِنْسَان','ইনসান','মানুষ'],['عَمَل','আমাল','কাজ, আমল'],['بَيِّنَة','বাইয়িনাহ','স্পষ্ট প্রমাণ'],['قِيَامَة','ক্বিয়ামাহ','কিয়ামত, পুনরুত্থান'],
+    ['قُرْآن','কুরআন','কুরআন, তিলাওয়াত'],['قَلِيل','ক্বালীল','অল্প, সামান্য'],['إِبْرَاهِيم','ইবরাহীম','ইবরাহীম (আ.)'],['يَمِين','ইয়ামীন','ডান হাত, শপথ'],
+    ['بَيْت','বাইত','ঘর, গৃহ'],['صَالِح','সালিহ','সৎ, নেককার'],['أُمَّة','উম্মাহ','উম্মত, জাতি, সময়কাল'],['ابْن','ইবন','পুত্র, ছেলে'],
+    ['كَثِير','কাছীর','অনেক, বেশি'],['صَالِحَات','সালিহাত','সৎকাজসমূহ'],['صَادِق','সাদিক্ব','সত্যবাদী'],['نَذِير','নাযীর','সতর্ককারী']
+  ];
+  var FLASH_KEY = 'di_f27_gd_flash';
+  var flashState = store(FLASH_KEY) || { box: {}, due: {} };
+  var flashQueue = [], flashPos = 0, flashFlipped = false, flashShuffle = !!store('di_f27_gd_flash_shuffle');
+  var BOX_DAYS = [0, 0, 1, 3, 7, 14]; /* box 1..5 -> days until due again */
+  function flashSave() { store(FLASH_KEY, flashState); }
+  function flashBuildQueue() {
+    var now = Date.now(), due = [], fresh = [], later = [];
+    QWORDS.forEach(function (w, i) {
+      var b = flashState.box[i] || 0;
+      if (!b) fresh.push(i);
+      else if ((flashState.due[i] || 0) <= now) due.push(i);
+      else later.push(i);
+    });
+    due.sort(function (a, b) { return (flashState.box[a] || 0) - (flashState.box[b] || 

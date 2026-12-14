@@ -1,1467 +1,995 @@
-্কতা ================= */
-safeInit('qibla-accuracy', function(){
-  var view = $('view-qibla'), msg = $('compassMsg');
-  if (!view || !msg) return;
-  var box = el('div', '',
-    '<p style="text-align:center;margin:12px 0 0;font-weight:700">' +
-    '<span class="afx-dot" id="afxQiblaDot"></span><span id="afxQiblaLbl">কম্পাসের নির্ভুলতা: কম্পাস চালু করুন</span></p>' +
-    '<div class="afx-warn" id="afxQiblaWarn" style="display:none"></div>');
-  msg.parentNode.insertBefore(box, msg.nextSibling);
-  var samples = [], jumps = [], lastHeading = null, lastAt = 0;
-  var lastAccuracy = null, sawAbsolute = false, sawRelativeOnly = false, redSince = 0;
-  function angDiff(a, b){ return ((a - b + 540) % 360) - 180; }
-  function paint(){
-    var dot = $('afxQiblaDot'), lbl = $('afxQiblaLbl'), warn = $('afxQiblaWarn');
-    var now = Date.now();
-    samples = samples.filter(function(s){ return now - s.t < 2500; });
-    jumps = jumps.filter(function(t){ return now - t < 5000; });
-    var hasData = samples.length >= 3;
-    var stats = afxHeadingStats(samples.map(function(s){ return s.h; }));
-    var level = afxQiblaLevel({
-      hasData:hasData, accuracy:lastAccuracy, sd:stats.sd,
-      jumps:jumps.length, absolute: sawAbsolute ? true : (sawRelativeOnly ? false : undefined)
-    });
-    dot.className = 'afx-dot' + (level === 'grey' ? '' : ' afx-dot-' + level);
-    var text = {
-      grey:'কম্পাসের নির্ভুলতা: কম্পাস চালু করুন',
-      green:'কম্পাসের নির্ভুলতা: ভালো — এই দিকের ওপর ভরসা করা যায়',
-      yellow:'কম্পাসের নির্ভুলতা: মাঝারি — ফোনটি স্থির ধরে আবার দেখুন',
-      red:'কম্পাসের নির্ভুলতা: কম — দিক ভুল হতে পারে'
-    }[level];
-    lbl.textContent = text;
-    if (level === 'red'){
-      if (!redSince) redSince = now;
-      if (now - redSince > 1200){
-        warn.style.display = '';
-        warn.innerHTML = '<b>চুম্বকীয় বাধা থাকতে পারে।</b> ধাতব জিনিস, চুম্বক, স্পিকার ও ' +
-          'বৈদ্যুতিক তার থেকে দূরে যান। তারপর ফোনটা ইংরেজি ৮-আকৃতিতে কয়েকবার ঘুরিয়ে ' +
-          'কম্পাস ঠিক করুন, ফোনটি সমতল ধরে স্থির হয়ে আবার দিক দেখুন।';
-      }
-    } else {
-      redSince = 0;
-      warn.style.display = 'none';
-    }
-  }
-  function onOrient(e){
-    var h = null;
-    if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)){
-      h = e.webkitCompassHeading;
-      if (typeof e.webkitCompassAccuracy === 'number') lastAccuracy = e.webkitCompassAccuracy;
-      sawAbsolute = true;
-    } else if (e.alpha !== null && e.alpha !== undefined){
-      h = 360 - e.alpha;
-      if (e.type === 'deviceorientationabsolute' || e.absolute === true) sawAbsolute = true;
-      else if (!sawAbsolute) sawRelativeOnly = true;
-    }
-    if (h === null || isNaN(h)) return;
-    h = ((h % 360) + 360) % 360;
-    var now = Date.now();
-    if (lastHeading !== null && now - lastAt < 300 && Math.abs(angDiff(h, lastHeading)) > 40)
-      jumps.push(now);
-    lastHeading = h; lastAt = now;
-    samples.push({ h:h, t:now });
-    if (samples.length > 60) samples.shift();
-  }
-  window.addEventListener('deviceorientationabsolute', onOrient);
-  window.addEventListener('deviceorientation', onOrient);
-  setInterval(paint, 400);
-  paint();
-});
-})();
-</script>
-
-
-<script>
-/* ===== 1.0.3 features group A ===== */
-/* ============================================================
-   Muslim Path — Group A (Quran features), single IIFE.
-   Paste into a <script> block at the END of <body> (after every
-   existing script), with groupA.css.txt in a <style> block.
-   Features: 2 খতম প্ল্যানার · 3 হিফজ মোড · 14 পড়ার স্ট্রিক ও
-   দৈনিক লক্ষ্য · 21 বিষয়ভিত্তিক আয়াত সংগ্রহ · 25 অটোস্ক্রল রিডার.
-   Mounts (create-if-absent, shared with other groups):
-     #f27QuranCards  — after .qchips inside #quranListWrap
-     #f27ReaderTools — after .reader-head inside #readerWrap
-   Storage keys (prefix di_f27_): di_f27_khatm_v1,
-     di_f27_readlog_v1, di_f27_topics_v1, di_f27_reader_v1.
-   No home tile needed; everything lives in the Quran section.
-   ============================================================ */
-(function () {
-'use strict';
-var ROOT = (typeof window !== 'undefined') ? window : globalThis;
-if (ROOT.__f27GroupA) return;
-ROOT.__f27GroupA = true;
-
-/* ================= pure logic (node-testable) ================= */
-/* Ayah count per surah (standard Madani count, sums to 6236).
-   Used for global-ayah math before/without QURAN data; when QURAN
-   is loaded its own cnt values agree with these. */
-var COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
-var TOTAL_AYAHS = 6236, TOTAL_PAGES = 604, TOTAL_JUZ = 30;
-var CUM = [], _acc = 0, _ci;
-for (_ci = 0; _ci < COUNTS.length; _ci++) { CUM.push(_acc); _acc += COUNTS[_ci]; }
-/* First ayah of each juz as [surahIdx0, ayahIdx0] (standard). */
-var JUZ_STARTS = [[0,0],[1,141],[1,252],[2,92],[3,23],[3,147],[4,81],[5,110],[6,87],[7,40],[8,92],[10,5],[11,52],[14,0],[16,0],[17,74],[20,0],[22,0],[24,20],[26,55],[28,45],[32,30],[35,27],[38,31],[40,46],[45,0],[50,30],[57,0],[66,0],[77,0]];
-var JUZ_G = JUZ_STARTS.map(function (p) { return CUM[p[0]] + p[1] + 1; });
-
-function gOf(si, ai) { return CUM[si] + ai + 1; }              /* 1-based global */
-function refOfG(g) {                                            /* -> {si, ai} 0-based */
-  g = Math.max(1, Math.min(TOTAL_AYAHS, g | 0));
-  var si = 0;
-  while (si < 113 && CUM[si + 1] < g) si++;
-  return { si: si, ai: g - CUM[si] - 1 };
-}
-function juzOfG(g) {
-  var j = 0;
-  while (j < 29 && JUZ_G[j + 1] <= g) j++;
-  return j + 1;
-}
-function pageOfG(g) { /* approximate Madani-mushaf page (604 pp.) */
-  return Math.min(TOTAL_PAGES, Math.floor((g - 1) / TOTAL_AYAHS * TOTAL_PAGES) + 1);
-}
-/* Today's khatm portion: remaining ayahs spread over the days
-   left (today included). Missed days shrink daysLeft, so the
-   portion grows by itself — that is the redistribution. */
-function portionFor(remainingAyahs, daysLeft) {
-  if (remainingAyahs <= 0) return 0;
-  return Math.min(remainingAyahs, Math.ceil(remainingAyahs / Math.max(1, daysLeft)));
-}
-function pad2(n) { return (n < 10 ? '0' : '') + n; }
-function dateStrOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-function addDaysStr(s, n) {
-  var p = s.split('-');
-  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
-}
-function diffDaysStr(a, b) { /* b - a, in whole days */
-  var pa = a.split('-'), pb = b.split('-');
-  return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
-}
-/* Streak = consecutive days meeting the goal. Today counts when
-   met; if today is not met yet the streak runs through yesterday
-   (the day is not over, so it is not broken). days: {date: sec}. */
-function streakOf(days, goalMin, today) {
-  var need = goalMin * 60, n = 0, cur = today;
-  if ((days[cur] || 0) < need) cur = addDaysStr(cur, -1);
-  while ((days[cur] || 0) >= need) { n++; cur = addDaysStr(cur, -1); }
-  return n;
-}
-/* Curated topic ayahs — well-known refs only, [surah, ayah] 1-based. */
-var TOPICS = [
-  { id: 'sabr', name: 'ধৈর্য', refs: [[2,153],[2,155],[3,200],[8,46],[39,10]] },
-  { id: 'rizq', name: 'রিজিক', refs: [[11,6],[17,30],[29,60],[51,58],[65,3]] },
-  { id: 'khoma', name: 'ক্ষমা', refs: [[3,134],[7,199],[24,22],[39,53],[42,40]] },
-  { id: 'shukr', name: 'কৃতজ্ঞতা', refs: [[2,152],[14,7],[16,18],[31,12],[55,13]] },
-  { id: 'tawba', name: 'তাওবা', refs: [[2,222],[11,3],[25,70],[39,53],[66,8]] },
-  { id: 'dua', name: 'দোয়া', refs: [[2,186],[7,55],[14,40],[21,87],[40,60]] },
-  { id: 'jannah', name: 'জান্নাত', refs: [[2,25],[3,133],[47,15],[55,46],[76,12]] },
-  { id: 'jahannam', name: 'জাহান্নাম', refs: [[2,24],[4,56],[39,16],[66,6],[78,21]] },
-  { id: 'parents', name: 'পিতামাতা', refs: [[17,23],[17,24],[29,8],[31,14],[46,15]] },
-  { id: 'truth', name: 'সত্যবাদিতা', refs: [[3,17],[5,119],[9,119],[33,70],[49,15]] }
-];
-
-ROOT.__f27GroupAPure = {
-  COUNTS: COUNTS, TOTAL_AYAHS: TOTAL_AYAHS, JUZ_G: JUZ_G, TOPICS: TOPICS,
-  gOf: gOf, refOfG: refOfG, juzOfG: juzOfG, pageOfG: pageOfG,
-  portionFor: portionFor, addDaysStr: addDaysStr, diffDaysStr: diffDaysStr,
-  streakOf: streakOf
-};
-if (typeof document === 'undefined') return; /* node test path */
-
-/* ================= helpers ================= */
-function $(id) { return document.getElementById(id); }
-function B(n) { return (typeof bn === 'function') ? bn(n) : String(n); }
-function E(s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-function T(msg) { if (typeof toast === 'function') toast(msg); }
-function lsGet(key, fallback) {
-  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return (v == null) ? fallback : v; }
-  catch (e) { return fallback; }
-}
-function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-function todayStr() { return dateStrOf(new Date()); }
-var BN_MONTHS_G = ['জানুয়ারি','ফেব্রুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-function fmtDateBn(s) {
-  var p = String(s || '').split('-');
-  if (p.length !== 3) return E(s);
-  return B(+p[2]) + ' ' + BN_MONTHS_G[+p[1]] + ' ' + B(+p[0]);
-}
-function surahName(si) {
-  return (typeof SURA_BN !== 'undefined' && SURA_BN[si]) ? SURA_BN[si] : ('সূরা ' + B(si + 1));
-}
-function refLabel(si, ai) { return 'সূরা ' + surahName(si) + ', আয়াত ' + B(ai + 1); }
-function icon(paths) {
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
-}
-var IC = {
-  book: icon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/>'),
-  flame: icon('<path d="M12 3c1 3-2.5 4.6-2.5 7a2.6 2.6 0 0 0 5.2 0c0-1-.5-1.8-1-2.6 2 1.2 3.3 3.2 3.3 5.6a5 5 0 0 1-10 0C7 8.4 10.6 6.4 12 3z"/>'),
-  target: icon('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
-  pin: icon('<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>'),
-  eye: icon('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
-  eyeOff: icon('<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.7M6 8.5A16.6 16.6 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/>'),
-  repeat: icon('<path d="M17 3.5 20.5 7 17 10.5"/><path d="M20.5 7H8a4 4 0 0 0-4 4v1"/><path d="M7 20.5 3.5 17 7 13.5"/><path d="M3.5 17H16a4 4 0 0 0 4-4v-1"/>'),
-  scroll: icon('<path d="M12 4v13"/><path d="M6.5 12.5 12 18l5.5-5.5"/><path d="M5 21h14"/>'),
-  check: icon('<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>'),
-  play: icon('<path d="M7 4.5v15l13-7.5z"/>'),
-  pause: icon('<path d="M7 4.5v15M17 4.5v15"/>')
-};
-function confirmSheet(title, body, okLabel, onOk) {
-  var ov = document.createElement('div');
-  ov.className = 'afx-overlay';
-  ov.innerHTML = '<div class="f27-sheet" role="dialog" aria-modal="true" aria-label="' + E(title) + '">' +
-    '<h3>' + E(title) + '</h3><p>' + E(body) + '</p>' +
-    '<div class="f27-row"><button type="button" class="f27-btn f27-btn-danger" data-f27-ok="1">' + E(okLabel) + '</button>' +
-    '<button type="button" class="f27-btn" data-f27-cancel="1">বাতিল</button></div></div>';
-  ov.addEventListener('click', function (e) {
-    if (e.target === ov || e.target.closest('[data-f27-cancel]')) { ov.remove(); return; }
-    if (e.target.closest('[data-f27-ok]')) { ov.remove(); onOk(); }
-  });
-  document.body.appendChild(ov);
-}
-/* Open the reader at one ayah (kursi-chip pattern: open + poll
-   for the node + scroll + highlight). */
-var pendingFocusG = 0;
-function openAyah(si, ai) {
-  if (typeof showView === 'function') showView('quran');
-  if (typeof openReader !== 'function') return;
-  openReader('surah', si);
-  var g = gOf(si, ai);
-  pendingFocusG = g;
-  var tries = 0;
-  var iv = setInterval(function () {
-    tries++;
-    var el = $('ayah-' + g);
-    if (el) {
-      clearInterval(iv);
-      el.scrollIntoView({ block: 'center' });
-      el.classList.add('f27-flash');
-      setTimeout(function () { el.classList.remove('f27-flash'); }, 4000);
-      if (hifz.on) setFocusByG(g, false);
-    } else if (tries > 40) clearInterval(iv);
-  }, 150);
-}
-function readerVisible() {
-  var v = $('view-quran'), rw = $('readerWrap');
-  return !!(v && rw && v.classList.contains('on') && !rw.classList.contains('hidden'));
-}
-function listVisible() {
-  var v = $('view-quran'), lw = $('quranListWrap');
-  return !!(v && lw && v.classList.contains('on') && !lw.classList.contains('hidden'));
-}
-
-/* ================= mounts (create-if-absent) ================= */
-var cardsBox = $('f27QuranCards');
-if (!cardsBox) {
-  cardsBox = document.createElement('div');
-  cardsBox.id = 'f27QuranCards';
-  var listWrap = $('quranListWrap');
-  var qchips = listWrap ? listWrap.querySelector('.qchips') : null;
-  if (qchips && qchips.parentNode) qchips.parentNode.insertBefore(cardsBox, qchips.nextSibling);
-  else if (listWrap) listWrap.appendChild(cardsBox);
-}
-var khatmCard = document.createElement('div');
-khatmCard.className = 'f27-card'; khatmCard.id = 'f27KhatmCard';
-var streakCard = document.createElement('div');
-streakCard.className = 'f27-card'; streakCard.id = 'f27StreakCard';
-var topicsCard = document.createElement('div');
-topicsCard.className = 'f27-card'; topicsCard.id = 'f27TopicsCard';
-var khatmMount = $('khatamMount');
-if (khatmMount) khatmMount.appendChild(khatmCard); else cardsBox.appendChild(khatmCard);
-cardsBox.appendChild(streakCard);
-cardsBox.appendChild(topicsCard);
-
-var toolsBox = $('f27ReaderTools');
-if (!toolsBox) {
-  toolsBox = document.createElement('div');
-  toolsBox.id = 'f27ReaderTools';
-  var readerWrapEl = $('readerWrap');
-  var readerHead = readerWrapEl ? readerWrapEl.querySelector('.reader-head') : null;
-  if (readerHead && readerHead.parentNode) readerHead.parentNode.insertBefore(toolsBox, readerHead.nextSibling);
-  else if (readerWrapEl) readerWrapEl.insertBefore(toolsBox, readerWrapEl.firstChild);
-}
-
-/* ================= 2. খতম প্ল্যানার ================= */
-/* plan: { start, end, progress (ayahs credited), done:{date:credited} } */
-var KHATM_KEY = 'di_f27_khatm_v1';
-var khatm = lsGet(KHATM_KEY, null);
-var khatmDraft = { days: 30 }; /* form state before a plan exists */
-function saveKhatm() { lsSet(KHATM_KEY, khatm); }
-function khatmPortionToday() {
-  if (!khatm) return 0;
-  var today = todayStr();
-  if (khatm.done && khatm.done[today]) return khatm.done[today];
-  var remaining = TOTAL_AYAHS - (khatm.progress || 0);
-  if (remaining <= 0) return 0;
-  if (today < khatm.start) return portionFor(remaining, diffDaysStr(khatm.start, khatm.end) + 1);
-  var daysLeft = diffDaysStr(today, khatm.end) + 1; /* <=0 when overdue */
-  return portionFor(remaining, daysLeft);
-}
-function renderKhatm() {
-  var today = todayStr();
-  if (!khatm) {
-    var custom = khatmDraft.days === 0;
-    khatmCard.innerHTML =
-      '<h3>' + IC.book + 'খতম প্ল্যানার</h3>' +
-      '<p class="f27-sub">কত দিনে পুরো কুরআন (৬,২৩৬ আয়াত, ৩০ পারা) শেষ করতে চান বেছে নিন। ' +
-      'প্রতিদিনের অংশ হিসাব করে দেওয়া হবে; কোনো দিন বাদ গেলে বাকি অংশ পরের দিনগুলোতে ভাগ হয়ে যাবে।</p>' +
-      '<div class="f27-row" role="group" aria-label="খতমের মেয়াদ">' +
-      [30, 60, 90].map(function (d) {
-        return '<button type="button" class="f27-chip" data-f27-kdays="' + d + '" aria-pressed="' +
-          (khatmDraft.days === d) + '">' + B(d) + ' দিনে</button>';
-      }).join('') +
-      '<button type="button" class="f27-chip" data-f27-kdays="0" aria-pressed="' + custom + '">নিজের তারিখ</button></div>' +
-      '<div class="f27-row">' +
-      '<label class="f27-field">শুরুর তারিখ<input class="f27-input" type="date" id="f27KStart" value="' +
-        E(khatmDraft.start || today) + '"></label>' +
-      (custom
-        ? '<label class="f27-field">শেষের তারিখ<input class="f27-input" type="date" id="f27KEnd" value="' +
-          E(khatmDraft.end || addDaysStr(today, 29)) + '"></label>'
-        : '<span class="f27-sub" style="margin:0">শেষ হবে: <b>' +
-          fmtDateBn(addDaysStr(khatmDraft.start || today, khatmDraft.days - 1)) + '</b></span>') +
-      '</div>' +
-      '<div class="f27-row"><button type="button" class="f27-btn f27-btn-primary" data-f27-kstart="1">' +
-      IC.check + 'প্ল্যান শুরু করুন</button></div>';
-    return;
-  }
-  var progress = Math.min(TOTAL_AYAHS, khatm.progress || 0);
-  var remaining = TOTAL_AYAHS - progress;
-  var pct = Math.round(progress / TOTAL_AYAHS * 100);
-  var totalDays = diffDaysStr(khatm.start, khatm.end) + 1;
-  var doneCount = Object.keys(khatm.done || {}).length;
-  var doneToday = !!(khatm.done && khatm.done[today]);
-  var portion = khatmPortionToday();
-  var html = '<h3>' + IC.book + 'খতম প্ল্যানার</h3>' +
-    '<p class="f27-sub">' + fmtDateBn(khatm.start) + ' থেকে ' + fmtDateBn(khatm.end) +
-    ' — মোট ' + B(totalDays) + ' দিনের প্ল্যান।</p>' +
-    '<div class="f27-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
-    '<i style="width:' + pct + '%"></i></div>' +
-    '<div class="f27-statgrid">' +
-    '<div class="f27-stat"><b>' + B(pct) + '%</b><span>সম্পন্ন (' + B(progress) + ' / ' + B(TOTAL_AYAHS) + ' আয়াত)</span></div>' +
-    '<div class="f27-stat"><b>' + B(doneCount) + ' দিন</b><span>পড়া সম্পন্ন হয়েছে</span></div>' +
-    '<div class="f27-stat"><b>' + B(Math.max(0, diffDaysStr(today, khatm.end) + (today <= khatm.end ? 1 : 0))) + ' দিন</b><span>মেয়াদের বাকি (আজসহ)</span></div>' +
-    '<div class="f27-stat"><b>' + B(remaining) + '</b><span>বাকি আয়াত</span></div></div>';
-  if (remaining <= 0) {
-    html += '<div class="f27-note"><span class="f27-done-line">আলহামদুলিল্লাহ — খতম সম্পন্ন হয়েছে।</span> ' +
-      'আল্লাহ কবুল করুন। নতুন প্ল্যান শুরু করতে নিচের বোতাম চাপুন।</div>';
-  } else if (today < khatm.start) {
-    html += '<div class="f27-note">প্ল্যান শুরু হবে <b>' + fmtDateBn(khatm.start) + '</b> থেকে। ' +
-      'প্রতিদিনের অংশ হবে প্রায় <b>' + B(portion) + ' আয়াত</b>।</div>';
-  } else {
-    var fromG = progress + 1, toG = Math.min(TOTAL_AYAHS, progress + portion);
-    if (doneToday) { fromG = progress - portion + 1; toG = progress; }
-    var r1 = refOfG(fromG), r2 = refOfG(toG);
-    var juz1 = juzOfG(fromG), juz2 = juzOfG(toG);
-    var pages = Math.max(1, Math.round(portion / TOTAL_AYAHS * TOTAL_PAGES * 10) / 10);
-    html += '<div class="f27-note">' +
-      (doneToday
-        ? '<span class="f27-done-line">আজকের অংশ সম্পন্ন হয়েছে।</span> '
-        : (today > khatm.end
-            ? '<span class="f27-warn-line">মেয়াদ শেষ হয়ে গেছে —</span> বাকি অংশ আজই শেষ করার হিসাব দেওয়া হলো। চাইলে মেয়াদ বাড়িয়ে নিন। '
-            : '<b>আজকের অংশ:</b> ')) +
-      '<b>' + refLabel(r1.si, r1.ai) + '</b> থেকে <b>' + refLabel(r2.si, r2.ai) + '</b> পর্যন্ত' +
-      ' — ' + B(portion) + ' আয়াত, ' +
-      (juz1 === juz2 ? 'পারা ' + B(juz1) : 'পারা ' + B(juz1) + '–' + B(juz2)) +
-      ', আনুমানিক ' + B(pages) + ' পৃষ্ঠা (মদিনা ছাপা, পৃষ্ঠা ' + B(pageOfG(fromG)) +
-      (pageOfG(toG) !== pageOfG(fromG) ? '–' + B(pageOfG(toG)) : '') + ')।</div>' +
-      '<div class="f27-row">' +
-      '<button type="button" class="f27-btn f27-btn-primary" data-f27-kread="' + r1.si + ':' + r1.ai + '">' +
-      IC.book + 'আজকের অংশ পড়ুন</button>' +
-      '<button type="button" class="f27-btn" data-f27-kdone="1" aria-pressed="' + doneToday + '">' +
-      IC.check + (doneToday ? 'আজ সম্পন্ন (ফিরিয়ে নিন)' : 'আজ সম্পন্ন হয়েছে') + '</button></div>';
-  }
-  html += '<div class="f27-row">' +
-    (remaining > 0 && today > khatm.end
-      ? '<button type="button" class="f27-btn" data-f27-kextend="1">মেয়াদ ৭ দিন বাড়ান</button>' : '') +
-    '<span class="f27-spacer"></span>' +
-    '<button type="button" class="f27-btn f27-btn-danger" data-f27-kreset="1">প্ল্যান মুছে ফেলুন</button></div>';
-  khatmCard.innerHTML = html;
-}
-khatmCard.addEventListener('click', function (e) {
-  var b;
-  if ((b = e.target.closest('[data-f27-kdays]'))) {
-    var sEl = $('f27KStart'), eEl = $('f27KEnd');
-    if (sEl) khatmDraft.start = sEl.value;
-    if (eEl) khatmDraft.end = eEl.value;
-    khatmDraft.days = +b.getAttribute('data-f27-kdays');
-    renderKhatm(); return;
-  }
-  if (e.target.closest('[data-f27-kstart]')) {
-    var start = ($('f27KStart') || {}).value || todayStr();
-    var end;
-    if (khatmDraft.days === 0) {
-      end = ($('f27KEnd') || {}).value || '';
-      if (!end || diffDaysStr(start, end) < 0) { T('শেষের তারিখ শুরুর তারিখের পরে হতে হবে'); return; }
-      if (diffDaysStr(start, end) > 729) { T('মেয়াদ সর্বোচ্চ ৭৩০ দিন রাখুন'); return; }
-    } else end = addDaysStr(start, khatmDraft.days - 1);
-    khatm = { start: start, end: end, progress: 0, done: {} };
-    saveKhatm(); renderKhatm();
-    T('খতম প্ল্যান শুরু হয়েছে — আল্লাহ সহজ করুন');
-    return;
-  }
-  if ((b = e.target.closest('[data-f27-kread]'))) {
-    var p = b.getAttribute('data-f27-kread').split(':');
-    openAyah(+p[0], +p[1]); return;
-  }
-  if (e.target.closest('[data-f27-kdone]') && khatm) {
-    var today = todayStr();
-    khatm.done = khatm.done || {};
-    if (khatm.done[today]) {
-      khatm.progress = Math.max(0, (khatm.progress || 0) - khatm.done[today]);
-      delete khatm.done[today];
-      T('আজকের সম্পন্ন চিহ্ন ফিরিয়ে নেওয়া হয়েছে');
-    } else {
-      var portion = khatmPortionToday();
-      if (!portion) return;
-      khatm.done[today] = portion;
-      khatm.progress = Math.min(TOTAL_AYAHS, (khatm.progress || 0) + portion);
-      T('আজকের অংশ সম্পন্ন — আলহামদুলিল্লাহ');
-    }
-    saveKhatm(); renderKhatm(); return;
-  }
-  if (e.target.closest('[data-f27-kextend]') && khatm) {
-    khatm.end = addDaysStr(todayStr(), 6);
-    saveKhatm(); renderKhatm();
-    T('মেয়াদ বাড়ানো হয়েছে — বাকি অংশ নতুন করে ভাগ করা হলো');
-    return;
-  }
-  if (e.target.closest('[data-f27-kreset]')) {
-    confirmSheet('খতম প্ল্যান মুছে ফেলবেন?',
-      'চলমান প্ল্যান ও সম্পন্ন দিনের হিসাব মুছে যাবে। পরে আবার নতুন প্ল্যান শুরু করতে পারবেন।',
-      'হ্যাঁ, মুছে ফেলুন', function () {
-        khatm = null; saveKhatm(); renderKhatm(); T('খতম প্ল্যান মুছে ফেলা হয়েছে');
-      });
-  }
-});
-
-/* ================= 14. পড়ার স্ট্রিক ও দৈনিক লক্ষ্য ================= */
-/* log: { goal (min), days: { 'YYYY-MM-DD': seconds } } */
-var LOG_KEY = 'di_f27_readlog_v1';
-var readLog = lsGet(LOG_KEY, null) || { goal: 5, days: {} };
-if (!readLog.days) readLog.days = {};
-if ([2, 5, 10].indexOf(readLog.goal) < 0) readLog.goal = 5;
-function saveLog() { lsSet(LOG_KEY, readLog); }
-function todaySec() { return readLog.days[todayStr()] || 0; }
-/* One-way-up sync with the amal tracker: our today total raises
-   amal.quranMin when it passes it; a bigger manual amal value for
-   today is adopted once at start. Never lowers either side. */
-function syncAmalUp() {
-  try {
-    if (typeof amal === 'undefined' || !amal) return;
-    var mins = Math.floor(todaySec() / 60);
-    if (mins > (amal.quranMin || 0)) {
-      amal.quranMin = mins;
-      if (typeof renderAmal === 'function') renderAmal();
-    }
-  } catch (e) {}
-}
-(function adoptAmal() {
-  try {
-    if (typeof amal === 'undefined' || !amal || !(amal.quranMin > 0)) return;
-    var saved = lsGet('di_amal_state', null);
-    var d = new Date();
-    var localToday = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-    if (saved && saved.date === localToday && amal.quranMin * 60 > todaySec()) {
-      readLog.days[todayStr()] = amal.quranMin * 60;
-      saveLog();
-    }
-  } catch (e) {}
-})();
-function streakChipHTML() {
-  var n = streakOf(readLog.days, readLog.goal, todayStr());
-  return IC.flame + B(n) + ' দিনের স্ট্রিক';
-}
-function renderStreak() {
-  var today = todayStr(), sec = todaySec(), goalSec = readLog.goal * 60;
-  var pct = Math.min(100, Math.round(sec / goalSec * 100));
-  var met = sec >= goalSec;
-  var leftMin = Math.ceil((goalSec - sec) / 60);
-  var wd = ['রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি'];
-  var vals = [], maxV = readLog.goal, i, ds, mins;
-  for (i = 6; i >= 0; i--) {
-    ds = addDaysStr(today, -i);
-    mins = Math.floor((readLog.days[ds] || 0) / 60);
-    vals.push({ ds: ds, mins: mins });
-    if (mins > maxV) maxV = mins;
-  }
-  var week = vals.map(function (v) {
-    var p = v.ds.split('-');
-    var dow = new Date(+p[0], +p[1] - 1, +p[2]).getDay();
-    var h = v.mins ? Math.max(8, Math.round(v.mins / maxV * 100)) : 0;
-    return '<div class="f27-day' + (v.mins >= readLog.goal ? ' f27-met' : '') +
-      (v.ds === today ? ' f27-today' : '') + '">' +
-      '<span class="f27-day-val">' + B(v.mins) + '</span>' +
-      '<span class="f27-day-track"><span class="f27-day-fill" style="height:' + h + '%"></span></span>' +
-      '<span class="f27-day-name">' + wd[dow] + '</span></div>';
-  }).join('');
-  streakCard.innerHTML =
-    '<h3>' + IC.target + 'পড়ার স্ট্রিক ও দৈনিক লক্ষ্য ' +
-    '<span class="f27-streak-chip" id="f27StreakChipCard">' + streakChipHTML() + '</span></h3>' +
-    '<p class="f27-sub">রিডার খোলা থাকলেই পড়ার সময় গণনা হয়। প্রতিদিন লক্ষ্য পূরণ করলেই স্ট্রিক বাড়বে, ইনশাআল্লাহ।</p>' +
-    '<div class="f27-row" role="group" aria-label="দৈনিক লক্ষ্য"><span class="f27-sub" style="margin:0">দৈনিক লক্ষ্য:</span>' +
-    [2, 5, 10].map(function (m) {
-      return '<button type="button" class="f27-chip" data-f27-goal="' + m + '" aria-pressed="' +
-        (readLog.goal === m) + '">' + B(m) + ' মিনিট</button>';
-    }).join('') + '</div>' +
-    '<div class="f27-note" style="margin-top:12px">আজ পড়েছেন <b id="f27TodayMin">' + B(Math.floor(sec / 60)) +
-    ' মিনিট</b>' + (sec % 60 && !met ? ' ' + B(sec % 60) + ' সেকেন্ড' : '') +
-    ' / লক্ষ্য ' + B(readLog.goal) + ' মিনিট — ' +
-    (met ? '<span class="f27-done-line">আজকের লক্ষ্য পূরণ হয়েছে।</span>'
-         : 'আর <b>' + B(leftMin) + ' মিনিট</b> বাকি।') +
-    '<div class="f27-bar" style="margin-top:8px" role="progressbar" aria-valuenow="' + pct +
-    '" aria-valuemin="0" aria-valuemax="100"><i id="f27TodayBar" style="width:' + pct + '%"></i></div></div>' +
-    '<div class="f27-week" aria-label="শেষ সাত দিনের পড়া (মিনিট)">' + week + '</div>' +
-    '<p class="f27-sub" style="margin:8px 0 0">শেষ ৭ দিন (মিনিট) — গাঢ় বার মানে সেদিন লক্ষ্য পূরণ হয়েছিল।</p>' +
-    '<div class="f27-row"><span class="f27-sub" style="margin:0">অ্যাপের বাইরে পড়েছেন? যোগ করুন:</span>' +
-    [2, 5, 10].map(function (m) {
-      return '<button type="button" class="f27-chip" data-f27-addmin="' + m + '">+' + B(m) + ' মিনিট</button>';
-    }).join('') + '</div>';
-  var chip = $('f27StreakChip');
-  if (chip) chip.innerHTML = streakChipHTML();
-}
-streakCard.addEventListener('click', function (e) {
-  var b;
-  if ((b = e.target.closest('[data-f27-goal]'))) {
-    readLog.goal = +b.getAttribute('data-f27-goal');
-    saveLog(); renderStreak();
-    T('দৈনিক লক্ষ্য ' + B(readLog.goal) + ' মিনিট করা হয়েছে');
-    return;
-  }
-  if ((b = e.target.closest('[data-f27-addmin]'))) {
-    var m = +b.getAttribute('data-f27-addmin');
-    readLog.days[todayStr()] = todaySec() + m * 60;
-    saveLog(); syncAmalUp(); renderStreak();
-    T(B(m) + ' মিনিট যোগ করা হয়েছে');
-  }
-});
-
-/* ================= 21. বিষয়ভিত্তিক আয়াত সংগ্রহ ================= */
-/* pins: { ayahs: ['2:153', ...], topics: ['sabr', ...] } */
-var TOPICS_KEY = 'di_f27_topics_v1';
-var pins = lsGet(TOPICS_KEY, null) || { ayahs: [], topics: [] };
-if (!Array.isArray(pins.ayahs)) pins.ayahs = [];
-if (!Array.isArray(pins.topics)) pins.topics = [];
-var topicSel = 'sabr'; /* topic id, or 'mine' */
-function savePins() { lsSet(TOPICS_KEY, pins); }
-function ayahBangla(si, ai) {
-  try {
-    if (typeof QURAN !== 'undefined' && QURAN && QURAN.surahs[si] && QURAN.surahs[si].a[ai]) {
-      return QURAN.surahs[si].a[ai][1] || '';
-    }
-  } catch (e) {}
-  return null; /* not loaded yet */
-}
-function ayahItemHTML(si, ai) {
-  var key = (si + 1) + ':' + (ai + 1);
-  var pinned = pins.ayahs.indexOf(key) > -1;
-  var bnText = ayahBangla(si, ai);
-  var snippet = bnText == null
-    ? '<span class="f27-ayah-wait">অর্থ লোড হচ্ছে…</span>'
-    : E(bnText.length > 220 ? bnText.slice(0, 220) + '…' : bnText);
-  return '<div class="f27-ayah-item"><span class="f27-ref">' + refLabel(si, ai) + '</span>' +
-    '<p class="f27-ayah-bn">' + snippet + '</p>' +
-    '<div class="f27-row">' +
-    '<button type="button" class="f27-btn f27-btn-primary" data-f27-open="' + si + ':' + ai + '">' +
-    IC.book + 'রিডারে পড়ুন</button>' +
-    '<button type="button" class="f27-btn f27-pin-btn" data-f27-pin="' + key + '" aria-pressed="' + pinned + '">' +
-    IC.pin + (pinned ? 'পিন করা আছে' : 'পিন করুন') + '</button></div></div>';
-}
-function renderTopics() {
-  var chips = TOPICS.map(function (t) {
-    return '<button type="button" class="f27-chip" data-f27-topic="' + t.id + '" aria-pressed="' +
-      (topicSel === t.id) + '">' + E(t.name) + '</button>';
-  }).join('') +
-    '<button type="button" class="f27-chip" data-f27-topic="mine" aria-pressed="' + (topicSel === 'mine') + '">' +
-    IC.pin + 'নিজের সংগ্রহ (' + B(pins.ayahs.length) + ')</button>';
-  var body = '';
-  if (topicSel === 'mine') {
-    if (pins.topics.length) {
-      body += '<div class="f27-row" style="margin-top:12px"><span class="f27-sub" style="margin:0">পিন করা বিষয়:</span>' +
-        pins.topics.map(function (id) {
-          var t = TOPICS.filter(function (x) { return x.id === id; })[0];
-          return t ? '<button type="button" class="f27-chip" data-f27-topic="' + t.id + '">' +
-            IC.pin + E(t.name) + '</button>' : '';
-        }).join('') + '</div>';
-    }
-    body += pins.ayahs.length
-      ? '<div class="f27-topic-list">' + pins.ayahs.map(function (key) {
-          var p = key.split(':');
-          return ayahItemHTML(+p[0] - 1, +p[1] - 1);
-        }).join('') + '</div>'
-      : '<div class="f27-note">এখনো কোনো আয়াত পিন করেননি। কোনো বিষয় বেছে আয়াত পিন করুন, ' +
-        'অথবা রিডারে পড়ার সময় ওপরের <b>সংগ্রহে যোগ</b> বোতাম চাপুন।</div>';
-  } else {
-    var topic = TOPICS.filter(function (x) { return x.id === topicSel; })[0] || TOPICS[0];
-    var topicPinned = pins.topics.indexOf(topic.id) > -1;
-    body = '<div class="f27-row" style="margin-top:12px"><b>' + E(topic.name) + ' — ' +
-      B(topic.refs.length) + 'টি আয়াত</b><span class="f27-spacer"></span>' +
-      '<button type="button" class="f27-btn f27-pin-btn" data-f27-pintopic="' + topic.id +
-      '" aria-pressed="' + topicPinned + '">' + IC.pin +
-      (topicPinned ? 'বিষয় পিন করা আছে' : 'বিষয়টি পিন করুন') + '</button></div>' +
-      '<div class="f27-topic-list">' + topic.refs.map(function (r) {
-        return ayahItemHTML(r[0] - 1, r[1] - 1);
-      }).join('') + '</div>';
-  }
-  topicsCard.innerHTML =
-    '<h3>' + IC.pin + 'বিষয়ভিত্তিক আয়াত সংগ্রহ</h3>' +
-    '<p class="f27-sub">বিষয় বেছে নিন — সেই বিষয়ের পরিচিত আয়াতগুলো অর্থসহ পাবেন। ' +
-    'পছন্দের আয়াত পিন করে নিজের সংগ্রহে রাখুন।</p>' +
-    '<div class="f27-row" role="group" aria-label="বিষয় বাছাই">' + chips + '</div>' + body;
-}
-topicsCard.addEventListener('click', function (e) {
-  var b;
-  if ((b = e.target.closest('[data-f27-topic]'))) {
-    topicSel = b.getAttribute('data-f27-topic');
-    renderTopics(); return;
-  }
-  if ((b = e.target.closest('[data-f27-open]'))) {
-    var p = b.getAttribute('data-f27-open').split(':');
-    openAyah(+p[0], +p[1]); return;
-  }
-  if ((b = e.target.closest('[data-f27-pin]'))) {
-    var key = b.getAttribute('data-f27-pin');
-    var i = pins.ayahs.indexOf(key);
-    if (i > -1) { pins.ayahs.splice(i, 1); T('পিন সরিয়ে দেওয়া হয়েছে'); }
-    else { pins.ayahs.push(key); T('নিজের সংগ্রহে পিন করা হয়েছে'); }
-    savePins(); renderTopics(); return;
-  }
-  if ((b = e.target.closest('[data-f27-pintopic]'))) {
-    var id = b.getAttribute('data-f27-pintopic');
-    var j = pins.topics.indexOf(id);
-    if (j > -1) { pins.topics.splice(j, 1); T('বিষয়ের পিন সরিয়ে দেওয়া হয়েছে'); }
-    else { pins.topics.push(id); T('বিষয়টি নিজের সংগ্রহে পিন করা হয়েছে'); }
-    savePins(); renderTopics();
-  }
-});
-
-/* ================= reader toolbar: 3 হিফজ + 25 অটোস্ক্রল ================= */
-var READER_KEY = 'di_f27_reader_v1';
-var readerPrefs = lsGet(READER_KEY, null) || {};
-var hifz = {
-  on: false,
-  mode: readerPrefs.hifzMode === 'words' ? 'words' : 'hide',
-  repeat: [3, 5, 10].indexOf(readerPrefs.repeat) > -1 ? readerPrefs.repeat : 5,
-  focusG: 0
-};
-var autoScroll = {
-  on: false, paused: false,
-  speed: ['slow', 'med', 'fast'].indexOf(readerPrefs.scrollSpeed) > -1 ? readerPrefs.scrollSpeed : 'med',
-  raf: 0, lastTs: 0
-};
-var SCROLL_PX = { slow: 16, med: 32, fast: 56 }; /* px per second */
-function saveReaderPrefs() {
-  lsSet(READER_KEY, { hifzMode: hifz.mode, repeat: hifz.repeat, scrollSpeed: autoScroll.speed });
-}
-
-var hifzBtn = document.createElement('button');
-hifzBtn.type = 'button'; hifzBtn.className = 'f27-btn'; hifzBtn.id = 'f27HifzBtn';
-hifzBtn.setAttribute('aria-pressed', 'false');
-hifzBtn.innerHTML = IC.eyeOff + 'হিফজ মোড';
-var scrollBtn = document.createElement('button');
-scrollBtn.type = 'button'; scrollBtn.className = 'f27-btn'; scrollBtn.id = 'f27ScrollBtn';
-scrollBtn.setAttribute('aria-pressed', 'false');
-scrollBtn.innerHTML = IC.scroll + 'অটোস্ক্রল';
-var speedBox = document.createElement('span');
-speedBox.className = 'f27-speed'; speedBox.id = 'f27ScrollSpeed';
-speedBox.setAttribute('role', 'group'); speedBox.setAttribute('aria-label', 'অটোস্ক্রলের গতি');
-speedBox.innerHTML = [['slow', 'ধীরে'], ['med', 'মাঝারি'], ['fast', 'দ্রুত']].map(function (s) {
-  return '<button type="button" class="f27-chip" data-f27-speed="' + s[0] + '" aria-pressed="' +
-    (autoScroll.speed === s[0]) + '">' + s[1] + '</button>';
-}).join('');
-var pinCurrentBtn = document.createElement('button');
-pinCurrentBtn.type = 'button'; pinCurrentBtn.className = 'f27-btn'; pinCurrentBtn.id = 'f27PinCurrentBtn';
-pinCurrentBtn.innerHTML = IC.pin + 'সংগ্রহে যোগ';
-var streakChip = document.createElement('span');
-streakChip.className = 'f27-streak-chip'; streakChip.id = 'f27StreakChip';
-streakChip.innerHTML = streakChipHTML();
-toolsBox.appendChild(hifzBtn);
-toolsBox.appendChild(scrollBtn);
-toolsBox.appendChild(speedBox);
-toolsBox.appendChild(pinCurrentBtn);
-toolsBox.appendChild(streakChip);
-
-var hifzPanel = document.createElement('div');
-hifzPanel.id = 'f27HifzPanel';
-hifzPanel.className = 'hidden';
-toolsBox.parentNode.insertBefore(hifzPanel, toolsBox.nextSibling);
-function renderHifzPanel() {
-  hifzPanel.innerHTML =
-    '<h4>' + IC.eyeOff + 'হিফজ মোড</h4>' +
-    '<p class="f27-sub">আরবি লুকিয়ে মুখস্থ যাচাই করুন — লুকানো অংশে চাপ দিলে দেখা যাবে, আবার চাপ দিলে লুকিয়ে যাবে।</p>' +
-    '<div class="f27-row" role="group" aria-label="লুকানোর ধরন">' +
-    '<button type="button" class="f27-chip" data-f27-hmode="hide" aria-pressed="' + (hifz.mode === 'hide') + '">পুরো আয়াত লুকান</button>' +
-    '<button type="button" class="f27-chip" data-f27-hmode="words" aria-pressed="' + (hifz.mode === 'words') + '">কিছু শব্দ লুকান</button></div>' +
-    '<div class="f27-row"><span class="f27-sub" style="margin:0">মনোযোগের আয়াত:</span>' +
-    '<button type="button" class="f27-btn" data-f27-hprev="1">← আগের আয়াত</button>' +
-    '<b id="f27FocusLabel">—</b>' +
-    '<button type="button" class="f27-btn" data-f27-hnext="1">পরের আয়াত →</button></div>' +
-    '<div class="f27-row" role="group" aria-label="বারবার শোনা">' +
-    '<span class="f27-sub" style="margin:0">এই আয়াত বারবার শুনুন:</span>' +
-    [3, 5, 10].map(function (n) {
-      return '<button type="button" class="f27-chip" data-f27-repeat="' + n + '" aria-pressed="' +
-        (hifz.repeat === n) + '">' + B(n) + ' বার</button>';
-    }).join('') +
-    '<button type="button" class="f27-btn f27-btn-primary" id="f27RepeatBtn">' + IC.repeat + 'শুনুন</button>' +
-    '<span class="f27-sub" id="f27RepeatLeft" style="margin:0"></span></div>';
-}
-renderHifzPanel();
-
-/* ---- hifz apply / restore ---- */
-var hifzOrig = {}; /* ayah element id -> original .arabic innerHTML */
-function ayahNodes() {
-  var body = $('readerBody');
-  return body ? Array.prototype.slice.call(body.querySelectorAll('.ayah')) : [];
-}
-function ayahGOf(node) {
-  var m = /^ayah-(\d+)$/.exec(node.id || '');
-  return m ? +m[1] : 0;
-}
-function wordHash(g, i) { /* stable pseudo-random per word */
-  var x = (g * 2654435761 + i * 40503) >>> 0;
-  x ^= x >> 13; x = (x * 1274126177) >>> 0; x ^= x >> 16;
-  return x % 100;
-}
-function restoreArabic(node) {
-  var ar = node.querySelector('.arabic');
-  if (!ar) return;
-  ar.classList.remove('f27-hifz-hidden', 'f27-revealed');
-  if (ar.getAttribute('data-f27-hifz') && hifzOrig[node.id] != null) {
-    ar.innerHTML = hifzOrig[node.id];
-  }
-  ar.removeAttribute('data-f27-hifz');
-}
-function applyHifz() {
-  ayahNodes().forEach(function (node) {
-    var ar = node.querySelector('.arabic');
-    if (!ar) return;
-    if (!hifz.on) { restoreArabic(node); return; }
-    if (!ar.getAttribute('data-f27-hifz')) hifzOrig[node.id] = ar.innerHTML;
-    ar.setAttribute('data-f27-hifz', hifz.mode);
-    ar.classList.remove('f27-revealed');
-    if (hifz.mode === 'hide') {
-      if (hifzOrig[node.id] != null && ar.innerHTML !== hifzOrig[node.id]) ar.innerHTML = hifzOrig[node.id];
-      ar.classList.add('f27-hifz-hidden');
-      ar.setAttribute('title', 'দেখতে চাপ দিন');
-    } else {
-      ar.classList.remove('f27-hifz-hidden');
-      ar.removeAttribute('title');
-      var g = ayahGOf(node);
-      var words = ar.textContent.trim().split(/\s+/);
-      ar.innerHTML = words.map(function (w, i) {
-        var hide = w !== '۝' && words.length > 3 && wordHash(g, i) < 40;
-        return '<span class="f27-word' + (hide ? ' f27-word-hidden' : '') + '">' + E(w) + '</span>';
-      }).join(' ');
-    }
-  });
-  markFocus(false);
-}
-function setHifz(on) {
-  hifz.on = !!on;
-  hifzBtn.setAttribute('aria-pressed', String(hifz.on));
-  hifzBtn.innerHTML = (hifz.on ? IC.eye : IC.eyeOff) + 'হিফজ মোড' + (hifz.on ? ' (চালু)' : '');
-  hifzPanel.classList.toggle('hidden', !hifz.on);
-  if (!hifz.on) stopRepeat();
-  applyHifz();
-  if (hifz.on && !hifz.focusG) {
-    var cur = currentAyahNode();
-    if (cur) setFocusByG(ayahGOf(cur), false);
-  }
-  T(hifz.on ? 'হিফজ মোড চালু — লুকানো আরবিতে চাপ দিলে দেখা যাবে' : 'হিফজ মোড বন্ধ');
-}
-function currentAyahNode() {
-  var nodes = ayahNodes(), best = null, bestDist = 1e12, mid = window.innerHeight / 2;
-  nodes.forEach(function (node) {
-    var r = node.getBoundingClientRect();
-    var d = Math.abs((r.top + r.bottom) / 2 - mid);
-    if (d < bestDist) { bestDist = d; best = node; }
-  });
-  return best;
-}
-function markFocus(scroll) {
-  var nodes = ayahNodes(), label = $('f27FocusLabel'), idx = -1;
-  nodes.forEach(function (node, i) {
-    var on = hifz.on && ayahGOf(node) === hifz.focusG;
-    node.classList.toggle('f27-focus', !!on);
-    if (on) idx = i;
-  });
-  if (label) {
-    if (idx > -1) {
-      var r = refOfG(hifz.focusG);
-      label.textContent = refLabel(r.si, r.ai) + ' (' + B(idx + 1) + ' / ' + B(nodes.length) + ')';
-    } else label.textContent = '—';
-  }
-  if (scroll && idx > -1) nodes[idx].scrollIntoView({ block: 'center', behavior: 'smooth' });
-}
-function setFocusByG(g, scroll) {
-  if (!g) return;
-  hifz.focusG = g;
-  markFocus(scroll);
-}
-function moveFocus(dir) {
-  var nodes = ayahNodes();
-  if (!nodes.length) return;
-  var idx = -1;
-  nodes.forEach(function (node, i) { if (ayahGOf(node) === hifz.focusG) idx = i; });
-  if (idx < 0) {
-    var cur = currentAyahNode();
-    idx = cur ? nodes.indexOf(cur) : 0;
-  } else idx = Math.max(0, Math.min(nodes.length - 1, idx + dir));
-  setFocusByG(ayahGOf(nodes[idx]), true);
-}
-/* ---- repeat audio (own element; main player untouched) ---- */
-var repeatAudio = null, repeatLeft = 0, repeatG = 0;
-function repeatUrl(g) {
-  var sel = $('reciterSel');
-  var reciter = (sel && /^[a-z.]+$/.test(sel.value || '')) ? sel.value : 'ar.alafasy';
-  return 'https://cdn.islamic.network/quran/audio/128/' + reciter + '/' + g + '.mp3';
-}
-function stopRepeat() {
-  repeatLeft = 0;
-  if (repeatAudio) { try { repeatAudio.pause(); } catch (e) {} }
-  var left = $('f27RepeatLeft'); if (left) left.textContent = '';
-  var btn = $('f27RepeatBtn');
-  if (btn) btn.innerHTML = IC.repeat + 'শুনুন';
-}
-function playRepeatOnce() {
-  if (!repeatAudio) {
-    repeatAudio = new Audio();
-    repeatAudio.addEventListener('ended', function () {
-      repeatLeft--;
-      if (repeatLeft > 0 && readerVisible()) {
-        var left = $('f27RepeatLeft');
-        if (left) left.textContent = 'বাকি ' + B(repeatLeft) + ' বার';
-        playRepeatOnce();
-      } else {
-        stopRepeat();
-        if (readerVisible()) T('বারবার শোনা শেষ হয়েছে');
-      }
-    });
-    repeatAudio.addEventListener('error', function () {
-      if (repeatLeft > 0) { stopRepeat(); T('অডিও চালানো যায়নি — ইন্টারনেট সংযোগ দেখুন'); }
-    });
-  }
-  repeatAudio.src = repeatUrl(repeatG);
-  var p = repeatAudio.play();
-  if (p && p.catch) p.catch(function () { stopRepeat(); T('অডিও চালানো যায়নি — ইন্টারনেট সংযোগ দেখুন'); });
-}
-function startRepeat() {
-  if (repeatLeft > 0) { stopRepeat(); T('বারবার শোনা বন্ধ করা হয়েছে'); return; }
-  var g = hifz.focusG;
-  if (!g) { var cur = currentAyahNode(); g = cur ? ayahGOf(cur) : 0; }
-  if (!g) { T('আগে একটি আয়াত বেছে নিন'); return; }
-  setFocusByG(g, false);
-  if (typeof stopAudio === 'function') stopAudio(); /* avoid overlap */
-  repeatG = g;
-  repeatLeft = hifz.repeat;
-  var btn = $('f27RepeatBtn');
-  if (btn) btn.innerHTML = IC.pause + 'থামান';
-  var left = $('f27RepeatLeft');
-  if (left) left.textContent = 'বাকি ' + B(repeatLeft) + ' বার';
-  playRepeatOnce();
-}
-hifzBtn.addEventListener('click', function () { setHifz(!hifz.on); });
-hifzPanel.addEventListener('click', function (e) {
-  var b;
-  if ((b = e.target.closest('[data-f27-hmode]'))) {
-    hifz.mode = b.getAttribute('data-f27-hmode');
-    saveReaderPrefs(); renderHifzPanel(); applyHifz();
-    return;
-  }
-  if ((b = e.target.closest('[data-f27-repeat]'))) {
-    hifz.repeat = +b.getAttribute('data-f27-repeat');
-    saveReaderPrefs(); renderHifzPanel();
-    return;
-  }
-  if (e.target.closest('[data-f27-hprev]')) { moveFocus(-1); return; }
-  if (e.target.closest('[data-f27-hnext]')) { moveFocus(1); return; }
-  if (e.target.closest('#f27RepeatBtn')) startRepeat();
-});
-/* Tap to reveal + tap sets focus (hifz only; buttons keep working). */
-var readerBodyEl = $('readerBody');
-if (readerBodyEl) readerBodyEl.addEventListener('click', function (e) {
-  if (!hifz.on) return;
-  var word = e.target.closest('.f27-word-hidden');
-  if (word) { word.classList.toggle('f27-revealed'); return; }
-  var ar = e.target.closest('.arabic.f27-hifz-hidden');
-  if (ar) { ar.classList.toggle('f27-revealed'); return; }
-  if (e.target.closest('button, a, select, input, textarea')) return;
-  var node = e.target.closest('.ayah');
-  if (node) setFocusByG(ayahGOf(node), false);
-});
-/* Main player starting stops our repeat (no overlapping audio). */
-var mainPlayer = $('player');
-if (mainPlayer) mainPlayer.addEventListener('play', function () {
-  if (repeatLeft > 0) stopRepeat();
-});
-pinCurrentBtn.addEventListener('click', function () {
-  var g = hifz.focusG;
-  if (!g) { var cur = currentAyahNode(); g = cur ? ayahGOf(cur) : 0; }
-  if (!g) { T('আগে একটি আয়াত খুলুন'); return; }
-  var r = refOfG(g), key = (r.si + 1) + ':' + (r.ai + 1);
-  if (pins.ayahs.indexOf(key) > -1) { T('এই আয়াত আগেই নিজের সংগ্রহে আছে'); return; }
-  pins.ayahs.push(key);
-  savePins(); renderTopics();
-  T(refLabel(r.si, r.ai) + ' নিজের সংগ্রহে যোগ হয়েছে');
-});
-
-/* ---- 25. অটোস্ক্রল ---- */
-function setScrollBtn() {
-  scrollBtn.setAttribute('aria-pressed', String(autoScroll.on && !autoScroll.paused));
-  scrollBtn.innerHTML = IC.scroll + (!autoScroll.on ? 'অটোস্ক্রল'
-    : autoScroll.paused ? 'অটোস্ক্রল চালু করুন' : 'অটোস্ক্রল বন্ধ করুন');
-}
-function stopAutoScroll(msg) {
-  autoScroll.on = false; autoScroll.paused = false;
-  if (autoScroll.raf) cancelAnimationFrame(autoScroll.raf);
-  autoScroll.raf = 0;
-  setScrollBtn();
-  if (msg) T(msg);
-}
-function scrollStep(ts) {
-  if (!autoScroll.on || autoScroll.paused) { autoScroll.raf = 0; return; }
-  if (!readerVisible()) { stopAutoScroll(); return; }
-  if (autoScroll.lastTs) {
-    var dt = Math.min(0.1, (ts - autoScroll.lastTs) / 1000);
-    window.scrollBy(0, SCROLL_PX[autoScroll.speed] * dt);
-    var doc = document.documentElement;
-    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) {
-      stopAutoScroll('অংশের শেষে পৌঁছেছেন — অটোস্ক্রল বন্ধ হলো');
-      return;
-    }
-  }
-  autoScroll.lastTs = ts;
-  autoScroll.raf = requestAnimationFrame(scrollStep);
-}
-function startAutoScroll() {
-  autoScroll.on = true; autoScroll.paused = false; autoScroll.lastTs = 0;
-  setScrollBtn();
-  if (!autoScroll.raf) autoScroll.raf = requestAnimationFrame(scrollStep);
-}
-scrollBtn.addEventListener('click', function () {
-  if (!autoScroll.on) { startAutoScroll(); T('অটোস্ক্রল চালু — ছুঁলেই থেমে যাবে'); }
-  else if (autoScroll.paused) { startAutoScroll(); T('অটোস্ক্রল আবার চালু'); }
-  else stopAutoScroll('অটোস্ক্রল বন্ধ করা হয়েছে');
-});
-speedBox.addEventListener('click', function (e) {
-  var b = e.target.closest('[data-f27-speed]');
-  if (!b) return;
-  autoScroll.speed = b.getAttribute('data-f27-speed');
-  saveReaderPrefs();
-  speedBox.querySelectorAll('[data-f27-speed]').forEach(function (x) {
-    x.setAttribute('aria-pressed', String(x === b));
-  });
-});
-/* Touch / wheel pauses (toolbar taps excluded); resume via button. */
-function pauseOnUserScroll(e) {
-  if (!autoScroll.on || autoScroll.paused) return;
-  if (e.target && e.target.closest && e.target.closest('#f27ReaderTools, #f27HifzPanel')) return;
-  autoScroll.paused = true;
-  if (autoScroll.raf) cancelAnimationFrame(autoScroll.raf);
-  autoScroll.raf = 0;
-  setScrollBtn();
-  T('অটোস্ক্রল থেমেছে — চালু করতে ওপরের বোতাম চাপুন');
-}
-window.addEventListener('touchstart', pauseOnUserScroll, { passive: true });
-window.addEventListener('wheel', pauseOnUserScroll, { passive: true });
-var readerBackBtn = $('readerBack');
-if (readerBackBtn) readerBackBtn.addEventListener('click', function () {
-  stopAutoScroll(); stopRepeat();
-});
-
-/* ================= reader-content + visibility watch ================= */
-if (readerBodyEl && typeof MutationObserver !== 'undefined') {
-  var moTimer = null;
-  new MutationObserver(function () {
-    clearTimeout(moTimer);
-    moTimer = setTimeout(function () {
-      hifzOrig = {}; /* fresh nodes: recapture originals */
-      stopRepeat();
-      var nodes = ayahNodes();
-      if (pendingFocusG && $('ayah-' + pendingFocusG)) hifz.focusG = pendingFocusG;
-      else if (nodes.length) hifz.focusG = ayahGOf(nodes[0]);
-      pendingFocusG = 0;
-      if (hifz.on) applyHifz(); else markFocus(false);
-    }, 60);
-  }).observe(readerBodyEl, { childList: true });
-}
-
-var lastTick = Date.now(), lastDay = todayStr(), lastMinute = Math.floor(todaySec() / 60);
-var wasListVisible = listVisible(), tickCount = 0;
-setInterval(function () {
-  var now = Date.now();
-  var dt = Math.min(3, Math.max(0, (now - lastTick) / 1000));
-  lastTick = now;
-  tickCount++;
-  var today = todayStr();
-  if (today !== lastDay) { /* midnight rollover */
-    lastDay = today; lastMinute = 0;
-    renderKhatm(); renderStreak();
-  }
-  if (readerVisible()) {
-    if (document.visibilityState === 'visible' && dt > 0) {
-      readLog.days[today] = (readLog.days[today] || 0) + dt;
-      if (tickCount % 5 === 0) saveLog();
-      var minute = Math.floor(todaySec() / 60);
-      if (minute !== lastMinute) {
-        lastMinute = minute;
-        saveLog(); syncAmalUp();
-        var chip = $('f27StreakChip');
-        if (chip) chip.innerHTML = streakChipHTML();
-      }
-    }
-  } else {
-    if (autoScroll.on) stopAutoScroll();
-    if (repeatLeft > 0) stopRepeat();
-  }
-  var lv = listVisible();
-  if (lv && !wasListVisible) { renderKhatm(); renderStreak(); }
-  wasListVisible = lv;
-}, 1000);
-document.addEventListener('visibilitychange', function () {
-  lastTick = Date.now();
-  if (document.visibilityState === 'hidden') saveLog();
-});
-
-/* ================= init ================= */
-renderKhatm();
-renderStreak();
-renderTopics();
-if (typeof loadQuran === 'function') {
-  loadQuran(function () { renderTopics(); renderKhatm(); });
-}
-ROOT.__f27GroupAState = {
-  renderKhatm: renderKhatm, renderStreak: renderStreak, renderTopics: renderTopics,
-  stopAutoScroll: stopAutoScroll, setHifz: setHifz
-};
-})();
-
-</script>
-
-<script>
-/* ===== 1.0.3 features group B ===== */
-/* ============================================================
-   Muslim Path — Group B (Quran reader features), single IIFE.
-   Paste into a <script> block at the END of <body> (after every
-   existing script), with groupB.css.txt in a <style> block.
-   Features: 4 শব্দে শব্দে বাংলা অর্থ · 5 আয়াতভিত্তিক তাফসির ·
-   6 বাংলা উচ্চারণ (সহায়ক) · 22 রঙিন তাজবীদ.
-   Mounts: appends its own toggle row inside #f27ReaderTools
-   (create-if-absent, shared with other groups) inside
-   #readerWrap after .reader-head. Enhances .ayah elements in
-   #readerBody via MutationObserver (childList only).
-   Storage keys (prefix di_f27_): di_f27_gb_state_v1,
-   di_f27_gb_wbw_<surah>, di_f27_gb_tf_<id>_<surah>_<ayah>,
-   di_f27_gb_tj_<surah>. Quran.com content cached max 7 days.
-   ============================================================ */
-(function () {
-'use strict';
-var ROOT = (typeof window !== 'undefined') ? window : globalThis;
-if (ROOT.__f27GroupB) return;
-ROOT.__f27GroupB = true;
-
-/* ================= pure logic (node-testable) ================= */
-/* Ayah count per surah (standard Madani count, sums to 6236). */
-var AYAH_COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
-
-function escHtml(s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-/* ---------- 6. বাংলা উচ্চারণ: algorithmic Arabic -> Bengali ----------
-   No Bengali-script pronunciation dataset exists (see
-   data-quran.md §3), so this converts the vocalised Arabic text
-   the app already has. Approximation: article joining, hamzatul
-   wasl, shadda doubling, tanwin, madd, dagger alif, teh marbuta,
-   alif maksura, muqatta'at names and final-ayah pause (waqf) are
-   handled; ikhfa/idgham merging beyond the article is NOT.
-   Long a (madd) is written া like short a; long i/u are ী/ূ. */
-var MARK = {};
-('\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0653\u0654\u0655\u0656\u0657' +
- '\u0658\u0659\u065a\u065b\u065c\u065d\u065e\u065f\u0670\u0674\u06d6\u06d7\u06d8' +
- '\u06d9\u06da\u06db\u06dc\u06df\u06e0\u06e1\u06e2\u06e3\u06e4\u06e5\u06e6\u06e7' +
- '\u06e8\u06ea\u06eb\u06ec\u06ed').split('').forEach(function (c) { MARK[c] = 1; });
-var NORM = { 'ٲ': 'ٱ', 'ٳ': 'ٱ', 'ٵ': 'ا', 'ٶ': 'و', 'ٷ': 'و', 'ٸ': 'ي',
-             'ۀ': 'ة', 'ۃ': 'ة', 'ہ': 'ه', 'ە': 'ه', 'ی': 'ي', 'ک': 'ك' };
-var CONS = { 'ب': 'ব', 'ت': 'ত', 'ث': 'ছ', 'ج': 'জ', 'ح': 'হ', 'خ': 'খ',
-             'د': 'দ', 'ذ': 'য', 'ر': 'র', 'ز': 'য', 'س': 'স', 'ش': 'শ',
-             'ص': 'স', 'ض': 'দ', 'ط': 'ত্ব', 'ظ': 'য', 'غ': 'গ', 'ف': 'ফ',
-             'ق': 'ক্ব', 'ك': 'ক', 'ل': 'ল', 'م': 'ম', 'ن': 'ন', 'ه': 'হ' };
-var SUN = { 'ت': 1, 'ث': 1, 'د': 1, 'ذ': 1, 'ر': 1, 'ز': 1, 'س': 1, 'ش': 1,
-            'ص': 1, 'ض': 1, 'ط': 1, 'ظ': 1, 'ل': 1, 'ن': 1 };
-var SIGN = { a: 'া', i: 'ি', u: 'ু', an: 'ান', inn: 'িন', un: 'ুন' };
-var IND = { a: 'আ', i: 'ই', u: 'উ', an: 'আন', inn: 'ইন', un: 'উন' };
-var MUQ = { 'الم': 'আলিফ-লাম-মীম', 'المص': 'আলিফ-লাম-মীম-সোয়াদ',
-            'الر': 'আলিফ-লাম-রা', 'المر': 'আলিফ-লাম-মীম-রা',
-            'كهيعص': 'কাফ-হা-ইয়া-আইন-সোয়াদ', 'طه': 'ত্বা-হা',
-            'طسم': 'ত্বা-সীন-মীম', 'طس': 'ত্বা-সীন', 'يس': 'ইয়া-সীন',
-            'ص': 'সোয়াদ', 'حم': 'হা-মীম', 'عسق': 'আইন-সীন-ক্বাফ',
-            'ق': 'ক্বাফ', 'ن': 'নূন' };
-var ALLAH = { 'الله': 'আল্লাহ', 'لله': 'লিল্লাহ', 'بالله': 'বিল্লাহ',
-              'والله': 'ওয়াল্লাহ', 'فالله': 'ফাল্লাহ', 'تالله': 'তাল্লাহ',
-              'ولله': 'ওয়ালিল্লাহ', 'فلله': 'ফালিল্লাহ', 'اللهم': 'আল্লাহুম্ম' };
-var ALLADHI = { 'الذي': 'আল্লাযী', 'الذين': 'আল্লাযীনা', 'التي': 'আল্লাতী',
-                'اللاتي': 'আল্লাতী', 'اللذان': 'আল্লাযানি', 'اللتان': 'আল্লাতানি',
-                'اللائي': 'আল্লাই', 'اللواتي': 'আল্লাওয়াতী',
-                'الذى': 'আল্লাযী', 'التى': 'আল্লাতী' };
-
-function unitFlags(marks) {
-  var f = {};
-  marks.forEach(function (m) {
-    if (m === '\u064e') f.a = 1;
-    else if (m === '\u064f') f.u = 1;
-    else if (m === '\u0650') f.i = 1;
-    else if (m === '\u064b') f.an = 1;
-    else if (m === '\u064c') f.un = 1;
-    else if (m === '\u064d') f.inn = 1;
-    else if (m === '\u0651') f.sh = 1;
-    else if (m === '\u0652' || m === '\u06e1') f.suk = 1;
-    else if (m === '\u0670') f.dag = 1;
-    else if (m === '\u06e5') f.sw = 1;
-    else if (m === '\u06e6') f.sy = 1;
-  });
-  return f;
-}
-function vowelOf(f) {
-  if (!f) return null;
-  if (f.an) return 'an';
-  if (f.un) return 'un';
-  if (f.inn) return 'inn';
-  if (f.a) return 'a';
-  if (f.u) return 'u';
-  if (f.i) return 'i';
-  if (f.dag) return 'a';
-  return null;
-}
-function parseUnits(word) {
-  var units = [], i, ch;
-  for (i = 0; i < word.length; i++) {
-    ch = word[i];
-    if (ch === '\u0640') continue; /* tatweel */
-    if (MARK[ch]) {
-      if (units.length) units[units.length - 1].marks.push(ch);
-      continue;
-    }
-    if (/[\u0621-\u064a\u066e-\u06d3]/.test(ch)) {
-      units.push({ ch: NORM[ch] || ch, marks: [] });
-    }
-  }
-  units.forEach(function (u) { u.f = unitFlags(u.marks); });
-  return units;
-}
-function strippedOf(units) {
-  return units.map(function (u) { return u.ch === 'ٱ' ? 'ا' : u.ch; }).join('');
-}
-function clearFirstShadda(units) {
-  if (!units.length || !units[0].f.sh) return units;
-  var copy = units.slice(), f = {}, k;
-  for (k in units[0].f) f[k] = units[0].f[k];
-  delete f.sh;
-  copy[0] = { ch: units[0].ch, marks: units[0].marks, f: f };
-  return copy;
-}
-function endInfo(units) {
-  for (var i = units.length - 1; i >= 0; i--) {
-    var u = units[i], v = vowelOf(u.f);
-    if (u.ch === 'ا' || u.ch === 'ى') {
-      if (i > 0 && units[i - 1].f.an) return { vowel: true, tanwin: true };
-      if (i > 0) return { vowel: true, tanwin: false };
-      continue;
-    }
-    if ((u.ch === 'ي' || u.ch === 'و') && !v) return { vowel: true, tanwin: false };
-    return { vowel: !!v, tanwin: (v === 'an' || v === 'inn' || v === 'un') };
-  }
-  return { vowel: false, tanwin: false };
-}
-
-/* Convert one word's units (no article/wasl prefix logic here).
-   pause=true applies waqf to the last sounded unit. */
-function convertUnits(units, pause) {
-  var out = '', prevV = null, prevSuk = false;
-  function lastSounded(idx) {
-    for (var j = idx + 1; j < units.length; j++) {
-      var c = units[j].ch;
-      if (c === 'ا' || (c === 'ى' && !units[j].f.sh)) continue;
-      if (c === 'ء' && !vowelOf(units[j].f)) continue;
-      return false;
-    }
-    return true;
-  }
-  for (var i = 0; i < units.length; i++) {
-    var u = units[i], f = u.f, v = vowelOf(f);
-    var n = units[i + 1] || null, nv = n ? vowelOf(n.f) : null;
-    var isLast = pause && lastSounded(i);
-    var sign = v ? SIGN[v] : '';
-    if (isLast) {
-      if (v === 'a' || v === 'i' || v === 'u' || v === 'inn' || v === 'un') sign = '';
-      else if (v === 'an') sign = 'া';
-    }
-    var ch = u.ch;
-    if (ch === 'ا' || ch === 'ى') {
-      if (ch === 'ى' && f.sh) { /* ٱلْحَىُّ written with alif maksura */
-        out += (i === 0 ? 'ইয়' : 'য়্') + 'য়' + sign;
-        prevV = v; prevSuk = !v; continue;
-      }
-      if (i === 0 && v && !isLast) { out += IND[v]; prevV = v; }
-      else if (ch === 'ى' && prevV === 'i' && out.slice(-1) === 'ি') {
-        out = out.slice(0, -1) + 'ী';
-      }
-      prevSuk = false;
-      continue;
-    }
-    if (ch === 'ٱ') { /* hamzatul wasl inside a word: silent, joins */
-      if (v && !isLast) { out += IND[v]; prevV = v; }
-      continue;
-    }
-    if ('أإآؤئءع'.indexOf(ch) > -1) { /* hamza carriers + ayn */
-      if (ch === 'آ') { if (prevV !== 'a') out += f.an && !isLast ? 'আন' : 'আ'; prevV = 'a'; prevSuk = false; continue; }
-      if (!v) { /* sakin: ayn keeps a mark, hamza lengthens silently */
-        if (ch === 'ع') out += '’';
-        prevV = null; prevSuk = true; continue;
-      }
-      if (v === 'i' && n && n.ch === 'ي' && !nv && !n.f.sh) {
-        out += 'ঈ'; i++; prevV = 'i'; prevSuk = false; continue;
-      }
-      if (v === 'u' && n && n.ch === 'و' && !nv && !n.f.sh) {
-        out += 'ঊ'; i++; prevV = 'u'; prevSuk = false; continue;
-      }
-      if (isLast) out += (v === 'an') ? 'আ' : (ch === 'ع' ? '’' : '');
-      else out += IND[v];
-      prevV = v; prevSuk = false; continue;
-    }
-    if (ch === 'و') {
-      if (isLast && v === 'a') sign = 'া';
-      if (f.sh) { out += 'ওয়' + sign; prevV = v; prevSuk = !v; continue; }
-      if (v) {
-        if (v === 'u' && i === 0) {
-          if (n && n.ch === 'و' && !nv && !n.f.sh) { out += 'ঊ'; i++; }
-          else out += isLast ? '' : 'উ';
-        } else if (v === 'a' && i === 0 && n && 'أإآءع'.indexOf(n.ch) > -1) {
-          out += 'ওয়া-';
-        } else if (prevV === 'a') out += 'য়' + sign;
-        else out += 'ওয়' + sign;
-        prevV = v; prevSuk = false; continue;
-      }
-      if (prevV === 'u' && out.slice(-1) === 'ু') out = out.slice(0, -1) + 'ূ';
-      else if (prevV === 'a') out += 'ও';
-      else if (prevV === 'i') out += 'উ';
-      else out += 'ও';
-      prevV = null; prevSuk = true; continue;
-    }
-    if (ch === 'ي') {
-      if (isLast && v === 'a') sign = 'া';
-      if (f.sh) {
-        out += (i === 0 ? 'ইয়' : 'য়্') + 'য়' + sign;
-        prevV = v; prevSuk = !v; continue;
-      }
-      if (v) {
-        var base = (i === 0 || prevSuk) ? 'ইয়' : 'য়';
-        if (v === 'u' && n && n.ch === 'و' && !nv && !n.f.sh) {
-          out += base + 'ূ'; i++; prevV = 'u'; prevSuk = false; continue;
-        }
-        if (v === 'i' && n && n.ch === 'ي' && !nv && !n.f.sh) {
-          out += base + 'ী'; i++; prevV = 'i'; prevSuk = false; continue;
-        }
-        out += base + sign; prevV = v; prevSuk = false; continue;
-      }
-      if (prevV === 'i' && out.slice(-1) === 'ি') out = out.slice(0, -1) + 'ী';
-      else out += 'ই';
-      prevV = null; prevSuk = true; continue;
-    }
-    if (ch === 'ة') { /* teh marbuta */
-      if (isLast || !v) out += 'হ';
-      else out += 'ত' + sign;
-      prevV = v; prevSuk = !v; continue;
-    }
-    var bnBase = CONS[ch];
-    if (!bnBase) continue;
-    /* imla'i (unvocalised) madd: consonant + bare ا/و/ي */
-    if (!v && !f.suk && !f.sh && n && !nv && !n.f.sh &&
-        (n.ch === 'ا' || n.ch === 'ى' || n.ch === 'و' || n.ch === 'ي')) {
-      out += bnBase + ((n.ch === 'و') ? 'ূ' : (n.ch === 'ي') ? 'ী' : 'া');
-      prevV = (n.ch === 'و') ? 'u' : (n.ch === 'ي') ? 'i' : 'a';
-      prevSuk = false; i++; continue;
-    }
-    if (f.sh) out += (i === 0 ? bnBase : bnBase + '্' + bnBase) + sign;
-    else if (v) out += bnBase + sign;
-    else if (i < units.length - 1 && !lastSounded(i) && n && CONS[n.ch] &&
-             ((bnBase === 'স' && CONS[n.ch] === 'ত') || (bnBase === 'ন' && CONS[n.ch] === 'দ')))
-      out += bnBase + '্';
-    else out += bnBase;
-    if (f.sw && out.slice(-1) === 'ু') out = out.slice(0, -1) + 'ূ';
-    if (f.sy && out.slice(-1) === 'ি') out = out.slice(0, -1) + 'ী';
-    prevV = v; prevSuk = !v;
-  }
-  return out;
-}
-
-/* Article ال at units[idx]; returns {kind:'sun'|'moon', sun, rest} or null. */
-function articleInfo(units, idx) {
-  var first = units[idx], lam = units[idx + 1], nx = units[idx + 2];
-  if (!first || (first.ch !== 'ٱ' && first.ch !== 'ا')) return null;
-  if (!lam || lam.ch !== 'ل' || !nx) return null;
-  var sun = SUN[nx.ch] ? CONS[nx.ch] : null;
-  if (sun && nx.f.sh) return { kind: 'sun', sun: sun, rest: units.slice(idx + 2) };
-  if (lam.f.sh && !sun) { /* ٱلَّيْل : al-layl */
-    var rest = [{ ch: 'ل', marks: [], f: { a: 1 } }].concat(units.slice(idx + 2));
-    return { kind: 'moon', rest: rest };
-  }
-  if (sun && !nx.f.sh) {
-    /* imla'i article (bare ا) vs wasl verb ٱلْتَقَى (ٱ + sun, no shadda) */
-    if (first.ch === 'ا' && !vowelOf(first.f) && !vowelOf(lam.f)) {
-      return { kind: 'sun', sun: sun, rest: units.slice(idx + 2) };
-    }
-    return null;
-  }
-  if (!vowelOf(lam.f)) return { kind: 'moon', rest: units.slice(idx + 2) };
-  return null;
-}
-
-function convertWord(word, pause) {
-  var units = parseUnits(word);
-  var info = { text: '', joined: null, startsJoin: false,
-               endsVowel: false, endsTanwin: false,
-               pauseAfter: /[\u06d6-\u06dc\u06dd]/.test(word) };
-  if (!units.length) return info;
-  var ei = endInfo(units);
-  info.endsVowel = ei.vowel; info.endsTanwin = ei.tanwin;
-  var stripped = strippedOf(units);
-  var lastV = vowelOf(units[units.length - 1].f);
-
-  if (ALLAH[stripped]) {
-    var sgn = pause ? '' : (lastV ? SIGN[lastV] : '');
-    info.text = ALLAH[stripped] + sgn;
-    if (stripped === 'الله') { info.joined = 'ল্লাহ' + sgn; info.startsJoin = true; }
-    return info;
-  }
-  if (ALLADHI[stripped]) {
-    var t = ALLADHI[stripped];
-    if (pause && 'ািু'.indexOf(t.slice(-1)) > -1) t = t.slice(0, -1);
-    info.text = t;
-    info.joined = t.slice(1);
-    info.startsJoin = true;
-    return info;
-  }
-  /* لِلْقَمَرِ / لِلشَّمْسِ : li + article written without alif */
-  if (units[0].ch === 'ل' && units[0].f.i && units[1] && units[1].ch === 'ل' &&
-      units[2] && !units[1].f.sh) {
-    var sun2 = SUN[units[2].ch] ? CONS[units[2].ch] : null;
-    if (sun2 && units[2].f.sh) {
-      info.text = 'লি' + sun2 + '-' + convertUnits(clearFirstShadda(units.slice(2)), pause);
-      return info;
-    }
-    if (!vowelOf(units[1].f)) {
-      info.text = 'লিল-' + convertUnits(units.slice(2), pause);
-      return info;
-    }
-  }
-  /* prefixed article: بِٱلْحَقِّ, وَٱلشَّمْسِ, وَبِٱلْ... */
-  var idx = 0;
-  while (idx < 2 && units[idx] && 'بوفكل'.indexOf(units[idx].ch) > -1 &&
-         vowelOf(units[idx].f) && units[idx + 1] &&
-         (units[idx + 1].ch === 'ٱ' || units[idx + 1].ch === 'ا' ||
-          'بوفكل'.indexOf(units[idx + 1].ch) > -1)) idx++;
-  if (idx > 0) {
-    var pai = articleInfo(units, idx);
-    if (pai) {
-      info.text = convertUnits(units.slice(0, idx), false) +
-        (pai.kind === 'sun' ? pai.sun + '-' : 'ল-') +
-        convertUnits(clearFirstShadda(pai.rest), pause);
-      return info;
-    }
-  }
-  /* plain article at word start */
-  var ai = articleInfo(units, 0);
-  if (ai) {
-    var restText = convertUnits(clearFirstShadda(ai.rest), pause);
-    info.joined = (ai.kind === 'sun' ? ai.sun + '-' : 'ল-') + restText;
-    info.text = 'আ' + info.joined;
-    info.startsJoin = true;
-    return info;
-  }
-  /* hamzatul wasl verb/noun: ٱقْرَأْ, ٱهْدِنَا, ٱسْمِ */
-  if ((units[0].ch === 'ٱ' || (units[0].ch === 'ا' && !vowelOf(units[0].f))) &&
-      units[1] && !vowelOf(units[1].f)) {
-    var v2 = units[2] ? vowelOf(units[2].f) : null;
-    var rest2 = convertUnits(units.slice(1), pause);
-    info.text = (v2 === 'u' ? 'উ' : 'ই') + rest2;
-    info.joined = rest2;
-    info.startsJoin = true;
-    return info;
-  }
-  info.text = convertUnits(units, pause);
-  return info;
-}
-
-function pronounce(arabic) {
-  if (!arabic) return '';
-  var tokens = String(arabic).split(/\s+/).filter(function (t) {
-    return /[\u0621-\u064a\u066e-\u06d3]/.test(t);
-  });
-  if (!tokens.length) return '';
-  var out = [], prev = null, prevMuq = false;
-  tokens.forEach(function (tok, i) {
-    var pause = (i === tokens.length - 1);
-    var stripped = strippedOf(parseUnits(tok));
-    var w, isMuq = false;
-    if (MUQ[stripped] && (i === 0 || prevMuq)) {
-      isMuq = true;
-      w = { text: MUQ[stripped], joined: null, startsJoin: false,
-            endsVowel: false, endsTanwin: false,
-            pauseAfter: /[\u06d6-\u06dc\u06dd]/.test(tok) };
-    } else {
-      w = convertWord(tok, pause);
-    }
-    if (prev && w.startsJoin && w.joined && !prev.pauseAfter && prev.endsVowel) {
-      var base = out[out.length - 1];
-      if (prev.endsTanwin) base = base.replace(/ন$/, 'নি');
-      out[out.length - 1] = base + w.joined;
-    } else if (w.text) {
-      out.push(w.text);
-    }
-    prev = w; prevMuq = isMuq;
-  });
-  return out.join(' ');
-}
-
-/* ---------- 22. রঙিন তাজবীদ: AlQuran Cloud markup parser ---------- */
-/* Legend from tajweed-legend.json (official AlQuran Cloud colours). */
-var TJ_LEGEND = [
-  { id: 'h', bn: 'হামযাতুল ওয়াসল', c: '#AAAAAA' },
-  { id: 's', bn: 'নীরব (উচ্চারিত নয়)', c: '#AAAAAA' },
-  { id: 'l', bn: 'লামে শামসিয়্যাহ', c: '#AAAAAA' },
-  { id: 'n', bn: 'মাদ্দে তাবীঈ (২ হরকত)', c: '#537FFF' },
-  { id: 'p', bn: 'মাদ্দে জায়েয (২/৪/৬)', c: '#4050FF' },
-  { id: 'm', bn: 'মাদ্দে লাযিম (৬)', c: '#000EBC' },
-  { id: 'o', bn: 'মাদ্দে ওয়াজিব (৪–৫)', c: '#2144C1' },
-  { id: 'q', bn: 'ক্বলক্বলা', c: '#DD0008' },
-  { id: 'c', bn: 'ইখফায়ে শাফাভী', c: '#D500B7' },
-  { id: 'f', bn: 'ইখফা', c: '#9400A8' },
-  { id: 'w', bn: 'ইদগামে শাফাভী', c: '#58B800' },
-  { id: 'i', bn: 'ইক্বলাব', c: '#26BFFD' },
-  { id: 'a', bn: 'গুন্নাহসহ ইদগাম', c: '#169777' },
-  { id: 'u', bn: 'গুন্নাহ ছাড়া ইদগাম', c: '#169200' },
-  { id: 'd', bn: 'ইদগামে মুতাজানিসাইন', c: '#A1A1A1' },
-  { id: 'b', bn: 'ইদগামে মুতাক্বারিবাইন', c: '#A1A1A1' },
-  { id: 'g', bn: 'গুন্নাহ (২ হরকত)', c: '#FF7E1E' }
-];
-function tjSegments(text) {
-  var segs = [], re = /\[([a-z])(?::\d+)?\[([^\]]*)\]/g, last = 0, m;
-  text = String(text || '');
-  while ((m = re.exec(text))) {
-    if (m.index > last) segs.push({ r: null, t: text.slice(last, m.index) });
-    segs.push({ r: m[1], t: m[2] });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) segs.push({ r: null, t: text.slice(last) });
+f (last < text.length) segs.push({ r: null, t: text.slice(last) });
   return segs;
 }
 /* AlQuran Cloud prefixes ayah 1 of most surahs with the bismillah;
    the reader already shows it separately, so drop its 4 words. */
 function tjStripBismillah(segs) {
   var plain = segs.map(function (s) { return s.t; }).join('');
-  if (plain.indexOf('بِسْمِ') !== 0) retu
+  if (plain.indexOf('بِسْمِ') !== 0) return segs;
+  var idx = 0, words = 0;
+  while (idx < plain.length && words < 4) {
+    while (idx < plain.length && plain[idx] !== ' ') idx++;
+    words++;
+    while (idx < plain.length && plain[idx] === ' ') idx++;
+  }
+  var out = [], skip = idx;
+  segs.forEach(function (s) {
+    if (skip >= s.t.length) { skip -= s.t.length; return; }
+    if (skip > 0) { out.push({ r: s.r, t: s.t.slice(skip) }); skip = 0; }
+    else out.push(s);
+  });
+  return out;
+}
+function tjHTML(text, stripBismillah) {
+  var segs = tjSegments(text);
+  if (stripBismillah) segs = tjStripBismillah(segs);
+  return segs.map(function (s) {
+    return s.r ? '<span class="f27-tj-' + s.r + '">' + escHtml(s.t) + '</span>'
+               : escHtml(s.t);
+  }).join('');
+}
+
+/* ---------- 5. তাফসির HTML sanitiser: only p / b / br survive ---------- */
+function sanitiseTafsir(html) {
+  html = String(html || '');
+  if (typeof DOMParser === 'undefined') {
+    return escHtml(html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  }
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  var DROP = ' script style iframe object embed form button input img svg math noscript template link meta ';
+  var BLOCK = ' p div li h1 h2 h3 h4 h5 h6 blockquote tr ';
+  function walk(node) {
+    var out = '';
+    Array.prototype.forEach.call(node.childNodes, function (n) {
+      if (n.nodeType === 3) { out += escHtml(n.nodeValue); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName.toLowerCase();
+      if (DROP.indexOf(' ' + tag + ' ') > -1) return;
+      if (tag === 'br') { out += '<br>'; return; }
+      if (tag === 'b' || tag === 'strong') { out += '<b>' + walk(n) + '</b>'; return; }
+      if (BLOCK.indexOf(' ' + tag + ' ') > -1) {
+        var inner = walk(n).trim();
+        if (inner) out += '<p>' + inner + '</p>';
+        return;
+      }
+      out += walk(n); /* unwrap everything else, attributes dropped */
+    });
+    return out;
+  }
+  return walk(doc.body).trim();
+}
+
+var PURE = { pronounce: pronounce, tjHTML: tjHTML, tjSegments: tjSegments,
+             sanitiseTafsir: sanitiseTafsir, AYAH_COUNTS: AYAH_COUNTS,
+             TJ_LEGEND: TJ_LEGEND };
+ROOT.__f27GroupB_Pure = PURE;
+if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+if (typeof document === 'undefined') return;
+
+/* ================= DOM ================= */
+function $id(id) { return document.getElementById(id); }
+var bnFn = (typeof bn === 'function') ? bn : function (n) { return String(n); };
+var toastFn = (typeof toast === 'function') ? toast : function () {};
+var DAY = 24 * 60 * 60 * 1000;
+var STATE_KEY = 'di_f27_gb_state_v1';
+var state = { wbw: false, pron: false, tj: false, tf: 165 };
+try {
+  var saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+  if (saved) {
+    state.wbw = !!saved.wbw; state.pron = !!saved.pron; state.tj = !!saved.tj;
+    if ([165, 166, 164].indexOf(saved.tf) > -1) state.tf = saved.tf;
+  }
+} catch (e) {}
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- cache (Quran.com content: max 7 days) ---------- */
+function cacheGet(key, ttlMs) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (!raw) return null;
+    var obj = JSON.parse(raw);
+    if (!obj || typeof obj.t !== 'number' || Date.now() - obj.t > ttlMs) {
+      localStorage.removeItem(key);
+      return null;
+    }
+    return obj.v;
+  } catch (e) { return null; }
+}
+function cacheSet(key, value) {
+  var raw;
+  try { raw = JSON.stringify({ t: Date.now(), v: value }); } catch (e) { return; }
+  if (raw.length > 1200000) return; /* size cap: never cache huge payloads */
+  try { localStorage.setItem(key, raw); return; } catch (e) {}
+  /* quota: prune oldest Group B cache entries, retry once */
+  try {
+    var keys = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && /^di_f27_gb_(wbw|tf|tj)_/.test(k) && k !== key) {
+        var t = 0;
+        try { t = JSON.parse(localStorage.getItem(k)).t || 0; } catch (e2) {}
+        keys.push({ k: k, t: t });
+      }
+    }
+    keys.sort(function (a, b) { return a.t - b.t; });
+    keys.slice(0, Math.ceil(keys.length / 2)).forEach(function (x) {
+      localStorage.removeItem(x.k);
+    });
+    localStorage.setItem(key, raw);
+  } catch (e) {}
+}
+function fetchJSON(url) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return Promise.reject(new Error('offline'));
+  }
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+  return fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }, function (err) {
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+
+/* ---------- toolbar row inside shared #f27ReaderTools ---------- */
+var readerWrap = $id('readerWrap');
+var readerBody = $id('readerBody');
+if (!readerWrap || !readerBody) return;
+var toolsBox = $id('f27ReaderTools');
+if (!toolsBox) {
+  toolsBox = document.createElement('div');
+  toolsBox.id = 'f27ReaderTools';
+  var readerHead = readerWrap.querySelector('.reader-head');
+  if (readerHead && readerHead.parentNode) {
+    readerHead.parentNode.insertBefore(toolsBox, readerHead.nextSibling);
+  } else {
+    readerWrap.insertBefore(toolsBox, readerWrap.firstChild);
+  }
+}
+var row = document.createElement('div');
+row.className = 'f27-gb-row';
+row.innerHTML =
+  '<div class="f27-gb-btns" role="group" aria-label="পাঠ সহায়ক">' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27WbwBtn" aria-pressed="false">শব্দে শব্দে অর্থ</button>' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27PronBtn" aria-pressed="false">উচ্চারণ (সহায়ক)</button>' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27TjBtn" aria-pressed="false">রঙিন তাজবীদ</button>' +
+  '</div>' +
+  '<p class="f27-gb-note hidden" id="f27GbNote"></p>' +
+  '<details class="card f27-gb-legend hidden" id="f27GbLegend"></details>';
+toolsBox.appendChild(row);
+
+var legendEl = $id('f27GbLegend');
+legendEl.innerHTML = '<summary>রঙের অর্থ</summary>' +
+  '<div class="f27-gb-legend-items">' +
+  TJ_LEGEND.map(function (x) {
+    return '<span class="f27-gb-legend-item"><span class="f27-gb-dot f27-tj-' +
+      x.id + '"></span>' + escHtml(x.bn) + '</span>';
+  }).join('') + '</div>' +
+  '<p class="f27-gb-credit">তাজবীদ পাঠ ও রঙ: AlQuran Cloud / Islamic Network</p>';
+
+var noteEl = $id('f27GbNote');
+var tjStatus = ''; /* transient per-surah loading/error line */
+function syncToolbar() {
+  $id('f27WbwBtn').setAttribute('aria-pressed', state.wbw ? 'true' : 'false');
+  $id('f27PronBtn').setAttribute('aria-pressed', state.pron ? 'true' : 'false');
+  $id('f27TjBtn').setAttribute('aria-pressed', state.tj ? 'true' : 'false');
+  legendEl.classList.toggle('hidden', !state.tj);
+  if (!state.tj) legendEl.removeAttribute('open'); /* closed by default next time */
+  var lines = [];
+  if (state.pron) lines.push('উচ্চারণ (সহায়ক) — আনুমানিক বাংলা উচ্চারণ; সঠিক উচ্চারণের জন্য তিলাওয়াত অডিওই মূল।');
+  if (state.wbw) lines.push('শব্দে শব্দে অর্থ: Quran.com / Quran Foundation');
+  if (tjStatus) lines.push(tjStatus);
+  noteEl.innerHTML = lines.map(escHtml).join('<br>');
+  noteEl.classList.toggle('hidden', !lines.length);
+}
+
+/* ---------- ayah mapping + decoration ---------- */
+function ayahPos(el) {
+  var lr = el.querySelector('[data-lr]');
+  if (lr) {
+    var p = lr.getAttribute('data-lr').split(':');
+    return { si: +p[0], ai: +p[1] };
+  }
+  var m = /^ayah-(\d+)$/.exec(el.id || '');
+  if (m) {
+    var g = +m[1], acc = 0;
+    for (var i = 0; i < 114; i++) {
+      if (g <= acc + AYAH_COUNTS[i]) return { si: i, ai: g - acc - 1 };
+      acc += AYAH_COUNTS[i];
+    }
+  }
+  return null;
+}
+function ayahEls() {
+  return Array.prototype.slice.call(readerBody.querySelectorAll('.ayah'));
+}
+function arabicOf(el, si, ai) {
+  if (typeof QURAN !== 'undefined' && QURAN && QURAN.surahs[si] &&
+      QURAN.surahs[si].a[ai]) return QURAN.surahs[si].a[ai][0];
+  var ar = el.querySelector('.arabic');
+  return ar ? ar.textContent.replace(/۝/g, '').trim() : '';
+}
+function ensurePanel(el, cls, afterSel) {
+  var panel = el.querySelector('.' + cls);
+  if (panel) return panel;
+  panel = document.createElement('div');
+  panel.className = cls;
+  var after = afterSel ? el.querySelector(afterSel) : null;
+  if (after && after.parentNode === el) {
+    el.insertBefore(panel, after.nextSibling);
+  } else {
+    el.appendChild(panel);
+  }
+  return panel;
+}
+function decorate() {
+  ayahEls().forEach(function (el) {
+    var pos = ayahPos(el);
+    if (!pos) return;
+    el.dataset.f27si = pos.si;
+    el.dataset.f27ai = pos.ai;
+    /* Existing partial "তাফসির দেখুন" button: hide it so each ayah
+       has exactly one তাফসির button (ours, full tafsir + selector).
+       Its hidden summary div is left untouched in the DOM. */
+    var old = el.querySelector('[data-tafsir]');
+    if (old && !old.dataset.f27Hid) {
+      old.dataset.f27Hid = '1';
+      old.style.display = 'none';
+    }
+    if (!el.querySelector('.f27-tf-btn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'play f27-tf-btn';
+      btn.textContent = 'তাফসির';
+      btn.setAttribute('aria-expanded', 'false');
+      var topSpan = el.querySelector('.top span:last-child') ||
+                    el.querySelector('.top');
+      if (topSpan) topSpan.appendChild(btn);
+      else el.appendChild(btn);
+    }
+  });
+  if (state.pron) applyPron();
+  if (state.wbw) applyWbw();
+  if (state.tj) applyTj();
+}
+
+/* ---------- 6. উচ্চারণ (সহায়ক): local, no network ---------- */
+function applyPron() {
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si, ai = +el.dataset.f27ai;
+    if (isNaN(si) || isNaN(ai)) return;
+    var panel = ensurePanel(el, 'f27-pron', '.arabic');
+    if (panel.dataset.f27Done === si + ':' + ai) return;
+    panel.dataset.f27Done = si + ':' + ai;
+    panel.innerHTML = '<span class="f27-pron-lbl">উচ্চারণ (সহায়ক):</span> ' +
+      escHtml(pronounce(arabicOf(el, si, ai)));
+  });
+}
+function removePron() {
+  readerBody.querySelectorAll('.f27-pron').forEach(function (n) { n.remove(); });
+}
+
+/* ---------- 4. শব্দে শব্দে বাংলা অর্থ: Quran.com v4 ---------- */
+var wbwGen = 0;
+function fetchWbw(si) {
+  var key = 'di_f27_gb_wbw_' + (si + 1);
+  var cached = cacheGet(key, 7 * DAY);
+  if (cached) return Promise.resolve(cached);
+  var url = 'https://api.quran.com/api/v4/verses/by_chapter/' + (si + 1) +
+    '?words=true&language=bn&word_fields=text_uthmani&per_page=' + AYAH_COUNTS[si];
+  return fetchJSON(url).then(function (j) {
+    var byAyah = {};
+    (j.verses || []).forEach(function (verse) {
+      var ai = parseInt(String(verse.verse_key || '').split(':')[1], 10) - 1;
+      if (isNaN(ai)) return;
+      byAyah[ai] = (verse.words || [])
+        .filter(function (w) { return w.char_type_name === 'word'; })
+        .map(function (w) {
+          return [w.text_uthmani || w.text || '',
+                  (w.translation && w.translation.text) || ''];
+        });
+    });
+    cacheSet(key, byAyah);
+    return byAyah;
+  });
+}
+function wbwHTML(words) {
+  return '<div class="f27-wbw-chips" dir="rtl">' + words.map(function (w) {
+    return '<span class="f27-wbw-chip"><span class="f27-wbw-ar" dir="rtl">' +
+      escHtml(w[0]) + '</span><span class="f27-wbw-bn">' +
+      escHtml(w[1]) + '</span></span>';
+  }).join('') + '</div>';
+}
+function applyWbw() {
+  var gen = ++wbwGen;
+  var bySurah = {};
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si;
+    if (isNaN(si)) return;
+    (bySurah[si] = bySurah[si] || []).push(el);
+    var panel = ensurePanel(el, 'f27-wbw', '.bangla');
+    if (!panel.dataset.f27Done) {
+      panel.innerHTML = '<p class="f27-gb-loading"><span class="f27-gb-spin"></span>শব্দার্থ লোড হচ্ছে…</p>';
+    }
+  });
+  var toasted = false;
+  Object.keys(bySurah).forEach(function (siKey) {
+    var si = +siKey;
+    fetchWbw(si).then(function (byAyah) {
+      if (gen !== wbwGen || !state.wbw) return;
+      bySurah[si].forEach(function (el) {
+        if (!el.isConnected) return;
+        var ai = +el.dataset.f27ai;
+        var panel = ensurePanel(el, 'f27-wbw', '.bangla');
+        var words = byAyah[ai];
+        panel.dataset.f27Done = '1';
+        panel.innerHTML = (words && words.length) ? wbwHTML(words)
+          : '<p class="f27-gb-err">এই আয়াতের শব্দার্থ পাওয়া যায়নি।</p>';
+      });
+    }).catch(function () {
+      if (gen !== wbwGen || !state.wbw) return;
+      if (!toasted) { toasted = true; toastFn('ইন্টারনেট লাগবে — শব্দে শব্দে অর্থ আনা যায়নি'); }
+      bySurah[si].forEach(function (el) {
+        if (!el.isConnected) return;
+        var panel = ensurePanel(el, 'f27-wbw', '.bangla');
+        delete panel.dataset.f27Done;
+        panel.innerHTML = '<p class="f27-gb-err">ইন্টারনেট লাগবে — শব্দার্থ আনা যায়নি। ' +
+          '<button type="button" class="play f27-gb-retry" data-f27-retry="wbw">আবার চেষ্টা করুন</button></p>';
+      });
+    });
+  });
+}
+function removeWbw() {
+  wbwGen++;
+  readerBody.querySelectorAll('.f27-wbw').forEach(function (n) { n.remove(); });
+}
+
+/* ---------- 22. রঙিন তাজবীদ: AlQuran Cloud quran-tajweed ---------- */
+var tjGen = 0;
+var tjOrig = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+function fetchTj(si) {
+  var key = 'di_f27_gb_tj_' + (si + 1);
+  var cached = cacheGet(key, 30 * DAY); /* AlQuran Cloud allows storage */
+  if (cached) return Promise.resolve(cached);
+  return fetchJSON('https://api.alquran.cloud/v1/surah/' + (si + 1) +
+    '/quran-tajweed').then(function (j) {
+    var texts = [];
+    ((j.data && j.data.ayahs) || []).forEach(function (a) {
+      texts[a.numberInSurah - 1] = a.text || '';
+    });
+    cacheSet(key, texts);
+    return texts;
+  });
+}
+function applyTj() {
+  var gen = ++tjGen;
+  var bySurah = {};
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si;
+    if (!isNaN(si)) (bySurah[si] = bySurah[si] || []).push(el);
+  });
+  var pending = Object.keys(bySurah).length;
+  if (pending) { tjStatus = 'রঙিন তাজবীদ লোড হচ্ছে…'; syncToolbar(); }
+  var tjToasted = false;
+  Object.keys(bySurah).forEach(function (siKey) {
+    var si = +siKey;
+    fetchTj(si).then(function (texts) {
+      if (gen !== tjGen || !state.tj) return;
+      bySurah[si].forEach(function (el) {
+        if (!el.isConnected) return;
+        var ai = +el.dataset.f27ai;
+        var ar = el.querySelector('.arabic');
+        if (!ar || !texts[ai]) return;
+        if (tjOrig && !tjOrig.has(ar)) tjOrig.set(ar, ar.innerHTML);
+        ar.innerHTML = tjHTML(texts[ai], ai === 0 && si !== 0 && si !== 8) + ' ۝';
+        el.dataset.f27tj = '1';
+      });
+      if (--pending === 0) { tjStatus = ''; syncToolbar(); }
+    }).catch(function () {
+      if (gen !== tjGen || !state.tj) return;
+      tjStatus = 'ইন্টারনেট লাগবে — রঙিন তাজবীদ আনা যায়নি।';
+      syncToolbar();
+      if (!tjToasted) { tjToasted = true; toastFn('ইন্টারনেট লাগবে — রঙিন তাজবীদ আনা যায়নি'); }
+      if (--pending === 0) { /* keep error line visible */ }
+    });
+  });
+}
+function removeTj() {
+  tjGen++;
+  tjStatus = '';
+  ayahEls().forEach(function (el) {
+    if (!el.dataset.f27tj) return;
+    var ar = el.querySelector('.arabic');
+    if (ar && tjOrig && tjOrig.has(ar)) ar.innerHTML = tjOrig.get(ar);
+    delete el.dataset.f27tj;
+  });
+}
+
+/* ---------- 5. আয়াতভিত্তিক তাফসির: Quran.com v4 ---------- */
+var TAFSIRS = [
+  { id: 165, name: 'আহসানুল বায়ান', author: 'Bayaan Foundation' },
+  { id: 166, name: 'আবু বকর যাকারিয়া', author: 'King Fahd Quran Printing Complex' },
+  { id: 164, name: 'তাফসীরে ইবনে কাসীর (বিস্তারিত)', author: 'Tawheed Publication' }
+];
+function tafsirMeta(id) {
+  for (var i = 0; i < TAFSIRS.length; i++) if (TAFSIRS[i].id === id) return TAFSIRS[i];
+  return TAFSIRS[0];
+}
+function fetchTafsir(id, si, ai) {
+  var key = 'di_f27_gb_tf_' + id + '_' + (si + 1) + '_' + (ai + 1);
+  var cached = cacheGet(key, 7 * DAY);
+  if (cached) return Promise.resolve(cached);
+  return fetchJSON('https://api.quran.com/api/v4/tafsirs/' + id +
+    '/by_ayah/' + (si + 1) + ':' + (ai + 1)).then(function (j) {
+    var html = sanitiseTafsir(j && j.tafsir ? j.tafsir.text : '');
+    if (html) cacheSet(key, html);
+    return html;
+  });
+}
+function tfPanel(el) {
+  var panel = el.querySelector('.f27-tf-panel');
+  if (panel) return panel;
+  panel = document.createElement('div');
+  panel.className = 'f27-tf-panel hidden';
+  panel.innerHTML =
+    '<div class="chips f27-tf-sel" role="group" aria-label="তাফসির বাছাই করুন">' +
+    TAFSIRS.map(function (t) {
+      return '<button type="button" data-f27-tf-id="' + t.id +
+        '" aria-pressed="' + (state.tf === t.id ? 'true' : 'false') + '">' +
+        escHtml(t.name) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="f27-tf-body"></div>' +
+    '<p class="f27-gb-credit f27-tf-credit"></p>';
+  el.appendChild(panel);
+  return panel;
+}
+function loadTafsir(el) {
+  var si = +el.dataset.f27si, ai = +el.dataset.f27ai;
+  var panel = tfPanel(el);
+  var body = panel.querySelector('.f27-tf-body');
+  var credit = panel.querySelector('.f27-tf-credit');
+  var meta = tafsirMeta(state.tf);
+  panel.dataset.f27LoadedFor = state.tf + ':' + si + ':' + ai;
+  body.innerHTML = '<p class="f27-gb-loading"><span class="f27-gb-spin"></span>তাফসির লোড হচ্ছে…</p>';
+  credit.textContent = '';
+  fetchTafsir(state.tf, si, ai).then(function (html) {
+    if (!el.isConnected) return;
+    if (panel.dataset.f27LoadedFor !== state.tf + ':' + si + ':' + ai) return;
+    body.innerHTML = html ||
+      '<p class="f27-gb-err">এই আয়াতের আলাদা তাফসির পাওয়া যায়নি — পাশের আয়াতের তাফসিরে একসাথে থাকতে পারে।</p>';
+    credit.textContent = 'তাফসির: ' + meta.name + ' — ' + meta.author +
+      ' · Quran.com / Quran Foundation';
+  }).catch(function () {
+    if (!el.isConnected) return;
+    delete panel.dataset.f27LoadedFor;
+    body.innerHTML = '<p class="f27-gb-err">ইন্টারনেট লাগবে — তাফসির আনা যায়নি। ' +
+      '<button type="button" class="play f27-gb-retry" data-f27-retry="tf">আবার চেষ্টা করুন</button></p>';
+  });
+}
+function syncTfSelectors() {
+  readerBody.querySelectorAll('[data-f27-tf-id]').forEach(function (b) {
+    b.setAttribute('aria-pressed',
+      +b.getAttribute('data-f27-tf-id') === state.tf ? 'true' : 'false');
+  });
+}
+
+/* ---------- events ---------- */
+$id('f27WbwBtn').addEventListener('click', function () {
+  state.wbw = !state.wbw; saveState(); syncToolbar();
+  if (state.wbw) applyWbw(); else removeWbw();
+});
+$id('f27PronBtn').addEventListener('click', function () {
+  state.pron = !state.pron; saveState(); syncToolbar();
+  if (state.pron) applyPron(); else removePron();
+});
+$id('f27TjBtn').addEventListener('click', function () {
+  state.tj = !state.tj; saveState(); syncToolbar();
+  if (state.tj) applyTj(); else removeTj();
+});
+readerBody.addEventListener('click', function (e) {
+  var retry = e.target.closest('[data-f27-retry]');
+  if (retry) {
+    var kind = retry.getAttribute('data-f27-retry');
+    if (kind === 'wbw') applyWbw();
+    else if (kind === 'tf') {
+      var ayahEl = retry.closest('.ayah');
+      if (ayahEl) loadTafsir(ayahEl);
+    }
+    return;
+  }
+  var sel = e.target.closest('[data-f27-tf-id]');
+  if (sel) {
+    state.tf = +sel.getAttribute('data-f27-tf-id');
+    saveState(); syncTfSelectors();
+    ayahEls().forEach(function (el) {
+      var panel = el.querySelector('.f27-tf-panel');
+      if (panel && !panel.classList.contains('hidden')) loadTafsir(el);
+    });
+    return;
+  }
+  var btn = e.target.closest('.f27-tf-btn');
+  if (btn) {
+    var el = btn.closest('.ayah');
+    if (!el) return;
+    var panel = tfPanel(el);
+    var opening = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !opening);
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    if (opening &&
+        panel.dataset.f27LoadedFor !== state.tf + ':' + el.dataset.f27si + ':' + el.dataset.f27ai) {
+      loadTafsir(el);
+    }
+  }
+});
+
+/* Re-enhance after openReader replaces #readerBody (surah + juz). */
+var moTimer = null;
+new MutationObserver(function () {
+  clearTimeout(moTimer);
+  moTimer = setTimeout(decorate, 60);
+}).observe(readerBody, { childList: true });
+
+syncToolbar();
+decorate();
+
+/* Integrator/test hook: full restore of the original reader. */
+ROOT.__f27GroupB = {
+  restore: function () {
+    state.wbw = state.pron = state.tj = false;
+    saveState(); syncToolbar();
+    removeWbw(); removePron(); removeTj();
+    readerBody.querySelectorAll('.f27-tf-panel').forEach(function (n) { n.remove(); });
+    readerBody.querySelectorAll('.f27-tf-btn').forEach(function (n) { n.remove(); });
+    readerBody.querySelectorAll('[data-tafsir][data-f27-hid]').forEach(function (n) {
+      n.style.display = ''; delete n.dataset.f27Hid;
+    });
+    if (row.parentNode) row.parentNode.removeChild(row);
+  },
+  pronounce: pronounce
+};
+})();
+
+</script>
+
+<script>
+/* ===== 1.0.3 features group C ===== */
+/* ============================================================
+   Muslim Path — Group C (prayer / amal) feature module
+   Features: 1 qaza tracker+calculator, 9 safar/qasr mode,
+   10 excused break mode, 11 monthly schedule image share,
+   15 detailed prayer tracker, 18 nafal live guide,
+   19 sunnah fasting calendar+tracker, 26 muhasaba.
+   Integrator: paste groupC.css.txt into the stylesheet and this
+   file as ONE <script> at the end of <body> (after the main
+   script). It creates its own subviews/cards and mounts them
+   into the existing views; the only integrator edits needed are
+   the two home tiles (see groupC-notes.md). Everything is
+   defensive: if a mount point or global is missing, that feature
+   quietly does nothing and the rest still runs.
+   Fiqh positions shown are Hanafi and labelled as such in the UI.
+   Storage: localStorage keys prefixed di_f27_ (see notes).
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__mpGroupC) return; /* double-paste guard */
+  window.__mpGroupC = true;
+
+  /* ---------- safe wrappers around app globals ---------- */
+  function byId(id) { return document.getElementById(id); }
+  function bn(n) {
+    try { if (typeof window.bn === 'function') return window.bn(n); } catch (e) {}
+    var d = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    return String(n).replace(/[0-9]/g, function (c) { return d[+c]; });
+  }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function toast(msg) { try { if (typeof window.toast === 'function') window.toast(msg); } catch (e) {} }
+  function loc() {
+    try {
+      if (typeof window.curLoc === 'function') {
+        var c = window.curLoc();
+        if (c && isFinite(c.lat) && isFinite(c.lng)) {
+          return { name: c.name || 'আমার এলাকা', lat: +c.lat, lng: +c.lng, tz: isFinite(c.tz) ? +c.tz : 6 };
+        }
+      }
+    } catch (e) {}
+    return { name: 'ভাঙা, ফরিদপুর', lat: 23.3736, lng: 90.0272, tz: 6 };
+  }
+  function nowHere() {
+    try { if (typeof window.nowFrame === 'function') return window.nowFrame(); } catch (e) {}
+    try { if (typeof window.dhakaNow === 'function') return window.dhakaNow(); } catch (e) {}
+    return new Date();
+  }
+  function timesFor(date) {
+    var c = loc();
+    try {
+      if (typeof window.prayerTimes === 'function') return window.prayerTimes(date, c.lat, c.lng, c.tz);
+    } catch (e) {}
+    return null;
+  }
+  function fmtT(h) {
+    try { if (typeof window.fmtTime === 'function') return window.fmtTime(h); } catch (e) {}
+    return fmtShort(h);
+  }
+  function fmtShort(h) {
+    var mins = Math.round(h * 60);
+    var hh = Math.floor(mins / 60) % 24, mm = mins % 60;
+    var h12 = hh % 12; if (h12 === 0) h12 = 12;
+    return bn(h12) + ':' + bn(mm < 10 ? '০' + bn(mm) : mm);
+  }
+  /* Normalised Hijri: the app's hijriOf() returns {day, month:<number>, year}
+     while hijriBD() returns {day, month:<name>, monthNum, year} — accept both. */
+  var HIJRI_MONTHS = ['মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি',
+    'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
+  function hijri(date) {
+    var h = null;
+    try { if (typeof window.hijriOf === 'function') h = window.hijriOf(date); } catch (e) {}
+    if (!h) { try { if (typeof window.hijriBD === 'function') h = window.hijriBD(date); } catch (e) {} }
+    if (!h || !h.day) return null;
+    var mNum = h.monthNum || (typeof h.month === 'number' ? h.month : HIJRI_MONTHS.indexOf(h.month) + 1);
+    if (!mNum || mNum < 1 || mNum > 12) return null;
+    return { day: +h.day, monthNum: mNum, month: HIJRI_MONTHS[mNum - 1], year: +h.year };
+  }
+
+  /* ---------- storage ---------- */
+  var PFX = 'di_f27_';
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(PFX + key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v && typeof v === 'object') ? v : fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(PFX + key, JSON.stringify(value)); return true; }
+    catch (e) { toast('সংরক্ষণ করা যায়নি — ফোনের জায়গা খালি করুন'); return false; }
+  }
+
+  /* ---------- date helpers ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayKey() { return dateKey(nowHere()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function parseKey(key) {
+    var p = String(key || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  var BN_MONTHS_G = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই',
+    'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+  var BN_WEEKDAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+  function bnDate(d) {
+    return BN_WEEKDAYS[d.getDay()] + ', ' + bn(d.getDate()) + ' ' + BN_MONTHS_G[d.getMonth()] + ' ' + bn(d.getFullYear());
+  }
+  function bnDateShort(d) {
+    return bn(d.getDate()) + ' ' + BN_MONTHS_G[d.getMonth()] + ' ' + bn(d.getFullYear());
+  }
+  function durText(ms) {
+    var mins = Math.max(0, Math.round(ms / 60000));
+    var h = Math.floor(mins / 60), m = mins % 60;
+    if (h && m) return bn(h) + ' ঘণ্টা ' + bn(m) + ' মিনিট';
+    if (h) return bn(h) + ' ঘণ্টা';
+    return bn(m) + ' মিনিট';
+  }
+
+  /* ---------- icons (SVG line, viewBox 24, stroke 1.8 — app style) ---------- */
+  function svg(paths) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+  var IC = {
+    qaza: svg('<path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 12H2.8M4.5 12l1.7-1.7"/><path d="M12 8v4.2l3 1.8"/>'),
+    muhasaba: svg('<circle cx="10" cy="8" r="3.2"/><path d="M4.5 19.5c.8-3 2.9-4.5 5.5-4.5 1.5 0 2.8.5 3.8 1.4"/><path d="M14.5 18.5l2 2 3.5-4"/>'),
+    safar: svg('<circle cx="12" cy="12" r="8.8"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/><circle cx="12" cy="12" r="0.7" fill="currentColor" stroke="none"/>'),
+    moon: svg('<path d="M19.8 14.5A8.4 8.4 0 1 1 9.5 4.2a6.7 6.7 0 0 0 10.3 10.3z"/>'),
+    share: svg('<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/>'),
+    check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+    list: svg('<rect x="5.5" y="5" width="13" height="15.5" rx="2"/><rect x="9.2" y="3" width="5.6" height="3.4" rx="1.2"/><path d="M8.2 11l1.3 1.3 2.1-2.3M13.6 10.9h3.1M8.2 16.6l1.3 1.3 2.1-2.3M13.6 16.5h3.1"/>')
+  };
+  function ic(name) { return '<span class="gc-ic">' + (IC[name] || '') + '</span>'; }
+
+  /* ---------- DOM helpers ---------- */
+  function el(tag, cls, html) {
+    var d = document.createElement(tag);
+    if (cls) d.className = cls;
+    if (html != null) d.innerHTML = html;
+    return d;
+  }
+  function mountCard(viewId, id, html) {
+    var view = byId(viewId);
+    if (!view) return null;
+    var old = byId(id);
+    if (old) return old;
+    var card = el('div', 'card gc-card', html);
+    card.id = id;
+    view.appendChild(card);
+    return card;
+  }
+  function makeSubview(name, title, subHtml) {
+    var existing = byId('sub-' + name);
+    if (existing) return existing;
+    var main = document.querySelector('main');
+    if (!main) return null;
+    var div = el('div', 'subview hidden',
+      '<h2 class="sec">' + esc(title) + '</h2>' +
+      (subHtml ? '<p class="sub">' + subHtml + '</p>' : '') +
+      '<div id="gc-' + name + '-body"></div>');
+    div.id = 'sub-' + name;
+    main.appendChild(div);
+    return div;
+  }
+  /* Re-render hooks: run fn when the given view/subview becomes visible.
+     Uses a MutationObserver on class changes (applyView toggles .on/.hidden)
+     plus one immediate call, so cards always show fresh data on entry. */
+  var viewHooks = [];
+  function onShow(id, fn) { viewHooks.push({ id: id, fn: fn }); }
+  function isShown(node) {
+    if (!node) return false;
+    if (node.classList.contains('view')) return node.classList.contains('on');
+    return !node.classList.contains('hidden');
+  }
+  try {
+    var mo = new MutationObserver(function (records) {
+      /* Only react when a view/subview itself changed class — never on
+         unrelated class toggles (toast, buttons), so a form being typed
+         in is never re-rendered under the user's fingers. */
+      var hit = {};
+      records.forEach(function (r) {
+        var t = r.target;
+        if (t && t.id && (t.classList.contains('view') || t.classList.contains('subview'))) hit[t.id] = true;
+      });
+      viewHooks.forEach(function (h) {
+        if (hit[h.id] && isShown(byId(h.id))) { try { h.fn(); } catch (e) {} }
+      });
+    });
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  var WAQTS = [
+    { k: 'fajr', t: 'ফজর' }, { k: 'dhuhr', t: 'যোহর' }, { k: 'asr', t: 'আসর' },
+    { k: 'maghrib', t: 'মাগরিব' }, { k: 'isha', t: 'এশা' }
+  ];
+  function waqtName(k, date) {
+    if (k === 'dhuhr' && date && date.getDay() === 5) return 'জুমআ';
+    for (var i = 0; i < WAQTS.length; i++) if (WAQTS[i].k === k) return WAQTS[i].t;
+    return k === 'witr' ? 'বিতর' : k;
+  }
+
+  /* ============================================================
+     1) কাযা নামাজ ট্র্যাকার ও ক্যালকুলেটর  (sub-qaza, tile: সেবা)
+     ============================================================ */
+  var QAZA_WAQTS = WAQTS.concat([{ k: 'witr', t: 'বিতর' }]);
+  function qazaDefault() {
+    return {
+      mode: 'span',            /* 'span' = বছর-মাস-দিন | 'dates' = তারিখ থেকে তারিখ */
+      years: 0, months: 0, days: 0,
+      from: '', to: '',
+      waqts: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true, witr: true },
+      excludeDays: 0,          /* প্রতি মাসে বাদ যাওয়া দিন (ঐচ্ছিক, সংবেদনশীল) */
+      dailyGoal: 5,            /* প্রতিদিন কয় ওয়াক্ত কাযা আদায়ের লক্ষ্য */
+      done: {},                /* {fajr: n, ...} মোট আদায় */
+      log: {}                  /* {'2026-12-14': {fajr:1,...}} আজকের হিসাবের জন্য */
+    };
+  }
+  function qazaLoad() {
+    var d = qazaDefault(), s = load('qaza', null);
+    if (!s) return d;
+    for (var k in d) if (s[k] !== undefined) d[k] = s[k];
+    if (!d.waqts || typeof d.waqts !== 'object') d.waqts = qazaDefault().waqts;
+    if (!d.done || typeof d.done !== 'object') d.done = {};
+    if (!d.log || typeof d.log !== 'object') d.log = {};
+    return d;
+  }
+  /* Total missed days from the chosen input mode, minus excluded days. */
+  function qazaTotalDays(st) {
+    var days = 0;
+    if (st.mode === 'dates') {
+      var a = parseKey(st.from), b = parseKey(st.to);
+      if (a && b && b >= a) days = Math.round((b - a) / 86400000) + 1;
+    } else {
+      days = (Math.max(0, +st.years || 0) * 365) +
+             (Math.max(0, +st.months || 0) * 30) +
+             Math.max(0, +st.days || 0);
+    }
+    var ex = Math.max(0, Math.min(31, +st.excludeDays || 0));
+    if (ex > 0 && days > 0) days = Math.max(0, days - Math.floor(days / 30) * ex);
+    return days;
+  }
+  function qazaTotals(st) {
+    var days = qazaTotalDays(st), out = {}, total = 0, doneAll = 0;
+    QAZA_WAQTS.forEach(function (w) {
+      var target = st.waqts[w.k] ? days : 0;
+      var done = Math.min(target, Math.max(0, +st.done[w.k] || 0));
+      out[w.k] = { target: target, done: done, left: target - done };
+      total += target; doneAll += done;
+    });
+    return { days: days, per: out, total: total, done: doneAll, left: total - doneAll };
+  }
+  function renderQaza() {
+    var body = byId('gc-qaza-body'); if (!body) return;
+    var st = qazaLoad();
+    var tot = qazaTotals(st);
+    var today = (st.log[todayKey()] || {});
+    var todayCount = 0;
+    QAZA_WAQTS.forEach(function (w) { todayCount += Math.max(0, +today[w.k] || 0); });
+    var goal = Math.max(1, +st.dailyGoal || 1);
+    var pct = tot.total ? Math.round(tot.done / tot.total * 100) : 0;
+    var finishHtml = '';
+    if (tot.total && tot.left > 0) {
+      var needDays = Math.ceil(tot.left / goal);
+      var finish = addDays(nowHere(), needDays);
+      finishHtml = '<p class="gc-note">প্রতিদিন <b>' + bn(goal) + ' ওয়াক্ত</b> করে আদায় করলে আনুমানিক ' +
+        '<b>' + bn(needDays) + ' দিনে</b> শেষ হবে — আনুমানিক শেষ তারিখ: <b>' + bnDateShort(finish) + '</b>।</p>';
+    } else if (tot.total && tot.left === 0) {
+      finishHtml = '<p class="gc-note"><b>আলহামদুলিল্লাহ!</b> হিসাব অনুযায়ী সব কাযা আদায় হয়ে গেছে।</p>';
+    }
+
+    var waqtChips = QAZA_WAQTS.map(function (w) {
+      return '<button type="button" class="gc-chip" data-gc-qwaqt="' + w.k + '" aria-pressed="' +
+        (!!st.waqts[w.k]) + '">' + w.t + '</button>';
+    }).join('');
+
+    var rows = QAZA_WAQTS.filter(function (w) { return st.waqts[w.k]; }).map(function (w) {
+      var p = tot.per[w.k];
+      var t = Math.max(0, +today[w.k] || 0);
+      return '<tr><td>' + w.t + '</td><td class="gc-num">' + bn(p.target) + '</td>' +
+        '<td class="gc-num">' + bn(p.done) + '</td><td class="gc-num">' + bn(p.left) + '</td>' +
+        '<td><span class="gc-step">' +
+        '<button type="button" data-gc-qstep="' + w.k + ':-1" aria-label="' + w.t + ' আজকের আদায় কমান"' + (t <= 0 ? ' disabled' : '') + '>−</button>' +
+        '<b>' + bn(t) + '</b>' +
+        '<button type="button" data-gc-qstep="' + w.k + ':1" aria-label="' + w.t + ' আজ এক ওয়াক্ত আদায়"' + (p.left <= 0 ? ' disabled' : '') + '>+</button>' +
+        '</span></td></tr>';
+    }).join('');
+
+    body.innerHTML =
+      '<div class="card">' +
+        '<h3 style="margin-top:0">কত দিনের নামাজ বাদ গেছে?</h3>' +
+        '<div class="seg" role="group" aria-label="হিসাবের ধরন">' +
+          '<button type="button" data-gc-qmode="span" aria-pressed="' + (st.mode === 'span') + '">বছর-মাস-দিন</button>' +
+          '<button type="button" data-gc-qmode="dates" aria-pressed="' + (st.mode === 'dates') + '">তারিখ থেকে তারিখ</button>' +
+        '</div>' +
+        (st.mode === 'dates'
+          ? '<div class="gc-grid2" style="margin-top:12px">' +
+              '<label class="gc-field">বাদ যাওয়া শুরু (বালেগ হওয়ার পর থেকে)<input type="date" id="gcQFrom" value="' + esc(st.from) + '"></label>' +
+              '<label class="gc-field">নিয়মিত পড়া শুরু পর্যন্ত<input type="date" id="gcQTo" value="' + esc(st.to) + '"></label>' +
+            '</div>'
+          : '<div class="gc-grid3" style="margin-top:12px">' +
+              '<label class="gc-field">বছর<input type="number" id="gcQYears" min="0" max="100" inputmode="numeric" value="' + esc(st.years) + '"></label>' +
+              '<label class="gc-field">মাস<input type="number" id="gcQMonths" min="0" max="11" inputmode="numeric" value="' + esc(st.months) + '"></label>' +
+              '<label class="gc-field">দিন<input type="number" id="gcQDays" min="0" max="30" inputmode="numeric" value="' + esc(st.days) + '"></label>' +
+            '</div>') +
+        '<p class="gc-sub" style="margin:14px 0 8px"><b>কোন কোন ওয়াক্ত বাদ গেছে?</b> (যেগুলো পড়া হতো, সেগুলো বন্ধ করে দিন)</p>' +
+        '<div class="gc-chips">' + waqtChips + '</div>' +
+        '<div class="gc-grid2" style="margin-top:14px">' +
+          '<label class="gc-field">প্রতি মাসে বাদ দেওয়ার দিন (ঐচ্ছিক)' +
+            '<small>যেসব দিনে নামাজ ফরজ ছিল না — যেমন মহিলাদের ঋতুকালীন দিন — সেগুলো বাদ দিতে প্রতি মাসে গড়ে কয় দিন, তা লিখুন। না চাইলে ০ রাখুন।</small>' +
+            '<input type="number" id="gcQExclude" min="0" max="31" inputmode="numeric" value="' + esc(st.excludeDays) + '"></label>' +
+          '<label class="gc-field">দৈনিক লক্ষ্য (কয় ওয়াক্ত কাযা আদায় করবেন)' +
+            '<small>প্রতিদিনের ওয়াক্তের সঙ্গে যত ওয়াক্ত কাযা পড়তে পারবেন।</small>' +
+            '<input type="number" id="gcQGoal" min="1" max="60" inputmode="numeric" value="' + esc(st.dailyGoal) + '"></label>' +
+        '</div>' +
+        '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="gcQSave">হিসাব সংরক্ষণ করুন</button></p>' +
+        '<p class="gc-note">হানাফি মতে বিতর ওয়াজিব — বাদ গেলে তারও কাযা করতে হয়, তাই বিতরও হিসাবে রাখা হয়েছে। ' +
+        'সফরে কসর পড়া নামাজের কাযা ২ রাকাতই হবে, আর বাড়িতে বাদ যাওয়া ৪ রাকাতের কাযা সফরেও ৪ রাকাতই পড়তে হবে। ' +
+        'এটি একটি আনুমানিক হিসাব — নিজের অবস্থা অনুযায়ী নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p>' +
+      '</div>' +
+
+      '<div class="card gc-card">' +
+        '<div class="gc-head"><h3>আপনার কাযার হিসাব</h3>' +
+        (tot.total ? '<span class="gc-badge' + (tot.left === 0 ? ' gc-on' : '') + '">বাকি ' + bn(tot.left) + ' ওয়াক্ত</span>' : '') +
+        '</div>' +
+        (tot.total
+          ? '<p class="gc-sub">মোট <b>' + bn(tot.days) + ' দিনের</b> হিসাব — সর্বমোট কাযা <b>' + bn(tot.total) +
+            ' ওয়াক্ত</b>, আদায় হয়েছে <b>' + bn(tot.done) + ' ওয়াক্ত</b>।</p>' +
+            '<div class="gc-bar-lbl"><span>আদায়ের অগ্রগতি</span><b>' + bn(pct) + '%</b></div>' +
+            '<div class="gc-bar"><i style="width:' + pct + '%"></i></div>' + finishHtml +
+            '<hr class="gc-hr">' +
+            '<p class="gc-sub" style="margin-top:0"><b>আজ আদায়</b> — আজ মোট <b>' + bn(todayCount) + ' ওয়াক্ত</b> আদায় হয়েছে' +
+            ' (লক্ষ্য ' + bn(goal) + ' ওয়াক্ত' + (todayCount >= goal ? ' — লক্ষ্য পূরণ, আলহামদুলিল্লাহ' : '') + ')। ' +
+            'প্রতিটি ওয়াক্ত পড়ার পর + চাপ দিন, ভুল হলে − চাপ দিন।</p>' +
+            '<div class="gc-scroll"><table class="gc-table"><thead><tr><th>ওয়াক্ত</th><th>মোট কাযা</th><th>আদায়</th><th>বাকি</th><th>আজ আদায়</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody></table></div>'
+          : '<p class="gc-sub" style="margin-bottom:0">উপরে বাদ যাওয়া সময় আর ওয়াক্ত বেছে "হিসাব সংরক্ষণ করুন" চাপ দিলেই এখানে মোট কাযা, বাকি ও আনুমানিক শেষ তারিখ দেখা যাবে। ' +
+            'এরপর প্রতিদিন যত ওয়াক্ত আদায় করবেন, এখান থেকে বাকি কমতে থাকবে।</p>') +
+        '<p class="gc-src">সূত্র: হাদিসে এসেছে, ঘুম বা ভুলে নামাজ ছুটে গেলে মনে পড়লেই তা পড়ে নিতে হবে (সহিহ মুসলিম: ৬৮৪)। ' +
+        'হানাফি ফিকহ অনুযায়ী বিতর ওয়াজিব ও তার কাযা আবশ্যক।</p>' +
+      '</div>';
+  }
+  function qazaReadForm(st) {
+    function num(id, max) {
+      var n = byId(id); var v = n ? parseInt(n.value, 10) : 0;
+      if (isNaN(v) || v < 0) v = 0;
+      return Math.min(max, v);
+    }
+    if (st.mode === 'dates') {
+      st.from = (byId('gcQFrom') || {}).value || '';
+      st.to = (byId('gcQTo') || {}).value || '';
+    } else {
+      st.years = num('gcQYears', 100);
+      st.months = num('gcQMonths', 11);
+      st.days = num('gcQDays', 30);
+    }
+    st.excludeDays = num('gcQExclude', 31);
+    st.dailyGoal = Math.max(1, num('gcQGoal', 60) || 1);
+    return st;
+  }
+  function initQaza() {
+    if (!makeSubview('qaza', 'কাযা নামাজ ট্র্যাকার',
+      'বাদ যাওয়া নামাজের হিসাব বের করে প্রতিদিন অল্প অল্প করে আদায় করুন — বাকি কত, কবে শেষ হবে, সব এখানেই দেখা যাবে। (হানাফি ফিকহ অনুযায়ী)')) return;
+    var body = byId('gc-qaza-body');
+    body.addEventListener('click', function (e) {
+      var st = qazaLoad();
+      var modeBtn = e.target.closest('[data-gc-qmode]');
+      if (modeBtn) {
+        qazaReadForm(st);
+        st.mode = modeBtn.getAttribute('data-gc-qmode');
+        save('qaza', st); renderQaza(); return;
+      }
+      var wBtn = e.target.closest('[data-gc-qwaqt]');
+      if (wBtn) {
+        qazaReadForm(st);
+        var k = wBtn.getAttribute('data-gc-qwaqt');
+        st.waqts[k] = !st.waqts[k];
+        save('qaza', st); renderQaza(); return;
+      }
+      var step = e.target.closest('[data-gc-qstep]');
+      if (step) {
+        var parts = step.getAttribute('data-gc-qstep').split(':');
+        var key = parts[0], delta = +parts[1];
+        var tot = qazaTotals(st);
+        var tk = todayKey();
+        st.log[tk] = st.log[tk] || {};
+        var cur = Math.max(0, +st.log[tk][key] || 0);
+        if (delta > 0 && tot.per[key].left <= 0) return;
+        if (delta < 0 && cur <= 0) return;
+        st.log[tk][key] = cur + delta;
+        st.done[key] = Math.max(0, (+st.done[key] || 0) + delta);
+        /* keep the log bounded: drop entries older than ~13 months */
+        var cutoff = dateKey(addDays(nowHere(), -400));
+        Object.keys(st.log).forEach(function (d) { if (d < cutoff) delete st.log[d]; });
+        save('qaza', st); renderQaza();
+        if (delta > 0) toast(waqtName(key) + ' কাযা আদায় লেখা হয়েছে — আল্লাহ কবুল করুন');
+        return;
+      }
+      if (e.target.closest('#gcQSave')) {
+        qazaReadForm(st);
+        save('qaza', st); renderQaza();
+        toast(qazaTotalDays(st) > 0 ? 'কাযার হিসাব সংরক্ষণ করা হয়েছে' : 'বাদ যাওয়া সময়টা লিখুন');
+      }
+    });
+    onShow('sub-qaza', renderQaza);
+    renderQaza();
+  }
+
+  /* ============================================================
+     9) সফর / কসর মোড  (card appended to #view-prayer)
+     ============================================================ */
+  function qasrLoad() {
+    var s = load('qasr', null) || {};
+    return { on: !!s.on, since: s.since || '' };
+  }
+  function currentWaqtKey(now) {
+    var t = timesFor(now); if (!t) return null;
+    var key = 'isha';
+    WAQTS.forEach(function (w) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, Math.round(t[w.k] * 60));
+      if (d <= now) key = w.k;
+    });
+    return key;
+  }
+  var QASR_RAKAT = {
+    fajr: 'ফজর ২ রাকাতই (কসর নেই)',
+    dhuhr: 'যোহর কসর — ৪ রাকাতের বদলে ২ রাকাত',
+    asr: 'আসর কসর — ৪ রাকাতের বদলে ২ রাকাত',
+    maghrib: 'মাগরিব ৩ রাকাতই (কসর ন
