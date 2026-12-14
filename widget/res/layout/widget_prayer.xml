@@ -100,8 +100,9 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- v1.0.0 card language: the FIVE waqts as five separate equal
-         cards (next = gold + পরবর্তী chip, passed = green tick);
+    <!-- v1.0.0 card language, 1.0.3 highlight: the FIVE waqts as
+         five separate equal cards (next = near-black, double teal
+         border, teal dot, outline পরবর্তী pill; no ticks);
          sunrise/sunset move to quiet chips below the cards. -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -121,6 +122,18 @@
             android:orientation="vertical"
             android:paddingTop="3dp"
             android:paddingBottom="3dp">
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_fajr_dot_w1"
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="●"
+                android:textColor="#2DD4BF"
+                android:textSize="5sp"
+                android:visibility="invisible" />
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -176,6 +189,18 @@
 
             <TextView
                 android:fontFamily="sans-serif"
+                android:id="@+id/tv_dhuhr_dot_w1"
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="●"
+                android:textColor="#2DD4BF"
+                android:textSize="5sp"
+                android:visibility="invisible" />
+
+            <TextView
+                android:fontFamily="sans-serif"
                 android:id="@+id/tv_dhuhr_lbl_w1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -225,6 +250,18 @@
             android:orientation="vertical"
             android:paddingTop="3dp"
             android:paddingBottom="3dp">
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_asr_dot_w1"
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="●"
+                android:textColor="#2DD4BF"
+                android:textSize="5sp"
+                android:visibility="invisible" />
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -280,6 +317,18 @@
 
             <TextView
                 android:fontFamily="sans-serif"
+                android:id="@+id/tv_maghrib_dot_w1"
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="●"
+                android:textColor="#2DD4BF"
+                android:textSize="5sp"
+                android:visibility="invisible" />
+
+            <TextView
+                android:fontFamily="sans-serif"
                 android:id="@+id/tv_maghrib_lbl_w1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -329,6 +378,18 @@
             android:orientation="vertical"
             android:paddingTop="3dp"
             android:paddingBottom="3dp">
+
+            <TextView
+                android:fontFamily="sans-serif"
+                android:id="@+id/tv_isha_dot_w1"
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="●"
+                android:textColor="#2DD4BF"
+                android:textSize="5sp"
+                android:visibility="invisible" />
 
             <TextView
                 android:fontFamily="sans-serif"
