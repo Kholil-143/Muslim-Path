@@ -241,10 +241,11 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.tv_district, district + " — বদলাতে এখানে ট্যাপ করুন");
 
         // Five waqt cards (v1.0.0 card language): equal cards.
-        // 1.0.3 (Khalilur, sample v2 approved 2026-12-14): the next
-        // card has NO yellow/gold fill — near-black with a double
-        // teal border, small teal dot above the name, white name,
-        // mint time and an outline-only পরবর্তী pill. No ticks.
+        // 1.0.9 (Khalilur approved sample 2026-12-15, refined at
+        // his word): pure black widget, copper-gold + grey only,
+        // no green/teal. Next card: copper double border, copper
+        // dot, white name, warm-cream time, filled copper পরবর্তী
+        // pill with dark text, clear of the bottom border.
         // Sunrise/sunset are quiet chips below.
         double[] five = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
         double nowHours = now.get(Calendar.HOUR_OF_DAY)
@@ -266,7 +267,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
             if (p == nextPos) {
                 views.setInt(cellIds[p], "setBackgroundResource", R.drawable.widget_w1_card_next);
                 views.setTextColor(lblIds[p], 0xFFFFFFFF);
-                views.setTextColor(timeIds[p], 0xFF5EEAD4);
+                views.setTextColor(timeIds[p], 0xFFFFDDB4);
                 views.setViewVisibility(dotIds[p], View.VISIBLE);
             } else {
                 views.setViewVisibility(dotIds[p], View.INVISIBLE);
@@ -278,13 +279,12 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
                 // its waqt passed and was unreadable. Label teal and
                 // time white/black follow the layout defaults; white
                 // time is set via the colour resource below.
-                views.setTextColor(lblIds[p], 0xFF14B8A6);
-                views.setTextColor(timeIds[p],
-                        context.getResources().getColor(R.color.widget_text_primary));
+                views.setTextColor(lblIds[p], 0xFFD8D8DE);
+                views.setTextColor(timeIds[p], 0xFFFFFFFF);
             }
             applyMark(views, markIds[p], markState(p, nextPos, five[p], nowHours),
                     COL_TICK, R.drawable.widget_card_mark_none,
-                    0xFF5EEAD4, R.drawable.widget_w1_mark_next);
+                    0xFF1A1208, R.drawable.widget_w1_mark_next);
         }
         views.setTextViewText(R.id.tv_dhuhr_lbl_w1, prayerName(2, now));
         views.setTextViewText(R.id.tv_sunrise,
