@@ -1,65 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget #1 picker preview, 1.1.0 compact fit (1.0.9 refined black design: static
+<!-- Widget #1 picker preview, 1.1.1 even-fill (1.0.9 refined black design: static
      sample of the real layout (pure black, silver + grey). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:paddingStart="8dp"
-    android:paddingTop="4dp"
-    android:paddingEnd="8dp"
-    android:paddingBottom="4dp">
+    android:paddingStart="10dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="10dp">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:gravity="center_vertical" android:orientation="horizontal">
-        <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_marginEnd="5dp" android:src="@mipmap/ic_launcher" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="sans-serif" android:text="Muslim Path" android:textColor="#E6E6EA" android:textSize="12sp" android:textStyle="bold" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:text="12:08 PM" android:textColor="#FFFFFF" android:textSize="12.5sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:layout_width="15dp" android:layout_height="15dp" android:layout_marginEnd="5dp" android:src="@mipmap/ic_launcher" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="sans-serif" android:text="Muslim Path" android:textColor="#E6E6EA" android:textSize="12.5sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:text="12:08 PM" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
     </LinearLayout>
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:layout_marginTop="1dp" android:fontFamily="sans-serif" android:text="মঙ্গলবার • 15 December 2026" android:textColor="#CFCFD4" android:textSize="8sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginTop="1dp" android:fontFamily="sans-serif" android:text="মঙ্গলবার • 15 December 2026" android:textColor="#CFCFD4" android:textSize="8.5sp" />
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_marginTop="3dp" android:background="@drawable/widget_w1_next_strip" android:orientation="horizontal" android:paddingStart="9dp" android:paddingTop="1dp" android:paddingEnd="9dp" android:paddingBottom="1dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:singleLine="true" android:text="পরবর্তী: আসর ৩:৪২ PM" android:textColor="#F2F2F5" android:textSize="9.5sp" android:textStyle="bold" />
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_marginTop="3dp" android:background="@drawable/widget_w1_next_strip" android:orientation="horizontal" android:paddingStart="8dp" android:paddingTop="3dp" android:paddingEnd="8dp" android:paddingBottom="3dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:singleLine="true" android:text="পরবর্তী: আসর ৩:৪২ PM" android:textColor="#F2F2F5" android:textSize="10sp" android:textStyle="bold" />
     </LinearLayout>
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:orientation="horizontal">
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="1dp" android:paddingBottom="3dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="4" android:layout_marginTop="3dp" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="3dp" android:paddingBottom="4dp">
             <TextView android:layout_width="match_parent" android:layout_height="3dp" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="●" android:textColor="#D9D9DE" android:textSize="5sp" android:visibility="invisible" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="ফজর" android:textColor="#D8D8DE" android:textSize="8.5sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৫:০৮ AM" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="12dp" android:layout_marginTop="3dp" android:visibility="invisible" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="ফজর" android:textColor="#D8D8DE" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৫:০৮ AM" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="13dp" android:layout_marginTop="3dp" android:visibility="invisible" />
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="1dp" android:paddingBottom="3dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="3dp" android:paddingBottom="4dp">
             <TextView android:layout_width="match_parent" android:layout_height="3dp" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="●" android:textColor="#D9D9DE" android:textSize="5sp" android:visibility="invisible" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="যোহর" android:textColor="#D8D8DE" android:textSize="8.5sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="১১:৫৬ AM" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="12dp" android:layout_marginTop="3dp" android:visibility="invisible" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="যোহর" android:textColor="#D8D8DE" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="১১:৫৬ AM" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="13dp" android:layout_marginTop="3dp" android:visibility="invisible" />
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card_next" android:gravity="center" android:orientation="vertical" android:paddingTop="1dp" android:paddingBottom="3dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card_next" android:gravity="center" android:orientation="vertical" android:paddingTop="3dp" android:paddingBottom="4dp">
             <TextView android:layout_width="match_parent" android:layout_height="3dp" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="●" android:textColor="#D9D9DE" android:textSize="5sp" android:visibility="visible" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="আসর" android:textColor="#FFFFFF" android:textSize="8.5sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৩:৪২ PM" android:textColor="#EDEDF2" android:textSize="9.5sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="12dp" android:layout_marginTop="3dp" android:background="@drawable/widget_w1_mark_next" android:fontFamily="sans-serif" android:gravity="center" android:paddingLeft="7dp" android:paddingRight="7dp" android:singleLine="true" android:text="পরবর্তী" android:textColor="#111114" android:textSize="8sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="আসর" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৩:৪২ PM" android:textColor="#EDEDF2" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="13dp" android:layout_marginTop="3dp" android:background="@drawable/widget_w1_mark_next" android:fontFamily="sans-serif" android:gravity="center" android:paddingLeft="7dp" android:paddingRight="7dp" android:singleLine="true" android:text="পরবর্তী" android:textColor="#111114" android:textSize="8.5sp" android:textStyle="bold" />
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="1dp" android:paddingBottom="3dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="3dp" android:paddingBottom="4dp">
             <TextView android:layout_width="match_parent" android:layout_height="3dp" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="●" android:textColor="#D9D9DE" android:textSize="5sp" android:visibility="invisible" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="মাগরিব" android:textColor="#D8D8DE" android:textSize="8.5sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৫:১৮ PM" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="12dp" android:layout_marginTop="3dp" android:visibility="invisible" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="মাগরিব" android:textColor="#D8D8DE" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৫:১৮ PM" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="13dp" android:layout_marginTop="3dp" android:visibility="invisible" />
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="1dp" android:paddingBottom="3dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="3dp" android:paddingBottom="4dp">
             <TextView android:layout_width="match_parent" android:layout_height="3dp" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="●" android:textColor="#D9D9DE" android:textSize="5sp" android:visibility="invisible" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="এশা" android:textColor="#D8D8DE" android:textSize="8.5sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৬:৩৮ PM" android:textColor="#FFFFFF" android:textSize="9.5sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="12dp" android:layout_marginTop="3dp" android:visibility="invisible" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="এশা" android:textColor="#D8D8DE" android:textSize="9sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="৬:৩৮ PM" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="13dp" android:layout_marginTop="3dp" android:visibility="invisible" />
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:orientation="horizontal">
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:paddingTop="3dp" android:paddingBottom="3dp" android:singleLine="true" android:text="সূর্যোদয় ৬:২৪ AM" android:textColor="#EDEDF0" android:textSize="8.5sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:paddingTop="3dp" android:paddingBottom="3dp" android:singleLine="true" android:text="সূর্যাস্ত ৫:১৬ PM" android:textColor="#EDEDF0" android:textSize="8.5sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:layout_marginTop="3dp" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:paddingTop="3dp" android:paddingBottom="3dp" android:singleLine="true" android:text="সূর্যোদয় ৬:২৪ AM" android:textColor="#EDEDF0" android:textSize="9sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:paddingTop="3dp" android:paddingBottom="3dp" android:singleLine="true" android:text="সূর্যাস্ত ৫:১৬ PM" android:textColor="#EDEDF0" android:textSize="9sp" android:textStyle="bold" />
     </LinearLayout>
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:fontFamily="sans-serif" android:gravity="center" android:text="মাথাপাড়া, ভাঙ্গা, ফরিদপুর" android:textColor="#CFCFD6" android:textSize="8.5sp" />
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:fontFamily="sans-serif" android:gravity="center" android:text="মাথাপাড়া, ভাঙ্গা, ফরিদপুর" android:textColor="#CFCFD6" android:textSize="9sp" />
 </LinearLayout>
