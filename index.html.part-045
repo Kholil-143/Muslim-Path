@@ -1,4 +1,132 @@
-োতাম চাপুন, ' +
+ম্পদের ২.৫% যাকাত দিতে হবে — ' +
+      'উপরের যাকাত হিসাবের ঘরগুলো দিয়ে হিসাব করুন। আগাম যাকাত দেওয়াও জায়েজ। ' +
+      'এই তারিখটি শুধু মনে করিয়ে দেওয়ার জন্য; সম্পদ মাঝপথে নিসাবের নিচে নেমে গেলে আলেমের পরামর্শ নিন।</p>';
+  }
+  byId('geZySave').addEventListener('click', function () {
+    var v = byId('geZyDate').value;
+    if (!v) { say('তারিখ বেছে নিন'); return; }
+    lsSet(KEY_ZAKYEAR, { start: v });
+    zyRender();
+    say('যাকাতের তারিখ রাখা হয়েছে');
+  });
+  byId('geZyClear').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY_ZAKYEAR); } catch (e) {}
+    byId('geZyDate').value = '';
+    zyRender();
+  });
+  zyRender();
+
+  /* ---- ফিতরা সহায়ক (item-wise; fills the existing calculator) ---- */
+  var FITRA_ITEMS = [
+    { id: 'rice', t: 'চাল', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
+    { id: 'wheat', t: 'গম / আটা', kg: 1.64, note: 'অর্ধ সা’ ≈ ১.৬৪ কেজি (হানাফি মতে)' },
+    { id: 'date', t: 'খেজুর', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
+    { id: 'barley', t: 'যব', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' }
+  ];
+  var ft = document.createElement('div');
+  ft.className = 'card ge-card';
+  ft.id = 'geFitra';
+  ft.innerHTML =
+    '<div class="ge-head">' + IC.hand + '<h3>ফিতরা — পণ্য ধরে হিসাবের সহায়ক</h3></div>' +
+    '<p class="ge-sub">কোন পণ্যের দামে ফিতরা দেবেন তা বেছে, প্রতি কেজির বাজারদাম লিখুন — ' +
+    'জনপ্রতি পরিমাণ বের হয়ে যাবে। তারপর চাইলে উপরের মূল ফিতরা হিসাবে বসিয়ে দিন।</p>' +
+    '<div class="chips" id="geFtChips">' + FITRA_ITEMS.map(function (it) {
+      return '<button type="button" class="chip" data-ge-ft-item="' + it.id + '">' + it.t + '</button>';
+    }).join('') + '</div>' +
+    '<p class="ge-note" id="geFtNote" style="margin-top:8px"></p>' +
+    '<div class="zform" style="margin-top:10px">' +
+    '<label>প্রতি কেজির দাম (৳)<input type="number" min="0" id="geFtPrice" placeholder="যেমন: ৭০" /></label>' +
+    '<label>পরিবারের সদস্য সংখ্যা<input type="number" min="1" id="geFtCount" placeholder="যেমন: ৫" /></label>' +
+    '</div>' +
+    '<div id="geFtOut"></div>' +
+    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geFtFill">উপরের ফিতরা হিসাবে বসান</button></p>';
+  sub.appendChild(ft);
+
+  var ftState = lsGet(KEY_FITRA, { item: 'rice', price: '', count: '' }) || {};
+  function ftItem() {
+    for (var i = 0; i < FITRA_ITEMS.length; i++) {
+      if (FITRA_ITEMS[i].id === ftState.item) return FITRA_ITEMS[i];
+    }
+    return FITRA_ITEMS[0];
+  }
+  function ftRender() {
+    var it = ftItem();
+    var chips = ft.querySelectorAll('[data-ge-ft-item]');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle('ge-chip-on', chips[i].getAttribute('data-ge-ft-item') === it.id);
+      chips[i].setAttribute('aria-pressed',
+        chips[i].getAttribute('data-ge-ft-item') === it.id ? 'true' : 'false');
+    }
+    byId('geFtNote').textContent = it.t + ': জনপ্রতি ' + it.note + '।';
+    var price = parseFloat(byId('geFtPrice').value) || 0;
+    var count = parseInt(byId('geFtCount').value, 10) || 0;
+    var per = price * it.kg;
+    byId('geFtOut').innerHTML = (price > 0)
+      ? '<p class="ge-big">জনপ্রতি ফিতরা: ' + fmtTaka(per) + '</p>' +
+        (count > 0 ? '<p style="margin:0">' + BN(count) + ' জনের মোট: <b>' + fmtTaka(per * count) + '</b></p>' : '') +
+        '<p class="ge-note">বাজারদাম যাচাই করে লিখুন — কম করে হিসাব করবেন না। ঈদের নামাজের আগেই আদায় করুন।</p>'
+      : '<p class="ge-note">প্রতি কেজির দাম লিখলেই জনপ্রতি ফিতরা দেখা যাবে।</p>';
+    lsSet(KEY_FITRA, { item: it.id, price: byId('geFtPrice').value, count: byId('geFtCount').value });
+    return { per: per, count: count };
+  }
+  if (ftState.price) byId('geFtPrice').value = ftState.price;
+  if (ftState.count) byId('geFtCount').value = ftState.count;
+  ft.addEventListener('click', function (e) {
+    var chip = e.target.closest('[data-ge-ft-item]');
+    if (chip) { ftState.item = chip.getAttribute('data-ge-ft-item'); ftRender(); }
+  });
+  byId('geFtPrice').addEventListener('input', ftRender);
+  byId('geFtCount').addEventListener('input', ftRender);
+  byId('geFtFill').addEventListener('click', function () {
+    var r = ftRender();
+    if (!(r.per > 0)) { say('আগে প্রতি কেজির দাম লিখুন'); return; }
+    var fPer = byId('fPer'), fCount = byId('fCount'), fCalc = byId('fCalc');
+    if (fPer) fPer.value = Math.round(r.per);
+    if (fCount && r.count > 0) fCount.value = r.count;
+    if (fCalc) fCalc.click();
+    if (fPer) fPer.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    say('উপরের ফিতরা হিসাবে বসানো হয়েছে');
+  });
+  ftRender();
+}
+
+/* ============================================================
+   27. ক্যামেরা কিবলা (AR) — card in #view-qibla
+   Camera starts ONLY on tap (getUserMedia, rear camera).
+   Overlay arrow rotates by (qiblaBearing - deviceHeading);
+   when the phone faces the Qibla the arrow points up and turns
+   green. Auto-stops when leaving the qibla view. Nothing is
+   recorded or uploaded — the stream never leaves the device.
+   ============================================================ */
+var arStream = null, arTimer = null, arRotShown = null;
+function arStop(silent) {
+  if (arTimer) { clearInterval(arTimer); arTimer = null; }
+  if (arStream) {
+    arStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    arStream = null;
+  }
+  var wrap = byId('geArWrap'), video = byId('geArVideo');
+  if (video) { try { video.pause(); video.srcObject = null; } catch (e) {} }
+  if (wrap) wrap.style.display = 'none';
+  var btn = byId('geArBtn');
+  if (btn) btn.innerHTML = IC.cam + ' ক্যামেরা কিবলা চালু করুন';
+  arRotShown = null;
+  if (!silent) say('ক্যামেরা কিবলা বন্ধ করা হয়েছে');
+}
+function arTick() {
+  if (typeof currentView !== 'undefined' && currentView !== 'qibla') { arStop(true); return; }
+  if (!arStream) return;
+  var c = (typeof curLoc === 'function') ? curLoc() : null;
+  if (!c || typeof qiblaBearing !== 'function') return;
+  var b = qiblaBearing(c.lat, c.lng);
+  var heading = (typeof deviceHeading !== 'undefined') ? deviceHeading : null;
+  var arrow = byId('geArArrow'), bar = byId('geArBar'), kaaba = byId('geArKaaba');
+  if (!arrow || !bar) return;
+  if (heading === null || heading === undefined || isNaN(heading)) {
+    arrow.style.transform = 'rotate(' + b + 'deg)';
+    arrow.classList.remove('ge-aligned');
+    if (kaaba) kaaba.textContent = 'কিবলা ' + BN(Math.round(b)) + '° (উত্তর থেকে)';
+    bar.innerHTML = '<span>কম্পাস চালু নেই — উপরের <b>“কম্পাস চালু করুন”</b> বোতাম চাপুন, ' +
       'তাহলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</span>';
     return;
   }

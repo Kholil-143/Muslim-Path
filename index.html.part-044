@@ -1,4 +1,375 @@
-   if (DUAS[i].t === 'আয়াতুল কুরসি') { kursiAr = DUAS[i].ar; break; }
+p(function (wd, i) { return i; }).filter(function (i) { return i !== kidsWordTarget; })).slice(0, 2);
+    picks.push(kidsWordTarget);
+    opts.innerHTML = shuffle(picks).map(function (i) {
+      return '<button type="button" class="gd-kidopt" style="text-align:center" data-gd-wopt="' + i + '"><span class="ar">' + E(KIDS_WORDS[i][0]) + '</span></button>';
+    }).join('');
+    opts.querySelectorAll('[data-gd-wopt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (+b.getAttribute('data-gd-wopt') === kidsWordTarget) {
+          msg.textContent = 'মাশাআল্লাহ! ঠিক হয়েছে।';
+          setTimeout(wordGame, 1100);
+        } else {
+          msg.textContent = 'আরেকবার চেষ্টা করো!';
+        }
+      });
+    });
+  }
+  function kidsQuizRender() {
+    var host = el('gdKidsQuiz'); if (!host || !kidsQuiz) return;
+    if (kidsQuiz.pos >= kidsQuiz.qs.length) {
+      host.innerHTML = '<div class="card gd-kidcard gd-center"><p class="gd-kidbig">তুমি পেয়েছ ' + B(kidsQuiz.score) + ' / ' + B(kidsQuiz.qs.length) + '</p>' +
+        '<p class="gd-kidtext">' + (kidsQuiz.score === kidsQuiz.qs.length ? 'মাশাআল্লাহ! সব ঠিক!' : 'ভালো চেষ্টা! আবার খেলো।') + '</p>' +
+        '<button class="btn gold gd-kidbtn" type="button" id="gdKidsQuizAgain">আবার খেলি</button></div>';
+      el('gdKidsQuizAgain').addEventListener('click', function () { kidsRender('quiz'); });
+      return;
+    }
+    var q = kidsQuiz.qs[kidsQuiz.pos];
+    host.innerHTML = '<div class="card gd-kidcard"><p class="sub">প্রশ্ন ' + B(kidsQuiz.pos + 1) + ' / ' + B(kidsQuiz.qs.length) + ' — নম্বর: ' + B(kidsQuiz.score) + '</p>' +
+      '<p class="gd-kidbig">' + E(q[0]) + '</p>' +
+      q[1].map(function (o, i) { return '<button type="button" class="gd-kidopt" data-gd-kq="' + i + '">' + E(o) + '</button>'; }).join('') +
+      '<p class="gd-kidtext gd-center" id="gdKidsQuizMsg"></p></div>';
+    host.querySelectorAll('[data-gd-kq]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (kidsQuiz.answered) return;
+        kidsQuiz.answered = true;
+        var pick = +b.getAttribute('data-gd-kq');
+        var right = pick === q[2];
+        if (right) kidsQuiz.score++;
+        host.querySelectorAll('[data-gd-kq]').forEach(function (x) {
+          var xi = +x.getAttribute('data-gd-kq');
+          if (xi === q[2]) x.classList.add('gd-right');
+          else if (xi === pick) x.classList.add('gd-wrong');
+          x.disabled = true;
+        });
+        el('gdKidsQuizMsg').textContent = right ? 'মাশাআল্লাহ! ঠিক উত্তর।' : 'সঠিক উত্তর সবুজ রঙে দেখানো হয়েছে।';
+        setTimeout(function () { kidsQuiz.pos++; kidsQuiz.answered = false; kidsQuizRender(); }, 1500);
+      });
+    });
+  }
+  function mountKids() {
+    if (el('sub-kids')) return;
+    var main = document.querySelector('main');
+    if (!main) return;
+    var d = document.createElement('div');
+    d.id = 'sub-kids'; d.className = 'subview hidden';
+    d.innerHTML = '<h2 class="sec">শিশুদের বিভাগ</h2>' +
+      '<p class="sub">ছোটদের দোয়া, কালিমা, ছোট সূরা, নামাজ শেখা, প্রতিদিনের সুন্নাত, গল্প, হরফ ও শব্দ খেলা আর কুইজ — বড় হরফে, সহজ ভাষায়।</p>' +
+      '<div class="seg gd-seg gd-kidseg" role="group" aria-label="শিশুদের অংশ">' +
+      '<button type="button" data-gd-kids="dua" aria-pressed="true">দোয়া ও কালিমা</button>' +
+      '<button type="button" data-gd-kids="surah" aria-pressed="false">সূরা মুখস্থ</button>' +
+      '<button type="button" data-gd-kids="namaz" aria-pressed="false">নামাজ শিখি</button>' +
+      '<button type="button" data-gd-kids="sunnah" aria-pressed="false">প্রতিদিনের সুন্নাত</button>' +
+      '<button type="button" data-gd-kids="story" aria-pressed="false">গল্প</button>' +
+      '<button type="button" data-gd-kids="letter" aria-pressed="false">হরফ ও শব্দ খেলা</button>' +
+      '<button type="button" data-gd-kids="quiz" aria-pressed="false">কুইজ</button></div>' +
+      '<div id="gdKidsBody"></div>';
+    main.appendChild(d);
+    d.querySelectorAll('[data-gd-kids]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        d.querySelectorAll('[data-gd-kids]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        kidsRender(b.getAttribute('data-gd-kids'));
+      });
+    });
+    kidsRender('dua');
+    var grid = el('featureGridBibidh');
+    if (grid && !grid.querySelector('[data-sub="kids"]')) {
+      var t = document.createElement('button');
+      t.className = 'htile'; t.setAttribute('data-sub', 'kids');
+      t.innerHTML = '<span class="hic c4">' + ICON_KIDS + '</span><span>শিশুদের বিভাগ</span>';
+      grid.appendChild(t);
+    }
+  }
+
+  /* ==========================================================
+     24. আসমাউল হুসনা অডিও ও মুখস্থ মোড
+     Mount: panel inserted inside #sub-names, BEFORE #namesGrid
+     (existing grid render untouched).
+     AUDIO: verified URL from features/data-audio.md §3 —
+     Wikimedia Commons CC0 full recitation (~211s, 4.9MB).
+     Per-name Arabic TTS (speechSynthesis) is the fallback
+     if the file fails to load. Set ASMA_AUDIO_URL='' to
+     force TTS-only.
+     Keys: di_f27_gd_names_best
+     ========================================================== */
+  var ASMA_AUDIO_URL = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Asma_Ul_Husna.ogg/Asma_Ul_Husna.ogg.mp3'; /* CC0, Wikimedia Commons (data-audio.md) */
+  var asma = { playing: false, idx: 0, audio: null, quiz: null };
+  function asmaHighlight(i) {
+    var grid = el('namesGrid'); if (!grid) return;
+    grid.querySelectorAll('.name-card').forEach(function (c, j) { c.classList.toggle('gd-now', j === i); });
+  }
+  function asmaStatus(txt) { var s = el('gdAsmaStatus'); if (s) s.textContent = txt; }
+  function asmaStop() {
+    asma.playing = false;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (asma.audio) { asma.audio.pause(); }
+    asmaHighlight(-1);
+    var b = el('gdAsmaPlay'); if (b) b.textContent = 'শুনুন (সব নাম)';
+    asmaStatus('');
+  }
+  function asmaSpeakNext() {
+    if (!asma.playing) return;
+    if (typeof NAMES99 === 'undefined' || asma.idx >= NAMES99.length) { asmaStop(); T('আসমাউল হুসনা শোনা শেষ'); return; }
+    var n = NAMES99[asma.idx];
+    asmaHighlight(asma.idx);
+    asmaStatus(B(asma.idx + 1) + ' / ' + B(NAMES99.length) + ' — ' + n[1] + ' (' + n[2] + ')');
+    if (!window.speechSynthesis) { T('এই ফোনে অডিও শোনা যাচ্ছে না'); asmaStop(); return; }
+    var u = new SpeechSynthesisUtterance(n[0]);
+    u.lang = 'ar-SA'; u.rate = 0.75;
+    var voices = speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) { if (/^ar/i.test(voices[i].lang)) { u.voice = voices[i]; break; } }
+    u.onend = function () { if (asma.playing) { asma.idx++; setTimeout(asmaSpeakNext, 350); } };
+    u.onerror = function () { if (asma.playing) { asma.idx++; setTimeout(asmaSpeakNext, 350); } };
+    speechSynthesis.speak(u);
+  }
+  function asmaTogglePlay() {
+    if (asma.playing) { asmaStop(); return; }
+    asma.playing = true; asma.idx = 0;
+    el('gdAsmaPlay').textContent = 'বন্ধ করুন';
+    if (ASMA_AUDIO_URL) {
+      if (!asma.audio) { asma.audio = new Audio(ASMA_AUDIO_URL); asma.audio.preload = 'none'; }
+      asma.audio.currentTime = 0;
+      asmaStatus('অডিও চলছে…');
+      asma.audio.onended = function () { asmaStop(); };
+      asma.audio.onerror = function () { T('অডিও লোড হয়নি — কণ্ঠে শোনানো হচ্ছে'); asmaSpeakNext(); };
+      var p = asma.audio.play();
+      if (p && p.catch) p.catch(function () { asmaSpeakNext(); });
+    } else {
+      asmaSpeakNext();
+    }
+  }
+  function asmaQuizRender() {
+    var host = el('gdAsmaQuiz'); if (!host) return;
+    var q = asma.quiz;
+    if (!q) { host.innerHTML = ''; return; }
+    if (q.pos >= q.total) {
+      var best = store('di_f27_gd_names_best') || 0;
+      if (q.score > best) { best = q.score; store('di_f27_gd_names_best', best); }
+      host.innerHTML = '<p class="gd-kidbig gd-center">স্কোর: ' + B(q.score) + ' / ' + B(q.total) + ' — সেরা: ' + B(best) + '</p>' +
+        '<p class="gd-center"><button class="btn gold" type="button" id="gdAsmaQuizAgain">আবার খেলুন</button></p>';
+      el('gdAsmaQuizAgain').addEventListener('click', asmaQuizStart);
+      return;
+    }
+    var target = NAMES99[q.order[q.pos]];
+    host.innerHTML = '<p class="sub gd-center">প্রশ্ন ' + B(q.pos + 1) + ' / ' + B(q.total) + ' — স্কোর: ' + B(q.score) + '</p>' +
+      '<p class="gd-center">অর্থ: <b class="gd-meaning">' + E(target[2]) + '</b><br><span class="sub">কোন নামটির অর্থ এটি?</span></p>' +
+      q.opts.map(function (oi) {
+        return '<button type="button" class="gd-kidopt" data-gd-asma="' + oi + '"><span class="ar">' + E(NAMES99[oi][0]) + '</span> ' + E(NAMES99[oi][1]) + '</button>';
+      }).join('') + '<p class="gd-center" id="gdAsmaQuizMsg"></p>';
+    host.querySelectorAll('[data-gd-asma]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.answered) return;
+        q.answered = true;
+        var pick = +b.getAttribute('data-gd-asma');
+        var right = pick === q.order[q.pos];
+        if (right) q.score++;
+        host.querySelectorAll('[data-gd-asma]').forEach(function (x) {
+          var xi = +x.getAttribute('data-gd-asma');
+          if (xi === q.order[q.pos]) x.classList.add('gd-right');
+          else if (xi === pick) x.classList.add('gd-wrong');
+          x.disabled = true;
+        });
+        el('gdAsmaQuizMsg').textContent = right ? 'মাশাআল্লাহ! ঠিক হয়েছে।' : 'সঠিক উত্তর: ' + target[1];
+        setTimeout(function () { q.pos++; q.answered = false; asmaQuizNext(); }, 1400);
+      });
+    });
+  }
+  function asmaQuizNext() {
+    var q = asma.quiz; if (!q) return;
+    if (q.pos < q.total) {
+      var target = q.order[q.pos];
+      var pool = shuffle(NAMES99.map(function (n, i) { return i; }).filter(function (i) { return i !== target; })).slice(0, 3);
+      pool.push(target);
+      q.opts = shuffle(pool);
+    }
+    asmaQuizRender();
+  }
+  function asmaQuizStart() {
+    if (typeof NAMES99 === 'undefined') return;
+    asma.quiz = { order: shuffle(NAMES99.map(function (n, i) { return i; })).slice(0, 10), pos: 0, score: 0, total: 10, opts: [], answered: false };
+    asmaQuizNext();
+  }
+  function mountNames() {
+    var host = el('sub-names'), grid = el('namesGrid');
+    if (!host || !grid || el('gdAsmaPanel')) return;
+    var best = store('di_f27_gd_names_best') || 0;
+    var d = document.createElement('div');
+    d.id = 'gdAsmaPanel'; d.className = 'card gd-asma';
+    d.innerHTML =
+      '<h3 class="gd-h" style="margin-top:0">শুনুন ও মুখস্থ করুন</h3>' +
+      '<p class="sub">সব নাম একটানা শুনুন, নাম লুকিয়ে অর্থ দেখে অনুমান করুন, অথবা কুইজে যাচাই করুন। হাদিসে এসেছে: আল্লাহর ৯৯টি নাম যে মুখস্থ ও ধারণ করবে, সে জান্নাতে প্রবেশ করবে (সহিহ বুখারি: ২৭৩৬; সহিহ মুসলিম: ২৬৭৭)। অডিও সূত্র: Wikimedia Commons (CC0)।' +
+      (best ? ' আপনার সেরা কুইজ স্কোর: ' + B(best) + ' / ' + B(10) + '।' : '') + '</p>' +
+      '<div class="gd-btnrow">' +
+      '<button class="btn gold" type="button" id="gdAsmaPlay">শুনুন (সব নাম)</button>' +
+      '<button class="btn ghost" type="button" id="gdAsmaHide" aria-pressed="false">নাম লুকান</button>' +
+      '<button class="btn" type="button" id="gdAsmaQuizStart">মুখস্থ কুইজ</button></div>' +
+      '<p class="sub gd-center" id="gdAsmaStatus"></p>' +
+      '<div id="gdAsmaQuiz"></div>';
+    host.insertBefore(d, grid);
+    el('gdAsmaPlay').addEventListener('click', asmaTogglePlay);
+    el('gdAsmaHide').addEventListener('click', function () {
+      var on = grid.classList.toggle('gd-hide-names');
+      this.setAttribute('aria-pressed', on ? 'true' : 'false');
+      this.textContent = on ? 'নাম দেখান' : 'নাম লুকান';
+      if (on) T('অর্থ দেখে নাম অনুমান করুন — কার্ডে চাপ দিলে নাম দেখা যাবে');
+    });
+    grid.addEventListener('click', function (e) {
+      if (!grid.classList.contains('gd-hide-names')) return;
+      var card = e.target.closest('.name-card');
+      if (card) card.classList.toggle('gd-reveal');
+    });
+    el('gdAsmaQuizStart').addEventListener('click', asmaQuizStart);
+  }
+
+  /* ---------- init (DOM is parsed: script sits at end of body) ---------- */
+  function init() {
+    mountShikkha();
+    mountSeerah();
+    mountFlashcard();
+    mountKids();
+    mountNames();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+
+<script>
+/* ===== 1.0.3 features group E ===== */
+/* ============================================================
+   Muslim Path — Group E, single IIFE.
+   Paste into a <script> block at the END of <body> (after every
+   existing script), with groupE.css.txt in a <style> block.
+   Features:
+     7  রুকইয়াহ বিভাগ        — own view #view-ruqyah (separated 2026-12-14)
+     8  দোয়ার অডিও-রিপিট     — listen row on every #duaList card
+     12 হালাল খাবার/নামাজের জায়গা — card inside #view-findmosque
+     20 সদকা খাতা + যাকাত বছর + ফিতরা সহায়ক — cards in #sub-zakat
+     27 ক্যামেরা কিবলা (AR)    — card inside #view-qibla
+   Globals used (all optional-guarded): bn, $, esc, toast,
+   showView, openReader, curLoc, qiblaBearing, deviceHeading,
+   compassOn, startCompass, hijriOf, hijriBD, HIJRI_MONTHS_BD,
+   player, playAudioSmart, stopAudio, openExternalUrl, DUAS,
+   currentView. Storage prefix di_f27_ (see groupE-notes.md).
+   Audio URLs: ONLY the HEAD-verified links in data-audio.md.
+   ============================================================ */
+(function () {
+'use strict';
+var ROOT = (typeof window !== 'undefined') ? window : globalThis;
+if (ROOT.__f27GroupE) return;
+ROOT.__f27GroupE = true;
+
+/* ---------- small helpers ---------- */
+function byId(id) { return document.getElementById(id); }
+function BN(n) { return (typeof bn === 'function') ? bn(n) : String(n); }
+function ESC(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function say(msg) { if (typeof toast === 'function') toast(msg); }
+function lsGet(key, fallback) {
+  try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch (e) { return fallback; }
+}
+function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function todayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+var BN_MONTHS_G = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই',
+  'আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function fmtDateBn(s) { /* 'YYYY-MM-DD' -> '১৪ ডিসেম্বর ২০২৬' */
+  var p = String(s || '').split('-');
+  if (p.length !== 3) return ESC(s);
+  return BN(+p[2]) + ' ' + (BN_MONTHS_G[+p[1] - 1] || '') + ' ' + BN(p[0]);
+}
+function fmtTaka(n) {
+  var v = Math.round((+n || 0) * 100) / 100;
+  var s = (v % 1 === 0) ? String(v) : v.toFixed(2);
+  return '৳ ' + BN(s.replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+}
+/* SVG line icons: viewBox 24, stroke currentColor, width 1.8. */
+function ic(paths) {
+  return '<span class="ge-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    paths + '</svg></span>';
+}
+var IC = {
+  shield: ic('<path d="M12 3l7 2.5V11c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.5L12 3z"/>' +
+    '<path d="M15.5 8.5a4.2 4.2 0 1 0 0 7 5 5 0 0 1 0-7z"/>'),
+  play: ic('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>'),
+  stop: ic('<circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/>'),
+  book: ic('<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a1 1 0 0 1 1-1h13"/>'),
+  pin: ic('<path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/>' +
+    '<circle cx="12" cy="10.5" r="2.4"/>'),
+  food: ic('<path d="M6 3v7a2 2 0 0 0 2 2v9"/><path d="M6 3v4M10 3v4M8 3v4"/>' +
+    '<path d="M17 3c-1.6 1.8-2.4 4.4-2.4 7 0 1.7.8 2.6 2.4 2.6V21"/>'),
+  hand: ic('<path d="M4 13.5c2.8-.4 5.2.2 7.4 1.8 1.2.9 2.6 1.2 4.1.9l2.4-.5c.8-.2 1.5.5 1.3 1.3-.3 1.5-1.7 2.7-3.4 3.1' +
+    '-3.4.8-7.1.2-10-1.7L4 17v-3.5z"/><circle cx="15.5" cy="7" r="3.4"/><path d="M15.5 5.2v3.6M14.2 6h2.6"/>'),
+  cal: ic('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>'),
+  cam: ic('<path d="M4 8h2.5L8.6 5h6.8L17.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>' +
+    '<circle cx="12" cy="14" r="3.6"/>'),
+  trash: ic('<path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/>')
+};
+function openSurah(si, globalAyah) {
+  if (typeof showView === 'function') showView('quran');
+  if (typeof openReader === 'function') {
+    openReader('surah', si);
+    if (globalAyah) { /* reader loads async; retry-scroll to the ayah */
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        var el = byId('ayah-' + globalAyah);
+        if (el) { el.scrollIntoView({ block: 'center' }); clearInterval(iv); }
+        else if (tries > 25) clearInterval(iv);
+      }, 200);
+    }
+  }
+}
+
+/* ============================================================
+   7. রুকইয়াহ বিভাগ (own view #view-ruqyah; NOT inside dua view)
+   Core texts offline. Full Arabic ONLY for the short, certain
+   ones (Fatiha, 3 Qul; Ayat al-Kursi text is taken from the
+   app's own DUAS entry so it is never re-transcribed here).
+   Baqarah 285-286 and the extended list: reference + reader
+   button + Bengali note, no re-typed Arabic.
+   ============================================================ */
+var RQ_AUDIO = [
+  { t: 'রুকইয়াহ — আহমাদ আল-আজমি', m: 'প্রায় ৭৮ মিনিট · ১৪ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-AhmadAjmy-ruqyahbd.org.mp3' },
+  { t: 'রুকইয়াহ — মিশারি রশিদ আলাফাসি', m: 'প্রায় ৭৪ মিনিট · ৯ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-Mishary-ruqyahbd.org.mp3' },
+  { t: 'রুকইয়াহ — আব্দুর রহমান আস-সুদাইস', m: 'প্রায় ৪৩ মিনিট · ৮ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-Sudais-ruqyahbd.org.mp3' },
+  { t: 'রুকইয়াহ — মুহাম্মাদ আল-লুহাইদান', m: 'প্রায় ৪৪ মিনিট · ৮ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-Luhaidan-ruqyahbd.org.mp3' },
+  { t: 'তিন কুল (ইখলাস, ফালাক, নাস — বারবার)', m: 'প্রায় ৩০ মিনিট · ৭ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/Ruqyah-3Kul-ruqyahbd.org.mp3' },
+  { t: 'আল-মানজিল — সাদ আল-গামিদি', m: 'প্রায় ১৫ মিনিট · ৩.৭ মেগাবাইট',
+    u: 'https://archive.org/download/manzil64/al-manzil-by-saad-al-ghamdi-1.mp3' },
+  { t: 'আয়াতুশ শিফা (সংক্ষিপ্ত)', m: 'প্রায় দেড় মিনিট · ১.৬ মেগাবাইট',
+    u: 'https://archive.org/download/ruqyah-audios-ruqyahbd.org/ayat-shifa-ruqyahbd.org.mp3' }
+];
+var rqPlayingUrl = null;
+function rqRefreshButtons() {
+  var rows = document.querySelectorAll('[data-ge-rq-audio]');
+  for (var i = 0; i < rows.length; i++) {
+    var on = rqPlayingUrl === rows[i].getAttribute('data-ge-rq-audio') &&
+      (typeof player !== 'undefined') && player && !player.paused;
+    rows[i].classList.toggle('ge-playing', !!on);
+    var b = rows[i].querySelector('button');
+    if (b) b.innerHTML = on ? (IC.stop + ' থামান') : (IC.play + ' শুনুন');
+  }
+}
+function mountRuqyah() {
+  var view = byId('ruqyahMount');
+  if (!view || byId('geRuqyah')) return;
+  var kursiAr = '';
+  if (typeof DUAS !== 'undefined' && DUAS && DUAS.length) {
+    for (var i = 0; i < DUAS.length; i++) {
+      if (DUAS[i].t === 'আয়াতুল কুরসি') { kursiAr = DUAS[i].ar; break; }
     }
   }
   function rqBlock(title, ar, note, ref, si, g) {
@@ -638,132 +1009,4 @@ function mountZakatExtras() {
       BN(found.date.getDate()) + ' ' + BN_MONTHS_G[found.date.getMonth()] + ' ' +
       BN(found.date.getFullYear()) + '</p>' +
       '<p style="margin:0">(' + hijriLabel(found.date) + ') — <b>' + when + '</b></p>' +
-      '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য সম্পদের ২.৫% যাকাত দিতে হবে — ' +
-      'উপরের যাকাত হিসাবের ঘরগুলো দিয়ে হিসাব করুন। আগাম যাকাত দেওয়াও জায়েজ। ' +
-      'এই তারিখটি শুধু মনে করিয়ে দেওয়ার জন্য; সম্পদ মাঝপথে নিসাবের নিচে নেমে গেলে আলেমের পরামর্শ নিন।</p>';
-  }
-  byId('geZySave').addEventListener('click', function () {
-    var v = byId('geZyDate').value;
-    if (!v) { say('তারিখ বেছে নিন'); return; }
-    lsSet(KEY_ZAKYEAR, { start: v });
-    zyRender();
-    say('যাকাতের তারিখ রাখা হয়েছে');
-  });
-  byId('geZyClear').addEventListener('click', function () {
-    try { localStorage.removeItem(KEY_ZAKYEAR); } catch (e) {}
-    byId('geZyDate').value = '';
-    zyRender();
-  });
-  zyRender();
-
-  /* ---- ফিতরা সহায়ক (item-wise; fills the existing calculator) ---- */
-  var FITRA_ITEMS = [
-    { id: 'rice', t: 'চাল', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
-    { id: 'wheat', t: 'গম / আটা', kg: 1.64, note: 'অর্ধ সা’ ≈ ১.৬৪ কেজি (হানাফি মতে)' },
-    { id: 'date', t: 'খেজুর', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' },
-    { id: 'barley', t: 'যব', kg: 3.275, note: 'এক সা’ ≈ ৩.২৭৫ কেজি' }
-  ];
-  var ft = document.createElement('div');
-  ft.className = 'card ge-card';
-  ft.id = 'geFitra';
-  ft.innerHTML =
-    '<div class="ge-head">' + IC.hand + '<h3>ফিতরা — পণ্য ধরে হিসাবের সহায়ক</h3></div>' +
-    '<p class="ge-sub">কোন পণ্যের দামে ফিতরা দেবেন তা বেছে, প্রতি কেজির বাজারদাম লিখুন — ' +
-    'জনপ্রতি পরিমাণ বের হয়ে যাবে। তারপর চাইলে উপরের মূল ফিতরা হিসাবে বসিয়ে দিন।</p>' +
-    '<div class="chips" id="geFtChips">' + FITRA_ITEMS.map(function (it) {
-      return '<button type="button" class="chip" data-ge-ft-item="' + it.id + '">' + it.t + '</button>';
-    }).join('') + '</div>' +
-    '<p class="ge-note" id="geFtNote" style="margin-top:8px"></p>' +
-    '<div class="zform" style="margin-top:10px">' +
-    '<label>প্রতি কেজির দাম (৳)<input type="number" min="0" id="geFtPrice" placeholder="যেমন: ৭০" /></label>' +
-    '<label>পরিবারের সদস্য সংখ্যা<input type="number" min="1" id="geFtCount" placeholder="যেমন: ৫" /></label>' +
-    '</div>' +
-    '<div id="geFtOut"></div>' +
-    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geFtFill">উপরের ফিতরা হিসাবে বসান</button></p>';
-  sub.appendChild(ft);
-
-  var ftState = lsGet(KEY_FITRA, { item: 'rice', price: '', count: '' }) || {};
-  function ftItem() {
-    for (var i = 0; i < FITRA_ITEMS.length; i++) {
-      if (FITRA_ITEMS[i].id === ftState.item) return FITRA_ITEMS[i];
-    }
-    return FITRA_ITEMS[0];
-  }
-  function ftRender() {
-    var it = ftItem();
-    var chips = ft.querySelectorAll('[data-ge-ft-item]');
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].classList.toggle('ge-chip-on', chips[i].getAttribute('data-ge-ft-item') === it.id);
-      chips[i].setAttribute('aria-pressed',
-        chips[i].getAttribute('data-ge-ft-item') === it.id ? 'true' : 'false');
-    }
-    byId('geFtNote').textContent = it.t + ': জনপ্রতি ' + it.note + '।';
-    var price = parseFloat(byId('geFtPrice').value) || 0;
-    var count = parseInt(byId('geFtCount').value, 10) || 0;
-    var per = price * it.kg;
-    byId('geFtOut').innerHTML = (price > 0)
-      ? '<p class="ge-big">জনপ্রতি ফিতরা: ' + fmtTaka(per) + '</p>' +
-        (count > 0 ? '<p style="margin:0">' + BN(count) + ' জনের মোট: <b>' + fmtTaka(per * count) + '</b></p>' : '') +
-        '<p class="ge-note">বাজারদাম যাচাই করে লিখুন — কম করে হিসাব করবেন না। ঈদের নামাজের আগেই আদায় করুন।</p>'
-      : '<p class="ge-note">প্রতি কেজির দাম লিখলেই জনপ্রতি ফিতরা দেখা যাবে।</p>';
-    lsSet(KEY_FITRA, { item: it.id, price: byId('geFtPrice').value, count: byId('geFtCount').value });
-    return { per: per, count: count };
-  }
-  if (ftState.price) byId('geFtPrice').value = ftState.price;
-  if (ftState.count) byId('geFtCount').value = ftState.count;
-  ft.addEventListener('click', function (e) {
-    var chip = e.target.closest('[data-ge-ft-item]');
-    if (chip) { ftState.item = chip.getAttribute('data-ge-ft-item'); ftRender(); }
-  });
-  byId('geFtPrice').addEventListener('input', ftRender);
-  byId('geFtCount').addEventListener('input', ftRender);
-  byId('geFtFill').addEventListener('click', function () {
-    var r = ftRender();
-    if (!(r.per > 0)) { say('আগে প্রতি কেজির দাম লিখুন'); return; }
-    var fPer = byId('fPer'), fCount = byId('fCount'), fCalc = byId('fCalc');
-    if (fPer) fPer.value = Math.round(r.per);
-    if (fCount && r.count > 0) fCount.value = r.count;
-    if (fCalc) fCalc.click();
-    if (fPer) fPer.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    say('উপরের ফিতরা হিসাবে বসানো হয়েছে');
-  });
-  ftRender();
-}
-
-/* ============================================================
-   27. ক্যামেরা কিবলা (AR) — card in #view-qibla
-   Camera starts ONLY on tap (getUserMedia, rear camera).
-   Overlay arrow rotates by (qiblaBearing - deviceHeading);
-   when the phone faces the Qibla the arrow points up and turns
-   green. Auto-stops when leaving the qibla view. Nothing is
-   recorded or uploaded — the stream never leaves the device.
-   ============================================================ */
-var arStream = null, arTimer = null, arRotShown = null;
-function arStop(silent) {
-  if (arTimer) { clearInterval(arTimer); arTimer = null; }
-  if (arStream) {
-    arStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
-    arStream = null;
-  }
-  var wrap = byId('geArWrap'), video = byId('geArVideo');
-  if (video) { try { video.pause(); video.srcObject = null; } catch (e) {} }
-  if (wrap) wrap.style.display = 'none';
-  var btn = byId('geArBtn');
-  if (btn) btn.innerHTML = IC.cam + ' ক্যামেরা কিবলা চালু করুন';
-  arRotShown = null;
-  if (!silent) say('ক্যামেরা কিবলা বন্ধ করা হয়েছে');
-}
-function arTick() {
-  if (typeof currentView !== 'undefined' && currentView !== 'qibla') { arStop(true); return; }
-  if (!arStream) return;
-  var c = (typeof curLoc === 'function') ? curLoc() : null;
-  if (!c || typeof qiblaBearing !== 'function') return;
-  var b = qiblaBearing(c.lat, c.lng);
-  var heading = (typeof deviceHeading !== 'undefined') ? deviceHeading : null;
-  var arrow = byId('geArArrow'), bar = byId('geArBar'), kaaba = byId('geArKaaba');
-  if (!arrow || !bar) return;
-  if (heading === null || heading === undefined || isNaN(heading)) {
-    arrow.style.transform = 'rotate(' + b + 'deg)';
-    arrow.classList.remove('ge-aligned');
-    if (kaaba) kaaba.textContent = 'কিবলা ' + BN(Math.round(b)) + '° (উত্তর থেকে)';
-    bar.innerHTML = '<span>কম্পাস চালু নেই — উপরের <b>“কম্পাস চালু করুন”</b> ব
+      '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য স

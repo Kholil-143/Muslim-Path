@@ -1,4 +1,885 @@
-কসর — ৪ রাকাতের বদলে ২ রাকাত',
+  try { t = JSON.parse(localStorage.getItem(k)).t || 0; } catch (e2) {}
+        keys.push({ k: k, t: t });
+      }
+    }
+    keys.sort(function (a, b) { return a.t - b.t; });
+    keys.slice(0, Math.ceil(keys.length / 2)).forEach(function (x) {
+      localStorage.removeItem(x.k);
+    });
+    localStorage.setItem(key, raw);
+  } catch (e) {}
+}
+function fetchJSON(url) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return Promise.reject(new Error('offline'));
+  }
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+  return fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }, function (err) {
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+
+/* ---------- toolbar row inside shared #f27ReaderTools ---------- */
+var readerWrap = $id('readerWrap');
+var readerBody = $id('readerBody');
+if (!readerWrap || !readerBody) return;
+var toolsBox = $id('f27ReaderTools');
+if (!toolsBox) {
+  toolsBox = document.createElement('div');
+  toolsBox.id = 'f27ReaderTools';
+  var readerHead = readerWrap.querySelector('.reader-head');
+  if (readerHead && readerHead.parentNode) {
+    readerHead.parentNode.insertBefore(toolsBox, readerHead.nextSibling);
+  } else {
+    readerWrap.insertBefore(toolsBox, readerWrap.firstChild);
+  }
+}
+var row = document.createElement('div');
+row.className = 'f27-gb-row';
+row.innerHTML =
+  '<div class="f27-gb-btns" role="group" aria-label="পাঠ সহায়ক">' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27WbwBtn" aria-pressed="false">শব্দে শব্দে অর্থ</button>' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27PronBtn" aria-pressed="false">উচ্চারণ (সহায়ক)</button>' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27TjBtn" aria-pressed="false">রঙিন তাজবীদ</button>' +
+  '</div>' +
+  '<p class="f27-gb-note hidden" id="f27GbNote"></p>' +
+  '<details class="card f27-gb-legend hidden" id="f27GbLegend"></details>';
+toolsBox.appendChild(row);
+
+var legendEl = $id('f27GbLegend');
+legendEl.innerHTML = '<summary>রঙের অর্থ</summary>' +
+  '<div class="f27-gb-legend-items">' +
+  TJ_LEGEND.map(function (x) {
+    return '<span class="f27-gb-legend-item"><span class="f27-gb-dot f27-tj-' +
+      x.id + '"></span>' + escHtml(x.bn) + '</span>';
+  }).join('') + '</div>' +
+  '<p class="f27-gb-credit">তাজবীদ পাঠ ও রঙ: AlQuran Cloud / Islamic Network</p>';
+
+var noteEl = $id('f27GbNote');
+var tjStatus = ''; /* transient per-surah loading/error line */
+function syncToolbar() {
+  $id('f27WbwBtn').setAttribute('aria-pressed', state.wbw ? 'true' : 'false');
+  $id('f27PronBtn').setAttribute('aria-pressed', state.pron ? 'true' : 'false');
+  $id('f27TjBtn').setAttribute('aria-pressed', state.tj ? 'true' : 'false');
+  legendEl.classList.toggle('hidden', !state.tj);
+  if (!state.tj) legendEl.removeAttribute('open'); /* closed by default next time */
+  var lines = [];
+  if (state.pron) lines.push('উচ্চারণ (সহায়ক) — আনুমানিক বাংলা উচ্চারণ; সঠিক উচ্চারণের জন্য তিলাওয়াত অডিওই মূল।');
+  if (state.wbw) lines.push('শব্দে শব্দে অর্থ: Quran.com / Quran Foundation');
+  if (tjStatus) lines.push(tjStatus);
+  noteEl.innerHTML = lines.map(escHtml).join('<br>');
+  noteEl.classList.toggle('hidden', !lines.length);
+}
+
+/* ---------- ayah mapping + decoration ---------- */
+function ayahPos(el) {
+  var lr = el.querySelector('[data-lr]');
+  if (lr) {
+    var p = lr.getAttribute('data-lr').split(':');
+    return { si: +p[0], ai: +p[1] };
+  }
+  var m = /^ayah-(\d+)$/.exec(el.id || '');
+  if (m) {
+    var g = +m[1], acc = 0;
+    for (var i = 0; i < 114; i++) {
+      if (g <= acc + AYAH_COUNTS[i]) return { si: i, ai: g - acc - 1 };
+      acc += AYAH_COUNTS[i];
+    }
+  }
+  return null;
+}
+function ayahEls() {
+  return Array.prototype.slice.call(readerBody.querySelectorAll('.ayah'));
+}
+function arabicOf(el, si, ai) {
+  if (typeof QURAN !== 'undefined' && QURAN && QURAN.surahs[si] &&
+      QURAN.surahs[si].a[ai]) return QURAN.surahs[si].a[ai][0];
+  var ar = el.querySelector('.arabic');
+  return ar ? ar.textContent.replace(/۝/g, '').trim() : '';
+}
+function ensurePanel(el, cls, afterSel) {
+  var panel = el.querySelector('.' + cls);
+  if (panel) return panel;
+  panel = document.createElement('div');
+  panel.className = cls;
+  var after = afterSel ? el.querySelector(afterSel) : null;
+  if (after && after.parentNode === el) {
+    el.insertBefore(panel, after.nextSibling);
+  } else {
+    el.appendChild(panel);
+  }
+  return panel;
+}
+function decorate() {
+  ayahEls().forEach(function (el) {
+    var pos = ayahPos(el);
+    if (!pos) return;
+    el.dataset.f27si = pos.si;
+    el.dataset.f27ai = pos.ai;
+    /* Existing partial "তাফসির দেখুন" button: hide it so each ayah
+       has exactly one তাফসির button (ours, full tafsir + selector).
+       Its hidden summary div is left untouched in the DOM. */
+    var old = el.querySelector('[data-tafsir]');
+    if (old && !old.dataset.f27Hid) {
+      old.dataset.f27Hid = '1';
+      old.style.display = 'none';
+    }
+    if (!el.querySelector('.f27-tf-btn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'play f27-tf-btn';
+      btn.textContent = 'তাফসির';
+      btn.setAttribute('aria-expanded', 'false');
+      var topSpan = el.querySelector('.top span:last-child') ||
+                    el.querySelector('.top');
+      if (topSpan) topSpan.appendChild(btn);
+      else el.appendChild(btn);
+    }
+  });
+  if (state.pron) applyPron();
+  if (state.wbw) applyWbw();
+  if (state.tj) applyTj();
+}
+
+/* ---------- 6. উচ্চারণ (সহায়ক): local, no network ---------- */
+function applyPron() {
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si, ai = +el.dataset.f27ai;
+    if (isNaN(si) || isNaN(ai)) return;
+    var panel = ensurePanel(el, 'f27-pron', '.arabic');
+    if (panel.dataset.f27Done === si + ':' + ai) return;
+    panel.dataset.f27Done = si + ':' + ai;
+    panel.innerHTML = '<span class="f27-pron-lbl">উচ্চারণ (সহায়ক):</span> ' +
+      escHtml(pronounce(arabicOf(el, si, ai)));
+  });
+}
+function removePron() {
+  readerBody.querySelectorAll('.f27-pron').forEach(function (n) { n.remove(); });
+}
+
+/* ---------- 4. শব্দে শব্দে বাংলা অর্থ: Quran.com v4 ---------- */
+var wbwGen = 0;
+function fetchWbw(si) {
+  var key = 'di_f27_gb_wbw_' + (si + 1);
+  var cached = cacheGet(key, 7 * DAY);
+  if (cached) return Promise.resolve(cached);
+  var url = 'https://api.quran.com/api/v4/verses/by_chapter/' + (si + 1) +
+    '?words=true&language=bn&word_fields=text_uthmani&per_page=' + AYAH_COUNTS[si];
+  return fetchJSON(url).then(function (j) {
+    var byAyah = {};
+    (j.verses || []).forEach(function (verse) {
+      var ai = parseInt(String(verse.verse_key || '').split(':')[1], 10) - 1;
+      if (isNaN(ai)) return;
+      byAyah[ai] = (verse.words || [])
+        .filter(function (w) { return w.char_type_name === 'word'; })
+        .map(function (w) {
+          return [w.text_uthmani || w.text || '',
+                  (w.translation && w.translation.text) || ''];
+        });
+    });
+    cacheSet(key, byAyah);
+    return byAyah;
+  });
+}
+function wbwHTML(words) {
+  return '<div class="f27-wbw-chips" dir="rtl">' + words.map(function (w) {
+    return '<span class="f27-wbw-chip"><span class="f27-wbw-ar" dir="rtl">' +
+      escHtml(w[0]) + '</span><span class="f27-wbw-bn">' +
+      escHtml(w[1]) + '</span></span>';
+  }).join('') + '</div>';
+}
+function applyWbw() {
+  var gen = ++wbwGen;
+  var bySurah = {};
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si;
+    if (isNaN(si)) return;
+    (bySurah[si] = bySurah[si] || []).push(el);
+    var panel = ensurePanel(el, 'f27-wbw', '.bangla');
+    if (!panel.dataset.f27Done) {
+      panel.innerHTML = '<p class="f27-gb-loading"><span class="f27-gb-spin"></span>শব্দার্থ লোড হচ্ছে…</p>';
+    }
+  });
+  var toasted = false;
+  Object.keys(bySurah).forEach(function (siKey) {
+    var si = +siKey;
+    fetchWbw(si).then(function (byAyah) {
+      if (gen !== wbwGen || !state.wbw) return;
+      bySurah[si].forEach(function (el) {
+        if (!el.isConnected) return;
+        var ai = +el.dataset.f27ai;
+        var panel = ensurePanel(el, 'f27-wbw', '.bangla');
+        var words = byAyah[ai];
+        panel.dataset.f27Done = '1';
+        panel.innerHTML = (words && words.length) ? wbwHTML(words)
+          : '<p class="f27-gb-err">এই আয়াতের শব্দার্থ পাওয়া যায়নি।</p>';
+      });
+    }).catch(function () {
+      if (gen !== wbwGen || !state.wbw) return;
+      if (!toasted) { toasted = true; toastFn('ইন্টারনেট লাগবে — শব্দে শব্দে অর্থ আনা যায়নি'); }
+      bySurah[si].forEach(function (el) {
+        if (!el.isConnected) return;
+        var panel = ensurePanel(el, 'f27-wbw', '.bangla');
+        delete panel.dataset.f27Done;
+        panel.innerHTML = '<p class="f27-gb-err">ইন্টারনেট লাগবে — শব্দার্থ আনা যায়নি। ' +
+          '<button type="button" class="play f27-gb-retry" data-f27-retry="wbw">আবার চেষ্টা করুন</button></p>';
+      });
+    });
+  });
+}
+function removeWbw() {
+  wbwGen++;
+  readerBody.querySelectorAll('.f27-wbw').forEach(function (n) { n.remove(); });
+}
+
+/* ---------- 22. রঙিন তাজবীদ: AlQuran Cloud quran-tajweed ---------- */
+var tjGen = 0;
+var tjOrig = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+function fetchTj(si) {
+  var key = 'di_f27_gb_tj_' + (si + 1);
+  var cached = cacheGet(key, 30 * DAY); /* AlQuran Cloud allows storage */
+  if (cached) return Promise.resolve(cached);
+  return fetchJSON('https://api.alquran.cloud/v1/surah/' + (si + 1) +
+    '/quran-tajweed').then(function (j) {
+    var texts = [];
+    ((j.data && j.data.ayahs) || []).forEach(function (a) {
+      texts[a.numberInSurah - 1] = a.text || '';
+    });
+    cacheSet(key, texts);
+    return texts;
+  });
+}
+function applyTj() {
+  var gen = ++tjGen;
+  var bySurah = {};
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si;
+    if (!isNaN(si)) (bySurah[si] = bySurah[si] || []).push(el);
+  });
+  var pending = Object.keys(bySurah).length;
+  if (pending) { tjStatus = 'রঙিন তাজবীদ লোড হচ্ছে…'; syncToolbar(); }
+  var tjToasted = false;
+  Object.keys(bySurah).forEach(function (siKey) {
+    var si = +siKey;
+    fetchTj(si).then(function (texts) {
+      if (gen !== tjGen || !state.tj) return;
+      bySurah[si].forEach(function (el) {
+        if (!el.isConnected) return;
+        var ai = +el.dataset.f27ai;
+        var ar = el.querySelector('.arabic');
+        if (!ar || !texts[ai]) return;
+        if (tjOrig && !tjOrig.has(ar)) tjOrig.set(ar, ar.innerHTML);
+        ar.innerHTML = tjHTML(texts[ai], ai === 0 && si !== 0 && si !== 8) + ' ۝';
+        el.dataset.f27tj = '1';
+      });
+      if (--pending === 0) { tjStatus = ''; syncToolbar(); }
+    }).catch(function () {
+      if (gen !== tjGen || !state.tj) return;
+      tjStatus = 'ইন্টারনেট লাগবে — রঙিন তাজবীদ আনা যায়নি।';
+      syncToolbar();
+      if (!tjToasted) { tjToasted = true; toastFn('ইন্টারনেট লাগবে — রঙিন তাজবীদ আনা যায়নি'); }
+      if (--pending === 0) { /* keep error line visible */ }
+    });
+  });
+}
+function removeTj() {
+  tjGen++;
+  tjStatus = '';
+  ayahEls().forEach(function (el) {
+    if (!el.dataset.f27tj) return;
+    var ar = el.querySelector('.arabic');
+    if (ar && tjOrig && tjOrig.has(ar)) ar.innerHTML = tjOrig.get(ar);
+    delete el.dataset.f27tj;
+  });
+}
+
+/* ---------- 5. আয়াতভিত্তিক তাফসির: Quran.com v4 ---------- */
+var TAFSIRS = [
+  { id: 165, name: 'আহসানুল বায়ান', author: 'Bayaan Foundation' },
+  { id: 166, name: 'আবু বকর যাকারিয়া', author: 'King Fahd Quran Printing Complex' },
+  { id: 164, name: 'তাফসীরে ইবনে কাসীর (বিস্তারিত)', author: 'Tawheed Publication' }
+];
+function tafsirMeta(id) {
+  for (var i = 0; i < TAFSIRS.length; i++) if (TAFSIRS[i].id === id) return TAFSIRS[i];
+  return TAFSIRS[0];
+}
+function fetchTafsir(id, si, ai) {
+  var key = 'di_f27_gb_tf_' + id + '_' + (si + 1) + '_' + (ai + 1);
+  var cached = cacheGet(key, 7 * DAY);
+  if (cached) return Promise.resolve(cached);
+  return fetchJSON('https://api.quran.com/api/v4/tafsirs/' + id +
+    '/by_ayah/' + (si + 1) + ':' + (ai + 1)).then(function (j) {
+    var html = sanitiseTafsir(j && j.tafsir ? j.tafsir.text : '');
+    if (html) cacheSet(key, html);
+    return html;
+  });
+}
+function tfPanel(el) {
+  var panel = el.querySelector('.f27-tf-panel');
+  if (panel) return panel;
+  panel = document.createElement('div');
+  panel.className = 'f27-tf-panel hidden';
+  panel.innerHTML =
+    '<div class="chips f27-tf-sel" role="group" aria-label="তাফসির বাছাই করুন">' +
+    TAFSIRS.map(function (t) {
+      return '<button type="button" data-f27-tf-id="' + t.id +
+        '" aria-pressed="' + (state.tf === t.id ? 'true' : 'false') + '">' +
+        escHtml(t.name) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="f27-tf-body"></div>' +
+    '<p class="f27-gb-credit f27-tf-credit"></p>';
+  el.appendChild(panel);
+  return panel;
+}
+function loadTafsir(el) {
+  var si = +el.dataset.f27si, ai = +el.dataset.f27ai;
+  var panel = tfPanel(el);
+  var body = panel.querySelector('.f27-tf-body');
+  var credit = panel.querySelector('.f27-tf-credit');
+  var meta = tafsirMeta(state.tf);
+  panel.dataset.f27LoadedFor = state.tf + ':' + si + ':' + ai;
+  body.innerHTML = '<p class="f27-gb-loading"><span class="f27-gb-spin"></span>তাফসির লোড হচ্ছে…</p>';
+  credit.textContent = '';
+  fetchTafsir(state.tf, si, ai).then(function (html) {
+    if (!el.isConnected) return;
+    if (panel.dataset.f27LoadedFor !== state.tf + ':' + si + ':' + ai) return;
+    body.innerHTML = html ||
+      '<p class="f27-gb-err">এই আয়াতের আলাদা তাফসির পাওয়া যায়নি — পাশের আয়াতের তাফসিরে একসাথে থাকতে পারে।</p>';
+    credit.textContent = 'তাফসির: ' + meta.name + ' — ' + meta.author +
+      ' · Quran.com / Quran Foundation';
+  }).catch(function () {
+    if (!el.isConnected) return;
+    delete panel.dataset.f27LoadedFor;
+    body.innerHTML = '<p class="f27-gb-err">ইন্টারনেট লাগবে — তাফসির আনা যায়নি। ' +
+      '<button type="button" class="play f27-gb-retry" data-f27-retry="tf">আবার চেষ্টা করুন</button></p>';
+  });
+}
+function syncTfSelectors() {
+  readerBody.querySelectorAll('[data-f27-tf-id]').forEach(function (b) {
+    b.setAttribute('aria-pressed',
+      +b.getAttribute('data-f27-tf-id') === state.tf ? 'true' : 'false');
+  });
+}
+
+/* ---------- events ---------- */
+$id('f27WbwBtn').addEventListener('click', function () {
+  state.wbw = !state.wbw; saveState(); syncToolbar();
+  if (state.wbw) applyWbw(); else removeWbw();
+});
+$id('f27PronBtn').addEventListener('click', function () {
+  state.pron = !state.pron; saveState(); syncToolbar();
+  if (state.pron) applyPron(); else removePron();
+});
+$id('f27TjBtn').addEventListener('click', function () {
+  state.tj = !state.tj; saveState(); syncToolbar();
+  if (state.tj) applyTj(); else removeTj();
+});
+readerBody.addEventListener('click', function (e) {
+  var retry = e.target.closest('[data-f27-retry]');
+  if (retry) {
+    var kind = retry.getAttribute('data-f27-retry');
+    if (kind === 'wbw') applyWbw();
+    else if (kind === 'tf') {
+      var ayahEl = retry.closest('.ayah');
+      if (ayahEl) loadTafsir(ayahEl);
+    }
+    return;
+  }
+  var sel = e.target.closest('[data-f27-tf-id]');
+  if (sel) {
+    state.tf = +sel.getAttribute('data-f27-tf-id');
+    saveState(); syncTfSelectors();
+    ayahEls().forEach(function (el) {
+      var panel = el.querySelector('.f27-tf-panel');
+      if (panel && !panel.classList.contains('hidden')) loadTafsir(el);
+    });
+    return;
+  }
+  var btn = e.target.closest('.f27-tf-btn');
+  if (btn) {
+    var el = btn.closest('.ayah');
+    if (!el) return;
+    var panel = tfPanel(el);
+    var opening = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !opening);
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    if (opening &&
+        panel.dataset.f27LoadedFor !== state.tf + ':' + el.dataset.f27si + ':' + el.dataset.f27ai) {
+      loadTafsir(el);
+    }
+  }
+});
+
+/* Re-enhance after openReader replaces #readerBody (surah + juz). */
+var moTimer = null;
+new MutationObserver(function () {
+  clearTimeout(moTimer);
+  moTimer = setTimeout(decorate, 60);
+}).observe(readerBody, { childList: true });
+
+syncToolbar();
+decorate();
+
+/* Integrator/test hook: full restore of the original reader. */
+ROOT.__f27GroupB = {
+  restore: function () {
+    state.wbw = state.pron = state.tj = false;
+    saveState(); syncToolbar();
+    removeWbw(); removePron(); removeTj();
+    readerBody.querySelectorAll('.f27-tf-panel').forEach(function (n) { n.remove(); });
+    readerBody.querySelectorAll('.f27-tf-btn').forEach(function (n) { n.remove(); });
+    readerBody.querySelectorAll('[data-tafsir][data-f27-hid]').forEach(function (n) {
+      n.style.display = ''; delete n.dataset.f27Hid;
+    });
+    if (row.parentNode) row.parentNode.removeChild(row);
+  },
+  pronounce: pronounce
+};
+})();
+
+</script>
+
+<script>
+/* ===== 1.0.3 features group C ===== */
+/* ============================================================
+   Muslim Path — Group C (prayer / amal) feature module
+   Features: 1 qaza tracker+calculator, 9 safar/qasr mode,
+   10 excused break mode, 11 monthly schedule image share,
+   15 detailed prayer tracker, 18 nafal live guide,
+   19 sunnah fasting calendar+tracker, 26 muhasaba.
+   Integrator: paste groupC.css.txt into the stylesheet and this
+   file as ONE <script> at the end of <body> (after the main
+   script). It creates its own subviews/cards and mounts them
+   into the existing views; the only integrator edits needed are
+   the two home tiles (see groupC-notes.md). Everything is
+   defensive: if a mount point or global is missing, that feature
+   quietly does nothing and the rest still runs.
+   Fiqh positions shown are Hanafi and labelled as such in the UI.
+   Storage: localStorage keys prefixed di_f27_ (see notes).
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__mpGroupC) return; /* double-paste guard */
+  window.__mpGroupC = true;
+
+  /* ---------- safe wrappers around app globals ---------- */
+  function byId(id) { return document.getElementById(id); }
+  function bn(n) {
+    try { if (typeof window.bn === 'function') return window.bn(n); } catch (e) {}
+    var d = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    return String(n).replace(/[0-9]/g, function (c) { return d[+c]; });
+  }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function toast(msg) { try { if (typeof window.toast === 'function') window.toast(msg); } catch (e) {} }
+  function loc() {
+    try {
+      if (typeof window.curLoc === 'function') {
+        var c = window.curLoc();
+        if (c && isFinite(c.lat) && isFinite(c.lng)) {
+          return { name: c.name || 'আমার এলাকা', lat: +c.lat, lng: +c.lng, tz: isFinite(c.tz) ? +c.tz : 6 };
+        }
+      }
+    } catch (e) {}
+    return { name: 'ভাঙা, ফরিদপুর', lat: 23.3736, lng: 90.0272, tz: 6 };
+  }
+  function nowHere() {
+    try { if (typeof window.nowFrame === 'function') return window.nowFrame(); } catch (e) {}
+    try { if (typeof window.dhakaNow === 'function') return window.dhakaNow(); } catch (e) {}
+    return new Date();
+  }
+  function timesFor(date) {
+    var c = loc();
+    try {
+      if (typeof window.prayerTimes === 'function') return window.prayerTimes(date, c.lat, c.lng, c.tz);
+    } catch (e) {}
+    return null;
+  }
+  function fmtT(h) {
+    try { if (typeof window.fmtTime === 'function') return window.fmtTime(h); } catch (e) {}
+    return fmtShort(h);
+  }
+  function fmtShort(h) {
+    var mins = Math.round(h * 60);
+    var hh = Math.floor(mins / 60) % 24, mm = mins % 60;
+    var h12 = hh % 12; if (h12 === 0) h12 = 12;
+    return bn(h12) + ':' + bn(mm < 10 ? '০' + bn(mm) : mm);
+  }
+  /* Normalised Hijri: the app's hijriOf() returns {day, month:<number>, year}
+     while hijriBD() returns {day, month:<name>, monthNum, year} — accept both. */
+  var HIJRI_MONTHS = ['মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি',
+    'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'];
+  function hijri(date) {
+    var h = null;
+    try { if (typeof window.hijriOf === 'function') h = window.hijriOf(date); } catch (e) {}
+    if (!h) { try { if (typeof window.hijriBD === 'function') h = window.hijriBD(date); } catch (e) {} }
+    if (!h || !h.day) return null;
+    var mNum = h.monthNum || (typeof h.month === 'number' ? h.month : HIJRI_MONTHS.indexOf(h.month) + 1);
+    if (!mNum || mNum < 1 || mNum > 12) return null;
+    return { day: +h.day, monthNum: mNum, month: HIJRI_MONTHS[mNum - 1], year: +h.year };
+  }
+
+  /* ---------- storage ---------- */
+  var PFX = 'di_f27_';
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(PFX + key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return (v && typeof v === 'object') ? v : fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(PFX + key, JSON.stringify(value)); return true; }
+    catch (e) { toast('সংরক্ষণ করা যায়নি — ফোনের জায়গা খালি করুন'); return false; }
+  }
+
+  /* ---------- date helpers ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayKey() { return dateKey(nowHere()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function parseKey(key) {
+    var p = String(key || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  var BN_MONTHS_G = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই',
+    'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+  var BN_WEEKDAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+  function bnDate(d) {
+    return BN_WEEKDAYS[d.getDay()] + ', ' + bn(d.getDate()) + ' ' + BN_MONTHS_G[d.getMonth()] + ' ' + bn(d.getFullYear());
+  }
+  function bnDateShort(d) {
+    return bn(d.getDate()) + ' ' + BN_MONTHS_G[d.getMonth()] + ' ' + bn(d.getFullYear());
+  }
+  function durText(ms) {
+    var mins = Math.max(0, Math.round(ms / 60000));
+    var h = Math.floor(mins / 60), m = mins % 60;
+    if (h && m) return bn(h) + ' ঘণ্টা ' + bn(m) + ' মিনিট';
+    if (h) return bn(h) + ' ঘণ্টা';
+    return bn(m) + ' মিনিট';
+  }
+
+  /* ---------- icons (SVG line, viewBox 24, stroke 1.8 — app style) ---------- */
+  function svg(paths) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+  var IC = {
+    qaza: svg('<path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 12H2.8M4.5 12l1.7-1.7"/><path d="M12 8v4.2l3 1.8"/>'),
+    muhasaba: svg('<circle cx="10" cy="8" r="3.2"/><path d="M4.5 19.5c.8-3 2.9-4.5 5.5-4.5 1.5 0 2.8.5 3.8 1.4"/><path d="M14.5 18.5l2 2 3.5-4"/>'),
+    safar: svg('<circle cx="12" cy="12" r="8.8"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/><circle cx="12" cy="12" r="0.7" fill="currentColor" stroke="none"/>'),
+    moon: svg('<path d="M19.8 14.5A8.4 8.4 0 1 1 9.5 4.2a6.7 6.7 0 0 0 10.3 10.3z"/>'),
+    share: svg('<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/>'),
+    check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+    list: svg('<rect x="5.5" y="5" width="13" height="15.5" rx="2"/><rect x="9.2" y="3" width="5.6" height="3.4" rx="1.2"/><path d="M8.2 11l1.3 1.3 2.1-2.3M13.6 10.9h3.1M8.2 16.6l1.3 1.3 2.1-2.3M13.6 16.5h3.1"/>')
+  };
+  function ic(name) { return '<span class="gc-ic">' + (IC[name] || '') + '</span>'; }
+
+  /* ---------- DOM helpers ---------- */
+  function el(tag, cls, html) {
+    var d = document.createElement(tag);
+    if (cls) d.className = cls;
+    if (html != null) d.innerHTML = html;
+    return d;
+  }
+  function mountCard(viewId, id, html) {
+    var view = byId(viewId);
+    if (!view) return null;
+    var old = byId(id);
+    if (old) return old;
+    var card = el('div', 'card gc-card', html);
+    card.id = id;
+    view.appendChild(card);
+    return card;
+  }
+  function makeSubview(name, title, subHtml) {
+    var existing = byId('sub-' + name);
+    if (existing) return existing;
+    var main = document.querySelector('main');
+    if (!main) return null;
+    var div = el('div', 'subview hidden',
+      '<h2 class="sec">' + esc(title) + '</h2>' +
+      (subHtml ? '<p class="sub">' + subHtml + '</p>' : '') +
+      '<div id="gc-' + name + '-body"></div>');
+    div.id = 'sub-' + name;
+    main.appendChild(div);
+    return div;
+  }
+  /* Re-render hooks: run fn when the given view/subview becomes visible.
+     Uses a MutationObserver on class changes (applyView toggles .on/.hidden)
+     plus one immediate call, so cards always show fresh data on entry. */
+  var viewHooks = [];
+  function onShow(id, fn) { viewHooks.push({ id: id, fn: fn }); }
+  function isShown(node) {
+    if (!node) return false;
+    if (node.classList.contains('view')) return node.classList.contains('on');
+    return !node.classList.contains('hidden');
+  }
+  try {
+    var mo = new MutationObserver(function (records) {
+      /* Only react when a view/subview itself changed class — never on
+         unrelated class toggles (toast, buttons), so a form being typed
+         in is never re-rendered under the user's fingers. */
+      var hit = {};
+      records.forEach(function (r) {
+        var t = r.target;
+        if (t && t.id && (t.classList.contains('view') || t.classList.contains('subview'))) hit[t.id] = true;
+      });
+      viewHooks.forEach(function (h) {
+        if (hit[h.id] && isShown(byId(h.id))) { try { h.fn(); } catch (e) {} }
+      });
+    });
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  var WAQTS = [
+    { k: 'fajr', t: 'ফজর' }, { k: 'dhuhr', t: 'যোহর' }, { k: 'asr', t: 'আসর' },
+    { k: 'maghrib', t: 'মাগরিব' }, { k: 'isha', t: 'এশা' }
+  ];
+  function waqtName(k, date) {
+    if (k === 'dhuhr' && date && date.getDay() === 5) return 'জুমআ';
+    for (var i = 0; i < WAQTS.length; i++) if (WAQTS[i].k === k) return WAQTS[i].t;
+    return k === 'witr' ? 'বিতর' : k;
+  }
+
+  /* ============================================================
+     1) কাযা নামাজ ট্র্যাকার ও ক্যালকুলেটর  (sub-qaza, tile: সেবা)
+     ============================================================ */
+  var QAZA_WAQTS = WAQTS.concat([{ k: 'witr', t: 'বিতর' }]);
+  function qazaDefault() {
+    return {
+      mode: 'span',            /* 'span' = বছর-মাস-দিন | 'dates' = তারিখ থেকে তারিখ */
+      years: 0, months: 0, days: 0,
+      from: '', to: '',
+      waqts: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true, witr: true },
+      excludeDays: 0,          /* প্রতি মাসে বাদ যাওয়া দিন (ঐচ্ছিক, সংবেদনশীল) */
+      dailyGoal: 5,            /* প্রতিদিন কয় ওয়াক্ত কাযা আদায়ের লক্ষ্য */
+      done: {},                /* {fajr: n, ...} মোট আদায় */
+      log: {}                  /* {'2026-12-14': {fajr:1,...}} আজকের হিসাবের জন্য */
+    };
+  }
+  function qazaLoad() {
+    var d = qazaDefault(), s = load('qaza', null);
+    if (!s) return d;
+    for (var k in d) if (s[k] !== undefined) d[k] = s[k];
+    if (!d.waqts || typeof d.waqts !== 'object') d.waqts = qazaDefault().waqts;
+    if (!d.done || typeof d.done !== 'object') d.done = {};
+    if (!d.log || typeof d.log !== 'object') d.log = {};
+    return d;
+  }
+  /* Total missed days from the chosen input mode, minus excluded days. */
+  function qazaTotalDays(st) {
+    var days = 0;
+    if (st.mode === 'dates') {
+      var a = parseKey(st.from), b = parseKey(st.to);
+      if (a && b && b >= a) days = Math.round((b - a) / 86400000) + 1;
+    } else {
+      days = (Math.max(0, +st.years || 0) * 365) +
+             (Math.max(0, +st.months || 0) * 30) +
+             Math.max(0, +st.days || 0);
+    }
+    var ex = Math.max(0, Math.min(31, +st.excludeDays || 0));
+    if (ex > 0 && days > 0) days = Math.max(0, days - Math.floor(days / 30) * ex);
+    return days;
+  }
+  function qazaTotals(st) {
+    var days = qazaTotalDays(st), out = {}, total = 0, doneAll = 0;
+    QAZA_WAQTS.forEach(function (w) {
+      var target = st.waqts[w.k] ? days : 0;
+      var done = Math.min(target, Math.max(0, +st.done[w.k] || 0));
+      out[w.k] = { target: target, done: done, left: target - done };
+      total += target; doneAll += done;
+    });
+    return { days: days, per: out, total: total, done: doneAll, left: total - doneAll };
+  }
+  function renderQaza() {
+    var body = byId('gc-qaza-body'); if (!body) return;
+    var st = qazaLoad();
+    var tot = qazaTotals(st);
+    var today = (st.log[todayKey()] || {});
+    var todayCount = 0;
+    QAZA_WAQTS.forEach(function (w) { todayCount += Math.max(0, +today[w.k] || 0); });
+    var goal = Math.max(1, +st.dailyGoal || 1);
+    var pct = tot.total ? Math.round(tot.done / tot.total * 100) : 0;
+    var finishHtml = '';
+    if (tot.total && tot.left > 0) {
+      var needDays = Math.ceil(tot.left / goal);
+      var finish = addDays(nowHere(), needDays);
+      finishHtml = '<p class="gc-note">প্রতিদিন <b>' + bn(goal) + ' ওয়াক্ত</b> করে আদায় করলে আনুমানিক ' +
+        '<b>' + bn(needDays) + ' দিনে</b> শেষ হবে — আনুমানিক শেষ তারিখ: <b>' + bnDateShort(finish) + '</b>।</p>';
+    } else if (tot.total && tot.left === 0) {
+      finishHtml = '<p class="gc-note"><b>আলহামদুলিল্লাহ!</b> হিসাব অনুযায়ী সব কাযা আদায় হয়ে গেছে।</p>';
+    }
+
+    var waqtChips = QAZA_WAQTS.map(function (w) {
+      return '<button type="button" class="gc-chip" data-gc-qwaqt="' + w.k + '" aria-pressed="' +
+        (!!st.waqts[w.k]) + '">' + w.t + '</button>';
+    }).join('');
+
+    var rows = QAZA_WAQTS.filter(function (w) { return st.waqts[w.k]; }).map(function (w) {
+      var p = tot.per[w.k];
+      var t = Math.max(0, +today[w.k] || 0);
+      return '<tr><td>' + w.t + '</td><td class="gc-num">' + bn(p.target) + '</td>' +
+        '<td class="gc-num">' + bn(p.done) + '</td><td class="gc-num">' + bn(p.left) + '</td>' +
+        '<td><span class="gc-step">' +
+        '<button type="button" data-gc-qstep="' + w.k + ':-1" aria-label="' + w.t + ' আজকের আদায় কমান"' + (t <= 0 ? ' disabled' : '') + '>−</button>' +
+        '<b>' + bn(t) + '</b>' +
+        '<button type="button" data-gc-qstep="' + w.k + ':1" aria-label="' + w.t + ' আজ এক ওয়াক্ত আদায়"' + (p.left <= 0 ? ' disabled' : '') + '>+</button>' +
+        '</span></td></tr>';
+    }).join('');
+
+    body.innerHTML =
+      '<div class="card">' +
+        '<h3 style="margin-top:0">কত দিনের নামাজ বাদ গেছে?</h3>' +
+        '<div class="seg" role="group" aria-label="হিসাবের ধরন">' +
+          '<button type="button" data-gc-qmode="span" aria-pressed="' + (st.mode === 'span') + '">বছর-মাস-দিন</button>' +
+          '<button type="button" data-gc-qmode="dates" aria-pressed="' + (st.mode === 'dates') + '">তারিখ থেকে তারিখ</button>' +
+        '</div>' +
+        (st.mode === 'dates'
+          ? '<div class="gc-grid2" style="margin-top:12px">' +
+              '<label class="gc-field">বাদ যাওয়া শুরু (বালেগ হওয়ার পর থেকে)<input type="date" id="gcQFrom" value="' + esc(st.from) + '"></label>' +
+              '<label class="gc-field">নিয়মিত পড়া শুরু পর্যন্ত<input type="date" id="gcQTo" value="' + esc(st.to) + '"></label>' +
+            '</div>'
+          : '<div class="gc-grid3" style="margin-top:12px">' +
+              '<label class="gc-field">বছর<input type="number" id="gcQYears" min="0" max="100" inputmode="numeric" value="' + esc(st.years) + '"></label>' +
+              '<label class="gc-field">মাস<input type="number" id="gcQMonths" min="0" max="11" inputmode="numeric" value="' + esc(st.months) + '"></label>' +
+              '<label class="gc-field">দিন<input type="number" id="gcQDays" min="0" max="30" inputmode="numeric" value="' + esc(st.days) + '"></label>' +
+            '</div>') +
+        '<p class="gc-sub" style="margin:14px 0 8px"><b>কোন কোন ওয়াক্ত বাদ গেছে?</b> (যেগুলো পড়া হতো, সেগুলো বন্ধ করে দিন)</p>' +
+        '<div class="gc-chips">' + waqtChips + '</div>' +
+        '<div class="gc-grid2" style="margin-top:14px">' +
+          '<label class="gc-field">প্রতি মাসে বাদ দেওয়ার দিন (ঐচ্ছিক)' +
+            '<small>যেসব দিনে নামাজ ফরজ ছিল না — যেমন মহিলাদের ঋতুকালীন দিন — সেগুলো বাদ দিতে প্রতি মাসে গড়ে কয় দিন, তা লিখুন। না চাইলে ০ রাখুন।</small>' +
+            '<input type="number" id="gcQExclude" min="0" max="31" inputmode="numeric" value="' + esc(st.excludeDays) + '"></label>' +
+          '<label class="gc-field">দৈনিক লক্ষ্য (কয় ওয়াক্ত কাযা আদায় করবেন)' +
+            '<small>প্রতিদিনের ওয়াক্তের সঙ্গে যত ওয়াক্ত কাযা পড়তে পারবেন।</small>' +
+            '<input type="number" id="gcQGoal" min="1" max="60" inputmode="numeric" value="' + esc(st.dailyGoal) + '"></label>' +
+        '</div>' +
+        '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="gcQSave">হিসাব সংরক্ষণ করুন</button></p>' +
+        '<p class="gc-note">হানাফি মতে বিতর ওয়াজিব — বাদ গেলে তারও কাযা করতে হয়, তাই বিতরও হিসাবে রাখা হয়েছে। ' +
+        'সফরে কসর পড়া নামাজের কাযা ২ রাকাতই হবে, আর বাড়িতে বাদ যাওয়া ৪ রাকাতের কাযা সফরেও ৪ রাকাতই পড়তে হবে। ' +
+        'এটি একটি আনুমানিক হিসাব — নিজের অবস্থা অনুযায়ী নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p>' +
+      '</div>' +
+
+      '<div class="card gc-card">' +
+        '<div class="gc-head"><h3>আপনার কাযার হিসাব</h3>' +
+        (tot.total ? '<span class="gc-badge' + (tot.left === 0 ? ' gc-on' : '') + '">বাকি ' + bn(tot.left) + ' ওয়াক্ত</span>' : '') +
+        '</div>' +
+        (tot.total
+          ? '<p class="gc-sub">মোট <b>' + bn(tot.days) + ' দিনের</b> হিসাব — সর্বমোট কাযা <b>' + bn(tot.total) +
+            ' ওয়াক্ত</b>, আদায় হয়েছে <b>' + bn(tot.done) + ' ওয়াক্ত</b>।</p>' +
+            '<div class="gc-bar-lbl"><span>আদায়ের অগ্রগতি</span><b>' + bn(pct) + '%</b></div>' +
+            '<div class="gc-bar"><i style="width:' + pct + '%"></i></div>' + finishHtml +
+            '<hr class="gc-hr">' +
+            '<p class="gc-sub" style="margin-top:0"><b>আজ আদায়</b> — আজ মোট <b>' + bn(todayCount) + ' ওয়াক্ত</b> আদায় হয়েছে' +
+            ' (লক্ষ্য ' + bn(goal) + ' ওয়াক্ত' + (todayCount >= goal ? ' — লক্ষ্য পূরণ, আলহামদুলিল্লাহ' : '') + ')। ' +
+            'প্রতিটি ওয়াক্ত পড়ার পর + চাপ দিন, ভুল হলে − চাপ দিন।</p>' +
+            '<div class="gc-scroll"><table class="gc-table"><thead><tr><th>ওয়াক্ত</th><th>মোট কাযা</th><th>আদায়</th><th>বাকি</th><th>আজ আদায়</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody></table></div>'
+          : '<p class="gc-sub" style="margin-bottom:0">উপরে বাদ যাওয়া সময় আর ওয়াক্ত বেছে "হিসাব সংরক্ষণ করুন" চাপ দিলেই এখানে মোট কাযা, বাকি ও আনুমানিক শেষ তারিখ দেখা যাবে। ' +
+            'এরপর প্রতিদিন যত ওয়াক্ত আদায় করবেন, এখান থেকে বাকি কমতে থাকবে।</p>') +
+        '<p class="gc-src">সূত্র: হাদিসে এসেছে, ঘুম বা ভুলে নামাজ ছুটে গেলে মনে পড়লেই তা পড়ে নিতে হবে (সহিহ মুসলিম: ৬৮৪)। ' +
+        'হানাফি ফিকহ অনুযায়ী বিতর ওয়াজিব ও তার কাযা আবশ্যক।</p>' +
+      '</div>';
+  }
+  function qazaReadForm(st) {
+    function num(id, max) {
+      var n = byId(id); var v = n ? parseInt(n.value, 10) : 0;
+      if (isNaN(v) || v < 0) v = 0;
+      return Math.min(max, v);
+    }
+    if (st.mode === 'dates') {
+      st.from = (byId('gcQFrom') || {}).value || '';
+      st.to = (byId('gcQTo') || {}).value || '';
+    } else {
+      st.years = num('gcQYears', 100);
+      st.months = num('gcQMonths', 11);
+      st.days = num('gcQDays', 30);
+    }
+    st.excludeDays = num('gcQExclude', 31);
+    st.dailyGoal = Math.max(1, num('gcQGoal', 60) || 1);
+    return st;
+  }
+  function initQaza() {
+    if (!makeSubview('qaza', 'কাযা নামাজ ট্র্যাকার',
+      'বাদ যাওয়া নামাজের হিসাব বের করে প্রতিদিন অল্প অল্প করে আদায় করুন — বাকি কত, কবে শেষ হবে, সব এখানেই দেখা যাবে। (হানাফি ফিকহ অনুযায়ী)')) return;
+    var body = byId('gc-qaza-body');
+    body.addEventListener('click', function (e) {
+      var st = qazaLoad();
+      var modeBtn = e.target.closest('[data-gc-qmode]');
+      if (modeBtn) {
+        qazaReadForm(st);
+        st.mode = modeBtn.getAttribute('data-gc-qmode');
+        save('qaza', st); renderQaza(); return;
+      }
+      var wBtn = e.target.closest('[data-gc-qwaqt]');
+      if (wBtn) {
+        qazaReadForm(st);
+        var k = wBtn.getAttribute('data-gc-qwaqt');
+        st.waqts[k] = !st.waqts[k];
+        save('qaza', st); renderQaza(); return;
+      }
+      var step = e.target.closest('[data-gc-qstep]');
+      if (step) {
+        var parts = step.getAttribute('data-gc-qstep').split(':');
+        var key = parts[0], delta = +parts[1];
+        var tot = qazaTotals(st);
+        var tk = todayKey();
+        st.log[tk] = st.log[tk] || {};
+        var cur = Math.max(0, +st.log[tk][key] || 0);
+        if (delta > 0 && tot.per[key].left <= 0) return;
+        if (delta < 0 && cur <= 0) return;
+        st.log[tk][key] = cur + delta;
+        st.done[key] = Math.max(0, (+st.done[key] || 0) + delta);
+        /* keep the log bounded: drop entries older than ~13 months */
+        var cutoff = dateKey(addDays(nowHere(), -400));
+        Object.keys(st.log).forEach(function (d) { if (d < cutoff) delete st.log[d]; });
+        save('qaza', st); renderQaza();
+        if (delta > 0) toast(waqtName(key) + ' কাযা আদায় লেখা হয়েছে — আল্লাহ কবুল করুন');
+        return;
+      }
+      if (e.target.closest('#gcQSave')) {
+        qazaReadForm(st);
+        save('qaza', st); renderQaza();
+        toast(qazaTotalDays(st) > 0 ? 'কাযার হিসাব সংরক্ষণ করা হয়েছে' : 'বাদ যাওয়া সময়টা লিখুন');
+      }
+    });
+    onShow('sub-qaza', renderQaza);
+    renderQaza();
+  }
+
+  /* ============================================================
+     9) সফর / কসর মোড  (card appended to #view-prayer)
+     ============================================================ */
+  function qasrLoad() {
+    var s = load('qasr', null) || {};
+    return { on: !!s.on, since: s.since || '' };
+  }
+  function currentWaqtKey(now) {
+    var t = timesFor(now); if (!t) return null;
+    var key = 'isha';
+    WAQTS.forEach(function (w) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, Math.round(t[w.k] * 60));
+      if (d <= now) key = w.k;
+    });
+    return key;
+  }
+  var QASR_RAKAT = {
+    fajr: 'ফজর ২ রাকাতই (কসর নেই)',
+    dhuhr: 'যোহর কসর — ৪ রাকাতের বদলে ২ রাকাত',
+    asr: 'আসর কসর — ৪ রাকাতের বদলে ২ রাকাত',
     maghrib: 'মাগরিব ৩ রাকাতই (কসর নেই)',
     isha: 'এশা কসর — ৪ রাকাতের বদলে ২ রাকাত, বিতর পূর্ণ ৩ রাকাত'
   };
@@ -472,370 +1353,4 @@
           }).join('') + '</div>';
       }
       return '<div style="padding:10px 0; border-top:1px solid var(--line)">' +
-        '<div class="gc-row"><b class="gc-grow">' + waqtName(w.k, selDate) +
-        (t ? ' <span class="gc-tm" style="font-weight:400">' + fmtT(t[w.k]) + '</span>' : '') + '</b>' +
-        (!rec.s && trackerDone ? '<span class="gc-badge gc-on">পড়েছি ✓</span>' : '') +
-        (rec.s && PRAYED_STATUS[rec.s] ? '<span class="gc-badge gc-on">পড়েছি ✓</span>' : '') +
-        (rec.s === 'missed' ? '<span class="gc-badge gc-warn">বাদ</span>' : '') +
-        '</div>' +
-        '<div class="gc-chips" style="margin-top:8px">' + chips + '</div>' + reasonHtml + '</div>';
-    }).join('');
-
-    /* Month statistics for the selected day's month. */
-    var y = selDate.getFullYear(), m = selDate.getMonth();
-    var today = parseKey(todayKey());
-    var lastDay = new Date(y, m + 1, 0).getDate();
-    var upto = (y === today.getFullYear() && m === today.getMonth()) ? today.getDate() : lastDay;
-    var denomDays = 0, prayed = 0, jamaat = 0, missed = 0;
-    for (var d = 1; d <= upto; d++) {
-      var key = dateKey(new Date(y, m, d));
-      if (new Date(y, m, d) > today) break;
-      if (isExcusedDay(key)) continue;
-      denomDays++;
-      var recs = detailDay(st, key);
-      WAQTS.forEach(function (w) {
-        if (detailPrayed(st, key, w.k)) prayed++;
-        if (recs[w.k] && recs[w.k].s === 'jamaat') jamaat++;
-        if (recs[w.k] && recs[w.k].s === 'missed') missed++;
-      });
-    }
-    var denom = denomDays * 5;
-    var pct = denom ? Math.round(prayed / denom * 100) : 0;
-    var jamaatPct = prayed ? Math.round(jamaat / prayed * 100) : 0;
-    var streakInfo = detailStreak(st);
-
-    card.innerHTML =
-      '<div class="gc-head"><h3>' + ic('list') + ' বিস্তারিত নামাজ ট্র্যাকার</h3>' +
-        (streakInfo.streak ? '<span class="gc-badge gc-on">ধারাবাহিক ' + bn(streakInfo.streak) + ' দিন</span>' : '') + '</div>' +
-      '<p class="gc-sub">প্রতি ওয়াক্ত কীভাবে পড়লেন — জামাতে, সময়মতো, দেরিতে, নাকি কাযা — তা লিখে রাখুন। ' +
-      'উপরের আমল ট্র্যাকারের সঙ্গে হিসাব মিলে থাকবে।</p>' +
-      '<div class="gc-row">' +
-        '<button type="button" class="btn ghost" id="gcDetailPrev">‹ আগের দিন</button>' +
-        '<b class="gc-grow" style="text-align:center">' + bnDate(selDate) + (isToday ? ' (আজ)' : '') + '</b>' +
-        '<button type="button" class="btn ghost" id="gcDetailNext"' + (isToday ? ' disabled' : '') + '>পরের দিন ›</button>' +
-      '</div>' +
-      (excused ? '<p class="gc-note">এই দিনটি বিরতি হিসেবে চিহ্নিত — পরিসংখ্যান ও ধারাবাহিকতায় ধরা হবে না।</p>' : '') +
-      rows +
-      '<hr class="gc-hr">' +
-      '<p class="gc-sub" style="margin-top:0"><b>' + BN_MONTHS_G[m] + ' ' + bn(y) + ' — মাসের হিসাব</b>' +
-      (denomDays ? ' (' + bn(denomDays) + ' দিনের হিসাব, বিরতির দিন বাদে)' : '') + '</p>' +
-      '<div class="gc-stats">' +
-        '<div class="gc-stat"><b>' + bn(pct) + '%</b><span>নামাজ আদায়</span></div>' +
-        '<div class="gc-stat"><b>' + bn(jamaatPct) + '%</b><span>জামাতের হার</span></div>' +
-        '<div class="gc-stat"><b>' + bn(prayed) + '/' + bn(denom) + '</b><span>মোট ওয়াক্ত</span></div>' +
-        '<div class="gc-stat"><b>' + bn(missed) + '</b><span>বাদ গেছে</span></div>' +
-      '</div>' +
-      '<div class="gc-bar-lbl"><span>মাসের অগ্রগতি</span><b>' + bn(pct) + '%</b></div>' +
-      '<div class="gc-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="gc-note">জামাতে নামাজের সওয়াব একাকী নামাজের চেয়ে ২৭ গুণ বেশি (সহিহ বুখারি: ৬৪৫)। ' +
-      'আগের দিনের হিসাব বদলাতে "আগের দিন" চাপ দিয়ে সেই দিনে যান। হিসাব শুধু আপনার ফোনেই থাকে।</p>';
-
-    var prev = byId('gcDetailPrev'), next = byId('gcDetailNext');
-    if (prev) prev.addEventListener('click', function () {
-      detailDateKey = dateKey(addDays(selDate, -1)); renderDetailed();
-    });
-    if (next) next.addEventListener('click', function () {
-      var nd = addDays(selDate, 1);
-      detailDateKey = dateKey(nd) >= todayKey() ? null : dateKey(nd);
-      renderDetailed();
-    });
-  }
-  function initDetailed() {
-    var card = mountCard('view-amal', 'gc-detail-card', '');
-    if (!card) return;
-    card.addEventListener('click', function (e) {
-      var sBtn = e.target.closest('[data-gc-dstatus]');
-      var rBtn = e.target.closest('[data-gc-dreason]');
-      if (!sBtn && !rBtn) return;
-      var st = detailLoad();
-      var selKey = detailDateKey || todayKey();
-      st.days[selKey] = st.days[selKey] || {};
-      if (sBtn) {
-        var p = sBtn.getAttribute('data-gc-dstatus').split(':');
-        var cur = st.days[selKey][p[0]] || {};
-        if (cur.s === p[1]) delete st.days[selKey][p[0]]; /* tap again to clear */
-        else st.days[selKey][p[0]] = { s: p[1], r: cur.r || '' };
-        /* Sync today's app tracker booleans without breaking renderAmal. */
-        if (selKey === todayKey()) {
-          try {
-            if (window.tracker) {
-              var rec = st.days[selKey][p[0]];
-              window.tracker[p[0]] = !!(rec && PRAYED_STATUS[rec.s]);
-            }
-          } catch (err) {}
-        }
-      } else {
-        var q = rBtn.getAttribute('data-gc-dreason').split(':');
-        var rec2 = st.days[selKey][q[0]] || {};
-        rec2.r = (rec2.r === q[1]) ? '' : q[1];
-        st.days[selKey][q[0]] = rec2;
-      }
-      /* keep history bounded (~2 years) */
-      var cutoff = dateKey(addDays(nowHere(), -730));
-      Object.keys(st.days).forEach(function (d) { if (d < cutoff) delete st.days[d]; });
-      save('prayerdetail', st);
-      renderDetailed();
-      if (selKey === todayKey()) {
-        try { if (typeof window.renderAmal === 'function') window.renderAmal(); } catch (err) {}
-        try { if (typeof window.renderTracker === 'function') window.renderTracker(); } catch (err) {}
-      }
-    });
-    onShow('view-amal', renderDetailed);
-    /* Reflect ticks made in the amal card above (renderAmal rewrites
-       #amalBody) without touching the tracker ourselves. */
-    try {
-      var amalBody = byId('amalBody');
-      if (amalBody) {
-        var pending = false;
-        new MutationObserver(function () {
-          if (pending) return; pending = true;
-          setTimeout(function () { pending = false; renderDetailed(); }, 60);
-        }).observe(amalBody, { childList: true });
-      }
-    } catch (e) {}
-    renderDetailed();
-  }
-
-  /* ============================================================
-     19) সুন্নত রোজার ক্যালেন্ডার ও ট্র্যাকার  (card in #view-ramadan)
-     Next 60 days: সোম/বৃহস্পতি, আইয়ামে বীজ (১৩–১৫ হিজরি),
-     আশুরা (৯–১০ মুহাররম), আরাফা (৯ জিলহজ), শাওয়ালের ৬,
-     শাবান (বিশেষ করে ১৫ শাবান)। ঈদ ও তাশরিকের দিন বাদ।
-     ============================================================ */
-  function sunnahFastLoad() {
-    var s = load('sunnahfast', null) || {};
-    if (!s.done || typeof s.done !== 'object') s.done = {};
-    return s;
-  }
-  function sunnahFastReasons(date) {
-    var h = hijri(date);
-    if (!h) return null; /* hijri unavailable: caller shows a note */
-    /* Days on which fasting is forbidden — never list them. */
-    if (h.monthNum === 10 && h.day === 1) return [];            /* ঈদুল ফিতর */
-    if (h.monthNum === 12 && h.day >= 10 && h.day <= 13) return []; /* ঈদুল আজহা + তাশরিক */
-    if (h.monthNum === 9) return [];                            /* রমজান: ফরজ রোজার মাস */
-    var reasons = [];
-    var wd = date.getDay();
-    if (wd === 1) reasons.push('সোমবারের রোজা');
-    if (wd === 4) reasons.push('বৃহস্পতিবারের রোজা');
-    if (h.day >= 13 && h.day <= 15) reasons.push('আইয়ামে বীজ (' + bn(h.day) + ' ' + h.month + ')');
-    if (h.monthNum === 1 && (h.day === 9 || h.day === 10)) {
-      reasons.push(h.day === 10 ? 'আশুরা (১০ মুহাররম)' : 'আশুরার আগের দিন (৯ মুহাররম)');
-    }
-    if (h.monthNum === 12 && h.day === 9) reasons.push('আরাফার দিন (৯ জিলহজ)');
-    if (h.monthNum === 12 && h.day >= 1 && h.day <= 8) reasons.push('জিলহজের প্রথম দশক');
-    if (h.monthNum === 10 && h.day >= 2 && h.day <= 7) reasons.push('শাওয়ালের ছয় রোজা');
-    else if (h.monthNum === 10) reasons.push('শাওয়ালের ছয় রোজা (মাসের মধ্যে যেকোনো ৬ দিন)');
-    if (h.monthNum === 8 && h.day === 15) reasons.push('১৫ শাবান');
-    else if (h.monthNum === 8) reasons.push('শাবান মাসের রোজা');
-    return reasons;
-  }
-  function renderSunnahFast() {
-    var card = byId('gc-sunnahfast-card'); if (!card) return;
-    var st = sunnahFastLoad();
-    var today = parseKey(todayKey());
-    var rows = [], hijriOk = true;
-    var monthKept = 0, monthListed = 0;
-    for (var i = 0; i < 60; i++) {
-      var date = addDays(today, i);
-      var reasons = sunnahFastReasons(date);
-      if (reasons === null) { hijriOk = false; reasons = []; }
-      if (!reasons.length) continue;
-      var key = dateKey(date);
-      var kept = !!st.done[key];
-      var h = hijri(date);
-      if (date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear()) {
-        monthListed++; if (kept) monthKept++;
-      }
-      var t = timesFor(date);
-      rows.push(
-        '<button type="button" class="gc-check" data-gc-fast="' + key + '" aria-pressed="' + kept + '">' +
-          '<span class="gc-box">' + IC.check + '</span>' +
-          '<span class="gc-nm">' + bnDate(date) + (i === 0 ? ' — আজ' : '') +
-            '<small>' + esc(reasons.join(' • ')) +
-            (h ? ' • ' + bn(h.day) + ' ' + h.month + ' ' + bn(h.year) + ' হিজরি' : '') +
-            (t ? ' • সাহরি শেষ ' + fmtShort(t.fajr - 10 / 60) + ', ইফতার ' + fmtShort(t.maghrib) : '') +
-            '</small></span>' +
-          '<span class="gc-tm">' + (kept ? 'রেখেছি ✓' : 'রোজা রাখুন') + '</span>' +
-        '</button>');
-    }
-    /* This month's kept count includes days already past. */
-    var keptThisMonth = 0;
-    Object.keys(st.done).forEach(function (key) {
-      var d = parseKey(key);
-      if (st.done[key] && d && d.getMonth() === today.getMonth() && d.getFullYear() === today.getFullYear()) keptThisMonth++;
-    });
-    card.innerHTML =
-      '<div class="gc-head"><h3>' + ic('moon') + ' সুন্নত রোজার ক্যালেন্ডার</h3>' +
-        '<span class="gc-badge">এ মাসে রেখেছেন ' + bn(keptThisMonth) + 'টি</span></div>' +
-      '<p class="gc-sub">আগামী ৬০ দিনের সুন্নত ও নফল রোজার দিন — সোম ও বৃহস্পতিবার, আইয়ামে বীজ (প্রতি হিজরি মাসের ১৩–১৫), ' +
-      'আশুরা, আরাফা, শাওয়ালের ছয় ও শাবান মাসের রোজা। রোজা রাখলে দিনটিতে টিক দিয়ে রাখুন। ' +
-      'ঈদের দিন ও তাশরিকের দিনে (১১–১৩ জিলহজ) রোজা রাখা নিষিদ্ধ, তাই সেগুলো তালিকায় নেই।</p>' +
-      (hijriOk ? '' : '<p class="gc-note">হিজরি তারিখ হিসাব করা যাচ্ছে না, তাই শুধু সোম ও বৃহস্পতিবার দেখানো হচ্ছে।</p>') +
-      (rows.length ? rows.join('') : '<p class="gc-sub">আগামী ৬০ দিনে তালিকাভুক্ত কোনো দিন পাওয়া যায়নি।</p>') +
-      '<p class="gc-src">সূত্র: রাসূলুল্লাহ ﷺ সোম ও বৃহস্পতিবার রোজা রাখতেন (সুনানে তিরমিজি: ৭৪৫)। ' +
-      'প্রতি মাসে তিন দিন (আইয়ামে বীজ) রোজা সারা বছর রোজার সমান (সহিহ বুখারি: ১৯৮১)। ' +
-      'আশুরার রোজায় আগের বছরের গুনাহ মাফের আশা করা যায় (সহিহ মুসলিম: ১১৬২)। ' +
-      'আরাফার রোজায় আগের ও পরের বছরের গুনাহ মাফের আশা (সহিহ মুসলিম: ১১৬২)। ' +
-      'রমজানের পর শাওয়ালের ছয় রোজা সারা বছর রোজার সমান (সহিহ মুসলিম: ১১৬৪)। ' +
-      'শাবান মাসে রাসূলুল্লাহ ﷺ বেশি রোজা রাখতেন (সহিহ বুখারি: ১৯৬৯)। ' +
-      'হিজরি তারিখ বাংলাদেশের চাঁদ দেখার হিসাব অনুযায়ী, এক দিন এদিক-সেদিক হতে পারে।</p>';
-  }
-  function initSunnahFast() {
-    var card = mountCard('view-ramadan', 'gc-sunnahfast-card', '');
-    if (!card) return;
-    card.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-gc-fast]'); if (!b) return;
-      var key = b.getAttribute('data-gc-fast');
-      var st = sunnahFastLoad();
-      if (st.done[key]) delete st.done[key]; else st.done[key] = true;
-      var cutoff = dateKey(addDays(nowHere(), -730));
-      Object.keys(st.done).forEach(function (d) { if (d < cutoff) delete st.done[d]; });
-      save('sunnahfast', st);
-      renderSunnahFast();
-      if (st.done[key]) toast('রোজা রাখা লেখা হয়েছে — আল্লাহ কবুল করুন');
-    });
-    onShow('view-ramadan', renderSunnahFast);
-    renderSunnahFast();
-  }
-
-  /* ============================================================
-     26) মুহাসাবা — দৈনিক আত্মহিসাব  (sub-muhasaba, tile: সেবা)
-     ============================================================ */
-  var MUHASABA_DEFAULTS = [
-    { id: 'fajr-jamaat', t: 'ফজর জামাতে পড়েছি' },
-    { id: 'panch-waqt', t: 'পাঁচ ওয়াক্ত নামাজ সময়মতো পড়েছি' },
-    { id: 'quran', t: 'কুরআন তিলাওয়াত করেছি' },
-    { id: 'zikir', t: 'সকাল-সন্ধ্যার যিকির করেছি' },
-    { id: 'ghibat', t: 'গীবত ও মিথ্যা থেকে বেঁচে থেকেছি' },
-    { id: 'parents', t: 'পিতামাতার খেদমত / খোঁজখবর নিয়েছি' },
-    { id: 'sadaka', t: 'সদকা বা কারো উপকার করেছি' },
-    { id: 'chokh', t: 'চোখ ও জিহ্বা হেফাজত করেছি' }
-  ];
-  var muhasabaDateKey = null; /* selected day; null = today */
-  function muhasabaLoad() {
-    var s = load('muhasaba', null) || {};
-    if (!Array.isArray(s.items) || !s.items.length) s.items = MUHASABA_DEFAULTS.slice();
-    if (!s.days || typeof s.days !== 'object') s.days = {};
-    return s;
-  }
-  function muhasabaDayScore(st, key) {
-    var day = st.days[key] || {};
-    var done = 0;
-    st.items.forEach(function (it) { if (day.checks && day.checks[it.id]) done++; });
-    return { done: done, total: st.items.length, pct: st.items.length ? Math.round(done / st.items.length * 100) : 0 };
-  }
-  function renderMuhasaba() {
-    var body = byId('gc-muhasaba-body'); if (!body) return;
-    var st = muhasabaLoad();
-    var selKey = muhasabaDateKey || todayKey();
-    var selDate = parseKey(selKey) || nowHere();
-    var isToday = selKey === todayKey();
-    var day = st.days[selKey] || {};
-    var checks = day.checks || {};
-    var score = muhasabaDayScore(st, selKey);
-
-    var itemsHtml = st.items.map(function (it) {
-      var on = !!checks[it.id];
-      return '<div class="gc-row" style="border-top:1px solid var(--line)">' +
-        '<button type="button" class="gc-check gc-grow" style="border-top:0" data-gc-mcheck="' + esc(it.id) + '" aria-pressed="' + on + '">' +
-          '<span class="gc-box">' + IC.check + '</span><span class="gc-nm">' + esc(it.t) + '</span>' +
-        '</button>' +
-        (it.custom ? '<button type="button" class="gc-del" data-gc-mdel="' + esc(it.id) + '">মুছুন</button>' : '') +
-      '</div>';
-    }).join('');
-
-    /* Last 7 days (ending today) summary. */
-    var weekHtml = '', weekDone = 0, weekTotal = 0;
-    for (var i = 6; i >= 0; i--) {
-      var d = addDays(parseKey(todayKey()), -i);
-      var key = dateKey(d);
-      var sc = muhasabaDayScore(st, key);
-      weekDone += sc.done; weekTotal += sc.total;
-      weekHtml += '<div class="gc-day' + (i === 0 ? ' gc-today' : '') + '"><b>' + bn(sc.pct) + '%</b>' +
-        '<span>' + BN_WEEKDAYS[d.getDay()].replace('বার', '') + ' ' + bn(d.getDate()) + '</span></div>';
-    }
-    var weekPct = weekTotal ? Math.round(weekDone / weekTotal * 100) : 0;
-
-    body.innerHTML =
-      '<div class="card">' +
-        '<div class="gc-row">' +
-          '<button type="button" class="btn ghost" id="gcMuPrev">‹ আগের দিন</button>' +
-          '<b class="gc-grow" style="text-align:center">' + bnDate(selDate) + (isToday ? ' (আজ)' : '') + '</b>' +
-          '<button type="button" class="btn ghost" id="gcMuNext"' + (isToday ? ' disabled' : '') + '>পরের দিন ›</button>' +
-        '</div>' +
-        '<p class="gc-sub" style="margin-top:10px">দিন শেষে নিজের হিসাব নিজেই নিন — যেসব আমল হয়েছে, টিক দিন। ' +
-        'হযরত উমর (রা.) বলেছেন: "তোমাদের হিসাব নেওয়ার আগেই নিজেদের হিসাব নাও।" (সুনানে তিরমিজি: ২৪৫৯)</p>' +
-        itemsHtml +
-        '<div class="gc-bar-lbl"><span>আজকের স্কোর — ' + bn(score.done) + '/' + bn(score.total) + 'টি আমল</span><b>' + bn(score.pct) + '%</b></div>' +
-        '<div class="gc-bar"><i style="width:' + score.pct + '%"></i></div>' +
-        '<label class="gc-field" style="margin-top:16px">দিনের নোট (ঐচ্ছিক)' +
-          '<small>আজকের ভুল, শিক্ষা বা কালকের পরিকল্পনা লিখে রাখুন।</small>' +
-          '<textarea id="gcMuNote" maxlength="1000" placeholder="যেমন: আজ ফজরে দেরি হয়েছে, কাল আগে ঘুমাব ইনশাআল্লাহ…">' + esc(day.note || '') + '</textarea></label>' +
-        '<p style="margin:12px 0 0"><button type="button" class="btn gold" id="gcMuNoteSave">নোট সংরক্ষণ করুন</button></p>' +
-      '</div>' +
-
-      '<div class="card gc-card">' +
-        '<h3 style="margin-top:0">নিজের আমল যোগ করুন</h3>' +
-        '<div class="gc-row">' +
-          '<input class="search gc-grow" style="margin:0" type="text" id="gcMuNew" maxlength="80" placeholder="যেমন: তাহাজ্জুদ পড়েছি, বই পড়েছি…">' +
-          '<button type="button" class="btn" id="gcMuAdd">যোগ করুন</button>' +
-        '</div>' +
-        '<p class="gc-note">যোগ করা আমল উপরের তালিকায় থাকবে; পাশের "মুছুন" দিয়ে যেকোনো সময় বাদ দেওয়া যাবে।</p>' +
-      '</div>' +
-
-      '<div class="card gc-card">' +
-        '<div class="gc-head"><h3>সপ্তাহের হিসাব</h3><span class="gc-badge">গড় ' + bn(weekPct) + '%</span></div>' +
-        '<div class="gc-week">' + weekHtml + '</div>' +
-        '<p class="gc-note">শেষ ৭ দিনের প্রতিদিনের স্কোর। হিসাব শুধু আপনার ফোনেই থাকে — কারো সঙ্গে ভাগ হয় না।</p>' +
-      '</div>';
-
-    var prev = byId('gcMuPrev'), next = byId('gcMuNext');
-    if (prev) prev.addEventListener('click', function () {
-      muhasabaDateKey = dateKey(addDays(selDate, -1)); renderMuhasaba();
-    });
-    if (next) next.addEventListener('click', function () {
-      var nd = addDays(selDate, 1);
-      muhasabaDateKey = dateKey(nd) >= todayKey() ? null : dateKey(nd);
-      renderMuhasaba();
-    });
-  }
-  function muhasabaPrune(st) {
-    var cutoff = dateKey(addDays(nowHere(), -730));
-    Object.keys(st.days).forEach(function (d) { if (d < cutoff) delete st.days[d]; });
-  }
-  function initMuhasaba() {
-    if (!makeSubview('muhasaba', 'মুহাসাবা — দৈনিক আত্মহিসাব',
-      'প্রতিদিনের আমলের নিজের হিসাব নিজে নিন — চেকলিস্ট, দিনের নোট আর সপ্তাহের স্কোর।')) return;
-    var body = byId('gc-muhasaba-body');
-    body.addEventListener('click', function (e) {
-      var st = muhasabaLoad();
-      var selKey = muhasabaDateKey || todayKey();
-      /* Preserve an unsaved note across re-renders (check/add/delete). */
-      var noteEl = byId('gcMuNote');
-      if (noteEl) {
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].note = noteEl.value.slice(0, 1000);
-      }
-      var chk = e.target.closest('[data-gc-mcheck]');
-      if (chk) {
-        var id = chk.getAttribute('data-gc-mcheck');
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].checks = st.days[selKey].checks || {};
-        if (st.days[selKey].checks[id]) delete st.days[selKey].checks[id];
-        else st.days[selKey].checks[id] = true;
-        muhasabaPrune(st); save('muhasaba', st); renderMuhasaba();
-        return;
-      }
-      var del = e.target.closest('[data-gc-mdel]');
-      if (del) {
-        var did = del.getAttribute('data-gc-mdel');
-        st.items = st.items.filter(function (it) { return it.id !== did; });
-        save('muhasaba', st); renderMuhasaba();
-        toast('আমলটি তালিকা থেকে বাদ দেওয়া হয়েছে');
-        return;
-      }
-      if (e.target.closest('#gcMuNoteSave')) {
-        var note = byId('gcMuNote');
-        st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].note = note ? note.value.slice(0, 
+        '<div class="gc-row"><b class="gc-grow">' + waqtNam
