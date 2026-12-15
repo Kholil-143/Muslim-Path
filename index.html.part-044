@@ -1,4 +1,4 @@
-Ar = DUAS[i].ar; break; }
+   if (DUAS[i].t === 'আয়াতুল কুরসি') { kursiAr = DUAS[i].ar; break; }
     }
   }
   function rqBlock(title, ar, note, ref, si, g) {
@@ -766,5 +766,4 @@ function arTick() {
     arrow.style.transform = 'rotate(' + b + 'deg)';
     arrow.classList.remove('ge-aligned');
     if (kaaba) kaaba.textContent = 'কিবলা ' + BN(Math.round(b)) + '° (উত্তর থেকে)';
-    bar.innerHTML = '<span>কম্পাস চালু নেই — উপরের <b>“কম্পাস চালু করুন”</b> বোতাম চাপুন, ' +
-      'তাহলে তীরটি সরাসর
+    bar.innerHTML = '<span>কম্পাস চালু নেই — উপরের <b>“কম্পাস চালু করুন”</b> ব

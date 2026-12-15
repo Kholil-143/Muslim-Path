@@ -1,4 +1,6 @@
-ut.length < limit; si++){
+< 2) return [];
+  var out = [];
+  for (var si = 0; si < quran.surahs.length && out.length < limit; si++){
     var s = quran.surahs[si];
     for (var ai = 0; ai < s.a.length && out.length < limit; ai++){
       var bnText = s.a[ai][1] || '';
@@ -917,4 +919,4 @@ safeInit('global-search', function(){
     });
     r.dua.forEach(function(x){
       html += '<button type="button" class="afx-result" data-afx-gdua="' + x.idx + '">' +
-        '<span class="afx-cat">দোয়া</span><b>' + esc(x.title) + '</b><span>' + esc(x.sni
+        '<span

@@ -1,4 +1,5 @@
-ngth;
+    segs.push({ r: m[1], t: m[2] });
+    last = m.index + m[0].length;
   }
   if (last < text.length) segs.push({ r: null, t: text.slice(last) });
   return segs;
@@ -993,5 +994,4 @@ ROOT.__f27GroupB = {
   var QASR_RAKAT = {
     fajr: 'ফজর ২ রাকাতই (কসর নেই)',
     dhuhr: 'যোহর কসর — ৪ রাকাতের বদলে ২ রাকাত',
-    asr: 'আসর কসর — ৪ রাকাতের বদলে ২ রাকাত',
-    maghrib: 'মাগরিব ৩ রাকাতই
+    asr: 'আসর 

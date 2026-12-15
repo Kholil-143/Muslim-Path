@@ -1,4 +1,5 @@
- (কসর নেই)',
+কসর — ৪ রাকাতের বদলে ২ রাকাত',
+    maghrib: 'মাগরিব ৩ রাকাতই (কসর নেই)',
     isha: 'এশা কসর — ৪ রাকাতের বদলে ২ রাকাত, বিতর পূর্ণ ৩ রাকাত'
   };
   function renderQasr() {
@@ -837,5 +838,4 @@
       if (e.target.closest('#gcMuNoteSave')) {
         var note = byId('gcMuNote');
         st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
-        st.days[selKey].note = note ? note.value.slice(0, 1000) : '';
-        muhasabaPrune(st); save('muhasaba',
+        st.days[selKey].note = note ? note.value.slice(0, 

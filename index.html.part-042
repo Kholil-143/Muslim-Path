@@ -1,4 +1,5 @@
- st);
+1000) : '';
+        muhasabaPrune(st); save('muhasaba', st);
         toast('নোট সংরক্ষণ করা হয়েছে');
         return;
       }
@@ -437,4 +438,4 @@
       else if ((flashState.due[i] || 0) <= now) due.push(i);
       else later.push(i);
     });
-    due.sort(function (a, b) { return (flashState.box[a] || 0) - (flashState.box[b] || 0); }
+    due.sort(function (a, b) { return (fla

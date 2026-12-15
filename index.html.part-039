@@ -1,4 +1,5 @@
- < 0) readLog.goal = 5;
+!readLog.days) readLog.days = {};
+if ([2, 5, 10].indexOf(readLog.goal) < 0) readLog.goal = 5;
 function saveLog() { lsSet(LOG_KEY, readLog); }
 function todaySec() { return readLog.days[todayStr()] || 0; }
 /* One-way-up sync with the amal tracker: our today total raises
@@ -1009,5 +1010,3 @@ function tjSegments(text) {
   text = String(text || '');
   while ((m = re.exec(text))) {
     if (m.index > last) segs.push({ r: null, t: text.slice(last, m.index) });
-    segs.push({ r: m[1], t: m[2] });
-    last = m.index + m[0].le

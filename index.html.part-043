@@ -1,4 +1,4 @@
-);
+shState.box[a] || 0) - (flashState.box[b] || 0); });
     flashQueue = due.concat(fresh);
     if (flashShuffle) flashQueue = shuffle(flashQueue);
     if (!flashQueue.length) flashQueue = shuffle(later); /* all learned: review mode */
@@ -663,4 +663,4 @@ function mountRuqyah() {
   var kursiAr = '';
   if (typeof DUAS !== 'undefined' && DUAS && DUAS.length) {
     for (var i = 0; i < DUAS.length; i++) {
-      if (DUAS[i].t === 'আয়াতুল কুরসি') { kursi
+   

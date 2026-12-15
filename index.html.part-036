@@ -1,4 +1,6 @@
-<b>' + r.label + ':</b> ' + r.note + '</li>';
+i = 0; i < res.rows.length; i++) {
+    r = res.rows[i];
+    if (r.note) html += '<li><b>' + r.label + ':</b> ' + r.note + '</li>';
   }
   html += '</ul>';
 
@@ -299,7 +301,7 @@ var _sab = $('shareAppBtn'); if (_sab) _sab.addEventListener('click', shareApp42
       app: 'Muslim Path',
       type: 'muslim-path-backup',
       version: 1,
-      appVersion: '1.0.9',
+      appVersion: '1.1.0',
       exportedAt: new Date().toISOString(),
       data: data
     };
@@ -837,6 +839,4 @@ function afxSnippet(text, q, radius){
 }
 function afxSearchQuran(quran, suraBn, q, limit){
   q = afxNorm(q); limit = limit || 30;
-  if (!quran || !quran.surahs || q.length < 2) return [];
-  var out = [];
-  for (var si = 0; si < quran.surahs.length && o
+  if (!quran || !quran.surahs || q.length 
