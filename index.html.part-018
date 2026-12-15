@@ -1,4 +1,5 @@
- পক্ষ থেকে খাওয়ানো। তবে মনে পড়ার সঙ্গে সঙ্গে বন্ধ করতে হবে এবং মুখে থাকা খাবার ফেলে দিতে হবে।', s:'সহিহ বুখারি: ১৯৩৩; সহিহ মুসলিম: ১১৫৫' },
+ ফতোয়া নিন।', s:'সমকালীন ফতোয়া বোর্ডসমূহের সিদ্ধান্ত' },
+ { q:'ভুলে খেয়ে ফেললে রোজা কি ভেঙে যাবে?', a:'না। রোজার কথা ভুলে গিয়ে খেয়ে বা পান করলে রোজা ভাঙে না — এটি আল্লাহর পক্ষ থেকে খাওয়ানো। তবে মনে পড়ার সঙ্গে সঙ্গে বন্ধ করতে হবে এবং মুখে থাকা খাবার ফেলে দিতে হবে।', s:'সহিহ বুখারি: ১৯৩৩; সহিহ মুসলিম: ১১৫৫' },
  { q:'মোবাইল/টিভিতে খারাপ জিনিস দেখলে কি ওযু বা রোজা ভাঙে?', a:'ওযু ভাঙে না, তবে চোখের গুনাহ হয় এবং রোজার সওয়াব নষ্ট হয় — রাসূলুল্লাহ ﷺ বলেছেন, যে মিথ্যা কথা ও খারাপ কাজ ছাড়ে না, তার খাওয়া-পান ছাড়ার আল্লাহর কোনো প্রয়োজন নেই। ইচ্ছাকৃত বীর্যপাত হলে রোজা ভেঙে যাবে, স্বপ্নদোষে ভাঙবে না।', s:'সহিহ বুখারি: ১৯০৩' },
  { q:'জুম\'আর নামাজ কত রাকাত ও কার ওপর ফরজ?', a:'জুম\'আ ফরজে আইন — প্রাপ্তবয়স্ক, মুকিম, সুস্থ পুরুষের ওপর। জুম\'আর নামাজ ২ রাকাত ফরজ (খুতবাসহ); এর আগে ৪ রাকাত ও পরে ৪+২ রাকাত সুন্নাত পড়া হয়। মহিলা, মুসাফির, অসুস্থ ও বালকের ওপর জুম\'আ ফরজ নয়; তারা যোহর পড়বে।', s:'সূরা আল-জুমুআ: ৯; সহিহ মুসলিম: ৮৫৭' }
 ];
@@ -244,7 +245,7 @@ function renderProfile(){
       '<div style="max-width:400px; margin:0 auto">' +
       '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
       '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
-      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.0.9</p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.1.0</p>' +
       '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
       '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
       '<button class="btn gold" id="pfCreate" style="width:100%">প্রোফাইল তৈরি করুন</button>' +
@@ -287,7 +288,7 @@ function renderProfile(){
     '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
     '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
     '</div>' +
-    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.0.9</p>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.1.0</p>' +
     '<p class="sub" id="bkStatus" style="margin:6px 0 0"></p>' +
     '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
     '</div>' +
@@ -638,6 +639,4 @@ function tilAllUI(){
     barW.classList.remove('hidden'); st.classList.remove('hidden');
     bar.style.width = pct + '%';
     st.textContent = 'ডাউনলোড হচ্ছে… ' + bn(tilDoneCount(rec)) + '/১১৪ সূরা (' + bn(pct) + '%)' +
-      (tilAll.cur.length ? ' — এখন: ' + tilAll.cur.map(function(n){ return 'সূরা ' + SURA_BN[n-1]; }).join(', ') : '');
-    btn.disabled = true; btn.textContent = 'ডাউনলোড চলছে…';
-    cancel.classList.remove(
+      (tilAll.cur.length ? ' — এখন: ' 

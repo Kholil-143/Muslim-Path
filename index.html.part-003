@@ -1,4 +1,4 @@
-vid colours in EVERY theme — "হোয়াইট থিমে যেমন আছে,
+EVERY theme — "হোয়াইট থিমে যেমন আছে,
      ওই রকম"। Tile card surfaces still follow the theme; only the
      icon chips are pinned (light-theme values, incl. chip shape). */
   .htile .hic{ border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.18); color:#ffffff; }
@@ -488,4 +488,4 @@ vid colours in EVERY theme — "হোয়াইট থিমে যেমন 
    (it doubles as this theme's deep-maroon TEXT accent for
    headings/links on the cream page); no other theme is touched.
    Placed after the v5.0 sweep block so it wins every tie. ===== */
-/* hero waqt card + inn
+/* hero waqt card + inner texts (were white

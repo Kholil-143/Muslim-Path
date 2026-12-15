@@ -1,4 +1,4 @@
-27-tj-d{ color:var(--f27c-d,#A1A1A1); }
+-d,#A1A1A1); }
 .f27-tj-b{ color:var(--f27c-b,#A1A1A1); }
 .f27-tj-g{ color:var(--f27c-g,#FF7E1E); }
 /* Dark themes: lighten blues/purples/reds so they read on black */
@@ -699,4 +699,4 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
             <svg id="dialTicks" viewBox="0 0 100 100" aria-hidden="true"></svg>
             <span class="dir">উত্তর</span><span class="dir e">পূর্ব</span><span class="dir s">দক্ষিণ</span><span class="dir w">পশ্চিম</span>
           </div>
-          <div clas
+          <div class="needle" id="qiblaNeedle"></

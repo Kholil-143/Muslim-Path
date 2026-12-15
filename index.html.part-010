@@ -1,4 +1,4 @@
-=".5"/><path d="M10 14.4c.6.5 1.3.7 2 .7s1.4-.2 2-.7"/>'),
+3.2 3.9 2.2 4.2c.1 1.9 1 3.2 2.3 3.9"/><path d="M18.8 6.2c.8-1.6 2-2.3 3-2-.1 1.9-1 3.2-2.3 3.9"/><rect x="5.2" y="6" width="13.6" height="11.5" rx="5.4"/><circle cx="9.4" cy="11" r=".5"/><circle cx="14.6" cy="11" r=".5"/><path d="M10 14.4c.6.5 1.3.7 2 .7s1.4-.2 2-.7"/>'),
   scroll: svgIcon('<path d="M8 5h10.5a2 2 0 0 1 2 2v9.5"/><path d="M8 5a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M8 19h10.5a2 2 0 0 0 2-2"/><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>'),
   /* v4.6 (Khalilur): NEW professional home-tile icon set — the exact
      line icons from the sample he approved (icon-sample.png), ported
@@ -583,7 +583,4 @@ function reverseGeocodeGps(){
     .then(function(res){
       if (!res || !res.address || !gpsLoc || gpsLoc.lat !== la || gpsLoc.lng !== ln) return;
       var a = res.address;
-      /* v4.4 FIX 1 — Khalilur's label priority: VILLAGE first; if there
-         is no village, the UNION name; then upazila; then district.
-         (In Nominatim's Bangladesh results the union usually arrives
-         as suburb/n
+      /* v4.4 FIX 1 — 
