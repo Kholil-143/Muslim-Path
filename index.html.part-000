@@ -676,4 +676,4 @@ try{
   .wq-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:clamp(16px,4.2vw,19px); font-weight:700; color:#fff; line-height:1.2; margin-top:-4px; }
   .wq-end{ color:var(--gold-2); font-size:12.5px; }
   .wq-bar{ height:6px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; margin:4px 0 3px; }
-  .wq-bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold), var(--green-500))
+  .wq-bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold), var(--green-500)); bord

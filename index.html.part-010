@@ -1,4 +1,5 @@
-><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>'),
+=".5"/><path d="M10 14.4c.6.5 1.3.7 2 .7s1.4-.2 2-.7"/>'),
+  scroll: svgIcon('<path d="M8 5h10.5a2 2 0 0 1 2 2v9.5"/><path d="M8 5a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M8 19h10.5a2 2 0 0 0 2-2"/><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>'),
   /* v4.6 (Khalilur): NEW professional home-tile icon set — the exact
      line icons from the sample he approved (icon-sample.png), ported
      tile for tile. কুরআন gets a brand-new design of its own: a
@@ -585,8 +586,4 @@ function reverseGeocodeGps(){
       /* v4.4 FIX 1 — Khalilur's label priority: VILLAGE first; if there
          is no village, the UNION name; then upazila; then district.
          (In Nominatim's Bangladesh results the union usually arrives
-         as suburb/neighbourhood/quarter, or only as a display_name
-         part containing "ইউনিয়ন"/"Union".) */
-      var small = a.village || a.hamlet || '';
-      if (!small){
-        small = a.suburb 
+         as suburb/n

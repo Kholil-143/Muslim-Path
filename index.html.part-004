@@ -1,5 +1,4 @@
-
-/* hero waqt card + inner texts (were white / pale-gold on deep maroon) */
+er texts (were white / pale-gold on deep maroon) */
 :root[data-theme="maroon"] .waqt-card{ background:linear-gradient(150deg, #F9EEF1 0%, #F4E0E4 52%, #EFD6DC 100%); box-shadow:0 14px 30px rgba(87,24,42,.16); }
 :root[data-theme="maroon"] .nh-dots{ background-image:radial-gradient(rgba(122,30,43,.13) 1.2px, transparent 1.3px); }
 :root[data-theme="maroon"] .nh-mosque path{ fill:#8C2434; }
@@ -701,4 +700,5 @@
 .f27-tj-w{ color:var(--f27c-w,#58B800); }
 .f27-tj-i{ color:var(--f27c-i,#26BFFD); }
 .f27-tj-a{ color:var(--f27c-a,#169777); }
-.f27-tj-u{ col
+.f27-tj-u{ color:var(--f27c-u,#169200); }
+.f

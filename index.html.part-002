@@ -1,4 +1,4 @@
-not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill select{ color:#ffffff; }
+eme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill select{ color:#ffffff; }
 :root[data-theme="light"] .hijri-banner, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hijri-banner{
   border:1.5px solid rgba(255,255,255,.5); background:rgba(255,255,255,.10); border-radius:16px;
 }
@@ -272,4 +272,5 @@ not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):n
   .cal-head{ gap:6px; }
   .cal-arrow{ width:38px; }
   .cal-title{ white-space:nowrap; font-size:17.5px; }
-  /* v4.4 FIX 7 (Khalilur): the home tiles' icon chips keep the WHI
+  /* v4.4 FIX 7 (Khalilur): the home tiles' icon chips keep the WHITE
+     theme's vi
