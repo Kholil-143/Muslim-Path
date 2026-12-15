@@ -60,7 +60,7 @@
         android:textSize="8.5sp" />
 
 
-    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
     <!-- 1.1.1: next-waqt line on a quiet black strip, silver edge. -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -557,7 +557,7 @@
          bottom (Khalilur's phone test on v3.2 found it hugging the
          left edge). gravity="center" centres the text inside this
          full-width TextView; nothing else about the line changes. -->
-    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
     <TextView
         android:fontFamily="sans-serif"
         android:id="@+id/tv_district"

@@ -19,7 +19,7 @@
 
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginTop="1dp" android:fontFamily="sans-serif" android:text="মঙ্গলবার • 15 December 2026" android:textColor="#CFCFD4" android:textSize="8.5sp" />
 
-    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_marginTop="3dp" android:background="@drawable/widget_w1_next_strip" android:orientation="horizontal" android:paddingStart="8dp" android:paddingTop="3dp" android:paddingEnd="8dp" android:paddingBottom="3dp">
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:singleLine="true" android:text="পরবর্তী: আসর ৩:৪২ PM" android:textColor="#F2F2F5" android:textSize="10sp" android:textStyle="bold" />
     </LinearLayout>
@@ -62,6 +62,6 @@
         <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:paddingTop="3dp" android:paddingBottom="3dp" android:singleLine="true" android:text="সূর্যাস্ত ৫:১৬ PM" android:textColor="#EDEDF0" android:textSize="9sp" android:textStyle="bold" />
     </LinearLayout>
 
-    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:fontFamily="sans-serif" android:gravity="center" android:text="মাথাপাড়া, ভাঙ্গা, ফরিদপুর" android:textColor="#CFCFD6" android:textSize="9sp" />
 </LinearLayout>
