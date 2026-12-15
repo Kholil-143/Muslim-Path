@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="7dp">
+    android:padding="9dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,8 +26,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Muslim Path"
-            android:textColor="@color/widget_accent"
-            android:textSize="13sp"
+            android:textColor="#E6E6EA"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
 
         <!-- v3.2 (FIX 16): the refresh button is gone (the widget
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:format12Hour="hh:mm:ss a"
             android:format24Hour="HH:mm:ss"
-            android:textColor="@color/widget_text_primary"
+            android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -53,19 +53,34 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="3dp"
         android:layout_marginTop="2dp"
-        android:textColor="@color/widget_text_dates"
+        android:textColor="#CFCFD4"
         android:textSize="9sp" />
 
-    <TextView
-        android:fontFamily="sans-serif"
-        android:id="@+id/tv_next"
+    <!-- 1.0.9: next-waqt line on a quiet black strip, silver edge. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="3dp"
-        android:layout_marginTop="3dp"
-        android:textColor="@color/widget_accent"
-        android:textSize="11sp"
-        android:textStyle="bold" />
+        android:layout_marginStart="2dp"
+        android:layout_marginEnd="2dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/widget_w1_next_strip"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="9dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="9dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:fontFamily="sans-serif"
+            android:id="@+id/tv_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textColor="#F2F2F5"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/row_weatherline"
@@ -81,7 +96,7 @@
             android:id="@+id/tv_weather"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/widget_text_dates"
+            android:textColor="#CFCFD4"
             android:textSize="10sp"
             android:visibility="gone" />
 
@@ -100,10 +115,12 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- v1.0.0 card language, 1.0.3 highlight: the FIVE waqts as
-         five separate equal cards (next = near-black, double teal
-         border, teal dot, outline পরবর্তী pill; no ticks);
-         sunrise/sunset move to quiet chips below the cards. -->
+    <!-- 1.0.9 refined black design (Khalilur approved sample
+         2026-12-15, then asked to modify it nicely): pure black
+         canvas, silver + grey borders, NO green/teal. Next
+         card: silver double border, silver dot, filled silver
+         পরবর্তী pill INSIDE the card with 7dp clear space above
+         the bottom border so it can never merge with it. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -120,8 +137,8 @@
             android:background="@drawable/widget_w1_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
+            android:paddingTop="5dp"
+            android:paddingBottom="7dp">
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -131,7 +148,7 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="●"
-                android:textColor="#2DD4BF"
+                android:textColor="#D9D9DE"
                 android:textSize="5sp"
                 android:visibility="invisible" />
 
@@ -143,8 +160,8 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="ফজর"
-                android:textColor="#14B8A6"
-                android:textSize="9.5sp" />
+                android:textColor="#D8D8DE"
+                android:textSize="10sp" />
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -153,22 +170,22 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_fajr_mark_w1"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
-                android:layout_marginTop="1dp"
+                android:layout_height="15dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_card_mark_none"
                 android:fontFamily="sans-serif"
                 android:gravity="center"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
                 android:singleLine="true"
-                android:textColor="#4ADE80"
+                android:textColor="#111114"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="invisible" />
@@ -184,8 +201,8 @@
             android:background="@drawable/widget_w1_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
+            android:paddingTop="5dp"
+            android:paddingBottom="7dp">
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -195,7 +212,7 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="●"
-                android:textColor="#2DD4BF"
+                android:textColor="#D9D9DE"
                 android:textSize="5sp"
                 android:visibility="invisible" />
 
@@ -207,8 +224,8 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="যোহর"
-                android:textColor="#14B8A6"
-                android:textSize="9.5sp" />
+                android:textColor="#D8D8DE"
+                android:textSize="10sp" />
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -217,22 +234,22 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_dhuhr_mark_w1"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
-                android:layout_marginTop="1dp"
+                android:layout_height="15dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_card_mark_none"
                 android:fontFamily="sans-serif"
                 android:gravity="center"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
                 android:singleLine="true"
-                android:textColor="#4ADE80"
+                android:textColor="#111114"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="invisible" />
@@ -248,8 +265,8 @@
             android:background="@drawable/widget_w1_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
+            android:paddingTop="5dp"
+            android:paddingBottom="7dp">
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -259,7 +276,7 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="●"
-                android:textColor="#2DD4BF"
+                android:textColor="#D9D9DE"
                 android:textSize="5sp"
                 android:visibility="invisible" />
 
@@ -271,8 +288,8 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="আসর"
-                android:textColor="#14B8A6"
-                android:textSize="9.5sp" />
+                android:textColor="#D8D8DE"
+                android:textSize="10sp" />
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -281,22 +298,22 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_asr_mark_w1"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
-                android:layout_marginTop="1dp"
+                android:layout_height="15dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_card_mark_none"
                 android:fontFamily="sans-serif"
                 android:gravity="center"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
                 android:singleLine="true"
-                android:textColor="#4ADE80"
+                android:textColor="#111114"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="invisible" />
@@ -312,8 +329,8 @@
             android:background="@drawable/widget_w1_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
+            android:paddingTop="5dp"
+            android:paddingBottom="7dp">
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -323,7 +340,7 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="●"
-                android:textColor="#2DD4BF"
+                android:textColor="#D9D9DE"
                 android:textSize="5sp"
                 android:visibility="invisible" />
 
@@ -335,8 +352,8 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="মাগরিব"
-                android:textColor="#14B8A6"
-                android:textSize="9.5sp" />
+                android:textColor="#D8D8DE"
+                android:textSize="10sp" />
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -345,22 +362,22 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_maghrib_mark_w1"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
-                android:layout_marginTop="1dp"
+                android:layout_height="15dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_card_mark_none"
                 android:fontFamily="sans-serif"
                 android:gravity="center"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
                 android:singleLine="true"
-                android:textColor="#4ADE80"
+                android:textColor="#111114"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="invisible" />
@@ -376,8 +393,8 @@
             android:background="@drawable/widget_w1_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp">
+            android:paddingTop="5dp"
+            android:paddingBottom="7dp">
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -387,7 +404,7 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="●"
-                android:textColor="#2DD4BF"
+                android:textColor="#D9D9DE"
                 android:textSize="5sp"
                 android:visibility="invisible" />
 
@@ -399,8 +416,8 @@
                 android:gravity="center"
                 android:singleLine="true"
                 android:text="এশা"
-                android:textColor="#14B8A6"
-                android:textSize="9.5sp" />
+                android:textColor="#D8D8DE"
+                android:textSize="10sp" />
 
             <TextView
                 android:fontFamily="sans-serif"
@@ -409,22 +426,22 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:singleLine="true"
-                android:textColor="@color/widget_text_primary"
-                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_isha_mark_w1"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
-                android:layout_marginTop="1dp"
+                android:layout_height="15dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/widget_card_mark_none"
                 android:fontFamily="sans-serif"
                 android:gravity="center"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
                 android:singleLine="true"
-                android:textColor="#4ADE80"
+                android:textColor="#111114"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="invisible" />
@@ -447,10 +464,10 @@
             android:layout_weight="1"
             android:background="@drawable/widget_w1_sun_chip"
             android:gravity="center"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="7dp"
             android:singleLine="true"
-            android:textColor="@color/widget_text_primary"
+            android:textColor="#EDEDF0"
             android:textSize="9.5sp"
             android:textStyle="bold" />
 
@@ -464,10 +481,10 @@
             android:layout_weight="1"
             android:background="@drawable/widget_w1_sun_chip"
             android:gravity="center"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="7dp"
             android:singleLine="true"
-            android:textColor="@color/widget_text_primary"
+            android:textColor="#EDEDF0"
             android:textSize="9.5sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -492,7 +509,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="সাহরি"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#C9C9D0"
                 android:textSize="10sp" />
 
             <TextView
@@ -500,7 +517,7 @@
                 android:id="@+id/tv_sehri"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/widget_text_primary"
+                android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -517,7 +534,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="ইফতার"
-                android:textColor="@color/widget_text_secondary"
+                android:textColor="#C9C9D0"
                 android:textSize="10sp" />
 
             <TextView
@@ -525,7 +542,7 @@
                 android:id="@+id/tv_iftar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/widget_text_primary"
+                android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -540,8 +557,8 @@
         android:id="@+id/tv_district"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="5dp"
         android:gravity="center"
-        android:textColor="#14B8A6"
+        android:textColor="#CFCFD6"
         android:textSize="10sp" />
 </LinearLayout>
