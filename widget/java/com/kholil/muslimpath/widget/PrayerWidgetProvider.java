@@ -242,9 +242,9 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
 
         // Five waqt cards (v1.0.0 card language): equal cards.
         // 1.0.9 (Khalilur approved sample 2026-12-15, refined at
-        // his word): pure black widget, copper-gold + grey only,
-        // no green/teal. Next card: copper double border, copper
-        // dot, white name, warm-cream time, filled copper পরবর্তী
+        // his word): pure black widget, silver + grey only,
+        // no green/teal. Next card: silver double border, silver
+        // dot, white name, warm-cream time, filled silver পরবর্তী
         // pill with dark text, clear of the bottom border.
         // Sunrise/sunset are quiet chips below.
         double[] five = {times.fajr, times.dhuhr, times.asr, times.maghrib, times.isha};
