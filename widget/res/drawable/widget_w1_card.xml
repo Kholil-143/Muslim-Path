@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget #1 waqt card (v1.0.0 card language): transparent fill with
-     a teal outline, visible on both the black (night) and white
-     (day) canvas; the NEXT waqt uses widget_w1_card_next instead. -->
+<!-- Widget #1 waqt card, 1.0.9: near-black fill, quiet grey border. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#00000000" />
-    <stroke android:width="1dp" android:color="#14B8A6" />
-    <corners android:radius="9dp" />
+    <solid android:color="#0A0A0C" />
+    <stroke android:width="1dp" android:color="#606068" />
+    <corners android:radius="11dp" />
 </shape>

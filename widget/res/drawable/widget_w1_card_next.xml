@@ -1,23 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget #1 NEXT-waqt card (1.0.3, Khalilur approved sample v2
-     2026-12-14): NO yellow/gold fill. Near-black fill with a double
-     teal border (outer #0F766E, inner #2DD4BF); the provider paints
-     the name white bold, the time mint #5EEAD4, a small teal dot
-     above the name and an outline-only পরবর্তী pill. -->
+<!-- Widget #1 NEXT-waqt card, 1.0.9: near-black fill, silver
+     outer border with a thin grey inner border. The filled silver
+     পরবর্তী pill sits inside with clear space above this card's
+     bottom border (layout paddingBottom 7dp). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#02181C" />
-            <stroke android:width="1dp" android:color="#0F766E" />
+            <solid android:color="#0C0C0E" />
+            <stroke android:width="1.5dp" android:color="#D9D9DE" />
             <corners android:radius="11dp" />
         </shape>
     </item>
-    <item android:left="2dp" android:top="2dp"
-        android:right="2dp" android:bottom="2dp">
+    <item
+        android:left="3dp"
+        android:top="3dp"
+        android:right="3dp"
+        android:bottom="3dp">
         <shape android:shape="rectangle">
-            <solid android:color="#02181C" />
-            <stroke android:width="1.5dp" android:color="#2DD4BF" />
-            <corners android:radius="9dp" />
+            <solid android:color="#0C0C0E" />
+            <stroke android:width="1dp" android:color="#9A9AA2" />
+            <corners android:radius="8dp" />
         </shape>
     </item>
 </layer-list>
