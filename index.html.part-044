@@ -1,4 +1,4 @@
-p(function (wd, i) { return i; }).filter(function (i) { return i !== kidsWordTarget; })).slice(0, 2);
+filter(function (i) { return i !== kidsWordTarget; })).slice(0, 2);
     picks.push(kidsWordTarget);
     opts.innerHTML = shuffle(picks).map(function (i) {
       return '<button type="button" class="gd-kidopt" style="text-align:center" data-gd-wopt="' + i + '"><span class="ar">' + E(KIDS_WORDS[i][0]) + '</span></button>';
@@ -1009,4 +1009,4 @@ function mountZakatExtras() {
       BN(found.date.getDate()) + ' ' + BN_MONTHS_G[found.date.getMonth()] + ' ' +
       BN(found.date.getFullYear()) + '</p>' +
       '<p style="margin:0">(' + hijriLabel(found.date) + ') — <b>' + when + '</b></p>' +
-      '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য স
+      '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য সম্পদের ২.৫% যাকাত দ

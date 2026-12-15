@@ -1,4 +1,5 @@
-nDigits: 2
+) ? 0 : 2,
+      maximumFractionDigits: 2
     });
   } catch (e) {
     s = String(rounded);
@@ -687,7 +688,7 @@ var _sab = $('shareAppBtn'); if (_sab) _sab.addEventListener('click', shareApp42
       app: 'Muslim Path',
       type: 'muslim-path-backup',
       version: 1,
-      appVersion: '1.1.1',
+      appVersion: '1.1.2',
       exportedAt: new Date().toISOString(),
       data: data
     };
@@ -1283,4 +1284,4 @@ function afxAmalSnapshot(tracker, amal){
              (amal.sadaka ? 1 : 0) + (quranMin >= 10 ? 1 : 0);
   return { prayer:prayer, roza:!!amal.roza, tahajjud:!!amal.tahajjud,
            sadaka:!!amal.sadaka, quranMin:quranMin, done:done, total:9,
-           tracker:{ fajr:!!tracke
+           tr

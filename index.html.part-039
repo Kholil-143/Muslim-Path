@@ -1,4 +1,4 @@
-r.fajr, dhuhr:!!tracker.dhuhr, asr:!!tracker.asr,
+acker:{ fajr:!!tracker.fajr, dhuhr:!!tracker.dhuhr, asr:!!tracker.asr,
                      maghrib:!!tracker.maghrib, isha:!!tracker.isha },
            amal:{ roza:!!amal.roza, tahajjud:!!amal.tahajjud, sadaka:!!amal.sadaka, quranMin:quranMin } };
 }
@@ -1397,4 +1397,4 @@ safeInit('qibla-accuracy', function(){
 
 
 <script>
-/* ===== 1.0.3 
+/* ==

@@ -1,4 +1,4 @@
-features group A ===== */
+=== 1.0.3 features group A ===== */
 /* ============================================================
    Muslim Path — Group A (Quran features), single IIFE.
    Paste into a <script> block at the END of <body> (after every
@@ -1495,4 +1495,4 @@ function cacheSet(key, value) {
       var k = localStorage.key(i);
       if (k && /^di_f27_gb_(wbw|tf|tj)_/.test(k) && k !== key) {
         var t = 0;
-      
+       

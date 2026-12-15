@@ -1,4 +1,4 @@
-  try { t = JSON.parse(localStorage.getItem(k)).t || 0; } catch (e2) {}
+ try { t = JSON.parse(localStorage.getItem(k)).t || 0; } catch (e2) {}
         keys.push({ k: k, t: t });
       }
     }
@@ -1353,4 +1353,4 @@ ROOT.__f27GroupB = {
           }).join('') + '</div>';
       }
       return '<div style="padding:10px 0; border-top:1px solid var(--line)">' +
-        '<div class="gc-row"><b class="gc-grow">' + waqtNam
+        '<div class="gc-row"><b class="gc-grow">' + waqtName(w.k, selD
