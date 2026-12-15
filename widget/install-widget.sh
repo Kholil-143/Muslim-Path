@@ -372,7 +372,7 @@ s, n2 = re.subn(r'versionName\s+"[^"]*"', 'versionName "1.0.9"', s, count=1)
 if n1 != 1 or n2 != 1:
     sys.exit('ERROR: versionCode/versionName not found in ' + path)
 open(path, 'w').write(s)
-print('app/build.gradle: versionCode 84, versionName "1.0.8"')
+print('app/build.gradle: versionCode 85, versionName "1.0.9"')
 PYEOF
 
 # --- Kitab covers (v3.8) -----------------------------------------------------
