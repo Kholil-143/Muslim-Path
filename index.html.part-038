@@ -1,4 +1,4 @@
-';
+ppet) + '</span></button>';
     });
     r.kitab.forEach(function(x){
       html += '<button type="button" class="afx-result" data-afx-gkitab="' + x.idx + '">' +
@@ -905,4 +905,4 @@ khatmCard.addEventListener('click', function (e) {
 var LOG_KEY = 'di_f27_readlog_v1';
 var readLog = lsGet(LOG_KEY, null) || { goal: 5, days: {} };
 if (!readLog.days) readLog.days = {};
-if ([2, 5, 10].indexOf(readLog.goal) < 0) readLog.goal 
+if ([2, 5, 10].indexOf(readLog.goal)

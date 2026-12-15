@@ -1,4 +1,6 @@
-f (last < text.length) segs.push({ r: null, t: text.slice(last) });
+ngth;
+  }
+  if (last < text.length) segs.push({ r: null, t: text.slice(last) });
   return segs;
 }
 /* AlQuran Cloud prefixes ayah 1 of most surahs with the bismillah;
@@ -992,4 +994,4 @@ ROOT.__f27GroupB = {
     fajr: 'ফজর ২ রাকাতই (কসর নেই)',
     dhuhr: 'যোহর কসর — ৪ রাকাতের বদলে ২ রাকাত',
     asr: 'আসর কসর — ৪ রাকাতের বদলে ২ রাকাত',
-    maghrib: 'মাগরিব ৩ রাকাতই (কসর ন
+    maghrib: 'মাগরিব ৩ রাকাতই

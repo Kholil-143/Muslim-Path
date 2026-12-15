@@ -1,4 +1,4 @@
-তাহলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</span>';
+ি কিবলার দিকে ঘুরবে।</span>';
     return;
   }
   var rel = b - heading;
@@ -399,7 +399,7 @@ try {
   /* Success toast only after a real render (inside gfWpRender). */
   if (_wpMake) _wpMake.addEventListener('click', function(){ gfWpRender(true); });
   if (_wpDl) _wpDl.addEventListener('click', gfWpDownload);
-  /* --- 1.0.8 wallpaper gallery --- */
+  /* --- 1.0.9 wallpaper gallery --- */
   var _wpGalIdx = 0;
   function gfWpGalOpen(i){
     _wpGalIdx = i;

@@ -1,4 +1,4 @@
-st);
+ st);
         toast('নোট সংরক্ষণ করা হয়েছে');
         return;
       }
@@ -437,4 +437,4 @@ st);
       else if ((flashState.due[i] || 0) <= now) due.push(i);
       else later.push(i);
     });
-    due.sort(function (a, b) { return (flashState.box[a] || 0) - (flashState.box[b] || 
+    due.sort(function (a, b) { return (flashState.box[a] || 0) - (flashState.box[b] || 0); }

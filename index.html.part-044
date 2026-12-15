@@ -1,4 +1,4 @@
-ি') { kursiAr = DUAS[i].ar; break; }
+Ar = DUAS[i].ar; break; }
     }
   }
   function rqBlock(title, ar, note, ref, si, g) {
@@ -767,4 +767,4 @@ function arTick() {
     arrow.classList.remove('ge-aligned');
     if (kaaba) kaaba.textContent = 'কিবলা ' + BN(Math.round(b)) + '° (উত্তর থেকে)';
     bar.innerHTML = '<span>কম্পাস চালু নেই — উপরের <b>“কম্পাস চালু করুন”</b> বোতাম চাপুন, ' +
-      '
+      'তাহলে তীরটি সরাসর

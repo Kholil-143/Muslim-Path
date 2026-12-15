@@ -1,4 +1,4 @@
-েই)',
+ (কসর নেই)',
     isha: 'এশা কসর — ৪ রাকাতের বদলে ২ রাকাত, বিতর পূর্ণ ৩ রাকাত'
   };
   function renderQasr() {
@@ -838,4 +838,4 @@
         var note = byId('gcMuNote');
         st.days[selKey] = st.days[selKey] || { checks: {}, note: '' };
         st.days[selKey].note = note ? note.value.slice(0, 1000) : '';
-        muhasabaPrune(st); save('muhasaba', 
+        muhasabaPrune(st); save('muhasaba',
