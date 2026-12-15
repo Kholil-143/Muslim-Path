@@ -1,702 +1,472 @@
--d,#A1A1A1); }
-.f27-tj-b{ color:var(--f27c-b,#A1A1A1); }
-.f27-tj-g{ color:var(--f27c-g,#FF7E1E); }
-/* Dark themes: lighten blues/purples/reds so they read on black */
-:root[data-theme="dark"], :root[data-theme="purple"],
-:root[data-theme="maroon"], :root[data-theme="emerald"],
-:root[data-theme="coffee"]{
-  --f27c-h:#BDBDBD; --f27c-s:#BDBDBD; --f27c-l:#BDBDBD;
-  --f27c-n:#8FB0FF; --f27c-p:#7C8CFF; --f27c-m:#6E7BFF; --f27c-o:#6E93FF;
-  --f27c-q:#FF6B6B; --f27c-c:#FF5FD2; --f27c-f:#C86BFF; --f27c-w:#8FE388;
-  --f27c-i:#5FD4FF; --f27c-a:#2FD3A6; --f27c-u:#5FD35F;
-  --f27c-d:#BDBDBD; --f27c-b:#BDBDBD; --f27c-g:#FFA04D;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --f27c-h:#BDBDBD; --f27c-s:#BDBDBD; --f27c-l:#BDBDBD;
-    --f27c-n:#8FB0FF; --f27c-p:#7C8CFF; --f27c-m:#6E7BFF; --f27c-o:#6E93FF;
-    --f27c-q:#FF6B6B; --f27c-c:#FF5FD2; --f27c-f:#C86BFF; --f27c-w:#8FE388;
-    --f27c-i:#5FD4FF; --f27c-a:#2FD3A6; --f27c-u:#5FD35F;
-    --f27c-d:#BDBDBD; --f27c-b:#BDBDBD; --f27c-g:#FFA04D;
-  }
-}
-
-/* ===== group C ===== */
-/* ============================================================
-   Muslim Path — Group C (prayer / amal) feature styles
-   Features: 1 qaza, 9 qasr, 10 excused break, 11 monthly image,
-   15 detailed prayer tracker, 18 nafal live guide,
-   19 sunnah fasting, 26 muhasaba.
-   Paste inside the existing style (or a new style in head).
-   Uses ONLY the approved CSS vars; all classes are gc- prefixed
-   so nothing here can collide with the existing stylesheet.
-   ============================================================ */
-
-.gc-card{ margin-top:14px; }
-.gc-card h3{ margin:0 0 6px; }
-.gc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-.gc-head h3{ margin:0; }
-.gc-sub{ color:var(--ink-2); font-size:14.5px; margin:4px 0 10px; }
-.gc-note{ color:var(--ink-2); font-size:13.5px; margin:10px 0 0; line-height:1.75; }
-.gc-src{ color:var(--ink-2); font-size:13px; margin:10px 0 0; border-top:1px dashed var(--line); padding-top:8px; line-height:1.8; }
-.gc-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.gc-row + .gc-row{ margin-top:10px; }
-.gc-grow{ flex:1 1 auto; min-width:0; }
-.gc-end{ margin-left:auto; }
-.gc-hr{ border:0; border-top:1px solid var(--line); margin:14px 0; }
-.gc-ic{ width:20px; height:20px; flex:0 0 auto; vertical-align:-4px; }
-.gc-ic svg{ width:20px; height:20px; display:block; }
-
-/* badges / pills */
-.gc-badge{ display:inline-block; border:1.5px solid var(--gold); background:var(--surface); color:var(--ink);
-  border-radius:999px; padding:1px 10px; font-size:12.5px; font-weight:700; white-space:nowrap; }
-.gc-badge.gc-on{ border-color:var(--ok); color:var(--ok); }
-.gc-badge.gc-warn{ border-color:var(--danger); color:var(--danger); }
-
-/* progress bar */
-.gc-bar{ height:12px; border-radius:99px; background:var(--bg); border:1px solid var(--line); overflow:hidden; margin-top:6px; }
-.gc-bar i{ display:block; height:100%; width:0; background:var(--gold); border-radius:99px; transition:width .3s ease; }
-.gc-bar-lbl{ display:flex; justify-content:space-between; gap:10px; font-size:14px; color:var(--ink-2); margin-top:14px; }
-.gc-bar-lbl b{ color:var(--ink); }
-
-/* stat tiles */
-.gc-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; margin-top:12px; }
-.gc-stat{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--surface); text-align:center; }
-.gc-stat b{ display:block; font-size:22px; line-height:1.3; font-variant-numeric:tabular-nums; }
-.gc-stat span{ color:var(--ink-2); font-size:13px; }
-
-/* form bits (sit inside .zform where possible) */
-.gc-field{ display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:15px; min-width:0; max-width:100%; }
-.gc-field small{ font-weight:400; color:var(--ink-2); }
-.gc-field input,.gc-field select,.gc-field textarea{
-  font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--line);
-  background:var(--surface); color:var(--ink); min-height:2.5rem; width:100%; max-width:100%; min-width:0; box-sizing:border-box; }
-.gc-field textarea{ min-height:4.5rem; resize:vertical; line-height:1.7; }
-.gc-grid2{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; max-width:100%; }
-@media (min-width:640px){ .gc-grid2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
-.gc-grid3{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:100%; }
-
-/* selectable chips row (waqt / status / reason pickers) */
-.gc-chips{ display:flex; flex-wrap:wrap; gap:8px; }
-.gc-chip{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
-  border-radius:999px; padding:7px 14px; font-weight:600; font-size:14.5px; min-height:2.5rem; }
-.gc-chip[aria-pressed="true"]{ background:var(--green-700); border-color:var(--green-700); color:#ffffff; } /* white on --green-700, same as .tk.done */
-.gc-chip.gc-chip-sm{ padding:5px 11px; font-size:13.5px; min-height:2.25rem; }
-
-/* +/- stepper */
-.gc-step{ display:inline-flex; align-items:center; gap:8px; }
-.gc-step button{ width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line);
-  background:var(--surface); color:var(--ink); font-size:20px; font-weight:700; line-height:1; }
-.gc-step button:disabled{ opacity:.45; }
-.gc-step b{ min-width:52px; text-align:center; font-size:19px; font-variant-numeric:tabular-nums; }
-
-/* list rows inside cards */
-.gc-item{ display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
-.gc-item:first-of-type{ border-top:0; }
-.gc-item .gc-nm{ flex:1 1 auto; min-width:0; font-weight:600; }
-.gc-item .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
-.gc-item .gc-tm{ color:var(--ink-2); font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.gc-item.gc-done .gc-nm{ color:var(--ink-2); }
-.gc-del{ border:1px solid var(--line); background:transparent; color:var(--danger);
-  border-radius:999px; padding:5px 12px; font-size:13.5px; font-weight:600; min-height:2.25rem; }
-
-/* checkbox-style toggle row (muhasaba / sunnah fast / excused) */
-.gc-check{ display:flex; align-items:center; gap:11px; width:100%; text-align:left;
-  background:transparent; border:0; border-top:1px solid var(--line); padding:11px 2px;
-  color:var(--ink); font:inherit; font-weight:600; cursor:pointer; }
-.gc-check:first-of-type{ border-top:0; }
-.gc-box{ flex:0 0 auto; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line);
-  display:grid; place-items:center; color:#ffffff; background:var(--surface); }
-.gc-box svg{ width:16px; height:16px; opacity:0; }
-.gc-check[aria-pressed="true"] .gc-box{ background:var(--green-700); border-color:var(--green-700); }
-.gc-check[aria-pressed="true"] .gc-box svg{ opacity:1; }
-.gc-check[aria-pressed="true"] .gc-nm{ color:var(--ink-2); }
-.gc-check .gc-nm{ flex:1 1 auto; min-width:0; }
-.gc-check .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
-
-/* big live readout (nafal guide / qasr today) */
-.gc-live{ border:1.5px solid var(--gold); border-radius:14px; padding:14px 16px; background:var(--surface); }
-.gc-live .gc-live-name{ font-size:21px; font-weight:700; margin:0; }
-.gc-live .gc-live-sub{ color:var(--ink-2); margin:2px 0 0; font-size:14.5px; }
-.gc-live .gc-live-cd{ font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin:6px 0 0; }
-
-/* compact table inside cards (qaza remaining, qasr rakats) */
-.gc-table{ width:100%; border-collapse:collapse; }
-.gc-table th,.gc-table td{ padding:8px 10px; text-align:left; border-top:1px solid var(--line); }
-.gc-table thead th{ border-top:0; color:var(--ink-2); font-size:13.5px; }
-.gc-table td.gc-num{ font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
-.gc-scroll{ overflow-x:auto; }
-
-/* week dots (muhasaba / detailed tracker mini history) */
-.gc-week{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-top:10px; }
-.gc-day{ border:1px solid var(--line); border-radius:12px; padding:8px 2px; text-align:center; background:var(--surface); }
-.gc-day b{ display:block; font-size:16px; font-variant-numeric:tabular-nums; }
-.gc-day span{ color:var(--ink-2); font-size:12px; }
-.gc-day.gc-today{ border-color:var(--gold); border-width:1.5px; }
-
-/* discreet card (excused break) — deliberately plain, no accent colour */
-.gc-discreet{ border-style:dashed; }
-.gc-discreet h3{ font-size:16px; }
-
-/* image preview modal (monthly schedule) */
-.gc-modal{ position:fixed; inset:0; background:rgba(0,0,0,.62); z-index:9999;
-  display:flex; align-items:flex-end; justify-content:center; }
-.gc-sheet{ background:var(--bg); color:var(--ink); width:100%; max-width:560px; max-height:92vh;
-  overflow:auto; border-radius:18px 18px 0 0; padding:16px; }
-.gc-sheet h3{ margin:0 0 4px; }
-.gc-sheet img{ width:100%; height:auto; border:1px solid var(--line); border-radius:12px; display:block; margin-top:10px; }
-.gc-sheet .gc-row{ margin-top:12px; }
-.gc-sheet .btn{ flex:1 1 auto; }
-
-@media (prefers-reduced-motion: reduce){
-  .gc-bar i{ transition:none; }
-}
-
-/* ===== group D ===== */
-/* Muslim Path v1.0.3 — Group D styles (gd- prefix only).
-   Paste into the main style (or a second style before closing head tag).
-   CSS vars only; light theme stays white/black via existing vars. */
-.gd-h{ margin:22px 0 8px; font-size:19px; }
-.gd-center{ text-align:center; }
-.gd-seg{ margin:12px 0; flex-wrap:wrap; }
-.gd-btnrow{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 0; }
-.gd-btnrow .btn{ flex:1 1 140px; max-width:260px; }
-.gd-smallrow .btn{ flex:0 1 auto; font-size:14px; }
-
-/* 13 postures */
-.gd-postures{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:10px 0 14px; }
-@media (min-width:640px){ .gd-postures{ grid-template-columns:repeat(4,1fr); } }
-.gd-postures figure{ margin:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--card-shadow); padding:12px; text-align:center; color:var(--ink); }
-.gd-posture{ width:84px; height:76px; }
-.gd-postures figcaption b{ display:block; margin:6px 0 4px; }
-.gd-postures figcaption span{ display:block; font-size:13.5px; color:var(--ink-2); line-height:1.55; text-align:left; }
-
-/* 16 seerah */
-.gd-dailyq{ margin:12px 0; }
-.gd-dailyq p{ margin:8px 0; }
-.gd-answer{ font-weight:700; border-top:1px dashed var(--line); padding-top:8px; }
-.gd-timeline{ position:relative; margin:6px 0 4px 8px; padding-left:18px; border-left:2px solid var(--line); display:grid; gap:12px; }
-.gd-tl-item{ position:relative; }
-.gd-tl-item::before{ content:""; position:absolute; left:-25px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); }
-.gd-tl-year{ display:inline-block; font-size:13px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:1px 10px; color:var(--ink-2); background:var(--surface); }
-.gd-tl-body{ background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--card-shadow); padding:12px 14px; margin-top:6px; }
-.gd-tl-body p{ margin:4px 0 0; }
-
-/* 17 flashcard */
-.gd-progress{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14.5px; color:var(--ink-2); }
-.gd-bar{ height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--line); margin:8px 0 14px; overflow:hidden; }
-.gd-bar > div{ height:100%; background:var(--ink); border-radius:99px; transition:width .3s ease; }
-.gd-flashcard{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; width:100%; min-height:220px; padding:24px 16px; background:var(--surface); color:var(--ink); border:1.5px solid var(--ink); border-radius:18px; box-shadow:var(--card-shadow); cursor:pointer; font-family:inherit; }
-.gd-flash-ar{ font-family:"Amiri",serif; font-size:56px; line-height:1.6; direction:rtl; }
-.gd-flash-tr{ font-size:19px; font-weight:700; }
-.gd-flash-mean{ font-size:22px; font-weight:700; }
-.gd-flash-hint{ color:var(--ink-2); font-size:15px; }
-
-/* 23 kids */
-.gd-kidseg{ display:flex; }
-.gd-kidseg button{ flex:1 1 40%; padding:12px 8px; font-size:16.5px; }
-.gd-kidcard{ margin-bottom:12px; }
-.gd-kidtext{ font-size:18.5px; line-height:1.85; }
-.gd-kidar{ font-size:30px !important; line-height:2; }
-.gd-kidbig{ font-size:23px; font-weight:700; line-height:1.6; }
-.gd-kidbtn{ font-size:18px; padding:14px 26px; }
-.gd-letters{ display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:12px 0; }
-@media (min-width:640px){ .gd-letters{ grid-template-columns:repeat(7,1fr); } }
-.gd-letter{ font-family:"Amiri",serif; font-size:34px; line-height:1.5; padding:10px 0; background:var(--surface); color:var(--ink); border:1.5px solid var(--ink); border-radius:14px; box-shadow:var(--card-shadow); cursor:pointer; }
-.gd-letter:active{ transform:scale(.96); }
-.gd-letteropts{ grid-template-columns:repeat(4,1fr); }
-.gd-kidopt{ display:block; width:100%; text-align:left; margin:9px 0; padding:15px 16px; font-size:18.5px; font-weight:600; font-family:inherit; background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-radius:14px; cursor:pointer; }
-.gd-kidopt .ar{ font-size:24px; }
-.gd-kidopt.gd-right{ border-color:var(--ok); outline:2px solid var(--ok); }
-.gd-kidopt.gd-wrong{ border-color:var(--danger); outline:2px solid var(--danger); }
-.gd-kidopt:disabled{ opacity:.85; cursor:default; }
-
-/* 24 asma */
-.gd-asma{ margin-bottom:14px; }
-.gd-meaning{ font-size:21px; }
-#namesGrid .name-card.gd-now{ outline:2.5px solid var(--ink); outline-offset:2px; }
-#namesGrid.gd-hide-names .name-card{ cursor:pointer; }
-#namesGrid.gd-hide-names .name-card .a,
-#namesGrid.gd-hide-names .name-card .t{ visibility:hidden; }
-#namesGrid.gd-hide-names .name-card.gd-reveal .a,
-#namesGrid.gd-hide-names .name-card.gd-reveal .t{ visibility:visible; }
-@media (prefers-reduced-motion:reduce){ .gd-bar > div{ transition:none; } .gd-letter:active{ transform:none; } }
-
-/* ===== group E ===== */
-/* ============================================================
-   Muslim Path — Group E feature styles
-   Features: 7 রুকইয়াহ · 8 দোয়ার অডিও-রিপিট ·
-   12 হালাল খাবার ও নামাজের জায়গা · 20 সদকা খাতা/যাকাত বছর/
-   ফিতরা সহায়ক · 27 ক্যামেরা কিবলা (AR).
-   Paste inside the existing style (or a new style in head).
-   ONLY existing CSS vars are used (light theme stays white/black
-   through the vars); every class is ge- prefixed.
-   ============================================================ */
-
-.ge-card{ margin-top:14px; }
-.ge-card h3{ margin:0 0 6px; }
-.ge-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.ge-head h3{ margin:0; }
-.ge-ic{ width:22px; height:22px; flex:0 0 auto; color:var(--gold); }
-.ge-ic svg{ width:22px; height:22px; display:block; }
-.ge-sub{ color:var(--ink-2); font-size:14.5px; margin:4px 0 10px; line-height:1.75; }
-.ge-note{ color:var(--ink-2); font-size:13.5px; margin:10px 0 0; line-height:1.8; }
-.ge-src{ color:var(--ink-2); font-size:13px; margin:12px 0 0; border-top:1px dashed var(--line); padding-top:8px; line-height:1.8; }
-.ge-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.ge-row + .ge-row{ margin-top:10px; }
-.ge-grow{ flex:1 1 auto; min-width:0; }
-.ge-hr{ border:0; border-top:1px solid var(--line); margin:16px 0; }
-.ge-sec-h{ display:flex; align-items:center; gap:10px; margin:26px 0 4px; }
-.ge-sec-h .ge-ic{ width:26px; height:26px; }
-.ge-sec-h .ge-ic svg{ width:26px; height:26px; }
-.ge-sec-h h2{ margin:0; }
-
-/* ruqyah text blocks */
-.ge-rq{ border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:12px 14px; margin-top:10px; }
-.ge-rq h4{ margin:0 0 4px; font-size:16.5px; }
-.ge-rq .ge-ar{ font-size:21px; line-height:2; text-align:right; direction:rtl; margin:6px 0; }
-.ge-rq p{ margin:4px 0; line-height:1.8; }
-.ge-ref{ color:var(--ink-2); font-size:13.5px; }
-.ge-rq .btn{ margin-top:8px; }
-
-/* audio list rows (ruqyah recitations) */
-.ge-au{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-  border:1px solid var(--line); border-radius:14px; background:var(--surface);
-  padding:10px 12px; margin-top:10px; }
-.ge-au .ge-t{ font-weight:700; }
-.ge-au .ge-m{ color:var(--ink-2); font-size:13px; }
-.ge-au .btn{ margin-left:auto; }
-.ge-au.ge-playing{ border-color:var(--gold); }
-
-/* dua-card listen row (feature 8) */
-.ge-dua-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap;
-  margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); }
-.ge-dua-row .btn{ padding:7px 14px; font-size:14px; }
-.ge-dua-row label{ color:var(--ink-2); font-size:13.5px; display:flex; align-items:center; gap:6px; }
-.ge-dua-row select{ font:inherit; font-size:14px; color:var(--ink); background:var(--surface);
-  border:1px solid var(--line); border-radius:10px; padding:6px 8px; }
-.ge-dua-stat{ color:var(--ink-2); font-size:13px; }
-.ge-dua-note{ color:var(--ink-2); font-size:13px; margin:0 0 12px; line-height:1.8; }
-
-/* halal / prayer-place results */
-.ge-place{ display:flex; align-items:center; gap:10px; width:100%; text-align:left;
-  border:1px solid var(--line); border-radius:14px; background:var(--surface);
-  color:var(--ink); font:inherit; padding:11px 13px; margin-top:10px; cursor:pointer; }
-.ge-place .ge-t{ font-weight:700; }
-.ge-place .ge-m{ color:var(--ink-2); font-size:13.5px; }
-.ge-place .ge-d{ margin-left:auto; text-align:right; white-space:nowrap; font-weight:700; }
-.ge-place .ge-d small{ display:block; color:var(--ink-2); font-weight:400; font-size:12.5px; }
-.ge-empty{ border:1px dashed var(--line); border-radius:14px; padding:14px; margin-top:12px;
-  color:var(--ink-2); line-height:1.8; background:var(--surface); }
-
-/* sadaqah ledger / zakat year / fitra helper */
-.ge-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; margin-top:12px; }
-.ge-stat{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--surface); text-align:center; }
-.ge-stat b{ display:block; font-size:19px; }
-.ge-stat span{ color:var(--ink-2); font-size:12.5px; }
-.ge-led{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-  border:1px solid var(--line); border-radius:14px; background:var(--surface);
-  padding:10px 12px; margin-top:10px; }
-.ge-led .ge-amt{ font-weight:700; white-space:nowrap; }
-.ge-led .ge-m{ color:var(--ink-2); font-size:13.5px; }
-.ge-led .btn{ margin-left:auto; padding:6px 12px; font-size:13.5px; }
-.ge-chip-on{ border-color:var(--gold) !important; font-weight:700; }
-/* keep the selected fitra chip on theme vars (light = black on white) */
-.ge-card .chips button[aria-pressed="true"]{ background:var(--gold); color:var(--surface); border-color:var(--gold); }
-.ge-big{ font-size:20px; font-weight:700; margin:8px 0 2px; }
-
-/* camera qibla (AR) */
-.ge-ar-wrap{ position:relative; margin-top:12px; border-radius:16px; overflow:hidden;
-  border:1px solid var(--line); background:var(--surface-2); }
-.ge-ar-wrap video{ display:block; width:100%; max-height:62vh; object-fit:cover; background:var(--surface-2); }
-.ge-ar-hud{ position:absolute; inset:0; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; pointer-events:none; }
-.ge-ar-arrow{ width:120px; height:120px; color:var(--gold); transition:transform .18s linear;
-  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
-.ge-ar-arrow svg{ width:120px; height:120px; display:block; }
-.ge-ar-arrow.ge-aligned{ color:var(--ok); }
-.ge-ar-kaaba{ margin-top:2px; background:var(--surface); color:var(--ink); opacity:.94;
-  border:1.5px solid var(--gold); border-radius:999px; padding:3px 14px;
-  font-weight:700; font-size:14px; display:flex; align-items:center; gap:7px; }
-.ge-ar-kaaba svg{ width:18px; height:18px; }
-.ge-ar-bar{ position:absolute; left:0; right:0; bottom:0; background:var(--surface);
-  color:var(--ink); opacity:.94; padding:8px 12px; font-size:14px;
-  display:flex; gap:12px; flex-wrap:wrap; justify-content:center; text-align:center; }
-.ge-ar-bar b{ font-size:16px; }
-
-/* ===== group F ===== */
-/* group F integrator */
-.gf-check{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
-.gf-check:first-of-type{border-top:0}
-.gf-check input{width:20px;height:20px;accent-color:var(--green-700)}
-.gf-feat-ic{display:inline-flex;width:22px;height:22px;flex:none;color:var(--ink)}
-.gf-feat-ic svg{width:22px;height:22px}
-#gfFlashEntry h3 svg,#gfMuhasabaEntry h3 svg{width:22px;height:22px;vertical-align:-4px}
-.tile .ic svg{width:26px;height:26px}
-
-</style>
-<style>/* v1.0.5: table fit + no sideways pan (moved out of contrast comment) */
-/* v1.0.4 (Khalilur 2026-12-14): every table fits ONE display width —
-   no horizontal scrolling. Fixed layout + small padding/font. */
-table{ max-width:100%; }
-.ptable,.ramtable,.caltable,.qs-table,.rakat{ width:100% !important; max-width:100%; table-layout:fixed; }
-.ptable th,.ptable td{ padding:8px 6px; overflow-wrap:break-word; }
-body .ramtable th,body .ramtable td{ padding:5px 2px !important; font-size:12px !important; white-space:normal; text-align:center; overflow-wrap:break-word; }
-body .ramtable thead th{ font-size:11.5px !important; line-height:1.25; }
-.ramtable th:nth-child(1),.ramtable td:nth-child(1){ width:11%; }
-.ramtable th:nth-child(2),.ramtable td:nth-child(2){ width:19%; }
-.ramtable th:nth-child(3),.ramtable td:nth-child(3){ width:17%; }
-.ramtable th:nth-child(4),.ramtable td:nth-child(4){ width:17%; }
-.ramtable th:nth-child(5),.ramtable td:nth-child(5){ width:18%; }
-.ramtable th:nth-child(6),.ramtable td:nth-child(6){ width:18%; }
-body .rtog{ width:100%; max-width:100%; padding:4px 1px !important; font-size:11.5px !important; white-space:nowrap; box-sizing:border-box; }
-#ramadanCalWrap{ overflow-x:hidden !important; max-width:100%; }
-body .caltable th,body .caltable td{ padding:3px 1px !important; font-size:10px !important; white-space:normal; overflow-wrap:break-word; }
-body .caltable thead th{ font-size:9px !important; line-height:1.2; }
-body .qs-table th,body .qs-table td{ padding:5px 3px; font-size:12.5px; overflow-wrap:break-word; }
-body .rakat th,body .rakat td{ padding:6px 3px; font-size:13px; overflow-wrap:break-word; }
-.gc-scroll{ overflow-x:hidden; max-width:100%; }
-
-/* v1.0.4: no page can be pushed sideways (Khalilur: hadith page pan) */
-html,body{ max-width:100vw; overflow-x:hidden; overscroll-behavior-x:none; }
-@supports (overflow-x:clip){ html,body{ overflow-x:clip; } }
-body{ position:relative; }
-.wrap,main,section.view,.subview,footer,nav.tabs{ max-width:100%; }
-img,video,canvas,iframe,svg{ max-width:100%; }
-pre{ white-space:pre-wrap; overflow-wrap:anywhere; }
-.hcard,.card,.sitem,.krow,details.acc .body{ overflow-wrap:break-word; }
-.hcard a,.card a,p a{ overflow-wrap:anywhere; }
-table{ max-width:100%; }
-select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
-.tilallbar{ height:12px; border-radius:999px; background:rgba(127,127,127,.25); overflow:hidden; margin:8px 0; }
-.tilallbar>i{ display:block; height:100%; width:0; background:var(--gold,#c9a227); transition:width .3s; }
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <div class="hero-in">
-    <div class="topbar">
-      <span class="date-chip" id="topDateChip">…</span>
-      <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / বেগুনি / মেরুন / সবুজ / কফি"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
-      <span class="top-right">
-        <span class="loc-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
-          <select id="homeCitySel" aria-label="লোকেশন বেছে নিন — জায়গা বদলালে সময়সূচি বদলে যাবে"></select>
-        </span>
-      </span>
-    </div>
-    <div class="hijri-banner">
-      <div class="hb-main" id="hijriBig">…</div>
-      <div class="hb-sub" id="hijriSub">…</div>
-      
-    </div>
-    <div class="waqt-card">
-      <div class="nh-dots" aria-hidden="true"></div>
-      <svg class="nh-medal" width="190" height="190" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="1.4" aria-hidden="true"><path d="M50 4 L61 28 L86 20 L72 42 L96 50 L72 58 L86 80 L61 72 L50 96 L39 72 L14 80 L28 58 L4 50 L28 42 L14 20 L39 28 Z"/></svg>
-      <svg class="nh-mosque" height="52" viewBox="0 0 390 52" preserveAspectRatio="none" fill="#180630" aria-hidden="true"><path d="M0 52 V38 H28 V26 h4 V38 H52 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 H98 V20 h3 v-6 h2 v6 h3 v18 h18 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h20 V30 h4 V18 h2 V8 h2 v10 h2 v12 h4 v8 H216 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h18 V38 h3 V20 h2 v-6 h2 v6 h3 v18 h20 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 h20 V38 h4 V26 h4 v12 h28 V52 Z"/></svg>
-      <div class="nh-in">
-        <div class="wq-top">
-          <span class="wq-live"><span class="dot"></span>চলমান</span>
-          <span class="wq-clock" id="clock">--:--:--</span>
-        </div>
-        <div class="nh-main">
-          <div class="nh-next">
-            <div class="nh-label">পরবর্তী ওয়াক্ত</div>
-            <div class="nh-name" id="wqBigName">—</div>
-            <div class="nh-sub" id="wqBigSub">—</div>
-            <div class="nh-cur"><span id="wqName">—</span> • <span id="wqEnd"></span></div>
-          </div>
-          <div class="nh-ring">
-            <svg viewBox="0 0 98 98" aria-hidden="true">
-              <circle cx="49" cy="49" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
-              <circle id="wqRingFg" cx="49" cy="49" r="42" fill="none" stroke="#E8B84B" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 49 49)"/>
-            </svg>
-            <div class="nh-ring-txt">
-              <div class="nh-ring-time" id="wqRingTime">--:--:--</div>
-              <div class="nh-ring-lab">বাকি আছে</div>
-            </div>
-          </div>
-        </div>
-        <div class="wq-bar"><i id="wqProg"></i></div>
-        <div class="wq-nafl" id="wqNafl"></div>
-      </div>
-      <span id="wqNext" hidden></span><span id="wqCd" hidden></span>
-      <span id="nextPrayerName" hidden></span><span id="nextPrayerCd" hidden></span>
-    </div>
-    <div class="hero-prayer">
-            <div class="hp-head">
-        <span class="hp-city" id="homePrayerCity"></span>
-        <button class="refresh-btn" id="refreshBtn" aria-label="সময় ও তারিখ রিফ্রেশ করুন" title="রিফ্রেশ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
-      </div>
-      <div id="homePrayerList"></div>
-      <div class="hp-loc">
-        <button type="button" id="homeGpsBtn">GPS দিয়ে আমার লোকেশন নিন</button>
-        <button type="button" id="homeSearchBtn">অন্য জায়গা খুঁজুন</button>
-      </div>
-      <p class="hp-foot"><button data-goto="prayer">তারিখ অনুযায়ী পূর্ণ সময়সূচি →</button></p>
-    </div>
-  </div>
-</header>
-
-
-
-<main class="wrap">
-
-  <!-- ================= HOME ================= -->
-  <section class="view on" id="view-home">
-    <div class="card" style="padding:14px 16px; margin-bottom:14px">
-      <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
-      <div id="globalResults"></div>
-    </div>
-    <div class="card" id="mpRamHome" style="margin-bottom:14px; display:none">
-      <h3 style="margin:0 0 4px" id="mpRamHomeTitle">রমজান</h3>
-      <p class="sub" style="margin:0" id="mpRamHomeSub"></p>
-      <details style="margin-top:10px">
-        <summary style="font-weight:700; cursor:pointer">প্রস্তুতির চেকলিস্ট</summary>
-        <div class="mp-prep" id="mpRamPrep" style="margin-top:6px"></div>
-      </details>
-    </div>
-    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">১২টি</span></h2>
-    <div class="hgrid" id="featureGridIlm"></div>
-    <h2 class="hsec hsec-seba">সেবা <span class="hchip">১২টি</span></h2>
-    <div class="hgrid" id="featureGridSeba"></div>
-    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১৬টি</span></h2>
-    <div class="hgrid" id="featureGridBibidh"></div>
-
-    <div class="daily">
-      <div class="card daily-ayah-card">
-        <h3>আজকের আয়াত</h3>
-        <p class="ar" id="dailyAyahAr">…</p>
-        <p id="dailyAyahBn"></p>
-        <p class="src" id="dailyAyahSrc"></p>
-      </div>
-      <div class="card">
-        <h3>আজকের হাদিস</h3>
-        <p class="ar" id="dailyHadithAr">…</p>
-        <p id="dailyHadithBn"></p>
-        <p class="src" id="dailyHadithSrc"></p>
+l+ZtWJOEuPoeR5dXf4qBNpAVhrwRiG15xW87zi4cMUxvejdesmiOrFoEhojTOZY+djP615rjs8RPLEFRS7VPTWi0RWABYoFoskV61g5FfPqHnu4be3UxwfPzKl30kUQWbGNYb9m7bMGcskTzgez/dlHFAnfTEPUH1+vb9TLHnk8Dn569fiLhiuee7up57BZnPodKapazV6/lSUAtc4TL6zHS+fxyRmnxxLLFtKyc5avtd2W3uNvpgJtr6P9b3gqHWetfieT6lYwBse5qTr/4rjL7mwZtt+ocCO+x4g7jgYZelGRlsBRivyBw/i5XM1BeAuWnhksN4o1vMo5LLkAX+e453KbxtjMLFwlkFAqHeHrvM9pBQ6ncIfyODFYviz3WoFKh4ntmQxi878NY75wqUMrj5lzuZ3PPwoBzdtYpEbL88yV1KhzbxXm0MRTPbZfB4vl4Oh2QftJpUKrmb9qkF7fddf+NFf5ox/+xdiWqPnuXZYEVSBHnz6Gfbc/gNiYa0F6vHuj0kkOOvOH0KxWHMtr1IKk07jDA6i425dNhQPT/DS330b14dYuZalmdCiZWGFb7Fz7Q6gZ5/bnIv0sctIX3LRfK38EEXPI7vudrTr0pol/q2l50MgpRTp445tS9ub//ZbHPzZCyxKp3Fat5NKk1i0Y+asXvULBSzdXQBTTbFQIG8haQnmXEJGaBfFA10djb18yz+y9cabGU4mSaDQdsrTs1BXqqVFr3/rg0mmasb/AIWDh8CWxVq5ZhdHtpZgOWZQnxE+BfS8B2g1pVyOLX//HV75hxsYNA5pbYipWktt2o8FfN8jvngEk0jUPDe3e3foulmY37GhHgM0m81oll1PPcPGv/4b9m54gsFkkowxuFWxf7VtnUwtWqBU8hg+aRV6jkUvE+/tKI+FVFNp0JYzZUwSNiLtAay1ZHfvYdfTz/LGHXcx+vAGnFyehek0aaVxFRi677iDbVhg4Rkfq3meVyhw+M23MKa5ZTGlbJbcvrGWlXworYMZdNkasX34pRLv/uRhCu8fqmsJh5fPkRsfZ3LHTva/upWDW18jN7oLx1oGEglSySQJpXHLYU8YHp3neehFC1h8ztk1z8vu2s3E29vJzLEybjZGH3+SRy+/EseNz385jCqv0ygWySSSod0ftPcFUCjw7Nqvc+i1bZg5wgNV9VNZcJxgGeXCRIJ4+Y0fUwqn/PjD8Mh8IJ/Ps+hTv01m5Yqa5+7buInS2DhOkwvkbbEI+w/iJOKzrqyrl8rcRVJrXG1CW3MT6jFAvSQSCVQyhevW3s6wUv2pCIqgjApWKzkonPLSveqOP5sNzcSzzcbAJd+nlEyw8stfmrNL7nhwPcb3j3TeqbH3XNdXSpF0HIYcl1gL1F9ZClnZTSOMfa3nPQAEdfMxrUmp+t40qpzTr+7wYXjbT8UHspOTLLv6Dxk58+M1z53cuYvdj24g4bpN59sVgQdMKnVk4q8VhPHeVugLAQRvmmANalhdbaNYIDcxQebcsznlL78x5/lv3X0vhR2jDKUz8wpf1JSj3+kLAfQTQc7fJ5edJHX2WZz+/VuJ1aj9AciNjbHtn/6ZpOuGegF6GAntl+KDgq46z7VVR1utKl+P+q9VVy7eBiV2fsmjWChg0ymW/NEXOekvvjFnqTbASzfeTHbbG4ykM8G+QPbDcX8j96XR83udHqgG7Wi5WQPUdy3rexSyk+SLMewMqcDKemOVSBA7/liOOvdsjr3iMhZ8/Ffqan/0iad47eZ1DCQSuKqyzcdMtjZyb8LaJ1qPhEBtZvjUk/nYbbeU5xVmCE6MJjY8TOK4ZaSWf4TY8HDdbb+//V2eueqrxHJ5UvFEyzazihKhToN2stygERoqMV66lBOvvKLlNkyM7uSxL1xJ7vU3WJhK4ZYzW1NtataPhrVftJp+SZpEiv2vbmX9Zy/mwLPPMZRMkSxnwYTGEQH0GNvuuIsHz7uAw5s2M5xKk1IqtBvP9gIyBugRdj/3PFu+fSPv3f8gSaVZkAre/G4fzX10g9CPAdC1323KmI7HrtXXaudWKdl9Y+x86mle//e7+Pn6R1ETkwwmk6S1JlFVs1Tr/1x9T5SpbevUL7lEgdB6AAVopfAmJsmNjc/8bVul8Caz4PsdrzaszJTmxsZnt69OrO9TymbJj48zuWsP41u3svf5jezduInJ7TtwfJ90IkEynSKBLqc763/zV2zN17BVGU3hwMHI5ZHUk8NLQyl2D5j0PSYTCQrpJCX/w9+LVDYo3ooB7qH3GfAt8Q7GwkVrOWwtucEMBcfB932mrpqsBwVY3+IXCvj5HF42B8USjta4boy4cYhrjYsqr09orFLVAkXgsPXJDWYoGhNs8lvVQLDtiiaWL5A8PEFGm1Csg+gEofYArtKUslm8icNHPrVZjSYYACZMc9/vmg9aKeJA6cBBPN9HzWshelB8ppXCuHFMPIFTFrdTzvAY1Vx9TrDbNMQBb/wgvp2+zq6yI7WrNXHjRKYOCEJcCgHBQ0lpQ1yZWb4XHJTbVkqZq0sA2o0i2M9/QDukNPPeh0FVvdn1kaPqbV9uvpmrKMBFYYxDipltVZV7SfAdgxB3i5YSag9gCDpBTIGd4Z2kZvl7J6js2flBrfv8KjBr/Xu+BLaqI2XSte5lVN78FUIrgAphfzBht6+aXrK1U0gKWYg0oZ0HEIROEOJyaEFoPxICCZFGQiAh0ogHECKNCECINCIAIdKE+/sAgtBmZBAsRBoJgYRIIwIQIo2EQEKkEQ8gRBoRgBBpRABCpJExgBBppBxaiDQyEyxEGhkDCJFGxgBCpBEPIEQaEYAQaUQAQqSRMYAQacQDCJFGBCBEGgmBhEgjHkCINFIKIUQa8QBCpHHm+2UTQehlxAMIkUYEIEQaEYAQaWQeQIg04gGESCMCECKNCECINDIGECKNlEIIkUZCICHSSAgkRBrxAEKkEQEIkUYEIEQaKYcWIo14ACHSiACESCMCECKNzAMIkUZKIYRIIyGQEGlEAEKkkTGAEGnEAwiRRgQgRBoJgYRIIx5AiDQiACHSiACESPP/bksjjES8IscAAAAASUVORK5CYII=" alt="Amar PDF অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
+      <div style="flex:1; min-width:0">
+        <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Amar PDF</p>
+        <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">PDF টুলস — PDF তৈরি, মার্জ, স্প্লিট ও কমপ্রেসসহ অনেকগুলো টুল, সম্পূর্ণ অফলাইন।</p>
+        <a href="https://github.com/Kholil-143/Amar-PDF/releases/latest/download/Amar-PDF.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
       </div>
     </div>
-
+    
   </section>
 
-  <!-- ================= PRAYER ================= -->
-  <section class="view" id="view-prayer">
-    <h2 class="sec">নামাজের সময়সূচি</h2>
-    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সাহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
+  <!-- ================= RAMADAN ================= -->
+  <section class="view" id="view-ramadan">
+    <h2 class="sec">রমজান ও রোজা</h2>
+    <p class="sub">সাহরি ও ইফতারের সময় নির্বাচিত জেলা অনুযায়ী হিসাব করা (সাহরি: ফজরের প্রায় ১০ মিনিট আগে শেষ — ইসলামিক ফাউন্ডেশন বাংলাদেশের সতর্কতামূলক সময় অনুযায়ী; ইফতার: মাগরিবের সময়)।</p>
+    <div class="card ramcd">
+      <p class="ramcd-lbl" id="ramCdLbl2">পবিত্র রমজান আসতে বাকি</p>
+      <div class="ramcd-big" id="ramCdBig2">…</div>
+      <p class="ramcd-sub" id="ramCdSub2"></p>
+    </div>
+    <div class="card" style="text-align:center; padding:24px 18px">
+      <p style="margin:0; color:var(--ink-2)" id="ramadanHijri">…</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px">
+        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
+          <div style="color:var(--ink-2); font-size:14px">আজকের সাহরির শেষ সময়</div>
+          <div style="font-size:30px; font-weight:700" id="sehriTime">—</div>
+        </div>
+        <div class="iftarbox" style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
+          <div style="color:var(--ink-2); font-size:14px">আজকের ইফতার</div>
+          <div style="font-size:30px; font-weight:700" id="iftarTime">—</div>
+        </div>
+      </div>
+      <p style="margin:16px 0 0; font-size:17px" id="ramadanNextLbl">পরবর্তী</p>
+      <div style="font-size:clamp(34px,8vw,46px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--green-800)" id="ramadanCd">--:--:--</div>
+      <p class="sub" style="margin-bottom:0" id="ramadanNote"></p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">পুরো রমজানের সাহরি-ইফতার ক্যালেন্ডার</h3>
+      <p class="sub" id="ramadanCalNote" style="margin:0 0 10px"></p>
+      <div id="ramadanCalWrap" style="overflow-x:hidden; max-width:100%"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">রোজা ও তারাবি ট্র্যাকার</h3>
+      <p class="sub" id="ramTrackSummary" style="margin:0"></p>
+      <p class="sub" style="margin:8px 0 0">উপরের ক্যালেন্ডারের প্রতিটি সারিতে "রোজা" ও "তারাবি" বোতামে চাপ দিয়ে হিসাব রাখুন — হিসাব আপনার ফোনেই সংরক্ষিত থাকে।</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-top:0">রোজা সম্পর্কে জরুরি কথা</h3>
+      <p>রমজানের রোজা প্রতিটি প্রাপ্তবয়স্ক, সুস্থ মুসলিমের ওপর ফরজ (সূরা আল-বাকারা: ১৮৩)। সাহরি খাওয়া সুন্নাত ও বরকতময় (সহিহ বুখারি: ১৯২৩), আর সূর্যাস্তের সঙ্গে সঙ্গে দ্রুত ইফতার করা সুন্নাত (সহিহ বুখারি: ১৯৫৭)। রোজা অবস্থায় মিথ্যা ও গুনাহের কাজ ছাড়তে না পারলে শুধু ক্ষুধা-তৃষ্ণাই সার হয় (সহিহ বুখারি: ১৯০৩)।</p>
+      <p style="margin-bottom:0">রোজার নিয়ত, সাহরি-ইফতারের দোয়া ও নফল রোজার তালিকা — সবই এই পেজের নিচের অংশে দেওয়া আছে।</p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রমজান ও রোজার হাদিস</h3>
+    <div id="ramadanHadithList"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
+    <div id="rozaDuas"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">নফল রোজার তালিকা ও ফজিলত</h3>
+    <p class="sub">ফরজ রোজার বাইরে সারা বছর যেসব নফল রোজা রাখা সুন্নাত ও মোস্তাহাব।</p>
+    <div id="rozaViewList"></div>
+  </section>
+  <!-- ================= TILAWAT ================= -->
+  <section class="view" id="view-tilawat">
+    <h2 class="sec">তিলাওয়াত — পূর্ণ সূরার অডিও</h2>
+    <p class="sub">ছয়জন ক্বারীর কণ্ঠে পূর্ণ সূরার তিলাওয়াত। উপরে থেকে ক্বারী বেছে নিন — তারপর যেকোনো সূরায় <b>শুনুন</b> চাপ দিলে অনলাইনে বাজবে, আর <b>ডাউনলোড</b> চাপ দিলে সেই সূরাটি ফোনে সেভ হয়ে যাবে, পরে ইন্টারনেট ছাড়াই শোনা যাবে।</p>
     <div class="controls">
-      <label>জেলা / শহর
-        <select id="citySel"></select>
-      </label>
-      <label>তারিখ
-        <input type="date" id="prayerDate" />
-      </label>
-      <button class="btn" id="todayBtn">আজকের তারিখ</button>
-      <button class="btn gold" id="gpsBtn" type="button">আমার লোকেশন (GPS)</button>
-      <span id="locStatus" style="font-weight:600; align-self:center"></span>
-    </div>
-    <div class="controls" style="margin-top:2px">
-      <label style="flex:1 1 240px">যেকোনো জায়গা খুঁজুন — শুধু নাম লিখলেই ওই জায়গার সময়
-        <input type="text" id="placeSearch" placeholder="যেমন: ভাঙা, নগরকান্দা, কুমিল্লা, Makkah, Dubai…" aria-label="যেকোনো জায়গার নাম লিখে খুঁজুন" />
-      </label>
-      <button class="btn gold" id="placeSearchBtn" type="button">এই জায়গার সময় দেখুন</button>
-      <span id="placeStatus" style="font-weight:600; align-self:center"></span>
-    </div>
-    <details style="margin:0 0 14px">
-      <summary style="font-weight:600; cursor:pointer">জায়গা খুঁজে না পেলে — অক্ষাংশ / দ্রাঘিমাংশ দিয়ে সেট করুন</summary>
-      <div class="controls" style="margin-top:10px">
-        <label>জায়গার নাম
-          <input type="text" id="customName" placeholder="যেমন: আমার গ্রাম" />
-        </label>
-        <label>অক্ষাংশ (Latitude)
-          <input type="number" step="any" id="customLat" placeholder="যেমন: 23.3736" />
-        </label>
-        <label>দ্রাঘিমাংশ (Longitude)
-          <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
-        </label>
-        <button class="btn" id="customApply" type="button">এই লোকেশন ব্যবহার করুন</button>
-      </div>
-      <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
-    </details>
-    <div class="card" style="padding:6px 0; overflow:hidden">
-      <table class="ptable sched">
-        <thead><tr><th>নামাজ</th><th>শুরু</th><th>শেষ</th></tr></thead>
-        <tbody id="prayerBody"></tbody>
-      </table>
-    </div>
-    <div class="card" style="padding:12px 14px; margin-top:14px; text-align:center">
-      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজ ও সাহরি-ইফতারের সময়সূচি</button>
-      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময়, সঙ্গে সাহরি ও ইফতার — বেছে নেওয়া জেলা অনুযায়ী।</p>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:14px">
-      <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
-      <table class="ptable"><tbody id="nafalBody"></tbody></table>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:12px; border-color:var(--danger)">
-      <h3 style="margin:0 0 6px; color:var(--danger)">⚠ নামাজের নিষিদ্ধ সময়</h3>
-      <p class="sub" style="margin:0 0 8px">এই সময়গুলোতে নামাজ পড়া নিষিদ্ধ/মাকরুহে তাহরিমি — সূর্যোদয়ের সময়, সূর্য ঠিক মাথার ওপরে থাকার সময় (জাওয়াল) এবং সূর্যাস্তের সময়। (সহিহ মুসলিম: ৮৩১)</p>
-      <table class="ptable"><tbody id="forbidBody"></tbody></table>
-    </div>
-    <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
-      <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
-      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সাহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম এখন অ্যাপ বন্ধ থাকলেও ঠিক ওয়াক্তের সময় বাজবে — ফোন ঘুমন্ত থাকলেও আজান শোনা যাবে। আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
-      <div id="alarmRows"></div>
-      <div class="zform" style="margin-top:14px">
-        <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
-          <select id="alarmSound">
-            <option value="azan:makkah">আজান — মক্কা (হারাম শরীফ)</option>
-            <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
-            <option value="azan:alafasy">আজান — মিশারি রাশিদ আল-আফাসি</option>
-            <option value="azan:alafasyfajr">আজান — ফজরের আজান (আল-আফাসি)</option>
-            <option value="azan:fakhry">আজান — সাবাহ ফাখরি (সিরীয় সুর)</option>
-          </select>
-        </label>
-        <label>ভলিউম
-          <input type="range" id="alarmVol" min="0" max="100" value="80" />
-        </label>
-      </div>
-      <p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="alarmTest">টেস্ট শুনুন</button><button class="btn" id="alarmStop" disabled>বন্ধ করুন</button></p>
-    </div>
-    <p class="sub" style="margin-top:12px" id="prayerNote"></p>
-  </section>
-
-  <!-- ================= PERMANENT CALENDAR (v4.1) ================= -->
-  <section class="view" id="view-calendar">
-    <h2 class="sec">স্থায়ী ক্যালেন্ডার</h2>
-    <p class="sub" id="calLocNote"></p>
-    <div class="cal-head">
-      <button type="button" class="cal-arrow" id="calPrev" aria-label="আগের মাস">‹</button>
-      <button type="button" class="cal-arrow" id="calYearPrev" aria-label="আগের বছর">«</button>
-      <span class="cal-title" id="calTitle">—</span>
-      <button type="button" class="cal-arrow" id="calYearNext" aria-label="পরের বছর">»</button>
-      <button type="button" class="cal-arrow" id="calNext" aria-label="পরের মাস">›</button>
-    </div>
-    <div class="card" style="padding:6px 0; overflow-x:hidden">
-      <div id="calBody"></div>
-    </div>
-    <p class="sub">সময়গুলো বেছে নেওয়া জেলা ও অ্যাপের দৈনন্দিন হিসাব (সতর্কতামূলক ইহতিয়াতসহ) অনুযায়ী — তাই প্রতিদিনের সময়সূচির সঙ্গে মিলে যায়। জেলা বদলাতে নামাজের সময়সূচি পেজে যান।</p>
-  </section>
-
-  <!-- ================= QURAN ================= -->
-  <section class="view" id="view-quran">
-    <div id="quranListWrap">
-      <h2 class="sec">পবিত্র কুরআন</h2>
-      <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
-      <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:14px 0 6px; box-shadow:0 4px 14px rgba(5,150,105,.14)">
-        <img src="assets/logo-hafezi-192.png" alt="Hafezi Quran অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
-        <div style="flex:1; min-width:0">
-          <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">হাফেজি কোরআন শরীফ</p>
-          <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">সম্পূর্ণ ৬১০ পৃষ্ঠার বাংলাদেশি হাফেজি ছাপা — সম্পূর্ণ অফলাইন। আমাদের আলাদা হাফেজি কোরআন অ্যাপে পাবেন।</p>
-          <a href="https://github.com/Kholil-143/Hafezi-Quran/releases/latest/download/Hafezi-Quran.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
-        </div>
-      </div>
-      <div class="qshort" role="group" aria-label="শর্টকাট">
-        <button type="button" data-qsc="tilawat"><span>🔊</span>তিলাওয়াত</button>
-        <button type="button" data-qsc="tafsir"><span>📖</span>তাফসীর</button>
-        <button type="button" data-qsc="search"><span>🔍</span>অনুসন্ধান</button>
-        <button type="button" data-qsc="bookmark"><span>🔖</span>বুকমার্ক</button>
-      </div>
-      <p style="margin:10px 0 4px; font-weight:700; color:var(--gold)">কুইক লিংক</p>
-      <div class="qchips">
-        <button type="button" data-qchip="kursi">আয়াতুল কুরসী</button>
-        <button type="button" data-qchip="yasin">সূরা ইয়াসীন</button>
-        <button type="button" data-qchip="kahf">সূরা আল-কাহফ</button>
-        <button type="button" data-qchip="rahman">সূরা আর-রাহমান</button>
-        <button type="button" data-qchip="waqiah">সূরা আল-ওয়াকিয়া</button>
-        <button type="button" data-qchip="mulk">সূরা আল-মুলক</button>
-        <button type="button" data-qchip="dukhan">সূরা আদ-দুখান</button>
-        <button type="button" data-qchip="sajdah">সূরা আস-সাজদাহ</button>
-        <button type="button" data-qchip="fath">সূরা আল-ফাতহ</button>
-        <button type="button" data-qchip="naba">সূরা আন-নাবা</button>
-      </div>
-      <div class="seg" role="group" aria-label="তালিকার ধরন">
-        <button id="segSurah" aria-pressed="true">সূরা অনুযায়ী</button>
-        <button id="segJuz" aria-pressed="false" title="কুরআনের ভিতরেই ৩০ পারার তালিকা">পারা অনুযায়ী (৩০ পারা)</button>
-      </div>
-      <input class="search" type="text" id="surahSearch" placeholder="সূরা খুঁজুন — নাম বা নম্বর লিখুন…" aria-label="সূরা খুঁজুন" />
-      <div class="slist" id="surahList"><p class="loadmsg">কুরআনের তথ্য লোড হচ্ছে…</p></div>
-      <div class="slist hidden" id="juzList"></div>
-    </div>
-    <div id="readerWrap" class="hidden">
-      <div class="reader-head">
-        <button class="btn ghost" id="readerBack">← তালিকায় ফিরুন</button>
-        <h3 id="readerTitle"></h3>
-        <button class="btn gold" id="playAllBtn">▶ পুরো অংশ শুনুন</button>
-        <button class="btn ghost" id="bookmarkBtn">🔖 বুকমার্ক করুন</button>
-        <label style="display:flex; align-items:center; gap:7px; font-weight:600; font-size:14.5px">ক্বারী:
-          <select id="reciterSel" aria-label="ক্বারী বাছাই করুন">
-            <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
-            <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
-            <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
-            <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
-            <option value="ar.mahermuaiqly">মাহের আল-মুয়াইকলি</option>
-            <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
-          </select>
-        </label>
-      </div>
-      <p class="sub" id="readerMeta" style="margin-bottom:0"></p>
-      <div class="card" style="margin-top:10px">
-        <div id="readerBody"></div>
-      </div>
-      <div class="reader-head" style="margin-top:14px">
-        <button class="btn ghost" id="prevPartBtn">← আগেরটি</button>
-        <span style="flex:1"></span>
-        <button class="btn" id="nextPartBtn">পরেরটি →</button>
-      </div>
-    </div>
-  </section>
-
-  
-  <!-- ================= HADITH ================= -->
-  <section class="view" id="view-hadith">
-    <h2 class="sec">হাদিস ভান্ডার</h2>
-    <p class="sub">সহিহ হাদিস — আরবি পাঠ, বাংলা অর্থ ও পূর্ণ সূত্রসহ।</p>
-    <input class="search" type="text" id="hadithSearch" placeholder="হাদিস খুঁজুন…" aria-label="হাদিস খুঁজুন" />
-    <div id="hadithList"></div>
-    <h3 class="sec" style="margin-top:28px">বড় হাদিসের কিতাবসমূহ — হাজার হাজার হাদিস</h3>
-    <p class="sub">আটটি প্রসিদ্ধ হাদিসের কিতাবের পূর্ণ বাংলা অনুবাদ — অধ্যায় অনুযায়ী পড়ুন বা খুঁজুন। সব কিতাব অ্যাপের ভেতরেই আছে, তাই ইন্টারনেট ছাড়াই পড়া যাবে।</p>
-    <div class="controls">
-      <label>কিতাব
-        <select id="hbBookSel">
-          <option value="ben-bukhari">সহিহ বুখারি</option>
-          <option value="ben-muslim">সহিহ মুসলিম</option>
-          <option value="ben-abudawud">সুনানে আবু দাউদ</option>
-          <option value="ben-tirmidhi">সুনানে তিরমিযি</option>
-          <option value="ben-nasai">সুনানে নাসায়ি</option>
-          <option value="ben-ibnmajah">সুনানে ইবনে মাজাহ</option>
-          <option value="ben-malik">মুয়াত্তা মালিক</option>
-          <option value="ben-nawawi">আরবাইন নববী (চল্লিশ হাদিস)</option>
+      <label>ক্বারী
+        <select id="tilReciter">
+          <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
+          <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
+          <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
+          <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
+          <option value="ar.mahermuaiqly" selected>মাহের আল-মুয়াইকলি</option>
+          <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
         </select>
       </label>
-      <label>অধ্যায়
-        <select id="hbSecSel"><option value="">সব অধ্যায়</option></select>
-      </label>
     </div>
-    <input class="search" type="text" id="hbSearch" placeholder="এই কিতাবে হাদিস খুঁজুন…" aria-label="কিতাবে হাদিস খুঁজুন" />
-    <p class="sub" id="hbStatus"></p>
-    <div id="hbList"></div>
-    <button class="btn ghost" id="hbMore" style="display:none; width:100%; margin-top:10px">আরও হাদিস দেখুন</button>
+    <div class="card" id="tilAllCard" style="margin:10px 0">
+      <b>সব সূরা একসাথে ডাউনলোড</b>
+      <p class="sub" id="tilAllInfo" style="margin:4px 0">নির্বাচিত ক্বারীর সব ১১৪ সূরা এক ক্লিকে ফোনে সেভ করুন — পরে ইন্টারনেট ছাড়াই শোনা যাবে।</p>
+      <div class="tilallbar hidden" id="tilAllBarWrap"><i id="tilAllBar"></i></div>
+      <p class="sub hidden" id="tilAllStatus" style="margin:4px 0"></p>
+      <p class="sub hidden" id="tilAllFailed" style="margin:4px 0"></p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
+        <button class="btn gold" id="tilAllBtn" type="button">⬇ সব সূরা ডাউনলোড করুন</button>
+        <button class="btn hidden" id="tilAllCancel" type="button">বাতিল করুন</button>
+        <button class="btn hidden" id="tilAllRetry" type="button">ব্যর্থগুলো আবার চেষ্টা করুন</button>
+      </div>
+      <p class="sub" style="margin:6px 0 0">ডাউনলোড চলাকালে অন্য পেজে গেলেও চলতে থাকবে; অ্যাপ পুরোপুরি বন্ধ করলে থেমে যাবে — আবার এসে একই বোতাম চাপলেই বাকিগুলো থেকে শুরু হবে, হয়ে যাওয়াগুলো আবার নামবে না।</p>
+    </div>
+    <input class="search" type="text" id="tilSearch" placeholder="সূরা খুঁজুন…" aria-label="সূরা খুঁজুন" />
+    <div class="slist" id="tilList"><p class="loadmsg">তালিকা লোড হচ্ছে…</p></div>
   </section>
 
-  <!-- ================= DUA ================= -->
-  <section class="view" id="view-dua">
-    <h2 class="sec">দৈনন্দিন ও মাসনুন দোয়া</h2>
-    <p class="sub">ঘুম, খাবার, ঘর থেকে বের হওয়া থেকে শুরু করে বিপদ-আপদের দোয়া — আরবি, বাংলা অর্থ ও সূত্রসহ। যেসব দোয়া নির্দিষ্ট সংখ্যায় পড়তে হয়, সেগুলোর সংখ্যা দেওয়া আছে।</p>
-    <input class="search" type="text" id="duaSearch" placeholder="দোয়া খুঁজুন…" aria-label="দোয়া খুঁজুন" />
-    <div id="duaList"></div>
+  <!-- ================= KITAB ================= -->
+  <section class="view" id="view-kitab">
+    <div id="kitabListWrap">
+      <h2 class="sec">কিতাব — ইসলামিক বইয়ের ভান্ডার</h2>
+      <p class="sub">কওমি মাদরাসার পাঠ্য ও প্রসিদ্ধ ইসলামিক কিতাব — পাশের ডাউনলোড বোতামে চাপ দিলে বইটির PDF ফোনের Downloads ফোল্ডারে ডাউনলোড হবে।</p>
+      <div class="seg" role="group" aria-label="কিতাবের তালিকা">
+        <button type="button" data-ktab="all" aria-pressed="true">সকল</button>
+        <button type="button" data-ktab="offline" aria-pressed="false">অফলাইন</button>
+        
+      </div>
+      <select id="kitabAuthor" class="search" style="margin-top:10px" aria-label="লেখক অনুযায়ী ছাঁকুন"></select>
+      <input class="search" type="text" id="kitabSearch" placeholder="কিতাব খুঁজুন…" aria-label="কিতাব খুঁজুন" />
+      <div id="kitabList"></div>
+    </div>
+    <div id="kitabReader" class="hidden">
+      <button class="btn ghost" id="kitabBackBtn" type="button">← বইয়ের তালিকায় ফিরুন</button>
+      <h3 id="kitabReaderTitle" style="margin:12px 0 4px"></h3>
+      <div id="kitabVolChips" style="display:flex; flex-wrap:wrap; gap:8px; margin:8px 0"></div>
+      <div class="card" style="text-align:center; padding:12px">
+        <img id="kitabPageImg" alt="কিতাবের পৃষ্ঠা" style="max-width:100%; height:auto; border-radius:8px" />
+        <p class="loadmsg" id="kitabPageMsg">পৃষ্ঠা লোড হচ্ছে…</p>
+        <div id="kitabFallback" class="hidden">
+          <p class="sub">এই খণ্ডটি অ্যাপের ভেতরে লোড করা যায়নি।</p>
+          <p><a class="btn" id="kitabExtLink" href="#" target="_blank" rel="noopener">ব্রাউজারে খুলুন</a></p>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap">
+        
+        <span id="kitabPageInfo" style="font-weight:700"></span>
+        
+      </div>
+      <p style="display:flex; gap:8px; align-items:center; margin-top:10px">
+        <input class="search" type="number" id="kitabJump" placeholder="পৃষ্ঠা নম্বর লিখুন" style="flex:1" aria-label="পৃষ্ঠা নম্বর" />
+        <button class="btn ghost" id="kitabJumpBtn" type="button">যান</button>
+      </p>
+    </div>
   </section>
 
-  <!-- ================= QIBLA ================= -->
-  <section class="view" id="view-qibla">
-    <h2 class="sec">কিবলা নির্ণয়</h2>
-    <p class="sub">আপনার অবস্থান থেকে পবিত্র কাবা শরিফের দিক। ফোনের কম্পাস চালু করলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</p>
-    <div class="qibla-flex">
-      <div class="card">
-        <div class="compass" aria-label="কিবলা কম্পাস">
-          <div class="ring"></div>
-          <div class="dial" id="compassDial">
-            <svg id="dialTicks" viewBox="0 0 100 100" aria-hidden="true"></svg>
-            <span class="dir">উত্তর</span><span class="dir e">পূর্ব</span><span class="dir s">দক্ষিণ</span><span class="dir w">পশ্চিম</span>
-          </div>
-          <div class="needle" id="qiblaNeedle"></
+  <!-- ================= PROBONDHO ================= -->
+  <section class="view" id="view-probondho">
+    <h2 class="sec">প্রবন্ধ — ইসলামিক রচনাবলি</h2>
+    <p class="sub">ঈমান, আমল ও চরিত্র নিয়ে সংক্ষিপ্ত প্রবন্ধ। যেকোনো শিরোনামে চাপ দিলে পুরো লেখা খুলবে।</p>
+    <div id="articleList"></div>
+  </section>
+
+  <!-- ================= QURAN SHIKKHA ================= -->
+  <section class="view" id="view-qshikkha">
+    <h2 class="sec">কুরআন শিক্ষা — হরফ ও তাজবীদ</h2>
+    <p class="sub">শূন্য থেকে কুরআন পড়া শেখার প্রথম ধাপ: আরবি হরফ চেনা, মাখরাজ ও তাজবীদের মূল নিয়ম। এরপর একজন শিক্ষকের কাছে সহিহ তিলাওয়াত শেখা সবচেয়ে উত্তম।</p>
+    <div class="card" style="padding:12px 14px; margin-bottom:6px">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+        <b>📈 আমার অগ্রগতি</b><span class="sub" id="qsProgressText" style="margin:0"></span>
+      </div>
+      <div style="height:8px; border-radius:99px; background:var(--line); margin-top:8px; overflow:hidden"><div id="qsProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #2e7d5f, #c9a24b); border-radius:99px"></div></div>
+      <p class="sub" style="margin:8px 0 0">নিচের ৯টি ধাপ একে একে শেষ করুন। প্রতিটি ধাপ শেখা হয়ে গেলে ধাপের পাশের "শেখা শেষ" ঘরে টিক দিন — অগ্রগতি এই ফোনেই সংরক্ষিত থাকবে।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ১: হরফ পরিচিতি ও মাখরাজ</h3><label class="qs-done"><input type="checkbox" data-qs-step="1"> শেখা শেষ</label></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">আরবি হরফ — ২৯টি</h3>
+    <div class="names" id="letterGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+    <p class="sub" style="margin-top:14px"><b>হরফের জোড়া আকার:</b> শব্দে অবস্থান অনুযায়ী বেশিরভাগ হরফের আকার বদলায়। নিচে প্রতিটি হরফের আলাদা, শব্দের শুরুতে, মাঝখানে ও শেষের আকার দেওয়া হলো। মনে রাখুন: ا د ذ ر ز و — এই হরফগুলো পরের হরফের সঙ্গে মিলে না, শুধু আগের হরফের সঙ্গে যুক্ত হয়।</p>
+    <div id="letterForms"></div>
+    <div class="card" style="padding:12px 14px">
+      <b>মাখরাজ (উচ্চারণের স্থান)</b>
+      <p style="margin:6px 0 0">প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ, প্রধান পাঁচটি অঞ্চলে ভাগ করা: <b>হলক (গলা)</b>, <b>লিসান (জিহ্বা)</b>, <b>শাফাতান (দুই ঠোঁট)</b>, <b>খাইশুম (নাকের ভেতর)</b> ও <b>জাওফ (মুখের খালি জায়গা)</b>। উদাহরণ: <span class="qs-ar">ع</span> ও <span class="qs-ar">ح</span> গলার মাঝখান থেকে, <span class="qs-ar">ق</span> জিহ্বার গোড়া থেকে, <span class="qs-ar">ك</span> জিহ্বার গোড়ার সামনের অংশ থেকে, <span class="qs-ar">ب</span> <span class="qs-ar">م</span> <span class="qs-ar">و</span> ঠোঁট থেকে উচ্চারিত হয়। মাখরাজ নির্ভুল করা মুখে মুখে শিক্ষকের কাছে শেখাই সবচেয়ে ভালো উপায়।</p>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>মাখরাজের বিস্তারিত ছক (১৭টি)</b>
+      <table class="qs-table"><thead><tr><th>অঞ্চল</th><th>মাখরাজ ও হরফ</th><th>উচ্চারণের ধরন</th></tr></thead><tbody>
+      <tr><td>জাওফ (মুখের খালি জায়গা)</td><td><span class="qs-ar">ا و ي</span> (মাদ্দের হরফ)</td><td>মুখের ভেতরের খালি জায়গা থেকে আওয়াজ বেরিয়ে আসে</td></tr>
+      <tr><td>হলক (গলা) — শেষভাগ</td><td><span class="qs-ar">ء ه</span></td><td>গলার একদম ভেতর (বুকের দিক) থেকে</td></tr>
+      <tr><td>হলক — মাঝখান</td><td><span class="qs-ar">ع ح</span></td><td>গলার মাঝখান চেপে</td></tr>
+      <tr><td>হলক — অগ্রভাগ</td><td><span class="qs-ar">غ خ</span></td><td>গলার মুখের দিকের অংশ থেকে</td></tr>
+      <tr><td>লিসান (জিহ্বা) — গোড়া</td><td><span class="qs-ar">ق</span></td><td>জিহ্বার গোড়া তালুর সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — গোড়ার সামনে</td><td><span class="qs-ar">ك</span></td><td>ক্বাফের মাখরাজের সামান্য সামনে</td></tr>
+      <tr><td>লিসান — মাঝখান</td><td><span class="qs-ar">ج ش ي</span></td><td>জিহ্বার মাঝখান তালুর সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — এক কিনারা</td><td><span class="qs-ar">ض</span></td><td>জিহ্বার এক পাশ ওপরের মাড়ির দাঁতের সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — অগ্রভাগের কিনারা</td><td><span class="qs-ar">ل</span></td><td>জিহ্বার অগ্রভাগের প্রশস্ত কিনারা মাড়ির সঙ্গে লেগে</td></tr>
+      <tr><td>লিসান — ডগা</td><td><span class="qs-ar">ن</span></td><td>জিহ্বার ডগা মাড়িতে লেগে, সঙ্গে গুন্নাহ</td></tr>
+      <tr><td>লিসান — ডগার পেছনে</td><td><span class="qs-ar">ر</span></td><td>জিহ্বার ডগার পেছনের অংশ তালুর দিকে</td></tr>
+      <tr><td>লিসান — ডগা ও দাঁতের গোড়া</td><td><span class="qs-ar">ت د ط</span></td><td>জিহ্বার ডগা সামনের দাঁতের গোড়ায় লেগে</td></tr>
+      <tr><td>লিসান — ডগা ও দাঁতের ফাঁক</td><td><span class="qs-ar">س ص ز</span></td><td>শীষধ্বনির মতো আওয়াজে</td></tr>
+      <tr><td>লিসান — ডগা ও দাঁতের কিনারা</td><td><span class="qs-ar">ث ذ ظ</span></td><td>জিহ্বার ডগা সামনের দাঁতের কিনারা ছুঁয়ে</td></tr>
+      <tr><td>শাফাতান (ঠোঁট) — নিচের ঠোঁট</td><td><span class="qs-ar">ف</span></td><td>নিচের ঠোঁট ওপরের সামনের দাঁতের সঙ্গে লেগে</td></tr>
+      <tr><td>শাফাতান — দুই ঠোঁট</td><td><span class="qs-ar">ب م و</span></td><td>দুই ঠোঁট মিলিয়ে (মিমে সঙ্গে গুন্নাহ)</td></tr>
+      <tr><td>খাইশুম (নাকের ভেতর)</td><td>গুন্নাহ</td><td>নুন ও মিমের নাকের আওয়াজ এখান থেকে আসে</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>সতর্কতা — কাছাকাছি হরফের জোড়া:</b> বাংলাভাষীদের সবচেয়ে বেশি ভুল হয় এই জোড়াগুলোতে: <span class="qs-ar">ث س ص</span> (ছা/সিন/সাদ), <span class="qs-ar">ت ط</span> (তা/ত্বা), <span class="qs-ar">ذ ز ظ</span> (যাল/যা/যোয়া), <span class="qs-ar">ح ه</span> (হা/হা), <span class="qs-ar">ع ء</span> (আইন/হামজা), <span class="qs-ar">ق ك</span> (ক্বাফ/কাফ)। প্রতিটি জোড়া আলাদা করে বারবার অনুশীলন করুন।</p>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>হরফে মুকাত্তায়াত (বিচ্ছিন্ন হরফ)</b>
+      <p style="margin:6px 0 0">কিছু সূরার শুরুতে এমন হরফ আছে, যেগুলো জোড়া না লাগিয়ে প্রতিটি হরফের নাম ধরে আলাদা আলাদা পড়া হয়: <span class="qs-ar">الم</span> (আলিফ-লাম-মিম — সূরা আল-বাকারার শুরু), <span class="qs-ar">يس</span> (ইয়া-সিন), <span class="qs-ar">طه</span> (ত্বা-হা), <span class="qs-ar">حم</span> (হা-মিম), <span class="qs-ar">كهيعص</span> (কাফ-হা-ইয়া-আইন-সাদ — সূরা মারইয়াম)। এগুলোর প্রকৃত অর্থ আল্লাহই ভালো জানেন; আমাদের কাজ শুধু সঠিকভাবে পড়া।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ২: হরকত (জবর, জের, পেশ)</h3><label class="qs-done"><input type="checkbox" data-qs-step="2"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">হরফের ওপর-নিচের ছোট চিহ্নগুলোই হরকত। <b>জবর (ফাতহা)</b> — হরফের ওপরে তির্যক দাগ, উচ্চারণ "আ"-কার; <b>জের (কাসরা)</b> — হরফের নিচে তির্যক দাগ, উচ্চারণ "ই"-কার; <b>পেশ (দাম্মা)</b> — হরফের ওপরে ছোট ওয়াও-আকৃতির চিহ্ন, উচ্চারণ "উ"-কার।</p>
+      <table class="qs-table"><thead><tr><th>হরফ</th><th>জবর দিয়ে</th><th>জের দিয়ে</th><th>পেশ দিয়ে</th></tr></thead><tbody>
+        <tr><td>বা</td><td><span class="qs-ar">بَ</span> (বা)</td><td><span class="qs-ar">بِ</span> (বি)</td><td><span class="qs-ar">بُ</span> (বু)</td></tr>
+        <tr><td>তা</td><td><span class="qs-ar">تَ</span> (তা)</td><td><span class="qs-ar">تِ</span> (তি)</td><td><span class="qs-ar">تُ</span> (তু)</td></tr>
+        <tr><td>নুন</td><td><span class="qs-ar">نَ</span> (না)</td><td><span class="qs-ar">نِ</span> (নি)</td><td><span class="qs-ar">نُ</span> (নু)</td></tr>
+        <tr><td>মিম</td><td><span class="qs-ar">مَ</span> (মা)</td><td><span class="qs-ar">مِ</span> (মি)</td><td><span class="qs-ar">مُ</span> (মু)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">মিলিত উদাহরণ: <span class="qs-ar">كَتَبَ</span> (কাতাবা — সে লিখল), <span class="qs-ar">قَرَأَ</span> (ক্বারাআ — সে পড়ল), <span class="qs-ar">عَلِمَ</span> (আলিমা — সে জানল)। প্রতিটি হরফে তিনটি হরকত দিয়ে জোরে জোরে পড়ে অনুশীলন করুন।</p>
+        <p><b>খাড়া হরকত:</b> কোথাও জবর খাড়া (লম্বালম্বি ছোট আলিফের মতো) দেওয়া থাকে — খাড়া জবর থাকলে সেই হরফ এক আলিফ পরিমাণ টেনে পড়া হয়, যেমন <span class="qs-ar">ذَٰلِكَ</span> (যা—লিকা), <span class="qs-ar">مَٰلِكِ</span> (মা—লিকি)। কোনো কোনো মুসহাফে খাড়া জের ও উল্টা পেশও একইভাবে টানার ইঙ্গিত দেয়।</p>
+        <p style="margin-bottom:0"><b>হামজার দুই রূপ:</b> <b>হামজাতুল কাত্ব</b> (<span class="qs-ar">ء</span>) সবসময় পড়া হয়। <b>হামজাতুল ওয়াসল</b> (<span class="qs-ar">ٱ</span>) শব্দের শুরুতে থাকলে পড়া হয়, কিন্তু আগের শব্দের সঙ্গে মিলিয়ে পড়লে বাদ পড়ে যায় — যেমন <span class="qs-ar">بِسْمِ ٱللَّهِ</span> পড়া হয় "বিসমিল্লাহ" (মাঝের হামজার আওয়াজ শোনা যায় না)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৩: হরফ মিলিয়ে পড়া</h3><label class="qs-done"><input type="checkbox" data-qs-step="3"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>স্তর ১ — দুই হরফের মিলন:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">بَا</span><small>বা</small></span>
+        <span class="qs-chip"><span class="qs-ar">تُو</span><small>তূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">نِي</span><small>নী</small></span>
+        <span class="qs-chip"><span class="qs-ar">يَا</span><small>ইয়া</small></span>
+        <span class="qs-chip"><span class="qs-ar">مُو</span><small>মূ</small></span>
+        <span class="qs-chip"><span class="qs-ar">سِي</span><small>সী</small></span>
+      </div>
+      <p><b>স্তর ২ — সহজ শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">كِتَاب</span><small>কিতাব — বই</small></span>
+        <span class="qs-chip"><span class="qs-ar">قَلَم</span><small>ক্বলাম — কলম</small></span>
+        <span class="qs-chip"><span class="qs-ar">بَيْت</span><small>বাইত — ঘর</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+        <span class="qs-chip"><span class="qs-ar">مَاء</span><small>মা — পানি</small></span>
+        <span class="qs-chip"><span class="qs-ar">نَار</span><small>নার — আগুন</small></span>
+        <span class="qs-chip"><span class="qs-ar">وَلَد</span><small>ওয়ালাদ — ছেলে</small></span>
+        <span class="qs-chip"><span class="qs-ar">بِنْت</span><small>বিনত — মেয়ে</small></span>
+      </div>
+      <p style="margin-bottom:0"><b>স্তর ৩ — ছোট বাক্যাংশ:</b> <span class="qs-ar">هَٰذَا كِتَابٌ</span> (হাযা কিতাবুন — এটি একটি বই), <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ — আল্লাহর নামে), <span class="qs-ar">ٱلْحَمْدُ لِلَّهِ</span> (আলহামদু লিল্লাহ — সব প্রশংসা আল্লাহর)। প্রথমে হরফ ভেঙে ভেঙে, তারপর একটানা পড়ুন।</p>
+        <p><b>বিশেষ জোড়া রূপ:</b> লাম ও আলিফ মিললে হয় <span class="qs-ar">لَا</span> (লা)। শব্দের শেষের গোল তা <span class="qs-ar">ة</span> (তায়ে মারবুতা) চালিয়ে পড়লে "ত", থামলে "হ" হয় — যেমন <span class="qs-ar">رَحْمَة</span>। শেষে <span class="qs-ar">ى</span> (আলিফে মাকসুরা) থাকলে তা আলিফের মতো পড়া হয় — যেমন <span class="qs-ar">هُدَىٰ</span> (হুদা)। আর "আল"-এর লাম পরের হরফ শামসি হলে মিলে যায় (<span class="qs-ar">الشَّمْس</span> — আশ-শামস), কামারি হলে স্পষ্ট থাকে (<span class="qs-ar">الْقَمَر</span> — আল-কামার)।</p>
+        <p><b>আরও অনুশীলন (মিশ্র শব্দ):</b></p>
+        <div class="qs-drills">
+          <span class="qs-chip"><span class="qs-ar">مَسْجِد</span><small>মসজিদ</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَعْلَمُ</span><small>ইয়া'লামু</small></span>
+          <span class="qs-chip"><span class="qs-ar">أَنْزَلَ</span><small>আনযালা</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَشْرَبُ</span><small>ইয়াশরাবু</small></span>
+          <span class="qs-chip"><span class="qs-ar">مُسْلِم</span><small>মুসলিম</small></span>
+          <span class="qs-chip"><span class="qs-ar">الْقَمَر</span><small>আল-কামার</small></span>
+          <span class="qs-chip"><span class="qs-ar">الشَّمْس</span><small>আশ-শামস</small></span>
+        </div>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৪: তানউইন, সুকুন ও তাশদিদ</h3><label class="qs-done"><input type="checkbox" data-qs-step="4"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>তানউইন (দ্বৈত হরকত):</b> হরকত দ্বিগুণ হলে শেষে "ন"-এর আওয়াজ যুক্ত হয়। দুই জবর <span class="qs-ar">كِتَابًا</span> (কিতাবান), দুই জের <span class="qs-ar">كِتَابٍ</span> (কিতাবিন), দুই পেশ <span class="qs-ar">كِتَابٌ</span> (কিতাবুন)।</p>
+      <p><b>সুকুন (জযম):</b> হরফের ওপরে ছোট চিহ্ন ( ْ ) থাকলে সেই হরফ হরকত ছাড়া, আগের হরফের সঙ্গে মিলিয়ে পড়া হয়। উদাহরণ: <span class="qs-ar">مِنْ</span> (মিন — থেকে), <span class="qs-ar">عَنْ</span> (আন — সম্পর্কে), <span class="qs-ar">قُلْ</span> (কুল — বলুন), <span class="qs-ar">لَمْ يَلِدْ</span> (লাম ইয়ালিদ — তিনি জন্ম দেননি)।</p>
+      <p style="margin-bottom:0"><b>তাশদিদ (শাদ্দা):</b> হরফের ওপরে ( ّ ) চিহ্ন থাকলে হরফটি দ্বিগুণ করে জোর দিয়ে পড়া হয় — প্রথমটি সাকিন, দ্বিতীয়টি হরকতযুক্ত। উদাহরণ: <span class="qs-ar">رَبّ</span> (রব্ব), <span class="qs-ar">إِنَّ</span> (ইন্না), <span class="qs-ar">مُحَمَّد</span> (মুহাম্মাদ)। নুন ও মিমে শাদ্দা থাকলে গুন্নাহ (নাকের আওয়াজ) করতে হয়।</p>
+        <p><b>কলকলা:</b> <span class="qs-ar">ق ط ب ج د</span> — এই পাঁচ হরফে সুকুন থাকলে (বা থামার কারণে সাকিন হলে) উচ্চারণে হালকা প্রতিধ্বনি বা ঝাঁকুনি হয়, একেই কলকলা বলে। শব্দের মাঝখানে হলে হালকা (কলকলায়ে সুগরা), শব্দের শেষে থেমে পড়লে জোরালো (কলকলায়ে কুবরা)। উদাহরণ: <span class="qs-ar">قَدْ</span> (ক্বদ), <span class="qs-ar">يَجْعَلُ</span> (ইয়াজ-আলু), <span class="qs-ar">أَحَد</span> (থামলে: আহাদ্)।</p>
+        <p style="margin-bottom:0"><b>তাশদিদের অনুশীলন:</b> <span class="qs-ar">بَّ</span> (ব্বা), <span class="qs-ar">بِّ</span> (ব্বি), <span class="qs-ar">بُّ</span> (ব্বু) — একইভাবে অন্য হরফেও শাদ্দা দিয়ে অনুশীলন করুন; যেমন <span class="qs-ar">حَقّ</span> (হাক্ক), <span class="qs-ar">شَدِيد</span> (শাদিদ)।</p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif; margin-top:22px">তাজবীদের মূল নিয়ম</h3>
+    <p class="sub">(এই সারসংক্ষেপটি ধাপ ৫, ৬ ও ৭-এর বিষয়বস্তু — বিস্তারিত ব্যাখ্যা ও আরও উদাহরণ ঠিক এর পরের ধাপগুলোতে দেওয়া আছে।)</p>
+    <div id="tajwidBody">
+      <details class="acc"><summary>নূন সাকিনা ও তানভিনের বিধান (৪টি)</summary><div class="body">
+        <p><b>১. ইজহার (স্পষ্ট করা):</b> নূন সাকিনা/তানভিনের পর حلقي হরফ (ء ه ع ح غ خ) এলে নূন স্পষ্ট উচ্চারণ হয়। উদাহরণ: مِنْ هَادٍ</p>
+        <p><b>২. ইদগাম (মিলিয়ে দেওয়া):</b> পরের হরফ (ي ر م ل و ن) হলে নূন মিলে যায়; ي م و ن-এর সঙ্গে গুন্নাহসহ, ل ر-এর সঙ্গে গুন্নাহ ছাড়া। উদাহরণ: مَنْ يَعْمَلُ</p>
+        <p><b>৩. ইকলাব (বদলে দেওয়া):</b> পরের হরফ ب হলে নূন م-এ বদলে গুন্নাহসহ পড়া হয়। উদাহরণ: مِنْ بَعْدِ</p>
+        <p><b>৪. ইখফা (গোপন করা):</b> বাকি ১৫ হরফের আগে নূন হালকা গুন্নাহসহ গোপন করে পড়া হয়। উদাহরণ: مِنْ قَبْلُ</p>
+      </div></details>
+      <details class="acc"><summary>মদ্দ (টেনে পড়া)</summary><div class="body">
+        <p>মদ্দের হরফ তিনটি: ا (আলিফ), و (ওয়াও), ي (ইয়া) — শর্ত অনুযায়ী এগুলো টেনে পড়তে হয়। <b>মদ্দে তাবিয়ি:</b> স্বাভাবিক ১ আলিফ (প্রায় ২ হরকত) টানা। <b>মদ্দে মুত্তাসিল:</b> একই শব্দে মদ্দের পর হামজা এলে ৪–৫ হরকত। <b>মদ্দে মুনফাসিল:</b> আলাদা শব্দে হামজা এলে ২–৫ হরকত। <b>মদ্দে লাজিম:</b> ৬ হরকত টানা ওয়াজিব।</p>
+      </div></details>
+      <details class="acc"><summary>ওয়াকফ (থামা) ও গুন্নাহ</summary><div class="body">
+        <p><b>গুন্নাহ:</b> নূন ও মিমের নাকের আওয়াজ — শদ্দা থাকলে (نّ مّ) এবং ইখফা-ইদগামে গুন্নাহ করতে হয়, পরিমাণ প্রায় ২ হরকত।</p>
+        <p><b>ওয়াকফের চিহ্ন:</b> مـ (থামা উত্তম/লাজিম), ط (থামা যায়), ج (থামা বা চালিয়ে যাওয়া দুটোই যায়), لا (থামবে না), صلى/قلى (চালিয়ে যাওয়া/থামা উত্তম)। আয়াতের শেষে থামাই নিয়ম।</p>
+        <p><b>মাখরাজ:</b> প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ। শিক্ষকের কাছে মুখে মুখে শেখাই এর সঠিক উপায়।</p>
+      </div></details>
+      <details class="acc"><summary>কিভাবে শুরু করবেন</summary><div class="body">
+        <ol class="steps">
+          <li>প্রথমে ২৯টি হরফ চিনুন ও প্রতিটির উচ্চারণ শিখুন (নূরানি কায়দা দিয়ে শুরু করা সবচেয়ে সহজ)।</li>
+          <li>হরকত (জবর, জের, পেশ) ও তানভিন শিখে ছোট ছোট শব্দ পড়া অনুশীলন করুন।</li>
+          <li>হরফ জোড়া দিয়ে শব্দ ও বাক্য পড়া শিখুন; প্রতিদিন অন্তত ১৫–২০ মিনিট অনুশীলন করুন।</li>
+          <li>এরপর তাজবীদের নিয়মসহ ধীরে ধীরে কুরআন পড়া শুরু করুন — প্রথমে ছোট সূরাগুলো (জুয আম্মা)।</li>
+          <li>সম্ভব হলে একজন কারি/শিক্ষকের কাছে তিলাওয়াত শুনিয়ে শুদ্ধ করুন — এটাই সহিহ শেখার পথ।</li>
+        </ol>
+      </div></details>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৫: মাদ্দের নিয়ম (বিস্তারিত)</h3><label class="qs-done"><input type="checkbox" data-qs-step="5"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">মাদ্দ মানে টেনে পড়া। মাদ্দের হরফ তিনটি: জবরের পর আলিফ, পেশের পর ওয়াও সাকিন, জেরের পর ইয়া সাকিন।</p>
+      <table class="qs-table"><thead><tr><th>মাদ্দের নাম</th><th>পরিমাণ</th><th>উদাহরণ</th></tr></thead><tbody>
+        <tr><td>মাদ্দে তাবেয়ি (আসলি)</td><td>২ হরকত (১ আলিফ)</td><td><span class="qs-ar">قَالَ</span> (ক্বা-লা), <span class="qs-ar">يَقُولُ</span> (ইয়াকূ-লু)</td></tr>
+        <tr><td>মাদ্দে মুনফাসিল</td><td>২–৫ হরকত</td><td><span class="qs-ar">يَا أَيُّهَا</span> (ইয়া— আইয়ুহা) — মাদ্দের পরের শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে মুত্তাসিল</td><td>৪–৫ হরকত</td><td><span class="qs-ar">جَاءَ</span> (জা—আ), <span class="qs-ar">سَمَاء</span> (সামা—) — একই শব্দে হামজা</td></tr>
+        <tr><td>মাদ্দে লাযিম</td><td>৬ হরকত (ওয়াজিব)</td><td><span class="qs-ar">الضَّالِّينَ</span> (আদ-দোয়া—ল্লীন) — মাদ্দের পর শাদ্দা/সুকুন</td></tr>
+        <tr><td>মাদ্দে লিন</td><td>থামলে ২–৬ হরকত</td><td><span class="qs-ar">خَوْف</span> (খাওফ), <span class="qs-ar">قُرَيْش</span> (কুরাইশ) — জবরের পর ওয়াও/ইয়া সাকিন</td></tr>
+        <tr><td>মাদ্দে আরিজ লিস-সুকুন</td><td>থামলে ২/৪/৬ হরকত</td><td><span class="qs-ar">الْعَالَمِينَ</span> — থামলে শেষ হরফ সাকিন হয়ে মাদ্দ হয়</td></tr>
+      </tbody></table>
+      <p><b>আরও অনুশীলন (চিপ ধরে ধরে পড়ুন):</b></p>
+        <div class="qs-drills">
+          <span class="qs-chip"><span class="qs-ar">قَالَ</span><small>তাবিয়ি — ২ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">شَاءَ</span><small>মুত্তাসিল — ৪–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">سُوءٌ</span><small>মুত্তাসিল — ৪–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">يَا أَيُّهَا</span><small>মুনফাসিল — ২–৫ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">الضَّالِّينَ</span><small>লাযিম — ৬ হরকত</small></span>
+          <span class="qs-chip"><span class="qs-ar">خَوْفٍ</span><small>লিন</small></span>
+          <span class="qs-chip"><span class="qs-ar">الْعَالَمِينَ</span><small>থামলে আরিজ লিস-সুকুন</small></span>
+        </div>
+        <p style="margin-bottom:0">অনুশীলন: প্রতিটি উদাহরণ ধীরে ধীরে টেনে পড়ুন — টানার পরিমাণ আঙুল গুনে মাপতে পারেন (এক হরকত ≈ একটি আঙুল ভাঁজ করার সময়)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৬: নুন সাকিন, তানউইন ও মিম সাকিনের বিধান</h3><label class="qs-done"><input type="checkbox" data-qs-step="6"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>নুন সাকিন ও তানউইনের ৪ বিধান</b> (পরের হরফ অনুযায়ী):</p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইজহার (স্পষ্ট)</td><td>গলার হরফ ء ه ع ح غ خ-এর আগে</td><td><span class="qs-ar">مِنْ هَادٍ</span> (মিন হাদিন)</td></tr>
+        <tr><td>ইদগাম (মিলিয়ে)</td><td>ي ر م ل و ن-এর আগে — ي م و ن-এ গুন্নাহসহ, ل ر-এ গুন্নাহ ছাড়া</td><td><span class="qs-ar">مَنْ يَعْمَلُ</span> (মাই ইয়া'মালু), <span class="qs-ar">مِن رَّبِّهِمْ</span> (মির রব্বিহিম)</td></tr>
+        <tr><td>ইকলাব (বদলে)</td><td>ب-এর আগে — নুন মিম হয়ে গুন্নাহসহ</td><td><span class="qs-ar">مِنْ بَعْدِ</span> (মিম বাদি)</td></tr>
+        <tr><td>ইখফা (গোপন)</td><td>বাকি ১৫ হরফের আগে — হালকা গুন্নাহসহ</td><td><span class="qs-ar">مِنْ قَبْلُ</span> (মিন ক্ববলু)</td></tr>
+      </tbody></table>
+      <p><b>মিম সাকিনের ৩ বিধান:</b></p>
+      <table class="qs-table"><thead><tr><th>বিধান</th><th>কখন</th><th>কুরআনের উদাহরণ</th></tr></thead><tbody>
+        <tr><td>ইখফা শাফাবি</td><td>পরের হরফ ب হলে — গুন্নাহসহ গোপন</td><td><span class="qs-ar">تَرْمِيهِم بِحِجَارَةٍ</span> (তারমিহিম বিহিজারাহ)</td></tr>
+        <tr><td>ইদগাম শাফাবি</td><td>পরের হরফ م হলে — মিলিয়ে গুন্নাহসহ</td><td><span class="qs-ar">لَكُم مَّا كَسَبْتُمْ</span> (লাকুম মা কাসাবতুম)</td></tr>
+        <tr><td>ইজহার শাফাবি</td><td>বাকি সব হরফের আগে স্পষ্ট — و ও ف-এর আগে বিশেষ সতর্কতা</td><td><span class="qs-ar">عَلَيْهِمْ وَلَا</span> (আলাইহিম ওয়ালা)</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0">গুন্নাহর পরিমাণ প্রায় ২ হরকত — নাকের ভেতর আওয়াজ ধরে রাখা।</p>
+        <p><b>লামের বিধান:</b> "আল্লাহ" শব্দের লাম (লাফজুল জালালা) — তার আগের হরফে জবর বা পেশ থাকলে লাম মোটা (ভারী) করে পড়া হয়, যেমন <span class="qs-ar">هُوَ ٱللَّهُ</span> (হুওয়াল্লাহ), <span class="qs-ar">عَبْدُ ٱللَّهِ</span> (আব্দুল্লাহ); আর আগে জের থাকলে পাতলা হয়, যেমন <span class="qs-ar">بِسْمِ ٱللَّهِ</span> (বিসমিল্লাহ), <span class="qs-ar">لِلَّهِ</span> (লিল্লাহ)। অন্য সব লাম স্বাভাবিক পাতলা।</p>
+        <p style="margin-bottom:0"><b>রা-এর বিধান:</b> রা-তে জবর বা পেশ থাকলে মোটা করে পড়া হয় — <span class="qs-ar">رَسُول</span> (রসূল); জের থাকলে পাতলা — <span class="qs-ar">رِزْق</span> (রিয্ক)। রা সাকিন হলে আগের হরফের হরকত দেখা হয়: আগে জবর/পেশ হলে মোটা, জের হলে পাতলা — <span class="qs-ar">فِرْعَوْن</span> (ফিরআউন — পাতলা)।</p>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৭: ওয়াকফ (থামার নিয়ম ও চিহ্ন)</h3><label class="qs-done"><input type="checkbox" data-qs-step="7"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">তিলাওয়াতের সময় সঠিক জায়গায় থামা অর্থ ঠিক রাখার জন্য জরুরি। মুসহাফে ছোট ছোট চিহ্ন দিয়ে থামার নির্দেশনা দেওয়া থাকে:</p>
+      <table class="qs-table"><thead><tr><th>চিহ্ন</th><th>অর্থ</th></tr></thead><tbody>
+        <tr><td><span class="qs-ar">م</span></td><td>ওয়াকফে লাযিম — অবশ্যই থামতে হবে, না থামলে অর্থ বদলে যেতে পারে</td></tr>
+        <tr><td><span class="qs-ar">ط</span></td><td>থামা উত্তম</td></tr>
+        <tr><td><span class="qs-ar">ج</span></td><td>থামা ও চালিয়ে যাওয়া — দুটোই জায়েজ</td></tr>
+        <tr><td><span class="qs-ar">قلى</span></td><td>থামা উত্তম (চালানোর চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">صلى</span></td><td>চালিয়ে যাওয়া উত্তম (থামার চেয়ে)</td></tr>
+        <tr><td><span class="qs-ar">لا</span></td><td>থামা যাবে না — এখানে থামলে অর্থ বিকৃত হয়</td></tr>
+      </tbody></table>
+      <p style="margin-bottom:0"><b>মূল নিয়ম:</b> আয়াতের শেষে (۝ চিহ্নে) থামাই সুন্নাত। থামার সময় শেষ হরফটি সাধারণত সাকিন করে পড়া হয়। অর্থ অসম্পূর্ণ থাকে এমন জায়গায় থামা (ওয়াকফে কাবিহ) থেকে বিরত থাকুন। শ্বাস ফুরিয়ে গেলে এমন জায়গায় থামুন যেখানে অর্থ মোটামুটি পূর্ণ, তারপর একটু পেছন থেকে আবার শুরু করুন।</p>
+    
+        <p><b>ওয়াকফের প্রকার:</b> <b>তাম (পূর্ণ)</b> — অর্থ সম্পূর্ণ, পরের অংশের সঙ্গে সম্পর্ক নেই; <b>কাফি</b> — অর্থ পূর্ণ, তবে পরের অংশের সঙ্গে সম্পর্ক আছে; <b>হাসান</b> — এখানে থামা যায়, তবে এখান থেকে আবার শুরু করা ভালো নয়; <b>কাবিহ</b> — অর্থ বিকৃত হয় এমন জায়গায় থামা (যেমন "لَا إِلَٰهَ" বলে থেমে যাওয়া) সম্পূর্ণ নিষিদ্ধ।</p>
+        <p style="margin-bottom:0"><b>থামার সময় শেষ হরফের নিয়ম:</b> শেষ হরফটি সাকিন করে থামতে হয়। শেষে তানউইনে জবর থাকলে তা আলিফে বদলে যায় — <span class="qs-ar">عَلِيمًا</span> থামলে "আলিমা"; তায়ে মারবুতা (<span class="qs-ar">ة</span>) থামলে "হা" হয়ে যায় — <span class="qs-ar">رَحْمَة</span> থামলে "রহমাহ"।</p>
+      </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৮: অনুশীলন পাঠ — শব্দ থেকে সূরা</h3><label class="qs-done"><input type="checkbox" data-qs-step="8"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0"><b>ক) কুরআনের ছোট শব্দ:</b></p>
+      <div class="qs-drills">
+        <span class="qs-chip"><span class="qs-ar">ٱقْرَأْ</span><small>ইকরা — পড়ুন!</small></span>
+        <span class="qs-chip"><span class="qs-ar">خَلَقَ</span><small>খলাক্বা — সৃষ্টি করেছেন</small></span>
+        <span class="qs-chip"><span class="qs-ar">رَبّ</span><small>রব্ব — প্রতিপালক</small></span>
+        <span class="qs-chip"><span class="qs-ar">هُدًى</span><small>হুদা — হেদায়েত</small></span>
+        <span class="qs-chip"><span class="qs-ar">نُور</span><small>নূর — আলো</small></span>
+      </div>
+      <p><b>খ) ছোট আয়াত — পড়ুন, তারপর রিডারে শুনে মিলিয়ে নিন:</b></p>
+      <p><span class="qs-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span><br><small>(ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন — সূরা আল-ফাতিহা: ৫)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 0)">🔊 সূরা আল-ফাতিহা রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ</span><br><small>(কুল হুওয়াল্লাহু আহাদ — সূরা আল-ইখলাস: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 111)">🔊 সূরা আল-ইখলাস রিডারে খুলুন</button>
+      <p style="margin-top:14px"><span class="qs-ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span><br><small>(ইন্না আ'ত্বাইনা কাল-কাওসার — সূরা আল-কাওসার: ১)</small></p>
+      <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 107)">🔊 সূরা আল-কাওসার রিডারে খুলুন</button>
+      <p style="margin:14px 0 6px"><b>গ) জুজ আম্মার ছোট সূরাগুলো একে একে পড়ুন:</b></p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px">
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 102)">সূরা আল-আসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 109)">সূরা আন-নাসর</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 112)">সূরা আল-ফালাক</button>
+        <button class="btn" type="button" onclick="showView('quran'); openReader('surah', 113)">সূরা আন-নাস</button>
+      </div>
+      <p class="sub" style="margin-bottom:0">প্রতিটি সূরা প্রথমে ধীরে ধীরে নিজে পড়ুন, তারপর রিডারের অডিও চালিয়ে শুনে শুনে নিজের পড়া মিলিয়ে নিন।</p>
+        <p style="margin-top:14px"><b>ঘ) চার সপ্তাহের নির্দেশিত পাঠ-পরিকল্পনা:</b></p>
+        <ol class="steps">
+          <li><b>সপ্তাহ ১:</b> প্রতিদিন সূরা আল-ফাতিহা ও আল-ইখলাস — ধীরে ধীরে, প্রয়োজনে হরফ ভেঙে ভেঙে।</li>
+          <li><b>সপ্তাহ ২:</b> আল-ফালাক, আন-নাস ও আল-কাওসার — তাজবীদের চিহ্নগুলো খেয়াল করে পড়ুন।</li>
+          <li><b>সপ্তাহ ৩:</b> আল-আসর, আন-নাসর, আল-কাফিরুন ও আল-ফিল — গতি সামান্য বাড়িয়ে।</li>
+          <li><b>সপ্তাহ ৪:</b> জুজ আম্মার বাকি ছোট সূরাগুলো (আল-হুমাজা, কুরাইশ, আল-মাউন, আল-কাউসার পুনরায়) একে একে; প্রতিটি সূরা অন্তত তিনবার করে পড়ুন।</li>
+        </ol>
+    </div>
+    <div class="card" style="padding:12px 14px; border-color:var(--gold)">
+      <b>🎓 এবার পূর্ণ কুরআন শরীফ</b>
+      <p style="margin:6px 0 10px">ছোট সূরাগুলো সাবলীল হলে আপনি পূর্ণ কুরআন পড়ার জন্য তৈরি। অ্যাপের কুরআন রিডারে হাফেজি পৃষ্ঠা অনুযায়ী পুরো কুরআন শরীফ পড়তে পারবেন — প্রতিদিন নির্দিষ্ট কয়েক পৃষ্ঠা করে পড়ে এগিয়ে যান।</p>
+      <button class="btn gold" type="button" onclick="showView('quran')">📖 কুরআন (হাফেজি পৃষ্ঠা) রিডারে যান</button>
+    </div>
+    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ৯: অগ্রগতি যাচাই</h3><label class="qs-done"><input type="checkbox" data-qs-step="9"> শেখা শেষ</label></div>
+    <div class="card" style="padding:12px 14px">
+      <p style="margin-top:0">প্রতিটি ধাপ শেষ করে উপরের "শেখা শেষ" ঘরে টিক দিয়েছেন তো? এই পেজের একদম ওপরে আপনার মোট অগ্রগতি দেখা যাবে। সব ধাপ সম্পন্ন হলে নিজেকে পরীক্ষা করুন: জুজ আম্মার যেকোনো ছোট সূরা না দেখে-শুনে নিজে পড়তে পারছেন কিনা।</p>
+      <p>সবচেয়ে গুরুত্বপূর্ণ কথা: এই পাঠ শুধু শুরু। সহিহ তিলাওয়াতের জন্য একজন যোগ্য কারি/শিক্ষকের কাছে নিয়মিত তিলাওয়াত শুনিয়ে যাচাই করানো অপরিহার্য — মাখরাজ ও তাজবীদের সূক্ষ্ম ভুল নিজে ধরা কঠিন।</p>
+      <button class="btn" type="button" id="qsReset">↺ অগ্রগতি মুছে আবার শুরু করুন</button>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:12px">
+      <b>📗 হিফজ (মুখস্থ) করার সহজ পদ্ধতি</b>
+      <p style="margin:6px 0 0">পড়া শেখার পর মুখস্থ শুরু করুন ছোট সূরা দিয়ে — জুজ আম্মা থেকে। মাদরাসায় যুগ যুগ ধরে চলে আসা কার্যকর পদ্ধতিটি হলো <b>সবক – সবকি – মঞ্জিল</b>:</p>
+      <ol class="steps">
+        <li><b>সবক (নতুন পাঠ):</b> প্রতিদিন নির্দিষ্ট অল্প অংশ (যেমন ৩–৫ আয়াত) নতুন মুখস্থ করুন। প্রথমে আয়াতটি ১০–১৫ বার দেখে দেখে পড়ুন, তারপর না দেখে বলার চেষ্টা করুন; আটকে গেলে আবার দেখে নিন। প্রতিটি নতুন আয়াত আগের আয়াতের সঙ্গে জুড়ে পড়ুন।</li>
+        <li><b>সবকি (সাত সবক):</b> গত সাত দিনে শেখা অংশটুকু প্রতিদিন একবার করে পড়ে/শুনিয়ে নিন — এতে নতুন পাঠ পাকাপোক্ত হয়।</li>
+        <li><b>মঞ্জিল (পুরনো পাঠ):</b> আগে মুখস্থ করা অংশ থেকে প্রতিদিন নির্দিষ্ট পরিমাণ (যেমন ১ পৃষ্ঠা) তিলাওয়াত করুন, যাতে পুরনো হিফজ ভুলে না যান।</li>
+      </ol>
+      <p><b>সহায়ক অভ্যাস:</b> ফজরের পরের সময় মুখস্থের জন্য সবচেয়ে উপযোগী। একই অংশের তিলাওয়াত বারবার শুনুন — অ্যাপের তিলাওয়াত অংশে প্রতিটি সূরার অডিও আছে; শুনে শুনে মুখস্থ অনেক সহজ হয়। মুখস্থ করা আয়াতগুলো নামাজে পড়ুন। রাসূলুল্লাহ ﷺ বলেছেন: "তোমরা কুরআনের নিয়মিত যত্ন (আবৃত্তি) করো; যাঁর হাতে আমার প্রাণ তাঁর শপথ — এটি বাঁধন থেকে ছুটে যাওয়া উটের চেয়েও দ্রুত ছুটে যায়" (সহিহ বুখারি: ৫০৩৩)। তাই নিয়মিত পুনরাবৃত্তিই হিফজ ধরে রাখার একমাত্র উপায়।</p>
+      <p style="margin-bottom:0">ছোট লক্ষ্য নিন — প্রতিদিন অল্প অল্প করে এগোনোই টেকসই। সম্ভব হলে একজন হাফেজ/শিক্ষকের কাছে নিয়মিত শুনিয়ে যাচাই করান।</p>
+    </div>
+  </section>
+
+  <!-- ================= TALEEM ================= -->
+  <section class="view" id="view-taleem">
+    <h2 class="sec">তালিম — দৈনন্দিন দ্বীনি পাঠ</h2>
+    <p class="sub">প্রতিদিনের ছোট্ট একটি তালিম — কুরআনের আয়াত বা হাদিসের আলোকে জীবনঘনিষ্ঠ শিক্ষা। পরিবারের সবাই মিলে পড়ার অভ্যাস করুন।</p>
+    <div id="taleemToday"></div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">সব তালিমের তালিকা</h3>
+    <div id="taleemList"></div>
+  </section>
+
+  <!-- ================= AMAL TRACKER ================= -->
+  <section class="view" id="view-amal">
+    <h2 class="sec">আমল ট্র্যাকার</h2>
+    <p class="sub">প্রতিদিনের আমলের হিসাব রাখুন — নামাজ, রোজা, কুরআন তিলাওয়াত, যিকির, সদকা ও তাহাজ্জুদ। (হিসাব প্রতিদিন নতুন করে শুরু হয়।)</p>
+    <div class="card" id="amalBody"></div>
+  </section>
+
+
+  <!-- ================= SUNNAH ================= -->
+  <section class="view" id="view-sunnah">
+    <h2 class="sec">সুন্নাহ — দৈনন্দিন সুন্নাহ আমল</h2>
+    <p class="sub">রাসূলুল্লাহ ﷺ-এর দৈনন্দিন জীবনের সুন্নাহগুলো — ছোট ছোট আমল, অথচ সওয়াব অসীম।</p>
+    <div id="sunnahList"></div>
+  </section>
+
+  <!-- ================= MY MOSQUE ================= -->
+  <section class="view" id="view-mymosque">
+    <h2 class="sec">আমার মসজিদ</h2>
+    <p class="sub">নিজের মহল্লার মসজিদের নাম ও জামাতের সময় লিখে রাখুন — জামাত ধরতে সুবিধা হবে। এখানে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা দিয়ে জানিয়ে দেওয়া হবে। (তথ্য স্থায়ীভাবে সংরক্ষিত থাকবে।)</p>
+    <div class="card">
+      <div class="tk-row" style="border-top:0; padding-top:0">
+        <span class="nm">জামাতের রিমাইন্ডার<span class="sub" style="display:block; font-weight:400; margin-top:3px">অন থাকলে নিচে সেভ করা সময় অনুযায়ী প্রতিটা জামাতের <span class="mmLeadVal">৫</span> মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে। ডিফল্টভাবে এটি বন্ধ থাকে।</span></span>
+        <button class="tk" id="mmReminderBtn" aria-pressed="false">রিমাইন্ডার অফ</button>
+      </div>
+      <div class="zform" style="margin-top:12px">
+        <label>মসজিদের নাম<input type="text" id="mmName" placeholder="যেমন: বায়তুল আমান জামে মসজিদ" /></label>
+        <label>এলাকা / ঠিকানা<input type="text" id="mmArea" placeholder="যেমন: মিরপুর ১০, ঢাকা" /></label>
+        <label>ফজর জামাত<input type="time" id="mmFajr" /></label>
+        <label>যোহর জামাত<input type="time" id="mmDhuhr" /></label>
+        <label>আসর জামাত<input type="time" id="mmAsr" /></label>
+        <label>মাগরিব জামাত<input type="time" id="mmMaghrib" /></label>
+        <label>এশা জামাত<input type="time" id="mmIsha" /></label>
+        <label>জুম'আ জামাত<input type="time" id="mmJumuah" /></label>
+      </div>
+      <div class="tk-row" style="margin-top:6px">
+        <span class="nm">ঘোষণার আগাম সময়<span class="sub" style="display:block; font-weight:400; margin-top:3px">জামাতের কত মিনিট আগে রিমাইন্ডার কার্ড ও ঘোষণা আসবে (১–৩০ মিনিট)। এখন: <b id="mmLeadShow">৫ মিনিট আগে</b></span></span>
+        <span style="display:flex; align-items:center; gap:8px">
+          <button type="button" class="tk" id="mmLeadMinus" aria-label="আগাম সময় কমান" style="min-width:44px; padding-left:0; padding-right:0">−</button>
+          <input type="number" id="mmLead" min="1" max="30" step="1" value="5" aria-label="ঘোষণার আগাম মিনিট" style="width:72px; text-align:center" />
+          <button type="button" class="tk" id="mmLeadPlus" aria-label="আগাম সময় বাড়ান" style="min-width:44px; padding-left:0; padding-right:0">+</button>
+          <span class="tm">মিনিট</span>
+        </span>
+      </div>
+      <p style="margin:16px 0 0"><button class="btn gold" id="mmSave">সংরক্ষণ করুন</button></p>
+    </div>
+    <div id="mmDisplay" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ================= FIND MOSQUE ================= -->
+  <section class="view" id="view-findmosque">
+    <h2 class="sec">মসজিদ খুঁজি</h2>
+    <p class="sub">আপনার অবস্থানের কাছাকাছি মসজিদ মানচিত্রে দেখুন — নামাজের সময় বাইরে থাকলেও জামাত খুঁজে পাবেন।</p>
+    <div class="card" style="text-align:center; padding:22px 18px">
+      <p style="margin-top:0">নিচের বোতামে চাপ দিলে মানচিত্রে আপনার এলাকার মসজিদগুলো দেখা যাবে।</p>
+      <p style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:0">
+        <button class="btn gold" id="fmGpsBtn">GPS দিয়ে কাছাকাছি মসজিদ</button>
+        <button class="btn" id="fmCityBtn">বর্তমান জেলায় মসজিদ দেখুন</button>
+      </p>
+    </div>
+    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">বাংলাদেশের প্রসিদ্ধ মসজিদ</h3>
+    <div id="famousMosques"></div>
+  </section>
+
+  <!-- ================= BAYAN ================= -->
+  <section class="view" id="view-bayan">
+    <h2 class="sec">বয়ান — লিখিত ও অডিও বয়ান</h2>
+    <p class="sub">প্রতি সপ্তাহের জন্য বিষয়ভিত্তিক লিখিত বয়ান — জুম'আর বয়ানের প্রস্তুতি ও পাঠের জন্য (হিজরি মাস অনুযায়ী সাজানো)। আর "অডিও বয়ান" অংশে অডিও বয়ানগুলো আছে — "অডিও শুনুন" চাপ দিলে অ্যাপের ভেতরেই বাজবে।</p>
+    <div class="seg" role="group" aria-label="বয়ানের ধরন">
+      <button type="button" id="btabWritten" aria-pressed="true">লিখিত বয়ান</button>
+      <button type="button" id="btabMedia" aria-pressed="false">অডিও বয়ান</button>
+    </div>
+    <div id="bayanWritten"></div>
+    <div id="bayanMedia" class="hidden"><div id="bayanList"></div></div>
+  </section>
+
+  <!-- ================= SUPPORT ================= -->
+  <section class="view" id="view-support">
+    <h2 class="sec">সাপোর্ট — সাহায্য ও যোগাযোগ</h2>
+    <div class="card" style="text-align:center; padding:24px 20px">
+      <img src="assets/logo-muslimpath-512.png" alt="Muslim Path লোগো" style="width:min(320px,88%); height:auto; border-radius:16px; border:2px solid var(--gold)" />
+      <h3 style="margin:10px 0 2px; font-size:20px">Muslim Path</h3>
+      <p class="sub" style="margin:0">অ্যাপ সম্পর্কে যেকোনো মতা

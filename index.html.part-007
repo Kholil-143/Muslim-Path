@@ -1,231 +1,1028 @@
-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" alt="খবর ২৪ লোগো" style="width:42px; height:42px; border-radius:10px; flex:none" /><span class="tt"><b>খবর ২৪</b><span>আমাদের নিউজ ব্লগ — সর্বশেষ খবর সবার আগে</span></span><span class="arn">›</span></a>
-      <button class="sitem" data-goto="about"><span class="tt"><b>আমাদের সম্পর্কে</b><span>হাফেজ খলিলুর রহমান ও Muslim Path</span></span><span class="arn">›</span></button>
-    </div>
-  </section>
+ = hijriDateHTML(now);
+  if (hs) hs.textContent = 'বাংলা: ' + bn(bd.day) + ' ' + bd.month + ' ' + bn(bd.year) + ' • ' + wd + ' • ' + bnSeason(bd.month) + ' • ইংরেজি: ' + bn(now.getDate()) + ' ' + EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getFullYear());
+  updateCountdown(now);
+  if (typeof updateWaqtCard === 'function') updateWaqtCard();
+}
 
-  <!-- ================= CONTACT (v4.2, from Profile) ================= -->
-  <section class="view" id="view-contact">
-    <h2 class="sec">যোগাযোগ করুন</h2>
-    <p class="sub">অ্যাপ সম্পর্কে মতামত, ভুল ধরিয়ে দেওয়া বা যেকোনো পরামর্শের জন্য যোগাযোগ করুন।</p>
-    <div class="card">
-      <p style="margin:0 0 4px"><b>ইমেইল</b></p>
-      <p style="margin:0 0 14px"><a href="mailto:mdkholil500a@gmail.com">mdkholil500a@gmail.com</a></p>
-      <p style="margin:0 0 4px"><b>ফোন / WhatsApp</b></p>
-      <p style="margin:0 0 14px"><a href="tel:+8801910664497">+880 1910-664497</a></p>
-      <p style="margin:0 0 4px"><b>টেলিগ্রাম</b></p>
-      <p style="margin:0 0 14px"><a href="https://t.me/Kholil1430" target="_blank" rel="noopener">@Kholil1430</a></p>
-      <p style="margin:0 0 4px"><b>ফেসবুক</b></p>
-      <p style="margin:0 0 14px"><a href="https://www.facebook.com/khalil.islam143" target="_blank" rel="noopener">Hafez Khalilur Rahman</a></p>
-      <p style="margin:0 0 4px"><b>ওয়েবসাইট</b></p>
-      <p style="margin:0"><a href="https://khalilur.vercel.app/" target="_blank" rel="noopener">khalilur.vercel.app</a></p>
-      <p style="margin:16px 0 0; display:flex; gap:8px; flex-wrap:wrap">
-        <a class="btn gold" href="tel:+8801910664497" style="text-decoration:none">📞 কল করুন</a>
-        <a class="btn" href="https://wa.me/8801910664497" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
-        <a class="btn" href="mailto:mdkholil500a@gmail.com" style="text-decoration:none">✉️ ইমেইল করুন</a>
-        <a class="btn" href="https://t.me/Kholil1430" target="_blank" rel="noopener" style="text-decoration:none">টেলিগ্রাম</a>
-      </p>
-    </div>
-  </section>
+/* ================= Navigation ================= */
+var currentView = 'home';
+/* v4 in-app back navigation: a view-history stack + history.pushState, so the
+   Android back button steps back one screen at a time (option -> previous
+   view -> home) and only leaves the app from Home. Capacitor's backButton
+   event is hooked too when the native bridge is present. */
+var navStack = ['home'];
+var navFromBack = false;
+function navPush(v){
+  if (navFromBack) return;
+  if (navStack[navStack.length - 1] !== v) navStack.push(v);
+  try { history.pushState({ diView: v }, ''); } catch (e) {}
+}
+/* v2.19: per-view scroll memory. Leaving a view saves its scroll position;
+   returning to it via Back restores that position (e.g. Home returns to the
+   spot where the user tapped a section) instead of jumping to the top. */
+var viewScrollPos = {};
+function applyView(v){
+  if (currentView !== v){
+    viewScrollPos[currentView] = window.scrollY || (document.documentElement ? document.documentElement.scrollTop : 0) || 0;
+  }
+  currentView = v;
+  var secs = document.querySelectorAll('main section.view');
+  for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('on', secs[i].id === 'view-' + v);
+  /* v2.8: the eleven feature blocks (sub-*) are top-level blocks now, no
+     longer nested inside #view-more. A subview is visible only while it
+     IS the current view (openSub passes v = its own 'sub-<name>' id);
+     every other view change hides them all, so a feature can never
+     linger above or below a section view. */
+  var subBlocks = document.querySelectorAll('.subview');
+  for (var k = 0; k < subBlocks.length; k++) subBlocks[k].classList.toggle('hidden', subBlocks[k].id !== v);
+  var tabs = document.querySelectorAll('.bottomnav button');
+  for (var j = 0; j < tabs.length; j++) tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-view') === v ? 'true' : 'false');
+  if (v !== 'quran'){ stopAudio(); $('readerWrap').classList.add('hidden'); $('quranListWrap').classList.remove('hidden'); }
+  /* v4: waqt / prayer-time hero interface is Home-only */
+  if (document.body) document.body.classList.toggle('not-home', v !== 'home');
+  /* v2.16: every section opens like its own page — the home header stack
+     (hero) is shown ONLY on Home. */
+  var heroEl = document.querySelector('header.hero');
+  if (heroEl) heroEl.style.display = (v === 'home') ? '' : 'none';
+  if (v === 'ramadan' && typeof renderRamadanDashboard === 'function') renderRamadanDashboard();
+  if (v === 'kitab' && typeof window.kitabOnShow === 'function') window.kitabOnShow();
+  /* v4.4: the Qibla compass starts listening when its page opens and
+     stops when the user leaves it (functions live in the Qibla block). */
+  if (v === 'qibla' && typeof compassAutoStart === 'function') compassAutoStart();
+  if (v !== 'qibla' && typeof stopCompass === 'function') stopCompass();
+  /* v4.4 FIX 10 (Khalilur): নবীদের জীবনী always opens at the prophets
+     LIST — a previously opened bio detail must not linger when the
+     section is re-entered via the bottom nav / back. Same pattern in
+     Kitab: an open reader is closed back to the book list on entry
+     (the Quran reader already self-resets above). */
+  if (v === 'nobi'){
+    var ndx = $('nobiDetail'), nlx = $('nobiList');
+    if (ndx) ndx.innerHTML = '';
+    if (nlx) nlx.classList.remove('hidden');
+  }
+  if (v === 'kitab' && window.kitabReaderOpen && typeof closeKitabReader === 'function') closeKitabReader();
+  /* v3.5: arriving Home re-renders the daily ayah when the Quran
+     data is loaded, and retries the load when it never arrived —
+     the আজকের আয়াত card must not stay blank. */
+  if (v === 'home' && typeof renderDailyAyah === 'function'){ if (QURAN) renderDailyAyah(); else loadQuran(); }
+  /* v2.19: arriving via Back restores the view's saved scroll position;
+     forward navigation still opens the view at the top. The restore is
+     repeated after layout settles so late-rendered content cannot push
+     the restored position away. */
+  var restoreY = (navFromBack && viewScrollPos[v]) ? viewScrollPos[v] : 0;
+  window.scrollTo({ top: restoreY });
+  if (restoreY > 0){
+    requestAnimationFrame(function(){ window.scrollTo({ top: restoreY }); });
+    setTimeout(function(){ window.scrollTo({ top: restoreY }); }, 60);
+  }
+}
+function showView(v){
+  applyView(v);
+  navPush(v);
+}
+function goBackOne(){
+  /* 1.0.3 (Khalilur, 2026-12-14): a modal/overlay open above the current
+     view (শর্টকাট সাজান sheet, mosque share-card sheet, first-setup,
+     update popup, ayah card) is not a view and never entered navStack,
+     so Back fell through to "already Home" and exited the app. Back now
+     closes the topmost open modal first and stays on the view beneath. */
+  var wpModal = $('gfWpModal');
+  if (wpModal && !wpModal.classList.contains('hidden')){ wpModal.classList.add('hidden'); return true; }
+  var overlays = document.querySelectorAll('.afx-overlay');
+  if (overlays.length){ overlays[overlays.length - 1].remove(); return true; }
+  var setupModal = $('mpSetupModal');
+  if (setupModal && setupModal.classList.contains('open')){ setupModal.classList.remove('open'); return true; }
+  var updModal = $('updModal');
+  if (updModal && updModal.style.display === 'flex'){
+    var updLater = $('updLater');
+    if (updLater) updLater.click(); else updModal.style.display = 'none';
+    return true;
+  }
+  var cardModal = $('cardModal');
+  if (cardModal && cardModal.style.display === 'flex'){ cardModal.style.display = 'none'; return true; }
+  /* 1.0.3 full back audit (Khalilur, 2026-12-14): the azan/reminder
+     banner floats above every view; Back dismisses it exactly like
+     its বন্ধ করুন button (any button stops the azan — 1.0.0 rule),
+     instead of leaving the app from Home with the banner up. */
+  var alarmBanner = $('alarmBanner');
+  if (alarmBanner && !alarmBanner.classList.contains('hidden')){
+    if (typeof hideAlarmBanner === 'function') hideAlarmBanner();
+    else alarmBanner.classList.add('hidden');
+    return true;
+  }
+  /* Ayah colour/note panel open inside the Quran reader: Back closes
+     the panel first, then (next press) the reader to the list. */
+  var markPanel = document.querySelector('.afx-markpanel');
+  if (markPanel){ markPanel.remove(); return true; }
+  /* Prophet bio detail open: Back returns to the prophets list,
+     like the reader/kitab patterns, not out of the section. */
+  if (currentView === 'nobi'){
+    var nobiDetail = $('nobiDetail'), nobiList = $('nobiList');
+    if (nobiDetail && nobiDetail.innerHTML && nobiList && nobiList.classList.contains('hidden')){
+      nobiDetail.innerHTML = '';
+      nobiList.classList.remove('hidden');
+      return true;
+    }
+  }
+  /* Home global-search results showing: Back clears the search
+     before it can leave the app. */
+  if (currentView === 'home'){
+    var gsInput = $('globalSearch'), gsBox = $('globalResults'), gsExtra = $('afxGlobalExtra');
+    if ((gsInput && gsInput.value) || (gsBox && gsBox.innerHTML) || (gsExtra && gsExtra.innerHTML)){
+      if (gsInput) gsInput.value = '';
+      if (gsBox) gsBox.innerHTML = '';
+      if (gsExtra) gsExtra.innerHTML = '';
+      return true;
+    }
+  }
+  /* Kitab reader open? Back first returns to the book list. */
+  if (window.kitabReaderOpen){ window.closeKitabReader(); return true; }
+  /* v3.0: inside a Kitab class list? Back returns to the class list. */
+  if (window.kitabClassOpen && currentView === 'kitab' && typeof window.kitabCloseClass === 'function'){ window.kitabCloseClass(); return true; }
+  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
+     own (#view-settings) — Back from Settings returns DIRECTLY to
+     Home. The "আরও জানুন" (More) page never appears in the Settings
+     back path, no matter which screen Settings was opened from. */
+  if (currentView === 'settings'){
+    navStack = ['home'];
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    return true;
+  }
+  /* v2.8 (Khalilur, 2026-11-30): a feature block is open (currentView is
+     its 'sub-<name>' id — the blocks are top-level since v2.8). Back
+     returns DIRECTLY to Home, the same rule as Settings above: the
+     "আরও জানুন" (More) page never appears in a feature's back path, and
+     applyView('home') hides the block again and restores Home's saved
+     scroll position via navFromBack. */
+  if (currentView && currentView.indexOf('sub-') === 0){
+    navStack = ['home'];
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    return true;
+  }
+  /* v2.7 (Khalilur, 2026-11-30): a feature subview inside More open?
+     Back returns DIRECTLY to Home — the "আরও জানুন" (More) menu never
+     appears in the back path of ANY feature, the same rule as Settings
+     above. The subviews are hidden again and the More block restored,
+     so the More menu stays intact when the user opens it deliberately
+     from its own entry point. */
+  if (currentView === 'more'){
+    var subs = document.querySelectorAll('.subview');
+    var anyOpen = false;
+    for (var si = 0; si < subs.length; si++){
+      if (!subs[si].classList.contains('hidden')) anyOpen = true;
+    }
+    if (anyOpen){
+      for (var sj = 0; sj < subs.length; sj++) subs[sj].classList.add('hidden');
+      var mhB = $('moreHead'), mgB = $('moreGrid');
+      if (mhB) mhB.style.display = '';
+      if (mgB) mgB.style.display = '';
+      navStack = ['home'];
+      navFromBack = true;
+      applyView('home');
+      navFromBack = false;
+      return true;
+    }
+  }
+  /* Quran reader open? Back first returns to the surah/juz list. */
+  var rw = $('readerWrap');
+  if (currentView === 'quran' && rw && !rw.classList.contains('hidden')){
+    stopAudio(); rw.classList.add('hidden'); $('quranListWrap').classList.remove('hidden');
+    return true;
+  }
+  if (navStack.length > 1){
+    navStack.pop();
+    /* v2.7: Back never lands on the More menu — skip past any 'more'
+       entry left in the stack (e.g. a top-level feature that was
+       opened from the More grid). */
+    while (navStack.length > 1 && (navStack[navStack.length - 1] === 'more' || navStack[navStack.length - 1].indexOf('sub-') === 0)) navStack.pop();
+    navFromBack = true;
+    applyView(navStack[navStack.length - 1]);
+    navFromBack = false;
+    return true;
+  }
+  if (currentView !== 'home'){
+    navFromBack = true;
+    applyView('home');
+    navFromBack = false;
+    navStack = ['home'];
+    return true;
+  }
+  return false; /* already Home: let the system exit the app */
+}
+window.addEventListener('popstate', function(){
+  if (goBackOne()){
+    /* re-arm one history entry so the next back press is also delivered here */
+    try { history.pushState({ diView: currentView }, ''); } catch (e) {}
+  }
+});
+try { history.replaceState({ diView: 'home' }, ''); history.pushState({ diView: 'home' }, ''); } catch (e) {}
+/* v2.1: real Android back handling via the Capacitor App plugin.
+   With a backButton listener registered, Android does NOT close the app;
+   goBackOne() decides each step, and the app exits only from Home. */
+/* v2.2: this app ships without a JS bundler, and the injected Capacitor
+   bridge here has NO registerPlugin / Capacitor.Plugins — plugin listeners
+   must be registered through nativeCallback, which is exactly what the
+   plugin JS itself does under the hood. */
+try {
+  if (window.Capacitor && Capacitor.nativeCallback){
+    Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, function(){
+      if (!goBackOne()){
+        try { Capacitor.nativePromise('App', 'exitApp', {}); } catch (e) {}
+      }
+    });
+  }
+} catch (e) {}
+function openSub(name){
+  /* v2.7 (Khalilur, 2026-11-30): Settings is a top-level view of its
+     own now (#view-settings, moved out of the More section) — it
+     never opens inside More, so the "আরও জানুন" heading/grid can
+     never render inside or above it, and its Back goes straight
+     Home (see goBackOne). The v2.4 display-hiding workaround that
+     used to live here is gone because the nesting that required it
+     is gone. */
+  if (name === 'settings'){ showView('settings'); window.scrollTo({ top: 0 }); return; }
+  /* v2.8 (Khalilur, 2026-11-30): the eleven feature blocks were moved
+     OUT of #view-more into top-level blocks of their own — inside More,
+     its "আরও জানুন" heading + feature grid rendered above the opened
+     feature. A feature now opens as its own view, exactly like Settings:
+     applyView switches every section off, unhides only this block (see
+     the v2.8 subview line in applyView) and hides the hero, so ONLY the
+     feature shows. Back returns DIRECTLY to Home (see goBackOne). */
+  showView('sub-' + name);
+  window.scrollTo({ top: 0 });
+}
+document.querySelector('.bottomnav').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-view]'); if (!b) return;
+  var v = b.getAttribute('data-view');
+  showView(v);
+  if (v === 'profile' && typeof renderProfile === 'function') renderProfile();
+});
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-goto]'); if (g){ showView(g.getAttribute('data-goto')); return; }
+  var s = e.target.closest('[data-sub]'); if (s){ openSub(s.getAttribute('data-sub')); }
+});
 
-  <!-- ================= ABOUT (v4.2, from Profile) ================= -->
-  <section class="view" id="view-about">
-    <h2 class="sec">আমাদের সম্পর্কে</h2>
-    <div class="card">
-      <h3 style="margin-top:0">হাফেজ খলিলুর রহমান</h3>
-      <p>হাফেজ খলিলুর রহমান একজন কুরআনের হাফেজ ও মাদরাসা শিক্ষার্থী (জন্ম: ২০০২)। তাঁর বাড়ি নড়াইল জেলার লোহাগাড়া উপজেলার লাহুড়িয়া গ্রামে; বর্তমানে তিনি ফরিদপুরের ভাঙা উপজেলার একটি দাওরায়ে হাদিস মাদরাসায় অধ্যয়নরত।</p>
-      <p>দ্বীনি শিক্ষার পাশাপাশি প্রযুক্তির প্রতি তাঁর গভীর আগ্রহ রয়েছে। সাধারণ মুসলিমদের দৈনন্দিন ইবাদত সহজ করার উদ্দেশ্যেই তিনি তৈরি করেছেন Muslim Path — নামাজের সময় ও আজান, পূর্ণাঙ্গ কুরআন ও তিলাওয়াত, হাদিস, দোয়া, কিতাব, তাসবিহসহ প্রয়োজনীয় প্রায় সব ফিচার এক অ্যাপে।</p>
-      <p style="margin-bottom:0">অ্যাপটি সম্পূর্ণ ফ্রি ও সবার জন্য উন্মুক্ত। কোনো ভুল চোখে পড়লে বা পরামর্শ থাকলে প্রোফাইলের "যোগাযোগ করুন" অংশ থেকে জানালে কৃতজ্ঞ থাকব। আল্লাহ তাআলা এই ক্ষুদ্র প্রচেষ্টা কবুল করুন — আমিন।</p>
-    </div>
-  </section>
+/* ================= Icons & feature grid ================= */
+function svgIcon(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>'; }
+var ICONS = {
+  clock: svgIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  quran: svgIcon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/><path d="M12 6.4l.85 1.75 1.95.3-1.4 1.4.35 1.95L12 10.85l-1.75.95.35-1.95-1.4-1.4 1.95-.3z"/>'),
+  hadith: svgIcon('<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+  dua: svgIcon('<path d="M12 20.5c-4.5-1.2-7.5-4-7.5-8.2 0-1 .8-1.6 1.6-1.3 1.5.6 2.4 2 2.9 3.5V6.8c0-1 .7-1.8 1.5-1.8.4 0 .8.2 1 .5.2-.3.6-.5 1-.5.8 0 1.5.8 1.5 1.8v7.7c.5-1.5 1.4-2.9 2.9-3.5.8-.3 1.6.3 1.6 1.3 0 4.2-3 7-7.5 8.2z"/>'),
+  qibla: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9z"/><circle cx="12" cy="12" r=".6"/>'),
+  tasbih: svgIcon('<circle cx="12" cy="10" r="6.5" stroke-dasharray="0.1 3.05"/><path d="M12 16.5v1.8"/><path d="M10.9 21.2l1.1-2.6 1.1 2.6"/>'),
+  quiz: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3A2.7 2.7 0 1 1 12 12.2v.9"/><path d="M12 16.8h.01"/>'),
+  names: svgIcon('<path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z"/>'),
+  settings: svgIcon('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.02-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34 1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>'),
+  zakat: svgIcon('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>'),
+  kalima: svgIcon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>'),
+  book: svgIcon('<path d="M12 6.5C10 4.8 7.2 4.2 4 4.5v13.6c3.2-.3 6 .3 8 2 2-1.7 4.8-2.3 8-2V4.5c-3.2-.3-6 .3-8 2z"/><path d="M12 6.5v13.6"/>'),
+  moon: svgIcon('<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5z"/>'),
+  play: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>'),
+  check: svgIcon('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/>'),
+  mic: svgIcon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>'),
+  pin: svgIcon('<path d="M12 21s-6.5-5.3-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>'),
+  help: svgIcon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.8 5.8l3.6 3.6M18.2 5.8l-3.6 3.6M5.8 18.2l3.6-3.6M18.2 18.2l-3.6-3.6"/>'),
+  scale: svgIcon('<path d="M12 4v12"/><path d="M12 4H6.5M12 4h5.5"/><path d="M6.5 4L4 9.2a2.9 2.9 0 0 0 5 0L6.5 4z"/><path d="M17.5 4L15 9.2a2.9 2.9 0 0 0 5 0L17.5 4z"/><path d="M12 16v2.2"/><path d="M8.2 20.5h7.6"/><circle cx="12" cy="4" r=".7"/>'),
+  cow: svgIcon('<path d="M5.2 6.2C4.4 4.6 3.2 3.9 2.2 4.2c.1 1.9 1 3.2 2.3 3.9"/><path d="M18.8 6.2c.8-1.6 2-2.3 3-2-.1 1.9-1 3.2-2.3 3.9"/><rect x="5.2" y="6" width="13.6" height="11.5" rx="5.4"/><circle cx="9.4" cy="11" r=".5"/><circle cx="14.6" cy="11" r=".5"/><path d="M10 14.4c.6.5 1.3.7 2 .7s1.4-.2 2-.7"/>'),
+  scroll: svgIcon('<path d="M8 5h10.5a2 2 0 0 1 2 2v9.5"/><path d="M8 5a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M8 19h10.5a2 2 0 0 0 2-2"/><path d="M8 19a2.5 2.5 0 0 1-2.5-2.5"/><path d="M11 9.5h6M11 13h6"/>'),
+  /* v4.6 (Khalilur): NEW professional home-tile icon set — the exact
+     line icons from the sample he approved (icon-sample.png), ported
+     tile for tile. কুরআন gets a brand-new design of its own: a
+     CLOSED mushaf with an ornamented cover (double-line frame,
+     eight-point star medallion, bookmark ribbon) — he rejected the
+     sample's book-with-crescent for this tile, and a first rehal
+     (open book on an X-stand) attempt was likewise rejected for
+     looking like a face. আসমাউল হুসনা: the word الله as filled
+     vector paths (real Naskh calligraphy outlines, font-independent)
+     centred in the medallion circle — replacing the sample's star
+     medallion at his order. FEATURES
+     below points at these keys; the older keys above stay untouched
+     for their non-home usages (data-ic rows, ICONS.book lists). */
+  mushaf: svgIcon('<rect x="5.2" y="2.8" width="13.6" height="16.8" rx="1.6"/><rect x="8.6" y="5.2" width="8.6" height="12" rx="0.8"/><rect x="10.6" y="8.9" width="4.6" height="4.6"/><path d="M12.9 8L16.1 11.2 12.9 14.4 9.7 11.2z"/><circle cx="12.9" cy="11.2" r="0.65" fill="currentColor" stroke="none"/><path d="M14.6 19.6v2.8l.9-.8.9.8v-2.8"/>'),
+  openbook: svgIcon('<path d="M12 6.2C10.1 4.7 7.4 4.2 4.5 4.5v13.4c2.9-.3 5.6.2 7.5 1.7 1.9-1.5 4.6-2 7.5-1.7V4.5c-2.9-.3-5.6.2-7.5 1.7z"/><path d="M12 6.2v13.4"/><path d="M7 8.3c1.2-.1 2.3 0 3.3.4M7 11.3c1.2-.1 2.3 0 3.3.4M13.7 8.7c1-.4 2.1-.5 3.3-.4M13.7 11.7c1-.4 2.1-.5 3.3-.4"/>'),
+  taleem: svgIcon('<circle cx="12" cy="4.9" r="2.2"/><path d="M4.5 20.4v-8.4c2.6-.3 5.2.3 7.5 1.9 2.3-1.6 4.9-2.2 7.5-1.9v8.4c-2.6-.3-5.2.3-7.5 1.9-2.3-1.6-4.9-2.2-7.5-1.9z"/><path d="M12 13.9v8.4"/>'),
+  headphone: svgIcon('<path d="M4.5 15.2v-2.6a7.5 7.5 0 0 1 15 0v2.6"/><rect x="3.4" y="14.4" width="3.6" height="5.4" rx="1.7"/><rect x="17" y="14.4" width="3.6" height="5.4" rx="1.7"/><path d="M20.6 19.8c0 1.7-1.4 2.4-3.2 2.4h-3.2"/>'),
+  shelf: svgIcon('<rect x="4" y="6.5" width="3.8" height="13.5" rx="1"/><rect x="9.1" y="4.5" width="3.8" height="15.5" rx="1"/><path d="M15.6 4.9l3.4 1.2-3.5 13.7-3.4-1.2z"/><path d="M3.2 20.8h17.6"/>'),
+  article: svgIcon('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7.5 8h4.3"/><rect x="13.9" y="6.2" width="3.2" height="3.2" rx="0.6"/><path d="M7.5 12.2h9M7.5 15.7h9"/>'),
+  gradcap: svgIcon('<path d="M12 4L3.9 7.4 12 10.8l8.1-3.4z"/><path d="M20.1 7.4v3.8"/><path d="M5 13.2c2.3-.6 4.7-.4 7 .8 2.3-1.2 4.7-1.4 7-.8v6.4c-2.3-.6-4.7-.4-7 .8-2.3-1.2-4.7-1.4-7-.8z"/><path d="M12 14v6.4"/>'),
+  palm: svgIcon('<path d="M8.5 20.8v-5.2C7 14.7 6.1 13.2 6.1 11.3V8.7C6.1 5.8 8.7 3.4 12 3.4s5.9 2.4 5.9 5.3v2.6c0 1.9-.9 3.4-2.4 4.3v5.2"/><path d="M8.5 20.8h7"/><path d="M9.6 4.3v3.2M12 3.9v3.6M14.4 4.3v3.2"/>'),
+  quizq: svgIcon('<circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.5c.3-1.3 1.3-2.1 2.5-2.1 1.4 0 2.5 1 2.5 2.3 0 1.7-2.3 2-2.3 3.6"/><circle cx="12.3" cy="16.8" r="0.6" fill="currentColor" stroke="none"/>'),
+  clipboard: svgIcon('<rect x="5.5" y="5" width="13" height="15.5" rx="2"/><rect x="9.2" y="3" width="5.6" height="3.4" rx="1.2"/><path d="M8.2 11l1.3 1.3 2.1-2.3"/><path d="M13.6 10.9h3.1"/><path d="M8.2 16.6l1.3 1.3 2.1-2.3"/><path d="M13.6 16.5h3.1"/>'),
+  chatq: svgIcon('<path d="M12 4.3c4.7 0 8.5 3.2 8.5 7.1 0 2.2-1.2 4.2-3.1 5.4-.3 1.2-1 2.5-2.1 3.4.2-1.2.2-2.3 0-3.3-.9.3-2 .5-3.2.5-4.7 0-8.5-3.2-8.5-7.1S7.3 4.3 12 4.3z"/><path d="M9.9 9.7c.2-1.1 1.1-1.8 2.2-1.8 1.2 0 2.1.8 2.1 1.9 0 1.4-2 1.7-2 3"/><circle cx="12.2" cy="15.5" r="0.6" fill="currentColor" stroke="none"/>'),
+  moneybag: svgIcon('<path d="M9.3 3.2h5.4l-1.1 3.1h-3.2z"/><path d="M12 6.3c3.9 0 6.7 3 6.7 6.8 0 4.1-3 7.7-6.7 7.7s-6.7-3.6-6.7-7.7c0-3.8 2.8-6.8 6.7-6.8z"/><path d="M13.9 11.2a2.9 2.9 0 1 0 1.4 4.7 2.3 2.3 0 0 1-1.4-4.7z"/>'),
+  kaaba: svgIcon('<path d="M4.8 7.2L7.4 4.8h12.3l-2.6 2.4"/><path d="M17.1 7.2l2.6-2.4v12l-2.6 2.4"/><rect x="4.8" y="7.2" width="12.3" height="12"/><path d="M4.8 10.6h12.3M17.1 10.6l2.6-2.4"/><path d="M13.2 19.2v-4.4a1.1 1.1 0 0 1 1.1-1.1h.6a1.1 1.1 0 0 1 1.1 1.1v4.4"/>'),
+  mosque: svgIcon('<path d="M12 2.6v1.3"/><circle cx="12" cy="2.2" r="0.5" fill="currentColor" stroke="none"/><path d="M12 3.9c1 1.1 2.7 2.6 2.7 4.8H9.3c0-2.2 1.7-3.7 2.7-4.8z"/><path d="M6.6 20.5v-8.6h10.8v8.6"/><path d="M10.2 20.5v-3.5a1.8 1.8 0 0 1 3.6 0v3.5"/><path d="M4.7 20.5V10M19.3 20.5V10"/><path d="M3.5 10c.4-.9.8-1.5 1.2-2.1.4.6.8 1.2 1.2 2.1zM18.1 10c.4-.9.8-1.5 1.2-2.1.4.6.8 1.2 1.2 2.1z"/><path d="M3.6 20.5h16.8"/>'),
+  justice: svgIcon('<circle cx="12" cy="3.3" r="0.9"/><path d="M12 4.2v13"/><path d="M12 4.6H6.8M12 4.6h5.2"/><path d="M6.8 4.6L4.4 9.9a3.1 3.1 0 0 0 4.8 0L6.8 4.6z"/><path d="M17.2 4.6l-2.4 5.3a3.1 3.1 0 0 0 4.8 0L17.2 4.6z"/><path d="M12 17.2v1.5"/><path d="M7.8 20.5h8.4"/>'),
+  cowhead: svgIcon('<path d="M8.1 6.7C7.7 5.3 6.9 4.4 5.8 4M15.9 6.7c.4-1.4 1.2-2.3 2.3-2.7"/><path d="M7 9.6C5.4 9.4 4.2 8.5 3.8 7.1c1.4-.2 2.6.3 3.4 1.2M17 9.6c1.6-.2 2.8-1.1 3.2-2.5-1.4-.2-2.6.3-3.4 1.2"/><path d="M7 8.6c0-1 .8-1.9 1.9-1.9h6.2c1.1 0 1.9.9 1.9 1.9v5c0 2.9-2.2 5.2-5 5.2s-5-2.3-5-5.2z"/><circle cx="9.6" cy="11.3" r="0.55" fill="currentColor" stroke="none"/><circle cx="14.4" cy="11.3" r="0.55" fill="currentColor" stroke="none"/><rect x="8.7" y="14.5" width="6.6" height="3.2" rx="1.6"/><circle cx="10.4" cy="16.1" r="0.5" fill="currentColor" stroke="none"/><circle cx="13.6" cy="16.1" r="0.5" fill="currentColor" stroke="none"/>'),
+  beads: svgIcon('<circle cx="12" cy="9.8" r="6.6" stroke-width="2.7" stroke-dasharray="0.1 3.04"/><path d="M12 16.4v1.5" stroke-width="1.9"/><path d="M10.9 21.5l1.1-3.6 1.1 3.6" stroke-width="1.9"/>'),
+  micpro: svgIcon('<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M9.2 6.8h5.6M9.2 9.9h5.6"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.4v3.3"/><path d="M8.8 20.7h6.4"/>'),
+  pinmosque: svgIcon('<path d="M12 21.2S5.8 15.6 5.8 10.6a6.2 6.2 0 0 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><path d="M12 7.3c.7.7 1.5 1.6 1.5 2.8h-3c0-1.2.8-2.1 1.5-2.8z"/><path d="M9.3 13.7v-3.6h5.4v3.6"/>'),
+  compass: svgIcon('<circle cx="12" cy="12" r="8.8"/><path d="M12 3.7v1.7M12 18.6v1.7M3.7 12h1.7M18.6 12h1.7"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/><circle cx="12" cy="12" r="0.7" fill="currentColor" stroke="none"/>'),
+  janamaz: svgIcon('<rect x="5.5" y="3.5" width="13" height="16" rx="1.5"/><path d="M12 6.1l.55 1.18 1.18.55-1.18.55L12 9.56l-.55-1.18-1.18-.55 1.18-.55z"/><path d="M9 17.6v-4.9a3 3 0 0 1 6 0v4.9"/><path d="M7.6 19.5v1.6M12 19.5v1.6M16.4 19.5v1.6"/>'),
+  allah: svgIcon('<circle cx="12" cy="12" r="8.6"/><path d="M10.02 16.21Q9.34 16.19 8.92 15.95Q8.5 15.71 8.41 15.31L8.3 14.87L7.81 15.86Q7.44 15.82 7.12 15.77Q6.8 15.73 6.52 15.63Q6.22 15.52 5.91 15.34Q5.61 15.16 5.41 14.96Q5.2 14.77 5.2 14.64Q5.2 14.54 5.28 14.28Q5.36 14.02 5.47 13.73Q5.58 13.44 5.66 13.29Q5.76 13.1 5.99 12.87Q6.23 12.64 6.53 12.42Q6.83 12.2 7.12 12.03Q7.41 11.85 7.63 11.76L7.57 11.27Q7.92 11.01 8.14 10.85Q8.36 10.69 8.52 10.59Q8.67 10.49 8.83 10.39V14.45Q9.39 14.76 10.08 14.78Q10.63 14.76 11.14 14.55Q11.01 13.46 10.92 12.76Q10.83 12.06 10.76 11.62Q10.69 11.19 10.64 10.9Q10.6 10.62 10.55 10.37Q11.03 10.06 11.33 9.89Q11.62 9.72 11.83 9.6L11.75 14.44Q12.29 14.78 13.04 14.78Q13.21 14.78 13.55 14.7Q13.9 14.62 14.25 14.5Q14.2 14.15 14.16 13.8Q14.12 13.44 14.06 13.09Q14.01 12.74 13.81 11.69Q13.62 10.64 13.31 8.89Q13.66 8.68 14.01 8.48Q14.37 8.28 14.73 8.09Q14.76 8.84 14.78 9.69Q14.81 10.55 14.83 11.39Q14.86 12.24 14.87 12.99Q14.89 13.74 14.89 14.3Q14.89 15.12 14.42 15.83Q14.18 16.17 13.1 16.21Q12.54 16.19 12.19 16.09Q11.84 16 11.6 15.79Q11.25 15.96 11.01 16.05Q10.77 16.15 10.54 16.18Q10.32 16.21 10.02 16.21ZM8.18 14.42Q8.1 14.13 8.02 13.74Q7.93 13.34 7.83 12.85Q6.7 13.22 6.06 13.83Q6.52 14.14 7.03 14.27Q7.55 14.39 8.18 14.42Z M17.54 16.21Q17.48 14.96 17.42 14.02Q17.36 13.08 17.3 12.28Q17.24 11.49 17.17 10.74Q17.09 9.99 17.01 9.12Q16.97 8.82 17.15 8.59Q17.32 8.36 17.63 8.22Q17.94 8.09 18.3 8.09Q18.4 8.47 18.53 8.84Q18.65 9.22 18.8 9.58L18.38 9.89Q18.4 10.9 18.39 12.47Q18.38 14.04 18.32 16.11Z" fill="currentColor" stroke="none"/>'),
+  moonstar: svgIcon('<path d="M19.8 14.5A8.4 8.4 0 1 1 9.5 4.2a6.7 6.7 0 0 0 10.3 10.3z"/><path d="M17.7 3.4l.68 1.77 1.77.68-1.77.68-.68 1.77-.68-1.77-1.77-.68 1.77-.68z"/>'),
+  heartcheck: svgIcon('<path d="M12 20.3S4.3 15.4 4.3 9.9A4.35 4.35 0 0 1 12 7a4.35 4.35 0 0 1 7.7 2.9c0 5.5-7.7 10.4-7.7 10.4z"/><path d="M9.2 11.7l2 2 3.5-3.9"/>'),
+  babyface: svgIcon('<circle cx="12" cy="13.2" r="7.4"/><path d="M12 5.8c-.3-1.5.7-2.7 2.1-2.8.2 1.3-.5 2.3-1.5 2.8"/><circle cx="9.4" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12.7" r="0.6" fill="currentColor" stroke="none"/><path d="M9.8 15.9c.7.8 1.4 1.1 2.2 1.1s1.5-.3 2.2-1.1"/>'),
+  calmoon: svgIcon('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v4M15.5 3.5v4"/><path d="M13.9 13a3.1 3.1 0 1 0 1.5 5.3 2.5 2.5 0 0 1-1.5-5.3z"/>'),
+  calstar: svgIcon('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v4M15.5 3.5v4"/><path d="M12 12.1l1.05 2.13 2.35.34-1.7 1.66.4 2.34-2.1-1.1-2.1 1.1.4-2.34-1.7-1.66 2.35-.34z"/>'),
+  scrollpro: svgIcon('<path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/><path d="M13.5 8h4M13.5 11.5h4"/>'),
+  v3quran: svgIcon('<g stroke="#5B2A86"><path d="M12 6.2C10.3 4.6 8 3.9 4 3.9v14.2c4 0 6.3.7 8 2.3 1.7-1.6 4-2.3 8-2.3V3.9c-4 0-6.3.7-8 2.3z" fill="#5B2A86" fill-opacity=".13"/><path d="M12 6.2v14.2"/><path d="M7 8.4c1.2.1 2.2.4 3 .9M7 11.9c1.2.1 2.2.4 3 .9M14 9.3c.8-.5 1.8-.8 3-.9M14 12.8c.8-.5 1.8-.8 3-.9" stroke-width="1.4"/></g>'),
+  v3hadith: svgIcon('<g stroke="#A8741A"><path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H19v18H6.5A1.5 1.5 0 0 0 5 21.5z" fill="#A8741A" fill-opacity=".13"/><path d="M5 18.5V3.5"/><path d="M15.4 2v5.6l-2.1-1.7-2.1 1.7V2z" fill="#E8B84B" stroke="#C79A2E" stroke-width="1.1"/></g>'),
+  v3dua: svgIcon('<g stroke="#1E7A4C" fill="#1E7A4C" fill-opacity=".14"><path d="M7.5 11.5V6.8a1.6 1.6 0 0 1 3.2 0V10m0-4.7v-1a1.6 1.6 0 0 1 3.2 0V10m0-5.2a1.6 1.6 0 0 1 3.2 0V11m0-3.5a1.6 1.6 0 0 1 3.1.6l-.8 5.4c-.5 3.4-2.6 6-6.4 6-3.2 0-4.9-1.4-6.8-4.2L3.9 13a1.7 1.7 0 0 1 2.7-1.9l.9 1z"/></g>'),
+  v3tasbih: svgIcon('<g stroke="#B03A5B"><circle cx="12" cy="5.4" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="16.4" cy="7.2" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="18.2" cy="11.6" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="16.4" cy="16" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="7.6" cy="16" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="5.8" cy="11.6" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="7.6" cy="7.2" r="1.55" fill="#B03A5B" fill-opacity=".92" stroke="none"/><circle cx="12" cy="17.9" r="1.7" fill="#E8B84B" stroke="none"/><path d="M12 19.7v1.5M10.8 22.4 12 21.2l1.2 1.2" stroke="#C79A2E" stroke-width="1.4"/></g>'),
+  v3qibla: svgIcon('<g stroke="#2563A8"><circle cx="12" cy="12" r="8.6" fill="#2563A8" fill-opacity=".12"/><circle cx="12" cy="12" r="8.6"/><path d="M15.8 8.2 13.4 13.4 12 12 10.6 10.6z" fill="#2563A8" stroke="none"/><path d="M8.2 15.8 10.6 10.6 12 12 13.4 13.4z" fill="#DFA92E" stroke="none"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6z"/><circle cx="12" cy="12" r="1.05" fill="#ffffff" stroke="none"/></g>'),
+  v3cal: svgIcon('<g stroke="#5B2A86"><rect x="3.6" y="5" width="16.8" height="15.6" rx="3" fill="#5B2A86" fill-opacity=".10"/><path d="M3.6 10V8a3 3 0 0 1 3-3h10.8a3 3 0 0 1 3 3v2z" fill="#5B2A86" stroke="none"/><path d="M8 2.8V6.2M16 2.8V6.2"/><g fill="#5B2A86" stroke="none"><circle cx="8" cy="13.9" r="1.15"/><circle cx="12" cy="13.9" r="1.15"/><circle cx="16" cy="13.9" r="1.15"/><circle cx="8" cy="17.4" r="1.15"/><circle cx="12" cy="17.4" r="1.15"/></g></g>'),
+  v3kitab: svgIcon('<g stroke="#B25B16"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z" fill="#B25B16" fill-opacity=".13"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M8.6 8h7.8M8.6 11.5h5.2" stroke-width="1.4"/></g>'),
+  v3tilawat: svgIcon('<g stroke="#0E7C74"><path d="M7 16v-7.5a5 5 0 0 1 10 0V16"/><rect x="3.3" y="13.6" width="3.9" height="6.2" rx="1.95" fill="#0E7C74" fill-opacity=".92" stroke="none"/><rect x="16.8" y="13.6" width="3.9" height="6.2" rx="1.95" fill="#0E7C74" fill-opacity=".92" stroke="none"/></g>'),
+};
+/* v4.2: home restructured into Khalilur's three approved sections —
+   এলেম ও আমল (৮) / সেবা (৮) / বিবিধ (১২). Tiles removed from Home
+   (ছয় কালিমা, নামাজ শিক্ষা, যিকির ও আমল, নফল রোজা, সাপোর্ট, সেটিংস)
+   still live in the app and stay reachable from the আরও page and
+   Profile; only the Home grid changed. NEW in v4.2: উত্তরাধিকার
+   হিসাব (miras), কুরবানি গাইড (qurbani), নবীদের জীবনী (nobi).
+   v4.3 (Khalilur, 2026-12-04): রমজান merged into বিবিধ as the single
+   "রমজান ও রোজা" tile -> view-ramadan; the সেবা রমজান tile and
+   view-roza are gone; নফল রোজা lives inside view-ramadan. */
+var FEATURES = [
+  { sec:'ilm', view:'quran', ic:'v3quran', t:'কুরআন', col:1 },
+  { sec:'ilm', view:'hadith', ic:'v3hadith', t:'হাদিস', col:2 },
+  { sec:'ilm', view:'taleem', ic:'taleem', t:'তালিম', col:3 },
+  { sec:'ilm', view:'tilawat', ic:'v3tilawat', t:'তিলাওয়াত', col:8 },
+  { sec:'ilm', view:'kitab', ic:'v3kitab', t:'কিতাব', col:7 },
+  { sec:'ilm', view:'probondho', ic:'article', t:'প্রবন্ধ', col:6 },
+  { sec:'ilm', view:'qshikkha', ic:'gradcap', t:'কুরআন শিক্ষা', col:7 },
+  { sec:'ilm', view:'dua', ic:'v3dua', t:'দুআ', col:3 },
+  { sec:'seba', view:'quiz', ic:'quizq', t:'ইসলামিক কুইজ', col:3 },
+  { sec:'seba', view:'amal', ic:'clipboard', t:'আমল ট্র্যাকার', col:4 },
+  { sec:'seba', sub:'masala', ic:'chatq', t:'দ্বীনি জিজ্ঞাসা', col:5 },
+  { sec:'seba', sub:'zakat', ic:'moneybag', t:'যাকাত ফিতরা ও সদকা', col:6 },
+  { sec:'seba', sub:'hajj', ic:'kaaba', t:'হজ ও ওমরা', col:7 },
+  { sec:'seba', view:'mymosque', ic:'mosque', t:'আমার মসজিদ', col:8 },
+  { sec:'seba', view:'miras', ic:'justice', t:'উত্তরাধিকার হিসাব', col:1 },
+  { sec:'seba', view:'qurbani', ic:'cowhead', t:'কুরবানি গাইড', col:2 },
+  { sec:'bibidh', view:'tasbih', ic:'v3tasbih', t:'তাসবিহ', col:4 },
+  { sec:'bibidh', view:'bayan', ic:'micpro', t:'বয়ান', col:3 },
+  { sec:'bibidh', view:'findmosque', ic:'pinmosque', t:'মসজিদ খুঁজি', col:4 },
+  { sec:'bibidh', view:'qibla', ic:'v3qibla', t:'কিবলা', col:5 },
+  { sec:'bibidh', view:'prayer', ic:'janamaz', t:'নামাজ', col:6 },
+  { sec:'bibidh', sub:'names', ic:'allah', t:'আসমাউল হুসনা', col:7 },
+  { sec:'bibidh', view:'ramadan', ic:'moonstar', t:'রমজান ও রোজা', col:8 },
+  { sec:'bibidh', view:'sunnah', ic:'heartcheck', t:'সুন্নাহ', col:1 },
+  { sec:'bibidh', sub:'baby', ic:'babyface', t:'ইসলামিক নাম', col:3 },
+  { sec:'bibidh', sub:'days', ic:'v3cal', t:'ক্যালেন্ডার', col:6 },
+  { sec:'bibidh', sub:'impdays', ic:'calstar', t:'গুরুত্বপূর্ণ দিন', col:5 },
+  { sec:'bibidh', view:'nobi', ic:'scrollpro', t:'নবীদের জীবনী', col:6 }
+];
+(function buildGrid(){
+  var ilm = '', seba = '', bibidh = '';
+  FEATURES.forEach(function(f){
+    var attr = f.sub ? 'data-sub="' + f.sub + '"' : 'data-goto="' + f.view + '"';
+    var h = '<button class="htile" ' + attr + '><span class="hic c' + f.col + '">' + ICONS[f.ic] + '</span><span>' + f.t + '</span></button>';
+    if (f.sec === 'ilm') ilm += h; else if (f.sec === 'seba') seba += h; else bibidh += h;
+  });
+  $('featureGridIlm').innerHTML = ilm;
+  $('featureGridSeba').innerHTML = seba;
+  var bg = $('featureGridBibidh'); if (bg) bg.innerHTML = bibidh;
+  document.querySelectorAll('[data-ic]').forEach(function(el){ el.innerHTML = ICONS[el.getAttribute('data-ic')] || ''; });
+  document.addEventListener('click', function(e){
+    var j = e.target.closest('[data-juz]'); if (j){ showView('quran'); switchQuranTab('juz'); }
+  });
+})();
 
-  <!-- ================= MORE APPS (v4.2, from Profile) ================= -->
-  <section class="view" id="view-moreapps">
-    <h2 class="sec">আরো অ্যাপসমূহ</h2>
-    <p class="sub">আমাদের তৈরি আরো কিছু অ্যাপ ও ব্লগ — আশা করি এগুলোও আপনার উপকারে আসবে, ইনশাআল্লাহ।</p>
-    <div style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:12px 0; box-shadow:0 4px 14px rgba(5,150,105,.12)">
-      <img src="assets/logo-hafezi-192.png" alt="Hafezi Quran অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
-      <div style="flex:1; min-width:0">
-        <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Hafezi Quran</p>
-        <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">হাফেজি কোরআন শরীফ — সম্পূর্ণ ৬১০ পৃষ্ঠার বাংলাদেশি হাফেজি ছাপা, সম্পূর্ণ অফলাইন।</p>
-        <a href="https://github.com/Kholil-143/Hafezi-Quran/releases/latest/download/Hafezi-Quran.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
-      </div>
-    </div>
-    <div style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:12px 0; box-shadow:0 4px 14px rgba(5,150,105,.12)">
-      <img src="data:image/png;base64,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" alt="Amar PDF অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
-      <div style="flex:1; min-width:0">
-        <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">Amar PDF</p>
-        <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">PDF টুলস — PDF তৈরি, মার্জ, স্প্লিট ও কমপ্রেসসহ অনেকগুলো টুল, সম্পূর্ণ অফলাইন।</p>
-        <a href="https://github.com/Kholil-143/Amar-PDF/releases/latest/download/Amar-PDF.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
-      </div>
-    </div>
-    
-  </section>
+/* ================= Prayer time engine ================= */
+function dtr(d){ return d * Math.PI / 180; }
+function rtd(r){ return r * 180 / Math.PI; }
+function pSin(d){ return Math.sin(dtr(d)); }
+function pCos(d){ return Math.cos(dtr(d)); }
+function pTan(d){ return Math.tan(dtr(d)); }
+function pAsin(x){ return rtd(Math.asin(x)); }
+function pAcos(x){ return rtd(Math.acos(x)); }
+function pAtan2(y, x){ return rtd(Math.atan2(y, x)); }
+function pAcot(x){ return rtd(Math.atan(1 / x)); }
+function fixA(a){ a = a - 360 * Math.floor(a / 360); return a < 0 ? a + 360 : a; }
+function fixH(a){ a = a - 24 * Math.floor(a / 24); return a < 0 ? a + 24 : a; }
+function julian(y, m, d){
+  if (m <= 2){ y -= 1; m += 12; }
+  var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+function sunPos(jd){
+  var D = jd - 2451545.0;
+  var g = fixA(357.529 + 0.98560028 * D);
+  var q = fixA(280.459 + 0.98564736 * D);
+  var L = fixA(q + 1.915 * pSin(g) + 0.020 * pSin(2 * g));
+  var e = 23.439 - 0.00000036 * D;
+  var RA = fixH(pAtan2(pCos(e) * pSin(L), pCos(L)) / 15);
+  return { decl: pAsin(pSin(e) * pSin(L)), eq: q / 15 - RA };
+}
+function prayerTimes(date, lat, lng, tz){
+  var jd = julian(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lng / (15 * 24);
+  function noon(t){ return fixH(12 - sunPos(jd + t).eq); }
+  function angleTime(angle, t, ccw){
+    var D = sunPos(jd + t).decl, Z = noon(t);
+    var V = pAcos((-pSin(angle) - pSin(D) * pSin(lat)) / (pCos(D) * pCos(lat))) / 15;
+    return Z + (ccw ? -V : V);
+  }
+  function asrTime(factor, t){
+    var D = sunPos(jd + t).decl;
+    var G = -pAcot(factor + pTan(Math.abs(lat - D)));
+    return angleTime(G, t, false);
+  }
+  var t = {
+    fajr: angleTime(18, 5/24, true),
+    sunrise: angleTime(0.833, 6/24, true),
+    dhuhr: noon(12/24),
+    asr: asrTime(2, 13/24, false),
+    maghrib: angleTime(0.833, 18/24, false),
+    sunset: angleTime(0.833, 18/24, false),
+    isha: angleTime(18, 18/24, false)
+  };
+  var ADJ = { fajr: 0, dhuhr: 0, maghrib: 0, isha: 0 }; /* v5.1 (Khalilur, 2026-12-08): EXACT astronomical times — the old Islamic-Foundation precautionary additions (+1/+3/+3/+1 min) removed at his order, so the app shows the same times as the international Karachi-method tables. */
+  for (var k in t) t[k] = fixH(t[k] + tz - lng / 15 + (ADJ[k] || 0));
+  return t;
+}
+var CITIES = [
+  ['ভাঙা, ফরিদপুর', 23.3736, 90.0272],
+  ['ঢাকা', 23.8103, 90.4125], ['গাজীপুর', 24.0023, 90.4264], ['নারায়ণগঞ্জ', 23.6238, 90.5000],
+  ['নরসিংদী', 23.9322, 90.7151], ['মুন্সীগঞ্জ', 23.5422, 90.5305], ['মানিকগঞ্জ', 23.8617, 90.0003],
+  ['টাঙ্গাইল', 24.2513, 89.9167], ['কিশোরগঞ্জ', 24.4260, 90.9821], ['ফরিদপুর', 23.6070, 89.8429],
+  ['গোপালগঞ্জ', 23.0488, 89.8879], ['মাদারীপুর', 23.1641, 90.1897], ['শরীয়তপুর', 23.2423, 90.4348],
+  ['রাজবাড়ী', 23.7574, 89.6445], ['ময়মনসিংহ', 24.7471, 90.4203], ['জামালপুর', 24.9375, 89.9463],
+  ['নেত্রকোনা', 24.8703, 90.7310], ['শেরপুর', 25.0205, 90.2137], ['চট্টগ্রাম', 22.3569, 91.7832],
+  ['কক্সবাজার', 21.4397, 92.0096], ['কুমিল্লা', 23.4683, 91.1788], ['ব্রাহ্মণবাড়িয়া', 23.9571, 91.1119],
+  ['চাঁদপুর', 23.2321, 90.6655], ['ফেনী', 23.0159, 91.3976], ['লক্ষ্মীপুর', 22.9447, 90.8252],
+  ['নোয়াখালী', 22.8696, 91.0990], ['খাগড়াছড়ি', 23.1193, 91.9847], ['রাঙ্গামাটি', 22.6574, 92.1564],
+  ['বান্দরবান', 22.1953, 92.1865], ['খুলনা', 22.8456, 89.5403], ['যশোর', 23.1697, 89.2137],
+  ['সাতক্ষীরা', 22.7234, 89.0751], ['বাগেরহাট', 22.6517, 89.7859], ['ঝিনাইদহ', 23.5450, 89.1839],
+  ['মাগুরা', 23.4853, 89.4198], ['নড়াইল', 23.1725, 89.5127], ['কুষ্টিয়া', 23.9013, 89.1200],
+  ['চুয়াডাঙ্গা', 23.6401, 88.8412], ['মেহেরপুর', 23.7623, 88.6318], ['রাজশাহী', 24.3745, 88.6042],
+  ['চাঁপাইনবাবগঞ্জ', 24.5965, 88.2775], ['নওগাঁ', 24.7936, 88.9318], ['নাটোর', 24.4102, 89.0076],
+  ['পাবনা', 23.9984, 89.2337], ['সিরাজগঞ্জ', 24.4534, 89.7006], ['বগুড়া', 24.8510, 89.3711],
+  ['জয়পুরহাট', 25.0968, 89.0225], ['রংপুর', 25.7439, 89.2752], ['দিনাজপুর', 25.6217, 88.6380],
+  ['গাইবান্ধা', 25.3257, 89.5432], ['কুড়িগ্রাম', 25.8072, 89.6295], ['লালমনিরহাট', 25.9166, 89.4500],
+  ['নীলফামারী', 25.9318, 88.8560], ['পঞ্চগড়', 26.3354, 88.5541], ['ঠাকুরগাঁও', 26.0335, 88.4617],
+  ['বরিশাল', 22.7010, 90.3535], ['পটুয়াখালী', 22.3596, 90.3299], ['পিরোজপুর', 22.5841, 89.9720],
+  ['ঝালকাঠি', 22.6437, 90.2000], ['বরগুনা', 22.0953, 90.1268], ['ভোলা', 22.6859, 90.6482],
+  ['সিলেট', 24.9045, 91.8611], ['মৌলভীবাজার', 24.4829, 91.7777], ['হবিগঞ্জ', 24.3749, 91.4155],
+  ['সুনামগঞ্জ', 25.0715, 91.3992]
+];
+var PRAYERS = [
+  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'],
+  ['asr', 'আসর'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
+];
+var PRAYER_ROWS = [
+  ['fajr', 'ফজর'], ['sunrise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'],
+  ['asr', 'আসর'], ['sunset', 'সূর্যাস্ত'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']
+];
+/* On Fridays the Dhuhr slot is displayed as জুম'আ (time and key unchanged). */
+function waqtLbl(key, name, d){ return (key === 'dhuhr' && d && d.getDay() === 5) ? 'জুম\'আ' : name; }
+var cityIdx = 0;
+/* v2.16: restore the saved district so it survives a full app restart. */
+try { var _sci = parseInt(localStorage.getItem('di_city'), 10); if (!isNaN(_sci) && _sci >= 0 && _sci < CITIES.length) cityIdx = _sci; } catch (e) {}
+var gpsLoc = null, useGps = false;
+var customLoc = null, useCustom = false;
+/* v4.4 (GPS fix): the chosen location MODE is persisted. Before this,
+   gpsLoc/useGps lived only in memory while only di_city was saved, so
+   every app restart silently dropped a GPS fix and fell back to the
+   saved district — the user saw Bhanga times again and concluded GPS
+   did not work. The GPS coords (and a searched custom place) are now
+   saved and restored BEFORE the first render. */
+var locMode = 'city';
+try {
+  var _gm = localStorage.getItem('di_loc_mode');
+  if (_gm === 'gps' || _gm === 'custom' || _gm === 'city') locMode = _gm;
+  var _gp = JSON.parse(localStorage.getItem('di_gps') || 'null');
+  if (_gp && typeof _gp.lat === 'number' && typeof _gp.lng === 'number') gpsLoc = _gp;
+  var _cu = JSON.parse(localStorage.getItem('di_custom') || 'null');
+  if (_cu && typeof _cu.lat === 'number' && typeof _cu.lng === 'number') customLoc = _cu;
+  if (locMode === 'gps' && gpsLoc) useGps = true;
+  else if (locMode === 'custom' && customLoc) useCustom = true;
+} catch (e) {}
+function saveLocState(){
+  try {
+    localStorage.setItem('di_loc_mode', locMode);
+    if (gpsLoc) localStorage.setItem('di_gps', JSON.stringify(gpsLoc));
+    if (customLoc) localStorage.setItem('di_custom', JSON.stringify(customLoc));
+  } catch (e) {}
+}
+function curLoc(){
+  if (useCustom && customLoc) return customLoc;
+  if (useGps && gpsLoc) return gpsLoc;
+  var c = CITIES[cityIdx];
+  return { name: c[0], lat: c[1], lng: c[2], tz: 6 };
+}
+function tzForCoords(lat, lng){
+  if (lat >= 20.5 && lat <= 26.7 && lng >= 88 && lng <= 92.7) return 6;
+  var tz = Math.round(lng / 15);
+  return Math.max(-12, Math.min(14, tz));
+}
+function nowInTz(tz){
+  var d = new Date();
+  var utc = d.getTime() + d.getTimezoneOffset() * 60000;
+  return new Date(utc + tz * 3600000);
+}
+function nowFrame(){ return nowInTz(curLoc().tz); }
+function setCustomLoc(name, lat, lng){
+  customLoc = { name: name, lat: lat, lng: lng, tz: tzForCoords(lat, lng) };
+  useCustom = true; useGps = false; locMode = 'custom';
+  saveLocState();
+  syncLocSelects();
+  refreshLocation();
+}
+function syncLocSelects(){
+  var val, label;
+  if (useCustom && customLoc){ val = '-2'; label = customLoc.name; }
+  else if (useGps && gpsLoc){ val = '-1'; label = gpsLoc.name; }
+  else { val = String(cityIdx); label = null; }
+  ['citySel', 'homeCitySel', 'setCitySel'].forEach(function(id){
+    var sel = $(id); if (!sel) return;
+    var co = null, go = null;
+    for (var i = 0; i < sel.options.length; i++){
+      if (sel.options[i].value === '-2') co = sel.options[i];
+      if (sel.options[i].value === '-1') go = sel.options[i];
+    }
+    if (co && label && val === '-2') co.textContent = 'খোঁজা জায়গা: ' + label;
+    /* v4.4: the GPS option shows the detected place name, not a generic label. */
+    if (go) go.textContent = gpsLoc ? ('GPS: ' + gpsLoc.name) : 'আমার বর্তমান অবস্থান (GPS)';
+    sel.value = val;
+  });
+}
+function onLocSelect(sel){
+  if (sel.value === '-1'){ useCustom = false; requestGps(); return; }
+  if (sel.value === '-2'){
+    if (customLoc){ useCustom = true; useGps = false; locMode = 'custom'; saveLocState(); syncLocSelects(); refreshLocation(); toast(customLoc.name + ' — এই জায়গার সময় দেখানো হচ্ছে'); }
+    else { syncLocSelects(); toast('আগে "অন্য জায়গা খুঁজুন" দিয়ে যেকোনো জায়গার নাম লিখে খুঁজুন'); showView('prayer'); var ps = $('placeSearch'); if (ps) ps.focus(); }
+    return;
+  }
+  useGps = false; useCustom = false; locMode = 'city'; cityIdx = +sel.value;
+  try { localStorage.setItem('di_city', String(cityIdx)); } catch (e) {}
+  saveLocState();
+  syncLocSelects();
+  refreshLocation();
+  toast(CITIES[cityIdx][0] + ' — এই জায়গার সময় দেখানো হচ্ছে');
+}
+function fmtTime(hoursFloat){
+  var mins = Math.round(hoursFloat * 60);
+  var h = Math.floor(mins / 60) % 24, m = mins % 60;
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return periodWord(h) + ' ' + bn(h12) + ':' + bn(pad2(m));
+}
+function timeToDate(base, hoursFloat){
+  var mins = Math.round(hoursFloat * 60);
+  var d = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, mins);
+  return d;
+}
+function nextEvent(now){
+  var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  for (var i = 0; i < PRAYERS.length; i++){
+    var dt = timeToDate(now, t[PRAYERS[i][0]]);
+    if (dt > now) return { name: waqtLbl(PRAYERS[i][0], PRAYERS[i][1], now), at: dt, key: PRAYERS[i][0] };
+  }
+  var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  var t2 = prayerTimes(tom, c.lat, c.lng, c.tz);
+  return { name: 'ফজর', at: timeToDate(tom, t2.fajr), key: 'fajr' };
+}
+function currentEventKey(now){
+  var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  var key = 'isha';
+  for (var i = 0; i < PRAYERS.length; i++){
+    if (timeToDate(now, t[PRAYERS[i][0]]) <= now) key = PRAYERS[i][0];
+  }
+  return key;
+}
+function updateCountdown(now){
+  now = nowFrame();
+  var nx = nextEvent(now);
+  var diff = Math.max(0, Math.floor((nx.at - now) / 1000));
+  var h = Math.floor(diff / 3600), m = Math.floor((diff % 3600) / 60), s = diff % 60;
+  $('nextPrayerName').textContent = nx.name + ' — ' + fmtTime(nx.at.getHours() + nx.at.getMinutes() / 60);
+  $('nextPrayerCd').textContent = bn(pad2(h)) + ':' + bn(pad2(m)) + ':' + bn(pad2(s));
+}
+function renderPrayer(){
+  var c = curLoc();
+  var inp = $('prayerDate').value;
+  var base = inp ? new Date(inp + 'T12:00:00') : nowFrame();
+  var t = prayerTimes(base, c.lat, c.lng, c.tz);
+  var today = nowFrame();
+  var ls = $('locStatus'); if (ls) ls.textContent = 'সক্রিয় লোকেশন: ' + c.name;
+  var isToday = base.getFullYear() === today.getFullYear() && base.getMonth() === today.getMonth() && base.getDate() === today.getDate();
+  var curKey = isToday ? currentEventKey(today) : null;
+  var nxKey = isToday ? nextEvent(today).key : null;
+  var ends = { fajr: t.sunrise, sunrise: t.sunrise + 20/60, dhuhr: t.asr, asr: t.maghrib, sunset: t.maghrib, maghrib: t.isha, isha: t.fajr + 24 };
+  var html = '';
+  PRAYER_ROWS.forEach(function(p){
+    var lbl = waqtLbl(p[0], p[1], base);
+    var cls = (p[0] === curKey) ? ' class="now"' : ((p[0] === nxKey) ? ' class="next"' : '');
+    var badge = (p[0] === nxKey) ? ' <span class="badge">পরবর্তী</span>' : (p[0] === curKey ? ' <span class="badge">চলমান ওয়াক্ত</span>' : '');
+    var endLbl = p[0] === 'isha' ? ' <small>(পরদিন ফজর)</small>' : (p[0] === 'sunrise' ? ' <small>(ইশরাক শুরু)</small>' : '');
+    html += '<tr' + cls + '><td>' + lbl + badge + '</td><td class="time">' + fmtTime(t[p[0]]) + '</td><td class="end">' + fmtTime(ends[p[0]]) + endLbl + '</td></tr>';
+  });
+  $('prayerBody').innerHTML = html;
+  /* নফল নামাজের সময় */
+  var tom2 = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+  var tTom = prayerTimes(tom2, c.lat, c.lng, c.tz);
+  var nightSpan = (tTom.fajr + 24) - t.maghrib;
+  var tahajjudStart = t.maghrib + nightSpan * 2 / 3;
+  var nafal = [
+    ['ইশরাক', t.sunrise + 20/60, t.sunrise + 45/60, 'সূর্য ভালোভাবে উঠলে ২/৪ রাকাত'],
+    ['চাশত (দুহা)', t.sunrise + 1, t.dhuhr - 10/60, 'সকালের নফল নামাজ, ২–৮ রাকাত'],
+    ['আওয়াবিন', t.maghrib, t.isha, 'মাগরিবের পর ৬ রাকাত'],
+    ['তাহাজ্জুদ', tahajjudStart, tTom.fajr + 24, 'রাতের শেষ তৃতীয়াংশে, ২–৮ রাকাত']
+  ];
+  $('nafalBody').innerHTML = nafal.map(function(n){
+    return '<tr><td><b>' + n[0] + '</b><br /><small style="color:var(--ink-2)">' + n[3] + '</small></td><td class="time">' + fmtTime(n[1]) + '</td><td class="end">' + fmtTime(n[2]) + ' পর্যন্ত</td></tr>';
+  }).join('');
+  /* নিষিদ্ধ সময় */
+  var forb = [
+    ['সূর্যোদয়ের সময়', t.sunrise, t.sunrise + 20/60],
+    ['জাওয়াল (সূর্য মাথার ওপরে)', t.dhuhr - 10/60, t.dhuhr],
+    ['সূর্যাস্তের সময়', t.maghrib - 20/60, t.maghrib]
+  ];
+  $('forbidBody').innerHTML = forb.map(function(f){
+    return '<tr><td><b>' + f[0] + '</b></td><td class="time">' + fmtTime(f[1]) + '</td><td class="end">' + fmtTime(f[2]) + ' পর্যন্ত</td></tr>';
+  }).join('');
+  $('prayerNote').textContent = 'হিসাব পদ্ধতি: ফজর ও এশার জন্য সূর্যের ১৮° কোণ, আসর হানাফি মাযহাব (ছায়া দ্বিগুণ) অনুযায়ী। জুম\'আর দিন যোহরের সময়েই জুম\'আর নামাজ অনুষ্ঠিত হয়। স্থানীয় মসজিদের আজানের সময়ের সঙ্গে ২–৩ মিনিট পার্থক্য থাকতে পারে।';
+  renderHomePrayer();
+  updateCountdown();
+}
+function fmtShort(hoursFloat){
+  var mins = Math.round(hoursFloat * 60);
+  var h = Math.floor(mins / 60) % 24, m = mins % 60;
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return bn(h12) + ':' + bn(pad2(m));
+}
+function renderHomePrayer(){
+  var c = curLoc();
+  var now = nowFrame();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  var curKey = currentEventKey(now), nxKey = nextEvent(now).key;
+  $('homePrayerCity').textContent = 'আজকের সময়সূচি — ' + c.name;
+  var html = '<div class="pstrip">';
+  PRAYER_ROWS.forEach(function(p){
+    var cls = 'pcell' + (p[0] === nxKey ? ' next' : (p[0] === curKey ? ' cur' : ''));
+    html += '<div class="' + cls + '"><div class="pn">' + waqtLbl(p[0], p[1], now) + '</div><div class="pt">' + fmtShort(t[p[0]]) + '</div>' + (p[0] === curKey ? '<span class="now">● চলমান</span>' : '') + '</div>';
+  });
+  $('homePrayerList').innerHTML = html + '</div>';
+}
+/* ---------- Permanent calendar (v4.1) ----------
+   Compact month table for the current year, computed with the same
+   prayerTimes() engine, selected location and built-in ihtiyat as
+   the daily lists — so it always matches the day-to-day times.
+   Left arrow = previous month, right arrow = next month (wrapping). */
+var CAL_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var calMonth = null;
+/* v4.4: the calendar is no longer locked to the current year — calYear
+   is a free state; month arrows roll the year over at Dec/Jan and the
+   « » steppers beside the title jump a whole year at a time. */
+var calYear = null;
+function calFmt(hoursFloat){
+  var mins = Math.round(hoursFloat * 60);
+  var h = Math.floor(mins / 60) % 24, m = mins % 60;
+  var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return bn(h12) + ':' + bn(pad2(m));
+}
+function renderPermCal(){
+  var body = $('calBody'); if (!body) return;
+  var c = curLoc();
+  var now = new Date();
+  if (calMonth === null) calMonth = now.getMonth();
+  if (calYear === null) calYear = now.getFullYear();
+  var y = calYear, m = calMonth;
+  var title = $('calTitle');
+  if (title) title.textContent = CAL_MONTHS[m] + ' ' + bn(y);
+  var note = $('calLocNote');
+  if (note) note.textContent = 'জেলা: ' + c.name + ' — দুই পাশের তীর চিহ্ন দিয়ে মাস বদলান, বছরও বদলানো যায় (« » চিহ্ন দিয়ে)। সাহরি = ফজর − ১০ মিনিট, ইফতার = মাগরিব।';
+  var days = new Date(y, m + 1, 0).getDate();
+  /* v4.4: the permanent calendar covers fasting too — সাহরি (ফজর − ১০
+     মিনিট, the app's standing rule) right after the date, and ইফতার
+     (= মাগরিব) right after the মাগরিব column. */
+  var html = '<table class="caltable"><thead><tr><th>তারিখ</th><th>সাহরি</th>';
+  PRAYER_ROWS.forEach(function(p){ html += '<th>' + p[1] + '</th>'; if (p[0] === 'maghrib') html += '<th>ইফতার</th>'; });
+  html += '</tr></thead><tbody>';
+  for (var d = 1; d <= days; d++){
+    var dt = new Date(y, m, d);
+    var t = prayerTimes(dt, c.lat, c.lng, c.tz);
+    var isToday = d === now.getDate() && m === now.getMonth() && y === now.getFullYear();
+    html += '<tr' + (isToday ? ' class="today"' : '') + '><td class="day">' + bn(d) + '</td><td>' + calFmt(t.fajr - 10/60) + '</td>';
+    PRAYER_ROWS.forEach(function(p){ html += '<td>' + calFmt(t[p[0]]) + '</td>'; if (p[0] === 'maghrib') html += '<td>' + calFmt(t.maghrib) + '</td>'; });
+    html += '</tr>';
+  }
+  body.innerHTML = html + '</tbody></table>';
+}
+(function(){
+  var prev = $('calPrev'), next = $('calNext'), open = $('permCalBtn');
+  var yPrev = $('calYearPrev'), yNext = $('calYearNext');
+  function calInit(){ var n = new Date(); if (calMonth === null) calMonth = n.getMonth(); if (calYear === null) calYear = n.getFullYear(); }
+  if (prev) prev.addEventListener('click', function(){
+    calInit();
+    calMonth--; if (calMonth < 0){ calMonth = 11; calYear--; }
+    renderPermCal();
+  });
+  if (next) next.addEventListener('click', function(){
+    calInit();
+    calMonth++; if (calMonth > 11){ calMonth = 0; calYear++; }
+    renderPermCal();
+  });
+  if (yPrev) yPrev.addEventListener('click', function(){ calInit(); calYear--; renderPermCal(); });
+  if (yNext) yNext.addEventListener('click', function(){ calInit(); calYear++; renderPermCal(); });
+  if (open) open.addEventListener('click', function(){ renderPermCal(); showView('calendar'); });
+})();
 
-  <!-- ================= RAMADAN ================= -->
-  <section class="view" id="view-ramadan">
-    <h2 class="sec">রমজান ও রোজা</h2>
-    <p class="sub">সাহরি ও ইফতারের সময় নির্বাচিত জেলা অনুযায়ী হিসাব করা (সাহরি: ফজরের প্রায় ১০ মিনিট আগে শেষ — ইসলামিক ফাউন্ডেশন বাংলাদেশের সতর্কতামূলক সময় অনুযায়ী; ইফতার: মাগরিবের সময়)।</p>
-    <div class="card ramcd">
-      <p class="ramcd-lbl" id="ramCdLbl2">পবিত্র রমজান আসতে বাকি</p>
-      <div class="ramcd-big" id="ramCdBig2">…</div>
-      <p class="ramcd-sub" id="ramCdSub2"></p>
-    </div>
-    <div class="card" style="text-align:center; padding:24px 18px">
-      <p style="margin:0; color:var(--ink-2)" id="ramadanHijri">…</p>
-      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px">
-        <div style="flex:1; min-width:150px; border:1px solid var(--line); border-radius:14px; padding:14px">
-          <div style="color:var(--ink-2); font-size:14px">আজকের সাহরির শেষ সময়</div>
-          <div style="font-size:30px; font-weight:700" id="sehriTime">—</div>
-        </div>
-        <div class="iftarbox" style="flex:1; min-width:150px; border:1px solid var(--gold); border-radius:14px; padding:14px; background:rgba(255,255,255,.08)">
-          <div style="color:var(--ink-2); font-size:14px">আজকের ইফতার</div>
-          <div style="font-size:30px; font-weight:700" id="iftarTime">—</div>
-        </div>
-      </div>
-      <p style="margin:16px 0 0; font-size:17px" id="ramadanNextLbl">পরবর্তী</p>
-      <div style="font-size:clamp(34px,8vw,46px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--green-800)" id="ramadanCd">--:--:--</div>
-      <p class="sub" style="margin-bottom:0" id="ramadanNote"></p>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">পুরো রমজানের সাহরি-ইফতার ক্যালেন্ডার</h3>
-      <p class="sub" id="ramadanCalNote" style="margin:0 0 10px"></p>
-      <div id="ramadanCalWrap" style="overflow-x:hidden; max-width:100%"></div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা ও তারাবি ট্র্যাকার</h3>
-      <p class="sub" id="ramTrackSummary" style="margin:0"></p>
-      <p class="sub" style="margin:8px 0 0">উপরের ক্যালেন্ডারের প্রতিটি সারিতে "রোজা" ও "তারাবি" বোতামে চাপ দিয়ে হিসাব রাখুন — হিসাব আপনার ফোনেই সংরক্ষিত থাকে।</p>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <h3 style="margin-top:0">রোজা সম্পর্কে জরুরি কথা</h3>
-      <p>রমজানের রোজা প্রতিটি প্রাপ্তবয়স্ক, সুস্থ মুসলিমের ওপর ফরজ (সূরা আল-বাকারা: ১৮৩)। সাহরি খাওয়া সুন্নাত ও বরকতময় (সহিহ বুখারি: ১৯২৩), আর সূর্যাস্তের সঙ্গে সঙ্গে দ্রুত ইফতার করা সুন্নাত (সহিহ বুখারি: ১৯৫৭)। রোজা অবস্থায় মিথ্যা ও গুনাহের কাজ ছাড়তে না পারলে শুধু ক্ষুধা-তৃষ্ণাই সার হয় (সহিহ বুখারি: ১৯০৩)।</p>
-      <p style="margin-bottom:0">রোজার নিয়ত, সাহরি-ইফতারের দোয়া ও নফল রোজার তালিকা — সবই এই পেজের নিচের অংশে দেওয়া আছে।</p>
-    </div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রমজান ও রোজার হাদিস</h3>
-    <div id="ramadanHadithList"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">রোজার নিয়ত ও দোয়া</h3>
-    <div id="rozaDuas"></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">নফল রোজার তালিকা ও ফজিলত</h3>
-    <p class="sub">ফরজ রোজার বাইরে সারা বছর যেসব নফল রোজা রাখা সুন্নাত ও মোস্তাহাব।</p>
-    <div id="rozaViewList"></div>
-  </section>
-  <!-- ================= TILAWAT ================= -->
-  <section class="view" id="view-tilawat">
-    <h2 class="sec">তিলাওয়াত — পূর্ণ সূরার অডিও</h2>
-    <p class="sub">ছয়জন ক্বারীর কণ্ঠে পূর্ণ সূরার তিলাওয়াত। উপরে থেকে ক্বারী বেছে নিন — তারপর যেকোনো সূরায় <b>শুনুন</b> চাপ দিলে অনলাইনে বাজবে, আর <b>ডাউনলোড</b> চাপ দিলে সেই সূরাটি ফোনে সেভ হয়ে যাবে, পরে ইন্টারনেট ছাড়াই শোনা যাবে।</p>
-    <div class="controls">
-      <label>ক্বারী
-        <select id="tilReciter">
-          <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
-          <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
-          <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
-          <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
-          <option value="ar.mahermuaiqly" selected>মাহের আল-মুয়াইকলি</option>
-          <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
-        </select>
-      </label>
-    </div>
-    <div class="card" id="tilAllCard" style="margin:10px 0">
-      <b>সব সূরা একসাথে ডাউনলোড</b>
-      <p class="sub" id="tilAllInfo" style="margin:4px 0">নির্বাচিত ক্বারীর সব ১১৪ সূরা এক ক্লিকে ফোনে সেভ করুন — পরে ইন্টারনেট ছাড়াই শোনা যাবে।</p>
-      <div class="tilallbar hidden" id="tilAllBarWrap"><i id="tilAllBar"></i></div>
-      <p class="sub hidden" id="tilAllStatus" style="margin:4px 0"></p>
-      <p class="sub hidden" id="tilAllFailed" style="margin:4px 0"></p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
-        <button class="btn gold" id="tilAllBtn" type="button">⬇ সব সূরা ডাউনলোড করুন</button>
-        <button class="btn hidden" id="tilAllCancel" type="button">বাতিল করুন</button>
-        <button class="btn hidden" id="tilAllRetry" type="button">ব্যর্থগুলো আবার চেষ্টা করুন</button>
-      </div>
-      <p class="sub" style="margin:6px 0 0">ডাউনলোড চলাকালে অন্য পেজে গেলেও চলতে থাকবে; অ্যাপ পুরোপুরি বন্ধ করলে থেমে যাবে — আবার এসে একই বোতাম চাপলেই বাকিগুলো থেকে শুরু হবে, হয়ে যাওয়াগুলো আবার নামবে না।</p>
-    </div>
-    <input class="search" type="text" id="tilSearch" placeholder="সূরা খুঁজুন…" aria-label="সূরা খুঁজুন" />
-    <div class="slist" id="tilList"><p class="loadmsg">তালিকা লোড হচ্ছে…</p></div>
-  </section>
-
-  <!-- ================= KITAB ================= -->
-  <section class="view" id="view-kitab">
-    <div id="kitabListWrap">
-      <h2 class="sec">কিতাব — ইসলামিক বইয়ের ভান্ডার</h2>
-      <p class="sub">কওমি মাদরাসার পাঠ্য ও প্রসিদ্ধ ইসলামিক কিতাব — পাশের ডাউনলোড বোতামে চাপ দিলে বইটির PDF ফোনের Downloads ফোল্ডারে ডাউনলোড হবে।</p>
-      <div class="seg" role="group" aria-label="কিতাবের তালিকা">
-        <button type="button" data-ktab="all" aria-pressed="true">সকল</button>
-        <button type="button" data-ktab="offline" aria-pressed="false">অফলাইন</button>
-        
-      </div>
-      <select id="kitabAuthor" class="search" style="margin-top:10px" aria-label="লেখক অনুযায়ী ছাঁকুন"></select>
-      <input class="search" type="text" id="kitabSearch" placeholder="কিতাব খুঁজুন…" aria-label="কিতাব খুঁজুন" />
-      <div id="kitabList"></div>
-    </div>
-    <div id="kitabReader" class="hidden">
-      <button class="btn ghost" id="kitabBackBtn" type="button">← বইয়ের তালিকায় ফিরুন</button>
-      <h3 id="kitabReaderTitle" style="margin:12px 0 4px"></h3>
-      <div id="kitabVolChips" style="display:flex; flex-wrap:wrap; gap:8px; margin:8px 0"></div>
-      <div class="card" style="text-align:center; padding:12px">
-        <img id="kitabPageImg" alt="কিতাবের পৃষ্ঠা" style="max-width:100%; height:auto; border-radius:8px" />
-        <p class="loadmsg" id="kitabPageMsg">পৃষ্ঠা লোড হচ্ছে…</p>
-        <div id="kitabFallback" class="hidden">
-          <p class="sub">এই খণ্ডটি অ্যাপের ভেতরে লোড করা যায়নি।</p>
-          <p><a class="btn" id="kitabExtLink" href="#" target="_blank" rel="noopener">ব্রাউজারে খুলুন</a></p>
-        </div>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; flex-wrap:wrap">
-        
-        <span id="kitabPageInfo" style="font-weight:700"></span>
-        
-      </div>
-      <p style="display:flex; gap:8px; align-items:center; margin-top:10px">
-        <input class="search" type="number" id="kitabJump" placeholder="পৃষ্ঠা নম্বর লিখুন" style="flex:1" aria-label="পৃষ্ঠা নম্বর" />
-        <button class="btn ghost" id="kitabJumpBtn" type="button">যান</button>
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= PROBONDHO ================= -->
-  <section class="view" id="view-probondho">
-    <h2 class="sec">প্রবন্ধ — ইসলামিক রচনাবলি</h2>
-    <p class="sub">ঈমান, আমল ও চরিত্র নিয়ে সংক্ষিপ্ত প্রবন্ধ। যেকোনো শিরোনামে চাপ দিলে পুরো লেখা খুলবে।</p>
-    <div id="articleList"></div>
-  </section>
-
-  <!-- ================= QURAN SHIKKHA ================= -->
-  <section class="view" id="view-qshikkha">
-    <h2 class="sec">কুরআন শিক্ষা — হরফ ও তাজবীদ</h2>
-    <p class="sub">শূন্য থেকে কুরআন পড়া শেখার প্রথম ধাপ: আরবি হরফ চেনা, মাখরাজ ও তাজবীদের মূল নিয়ম। এরপর একজন শিক্ষকের কাছে সহিহ তিলাওয়াত শেখা সবচেয়ে উত্তম।</p>
-    <div class="card" style="padding:12px 14px; margin-bottom:6px">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px">
-        <b>📈 আমার অগ্রগতি</b><span class="sub" id="qsProgressText" style="margin:0"></span>
-      </div>
-      <div style="height:8px; border-radius:99px; background:var(--line); margin-top:8px; overflow:hidden"><div id="qsProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #2e7d5f, #c9a24b); border-radius:99px"></div></div>
-      <p class="sub" style="margin:8px 0 0">নিচের ৯টি ধাপ একে একে শেষ করুন। প্রতিটি ধাপ শেখা হয়ে গেলে ধাপের পাশের "শেখা শেষ" ঘরে টিক দিন — অগ্রগতি এই ফোনেই সংরক্ষিত থাকবে।</p>
-    </div>
-    <div class="qs-step-head"><h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">ধাপ ১: হরফ পরিচিতি ও মাখরাজ</h3><label class="qs-done"><input type="checkbox" data-qs-step="1"> শেখা শেষ</label></div>
-    <h3 style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif">আরবি হরফ — ২৯টি</h3>
-    <div class="names" id="letterGrid" style="grid-template-columns:repeat(3,1fr)"></div>
-    <p class="sub" style="margin-top:14px"><b>হরফের জোড়া আকার:</b> শব্দে অবস্থান অনুযায়ী বেশিরভাগ হরফের আকার বদলায়। নিচে প্রতিটি হরফের আলাদা, শব্দের শুরুতে, মাঝখানে ও শেষের আকার দেওয়া হলো। মনে রাখুন: ا د ذ ر ز و — এই হরফগুলো পরের হরফের সঙ্গে মিলে না, শুধু আগের হরফের সঙ্গে যুক্ত হয়।</p>
-    <div id="letterForms"></div>
-    <div class="card" style="padding:12px 14px">
-      <b>মাখরাজ (উচ্চারণের স্থান)</b>
-      <p style="margin:6px 0 0">প্রতিটি হরফ মুখের নির্দিষ্ট জায়গা থেকে উচ্চারিত হয় — মোট ১৭টি মাখরাজ, প্রধান পাঁচটি অঞ্চলে ভাগ করা: <b>হলক (গলা)</b>, <b>লিসান (জিহ্বা)</b>, <b>শাফাতান (দুই ঠোঁট)</b>, <b>খাইশুম (নাকের ভেতর)</b> ও <b>জাওফ (মুখের খালি জায়গা)</b>। উদাহরণ: <span class="qs-ar">ع</span> ও <span class="qs-ar">ح</span> গলার মাঝখান থেকে, <span class="qs-ar">ق</span> জিহ্বার গোড়া থেকে, <span class="qs-ar">ك</span> জিহ্বার গোড়ার সামনের অংশ থেকে, <span class="qs-ar">ب</span> <span class="qs-ar">م</span> <span class="qs-ar">و</span> ঠোঁট থেকে উচ্চারিত হয়। মাখরাজ নির্ভুল করা মুখে মুখে শিক্ষকের কাছে শেখাই সবচেয়ে ভালো উপায়।</p>
-    </div>
-    <div class="card" style="padding:12px 14px; margin-top:12px">
-      <b>মাখরাজের বিস্তারিত ছক (১৭টি)</b>
-      <table class="qs-table"><thead><tr><th>অঞ্চল</th><th>মাখরাজ ও হরফ</th><th>উচ্চারণের ধরন</th></tr></thead><tbody>
-      <tr><td>জাওফ (মুখের খালি জায়গা)</td><td><span class="qs-ar">ا و ي</span> (মাদ্দের হরফ)</td><td>মুখের ভেতরের খালি জায়গা থেকে আওয়াজ বেরিয়ে আসে</td></tr>
-      <tr><td>হলক (গলা) — শেষভাগ</td><td><span class="qs-ar">ء ه</span></td><td>গলার একদম ভেতর (বুকের দিক) থেকে</td></tr>
-      <tr><td>হলক — মাঝখান</td><td><span class="qs-ar">ع ح</span></td><td>গলার মাঝখান চেপে</td></tr>
-      <tr><td>হলক — অগ্রভাগ</td><td><span class="qs-ar">غ خ</span></td><td>গলার মুখের দিকের অংশ থেকে</td></tr>
-      <tr><td>লিসান (জিহ্বা) — গোড়া</td><td><span class="qs-ar">ق</span></td><td>জিহ্বার গোড়া তালুর সঙ্গে লেগে</td></tr>
-      <tr><td>লিসান — গোড়ার সামনে</td><td><span class="qs-ar">ك</span></td><td>ক্বাফের মাখরাজের সামান্য সামনে</td></tr>
-      <tr><td>লিসান — মাঝখান</td><td><span class="qs-ar">ج ش ي</span></td><td>জিহ্বার মাঝখান তালুর সঙ্গে লেগে</td></tr>
-      <tr><td>লিসান — এক কিনারা</td><td><span class="qs-ar">ض</span></td><td>জিহ্বার এক পাশ ওপরের মাড়ির দাঁতের সঙ্গে লেগে</td></tr>
-      <tr><td>লিসান — অগ্রভাগের কিনারা</td><td><span class="qs-ar">ل</span></td><td>জিহ্বার অগ্রভাগের প্রশস্ত কিনারা মাড়ির সঙ্গে লেগে</td></tr>
-      <tr><td>লিসান — ডগা</td><td><span class="qs-ar">ن</span></td><td>জিহ্বার ডগা মাড়িতে লেগে, সঙ্গে গুন্নাহ</td></tr>
-      <tr><td>লিসান — ডগার পেছনে</td><td><span class="qs-ar">ر</span></td><td>জিহ্বার ডগার পেছনের অংশ তালুর দিকে</td></tr>
-      <tr><td>লিসান — ডগা ও দাঁতের গোড়া</td><td><span class="qs-ar">ت د ط</span></td><td>জিহ্বার ডগা সামনের দাঁতের গোড়ায় লেগে</td></tr>
-      <tr><td>লিসান — ডগা ও দাঁতের ফাঁক</td><td><span class="qs-ar">س ص ز</span></td><td>শীষধ্বনির মতো আওয়াজে</td></tr>
-      <tr><td>লিসান — ডগা ও দাঁতের কিনারা</td><td><span class="qs-ar">ث ذ ظ</span></td><td>জিহ্বার ডগা সামনের দাঁতের কিনারা ছুঁয়ে</td></tr>
-      <tr><td>শাফাতান (ঠোঁট) — নিচের ঠোঁট</td><td><span class="qs-ar">ف</span></td><td>নিচের ঠোঁট ওপরের সামনের দাঁতের সঙ্গে লেগে</td></tr>
-      <tr><td>শাফাতান — দুই ঠোঁট</td><td><span class="qs-ar">ب م و</span></td><td>দুই ঠোঁট মিলিয়ে (মিমে সঙ্গে গুন্নাহ)</td></tr>
-      <tr><td>খাইশুম (নাকের ভেতর)</td><td>গুন্নাহ</td><td>নুন ও মিমের নাকের আওয়াজ এখান থেকে আসে</td></tr>
-      </tbody></table>
-      <p style="
+/* ---------- Waqt card (current period, arc, progress, countdown) ---------- */
+function currentSegment(now){
+  var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  var tY = prayerTimes(yest, c.lat, c.lng, c.tz);
+  var tT = prayerTimes(tom, c.lat, c.lng, c.tz);
+  var evs = [{ key:'isha', name:'এশা', at: timeToDate(yest, tY.isha) }];
+  PRAYERS.forEach(function(p){ evs.push({ key: p[0], name: waqtLbl(p[0], p[1], now), at: timeToDate(now, t[p[0]]) }); });
+  evs.push({ key:'fajr', name:'ফজর', at: timeToDate(tom, tT.fajr) });
+  var cur = evs[0], nxt = evs[evs.length - 1];
+  for (var i = 0; i < evs.length; i++){
+    if (evs[i].at <= now) cur = evs[i];
+    if (evs[i].at > now){ nxt = evs[i]; break; }
+  }
+  var seg = { name: cur.name, key: cur.key, start: cur.at, end: nxt.at, nextName: nxt.name };
+  /* তাহাজ্জুদ: রাতের শেষ তৃতীয়াংশ (মাগরিব থেকে পরের ফজর) */
+  var nightStart, fajrNext;
+  if (now >= timeToDate(now, t.maghrib)){ nightStart = timeToDate(now, t.maghrib); fajrNext = timeToDate(tom, tT.fajr); }
+  else { nightStart = timeToDate(yest, tY.maghrib); fajrNext = timeToDate(now, t.fajr); }
+  var tStart = new Date(nightStart.getTime() + (fajrNext - nightStart) * 2 / 3);
+  if (now >= tStart && now < fajrNext){
+    seg = { name: 'তাহাজ্জুদ', key: 'tahajjud', start: tStart, end: fajrNext, nextName: 'ফজর' };
+  }
+  seg.isDay = now >= timeToDate(now, t.sunrise) && now < timeToDate(now, t.maghrib);
+  return seg;
+}
+function fmtClockOf(d){ return fmtTime(d.getHours() + d.getMinutes() / 60); }
+function updateWaqtCard(){
+  var nameEl = $('wqName'); if (!nameEl) return;
+  var now = nowFrame();
+  var seg = currentSegment(now);
+  var tt = prayerTimes(now, curLoc().lat, curLoc().lng, curLoc().tz);
+  var srEl = $('arcSunrise'), ssEl = $('arcSunset');
+  if (srEl) srEl.textContent = fmtTime(tt.sunrise);
+  if (ssEl) ssEl.textContent = fmtTime(tt.sunset);
+  var dS = timeToDate(now, tt.sunrise), dD = timeToDate(now, tt.dhuhr), dM = timeToDate(now, tt.maghrib), dI = timeToDate(now, tt.isha);
+  var ishS = new Date(dS.getTime() + 20 * 60000), ishE = new Date(dS.getTime() + 45 * 60000);
+  var chaS = new Date(dS.getTime() + 60 * 60000), chaE = new Date(dD.getTime() - 10 * 60000);
+  var nfWin = null;
+  if (now >= ishS && now < ishE) nfWin = { name: 'ইশরাক', start: ishS, end: ishE };
+  else if (now >= chaS && now < chaE) nfWin = { name: 'চাশত (দুহা)', start: chaS, end: chaE };
+  var total = seg.end - seg.start, done = now - seg.start;
+  var frac = total > 0 ? Math.max(0, Math.min(1, done / total)) : 0;
+  nameEl.textContent = seg.name;
+  $('wqEnd').textContent = 'শেষ সময়: ' + fmtClockOf(seg.end);
+  $('wqNext').innerHTML = 'পরের ওয়াক্ত: <b>' + seg.nextName + '</b> — ' + fmtClockOf(seg.end);
+  var rem = Math.max(0, Math.floor((seg.end - now) / 1000));
+  var rh = Math.floor(rem / 3600), rm = Math.floor((rem % 3600) / 60), rs = rem % 60;
+  $('wqCd').textContent = bn(rh) + ' ঘণ্টা ' + bn(rm) + ' মিনিট ' + bn(rs) + ' সেকেন্ড বাকি';
+  $('wqProg').style.width = (frac * 100).toFixed(1) + '%';
+  var bN = $('wqBigName'), bS = $('wqBigSub'), rF = $('wqRingFg'), rT = $('wqRingTime');
+  if (bN) bN.textContent = seg.nextName;
+  if (bS) bS.textContent = fmtClockOf(seg.end) + ' • ' + seg.name + ' চলমান';
+  if (rF) rF.style.strokeDashoffset = (263.9 * (1 - frac)).toFixed(1);
+  if (rT) rT.textContent = bn(pad2(rh)) + ':' + bn(pad2(rm)) + ':' + bn(pad2(rs));
+  var arcFrac;
+  if (seg.isDay){ arcFrac = (now - dS) / (timeToDate(now, tt.sunset) - dS); }
+  else if (now >= dM){ var tomD = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1); arcFrac = (now - dM) / (timeToDate(tomD, prayerTimes(tomD, curLoc().lat, curLoc().lng, curLoc().tz).fajr) - dM); }
+  else { var yesD = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); var mgY = timeToDate(yesD, prayerTimes(yesD, curLoc().lat, curLoc().lng, curLoc().tz).maghrib); arcFrac = (now - mgY) / (timeToDate(now, tt.fajr) - mgY); }
+  arcFrac = Math.max(0, Math.min(1, arcFrac || 0));
+  var ang = Math.PI * (1 - arcFrac);
+  var x = 150 + 125 * Math.cos(ang), y = 122 - 125 * Math.sin(ang);
+  var sun = $('arcSun'), moon = $('arcMoon');
+  if (sun && moon){
+    if (seg.isDay){
+      sun.style.display = ''; moon.style.display = 'none';
+      var sc = $('arcSunC'); sc.setAttribute('cx', x.toFixed(1)); sc.setAttribute('cy', y.toFixed(1));
+      var rays = $('arcSunRays');
+      rays.innerHTML =
+        '<line x1="' + x.toFixed(1) + '" y1="' + (y - 22).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 17).toFixed(1) + '"/>' +
+        '<line x1="' + (x - 22).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x - 17).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' +
+        '<line x1="' + (x + 17).toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + 22).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>' +
+        '<line x1="' + (x - 15).toFixed(1) + '" y1="' + (y - 15).toFixed(1) + '" x2="' + (x - 11.5).toFixed(1) + '" y2="' + (y - 11.5).toFixed(1) + '"/>' +
+        '<line x1="' + (x + 11.5).toFixed(1) + '" y1="' + (y - 11.5).toFixed(1) + '" x2="' + (x + 15).toFixed(1) + '" y2="' + (y - 15).toFixed(1) + '"/>';
+    } else {
+      sun.style.display = 'none'; moon.style.display = '';
+      var mp = $('arcMoonP');
+      mp.setAttribute('transform', 'translate(' + (x - 47).toFixed(1) + ' ' + (y - 115).toFixed(1) + ')');
+    }
+  }
+  var nfEl = $('wqNafl');
+  if (nfEl) nfEl.textContent = 'নফল: ইশরাক ' + fmtClockOf(ishS) + ' – ' + fmtClockOf(ishE) + ' • চাশত ' + fmtClockOf(chaS) + ' – ' + fmtClockOf(chaE) + ' • আওয়াবিন ' + fmtClockOf(dM) + ' – ' + fmtClockOf(dI);
+  if (nfWin){
+    nameEl.textContent = nfWin.name;
+    $('wqEnd').textContent = 'সময়: ' + fmtClockOf(nfWin.start) + ' – ' + fmtClockOf(nfWin.end);
+    var nrem = Math.max(0, Math.floor((nfWin.end - now) / 1000));
+    $('wqCd').textContent = bn(Math.floor(nrem / 3600)) + ' ঘণ্টা ' + bn(Math.floor((nrem % 3600) / 60)) + ' মিনিট ' + bn(nrem % 60) + ' সেকেন্ড বাকি';
+    $('wqProg').style.width = ((now - nfWin.start) / (nfWin.end - nfWin.start) * 100).toFixed(1) + '%';
+    var bN2 = $('wqBigName'), bS2 = $('wqBigSub'), rF2 = $('wqRingFg'), rT2 = $('wqRingTime');
+    if (bN2) bN2.textContent = nfWin.name;
+    if (bS2) bS2.textContent = fmtClockOf(nfWin.start) + ' – ' + fmtClockOf(nfWin.end);
+    if (rF2) rF2.style.strokeDashoffset = (263.9 * (1 - (now - nfWin.start) / (nfWin.end - nfWin.start))).toFixed(1);
+    if (rT2) rT2.textContent = bn(pad2(Math.floor(nrem / 3600))) + ':' + bn(pad2(Math.floor((nrem % 3600) / 60))) + ':' + bn(pad2(nrem % 60));
+  }
+}
+/* v4.5: the home-screen widgets keep their OWN location in native
+   prefs ("daily_islam_widget", set by the widget district picker) and
+   had no link to the app's location, so they kept showing the picker's
+   district even while the app ran on GPS. Push the CURRENT location —
+   exactly what curLoc() returns (GPS fix / searched place / saved
+   district) — to the DailyNotify plugin, which writes the widget
+   prefs and refreshes every widget. No-op on the website (no plugin). */
+function pushWidgetLocation(){
+  try {
+    if (!window.Capacitor || !Capacitor.nativePromise) return;
+    var c = curLoc();
+    if (!c || typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
+    Capacitor.nativePromise('DailyNotify', 'setWidgetLocation', { name: c.name, lat: c.lat, lng: c.lng }).catch(function(){});
+  } catch (e) {}
+}
+function refreshLocation(){
+  renderPrayer(); updateQiblaInfo(); if (typeof renderTracker === 'function') renderTracker(); if (typeof renderAmal === 'function') renderAmal(); tickRamadan(); if (typeof renderRamadanDashboard === 'function') renderRamadanDashboard(); if (typeof syncAzanAlarmsNative === 'function') syncAzanAlarmsNative(); pushWidgetLocation();
+}
+function applyGpsPos(pos){
+  var la = pos.coords.latitude, ln = pos.coords.longitude;
+  gpsLoc = { name: 'আমার বর্তমান অবস্থান', lat: la, lng: ln, tz: tzForCoords(la, ln) };
+  useGps = true; useCustom = false; locMode = 'gps';
+  saveLocState();
+  syncLocSelects();
+  refreshLocation();
+  reverseGeocodeGps();
+}
+/* v4.4: turn the GPS coordinates into a readable place name — smallest
+   area first (village / union), then upazila, then district — so the
+   user sees WHICH place the prayer times belong to, e.g.
+   "লাহুড়িয়া, লোহাগাড়া, নড়াইল". Offline/failure keeps the generic
+   name; the coordinates are applied either way. */
+function reverseGeocodeGps(){
+  if (!gpsLoc) return;
+  var la = gpsLoc.lat, ln = gpsLoc.lng;
+  fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(la) + '&lon=' + encodeURIComponent(ln) + '&accept-language=bn')
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res || !res.address || !gpsLoc || gpsLoc.lat !== la || gpsLoc.lng !== ln) return;
+      var a = res.address;
+      /* v4.4 FIX 1 — Khalilur's label priority: VILLAGE first; if there
+         is no village, the UNION name; then upazila; then district.
+         (In Nominatim's Bangladesh results the union usually arrives
+         as suburb/neighbourhood/quarter, or only as a display_name
+         part containing "ইউনিয়ন"/"Union".) */
+      var small = a.village || a.hamlet || '';
+      if (!small){
+        small = a.suburb || a.neighbourhood || a.quarter || a.residential || '';
+        if (!small && res.display_name){
+          var dn = String(res.display_name).split(',').map(function(x){ return x.trim(); });
+          for (var di = 0; di < dn.length; di++){ if (/ইউনিয়ন|Union/.test(dn[di])){ small = dn[di]; break; } }
+        }
+      }
+      var mid = a.town || a.county || a.municipality || a.city_district || '';
+      var big = a.state_district || a.district || a.city || a.state || '';
+      /* v4.5 FIX 9 — DISTRICT SANITY CHECK (general, all districts):
+         Bhanga sits on the Faridpur–Madaripur border, so the
+         geocoder's district field can name the neighbouring district.
+         Compare the geocoded district against the app's own CITIES
+         table: distance from this fix to that district's centre vs
+         to the NEAREST centre in the table. Only when the nearest
+         district is a DIFFERENT one and closer by a clear margin
+         (>= 20 km) is the district part of the label replaced with
+         the nearest district's name. Village/union and upazila parts
+         stay exactly as geocoded; the prayer-time coordinates are
+         never touched — only the displayed district label. */
+      var farFromBD = false;
+      {
+        var normD = function(x){ return String(x || '').replace(/\s*জেলা\s*/g, '').replace(/ী/g, 'ি').replace(/়/g, '').trim(); };
+        var distOf = function(nm){ var pp = String(nm).split(','); return pp[pp.length - 1].trim(); };
+        var kmTo = function(la2, ln2){ var dLa = (la2 - la) * Math.PI / 180, dLn = (ln2 - ln) * Math.PI / 180; var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(la * Math.PI / 180) * Math.cos(la2 * Math.PI / 180) * Math.sin(dLn / 2) * Math.sin(dLn / 2); return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+        var wantD = normD(big), dGeo = null, dNear = null, nearDist = '';
+        for (var ci = 0; ci < CITIES.length; ci++){
+          var cdName = distOf(CITIES[ci][0]), ddKm = kmTo(CITIES[ci][1], CITIES[ci][2]);
+          if (normD(cdName) === wantD) dGeo = (dGeo === null ? ddKm : Math.min(dGeo, ddKm));
+          if (dNear === null || ddKm < dNear){ dNear = ddKm; nearDist = cdName; }
+        }
+        if (big && dGeo !== null && nearDist && normD(nearDist) !== wantD && (dGeo - dNear) >= 20) big = nearDist;
+        /* v4.5 FIX 9 (extension): WORLDWIDE naming. The district
+           table check above can only match inside Bangladesh (a
+           foreign region name never equals a table district, so no
+           Bangladeshi name is ever forced abroad). Far from every
+           table centre (>150 km), the label keeps the geocoder's own
+           hierarchy and gains the COUNTRY as its last part, e.g.
+           "locality, city, country". Names are used exactly as the
+           geocoder returns them — no translation. */
+        farFromBD = (dNear !== null && dNear > 150);
+      }
+      var parts = [];
+      [small, mid, big].forEach(function(p){ if (p && parts.indexOf(p) === -1) parts.push(p); });
+      if (!parts.length && res.display_name) parts = [String(res.display_name).split(',').slice(0, 2).join(', ')];
+      if (farFromBD && a.country && parts.join(', ').indexOf(a.country) === -1) parts.push(a.country);
+      if (parts.length){
+        gpsLoc.name = parts.join(', ');
+        saveLocState();
+        syncLocSelects();
+        refreshLocation();
+      }
+    })
+    .catch(function(){});
+}
+function gpsErrorToast(err){
+  if (err && err.code === 1) toast('লোকেশন পাওয়া যায়নি — অনুমতি দিন: সেটিংস → অ্যাপ → Muslim Path → Permissions → Location চালু করুন');
+  else toast('লোকেশন পাওয়া যায়নি — ফোনের GPS/লোকেশন চালু করে আবার চেষ্টা করুন');
+}
+/* v4.4: high-accuracy first attempt; on TIMEOUT / POSITION_UNAVAILABLE
+   one retry with network location and a longer window. `silent` is the
+   background refresh at app start (saved coords stay if it fails). */
+function requestGps(silent){
+  if (!navigator.geolocation){ if (!silent) toast('এই ডিভাইসে লোকেশন (GPS) সুবিধা নেই'); syncLocSelects(); return; }
+  if (!silent) toast('লোকেশন খোঁজা হচ্ছে… অনুমতি দিন');
+  /* v4.5 FIX 9: accuracy gate — a coarse first fix (cell/wifi can be
+     hundreds of metres off, enough to cross a district border like
+     Bhanga/Faridpur–Madaripur) is NOT accepted at once: one more
+     fresh high-accuracy attempt is made and the BEST fix wins.
+     Fresh fixes only (maximumAge 0). The error fallback is the
+     v4.4 network retry, unchanged. */
+  var bestPos = null, tries = 0;
+  function gotPos(pos){
+    if (!bestPos || (pos.coords.accuracy || 99999) < (bestPos.coords.accuracy || 99999)) bestPos = pos;
+    var acc = pos.coords.accuracy || 99999;
+    if (acc <= 100 || tries >= 2){ applyGpsPos(bestPos); if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে'); return; }
+    tries++;
+    navigator.geolocation.getCurrentPosition(gotPos, gotErr, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  }
+  function gotErr(err){
+    if (bestPos){ applyGpsPos(bestPos); if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে'); return; }
+    if (err && (err.code === 2 || err.code === 3)){
+      navigator.geolocation.getCurrentPosition(function(pos){
+        applyGpsPos(pos);
+        if (!silent) toast('লোকেশন পাওয়া গেছে — আপনার এলাকার সময় দেখানো হচ্ছে');
+      }, function(err2){
+        if (!silent) gpsErrorToast(err2);
+        syncLocSelects();
+      }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 300000 });
+    } else {
+      if (!silent) gpsErrorToast(err);
+      syncLocSelects();
+    }
+  }
+  tries = 1;
+  navigator.geolocation.getCurrentPosition(gotPos, gotErr, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+}
+function searchPlace(){
+  var q = $('placeSearch').value.trim();
+  var st = $('placeStatus');
+  if (!q){ toast('আগে জায়গার নাম লিখুন'); $('placeSearch').focus(); return; }
+  st.textContent = 'খোঁজা হচ্ছে…';
+  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q=' + encodeURIComponent(q))
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res || !res.length){ st.textContent = 'পাওয়া যায়নি — নামটি ইংরেজিতে লিখে আবার চেষ্টা করুন, অথবা নিচে অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; return; }
+      var p = res[0];
+      var lat = parseFloat(p.lat), lng = parseFloat(p.lon);
+      var nm = String(p.display_name || q).split(',').slice(0, 2).join(', ');
+      st.textContent = '';
+      setCustomLoc(nm, lat, lng);
+      toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
+    })
+    .catch(function(){ st.textContent = 'খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখুন, অথবা অক্ষাংশ-দ্রাঘিমাংশ দিয়ে সেট করুন।'; });
+}
+function buildLocSelect(sel){
+  var og = document.createElement('option'); og.value = '-1'; og.textContent = 'আমার বর্তমান অবস্থান (GPS)'; sel.appendChild(og);
+  var oc = document.createElement('option'); oc.value = '-2'; oc.textContent = 'খোঁজা জায়গা (নাম লিখে খুঁজুন)'; sel.appendChild(oc);
+  CITIES.forEach(function(c, i){ var o = document.createElement('option'); o.value = i; o.textContent = c[0]; sel.appendChild(o); });
+  sel.value = String(cityIdx);
+  sel.addEventListener('change', function(){ onLocSelect(sel); });
+}
+(function initPrayer(){
+  buildLocSelect($('citySel'));
+  buildLocSelect($('homeCitySel'));
+  buildLocSelect($('setCitySel'));
+  $('gpsBtn').addEventListener('click', requestGps);
+  $('homeGpsBtn').addEventListener('click', requestGps);
+  $('homeSearchBtn').addEventListener('click', function(){
+    showView('prayer');
+    setTimeout(function(){ var ps = $('placeSearch'); if (ps){ ps.focus(); ps.scrollIntoView({ block: 'center' }); } }, 60);
+  });
+  $('placeSearchBtn').addEventListener('click', searchPlace);
+  $('placeSearch').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); searchPlace(); } });
+  $('customApply').addEventListener('click', function(){
+    var lat = parseFloat($('customLat').value), lng = parseFloat($('customLng').value);
+    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ toast('সঠিক অক্ষাংশ ও দ্রাঘিমাংশ লিখুন'); return; }
+    var nm = $('customName').value.trim() || 'কাস্টম লোকেশন';
+    setCustomLoc(nm, lat, lng);
+    toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
+  });
+  var now = nowFrame();
+  $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  $('prayerDate').addEventListener('change', renderPrayer);
+  $('todayBtn').addEventListener('click', function(){
+    var n = nowFrame();
+    $('prayerDate').va

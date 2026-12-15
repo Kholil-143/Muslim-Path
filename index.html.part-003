@@ -1,491 +1,747 @@
-EVERY theme — "হোয়াইট থিমে যেমন আছে,
-     ওই রকম"। Tile card surfaces still follow the theme; only the
-     icon chips are pinned (light-theme values, incl. chip shape). */
-  .htile .hic{ border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.18); color:#ffffff; }
-  .hic.c1{ background:#059669; }
-  .hic.c2{ background:#0d9488; }
-  .hic.c3{ background:#2563eb; }
-  .hic.c4{ background:#0284c7; }
-  .hic.c5{ background:#f59e0b; }
-  .hic.c6{ background:#ea580c; }
-  .hic.c7{ background:#e11d48; }
-  .hic.c8{ background:#7c3aed; }
-  /* v4.4 FIX 8 (Khalilur): (a) the footer Bismillah is BLACK in the
-     white theme (a v4.3 rule had turned it gold #fbbf24); dark/green
-     themes keep their gold. (b) The tagline sits on ONE centred line;
-     the bold app name is white on dark/green, black on white. */
-  :root[data-theme="light"] footer .ar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) footer .ar{ color:#000000; }
-  footer p.ftag{ white-space:nowrap; font-size:11px; letter-spacing:-.2px; }
-  footer p.ftag b{ color:#ffffff; }
-  :root[data-theme="light"] footer p.ftag b, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) footer p.ftag b{ color:#000000; }
-  /* v4.4 FIX 3 PRO (Khalilur: "আরেকটু প্রফেশনাল"): degree ring with
-     ticks every 15° (long at cardinals) + degree numbers, a needle
-     with a counterweight tail gliding on cumulative rotation, the
-     Kaaba marker as a black-and-gold badge ON the ring, a centred
-     readout (heading / qibla / distance) and a green ALIGNED state. */
-  .compass .dial svg{ position:absolute; inset:0; width:100%; height:100%; }
-  .compass .needle{ transition:transform .15s linear; }
-  .compass .needle::after{
-    content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
-    border:5px solid transparent; border-bottom:0; border-top:17px solid var(--ink-2); opacity:.8;
-  }
-  .compass .qmark .qm-icon{
-    width:37px; height:37px; margin:0 auto; display:grid; place-items:center; font-size:21px;
-    background:#171208; border:2px solid var(--gold); border-radius:50%;
-  }
-  .qread{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:12px; font-size:13.5px; color:var(--ink-2); }
-  .qread b{ color:var(--ink); font-size:15.5px; }
-  .qaligned{ text-align:center; margin:9px 0 0; font-weight:700; font-size:16.5px; color:#15803d; }
-  :root[data-theme="dark"] .qaligned, :root[data-theme="purple"] .qaligned{ color:#4ade80; }
-  .compass.aligned .ring{ border-color:#22c55e; box-shadow:0 0 0 5px rgba(34,197,94,.22), var(--card-shadow); }
-  .compass.aligned .qmark .qm-icon{ border-color:#22c55e; box-shadow:0 0 16px rgba(34,197,94,.7); }
-  .compass.aligned .qmark .qm-lbl{ background:#15803d; border-color:#22c55e; }
-  /* v4.4 FIX 2 EXTENDED (Khalilur's clarification): the HOME screen's
-     চলমান hero card and the home prayer-times block get the same
-     compact treatment as the prayer page — smaller arc and clock,
-     tighter rows — readable, never cramped. */
-  .waqt-card{ padding:1px 6px 2px; border-radius:12px; }
-  .wq-clock{ font-size:14.5px; }
-  .arcwrap{ max-width:106px; }
-  .wq-name{ font-size:clamp(13.5px,3.6vw,16px); }
-  .wq-cd{ font-size:11.5px; }
-  .hero-prayer{ padding:4px 7px 3px; }
-  .hero-prayer .ptable td{ padding:1.2px 4px; }
-  .hero-prayer .ptable td:first-child{ font-size:12px; }
-  .hero-prayer .ptable td.time{ font-size:13px; }
-  .hero-prayer .hp-loc button{ padding:4px 10px; font-size:12px; }
-  /* ==== v4.5 FIX 3 (Khalilur): calendar "today" highlights in the
-     WHITE theme. The Hijri grid's today cell used inline
-     background:var(--gold) — but in the light theme --gold is #111111,
-     so the cell rendered SOLID BLACK with near-black text and the
-     date was invisible. Explicit per-theme colours now: dark/green
-     keep a real gold cell with dark text; light gets a light gold
-     tint with pure black bold text. (Scan of every other
-     var(--gold)-background + dark-text rule — nav tabs, .ptable
-     .badge, .btn.gold, .play.playing, .rtog.on, .wq-live — showed
-     each already has an explicit light-theme override; the theme
-     picker's pressed button did NOT, so it is fixed here too.) ==== */
-  .hj-today{ background:#c9a24b; color:#231a04; font-weight:700; }
-  :root[data-theme="light"] .hj-today, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hj-today{ background:#ffe9a8; color:#000000; }
-  /* Ramadan calendar's today row was rgba(255,255,255,.14) — invisible
-     on white; same light gold tint in the light theme. (The permanent
-     calendar's tr.today is rgba(201,162,75,.22) — already a visible
-     gold tint on white with dark text; verified, left unchanged.) */
-  :root[data-theme="light"] tr.ramtoday td, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) tr.ramtoday td{ background:#ffe9a8; }
-  :root[data-theme="light"] .themepick button[aria-pressed="true"], :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .themepick button[aria-pressed="true"]{ background:linear-gradient(180deg, #fbbf24, #f59e0b); border-color:#f59e0b; color:#3a2503; }
-  /* ==== v4.5 FIX 4 (Khalilur): HOME চলমান card — the TEXTS get a
-     clear step bigger while the card keeps its v4.4 compact
-     footprint (padding grows only slightly). The .waqt-card lives
-     only in the home hero, so the prayer page is untouched. The
-     clock is made harmonious: hour/minute at 18px, the seconds at
-     .82em (~15px — was .68em ≈ 10px and looked tiny), the period
-     word at .72em; tabular digits already apply, so no jitter. ==== */
-  .waqt-card{ padding:4px 8px 5px; }
-  .wq-live{ font-size:12.5px; }
-  .wq-clock{ font-size:18px; }
-  .wq-clock .wq-sec{ font-size:.82em; font-weight:700; opacity:1; }
-  .wq-clock small{ font-size:.72em; }
-  .wq-name{ font-size:clamp(17px,4.4vw,20px); }
-  .wq-cd{ font-size:15px; }
-  .wq-end{ font-size:13px; }
-  .wq-next{ font-size:13px; }
-  .wq-ends{ font-size:12px; }
-  .wq-nafl{ font-size:12.5px; }
-  /* v4.5 FIX 6 (Khalilur): the HOME date sub-line (.hb-sub — the
-     বাংলা + ইংরেজি dates under the Hijri line) wrapped the year
-     (২০২৬) onto a second line at 12.5px (measured 392px of text in
-     a 306px box at 360px viewport). Smaller + tighter so the whole
-     line fits on ONE line; the Hijri line itself is untouched. */
-  .hb-sub{ font-size:10px; letter-spacing:-.4px; }
-  /* v4.5 FIX 8 (Khalilur): GREEN theme — remove the black/dark
-     patches so the theme reads as one clean uniform green. All
-     rules below are GREEN-SCOPED only; dark and light themes are
-     untouched. (1) card shadows were pure black rgba(0,0,0,...) —
-     now deep-green tints. (2) hero/চলমান card shadow likewise.
-     (3) the theme button and refresh button had warm-black
-     translucent backgrounds (visible black circles) — now the
-     theme's own white-glass tint. (4) .btn.gold lost its gold
-     gradient to the green .btn override and showed dark text on
-     flat green — gold restored. (5) toast + alarm banner were
-     near-black #171410 — now deep green. */
-  :root[data-theme="purple"]{ --card-shadow:0 2px 10px rgba(23,5,44,.45), 0 10px 30px rgba(23,5,44,.32); }
-  :root[data-theme="purple"] .waqt-card, :root[data-theme="purple"] .hero-prayer{ box-shadow:0 14px 34px rgba(23,5,44,.5), inset 0 1px 0 rgba(255,255,255,.28); }
-  :root[data-theme="purple"] .htile{ box-shadow:0 4px 12px rgba(23,5,44,.35), inset 0 1px 0 rgba(255,255,255,.16); }
-  :root[data-theme="purple"] .theme-mini, :root[data-theme="purple"] .refresh-btn{ background:rgba(255,255,255,.14); }
-  :root[data-theme="purple"] .btn.gold{ background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#231a04; border-color:var(--gold); }
-  :root[data-theme="purple"] .toast{ background:#2a0a4a; color:#ffffff; box-shadow:0 10px 30px rgba(23,5,44,.5); }
-  :root[data-theme="purple"] #alarmBanner{ background:#34125e !important; box-shadow:0 14px 44px rgba(23,5,44,.55) !important; }
-  /* ==== v4.6 (Khalilur): চলমান card LIVE CLOCK — noticeably BIGGER
-     so it catches the eye (18px → 26px), and ALL digits the SAME
-     size: hour, minute AND second equal (the seconds span goes to
-     1em, overriding the v4.5 .82em and the older .68em). Only the
-     clock changes — the period word keeps its smaller size, nothing
-     else in the card grows, and the card keeps its compact padding.
-     This block is the LAST word in the stylesheet so it wins over
-     every earlier .wq-clock rule; the single #clock element is
-     rendered by fmtClock() and styled by .wq-clock wherever the
-     চলমান card shows. ==== */
-  .wq-clock{ font-size:26px; }
-  .wq-clock .wq-sec{ font-size:1em; font-weight:700; opacity:1; }
-  /* ==== v4.6 icons update (Khalilur): the home section headings'
-     diamond marks get ONE COLOUR PER SECTION (they were all the
-     same black): এলেম ও আমল green, সেবা blue, বিবিধ deep orange.
-     Scoped to #view-home with the per-section classes on the three
-     home h2.hsec elements, appended at the very end so it wins in
-     every theme; nothing else about the headers changes. ==== */
-  #view-home .hsec.hsec-ilm::before{ background:#059669; border-color:#059669; }
-  #view-home .hsec.hsec-seba::before{ background:#2563eb; border-color:#2563eb; }
-  #view-home .hsec.hsec-bibidh::before{ background:#ea580c; border-color:#ea580c; }
+:var(--ink-2); }
+.gc-check .gc-nm{ flex:1 1 auto; min-width:0; }
+.gc-check .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
 
-  /* ==== v4.7 (Khalilur): purple-theme uniformity + icon contrast —
-     (1) .ramcd kept its green gradient in every theme; under the purple
-     theme it now uses the purple gradient (the light theme already makes
-     it white; the dark theme keeps its own accent). (2) The violet
-     feature-icon chips (col 8 — দুআ, আমার মসজিদ, রমজান ও রোজা, #7c3aed)
-     blended into the purple tiles; under the purple theme ONLY they get
-     the app's gold gradient so they stay clearly visible. White/black
-     themes keep the violet chip. ==== */
-  :root[data-theme="purple"] .ramcd{ background:linear-gradient(135deg, #6a35ad, #421a75 45%, #220A42); }
-  :root[data-theme="purple"] .htile .hic.c8{ background:linear-gradient(180deg, #e3c878, #c9a24b); }
-  /* ============================================================
-     v4.9 PROFESSIONAL POLISH — one presentation pass over every
-     section: consistent headers, card geometry, typography rhythm,
-     buttons, lists and tables. Presentation only — no content or
-     feature changes; colours come from the theme variables so all
-     four themes inherit it. (Original design, in this app's own
-     style — not copied from any other app.)
-     ============================================================ */
-  h2.sec{ font-size:21px; font-weight:800; letter-spacing:.2px; margin:6px 2px 8px; line-height:1.45; }
-  .sub{ font-size:13.5px; line-height:1.75; }
-  .view p{ line-height:1.8; }
-  .view li{ line-height:1.8; margin-bottom:5px; }
-  .card, .sub-card, .more-card, .section-card, .kitab-card{ border-radius:18px; }
-  .card h3, .sub-card h3, .section-card h3{ font-size:16.5px; font-weight:800; line-height:1.5; margin:0 0 8px; }
-  .btn{ border-radius:999px; font-weight:700; letter-spacing:.2px; padding:10px 18px; }
-  .chip{ border-radius:999px; }
-  .seg{ border-radius:14px; }
-  .seg button{ border-radius:10px; font-weight:700; }
-  input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], select, textarea{ border-radius:12px; padding:10px 12px; }
-  .ptable th, .ptable td{ padding:9px 10px; }
-  details{ border-radius:14px; }
-  details summary{ font-weight:700; line-height:1.6; padding:4px 0; cursor:pointer; }
-  .view > .card, .view > .sub-card, .view > .section-card{ margin-bottom:12px; }
-  .katha{ border-radius:16px; line-height:1.85; }
+/* big live readout (nafal guide / qasr today) */
+.gc-live{ border:1.5px solid var(--gold); border-radius:14px; padding:14px 16px; background:var(--surface); }
+.gc-live .gc-live-name{ font-size:21px; font-weight:700; margin:0; }
+.gc-live .gc-live-sub{ color:var(--ink-2); margin:2px 0 0; font-size:14.5px; }
+.gc-live .gc-live-cd{ font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin:6px 0 0; }
 
-  /* ================= v4.9 — NEW HOME UI + FOUR THEMES =================
-     Approved samples: sample-home-v3 (design), sample-home-v3-white-navy
-     (white theme hero), sample-home-v3-black (dark = TRUE neutral
-     black), sample-home-v3-dark (purple), sample-home-v3-theme4
-     (রাজকীয় মেরুন — Royal Maroon & Gold). The waqt card becomes the
-     hero: next waqt in large type + gold countdown ring; the home
-     prayer list becomes the 7-cell strip (ফজর, সূর্যোদয়, যোহর, আসর,
-     সূর্যাস্ত, মাগরিব, এশা) overlapping the hero; the daily ayat card
-     takes the gold card; home tiles take the v3 gradient chips. */
+/* compact table inside cards (qaza remaining, qasr rakats) */
+.gc-table{ width:100%; border-collapse:collapse; }
+.gc-table th,.gc-table td{ padding:8px 10px; text-align:left; border-top:1px solid var(--line); }
+.gc-table thead th{ border-top:0; color:var(--ink-2); font-size:13.5px; }
+.gc-table td.gc-num{ font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
+.gc-scroll{ overflow-x:auto; }
 
-  /* ---- dark = true neutral black (app-wide variables) ---- */
-  :root[data-theme="dark"]{
-    --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
-    --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
-    --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
-    --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme]){
-      --bg:#000000; --surface:#111111; --surface-2:#1a1a1a;
-      --ink:#f2f2f2; --ink-2:#b5b5b5; --line:#2c2c2c; --linkc:#ffffff;
-      --green-950:#050505; --green-900:#0d0d0d; --green-800:#161616;
-      --green-700:#212121; --green-600:#2e2e2e; --green-500:#404040;
-    }
-  }
+/* week dots (muhasaba / detailed tracker mini history) */
+.gc-week{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-top:10px; }
+.gc-day{ border:1px solid var(--line); border-radius:12px; padding:8px 2px; text-align:center; background:var(--surface); }
+.gc-day b{ display:block; font-size:16px; font-variant-numeric:tabular-nums; }
+.gc-day span{ color:var(--ink-2); font-size:12px; }
+.gc-day.gc-today{ border-color:var(--gold); border-width:1.5px; }
 
-  /* ---- রাজকীয় মেরুন (Royal Maroon & Gold) variables ---- */
-  :root[data-theme="maroon"]{
-    color-scheme:light;
-    --bg:#F6EDDA; --surface:#FFFDF6; --surface-2:#FAF1DC;
-    --ink:#401019; --ink-2:#8A6A52; --line:#EDDCB8; --linkc:#7A1E2B;
-    --gold:#8C6D1F; --gold-2:#57182A; --gold-soft:#F6DC96;
-    --green-950:#2A040B; --green-900:#38060F; --green-800:#4A0A18;
-    --green-700:#5E1220; --green-600:#7A1E2B; --green-500:#8C2434;
-    --card-shadow:0 2px 8px rgba(87,24,42,.08), 0 10px 26px rgba(87,24,42,.08);
-    --danger:#b3372f; --ok:#14663c;
-  }
-  :root[data-theme="maroon"] .hb-main{ color:#57182A; text-shadow:none; }
-  :root[data-theme="maroon"] .hb-sub{ color:#8A6A52; text-shadow:none; }
-  :root[data-theme="maroon"] .hijri-banner{ border-color:#C9A24B; }
+/* discreet card (excused break) — deliberately plain, no accent colour */
+.gc-discreet{ border-style:dashed; }
+.gc-discreet h3{ font-size:16px; }
 
-  /* ---- hero (waqt card) ---- */
-  .waqt-card{
-    position:relative; overflow:hidden; text-align:left;
-    margin:10px auto 0; padding:18px 18px 44px; border:0; border-radius:28px;
-    background:linear-gradient(150deg, #081A3E 0%, #143370 52%, #1F4E9E 100%);
-    box-shadow:0 14px 30px rgba(8,26,62,.35);
-    backdrop-filter:none;
-  }
-  :root[data-theme="light"] .waqt-card{ background:#ffffff; box-shadow:0 14px 30px rgba(0,0,0,.12); }
-  :root[data-theme="dark"] .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .waqt-card{ background:linear-gradient(150deg, #0C0C0C 0%, #171717 52%, #232323 100%); box-shadow:0 14px 30px rgba(0,0,0,.5); } }
-  :root[data-theme="purple"] .waqt-card{ background:linear-gradient(150deg, #180636 0%, #2C0E5E 52%, #47207A 100%); box-shadow:0 14px 30px rgba(34,10,66,.35); }
-  :root[data-theme="maroon"] .waqt-card{ background:linear-gradient(150deg, #38060F 0%, #5E1220 52%, #8C2434 100%); box-shadow:0 14px 30px rgba(56,6,15,.38); }
-  .nh-dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.3px); background-size:22px 22px; opacity:.5; }
-  .nh-medal{ position:absolute; right:-52px; top:-52px; opacity:.07; }
-  .nh-mosque{ position:absolute; left:0; right:0; bottom:-2px; width:100%; opacity:.34; }
-  :root[data-theme="dark"] .nh-mosque path, :root[data-theme="purple"] .nh-mosque path{ fill:#0a0418; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .nh-mosque path{ fill:#000000; } }
-  :root[data-theme="maroon"] .nh-mosque path{ fill:#2A040B; }
-  .nh-in{ position:relative; z-index:2; }
-  .waqt-card .wq-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  .waqt-card .wq-live{ background:rgba(255,217,122,.14); color:#FFD97A; border:1px solid rgba(255,217,122,.45); }
-  .waqt-card .wq-live .dot{ background:#E8B84B; }
-  .waqt-card .wq-clock{ color:#ffffff; font-size:17px; }
-  .waqt-card .wq-clock small{ color:#FFD97A; }
-  .nh-main{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
-  .nh-label{ font-size:12.5px; font-weight:700; color:#FFD97A; letter-spacing:.4px; }
-  .nh-name{ font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif; font-size:41px; font-weight:700; line-height:1.12; color:#ffffff; margin-top:1px; }
-  .nh-sub{ font-size:13.5px; color:#F7E9D2; font-weight:600; margin-top:3px; }
-  .nh-cur{ font-size:12.5px; color:#E3C9A0; font-weight:600; margin-top:7px; }
-  .nh-cur #wqName{ color:#ffffff; font-weight:700; }
-  .nh-ring{ position:relative; width:98px; height:98px; flex:0 0 auto; }
-  .nh-ring svg{ display:block; }
-  .nh-ring-txt{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .nh-ring-time{ font-size:15.5px; font-weight:700; color:#ffffff; letter-spacing:.3px; font-variant-numeric:tabular-nums; }
-  .nh-ring-lab{ font-size:10px; color:#E3C9A0; font-weight:600; margin-top:1px; }
-  .waqt-card .wq-bar{ height:6px; background:rgba(255,255,255,.16); margin:14px 0 0; }
-  .waqt-card .wq-bar i{ background:linear-gradient(90deg, #E8B84B, #FFD97A); }
-  .waqt-card .wq-nafl{ color:#E3C9A0; font-size:11.5px; margin-top:8px; line-height:1.5; }
+/* image preview modal (monthly schedule) */
+.gc-modal{ position:fixed; inset:0; background:rgba(0,0,0,.62); z-index:9999;
+  display:flex; align-items:flex-end; justify-content:center; }
+.gc-sheet{ background:var(--bg); color:var(--ink); width:100%; max-width:560px; max-height:92vh;
+  overflow:auto; border-radius:18px 18px 0 0; padding:16px; }
+.gc-sheet h3{ margin:0 0 4px; }
+.gc-sheet img{ width:100%; height:auto; border:1px solid var(--line); border-radius:12px; display:block; margin-top:10px; }
+.gc-sheet .gc-row{ margin-top:12px; }
+.gc-sheet .btn{ flex:1 1 auto; }
 
-  /* ---- prayer strip (replaces the home prayer table) ---- */
-  .hero-prayer{ background:transparent; border:0; box-shadow:none; backdrop-filter:none; padding:0 4px; margin-top:-26px; z-index:3; }
-  :root[data-theme="light"] .hero-prayer{ background:transparent; }
-  .pstrip{ display:flex; background:#ffffff; border-radius:20px; box-shadow:0 10px 24px rgba(42,10,74,.16); padding:12px 6px 10px; }
-  .pstrip .pcell{ flex:1; text-align:center; padding:6px 0 4px; border-radius:14px; min-width:0; }
-  .pstrip .pn{ font-size:10.5px; font-weight:700; color:#6E5A8C; white-space:nowrap; }
-  .pstrip .pt{ font-size:13px; font-weight:700; color:#241335; margin-top:1px; white-space:nowrap; }
-  .pstrip .pcell.next{ background:linear-gradient(160deg, #143370, #1F4E9E); margin:-6px 2px -4px; padding-top:12px; box-shadow:0 6px 14px rgba(20,51,112,.35); }
-  .pstrip .pcell.next .pn{ color:#FFD97A; }
-  .pstrip .pcell.next .pt{ color:#ffffff; }
-  .pstrip .pcell .now{ display:block; font-size:9px; font-weight:700; color:#B07FE8; margin-top:0; }
-  @media (max-width:400px){ .pstrip .pn{ font-size:9.5px; } .pstrip .pt{ font-size:12px; } }
-  :root[data-theme="dark"] .pstrip{ background:#161616; box-shadow:0 10px 24px rgba(0,0,0,.5); }
-  :root[data-theme="dark"] .pstrip .pn{ color:#A8A8A8; }
-  :root[data-theme="dark"] .pstrip .pt{ color:#ffffff; }
-  :root[data-theme="dark"] .pstrip .pcell.next{ background:linear-gradient(160deg, #2E2E2E, #3A3A3A); box-shadow:0 6px 14px rgba(0,0,0,.45); }
-  :root[data-theme="dark"] .pstrip .pcell .now{ color:#E8B84B; }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme]) .pstrip{ background:#161616; box-shadow:0 10px 24px rgba(0,0,0,.5); }
-    :root:not([data-theme]) .pstrip .pn{ color:#A8A8A8; }
-    :root:not([data-theme]) .pstrip .pt{ color:#ffffff; }
-    :root:not([data-theme]) .pstrip .pcell.next{ background:linear-gradient(160deg, #2E2E2E, #3A3A3A); box-shadow:0 6px 14px rgba(0,0,0,.45); }
-    :root:not([data-theme]) .pstrip .pcell .now{ color:#E8B84B; }
-  }
-  :root[data-theme="purple"] .pstrip{ background:#1E1930; box-shadow:0 10px 24px rgba(10,4,24,.5); }
-  :root[data-theme="purple"] .pstrip .pn{ color:#A794C9; }
-  :root[data-theme="purple"] .pstrip .pt{ color:#F4F0FC; }
-  :root[data-theme="purple"] .pstrip .pcell.next{ background:linear-gradient(160deg, #3D1470, #5B2A86); box-shadow:0 6px 14px rgba(84,32,132,.35); }
-  :root[data-theme="maroon"] .pstrip{ background:#FFFDF6; box-shadow:0 10px 24px rgba(87,24,42,.14); }
-  :root[data-theme="maroon"] .pstrip .pn{ color:#9A7A56; }
-  :root[data-theme="maroon"] .pstrip .pt{ color:#401019; }
-  :root[data-theme="maroon"] .pstrip .pcell.next{ background:linear-gradient(160deg, #5E1220, #8C2434); box-shadow:0 6px 14px rgba(140,36,52,.35); }
-  :root[data-theme="maroon"] .pstrip .pcell .now{ color:#9C7218; }
-  .hero-prayer .hp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 4px 0; padding-right:0; }
-  .hero-prayer .hp-city{ color:var(--ink-2); font-size:12.5px; font-weight:600; }
-  .hero-prayer .refresh-btn{ position:static; width:34px; height:34px; min-height:34px; border:1px solid var(--line); background:var(--surface); color:var(--ink); flex:0 0 auto; }
-  .hero-prayer .refresh-btn:hover{ background:var(--surface-2); }
-  .hero-prayer .hp-loc{ border-top:1px solid var(--line); margin-top:10px; padding-top:10px; }
-  .hero-prayer .hp-loc button{ background:var(--surface); color:var(--ink); border:1px solid var(--line); }
-  .hero-prayer .hp-loc button:hover{ background:var(--surface-2); }
-  .hero-prayer .hp-foot{ margin:10px 0 2px; }
-  .hero-prayer .hp-foot button{ border:1px solid #143370; color:#143370; background:transparent; }
-  :root[data-theme="dark"] .hero-prayer .hp-foot button, :root[data-theme="purple"] .hero-prayer .hp-foot button{ border-color:#E8B84B; color:#FFD97A; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme]) .hero-prayer .hp-foot button{ border-color:#E8B84B; color:#FFD97A; } }
-  :root[data-theme="maroon"] .hero-prayer .hp-foot button{ border-color:#8C2434; color:#7A1E2B; }
+@media (prefers-reduced-motion: reduce){
+  .gc-bar i{ transition:none; }
+}
 
-  /* ---- daily ayat gold card ---- */
-  .daily .daily-ayah-card{ background:linear-gradient(120deg, #FFF7E0, #FCEFC4); border:1px solid #F0DFA4; color:#4A3A08; }
-  .daily .daily-ayah-card h3{ color:#8A6D1F; }
-  .daily .daily-ayah-card .src{ color:#A5852F; }
-  :root[data-theme="dark"] .daily .daily-ayah-card, :root[data-theme="purple"] .daily .daily-ayah-card{ background:linear-gradient(120deg, #2C2210, #211806); border-color:#6B571F; color:#F5E3AE; }
-  :root[data-theme="dark"] .daily .daily-ayah-card h3, :root[data-theme="purple"] .daily .daily-ayah-card h3{ color:#E8C86A; }
-  :root[data-theme="dark"] .daily .daily-ayah-card .src, :root[data-theme="purple"] .daily .daily-ayah-card .src{ color:#C9A44A; }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme]) .daily .daily-ayah-card{ background:linear-gradient(120deg, #2C2210, #211806); border-color:#6B571F; color:#F5E3AE; }
-    :root:not([data-theme]) .daily .daily-ayah-card h3{ color:#E8C86A; }
-    :root:not([data-theme]) .daily .daily-ayah-card .src{ color:#C9A44A; }
-  }
-  :root[data-theme="maroon"] .daily .daily-ayah-card{ background:linear-gradient(120deg, #FBEDBE, #F6DC96); border-color:#E4C878; color:#50300A; }
-  :root[data-theme="maroon"] .daily .daily-ayah-card h3{ color:#7A1E2B; }
-  :root[data-theme="maroon"] .daily .daily-ayah-card .src{ color:#A5852F; }
+/* ===== group D ===== */
+/* Muslim Path v1.0.3 — Group D styles (gd- prefix only).
+   Paste into the main style (or a second style before closing head tag).
+   CSS vars only; light theme stays white/black via existing vars. */
+.gd-h{ margin:22px 0 8px; font-size:19px; }
+.gd-center{ text-align:center; }
+.gd-seg{ margin:12px 0; flex-wrap:wrap; }
+.gd-btnrow{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 0; }
+.gd-btnrow .btn{ flex:1 1 140px; max-width:260px; }
+.gd-smallrow .btn{ flex:0 1 auto; font-size:14px; }
 
-  /* ---- home tiles: v3 gradient chips ---- */
-  #view-home .htile{ background:linear-gradient(180deg, #FFFFFF 0%, #FAF7FE 100%); border:1px solid #EDE5F9; border-radius:20px; color:#2A0A4A; box-shadow:0 6px 14px rgba(42,10,74,.07); padding:12px 2px 10px; gap:6px; font-size:13.5px; }
-  #view-home .htile .hic{ width:50px; height:50px; border-radius:17px; box-shadow:inset 0 1.5px 2px rgba(255,255,255,.85), inset 0 -2px 4px rgba(42,10,74,.05), 0 5px 10px var(--sh, rgba(42,10,74,.12)); }
-  #view-home .htile .hic svg{ width:27px; height:27px; }
-  #view-home .hic.c1{ color:#5B2A86; background:linear-gradient(145deg, #F4EDFE, #DFCDF9); border:1px solid #D6C0F4; --sh:rgba(91,42,134,.22); }
-  #view-home .hic.c2{ color:#A8741A; background:linear-gradient(145deg, #FDF3DC, #F7E2AC); border:1px solid #EED9A0; --sh:rgba(168,116,26,.22); }
-  #view-home .hic.c3{ color:#1E7A4C; background:linear-gradient(145deg, #EAF7F0, #C9ECD9); border:1px solid #B9E3CE; --sh:rgba(30,122,76,.20); }
-  #view-home .hic.c4{ color:#B03A5B; background:linear-gradient(145deg, #FDEEF2, #F9D0DD); border:1px solid #F2BFD1; --sh:rgba(176,58,91,.20); }
-  #view-home .hic.c5{ color:#2563A8; background:linear-gradient(145deg, #EBF3FD, #C8DDF8); border:1px solid #B7D1F2; --sh:rgba(37,99,168,.22); }
-  #view-home .hic.c6{ color:#5B2A86; background:linear-gradient(145deg, #F2EBFE, #DCC9F9); border:1px solid #CDB6F2; --sh:rgba(91,42,134,.22); }
-  #view-home .hic.c7{ color:#B25B16; background:linear-gradient(145deg, #FFF2E4, #FBD9B8); border:1px solid #F4CFA3; --sh:rgba(178,91,22,.20); }
-  #view-home .hic.c8{ color:#0E7C74; background:linear-gradient(145deg, #EAF8F5, #C6ECE3); border:1px solid #AEE0D4; --sh:rgba(14,124,116,.20); }
-  :root[data-theme="dark"] #view-home .htile{ background:linear-gradient(180deg, #1A1A1A 0%, #121212 100%); border-color:#2A2A2A; color:#ffffff; box-shadow:0 6px 14px rgba(0,0,0,.4); }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme]) #view-home .htile{ background:linear-gradient(180deg, #1A1A1A 0%, #121212 100%); border-color:#2A2A2A; color:#ffffff; box-shadow:0 6px 14px rgba(0,0,0,.4); } }
-  :root[data-theme="purple"] #view-home .htile{ background:linear-gradient(180deg, #231D36 0%, #1B1628 100%); border-color:#332A4D; color:#F4F0FC; box-shadow:0 6px 14px rgba(10,4,24,.4); }
-  :root[data-theme="maroon"] #view-home .htile{ background:linear-gradient(180deg, #FFFDF7 0%, #FAF1DC 100%); border-color:#EDDCB8; color:#57182A; box-shadow:0 6px 14px rgba(87,24,42,.08); }
-  :root[data-theme="maroon"] #view-home .hic.c1{ color:#8C2434; background:linear-gradient(145deg, #F9E4DC, #F0C4B2); border-color:#E2A893; --sh:rgba(140,36,52,.24); }
-  :root[data-theme="maroon"] #view-home .hic.c6{ color:#7A3B6E; background:linear-gradient(145deg, #F4E6EE, #E3C6D8); border-color:#D3A9C2; --sh:rgba(122,59,110,.20); }
+/* 13 postures */
+.gd-postures{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:10px 0 14px; }
+@media (min-width:640px){ .gd-postures{ grid-template-columns:repeat(4,1fr); } }
+.gd-postures figure{ margin:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--card-shadow); padding:12px; text-align:center; color:var(--ink); }
+.gd-posture{ width:84px; height:76px; }
+.gd-postures figcaption b{ display:block; margin:6px 0 4px; }
+.gd-postures figcaption span{ display:block; font-size:13.5px; color:var(--ink-2); line-height:1.55; text-align:left; }
 
-  /* ---- floating bottom nav ---- */
-  .bottomnav{ left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); border-radius:22px; overflow:hidden; box-shadow:0 12px 28px rgba(0,0,0,.30); }
-  :root[data-theme="maroon"] .bottomnav{ background:linear-gradient(180deg, #FFFDF6, #FAF1DC); box-shadow:0 12px 28px rgba(56,6,15,.16); }
-  :root[data-theme="maroon"] .bottomnav button{ color:#AE9673; }
-  :root[data-theme="maroon"] .bottomnav button[aria-selected="true"]{ color:#7A1E2B; background:#F6E3C8; }
+/* 16 seerah */
+.gd-dailyq{ margin:12px 0; }
+.gd-dailyq p{ margin:8px 0; }
+.gd-answer{ font-weight:700; border-top:1px dashed var(--line); padding-top:8px; }
+.gd-timeline{ position:relative; margin:6px 0 4px 8px; padding-left:18px; border-left:2px solid var(--line); display:grid; gap:12px; }
+.gd-tl-item{ position:relative; }
+.gd-tl-item::before{ content:""; position:absolute; left:-25px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--ink); }
+.gd-tl-year{ display:inline-block; font-size:13px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:1px 10px; color:var(--ink-2); background:var(--surface); }
+.gd-tl-body{ background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--card-shadow); padding:12px 14px; margin-top:6px; }
+.gd-tl-body p{ margin:4px 0 0; }
+
+/* 17 flashcard */
+.gd-progress{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14.5px; color:var(--ink-2); }
+.gd-bar{ height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--line); margin:8px 0 14px; overflow:hidden; }
+.gd-bar > div{ height:100%; background:var(--ink); border-radius:99px; transition:width .3s ease; }
+.gd-flashcard{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; width:100%; min-height:220px; padding:24px 16px; background:var(--surface); color:var(--ink); border:1.5px solid var(--ink); border-radius:18px; box-shadow:var(--card-shadow); cursor:pointer; font-family:inherit; }
+.gd-flash-ar{ font-family:"Amiri",serif; font-size:56px; line-height:1.6; direction:rtl; }
+.gd-flash-tr{ font-size:19px; font-weight:700; }
+.gd-flash-mean{ font-size:22px; font-weight:700; }
+.gd-flash-hint{ color:var(--ink-2); font-size:15px; }
+
+/* 23 kids */
+.gd-kidseg{ display:flex; }
+.gd-kidseg button{ flex:1 1 40%; padding:12px 8px; font-size:16.5px; }
+.gd-kidcard{ margin-bottom:12px; }
+.gd-kidtext{ font-size:18.5px; line-height:1.85; }
+.gd-kidar{ font-size:30px !important; line-height:2; }
+.gd-kidbig{ font-size:23px; font-weight:700; line-height:1.6; }
+.gd-kidbtn{ font-size:18px; padding:14px 26px; }
+.gd-letters{ display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:12px 0; }
+@media (min-width:640px){ .gd-letters{ grid-template-columns:repeat(7,1fr); } }
+.gd-letter{ font-family:"Amiri",serif; font-size:34px; line-height:1.5; padding:10px 0; background:var(--surface); color:var(--ink); border:1.5px solid var(--ink); border-radius:14px; box-shadow:var(--card-shadow); cursor:pointer; }
+.gd-letter:active{ transform:scale(.96); }
+.gd-letteropts{ grid-template-columns:repeat(4,1fr); }
+.gd-kidopt{ display:block; width:100%; text-align:left; margin:9px 0; padding:15px 16px; font-size:18.5px; font-weight:600; font-family:inherit; background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-radius:14px; cursor:pointer; }
+.gd-kidopt .ar{ font-size:24px; }
+.gd-kidopt.gd-right{ border-color:var(--ok); outline:2px solid var(--ok); }
+.gd-kidopt.gd-wrong{ border-color:var(--danger); outline:2px solid var(--danger); }
+.gd-kidopt:disabled{ opacity:.85; cursor:default; }
+
+/* 24 asma */
+.gd-asma{ margin-bottom:14px; }
+.gd-meaning{ font-size:21px; }
+#namesGrid .name-card.gd-now{ outline:2.5px solid var(--ink); outline-offset:2px; }
+#namesGrid.gd-hide-names .name-card{ cursor:pointer; }
+#namesGrid.gd-hide-names .name-card .a,
+#namesGrid.gd-hide-names .name-card .t{ visibility:hidden; }
+#namesGrid.gd-hide-names .name-card.gd-reveal .a,
+#namesGrid.gd-hide-names .name-card.gd-reveal .t{ visibility:visible; }
+@media (prefers-reduced-motion:reduce){ .gd-bar > div{ transition:none; } .gd-letter:active{ transform:none; } }
+
+/* ===== group E ===== */
+/* ============================================================
+   Muslim Path — Group E feature styles
+   Features: 7 রুকইয়াহ · 8 দোয়ার অডিও-রিপিট ·
+   12 হালাল খাবার ও নামাজের জায়গা · 20 সদকা খাতা/যাকাত বছর/
+   ফিতরা সহায়ক · 27 ক্যামেরা কিবলা (AR).
+   Paste inside the existing style (or a new style in head).
+   ONLY existing CSS vars are used (light theme stays white/black
+   through the vars); every class is ge- prefixed.
+   ============================================================ */
+
+.ge-card{ margin-top:14px; }
+.ge-card h3{ margin:0 0 6px; }
+.ge-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ge-head h3{ margin:0; }
+.ge-ic{ width:22px; height:22px; flex:0 0 auto; color:var(--gold); }
+.ge-ic svg{ width:22px; height:22px; display:block; }
+.ge-sub{ color:var(--ink-2); font-size:14.5px; margin:4px 0 10px; line-height:1.75; }
+.ge-note{ color:var(--ink-2); font-size:13.5px; margin:10px 0 0; line-height:1.8; }
+.ge-src{ color:var(--ink-2); font-size:13px; margin:12px 0 0; border-top:1px dashed var(--line); padding-top:8px; line-height:1.8; }
+.ge-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ge-row + .ge-row{ margin-top:10px; }
+.ge-grow{ flex:1 1 auto; min-width:0; }
+.ge-hr{ border:0; border-top:1px solid var(--line); margin:16px 0; }
+.ge-sec-h{ display:flex; align-items:center; gap:10px; margin:26px 0 4px; }
+.ge-sec-h .ge-ic{ width:26px; height:26px; }
+.ge-sec-h .ge-ic svg{ width:26px; height:26px; }
+.ge-sec-h h2{ margin:0; }
+
+/* ruqyah text blocks */
+.ge-rq{ border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:12px 14px; margin-top:10px; }
+.ge-rq h4{ margin:0 0 4px; font-size:16.5px; }
+.ge-rq .ge-ar{ font-size:21px; line-height:2; text-align:right; direction:rtl; margin:6px 0; }
+.ge-rq p{ margin:4px 0; line-height:1.8; }
+.ge-ref{ color:var(--ink-2); font-size:13.5px; }
+.ge-rq .btn{ margin-top:8px; }
+
+/* audio list rows (ruqyah recitations) */
+.ge-au{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface);
+  padding:10px 12px; margin-top:10px; }
+.ge-au .ge-t{ font-weight:700; }
+.ge-au .ge-m{ color:var(--ink-2); font-size:13px; }
+.ge-au .btn{ margin-left:auto; }
+.ge-au.ge-playing{ border-color:var(--gold); }
+
+/* dua-card listen row (feature 8) */
+.ge-dua-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); }
+.ge-dua-row .btn{ padding:7px 14px; font-size:14px; }
+.ge-dua-row label{ color:var(--ink-2); font-size:13.5px; display:flex; align-items:center; gap:6px; }
+.ge-dua-row select{ font:inherit; font-size:14px; color:var(--ink); background:var(--surface);
+  border:1px solid var(--line); border-radius:10px; padding:6px 8px; }
+.ge-dua-stat{ color:var(--ink-2); font-size:13px; }
+.ge-dua-note{ color:var(--ink-2); font-size:13px; margin:0 0 12px; line-height:1.8; }
+
+/* halal / prayer-place results */
+.ge-place{ display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface);
+  color:var(--ink); font:inherit; padding:11px 13px; margin-top:10px; cursor:pointer; }
+.ge-place .ge-t{ font-weight:700; }
+.ge-place .ge-m{ color:var(--ink-2); font-size:13.5px; }
+.ge-place .ge-d{ margin-left:auto; text-align:right; white-space:nowrap; font-weight:700; }
+.ge-place .ge-d small{ display:block; color:var(--ink-2); font-weight:400; font-size:12.5px; }
+.ge-empty{ border:1px dashed var(--line); border-radius:14px; padding:14px; margin-top:12px;
+  color:var(--ink-2); line-height:1.8; background:var(--surface); }
+
+/* sadaqah ledger / zakat year / fitra helper */
+.ge-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; margin-top:12px; }
+.ge-stat{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--surface); text-align:center; }
+.ge-stat b{ display:block; font-size:19px; }
+.ge-stat span{ color:var(--ink-2); font-size:12.5px; }
+.ge-led{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  border:1px solid var(--line); border-radius:14px; background:var(--surface);
+  padding:10px 12px; margin-top:10px; }
+.ge-led .ge-amt{ font-weight:700; white-space:nowrap; }
+.ge-led .ge-m{ color:var(--ink-2); font-size:13.5px; }
+.ge-led .btn{ margin-left:auto; padding:6px 12px; font-size:13.5px; }
+.ge-chip-on{ border-color:var(--gold) !important; font-weight:700; }
+/* keep the selected fitra chip on theme vars (light = black on white) */
+.ge-card .chips button[aria-pressed="true"]{ background:var(--gold); color:var(--surface); border-color:var(--gold); }
+.ge-big{ font-size:20px; font-weight:700; margin:8px 0 2px; }
+
+/* camera qibla (AR) */
+.ge-ar-wrap{ position:relative; margin-top:12px; border-radius:16px; overflow:hidden;
+  border:1px solid var(--line); background:var(--surface-2); }
+.ge-ar-wrap video{ display:block; width:100%; max-height:62vh; object-fit:cover; background:var(--surface-2); }
+.ge-ar-hud{ position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; pointer-events:none; }
+.ge-ar-arrow{ width:120px; height:120px; color:var(--gold); transition:transform .18s linear;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+.ge-ar-arrow svg{ width:120px; height:120px; display:block; }
+.ge-ar-arrow.ge-aligned{ color:var(--ok); }
+.ge-ar-kaaba{ margin-top:2px; background:var(--surface); color:var(--ink); opacity:.94;
+  border:1.5px solid var(--gold); border-radius:999px; padding:3px 14px;
+  font-weight:700; font-size:14px; display:flex; align-items:center; gap:7px; }
+.ge-ar-kaaba svg{ width:18px; height:18px; }
+.ge-ar-bar{ position:absolute; left:0; right:0; bottom:0; background:var(--surface);
+  color:var(--ink); opacity:.94; padding:8px 12px; font-size:14px;
+  display:flex; gap:12px; flex-wrap:wrap; justify-content:center; text-align:center; }
+.ge-ar-bar b{ font-size:16px; }
+
+/* ===== group F ===== */
+/* group F integrator */
+.gf-check{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.gf-check:first-of-type{border-top:0}
+.gf-check input{width:20px;height:20px;accent-color:var(--green-700)}
+.gf-feat-ic{display:inline-flex;width:22px;height:22px;flex:none;color:var(--ink)}
+.gf-feat-ic svg{width:22px;height:22px}
+#gfFlashEntry h3 svg,#gfMuhasabaEntry h3 svg{width:22px;height:22px;vertical-align:-4px}
+.tile .ic svg{width:26px;height:26px}
+
+</style>
+<style>/* v1.0.5: table fit + no sideways pan (moved out of contrast comment) */
+/* v1.0.4 (Khalilur 2026-12-14): every table fits ONE display width —
+   no horizontal scrolling. Fixed layout + small padding/font. */
+table{ max-width:100%; }
+.ptable,.ramtable,.caltable,.qs-table,.rakat{ width:100% !important; max-width:100%; table-layout:fixed; }
+.ptable th,.ptable td{ padding:8px 6px; overflow-wrap:break-word; }
+body .ramtable th,body .ramtable td{ padding:5px 2px !important; font-size:12px !important; white-space:normal; text-align:center; overflow-wrap:break-word; }
+body .ramtable thead th{ font-size:11.5px !important; line-height:1.25; }
+.ramtable th:nth-child(1),.ramtable td:nth-child(1){ width:11%; }
+.ramtable th:nth-child(2),.ramtable td:nth-child(2){ width:19%; }
+.ramtable th:nth-child(3),.ramtable td:nth-child(3){ width:17%; }
+.ramtable th:nth-child(4),.ramtable td:nth-child(4){ width:17%; }
+.ramtable th:nth-child(5),.ramtable td:nth-child(5){ width:18%; }
+.ramtable th:nth-child(6),.ramtable td:nth-child(6){ width:18%; }
+body .rtog{ width:100%; max-width:100%; padding:4px 1px !important; font-size:11.5px !important; white-space:nowrap; box-sizing:border-box; }
+#ramadanCalWrap{ overflow-x:hidden !important; max-width:100%; }
+body .caltable th,body .caltable td{ padding:3px 1px !important; font-size:10px !important; white-space:normal; overflow-wrap:break-word; }
+body .caltable thead th{ font-size:9px !important; line-height:1.2; }
+body .qs-table th,body .qs-table td{ padding:5px 3px; font-size:12.5px; overflow-wrap:break-word; }
+body .rakat th,body .rakat td{ padding:6px 3px; font-size:13px; overflow-wrap:break-word; }
+.gc-scroll{ overflow-x:hidden; max-width:100%; }
+
+/* v1.0.4: no page can be pushed sideways (Khalilur: hadith page pan) */
+html,body{ max-width:100vw; overflow-x:hidden; overscroll-behavior-x:none; }
+@supports (overflow-x:clip){ html,body{ overflow-x:clip; } }
+body{ position:relative; }
+.wrap,main,section.view,.subview,footer,nav.tabs{ max-width:100%; }
+img,video,canvas,iframe,svg{ max-width:100%; }
+pre{ white-space:pre-wrap; overflow-wrap:anywhere; }
+.hcard,.card,.sitem,.krow,details.acc .body{ overflow-wrap:break-word; }
+.hcard a,.card a,p a{ overflow-wrap:anywhere; }
+table{ max-width:100%; }
+select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
+.tilallbar{ height:12px; border-radius:999px; background:rgba(127,127,127,.25); overflow:hidden; margin:8px 0; }
+.tilallbar>i{ display:block; height:100%; width:0; background:var(--gold,#c9a227); transition:width .3s; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="topbar">
+      <span class="date-chip" id="topDateChip">…</span>
+      <button id="themeBtn" class="theme-mini" aria-label="থিম বদলান" title="থিম: সাদা / কালো / বেগুনি / মেরুন / সবুজ / কফি"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2z"/></svg></button>
+      <span class="top-right">
+        <span class="loc-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
+          <select id="homeCitySel" aria-label="লোকেশন বেছে নিন — জায়গা বদলালে সময়সূচি বদলে যাবে"></select>
+        </span>
+      </span>
+    </div>
+    <div class="hijri-banner">
+      <div class="hb-main" id="hijriBig">…</div>
+      <div class="hb-sub" id="hijriSub">…</div>
+      
+    </div>
+    <div class="waqt-card">
+      <div class="nh-dots" aria-hidden="true"></div>
+      <svg class="nh-medal" width="190" height="190" viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="1.4" aria-hidden="true"><path d="M50 4 L61 28 L86 20 L72 42 L96 50 L72 58 L86 80 L61 72 L50 96 L39 72 L14 80 L28 58 L4 50 L28 42 L14 20 L39 28 Z"/></svg>
+      <svg class="nh-mosque" height="52" viewBox="0 0 390 52" preserveAspectRatio="none" fill="#180630" aria-hidden="true"><path d="M0 52 V38 H28 V26 h4 V38 H52 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 H98 V20 h3 v-6 h2 v6 h3 v18 h18 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h20 V30 h4 V18 h2 V8 h2 v10 h2 v12 h4 v8 H216 c0-12 9-18 16-23-1-4 2-7 4-7s5 3 4 7c7 5 16 11 16 23 h18 V38 h3 V20 h2 v-6 h2 v6 h3 v18 h20 c0-9 6-13 11-17-1-3 1-5 2-5s3 2 2 5c5 4 11 8 11 17 h20 V38 h4 V26 h4 v12 h28 V52 Z"/></svg>
+      <div class="nh-in">
+        <div class="wq-top">
+          <span class="wq-live"><span class="dot"></span>চলমান</span>
+          <span class="wq-clock" id="clock">--:--:--</span>
+        </div>
+        <div class="nh-main">
+          <div class="nh-next">
+            <div class="nh-label">পরবর্তী ওয়াক্ত</div>
+            <div class="nh-name" id="wqBigName">—</div>
+            <div class="nh-sub" id="wqBigSub">—</div>
+            <div class="nh-cur"><span id="wqName">—</span> • <span id="wqEnd"></span></div>
+          </div>
+          <div class="nh-ring">
+            <svg viewBox="0 0 98 98" aria-hidden="true">
+              <circle cx="49" cy="49" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
+              <circle id="wqRingFg" cx="49" cy="49" r="42" fill="none" stroke="#E8B84B" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 49 49)"/>
+            </svg>
+            <div class="nh-ring-txt">
+              <div class="nh-ring-time" id="wqRingTime">--:--:--</div>
+              <div class="nh-ring-lab">বাকি আছে</div>
+            </div>
+          </div>
+        </div>
+        <div class="wq-bar"><i id="wqProg"></i></div>
+        <div class="wq-nafl" id="wqNafl"></div>
+      </div>
+      <span id="wqNext" hidden></span><span id="wqCd" hidden></span>
+      <span id="nextPrayerName" hidden></span><span id="nextPrayerCd" hidden></span>
+    </div>
+    <div class="hero-prayer">
+            <div class="hp-head">
+        <span class="hp-city" id="homePrayerCity"></span>
+        <button class="refresh-btn" id="refreshBtn" aria-label="সময় ও তারিখ রিফ্রেশ করুন" title="রিফ্রেশ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      </div>
+      <div id="homePrayerList"></div>
+      <div class="hp-loc">
+        <button type="button" id="homeGpsBtn">GPS দিয়ে আমার লোকেশন নিন</button>
+        <button type="button" id="homeSearchBtn">অন্য জায়গা খুঁজুন</button>
+      </div>
+      <p class="hp-foot"><button data-goto="prayer">তারিখ অনুযায়ী পূর্ণ সময়সূচি →</button></p>
+    </div>
+  </div>
+</header>
 
 
-/* ===== v4.9 light-hero cascade fix (placed in the LAST style block so it
-   wins the tie against the older light-design rules of the same weight) ===== */
-:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card{ background:#ffffff; color:#000000; box-shadow:0 14px 30px rgba(0,0,0,.12); }
-:root[data-theme="light"] .waqt-card::before, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card::before{ background-image:linear-gradient(90deg, #111111, #f59e0b); }
-:root[data-theme="light"] .waqt-card .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live{ background:rgba(0,0,0,.05); color:#000000; border-color:#dcdcdc; }
-:root[data-theme="light"] .waqt-card .wq-live .dot, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live .dot{ background:#f59e0b; }
-:root[data-theme="light"] .waqt-card .wq-clock, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock{ color:#000000; }
-:root[data-theme="light"] .waqt-card .wq-clock small, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-clock small{ color:#444444; }
-:root[data-theme="light"] .waqt-card .wq-bar, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-bar{ background:#f2f2f2; }
-:root[data-theme="light"] .waqt-card .wq-bar i, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-bar i{ background:linear-gradient(90deg, #111111, #f59e0b); }
-:root[data-theme="light"] .waqt-card .wq-nafl, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-nafl{ color:#444444; }
 
-/* ===== v5.6 — light theme pure white (Khalilur, 2026-12-09): the old
-   v4.9 "white-navy" hero left a big navy-blue waqt card and a navy
-   next-waqt strip cell on top of the white theme. The card is now
-   pure white, so every text/decoration styled white-or-gold for the
-   navy card flips to black/dark here. Light theme only — the dark,
-   purple, maroon, emerald and coffee cards keep their own colours. ===== */
-:root[data-theme="light"] .waqt-card .nh-dots, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-dots{ opacity:0; }
-:root[data-theme="light"] .waqt-card .nh-medal, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-medal{ opacity:0; }
-:root[data-theme="light"] .waqt-card .nh-mosque, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-mosque{ opacity:.07; }
-:root[data-theme="light"] .waqt-card .nh-mosque path, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-mosque path{ fill:#000000; }
-:root[data-theme="light"] .waqt-card .nh-label, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-label{ color:#8A6D1F; }
-:root[data-theme="light"] .waqt-card .nh-name, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-name{ color:#000000; }
-:root[data-theme="light"] .waqt-card .nh-sub, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-sub{ color:#333333; }
-:root[data-theme="light"] .waqt-card .nh-cur, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-cur{ color:#333333; }
-:root[data-theme="light"] .waqt-card .nh-cur #wqName, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-cur #wqName{ color:#000000; }
-:root[data-theme="light"] .waqt-card .nh-ring-time, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring-time{ color:#000000; }
-:root[data-theme="light"] .waqt-card .nh-ring-lab, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring-lab{ color:#8A6D1F; }
-:root[data-theme="light"] .waqt-card .nh-ring svg circle:not(#wqRingFg), :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring svg circle:not(#wqRingFg){ stroke:rgba(0,0,0,.12); }
-:root[data-theme="light"] .pstrip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip{ box-shadow:0 10px 24px rgba(0,0,0,.10); }
-:root[data-theme="light"] .pstrip .pn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pn{ color:#333333; }
-:root[data-theme="light"] .pstrip .pt, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pt{ color:#000000; }
-:root[data-theme="light"] .pstrip .pcell .now, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell .now{ color:#8A6D1F; }
-:root[data-theme="light"] .pstrip .pcell.next, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell.next{ background:#ffffff; border:1.5px solid #111111; box-shadow:0 6px 14px rgba(0,0,0,.10); }
-:root[data-theme="light"] .pstrip .pcell.next .pn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell.next .pn{ color:#000000; }
-:root[data-theme="light"] .pstrip .pcell.next .pt, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .pstrip .pcell.next .pt{ color:#000000; }
-:root[data-theme="light"] .hero-prayer .hp-foot button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .hero-prayer .hp-foot button{ border-color:#111111; color:#000000; }
+<main class="wrap">
 
-/* ===== v5.6 accents v7 (Khalilur, 2026-12-09): RESTORES the approved
-   v5 off-white state of this (white) theme. v6 put a light-maroon
-   fill here — a misreading: Khalilur's light-maroon request was
-   for the রাজকীয় মেরুন (Royal Maroon) theme itself, not the white
-   theme (that change lives in Fix 4 below, scoped to maroon).
-   So the white theme is back to exactly the v5 sample he approved:
-   the WHOLE .waqt-card (top to bottom, where the old white-navy
-   gradient used to sit) and the date chip (ডিসেম্বর) + location
-   pill (ভাঙ্গা, ফরিদপুর) filled warm off-white #FAF8F5 — the card
-   with a soft neutral border (1px #E9E4DB) + shadow so it still
-   reads as a card against the pure-white page, the chips with
-   neutral #E3DED4 borders. All texts stay exactly as v5 / Fix 2:
-   chip text dark #111111, card texts sharp black/dark, the two
-   labels deep gold, the চলমান badge the Fix 2 grey pill, the ring
-   track rgba(0,0,0,.12), and the gold countdown-ring stroke stays
-   gold — no text blends on the off-white. Everything outside
-   these areas stays exactly as sample v1 (pure white page, black
-   text). ===== */
-:root[data-theme="light"] .waqt-card, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card{ background:#FAF8F5; border:1px solid #E9E4DB; box-shadow:0 12px 26px rgba(0,0,0,.09); }
-:root[data-theme="light"] .waqt-card .wq-live, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .wq-live{ background:rgba(0,0,0,.05); border-color:#dcdcdc; }
-:root[data-theme="light"] .waqt-card .nh-label, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-label{ color:#8A6D1F; }
-:root[data-theme="light"] .waqt-card .nh-ring-lab, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring-lab{ color:#8A6D1F; }
-:root[data-theme="light"] .waqt-card .nh-ring svg circle:not(#wqRingFg), :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .waqt-card .nh-ring svg circle:not(#wqRingFg){ stroke:rgba(0,0,0,.12); }
-:root[data-theme="light"] .date-chip, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .date-chip{ background:#FAF8F5; border:1px solid #E3DED4; color:#111111; }
-:root[data-theme="light"] .loc-pill, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill{ background:#FAF8F5; border:1px solid #E3DED4; color:#111111; }
-:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill select{ color:#111111; }
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="view-home">
+    <div class="card" style="padding:14px 16px; margin-bottom:14px">
+      <input class="search" type="text" id="globalSearch" placeholder="সব জায়গায় খুঁজুন — সূরা, হাদিস, দোয়া, আল্লাহর নাম, শিশুর নাম…" aria-label="সব জায়গায় খুঁজুন" style="margin:0" />
+      <div id="globalResults"></div>
+    </div>
+    <div class="card" id="mpRamHome" style="margin-bottom:14px; display:none">
+      <h3 style="margin:0 0 4px" id="mpRamHomeTitle">রমজান</h3>
+      <p class="sub" style="margin:0" id="mpRamHomeSub"></p>
+      <details style="margin-top:10px">
+        <summary style="font-weight:700; cursor:pointer">প্রস্তুতির চেকলিস্ট</summary>
+        <div class="mp-prep" id="mpRamPrep" style="margin-top:6px"></div>
+      </details>
+    </div>
+    <h2 class="hsec hsec-ilm" style="margin-top:2px">এলেম ও আমল <span class="hchip">১২টি</span></h2>
+    <div class="hgrid" id="featureGridIlm"></div>
+    <h2 class="hsec hsec-seba">সেবা <span class="hchip">১২টি</span></h2>
+    <div class="hgrid" id="featureGridSeba"></div>
+    <h2 class="hsec hsec-bibidh">বিবিধ <span class="hchip">১৬টি</span></h2>
+    <div class="hgrid" id="featureGridBibidh"></div>
 
-/* ===== v5.0 — contrast sweep (Khalilur, 2026-12-08): wherever text sits
-   on a coloured surface, its colour must contrast with that surface.
-   Scoped to the রাজকীয় মেরুন theme, where --gold-2 is a deep maroon
-   (not a bright gold) and several components fell back to grey/dark
-   defaults; the other themes already contrast and are untouched. ===== */
-/* 1. Home top bar + date/profile pills: theme maroon, not grey */
-:root[data-theme="maroon"] .date-chip, :root[data-theme="maroon"] .dates span, :root[data-theme="maroon"] .profile-chip{ background:linear-gradient(160deg, #5E1220, #7A1E2B); border:1px solid #C9A24B; color:#FFF7E0; backdrop-filter:none; }
-:root[data-theme="maroon"] .theme-mini{ background:linear-gradient(160deg, #5E1220, #7A1E2B); border-color:#C9A24B; color:#F6DC96; }
-:root[data-theme="maroon"] .loc-pill{ background:linear-gradient(160deg, #5E1220, #7A1E2B); border-color:#C9A24B; color:#F6DC96; }
-:root[data-theme="maroon"] .loc-pill select{ color:#FFF7E0; }
-/* 2. Home prayer strip: highlighted (next) waqt — name AND time white */
-:root[data-theme="maroon"] .pstrip .pcell.next .pn{ color:#ffffff; }
-:root[data-theme="maroon"] .pstrip .pcell.next .pt{ color:#ffffff; }
-:root[data-theme="maroon"] .pstrip .pcell .now{ color:#7A5A14; }
-/* 3. Gold buttons: bright gold + deep maroon-brown text (was #231a04 on
-   the dark maroon-to-dark-gold gradient — dark on dark). Covers the GPS
-   buttons, "এই জায়গার সময় দেখুন", the permanent-calendar button,
-   "টেস্ট শুনুন", Qibla "কম্পাস চালু করুন", My Mosque save, Find Mosque
-   GPS and the Profile "পড়া চালিয়ে যান" resume button. */
-:root[data-theme="maroon"] .btn.gold{ background:linear-gradient(180deg, #D9B45C, #B98A2F); border-color:#A87F27; color:#2A040B; box-shadow:0 4px 12px rgba(87,24,42,.25); }
-:root[data-theme="maroon"] .themepick button[aria-pressed="true"]{ background:linear-gradient(180deg, #D9B45C, #B98A2F); border-color:#A87F27; color:#2A040B; }
-/* 7. Kitab rows (Khalilur, 2026-12-08, v5.1): the download circle and the
-   "পড়ুন" pill rendered white-on-cream and were invisible in this theme —
-   the dark-mode media fallback painted them white, and the circle border
-   was white. Maroon border/icon for the circle; gold pill with deep
-   maroon-brown text, matching this theme's gold buttons. */
-:root[data-theme="maroon"] .krow .kdl{ border-color:#7A1E2B; color:#7A1E2B; }
-:root[data-theme="maroon"] .krow .kdl.got{ background:linear-gradient(180deg, #D9B45C, #B98A2F); border-color:#A87F27; color:#2A040B; }
-/* 8. Quran-shikkha letter tiles (Khalilur, 2026-12-08, v5.2): the
-   dark-mode media fallback above painted .qs-letter WHITE (its
-   selector missed the maroon exclusion its .kdl sibling got in
-   v5.1); in this LIGHT theme the tiles sit on the cream page, so
-   the white Arabic letters vanished — "প্রায় মিশে গেছে". The
-   media rule now excludes maroon, and the letters take the theme's
-   deep maroon (--gold-2) outright; the tiles get the theme's cream
-   surface with the theme's gold border (their inline
-   background:var(--card) names a variable that is never defined,
-   so the tiles were transparent — !important is required to win
-   over the inline declaration). */
-:root[data-theme="maroon"] .qs-letter{ color:#57182A; }
-:root[data-theme="maroon"] #letterGrid > div{ background:#FFFDF6 !important; border:1px solid #C9A24B !important; }
-/* 4. Alarm "বন্ধ করুন": clean cream button with maroon text, pairing
-   with the gold "টেস্ট শুনুন" beside it */
-:root[data-theme="maroon"] #alarmStop{ background:#FFFDF6; border:1px solid #7A1E2B; color:#7A1E2B; box-shadow:none; }
-/* 5. Prayer-times screen: current row = maroon highlight, white text;
-   next row = soft gold wash; badges readable */
-:root[data-theme="maroon"] .ptable tbody tr.now{ background:linear-gradient(90deg, #5E1220, #7A1E2B); color:#ffffff; }
-:root[data-theme="maroon"] .ptable tbody tr.now td, :root[data-theme="maroon"] .ptable tbody tr.now td.time, :root[data-theme="maroon"] .ptable tbody tr.now td.end{ color:#ffffff; }
-:root[data-theme="maroon"] .ptable tbody tr.now .badge{ background:#F6DC96; color:#57182A; }
-:root[data-theme="maroon"] .ptable tbody tr.next{ background:rgba(201,162,75,.20); }
-:root[data-theme="maroon"] .ptable .badge{ background:#E9CE8C; color:#57182A; }
-/* 6. Permanent calendar: today row = maroon highlight, white text;
-   month arrows get a real surface instead of an undefined variable */
-:root[data-theme="maroon"] .caltable tbody tr.today{ background:linear-gradient(90deg, #5E1220, #7A1E2B); color:#ffffff; }
-:root[data-theme="maroon"] .cal-arrow{ background:var(--surface); }
-/* 7. Sweep finds: hadith chip follows the theme (was hard-coded green);
-   daily-ayat source line and bottom-nav inactive labels darkened to
-   readable levels on their light surfaces */
-:root[data-theme="maroon"] .hchip{ background:#7A1E2B; color:#FFF7E0; }
-:root[data-theme="maroon"] .daily .daily-ayah-card .src{ color:#7A5A14; }
-:root[data-theme="maroon"] .bottomnav button{ color:#8A6A52; }
-/* v5.0 addendum (systematic audit): footer Bismillah + tile icon glyphs used
-   var(--gold-2) (deep maroon in this theme) on dark maroon surfaces. */
-:root[data-theme="maroon"] footer .ar{ color:#F6DC96; }
-:root[data-theme="maroon"] .tile .ic{ color:#F6DC96; }
+    <div class="daily">
+      <div class="card daily-ayah-card">
+        <h3>আজকের আয়াত</h3>
+        <p class="ar" id="dailyAyahAr">…</p>
+        <p id="dailyAyahBn"></p>
+        <p class="src" id="dailyAyahSrc"></p>
+      </div>
+      <div class="card">
+        <h3>আজকের হাদিস</h3>
+        <p class="ar" id="dailyHadithAr">…</p>
+        <p id="dailyHadithBn"></p>
+        <p class="src" id="dailyHadithSrc"></p>
+      </div>
+    </div>
 
-/* ===== v5.6 Fix 4 — রাজকীয় মেরুন theme lightened (Khalilur,
-   2026-12-09): the Royal Maroon theme's main surfaces were a very
-   deep dark maroon / brownish-red (waqt card #38060F → #5E1220 →
-   #8C2434; chips, tab bar, footer, buttons and highlight rows all
-   in the #5E1220 / #7A1E2B family). He asked for those deep
-   surfaces replaced with a LIGHT MAROON treatment — the theme
-   reads as light maroon overall: soft pale maroon surfaces from
-   the same family (#F4E4E7 tints), every text flipped to
-   dark/crisp colours so nothing blends, gold kept only where it
-   stays readable (deep-gold #7A5A14 labels, the gold countdown-
-   ring stroke, gold chip borders, gold buttons from the v5.0
-   sweep). Maroon theme ONLY — the --green-* ramp is untouched
-   (it doubles as this theme's deep-maroon TEXT accent for
-   headings/links on the cream page); no other theme is touched.
-   Placed after the v5.0 sweep block so it wins every tie. ===== */
-/* hero waqt card + inner texts (were white
+  </section>
+
+  <!-- ================= PRAYER ================= -->
+  <section class="view" id="view-prayer">
+    <h2 class="sec">নামাজের সময়সূচি</h2>
+    <p class="sub">ডিফল্ট লোকেশন <b>ভাঙা, ফরিদপুর</b> — তবে লোকেশন যেকোনো সময় বদলানো যায়। তালিকা থেকে যেকোনো জেলা বেছে নিন, "আমার লোকেশন (GPS)" চাপ দিয়ে নিজের অবস্থান নিন, অথবা নিচের খোঁজার ঘরে <b>যেকোনো জায়গার নাম</b> (গ্রাম, থানা, শহর বা দেশ — বাংলা বা ইংরেজিতে) লিখলেই সেই জায়গার সময়সূচি হয়ে যাবে। বেছে নেওয়া লোকেশন এই সেশনে সব জায়গায় (হোম, কাউন্টডাউন, সাহরি-ইফতার, কিবলা) প্রযোজ্য থাকবে। তারিখ বদলে যেকোনো দিনের সময় দেখা যায়। (আসর: হানাফি মাযহাব অনুযায়ী।)</p>
+    <div class="controls">
+      <label>জেলা / শহর
+        <select id="citySel"></select>
+      </label>
+      <label>তারিখ
+        <input type="date" id="prayerDate" />
+      </label>
+      <button class="btn" id="todayBtn">আজকের তারিখ</button>
+      <button class="btn gold" id="gpsBtn" type="button">আমার লোকেশন (GPS)</button>
+      <span id="locStatus" style="font-weight:600; align-self:center"></span>
+    </div>
+    <div class="controls" style="margin-top:2px">
+      <label style="flex:1 1 240px">যেকোনো জায়গা খুঁজুন — শুধু নাম লিখলেই ওই জায়গার সময়
+        <input type="text" id="placeSearch" placeholder="যেমন: ভাঙা, নগরকান্দা, কুমিল্লা, Makkah, Dubai…" aria-label="যেকোনো জায়গার নাম লিখে খুঁজুন" />
+      </label>
+      <button class="btn gold" id="placeSearchBtn" type="button">এই জায়গার সময় দেখুন</button>
+      <span id="placeStatus" style="font-weight:600; align-self:center"></span>
+    </div>
+    <details style="margin:0 0 14px">
+      <summary style="font-weight:600; cursor:pointer">জায়গা খুঁজে না পেলে — অক্ষাংশ / দ্রাঘিমাংশ দিয়ে সেট করুন</summary>
+      <div class="controls" style="margin-top:10px">
+        <label>জায়গার নাম
+          <input type="text" id="customName" placeholder="যেমন: আমার গ্রাম" />
+        </label>
+        <label>অক্ষাংশ (Latitude)
+          <input type="number" step="any" id="customLat" placeholder="যেমন: 23.3736" />
+        </label>
+        <label>দ্রাঘিমাংশ (Longitude)
+          <input type="number" step="any" id="customLng" placeholder="যেমন: 90.0272" />
+        </label>
+        <button class="btn" id="customApply" type="button">এই লোকেশন ব্যবহার করুন</button>
+      </div>
+      <p class="sub" style="margin:0">Google Maps-এ জায়গাটিতে চাপ দিয়ে ধরে রাখলেই নিচে অক্ষাংশ-দ্রাঘিমাংশ দেখা যায়।</p>
+    </details>
+    <div class="card" style="padding:6px 0; overflow:hidden">
+      <table class="ptable sched">
+        <thead><tr><th>নামাজ</th><th>শুরু</th><th>শেষ</th></tr></thead>
+        <tbody id="prayerBody"></tbody>
+      </table>
+    </div>
+    <div class="card" style="padding:12px 14px; margin-top:14px; text-align:center">
+      <button class="btn gold" type="button" id="permCalBtn" style="width:100%">📅 স্থায়ী ক্যালেন্ডার — সারা বছরের নামাজ ও সাহরি-ইফতারের সময়সূচি</button>
+      <p class="sub" style="margin:8px 0 0">এক নজরে যেকোনো মাসের প্রতিদিনের নামাজের সময়, সঙ্গে সাহরি ও ইফতার — বেছে নেওয়া জেলা অনুযায়ী।</p>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:14px">
+      <h3 style="margin:0 0 8px">নফল নামাজের সময়</h3>
+      <table class="ptable"><tbody id="nafalBody"></tbody></table>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:12px; border-color:var(--danger)">
+      <h3 style="margin:0 0 6px; color:var(--danger)">⚠ নামাজের নিষিদ্ধ সময়</h3>
+      <p class="sub" style="margin:0 0 8px">এই সময়গুলোতে নামাজ পড়া নিষিদ্ধ/মাকরুহে তাহরিমি — সূর্যোদয়ের সময়, সূর্য ঠিক মাথার ওপরে থাকার সময় (জাওয়াল) এবং সূর্যাস্তের সময়। (সহিহ মুসলিম: ৮৩১)</p>
+      <table class="ptable"><tbody id="forbidBody"></tbody></table>
+    </div>
+    <div class="card" style="padding:14px 16px; margin-top:12px" id="alarmCard">
+      <h3 style="margin:0 0 6px">নামাজের অ্যালার্ম ও রিমাইন্ডার</h3>
+      <p class="sub" style="margin:0 0 10px">প্রতিটি ওয়াক্তের অ্যালার্ম অন করলে ওয়াক্ত শুরু হলে (বা পছন্দমতো কয়েক মিনিট আগে) শব্দ বাজিয়ে রিমাইন্ডার দেওয়া হবে। সাহরি ও ইফতারের জন্যও আলাদা অ্যালার্ম আছে। অ্যালার্ম এখন অ্যাপ বন্ধ থাকলেও ঠিক ওয়াক্তের সময় বাজবে — ফোন ঘুমন্ত থাকলেও আজান শোনা যাবে। আপনার অ্যালার্ম সেটিংস সংরক্ষিত থাকে — অ্যাপ আবার খুললেও সেটিংস থেকে যাবে। শব্দ ঠিকমতো বাজে কিনা "টেস্ট শুনুন" দিয়ে যাচাই করে নিন। প্রতিটি ওয়াক্তের জন্য আলাদা আজানও বেছে নিতে পারেন — কোনো ওয়াক্তে "সাধারণ আজান" রাখলে নিচের সাধারণ আজানটাই বাজবে।</p>
+      <div id="alarmRows"></div>
+      <div class="zform" style="margin-top:14px">
+        <label>সব ওয়াক্তের সাধারণ আজান (ডিফল্ট)
+          <select id="alarmSound">
+            <option value="azan:makkah">আজান — মক্কা (হারাম শরীফ)</option>
+            <option value="azan:madinah">আজান — মদিনা (মসজিদে নববী)</option>
+            <option value="azan:alafasy">আজান — মিশারি রাশিদ আল-আফাসি</option>
+            <option value="azan:alafasyfajr">আজান — ফজরের আজান (আল-আফাসি)</option>
+            <option value="azan:fakhry">আজান — সাবাহ ফাখরি (সিরীয় সুর)</option>
+          </select>
+        </label>
+        <label>ভলিউম
+          <input type="range" id="alarmVol" min="0" max="100" value="80" />
+        </label>
+      </div>
+      <p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap"><button class="btn gold" id="alarmTest">টেস্ট শুনুন</button><button class="btn" id="alarmStop" disabled>বন্ধ করুন</button></p>
+    </div>
+    <p class="sub" style="margin-top:12px" id="prayerNote"></p>
+  </section>
+
+  <!-- ================= PERMANENT CALENDAR (v4.1) ================= -->
+  <section class="view" id="view-calendar">
+    <h2 class="sec">স্থায়ী ক্যালেন্ডার</h2>
+    <p class="sub" id="calLocNote"></p>
+    <div class="cal-head">
+      <button type="button" class="cal-arrow" id="calPrev" aria-label="আগের মাস">‹</button>
+      <button type="button" class="cal-arrow" id="calYearPrev" aria-label="আগের বছর">«</button>
+      <span class="cal-title" id="calTitle">—</span>
+      <button type="button" class="cal-arrow" id="calYearNext" aria-label="পরের বছর">»</button>
+      <button type="button" class="cal-arrow" id="calNext" aria-label="পরের মাস">›</button>
+    </div>
+    <div class="card" style="padding:6px 0; overflow-x:hidden">
+      <div id="calBody"></div>
+    </div>
+    <p class="sub">সময়গুলো বেছে নেওয়া জেলা ও অ্যাপের দৈনন্দিন হিসাব (সতর্কতামূলক ইহতিয়াতসহ) অনুযায়ী — তাই প্রতিদিনের সময়সূচির সঙ্গে মিলে যায়। জেলা বদলাতে নামাজের সময়সূচি পেজে যান।</p>
+  </section>
+
+  <!-- ================= QURAN ================= -->
+  <section class="view" id="view-quran">
+    <div id="quranListWrap">
+      <h2 class="sec">পবিত্র কুরআন</h2>
+      <p class="sub">সম্পূর্ণ ১১৪ সূরা — আরবি পাঠ, বাংলা অর্থ (অনুবাদ: মুহিউদ্দীন খান) ও প্রতি আয়াতের তিলাওয়াত অডিও (ক্বারী বাছাইয়ের সুবিধাসহ)। "পারা অনুযায়ী" চাপ দিলে ১–৩০ পারার আলাদা তালিকা পাবেন — যেকোনো পারা বেছে পড়া যাবে। যেসব আয়াতের তাফসির সংকলিত আছে, সেগুলোর অর্থের নিচে <b>"তাফসির দেখুন"</b> বোতাম পাবেন।</p>
+      <div class="alquran-card" style="display:flex; align-items:center; gap:14px; background:#ffffff; border:2px solid #059669; border-radius:16px; padding:14px 16px; margin:14px 0 6px; box-shadow:0 4px 14px rgba(5,150,105,.14)">
+        <img src="assets/logo-hafezi-192.png" alt="Hafezi Quran অ্যাপের লোগো" style="width:64px; height:64px; border-radius:14px; flex:none" />
+        <div style="flex:1; min-width:0">
+          <p style="margin:0; font-size:17px; font-weight:800; color:#12291f">হাফেজি কোরআন শরীফ</p>
+          <p style="margin:3px 0 10px; font-size:13px; line-height:1.55; color:#3d4f45">সম্পূর্ণ ৬১০ পৃষ্ঠার বাংলাদেশি হাফেজি ছাপা — সম্পূর্ণ অফলাইন। আমাদের আলাদা হাফেজি কোরআন অ্যাপে পাবেন।</p>
+          <a href="https://github.com/Kholil-143/Hafezi-Quran/releases/latest/download/Hafezi-Quran.apk" target="_blank" rel="noopener" style="display:inline-block; background:#059669; color:#ffffff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:999px; text-decoration:none">⬇ ডাউনলোড করুন</a>
+        </div>
+      </div>
+      <div class="qshort" role="group" aria-label="শর্টকাট">
+        <button type="button" data-qsc="tilawat"><span>🔊</span>তিলাওয়াত</button>
+        <button type="button" data-qsc="tafsir"><span>📖</span>তাফসীর</button>
+        <button type="button" data-qsc="search"><span>🔍</span>অনুসন্ধান</button>
+        <button type="button" data-qsc="bookmark"><span>🔖</span>বুকমার্ক</button>
+      </div>
+      <p style="margin:10px 0 4px; font-weight:700; color:var(--gold)">কুইক লিংক</p>
+      <div class="qchips">
+        <button type="button" data-qchip="kursi">আয়াতুল কুরসী</button>
+        <button type="button" data-qchip="yasin">সূরা ইয়াসীন</button>
+        <button type="button" data-qchip="kahf">সূরা আল-কাহফ</button>
+        <button type="button" data-qchip="rahman">সূরা আর-রাহমান</button>
+        <button type="button" data-qchip="waqiah">সূরা আল-ওয়াকিয়া</button>
+        <button type="button" data-qchip="mulk">সূরা আল-মুলক</button>
+        <button type="button" data-qchip="dukhan">সূরা আদ-দুখান</button>
+        <button type="button" data-qchip="sajdah">সূরা আস-সাজদাহ</button>
+        <button type="button" data-qchip="fath">সূরা আল-ফাতহ</button>
+        <button type="button" data-qchip="naba">সূরা আন-নাবা</button>
+      </div>
+      <div class="seg" role="group" aria-label="তালিকার ধরন">
+        <button id="segSurah" aria-pressed="true">সূরা অনুযায়ী</button>
+        <button id="segJuz" aria-pressed="false" title="কুরআনের ভিতরেই ৩০ পারার তালিকা">পারা অনুযায়ী (৩০ পারা)</button>
+      </div>
+      <input class="search" type="text" id="surahSearch" placeholder="সূরা খুঁজুন — নাম বা নম্বর লিখুন…" aria-label="সূরা খুঁজুন" />
+      <div class="slist" id="surahList"><p class="loadmsg">কুরআনের তথ্য লোড হচ্ছে…</p></div>
+      <div class="slist hidden" id="juzList"></div>
+    </div>
+    <div id="readerWrap" class="hidden">
+      <div class="reader-head">
+        <button class="btn ghost" id="readerBack">← তালিকায় ফিরুন</button>
+        <h3 id="readerTitle"></h3>
+        <button class="btn gold" id="playAllBtn">▶ পুরো অংশ শুনুন</button>
+        <button class="btn ghost" id="bookmarkBtn">🔖 বুকমার্ক করুন</button>
+        <label style="display:flex; align-items:center; gap:7px; font-weight:600; font-size:14.5px">ক্বারী:
+          <select id="reciterSel" aria-label="ক্বারী বাছাই করুন">
+            <option value="ar.alafasy">মিশারি রাশিদ আল-আফাসি</option>
+            <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
+            <option value="ar.minshawi">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি</option>
+            <option value="ar.abdulbasitmurattal">আব্দুল বাসিত আব্দুস সামাদ</option>
+            <option value="ar.mahermuaiqly">মাহের আল-মুয়াইকলি</option>
+            <option value="ar.hanirifai">হানি আর-রিফায়ি</option>
+          </select>
+        </label>
+      </div>
+      <p class="sub" id="readerMeta" style="margin-bottom:0"></p>
+      <div class="card" style="margin-top:10px">
+        <div id="readerBody"></div>
+      </div>
+      <div class="reader-head" style="margin-top:14px">
+        <button class="btn ghost" id="prevPartBtn">← আগেরটি</button>
+        <span style="flex:1"></span>
+        <button class="btn" id="nextPartBtn">পরেরটি →</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ================= HADITH ================= -->
+  <section class="view" id="view-hadith">
+    <h2 class="sec">হাদিস ভান্ডার</h2>
+    <p class="sub">সহিহ হাদিস — আরবি পাঠ, বাংলা অর্থ ও পূর্ণ সূত্রসহ।</p>
+    <input class="search" type="text" id="hadithSearch" placeholder="হাদিস খুঁজুন…" aria-label="হাদিস খুঁজুন" />
+    <div id="hadithList"></div>
+    <h3 class="sec" style="margin-top:28px">বড় হাদিসের কিতাবসমূহ — হাজার হাজার হাদিস</h3>
+    <p class="sub">আটটি প্রসিদ্ধ হাদিসের কিতাবের পূর্ণ বাংলা অনুবাদ — অধ্যায় অনুযায়ী পড়ুন বা খুঁজুন। সব কিতাব অ্যাপের ভেতরেই আছে, তাই ইন্টারনেট ছাড়াই পড়া যাবে।</p>
+    <div class="controls">
+      <label>কিতাব
+        <select id="hbBookSel">
+          <option value="ben-bukhari">সহিহ বুখারি</option>
+          <option value="ben-muslim">সহিহ মুসলিম</option>
+          <option value="ben-abudawud">সুনানে আবু দাউদ</option>
+          <option value="ben-tirmidhi">সুনানে তিরমিযি</option>
+          <option value="ben-nasai">সুনানে নাসায়ি</option>
+          <option value="ben-ibnmajah">সুনানে ইবনে মাজাহ</option>
+          <option value="ben-malik">মুয়াত্তা মালিক</option>
+          <option value="ben-nawawi">আরবাইন নববী (চল্লিশ হাদিস)</option>
+        </select>
+      </label>
+      <label>অধ্যায়
+        <select id="hbSecSel"><option value="">সব অধ্যায়</option></select>
+      </label>
+    </div>
+    <input class="search" type="text" id="hbSearch" placeholder="এই কিতাবে হাদিস খুঁজুন…" aria-label="কিতাবে হাদিস খুঁজুন" />
+    <p class="sub" id="hbStatus"></p>
+    <div id="hbList"></div>
+    <button class="btn ghost" id="hbMore" style="display:none; width:100%; margin-top:10px">আরও হাদিস দেখুন</button>
+  </section>
+
+  <!-- ================= DUA ================= -->
+  <section class="view" id="view-dua">
+    <h2 class="sec">দৈনন্দিন ও মাসনুন দোয়া</h2>
+    <p class="sub">ঘুম, খাবার, ঘর থেকে বের হওয়া থেকে শুরু করে বিপদ-আপদের দোয়া — আরবি, বাংলা অর্থ ও সূত্রসহ। যেসব দোয়া নির্দিষ্ট সংখ্যায় পড়তে হয়, সেগুলোর সংখ্যা দেওয়া আছে।</p>
+    <input class="search" type="text" id="duaSearch" placeholder="দোয়া খুঁজুন…" aria-label="দোয়া খুঁজুন" />
+    <div id="duaList"></div>
+  </section>
+
+  <!-- ================= QIBLA ================= -->
+  <section class="view" id="view-qibla">
+    <h2 class="sec">কিবলা নির্ণয়</h2>
+    <p class="sub">আপনার অবস্থান থেকে পবিত্র কাবা শরিফের দিক। ফোনের কম্পাস চালু করলে তীরটি সরাসরি কিবলার দিকে ঘুরবে।</p>
+    <div class="qibla-flex">
+      <div class="card">
+        <div class="compass" aria-label="কিবলা কম্পাস">
+          <div class="ring"></div>
+          <div class="dial" id="compassDial">
+            <svg id="dialTicks" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <span class="dir">উত্তর</span><span class="dir e">পূর্ব</span><span class="dir s">দক্ষিণ</span><span class="dir w">পশ্চিম</span>
+          </div>
+          <div class="needle" id="qiblaNeedle"></div>
+          <div class="qmark" id="qiblaMark" aria-hidden="true"><span class="qm-icon">🕋</span><span class="qm-lbl">কিবলা</span></div>
+          <div class="pin"></div>
+        </div>
+        <div class="qread" id="qiblaReadout">
+          <span>হেডিং <b id="qrHeading">—°</b></span>
+          <span>কিবলা <b id="qrAngle">—°</b></span>
+          <span>দূরত্ব <b id="qrDist">—</b></span>
+        </div>
+        <p class="qaligned hidden" id="qiblaAligned">✓ আপনি কিবলামুখী আছেন</p>
+        <p style="text-align:center; margin:12px 0 0">
+          <button class="btn gold" id="compassBtn">কম্পাস চালু করুন</button>
+        </p>
+        <p class="sub" style="text-align:center; margin:8px 0 0" id="compassMsg">কম্পাস বন্ধ আছে — নিচের কোণ দেখে দিক মিলিয়ে নিন।</p>
+        <p class="sub" style="text-align:center; margin:6px 0 0">টিপ: ফোনটি ৮-আকৃতিতে নাড়ালে কম্পাস আরও নির্ভুল হয়।</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">কিবলার দিকের তথ্য</h3>
+        <p>শহর: <b id="qiblaCity">ভাঙা, ফরিদপুর</b></p>
+        <p>কিবলার কোণ (উত্তর থেকে ঘড়ির কাঁটার দিকে): <b id="qiblaAngle" style="font-size:20px">—°</b></p>
+        <p>কাবা শরিফের দূরত্ব: <b id="qiblaDist">—</b></p>
+        <p class="sub" style="margin-bottom:0">কম্পাস ব্যবহারের সময় ফোনটি ধাতব জিনিস ও চুম্বক থেকে দূরে রাখুন এবং একবার ইংরেজি 8-এর মতো করে ঘুরিয়ে ক্যালিব্রেট করুন। কম্পাস ছাড়া: সূর্য বা মানচিত্রের উত্তর দিক ধরে উপরের কোণ অনুযায়ী ঘুরে দাঁড়ালেই কিবলা পাবেন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TASBIH ================= -->
+  <section class="view" id="view-tasbih">
+    <h2 class="sec">ডিজিটাল তাসবিহ</h2>
+    <p class="sub">বড় বোতামে চাপ দিয়ে যিকির গুনুন। লক্ষ্যে পৌঁছালে পরের যিকিরে চলে যাওয়া যাবে।</p>
+    <div class="card tasbih">
+      <div class="chips" id="dhikrChips"></div>
+      <div class="dhikr-ar" id="dhikrAr"></div>
+      <div style="font-weight:600" id="dhikrBn"></div>
+      <div class="sub" id="dhikrMeaning" style="margin:3px 0 0; display:none"></div>
+      <div class="big" id="tasbihCount">০</div>
+      <p style="margin:0; color:var(--ink-2)">লক্ষ্য: <b id="tasbihTarget"></b> &nbsp;•&nbsp; মোট গণনা: <b id="tasbihTotal">০</b> &nbsp;•&nbsp; চক্র: <b id="tasbihCycle">০</b></p>
+      <button class="tapbtn" id="tapBtn">চাপ দিন</button>
+      <div class="chips">
+        <button id="tasbihUndo">↩ এক কমান</button>
+        <button id="tasbihReset">শূন্য করুন</button>
+      </div>
+      <div style="margin-top:16px; border-top:1px solid var(--line); padding-top:12px; text-align:left">
+        <p style="margin:0 0 8px; font-weight:700; text-align:center">নিজের যিকির যোগ করুন</p>
+        <input class="search" type="text" id="cdBn" placeholder="যিকিরটি বাংলায় লিখুন" aria-label="নিজের যিকির" />
+        <input class="search" type="text" id="cdAr" placeholder="আরবি (ঐচ্ছিক)" aria-label="যিকিরের আরবি" />
+        <input class="search" type="text" id="cdMean" placeholder="অর্থ (ঐচ্ছিক)" aria-label="যিকিরের অর্থ" />
+        <input class="search" type="number" id="cdTarget" placeholder="লক্ষ্য — কতবার পড়বেন (যেমন ১০০)" aria-label="যিকিরের লক্ষ্য" min="1" />
+        <button class="btn" id="cdAdd" type="button" style="width:100%; margin-top:8px">যোগ করুন</button>
+        <p class="sub" style="margin:8px 0 0; text-align:center">নিজের যিকির মুছতে চাইলে ওপরের তালিকায় তার চিপের ✕ চাপুন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="view" id="view-quiz">
+    <h2 class="sec">ইসলামিক কুইজ</h2>
+    <p class="sub">কুরআন, হাদিস, সীরাত, ফিকহ ও ইসলামের ইতিহাস থেকে প্রশ্ন — ভান্ডারে মোট ১০০টি প্রশ্ন আছে, প্রতিবার এলোমেলোভাবে ২৫টি প্রশ্ন আসবে। প্রতিটি উত্তরের ব্যাখ্যা ও সূত্রসহ।</p>
+    <div class="card" id="quizCard"></div>
+  </section>
+
+  <!-- ================= MORE ================= -->
+  <section class="view" id="view-more">
+    <h2 class="sec" id="moreHead">আরও জানুন</h2>
+    <div class="grid" id="moreGrid" style="grid-template-columns:repeat(2,1fr)">
+      <button class="tile" data-sub="names"><span class="ic" data-ic="names"></span>আসমাউল হুসনা<small>আল্লাহর ৯৯ নাম অর্থসহ</small></button>
+      <button class="tile" data-sub="zakat"><span class="ic" data-ic="zakat"></span>যাকাত-ফিতরা-সাদাকা<small>যাকাত ও ফিতরার হিসাব</small></button>
+      <button class="tile" data-sub="kalima"><span class="ic" data-ic="kalima"></span>কালিমা<small>ছয় কালিমা অর্থসহ</small></button>
+      <button class="tile" data-sub="shikkha"><span class="ic" data-ic="book"></span>নামাজ শিক্ষা<small>ওযু, রাকাত ও নামাজের ধাপ</small></button>
+      <button class="tile" data-sub="adhkar"><span class="ic" data-ic="tasbih"></span>যিকির ও আমল<small>সকাল-সন্ধ্যা ও নামাজের পরের যিকির</small></button>
+      <button class="tile" data-goto="amal"><span class="ic" data-ic="clock"></span>আমল ট্র্যাকার<small>নামাজ, রোজা ও যিকিরের দৈনিক হিসাব</small></button>
+      <button class="tile" data-sub="hajj"><span class="ic" data-ic="qibla"></span>হজ ও উমরাহ গাইড<small>ধাপে ধাপে নিয়ম ও দোয়া</small></button>
+      <button class="tile" data-sub="baby"><span class="ic" data-ic="names"></span>ইসলামিক নাম<small>ছেলে ও মেয়েদের নাম অর্থসহ</small></button>
+      <button class="tile" data-sub="masala"><span class="ic" data-ic="quiz"></span>দ্বীনি জিজ্ঞাসা<small>দৈনন্দিন জীবনের সাধারণ মাসআলা</small></button>
+      <button class="tile" data-goto="ramadan"><span class="ic" data-ic="dua"></span>রমজান ও রোজা<small>সাহরি-ইফতার, ক্যালেন্ডার, ট্র্যাকার ও নফল রোজা</small></button>
+      <button class="tile" data-sub="days"><span class="ic" data-ic="kalima"></span>ক্যালেন্ডার<small>হিজরি ক্যালেন্ডার</small></button>
+      <button class="tile" data-sub="impdays"><span class="ic" data-ic="kalima"></span>গুরুত্বপূর্ণ দিন<small>বছরের গুরুত্বপূর্ণ দিবসের তালিকা</small></button>
+    </div>
+  </section>
+
+<div id="sub-names" class="subview hidden">
+      <h2 class="sec">আল্লাহর ৯৯ নাম — আসমাউল হুসনা</h2>
+      <p class="sub">রাসূলুল্লাহ ﷺ বলেছেন: "আল্লাহর নিরানব্বইটি নাম রয়েছে; যে তা মুখস্থ ও ধারণ করবে, সে জান্নাতে প্রবেশ করবে।" (সহিহ বুখারি: ২৭৩৬; সহিহ মুসলিম: ২৬৭৭)</p>
+      <div class="names" id="namesGrid"></div>
+    </div>
+
+    <div id="sub-zakat" class="subview hidden">
+      <h2 class="sec">যাকাত, ফিতরা ও সাদাকা</h2>
+      <p class="sub">এক বছর ধরে নিসাব পরিমাণ সম্পদ থাকলে মোট সম্পদের ২.৫% যাকাত দিতে হয়। নিসাব = ৫২.৫ তোলা (প্রায় ৬১২ গ্রাম) রূপার মূল্য অথবা ৭.৫ তোলা (৮৭.৪৮ গ্রাম) সোনার মূল্য — যেটি কম, সেটি ধরাই নিরাপদ।</p>
+      <div class="card">
+        <div class="zform">
+          <label>নগদ টাকা ও ব্যাংক ব্যালেন্স (৳)<input type="number" min="0" id="zCash" placeholder="০" /></label>
+          <label>সোনার মূল্য (৳)<small>আপনার কাছে থাকা সোনার বর্তমান বাজারমূল্য</small><input type="number" min="0" id="zGold" placeholder="০" /></label>
+          <label>রূপার মূল্য (৳)<input type="number" min="0" id="zSilver" placeholder="০" /></label>
+          <label>ব্যবসার পণ্য ও অন্যান্য সম্পদ (৳)<input type="number" min="0" id="zBiz" placeholder="০" /></label>
+          <label>ঋণ / দেনা (৳)<small>যা এখনই পরিশোধ করতে হবে</small><input type="number" min="0" id="zDebt" placeholder="০" /></label>
+          <label>নিসাবের পরিমাণ (৳)<small>৬১২ গ্রাম রূপার বর্তমান দাম লিখুন</small><input type="number" min="0" id="zNisab" placeholder="যেমন: ৯০০০০" /></label>
+        </div>
+        <p style="margin:16px 0 0"><button class="btn gold" id="zCalc">যাকাত হিসাব করুন</button></p>
+        <div class="zresult hidden" id="zResult"></div>
+        <p class="sub" style="margin:12px 0 0">এটি একটি সাধারণ হিসাবের সহায়ক মাত্র। জটিল সম্পদ (শেয়ার, পেনশন, ভাড়া ইত্যাদি) থাকলে নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p>
+        <hr style="border:none; border-top:1px solid var(--line); margin:20px 0" />
+        <h3 style="margin:0 0 4px">সাদকাতুল ফিতর (ফিতরা)</h3>
+        <p class="sub" style="margin:0 0 12px">ঈদুল ফিতরের আগে প্রতিটি সদস্যের পক্ষ থেকে এক সা' (প্রায় ৩.২৭৫ কেজি) প্রধান খাদ্যশস্য (চাল/গম) বা তার বাজারমূল্য গরিবদের দেওয়া ওয়াজিব। পরিবারের সব সদস্যের (শিশুসহ) পক্ষ থেকে গৃহকর্তা ফিতরা আদায় করবেন।</p>
+        <div class="zform">
+          <label>একজনের ফিতরার পরিমাণ (৳)<small>৩.২৭৫ কেজি চালের বর্তমান বাজারদাম লিখুন</small><input type="number" min="0" id="fPer" placeholder="যেমন: ২৩০" /></label>
+          <label>পরিবারের সদস্য সংখ্যা<input type="number" min="1" id="fCount" placeholder="যেমন: ৫" /></label>
+        </div>
+        <p style="margin:14px 0 0"><button class="btn gold" id="fCalc">ফিতরা হিসাব করুন</button></p>
+        <div class="zresult hidden" id="fResult"></div>
+        <hr style="border:none; border-top:1px solid var(--line); margin:20px 0" />
+        <h3 style="margin:0 0 4px">সাদাকা (ঐচ্ছিক দান)</h3>
+        <p style="margin:0">সাদাকা হলো যেকোনো সময়, যেকোনো পরিমাণে আল্লাহর সন্তুষ্টির জন্য দান — এর কোনো নির্দিষ্ট হার বা নিসাব নেই। রাসূলুল্লাহ ﷺ বলেছেন: "সদকা করলে সম্পদ কমে না" (সহিহ মুসলিম: ২৫৮৮)। প্রতিদিন সকালে দুই ফেরেশতা দোয়া করেন দানকারীর জন্য (সহিহ বুখারি: ১৪৪২)। গোপনে দান করা উত্তম, আর আত্মীয়-স্বজন থেকে শুরু করাই সঠিক ক্রম।</p>
+        <hr style="border:none; border-top:1px solid var(--line); margin:20px 0" />
+        <h3 style="margin:0 0 4px">যাকাত, ফিতরা ও সদকার মাসআলা — প্রশ্নোত্তর</h3>
+        <p class="sub" style="margin:0 0 12px">হানাফি মাজহাব অনুযায়ী যাকাত, ফিতরা ও সদকা সম্পর্কে সাধারণ জিজ্ঞাসার উত্তর — প্রতিটির সঙ্গে কুরআন-হাদিসের দলিল বা ফিকহের নির্ভরযোগ্য গ্রন্থের সূত্র দেওয়া হয়েছে।</p>
+        <p>প্রশ্ন: যাকাতের নিসাব কতটুকু সম্পদে ফরজ হয়?</p>
+        <p>উত্তর: যাকাতের নিসাব হলো সাড়ে সাত তোলা (প্রায় ৮৭.৪৮ গ্রাম) সোনা, অথবা সাড়ে বাহান্ন তোলা (প্রায় ৬১২ গ্রাম) রূপা। নগদ টাকা, ব্যবসার মাল ও অন্যান্য যাকাতযোগ্য সম্পদের মূল্য রূপার নিসাবের সমান হলেও যাকাত ফরজ হয়; সাধারণত রূপার নিসাব ধরেই হিসাব করা হয়, কারণ তাতে গরিবের উপকার বেশি। রাসূলুল্লাহ ﷺ বলেছেন, পাঁচ উকিয়ার (২০০ দিরহাম) কম রূপায় যাকাত নেই (সহিহ বুখারি: ১৪৪৭)। আর সোনা বিশ মিসকাল (দীনার) পূর্ণ হলে তাতে অর্ধ দীনার যাকাত দিতে হয় (সুনানে আবু দাউদ: ১৫৭৩)। এই সম্পদ পূর্ণ এক বছর (চান্দ্রবর্ষ) নিজের মালিকানায় থাকলে তার ২.৫% (চল্লিশ ভাগের এক ভাগ) যাকাত দিতে হয়। (হেদায়া, কিতাবুয যাকাত)</p>
+        <p>প্রশ্ন: ব্যবসার পণ্য (বাণিজ্যিক মাল) এর যাকাত কীভাবে দিতে হয়?</p>
+        <p>উত্তর: দোকান বা ব্যবসার বিক্রির জন্য রাখা সব পণ্যের যাকাত দিতে হয়। বছর শেষে পণ্যগুলোর বর্তমান বাজারমূল্য (বিক্রয়মূল্য) হিসাব করে, তার সঙ্গে নগদ টাকা ও পাওনা টাকা যোগ করে মোট সম্পদের ২.৫% যাকাত দিতে হয়। দোকানঘর, আসবাব ও মেশিন — যেগুলো বিক্রির জন্য নয় — সেগুলোর যাকাত নেই। হজরত সামুরা ইবনে জুনদুব (রা.) বলেন, রাসূলুল্লাহ ﷺ আমাদেরকে ব্যবসার জন্য প্রস্তুত রাখা মাল থেকে যাকাত বের করার নির্দেশ দিতেন। (সুনানে আবু দাউদ: ১৫৬২)</p>
+        <p>প্রশ্ন: চাকরির বেতন বা মাসিক আয়ের ওপর কি আলাদা করে যাকাত দিতে হয়?</p>
+        <p>উত্তর: বেতন হাতে পাওয়ার সঙ্গে সঙ্গেই তার ওপর আলাদা যাকাত ফরজ হয় না। বেতন থেকে সঞ্চয় হয়ে যে অর্থ জমে, তা অন্য যাকাতযোগ্য সম্পদের সঙ্গে মিলিয়ে হিসাব হবে — মোট সম্পদ নিসাব পরিমাণ হয়ে এক বছর অতিবাহিত হলে পুরোটার ২.৫% যাকাত দিতে হয়। মাঝে খরচ হয়ে গেলে বা সম্পদ নিসাবের কম হলে যাকাত নেই। রাসূলুল্লাহ ﷺ বলেছেন, কোনো সম্পদে এক বছর অতিবাহিত না হলে তাতে যাকাত নেই। (সুনানে তিরমিজি: ৬৩১)</p>
+        <p>প্রশ্ন: ঋণ থাকলে কি যাকাত দিতে হয়?</p>
+        <p>উত্তর: প্রথমে মোট যাকাতযোগ্য সম্পদ থেকে পরিশোধযোগ্য ঋণ বাদ দিতে হয়; বাকি সম্পদ নিসাব পরিমাণ হলে তার যাকাত দিতে হবে, নিসাবের কম হলে যাকাত নেই। দীর্ঘমেয়াদি কিস্তির ঋণের (যেমন বাড়ি বা গাড়ির লোন) ক্ষেত্রে হানাফি ফতোয়া অনুযায়ী এক বছরের কিস্তির পরিমাণ বাদ দিয়ে হিসাব করা যায়। হজরত উসমান (রা.) রমজান মাসে ঘোষণা দিতেন — যার ঋণ আছে, সে যেন আগে ঋণ পরিশোধ করে, তারপর বাকি সম্পদের যাকাত দেয়। (মুয়াত্তা ইমাম মালিক, কিতাবুয যাকাত; ফতোয়ায়ে আলমগিরি)</p>
+        <p>প্রশ্ন: যাকাত কাদের দেওয়া যায়?</p>
+        <p>উত্তর: পবিত্র কুরআনে যাকাতের আটটি খাত নির্ধারণ করা হয়েছে: (১) ফকির, (২) মিসকিন, (৩) যাকাত আদায় ও বণ্টনে নিযুক্ত কর্মী, (৪) যাদের মন ইসলামের দিকে আকৃষ্ট করা উদ্দেশ্য, (৫) দাস মুক্তি, (৬) ঋণগ্রস্ত ব্যক্তি, (৭) আল্লাহর পথে এবং (৮) মুসাফির। (সূরা আত-তাওবা: ৬০) বর্তমান যুগে গরিব, মিসকিন, ঋণগ্রস্ত ও অসহায় মুসাফিররাই যাকাতের প্রধান হকদার।</p>
+        <p>প্রশ্ন: যাকাত কাদের দেওয়া যায় না?</p>
+        <p>উত্তর: (১) নিসাবের মালিক ধনী ব্যক্তিকে, (২) নিজের বাবা-মা, দাদা-দাদি প্রমুখ ঊর্ধ্বতনদের এবং সন্তান-নাতি প্রমুখ অধস্তনদের, (৩) স্বামী-স্ত্রী একে অপরকে — এদের যাকাত দেওয়া যায় না। তবে ভাই-বোন, চাচা-মামা, ফুফু-খালা প্রমুখ আত্মীয় গরিব হলে তাদের যাকাত দেওয়া যায়; বরং আত্মীয়কে সদকা করলে দ্বিগুণ সওয়াব — সদকার সওয়াব ও আত্মীয়তার হক আদায়ের সওয়াব (সুনানে তিরমিজি: ৬৫৮)। রাসূলুল্লাহ ﷺ বলেছেন, ধনী ও শক্তসমর্থ উপার্জনক্ষম ব্যক্তির জন্য (যাকাতের) সদকায় কোনো অংশ নেই। (সুনানে আবু দাউদ: ১৬৩৩; বাহারে শরিয়ত)</p>
+        <p>প্রশ্ন: সদকাতুল ফিতরের পরিমাণ কত এবং কখন দিতে হয়?</p>
+        <p>উত্তর: ফিতরার পরিমাণ প্রতিটি সদস্যের পক্ষ থেকে এক সা' (প্রায় ৩.২৭৫ কেজি) খেজুর, যব, চাল প্রভৃতি প্রধান খাদ্যশস্য; তবে হানাফি মাজহাব অনুযায়ী গম ও আটার ক্ষেত্রে অর্ধ সা' (প্রায় ১.৬৪ কেজি) যথেষ্ট। হজরত ইবনে ওমর (রা.) বলেন, রাসূলুল্লাহ ﷺ প্রতিটি মুসলিমের ওপর এক সা' খেজুর বা এক সা' যব সদকাতুল ফিতর ফরজ করেছেন। (সহিহ বুখারি: ১৫০৩; সহিহ মুসলিম: ৯৮৪) সময়: ঈদুল ফিতরের দিন সুবহে সাদিকের পর ফিতরা ওয়াজিব হয়; ঈদের নামাজে যাওয়ার আগেই আদায় করা উত্তম, যাতে গরিবরাও ঈদের আনন্দে শরিক হতে পারে। প্রয়োজনে রমজান মাসেও আগাম দেওয়া যায়।</p>
+        <p>প্রশ্ন: ফিতরা কি টাকা দিয়ে দেওয়া যাবে?</p>
+        <p>উত্তর: হ্যাঁ, হানাফি মাজহাব অনুযায়ী খাদ্যশস্যের বদলে তার বাজারমূল্য টাকা দিয়ে ফিতরা আদায় করা জায়েজ আছে এবং তাতে ফিতরা আদায় হয়ে যাবে। বরং টাকা পেলে গরিব নিজের প্রয়োজনমতো খরচ করতে পারে বলে অনেক আলেমের মতে বর্তমান যুগে টাকা দেওয়াই বেশি উপকারী। তবে মূল্য নির্ধারণে কম করা যাবে না — যে খাদ্যের ভিত্তিতে হিসাব করবেন, তার পূর্ণ বাজারদামই দিতে হবে। (হেদায়া; ফতোয়ায়ে আলমগিরি; বাহারে শরিয়ত)</p>
+        <p>প্রশ্ন: সদকার ফজিলত কী?</p>
+        <p>উত্তর: সদকা আল্লাহ তাআলার প্রিয় আমলগুলোর একটি। রাসূলুল্লাহ ﷺ বলেছেন, সদকা করলে সম্পদ কমে না (সহিহ মুসলিম: ২৫৮৮)। প্রতিদিন সকালে দুই ফেরেশতা অবতরণ করেন; তাদের একজন দোয়া করেন — হে আল্লাহ, দানকারীকে তার দানের বিনিময় দান করুন (সহিহ বুখারি: ১৪৪২)। সদকা গুনাহ মুছে দেয়, বিপদ-আপদ দূর করে এবং রিজিকে বরকত আনে। তাই সাধ্য অনুযায়ী অল্প হলেও নিয়মিত সদকা করার অভ্যাস করা উচিত।</p>
+        <p>প্রশ্ন: গোপনে সদকা করা কেন উত্তম?</p>
+        <p>উত্তর: গোপনে সদকা করলে রিয়া (লোকদেখানো) থেকে রক্ষা পাওয়া যায় এবং আল্লাহর সন্তুষ্টি অর্জন সহজ হয়। আল্লাহ তাআলা বলেন, তোমরা যদি প্রকাশ্যে সদকা করো, তবে তা ভালো; আর যদি গোপনে গরিবদের দাও, তবে তা তোমাদের জন্য আরও উত্তম। (সূরা আল-বাকারা: ২৭১) কিয়ামতের দিন আল্লাহর (আরশের) ছায়া পাবে এমন সাত শ্রেণির এক শ্রেণি হলো সেই ব্যক্তি, যে এত গোপনে সদকা করে যে তার ডান হাত যা ব্যয় করে, বাম হাত তা জানে না। (সহিহ বুখারি: ১৪২৩; সহিহ মুসলিম: ১০৩১)</p>
+        <p>প্রশ্ন: মৃত ব্যক্তির পক্ষ থেকে সদকা করলে কি তিনি সওয়াব পান?</p>
+        <p>উত্তর: হ্যাঁ, পান। হজরত সা'দ ইবনে উবাদা (রা.)-এর মা মারা গেলে তিনি রাসূলুল্লাহ ﷺ-কে জিজ্ঞাসা করেন, আমার মায়ের পক্ষ থেকে সদকা করলে কি তার উপকার হবে? তিনি বললেন, হ্যাঁ। সা'দ (রা.) জিজ্ঞাসা করলেন, কোন সদকা সবচেয়ে উত্তম? তিনি বললেন, পানি পান করানো। (সহিহ বুখারি: ২৭৫৬) একইভাবে মৃতের পক্ষ থেকে সদকার সওয়াব পৌঁছা সম্পর্কে সহিহ মুসলিমেও বর্ণনা এসেছে (সহিহ মুসলিম: ১০০৪)। তাই মৃত মা-বাবার জন্য সদকায়ে জারিয়া — কূপ খনন, পানি পান করানো, মসজিদ-মাদরাসায় সহায়তা, কুরআন বিতরণ ইত্যাদি — করা সন্তানের জন্য বড় সওয়াবের মাধ্যম।</p>
+        <p>প্রশ্ন: যাকাতের টাকা মসজিদ বা মাদরাসায় দেওয়া যাবে কি?</p>
+        <p>উত্তর: যাকাত আদায়ের শর্ত হলো হকদার ব্যক্তিকে সম্পদের মালিক বানিয়ে দেওয়া (তামলিক)। তাই মসজিদ নির্মাণ বা মসজিদের সাধারণ খরচে সরাসরি যাকাতের টাকা দেওয়া যায় না, কারণ সেখানে কোনো ব্যক্তি মালিক হয় না। তবে মাদরাসার গরিব ও এতিম ছাত্রদের খাবার, পোশাক, চিকিৎসা প্রভৃতি ব্যক্তিগত প্রয়োজনে — তাদের মালিকানায় পৌঁছানোর মাধ্যমে — যাকাত দেওয়া যায়; এটি ব্যাপকভাবে প্রচলিত ও জায়েজ। (সূরা আত-তাওবা: ৬০; হেদায়া; বাহারে শরিয়ত)</p>
+      </div>
+    </div>
+
+    <div id="sub-kalima" class="subview hidden">
+      <h2 class="sec">ছয় কালিমা</h2>
+      <p class="sub">আরবি পাঠ ও বাংলা অর্থসহ ছয়টি কালিমা।</p>
+      <div id="kalimaList"></div>
+    </div>
+
+    <div id="sub-shikkha" class="subview hidden">
+      <h2 class="sec">নামাজ শিক্ষা</h2>
+      <p class="sub">ওযুর নিয়ম, পাঁচ ওয়াক্ত নামাজের রাকাত সংখ্যা ও নামাজ পড়ার ধারাবাহিক ধাপ।</p>
+      <div id="shikkhaBody"></div>
+    </div>
+
+    <div id="sub-adhkar" class="subview hidden">
+      <h2 class="sec">সকাল-সন্ধ্যার যিকির ও নামাজের পরের আমল</h2>
+      <p class="sub"
