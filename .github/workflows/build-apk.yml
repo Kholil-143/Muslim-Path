@@ -1,6 +1,6 @@
 name: Build Android APK
 
-# 1.1.0: manual dispatch ONLY. The old push trigger built (and
+# 1.1.1: manual dispatch ONLY. The old push trigger built (and
 # auto-released v<run_number>.0) on every batch upload, which would
 # publish half-uploaded states. Upload all batches first, then run
 # this workflow once from the Actions tab.
@@ -41,7 +41,7 @@ jobs:
       - name: Prepare web folder for Capacitor
         run: |
           mkdir -p www
-          # 1.1.0 index is exactly 46 parts (part-000..part-045).
+          # 1.1.1 index is exactly 46 parts (part-000..part-045).
           # The repo still contains stale parts 046..121 from v5.6;
           # a plain `cat index.html.part-*` would append them and
           # corrupt the page, so join only the 46 current parts.
@@ -49,9 +49,9 @@ jobs:
           for i in $(seq -w 0 45); do
             cat "index.html.part-0$i"
           done > www/index.html
-          # Expected sha256 of the 1.1.0 index; fail loudly if the
+          # Expected sha256 of the 1.1.1 index; fail loudly if the
           # joined file differs (wrong/stale parts uploaded).
-          echo "37a36ccb0d4ffda63d5631174be998788678d19ec49cbe3f36b1c63b58e1e6e0  www/index.html" | sha256sum -c -
+          echo "e608e8691a751d3c5a6e880c7b21971ad6da282434bd182e140e27e64f8bc62e  www/index.html" | sha256sum -c -
           cp -r assets www/assets
           # Only strip split/base64 transport files. Real web assets
           # (quran-data.json, fonts/*.woff2, logo PNGs) must stay.
@@ -69,7 +69,7 @@ jobs:
           npx cap sync android
 
       # install-widget.sh is the master installer: widgets + icon +
-      # version (versionCode 86 / versionName 1.1.0) + Kitab covers,
+      # version (versionCode 87 / versionName 1.1.1) + Kitab covers,
       # then firebase/install-firebase.sh (google-services + fixed
       # signing keystore for debug AND release, v3 signing) and
       # notify/install-notify.sh (DailyNotify, azan, announcements).
@@ -77,8 +77,8 @@ jobs:
       - name: Install widgets, signing and notifications
         run: |
           bash widget/install-widget.sh
-          grep -q "versionCode 86" android/app/build.gradle
-          grep -q 'versionName "1.1.0"' android/app/build.gradle
+          grep -q "versionCode 87" android/app/build.gradle
+          grep -q 'versionName "1.1.1"' android/app/build.gradle
           grep -q "DailyNotifyReceiver" android/app/src/main/AndroidManifest.xml
           python3 - <<'PY'
           import re, sys
@@ -107,14 +107,14 @@ jobs:
           path: Muslim-Path.apk
           if-no-files-found: error
 
-      - name: Create GitHub release 1.1.0
+      - name: Create GitHub release 1.1.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view 1.1.0 >/dev/null 2>&1; then
-            echo "Release 1.1.0 already exists; refusing to overwrite."
+          if gh release view 1.1.1 >/dev/null 2>&1; then
+            echo "Release 1.1.1 already exists; refusing to overwrite."
             exit 1
           fi
-          gh release create 1.1.0 Muslim-Path.apk \
-            --title "Muslim Path 1.1.0" \
-            --notes-file RELEASE-NOTES-1.1.0.md
+          gh release create 1.1.1 Muslim-Path.apk \
+            --title "Muslim Path 1.1.1" \
+            --notes-file RELEASE-NOTES-1.1.1.md
