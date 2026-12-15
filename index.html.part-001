@@ -1,4 +1,4 @@
-data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .theme-mini, :root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .refresh-btn{ background:#ffffff; color:#000000; border:1px solid #000000; }
+"dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .theme-mini, :root[data-theme="light"] .refresh-btn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .refresh-btn{ background:#ffffff; color:#000000; border:1px solid #000000; }
 :root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill select{ color:#000000; }
 :root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #000000; box-shadow:none; }
 :root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) nav.tabs button{ color:#000000; }
@@ -649,4 +649,5 @@ data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([d
   @media (prefers-color-scheme: dark){
     :root:not([data-theme]) .pstrip{ background:#161616; box-shadow:0 10px 24px rgba(0,0,0,.5); }
     :root:not([data-theme]) .pstrip .pn{ color:#A8A8A8; }
-    :root:not([data-theme]) .pstrip .pt{ co
+    :root:not([data-theme]) .pstrip .pt{ color:#ffffff; }
+    :r

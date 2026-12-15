@@ -1,4 +1,8 @@
- = hijriDateHTML(now);
+ar wd = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][now.getDay()];
+  var chip = $('topDateChip');
+  if (chip) chip.textContent = EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getDate());
+  var hb = $('hijriBig'), hs = $('hijriSub');
+  if (hb) hb.innerHTML = hijriDateHTML(now);
   if (hs) hs.textContent = 'বাংলা: ' + bn(bd.day) + ' ' + bd.month + ' ' + bn(bd.year) + ' • ' + wd + ' • ' + bnSeason(bd.month) + ' • ইংরেজি: ' + bn(now.getDate()) + ' ' + EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getFullYear());
   updateCountdown(now);
   if (typeof updateWaqtCard === 'function') updateWaqtCard();
@@ -1018,11 +1022,4 @@ function buildLocSelect(sel){
     if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ toast('সঠিক অক্ষাংশ ও দ্রাঘিমাংশ লিখুন'); return; }
     var nm = $('customName').value.trim() || 'কাস্টম লোকেশন';
     setCustomLoc(nm, lat, lng);
-    toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
-  });
-  var now = nowFrame();
-  $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
-  $('prayerDate').addEventListener('change', renderPrayer);
-  $('todayBtn').addEventListener('click', function(){
-    var n = nowFrame();
-    $('prayerDate').va
+    toast(nm + ' — এ

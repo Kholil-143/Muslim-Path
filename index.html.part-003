@@ -1,5 +1,4 @@
-:var(--ink-2); }
-.gc-check .gc-nm{ flex:1 1 auto; min-width:0; }
+m{ flex:1 1 auto; min-width:0; }
 .gc-check .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
 
 /* big live readout (nafal guide / qasr today) */
@@ -744,4 +743,4 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
 
     <div id="sub-adhkar" class="subview hidden">
       <h2 class="sec">সকাল-সন্ধ্যার যিকির ও নামাজের পরের আমল</h2>
-      <p class="sub"
+      <p class="sub">প্রতিদিনের মাসন

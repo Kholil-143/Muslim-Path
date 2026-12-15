@@ -1,4 +1,10 @@
-' }; if (ctrl) o2.signal = ctrl.signal;
+then(function(r){
+    if (!r.ok) throw new Error('http ' + r.status);
+    return cache.put(url, r);
+  }).catch(function(e){
+    if (e && e.name === 'AbortError') throw e;
+    /* Some CDNs send no CORS header: store an opaque copy instead. */
+    var o2 = { mode:'no-cors' }; if (ctrl) o2.signal = ctrl.signal;
     return fetch(url, o2).then(function(r){ return cache.put(url, r); });
   });
 }
@@ -225,5 +231,4 @@ var KITAB_EXTRA = [
  { t:'মিযানুস সরফ', a:'সরফের প্রাথমিক কিতাব', d:'আরবি সরফ (শব্দরূপ) শেখার প্রাথমিক কিতাব — প্রশ্নোত্তরে সাজানো।', pdf:'https://archive.org/download/proshnottore-mizanus-sorof-eleyas-salman/proshnottore-mizanus-sorof-eleyas-salman%20.pdf' },
  { t:'তালিমুল ইসলাম', a:'মুফতি কিফায়াতুল্লাহ (রহ.)', d:'ঈমান, ইবাদত ও আখলাকের প্রাথমিক শিক্ষার প্রসিদ্ধ বই — প্রশ্নোত্তর আকারে।', pdf:'https://archive.org/download/madrasah_201610/talimul%20islam.pdf' },
  { t:'ফাজায়েলে সাদাকাত খণ্ড ১', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part1.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ২', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part2.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ৩', a:'মাওল
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ২', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজ

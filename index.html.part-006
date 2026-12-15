@@ -1,4 +1,7 @@
-মত, ভুল ধরিয়ে দেওয়া বা পরামর্শের জন্য যোগাযোগ করুন।</p>
+style="text-align:center; padding:24px 20px">
+      <img src="assets/logo-muslimpath-512.png" alt="Muslim Path লোগো" style="width:min(320px,88%); height:auto; border-radius:16px; border:2px solid var(--gold)" />
+      <h3 style="margin:10px 0 2px; font-size:20px">Muslim Path</h3>
+      <p class="sub" style="margin:0">অ্যাপ সম্পর্কে যেকোনো মতামত, ভুল ধরিয়ে দেওয়া বা পরামর্শের জন্য যোগাযোগ করুন।</p>
     </div>
     <div class="card" style="margin-top:12px">
       <h3 style="margin-top:0">সাধারণ জিজ্ঞাসা</h3>
@@ -488,8 +491,4 @@ function updateClock(){
   var now = dhakaNow();
   var clockEl = $('clock'); if (clockEl) clockEl.innerHTML = fmtClock(now);
   var bd = bengaliDate(now);
-  var wd = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][now.getDay()];
-  var chip = $('topDateChip');
-  if (chip) chip.textContent = EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getDate());
-  var hb = $('hijriBig'), hs = $('hijriSub');
-  if (hb) hb.innerHTML
+  v
