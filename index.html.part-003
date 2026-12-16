@@ -1,14 +1,3 @@
-m{ flex:1 1 auto; min-width:0; }
-.gc-check .gc-nm small{ display:block; font-weight:400; color:var(--ink-2); font-size:13.5px; }
-
-/* big live readout (nafal guide / qasr today) */
-.gc-live{ border:1.5px solid var(--gold); border-radius:14px; padding:14px 16px; background:var(--surface); }
-.gc-live .gc-live-name{ font-size:21px; font-weight:700; margin:0; }
-.gc-live .gc-live-sub{ color:var(--ink-2); margin:2px 0 0; font-size:14.5px; }
-.gc-live .gc-live-cd{ font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; margin:6px 0 0; }
-
-/* compact table inside cards (qaza remaining, qasr rakats) */
-.gc-table{ width:100%; border-collapse:collapse; }
 .gc-table th,.gc-table td{ padding:8px 10px; text-align:left; border-top:1px solid var(--line); }
 .gc-table thead th{ border-top:0; color:var(--ink-2); font-size:13.5px; }
 .gc-table td.gc-num{ font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
@@ -743,4 +732,15 @@ select,input,textarea{ max-width:100%; min-width:0; box-sizing:border-box; }
 
     <div id="sub-adhkar" class="subview hidden">
       <h2 class="sec">সকাল-সন্ধ্যার যিকির ও নামাজের পরের আমল</h2>
-      <p class="sub">প্রতিদিনের মাসন
+      <p class="sub">প্রতিদিনের মাসনুন যিকির — সংখ্যা ও সূত্রসহ। নিয়মিত আমলে অন্তর প্রশান্ত থাকে।</p>
+      <div id="adhkarList"></div>
+    </div>
+
+    <div id="sub-tracker" class="subview hidden">
+      <h2 class="sec">নামাজ ট্র্যাকার</h2>
+      <p class="sub">আজ কোন কোন ওয়াক্তের নামাজ পড়লেন, টিক দিয়ে রাখুন। ওয়াক্তের বোতামে চাপ দিলেই হিসাব বদলে যাবে। (হিসাব প্রতিদিন নতুন করে শুরু হয়।)</p>
+      <div class="card" id="trackerCard"></div>
+    </div>
+
+    <div id="sub-hajj" class="subview hidden">
+      <h2 class="sec">হজ ও উমরাহ গাইড</h2>

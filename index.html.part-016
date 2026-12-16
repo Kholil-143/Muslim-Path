@@ -1,8 +1,3 @@
-দুই দিকে সালাম ফিরিয়ে নামাজ শেষ করুন। নামাজের কোনো ওয়াজিব ভুলে ছুটে গেলে সাহু সিজদা ওয়াজিব হয়।', s:'সুনানে আবু দাউদ: ১০৩৯; ফতোয়ায়ে আলমগিরি' },
- { q:'জামাত ছুটে গেলে বা দেরি হলে কী করব?', a:'জামাত শুরু হয়ে গেলে যত রাকাত পাওয়া যায় ইমামের সঙ্গে পড়ুন; বাকিটা ইমামের সালামের পর দাঁড়িয়ে পূর্ণ করুন (মাসবুকের নিয়ম)। পুরো জামাত ছুটে গেলে একাকী হলেও নামাজ সময়ের মধ্যে পড়ে নিন — নামাজ কাজা করা বড় গুনাহ।', s:'সহিহ বুখারি: ৬৩৬'.replace('ih','হি') },
- { q:'সফরে নামাজ কিভাবে পড়ব (কসর)?', a:'শরিয়তের সফর (প্রায় ৭৭ কিমি বা তার বেশি দূরত্ব) হলে চার রাকাত ফরজ (যোহর, আসর, এশা) দুই রাকাত করে পড়া ওয়াজিব (কসর)। ফজর, মাগরিব ও বিতর যথারীতি। গন্তব্যে ১৫ দিন বা তার বেশি থাকার নিয়ত থাকলে মুকিম হিসেবে পূর্ণ নামাজ পড়তে হবে।', s:'সূরা আন-নিসা: ১০১; সহিহ বুখারি: ১০৮০' },
- { q:'ঋতুস্রাব (হায়েজ) অবস্থায় নামাজ-রোজার বিধান কী?', a:'ঋতুকালীন অবস্থায় নামাজ ও রোজা দুটোই মাফ; নামাজের কাজা করতে হয় না, তবে রমজানের রোজার কাজা পরে রাখতে হয়। এ অবস্থায় কুরআন তিলাওয়াত ও মসজিদে প্রবেশ থেকে বিরত থাকতে হয়; তবে দোয়া, যিকির ও দরুদ পড়া যায়।', s:'সহিহ বুখারি: ৩০৪; সহিহ মুসলিম: ৩৩৫' },
- { q:'কোন কোন অবস্থায় ওযু ভেঙে যায়?', a:'পেশাব-পায়খানার রাস্তা দিয়ে কিছু বের হলে, বায়ু নির্গত হলে, ঘুমালে (শুয়ে বা হেলান দিয়ে), বেহুশ হলে, রক্ত/পুঁজ বের হয়ে গড়িয়ে গেলে, মুখ ভরে বমি হলে এবং নামাজে শব্দ করে হাসলে ওযু ভেঙে যায়। শুধু হাসি (শব্দ ছাড়া) বা সন্দেহে ওযু ভাঙে না।', s:'ফতোয়ায়ে আলমগিরি; বেহেশতি জেওর' },
  { q:'তায়াম্মুম কখন ও কিভাবে করব?', a:'পানি না পেলে বা পানি ব্যবহারে অসুস্থতা বাড়ার আশঙ্কা থাকলে তায়াম্মুম করা যায়। নিয়ত করে পবিত্র মাটিতে/মাটির জিনিসে দুই হাত মেরে মুখ মাসেহ করুন, আবার হাত মেরে কনুইসহ দুই হাত মাসেহ করুন। পানি পাওয়া গেলে তায়াম্মুম ভেঙে যাবে।', s:'সূরা আল-মায়িদা: ৬; সুনানে আবু দাউদ: ৩১৭' },
  { q:'মৃত ব্যক্তির জন্য কী কী করা যায়?', a:'মৃতের জন্য দোয়া, ইস্তিগফার, তার পক্ষ থেকে সদকা (সদকায়ে জারিয়া) ও হজ করা যায় — এগুলোর সওয়াব মৃতের কাছে পৌঁছায়। কুরআন খতম করে সওয়াব বখশিশ করা অনেক আলেমের মতে জায়েজ। জানাজা ও দাফনে অংশ নেওয়া ফরজে কিফায়া।', s:'সহিহ মুসলিম: ১৬৩১, ২৬৮৩'.replace('ih','হি') },
  { q:'যাকাত কাকে দেওয়া যায়?', a:'যাকাতের হকদার আট শ্রেণি: ফকির, মিসকিন, যাকাত আদায়কারী, নওমুসলিমদের মন জয় করা, দাস মুক্তি, ঋণগ্রস্ত, আল্লাহর পথে ও মুসাফির। নিজের পিতা-মাতা, দাদা-দাদি, সন্তান-নাতি ও স্বামী-স্ত্রীকে যাকাত দেওয়া যায় না। ধনী ও নিসাবের মালিককে যাকাত দেওয়া যাবে না।', s:'সূরা আত-তাওবা: ৬০' },
@@ -254,7 +249,7 @@ function renderProfile(){
       '<div style="max-width:400px; margin:0 auto">' +
       '<button class="gbtn" id="googleBtn">' + GOOGLE_G + 'Google দিয়ে সাইন ইন</button>' +
       '<p id="googleNote" class="sub" style="margin:10px 0 0; display:none"></p>' +
-      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.1.2</p>' +
+      '<p class="sub" style="margin:8px 0 0">অ্যাপ সংস্করণ: 1.1.3</p>' +
       '<div style="display:flex; align-items:center; gap:10px; margin:18px 0"><span style="flex:1; height:1px; background:var(--line)"></span><span style="color:var(--ink-2); font-size:13.5px">অথবা নাম দিয়ে প্রোফাইল</span><span style="flex:1; height:1px; background:var(--line)"></span></div>' +
       '<input type="text" id="pfName" placeholder="আপনার নাম লিখুন" style="width:100%; margin-bottom:10px" maxlength="40" />' +
       '<button class="btn gold" id="pfCreate" style="width:100%">প্রোফাইল তৈরি করুন</button>' +
@@ -297,7 +292,7 @@ function renderProfile(){
     '<div class="st"><b>' + bn(tasbih.total) + '</b><span>মোট যিকির</span></div>' +
     '<div class="st"><b>' + bn(BOOKMARKS.length) + '</b><span>বুকমার্ক</span></div>' +
     '</div>' +
-    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.1.2</p>' +
+    '<p class="sub" style="margin:12px 0 0">অ্যাপ সংস্করণ: 1.1.3</p>' +
     '<p class="sub" id="bkStatus" style="margin:6px 0 0"></p>' +
     '<p style="margin:16px 0 0"><button class="btn ghost" id="pfOut">লগ আউট</button></p>' +
     '</div>' +
@@ -671,4 +666,62 @@ function tilAllUI(){
 }
 function tilFetchStore(cache, url, ctrl){
   var opts = ctrl ? { signal: ctrl.signal } : {};
-  return fetch(url, opts).
+  return fetch(url, opts).then(function(r){
+    if (!r.ok) throw new Error('http ' + r.status);
+    return cache.put(url, r);
+  }).catch(function(e){
+    if (e && e.name === 'AbortError') throw e;
+    /* Some CDNs send no CORS header: store an opaque copy instead. */
+    var o2 = { mode:'no-cors' }; if (ctrl) o2.signal = ctrl.signal;
+    return fetch(url, o2).then(function(r){ return cache.put(url, r); });
+  });
+}
+function tilAllStart(onlyFailed){
+  if (tilAll.running) return;
+  if (!('caches' in window)){ toast('এই ডিভাইসে ডাউনলোড সুবিধা নেই'); return; }
+  var rec = TIL_RECITER;
+  tilRefreshCache(function(){
+    var queue = [];
+    if (onlyFailed && tilAll.failed.length && tilAll.reciter === rec) queue = tilAll.failed.slice();
+    else for (var n = 1; n <= 114; n++) if (!tilCached[tilUrl(n, rec)]) queue.push(n);
+    if (!queue.length){ toast('সব সূরাই ডাউনলোড হয়ে গেছে'); tilAllUI(); return; }
+    var totalMB = TIL_TOTAL_MB[rec] || 1500;
+    var msg = tilReciterName(rec) + '-এর ' + bn(queue.length) + 'টি সূরা ডাউনলোড হবে (' + tilSizeTxt(totalMB * queue.length / 114) + ')।\n\n' +
+      'ওয়াই-ফাই ব্যবহার করা ভালো, আর ফোনে যথেষ্ট জায়গা আছে কিনা দেখে নিন। ডাউনলোড চলাকালে অ্যাপ খোলা রাখুন।\n\nশুরু করবেন?';
+    if (!confirm(msg)) return;
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
+    tilAll = { running:true, cancel:false, reciter:rec, queue:queue.slice(), done:0, total:queue.length, failed:[], ctrls:[], cur:[] };
+    tilAllSave(); tilAllUI();
+    caches.open(AUDIO_CACHE).then(function(cache){
+      var lastBuild = 0;
+      function worker(){
+        if (tilAll.cancel || !tilAll.queue.length) return Promise.resolve();
+        var n = tilAll.queue.shift(), url = tilUrl(n, rec);
+        tilAll.cur.push(n); tilDownloading[url] = true; tilAllUI();
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        if (ctrl) tilAll.ctrls.push(ctrl);
+        return cache.match(url).then(function(m){
+          if (m) return null;
+          return tilFetchStore(cache, url, ctrl);
+        }).then(function(){
+          tilCached[url] = true; tilAll.done++;
+        }).catch(function(e){
+          if (!(e && e.name === 'AbortError') && !tilAll.cancel) tilAll.failed.push(n);
+          else if (!tilAll.cancel) tilAll.failed.push(n);
+        }).then(function(){
+          delete tilDownloading[url];
+          tilAll.cur = tilAll.cur.filter(function(x){ return x !== n; });
+          if (ctrl) tilAll.ctrls = tilAll.ctrls.filter(function(x){ return x !== ctrl; });
+          tilAllSave(); tilAllUI();
+          var now = Date.now();
+          if (now - lastBuild > 2500){ lastBuild = now; if (currentView === 'tilawat') buildTilawat(); }
+          return worker();
+        });
+      }
+      /* Two at a time: fast enough, gentle on phone and network. */
+      return Promise.all([worker(), worker()]);
+    }).then(function(){
+      var wasCancel = tilAll.cancel, failed = tilAll.failed.length, doneNow = tilDoneCount(rec);
+      tilAll.running = false; tilAll.cancel = false; tilAll.cur = []; tilAll.ctrls = [];
+      tilAllSave(); tilAllUI(); buildTilawat();
+      if (wasCancel) toast('ডাউনলোড থামানো হয়েছে — ' + bn(doneNow) + '/১১৪ হয়েছে, পরে আবার শুরু করা যাবে');

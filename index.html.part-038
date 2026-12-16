@@ -1,168 +1,3 @@
-) ? 0 : 2,
-      maximumFractionDigits: 2
-    });
-  } catch (e) {
-    s = String(rounded);
-  }
-  return mirasBn(s);
-}
-
-/* ------------------------------ Labels ----------------------------- */
-var MIRAS_LABELS = {
-  husband: 'স্বামী',
-  wives: 'স্ত্রী',
-  father: 'বাবা',
-  mother: 'মা',
-  sons: 'ছেলে',
-  daughters: 'মেয়ে',
-  brothers: 'আপন ভাই',
-  sisters: 'আপন বোন'
-};
-var MIRAS_ORDER = ['husband', 'wives', 'father', 'mother', 'sons', 'daughters', 'brothers', 'sisters'];
-
-function mirasErrorResult(msg) {
-  return { rows: [], awlApplied: false, raddApplied: false, error: msg };
-}
-
-/* ============================ Pure logic ============================ */
-function mirasCalc(state) {
-  state = state || {};
-
-  function cnt(v) { return (v === undefined || v === null || v === '') ? 0 : Number(v); }
-  var counts = {
-    husband: cnt(state.husband),
-    wives: cnt(state.wives),
-    father: cnt(state.father),
-    mother: cnt(state.mother),
-    sons: cnt(state.sons),
-    daughters: cnt(state.daughters),
-    brothers: cnt(state.brothers),
-    sisters: cnt(state.sisters)
-  };
-
-  /* ---- validation ---- */
-  var i, key, c;
-  for (i = 0; i < MIRAS_ORDER.length; i++) {
-    key = MIRAS_ORDER[i]; c = counts[key];
-    if (isNaN(c) || c < 0 || Math.floor(c) !== c) {
-      return mirasErrorResult('সব ওয়ারিশের সংখ্যা ০ বা তার বেশি পূর্ণ সংখ্যা হতে হবে।');
-    }
-  }
-  if (counts.husband > 1) return mirasErrorResult('স্বামী একজনই হতে পারেন।');
-  if (counts.wives > 4) return mirasErrorResult('স্ত্রী সর্বোচ্চ ৪ জন হতে পারেন।');
-  if (counts.father > 1) return mirasErrorResult('বাবা একজনই হতে পারেন।');
-  if (counts.mother > 1) return mirasErrorResult('মা একজনই হতে পারেন।');
-  if (counts.husband > 0 && counts.wives > 0) {
-    return mirasErrorResult('স্বামী ও স্ত্রী একসাথে ওয়ারিশ হতে পারেন না — মৃত ব্যক্তি একজনই, তাই যেকোনো একটি বেছে নিন।');
-  }
-  if (state.estate !== undefined && state.estate !== null && state.estate !== '') {
-    var ev = Number(state.estate);
-    if (isNaN(ev) || ev < 0) return mirasErrorResult('সম্পত্তির মূল্য সঠিক সংখ্যায় দিন।');
-  }
-  var totalPersons = 0;
-  for (i = 0; i < MIRAS_ORDER.length; i++) totalPersons += counts[MIRAS_ORDER[i]];
-  if (totalPersons === 0) {
-    return mirasErrorResult('কোনো ওয়ারিশ নির্বাচন করা হয়নি — অন্তত একজন ওয়ারিশের সংখ্যা দিন।');
-  }
-
-  /* ---- derived flags ---- */
-  var hasSons = counts.sons > 0;
-  var hasDaughters = counts.daughters > 0;
-  var hasChildren = hasSons || hasDaughters;
-  var totalSiblings = counts.brothers + counts.sisters;
-  var spouseKey = counts.husband > 0 ? 'husband' : (counts.wives > 0 ? 'wives' : null);
-
-  /* Gharrawain / umariyyah: heirs are ONLY spouse + mother + father.
-   * Mother then takes 1/3 of the REMAINDER after the spouse's share. */
-  var isUmariyyah = !!(spouseKey && counts.father > 0 && counts.mother > 0 &&
-    !hasChildren && totalSiblings === 0);
-
-  var ONE = mirasFrac(1, 1);
-  var ZERO = mirasFrac(0, 1);
-  var fixed = {};  /* key -> fixed (fard) group fraction */
-  var notes = {};  /* key -> Bengali basis note */
-
-  /* ---- spouse fixed shares ---- */
-  if (counts.husband > 0) {
-    fixed.husband = hasChildren ? mirasFrac(1, 4) : mirasFrac(1, 2);
-    notes.husband = hasChildren
-      ? 'সন্তান থাকায় স্বামীর নির্ধারিত অংশ ১/৪।'
-      : 'সন্তান না থাকায় স্বামীর নির্ধারিত অংশ ১/২।';
-  }
-  if (counts.wives > 0) {
-    fixed.wives = hasChildren ? mirasFrac(1, 8) : mirasFrac(1, 4);
-    notes.wives = (hasChildren
-      ? 'সন্তান থাকায় স্ত্রীর নির্ধারিত অংশ ১/৮।'
-      : 'সন্তান না থাকায় স্ত্রীর নির্ধারিত অংশ ১/৪।') +
-      (counts.wives > 1 ? ' এই অংশ সব স্ত্রী মিলে সমানভাবে ভাগ করে নেবেন।' : '');
-  }
-
-  /* ---- mother fixed share ---- */
-  if (counts.mother > 0) {
-    if (isUmariyyah) {
-      var afterSpouse = mirasFracSub(ONE, fixed[spouseKey]);
-      fixed.mother = mirasFracMul(afterSpouse, mirasFrac(1, 3));
-      notes.mother = 'উমারিয়্যাহ (গাররাওয়াইন) ক্ষেত্র: মা স্বামী/স্ত্রীর অংশ বাদ দেওয়ার পর অবশিষ্ট সম্পত্তির ১/৩ পাবেন।';
-    } else if (hasChildren) {
-      fixed.mother = mirasFrac(1, 6);
-      notes.mother = 'সন্তান থাকায় মায়ের নির্ধারিত অংশ ১/৬।';
-    } else if (totalSiblings >= 2) {
-      fixed.mother = mirasFrac(1, 6);
-      notes.mother = 'দুই বা ততোধিক আপন ভাই-বোন থাকায় মায়ের নির্ধারিত অংশ ১/৬।';
-    } else {
-      fixed.mother = mirasFrac(1, 3);
-      notes.mother = 'মায়ের নির্ধারিত অংশ ১/৩।';
-    }
-  }
-
-  /* ---- father fixed share (1/6 only when children exist) ---- */
-  if (counts.father > 0 && hasChildren) {
-    fixed.father = mirasFrac(1, 6);
-  }
-
-  /* ---- daughters fixed share (only when no sons) ---- */
-  if (hasDaughters && !hasSons) {
-    fixed.daughters = counts.daughters === 1 ? mirasFrac(1, 2) : mirasFrac(2, 3);
-    notes.daughters = counts.daughters === 1
-      ? 'ছেলে না থাকায় মেয়ের নির্ধারিত অংশ ১/২।'
-      : 'ছেলে না থাকায় মেয়েদের নির্ধারিত অংশ ২/৩।';
-  }
-
-  /* ---- full sisters: blocking (mahjub) + fixed share ----
-   * Blocked by father and by sons. Fixed share only when there is
-   * no father, no son, no full brother and no daughter. */
-  var sistersBlocked = counts.father > 0 || hasSons;
-  if (counts.sisters > 0 && !sistersBlocked && counts.brothers === 0 && !hasDaughters) {
-    fixed.sisters = counts.sisters === 1 ? mirasFrac(1, 2) : mirasFrac(2, 3);
-    notes.sisters = counts.sisters === 1
-      ? 'আপন বোনের নির্ধারিত অংশ ১/২।'
-      : 'আপন বোনদের নির্ধারিত অংশ ২/৩।';
-  }
-
-  /* ---- residuary (asaba) determination, in priority order ---- */
-  var residType = null;
-  if (hasSons) residType = 'sons';                        /* sons (+daughters 2:1) */
-  else if (counts.father > 0) residType = 'father';       /* father (1/6 + residue if daughters) */
-  else if (counts.brothers > 0) residType = 'brothers';   /* brothers (+sisters 2:1) */
-  else if (hasDaughters && counts.sisters > 0 && !sistersBlocked) {
-    residType = 'sistersWithDaughters';                   /* asaba ma'a al-ghayr */
-  }
-
-  /* ---- sum of fixed shares ---- */
-  var fixedSum = mirasFrac(0, 1);
-  for (i = 0; i < MIRAS_ORDER.length; i++) {
-    key = MIRAS_ORDER[i];
-    if (fixed[key]) fixedSum = mirasFracAdd(fixedSum, fixed[key]);
-  }
-
-  var finalShares = {};
-  var awlApplied = false;
-  var raddApplied = false;
-  var cmp = mirasFracCmp(fixedSum, ONE);
-
-  function copyFixed() {
-    for (var j = 0; j < MIRAS_ORDER.length; j++) {
-      var k = MIRAS_ORDER[j];
       if (fixed[k]) finalShares[k] = fixed[k];
     }
   }
@@ -688,7 +523,7 @@ var _sab = $('shareAppBtn'); if (_sab) _sab.addEventListener('click', shareApp42
       app: 'Muslim Path',
       type: 'muslim-path-backup',
       version: 1,
-      appVersion: '1.1.2',
+      appVersion: '1.1.3',
       exportedAt: new Date().toISOString(),
       data: data
     };
@@ -1284,4 +1119,170 @@ function afxAmalSnapshot(tracker, amal){
              (amal.sadaka ? 1 : 0) + (quranMin >= 10 ? 1 : 0);
   return { prayer:prayer, roza:!!amal.roza, tahajjud:!!amal.tahajjud,
            sadaka:!!amal.sadaka, quranMin:quranMin, done:done, total:9,
-           tr
+           tracker:{ fajr:!!tracker.fajr, dhuhr:!!tracker.dhuhr, asr:!!tracker.asr,
+                     maghrib:!!tracker.maghrib, isha:!!tracker.isha },
+           amal:{ roza:!!amal.roza, tahajjud:!!amal.tahajjud, sadaka:!!amal.sadaka, quranMin:quranMin } };
+}
+function afxAmalStats(history, todayStr){
+  history = history || {};
+  var dates = Object.keys(history).sort();
+  function windowStats(days){
+    var from = afxAddDays(todayStr, -(days - 1));
+    var rec = 0, done = 0, prayer = 0, quranMin = 0, roza = 0, tahajjud = 0, sadaka = 0, full = 0;
+    dates.forEach(function(dt){
+      if (dt < from || dt > todayStr) return;
+      var e = history[dt]; rec++;
+      done += e.done || 0; prayer += e.prayer || 0; quranMin += e.quranMin || 0;
+      if (e.roza) roza++; if (e.tahajjud) tahajjud++; if (e.sadaka) sadaka++;
+      if ((e.done || 0) >= 9) full++;
+    });
+    return { days:days, recorded:rec, done:done, prayer:prayer, quranMin:quranMin,
+             roza:roza, tahajjud:tahajjud, sadaka:sadaka, full:full,
+             avgDone: rec ? Math.round(done / rec * 10) / 10 : 0 };
+  }
+  /* streak = টানা দিন যেদিন পাঁচ ওয়াক্তই হয়েছে। আজ এখনো পূর্ণ না হলে
+     streak ভাঙে না — গতকাল থেকে গোনা হয়। ইতিহাসে না থাকা দিনে থামে। */
+  var cursor = todayStr;
+  if (!(history[cursor] && history[cursor].prayer >= 5)) cursor = afxAddDays(todayStr, -1);
+  var streak = 0;
+  while (history[cursor] && history[cursor].prayer >= 5){ streak++; cursor = afxAddDays(cursor, -1); }
+  var cursor2 = todayStr;
+  if (!(history[cursor2] && (history[cursor2].done || 0) > 0)) cursor2 = afxAddDays(todayStr, -1);
+  var activeStreak = 0;
+  while (history[cursor2] && (history[cursor2].done || 0) > 0){ activeStreak++; cursor2 = afxAddDays(cursor2, -1); }
+  return { firstDate: dates.length ? dates[0] : null, recordedTotal: dates.length,
+           streak:streak, activeStreak:activeStreak,
+           week:windowStats(7), month:windowStats(30),
+           today: history[todayStr] || null };
+}
+function afxHeadingStats(headings){
+  if (!headings || headings.length < 2) return { sd:null, mean:null, n:(headings || []).length };
+  var sx = 0, sy = 0;
+  headings.forEach(function(h){ var r = h * Math.PI / 180; sx += Math.sin(r); sy += Math.cos(r); });
+  var n = headings.length, R = Math.sqrt(sx * sx + sy * sy) / n;
+  var mean = ((Math.atan2(sx, sy) * 180 / Math.PI) + 360) % 360;
+  if (R >= 0.999999) return { sd:0, mean:mean, n:n };
+  if (R <= 0) return { sd:180, mean:mean, n:n };
+  return { sd:Math.sqrt(-2 * Math.log(R)) * 180 / Math.PI, mean:mean, n:n };
+}
+function afxQiblaLevel(o){
+  o = o || {};
+  if (!o.hasData) return 'grey';
+  if (o.jumps >= 2) return 'red';
+  if (typeof o.accuracy === 'number' && o.accuracy >= 0){
+    if (o.accuracy <= 10) return 'green';
+    if (o.accuracy <= 25) return 'yellow';
+    return 'red';
+  }
+  if (o.absolute === false) return 'yellow';
+  if (typeof o.sd === 'number'){
+    if (o.sd <= 3) return 'green';
+    if (o.sd <= 8) return 'yellow';
+    return 'red';
+  }
+  return 'yellow';
+}
+function afxFormatBytes(bytes){
+  if (!bytes || bytes <= 0) return '০ বাইট';
+  var units = ['বাইট','কিলোবাইট','মেগাবাইট','গিগাবাইট'], i = 0, v = bytes;
+  while (v >= 1024 && i < units.length - 1){ v /= 1024; i++; }
+  var s = i === 0 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toString();
+  return s + ' ' + units[i];
+}
+function afxMosqueMirror(entry){
+  if (!entry) return null;
+  return { name:entry.name || '', area:entry.area || '',
+           leadMinutes:entry.leadMinutes || 5,
+           times:Object.assign({}, entry.times || {}) };
+}
+function afxOrderKeys(keys, savedOrder){
+  if (!savedOrder || !savedOrder.length) return keys.slice();
+  var pos = {}; savedOrder.forEach(function(k, i){ pos[k] = i; });
+  return keys.slice().sort(function(a, b){
+    var pa = (a in pos) ? pos[a] : 10000 + keys.indexOf(a);
+    var pb = (b in pos) ? pos[b] : 10000 + keys.indexOf(b);
+    return pa - pb;
+  });
+}
+var AFX_PURE = { norm:afxNorm, snippet:afxSnippet, searchQuran:afxSearchQuran,
+  searchAll:afxSearchAll, dateStr:afxDateStr, addDays:afxAddDays,
+  amalSnapshot:afxAmalSnapshot, amalStats:afxAmalStats,
+  headingStats:afxHeadingStats, qiblaLevel:afxQiblaLevel,
+  formatBytes:afxFormatBytes, mosqueMirror:afxMosqueMirror, orderKeys:afxOrderKeys };
+if (typeof module !== 'undefined' && module.exports) module.exports = AFX_PURE;
+if (typeof window !== 'undefined') window.__MP_AUDIT__ = AFX_PURE;
+if (typeof document === 'undefined') return;
+
+/* ================= browser helpers ================= */
+function $(id){ return document.getElementById(id); }
+function bn(n){ return (typeof window.bn === 'function') ? window.bn(n) : String(n); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function toast(msg){ if (typeof window.toast === 'function') window.toast(msg); }
+function lsGet(key, fallback){
+  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; }
+  catch (e){ return fallback; }
+}
+function lsSet(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch (e){} }
+function el(tag, cls, html){
+  var d = document.createElement(tag);
+  if (cls) d.className = cls;
+  if (html != null) d.innerHTML = html;
+  return d;
+}
+function goAyah(si, ai){
+  if (typeof showView === 'function') showView('quran');
+  if (typeof openReader !== 'function') return;
+  openReader('surah', si);
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    var g = (typeof globalAyah === 'function' && typeof QURAN !== 'undefined' && QURAN) ? globalAyah(si, ai) : null;
+    var node = g ? $('ayah-' + g) : null;
+    if (node){
+      clearInterval(iv);
+      node.scrollIntoView({ block:'center' });
+      node.style.outline = '3px solid var(--ink)';
+      node.style.borderRadius = '14px';
+      setTimeout(function(){ node.style.outline = ''; }, 3500);
+    } else if (tries > 40) clearInterval(iv);
+  }, 150);
+}
+function safeInit(name, fn){
+  try { fn(); } catch (e){ if (window.console) console.warn('[audit-features] ' + name, e); }
+}
+
+/* ================= ১. কুরআন রিডার ================= */
+var Q_LAST_KEY = 'di_quran_last_v2', Q_MARK_KEY = 'di_quran_marks_v1';
+function qLast(){ return lsGet(Q_LAST_KEY, null); }
+function qSaveLast(mode, idx, si, ai){
+  if (typeof si !== 'number' || typeof ai !== 'number' || si < 0 || ai < 0) return;
+  lsSet(Q_LAST_KEY, { mode:mode || 'surah', idx:(typeof idx === 'number' ? idx : si), si:si, ai:ai, ts:Date.now() });
+  renderResumeBtn();
+}
+function qMarks(){ return lsGet(Q_MARK_KEY, {}); }
+var resumeBtn = null;
+function renderResumeBtn(){
+  if (!resumeBtn) return;
+  var last = qLast();
+  if (!last){ resumeBtn.style.display = 'none'; return; }
+  var sura = (typeof SURA_BN !== 'undefined' && SURA_BN[last.si]) || ('সূরা ' + bn(last.si + 1));
+  resumeBtn.style.display = '';
+  resumeBtn.innerHTML = '<b>যেখানে ছেড়েছিলেন সেখান থেকে পড়ুন</b><span>সূরা ' +
+    esc(sura) + ' — আয়াত ' + bn(last.ai + 1) + ' থেকে চালিয়ে যান</span>';
+}
+safeInit('quran', function(){
+  var wrap = $('quranListWrap');
+  if (!wrap) return;
+  /* বড় resume বাটন — তালিকার একদম উপরে */
+  resumeBtn = el('button', 'afx-resume');
+  resumeBtn.type = 'button';
+  var head = wrap.querySelector('h2.sec');
+  if (head && head.nextSibling) wrap.insertBefore(resumeBtn, head.nextSibling);
+  else wrap.insertBefore(resumeBtn, wrap.firstChild);
+  resumeBtn.addEventListener('click', function(){
+    var last = qLast(); if (!last) return;
+    if (last.mode === 'juz' && typeof openReader === 'function'){
+      if (typeof showView === 'function') showView('quran');
+      openReader('juz', last.idx);
+      setTimeout(function(){
+        var g = (typeof globalAyah === 'function') ? globalAyah(last.si, last.ai) : null;

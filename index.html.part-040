@@ -1,137 +1,3 @@
-=== 1.0.3 features group A ===== */
-/* ============================================================
-   Muslim Path — Group A (Quran features), single IIFE.
-   Paste into a <script> block at the END of <body> (after every
-   existing script), with groupA.css.txt in a <style> block.
-   Features: 2 খতম প্ল্যানার · 3 হিফজ মোড · 14 পড়ার স্ট্রিক ও
-   দৈনিক লক্ষ্য · 21 বিষয়ভিত্তিক আয়াত সংগ্রহ · 25 অটোস্ক্রল রিডার.
-   Mounts (create-if-absent, shared with other groups):
-     #f27QuranCards  — after .qchips inside #quranListWrap
-     #f27ReaderTools — after .reader-head inside #readerWrap
-   Storage keys (prefix di_f27_): di_f27_khatm_v1,
-     di_f27_readlog_v1, di_f27_topics_v1, di_f27_reader_v1.
-   No home tile needed; everything lives in the Quran section.
-   ============================================================ */
-(function () {
-'use strict';
-var ROOT = (typeof window !== 'undefined') ? window : globalThis;
-if (ROOT.__f27GroupA) return;
-ROOT.__f27GroupA = true;
-
-/* ================= pure logic (node-testable) ================= */
-/* Ayah count per surah (standard Madani count, sums to 6236).
-   Used for global-ayah math before/without QURAN data; when QURAN
-   is loaded its own cnt values agree with these. */
-var COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
-var TOTAL_AYAHS = 6236, TOTAL_PAGES = 604, TOTAL_JUZ = 30;
-var CUM = [], _acc = 0, _ci;
-for (_ci = 0; _ci < COUNTS.length; _ci++) { CUM.push(_acc); _acc += COUNTS[_ci]; }
-/* First ayah of each juz as [surahIdx0, ayahIdx0] (standard). */
-var JUZ_STARTS = [[0,0],[1,141],[1,252],[2,92],[3,23],[3,147],[4,81],[5,110],[6,87],[7,40],[8,92],[10,5],[11,52],[14,0],[16,0],[17,74],[20,0],[22,0],[24,20],[26,55],[28,45],[32,30],[35,27],[38,31],[40,46],[45,0],[50,30],[57,0],[66,0],[77,0]];
-var JUZ_G = JUZ_STARTS.map(function (p) { return CUM[p[0]] + p[1] + 1; });
-
-function gOf(si, ai) { return CUM[si] + ai + 1; }              /* 1-based global */
-function refOfG(g) {                                            /* -> {si, ai} 0-based */
-  g = Math.max(1, Math.min(TOTAL_AYAHS, g | 0));
-  var si = 0;
-  while (si < 113 && CUM[si + 1] < g) si++;
-  return { si: si, ai: g - CUM[si] - 1 };
-}
-function juzOfG(g) {
-  var j = 0;
-  while (j < 29 && JUZ_G[j + 1] <= g) j++;
-  return j + 1;
-}
-function pageOfG(g) { /* approximate Madani-mushaf page (604 pp.) */
-  return Math.min(TOTAL_PAGES, Math.floor((g - 1) / TOTAL_AYAHS * TOTAL_PAGES) + 1);
-}
-/* Today's khatm portion: remaining ayahs spread over the days
-   left (today included). Missed days shrink daysLeft, so the
-   portion grows by itself — that is the redistribution. */
-function portionFor(remainingAyahs, daysLeft) {
-  if (remainingAyahs <= 0) return 0;
-  return Math.min(remainingAyahs, Math.ceil(remainingAyahs / Math.max(1, daysLeft)));
-}
-function pad2(n) { return (n < 10 ? '0' : '') + n; }
-function dateStrOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-function addDaysStr(s, n) {
-  var p = s.split('-');
-  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
-}
-function diffDaysStr(a, b) { /* b - a, in whole days */
-  var pa = a.split('-'), pb = b.split('-');
-  return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
-}
-/* Streak = consecutive days meeting the goal. Today counts when
-   met; if today is not met yet the streak runs through yesterday
-   (the day is not over, so it is not broken). days: {date: sec}. */
-function streakOf(days, goalMin, today) {
-  var need = goalMin * 60, n = 0, cur = today;
-  if ((days[cur] || 0) < need) cur = addDaysStr(cur, -1);
-  while ((days[cur] || 0) >= need) { n++; cur = addDaysStr(cur, -1); }
-  return n;
-}
-/* Curated topic ayahs — well-known refs only, [surah, ayah] 1-based. */
-var TOPICS = [
-  { id: 'sabr', name: 'ধৈর্য', refs: [[2,153],[2,155],[3,200],[8,46],[39,10]] },
-  { id: 'rizq', name: 'রিজিক', refs: [[11,6],[17,30],[29,60],[51,58],[65,3]] },
-  { id: 'khoma', name: 'ক্ষমা', refs: [[3,134],[7,199],[24,22],[39,53],[42,40]] },
-  { id: 'shukr', name: 'কৃতজ্ঞতা', refs: [[2,152],[14,7],[16,18],[31,12],[55,13]] },
-  { id: 'tawba', name: 'তাওবা', refs: [[2,222],[11,3],[25,70],[39,53],[66,8]] },
-  { id: 'dua', name: 'দোয়া', refs: [[2,186],[7,55],[14,40],[21,87],[40,60]] },
-  { id: 'jannah', name: 'জান্নাত', refs: [[2,25],[3,133],[47,15],[55,46],[76,12]] },
-  { id: 'jahannam', name: 'জাহান্নাম', refs: [[2,24],[4,56],[39,16],[66,6],[78,21]] },
-  { id: 'parents', name: 'পিতামাতা', refs: [[17,23],[17,24],[29,8],[31,14],[46,15]] },
-  { id: 'truth', name: 'সত্যবাদিতা', refs: [[3,17],[5,119],[9,119],[33,70],[49,15]] }
-];
-
-ROOT.__f27GroupAPure = {
-  COUNTS: COUNTS, TOTAL_AYAHS: TOTAL_AYAHS, JUZ_G: JUZ_G, TOPICS: TOPICS,
-  gOf: gOf, refOfG: refOfG, juzOfG: juzOfG, pageOfG: pageOfG,
-  portionFor: portionFor, addDaysStr: addDaysStr, diffDaysStr: diffDaysStr,
-  streakOf: streakOf
-};
-if (typeof document === 'undefined') return; /* node test path */
-
-/* ================= helpers ================= */
-function $(id) { return document.getElementById(id); }
-function B(n) { return (typeof bn === 'function') ? bn(n) : String(n); }
-function E(s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-function T(msg) { if (typeof toast === 'function') toast(msg); }
-function lsGet(key, fallback) {
-  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return (v == null) ? fallback : v; }
-  catch (e) { return fallback; }
-}
-function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-function todayStr() { return dateStrOf(new Date()); }
-var BN_MONTHS_G = ['জানুয়ারি','ফেব্রুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-function fmtDateBn(s) {
-  var p = String(s || '').split('-');
-  if (p.length !== 3) return E(s);
-  return B(+p[2]) + ' ' + BN_MONTHS_G[+p[1]] + ' ' + B(+p[0]);
-}
-function surahName(si) {
-  return (typeof SURA_BN !== 'undefined' && SURA_BN[si]) ? SURA_BN[si] : ('সূরা ' + B(si + 1));
-}
-function refLabel(si, ai) { return 'সূরা ' + surahName(si) + ', আয়াত ' + B(ai + 1); }
-function icon(paths) {
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
-}
-var IC = {
-  book: icon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/>'),
-  flame: icon('<path d="M12 3c1 3-2.5 4.6-2.5 7a2.6 2.6 0 0 0 5.2 0c0-1-.5-1.8-1-2.6 2 1.2 3.3 3.2 3.3 5.6a5 5 0 0 1-10 0C7 8.4 10.6 6.4 12 3z"/>'),
-  target: icon('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
-  pin: icon('<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>'),
-  eye: icon('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
-  eyeOff: icon('<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.7M6 8.5A16.6 16.6 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/>'),
-  repeat: icon('<path d="M17 3.5 20.5 7 17 10.5"/><path d="M20.5 7H8a4 4 0 0 0-4 4v1"/><path d="M7 20.5 3.5 17 7 13.5"/><path d="M3.5 17H16a4 4 0 0 0 4-4v-1"/>'),
-  scroll: icon('<path d="M12 4v13"/><path d="M6.5 12.5 12 18l5.5-5.5"/><path d="M5 21h14"/>'),
   check: icon('<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>'),
   play: icon('<path d="M7 4.5v15l13-7.5z"/>'),
   pause: icon('<path d="M7 4.5v15M17 4.5v15"/>')
@@ -1495,4 +1361,213 @@ function cacheSet(key, value) {
       var k = localStorage.key(i);
       if (k && /^di_f27_gb_(wbw|tf|tj)_/.test(k) && k !== key) {
         var t = 0;
-       
+        try { t = JSON.parse(localStorage.getItem(k)).t || 0; } catch (e2) {}
+        keys.push({ k: k, t: t });
+      }
+    }
+    keys.sort(function (a, b) { return a.t - b.t; });
+    keys.slice(0, Math.ceil(keys.length / 2)).forEach(function (x) {
+      localStorage.removeItem(x.k);
+    });
+    localStorage.setItem(key, raw);
+  } catch (e) {}
+}
+function fetchJSON(url) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return Promise.reject(new Error('offline'));
+  }
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+  return fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }, function (err) {
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+
+/* ---------- toolbar row inside shared #f27ReaderTools ---------- */
+var readerWrap = $id('readerWrap');
+var readerBody = $id('readerBody');
+if (!readerWrap || !readerBody) return;
+var toolsBox = $id('f27ReaderTools');
+if (!toolsBox) {
+  toolsBox = document.createElement('div');
+  toolsBox.id = 'f27ReaderTools';
+  var readerHead = readerWrap.querySelector('.reader-head');
+  if (readerHead && readerHead.parentNode) {
+    readerHead.parentNode.insertBefore(toolsBox, readerHead.nextSibling);
+  } else {
+    readerWrap.insertBefore(toolsBox, readerWrap.firstChild);
+  }
+}
+var row = document.createElement('div');
+row.className = 'f27-gb-row';
+row.innerHTML =
+  '<div class="f27-gb-btns" role="group" aria-label="পাঠ সহায়ক">' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27WbwBtn" aria-pressed="false">শব্দে শব্দে অর্থ</button>' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27PronBtn" aria-pressed="false">উচ্চারণ (সহায়ক)</button>' +
+    '<button type="button" class="btn ghost f27-gb-toggle" id="f27TjBtn" aria-pressed="false">রঙিন তাজবীদ</button>' +
+  '</div>' +
+  '<p class="f27-gb-note hidden" id="f27GbNote"></p>' +
+  '<details class="card f27-gb-legend hidden" id="f27GbLegend"></details>';
+toolsBox.appendChild(row);
+
+var legendEl = $id('f27GbLegend');
+legendEl.innerHTML = '<summary>রঙের অর্থ</summary>' +
+  '<div class="f27-gb-legend-items">' +
+  TJ_LEGEND.map(function (x) {
+    return '<span class="f27-gb-legend-item"><span class="f27-gb-dot f27-tj-' +
+      x.id + '"></span>' + escHtml(x.bn) + '</span>';
+  }).join('') + '</div>' +
+  '<p class="f27-gb-credit">তাজবীদ পাঠ ও রঙ: AlQuran Cloud / Islamic Network</p>';
+
+var noteEl = $id('f27GbNote');
+var tjStatus = ''; /* transient per-surah loading/error line */
+function syncToolbar() {
+  $id('f27WbwBtn').setAttribute('aria-pressed', state.wbw ? 'true' : 'false');
+  $id('f27PronBtn').setAttribute('aria-pressed', state.pron ? 'true' : 'false');
+  $id('f27TjBtn').setAttribute('aria-pressed', state.tj ? 'true' : 'false');
+  legendEl.classList.toggle('hidden', !state.tj);
+  if (!state.tj) legendEl.removeAttribute('open'); /* closed by default next time */
+  var lines = [];
+  if (state.pron) lines.push('উচ্চারণ (সহায়ক) — আনুমানিক বাংলা উচ্চারণ; সঠিক উচ্চারণের জন্য তিলাওয়াত অডিওই মূল।');
+  if (state.wbw) lines.push('শব্দে শব্দে অর্থ: Quran.com / Quran Foundation');
+  if (tjStatus) lines.push(tjStatus);
+  noteEl.innerHTML = lines.map(escHtml).join('<br>');
+  noteEl.classList.toggle('hidden', !lines.length);
+}
+
+/* ---------- ayah mapping + decoration ---------- */
+function ayahPos(el) {
+  var lr = el.querySelector('[data-lr]');
+  if (lr) {
+    var p = lr.getAttribute('data-lr').split(':');
+    return { si: +p[0], ai: +p[1] };
+  }
+  var m = /^ayah-(\d+)$/.exec(el.id || '');
+  if (m) {
+    var g = +m[1], acc = 0;
+    for (var i = 0; i < 114; i++) {
+      if (g <= acc + AYAH_COUNTS[i]) return { si: i, ai: g - acc - 1 };
+      acc += AYAH_COUNTS[i];
+    }
+  }
+  return null;
+}
+function ayahEls() {
+  return Array.prototype.slice.call(readerBody.querySelectorAll('.ayah'));
+}
+function arabicOf(el, si, ai) {
+  if (typeof QURAN !== 'undefined' && QURAN && QURAN.surahs[si] &&
+      QURAN.surahs[si].a[ai]) return QURAN.surahs[si].a[ai][0];
+  var ar = el.querySelector('.arabic');
+  return ar ? ar.textContent.replace(/۝/g, '').trim() : '';
+}
+function ensurePanel(el, cls, afterSel) {
+  var panel = el.querySelector('.' + cls);
+  if (panel) return panel;
+  panel = document.createElement('div');
+  panel.className = cls;
+  var after = afterSel ? el.querySelector(afterSel) : null;
+  if (after && after.parentNode === el) {
+    el.insertBefore(panel, after.nextSibling);
+  } else {
+    el.appendChild(panel);
+  }
+  return panel;
+}
+function decorate() {
+  ayahEls().forEach(function (el) {
+    var pos = ayahPos(el);
+    if (!pos) return;
+    el.dataset.f27si = pos.si;
+    el.dataset.f27ai = pos.ai;
+    /* Existing partial "তাফসির দেখুন" button: hide it so each ayah
+       has exactly one তাফসির button (ours, full tafsir + selector).
+       Its hidden summary div is left untouched in the DOM. */
+    var old = el.querySelector('[data-tafsir]');
+    if (old && !old.dataset.f27Hid) {
+      old.dataset.f27Hid = '1';
+      old.style.display = 'none';
+    }
+    if (!el.querySelector('.f27-tf-btn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'play f27-tf-btn';
+      btn.textContent = 'তাফসির';
+      btn.setAttribute('aria-expanded', 'false');
+      var topSpan = el.querySelector('.top span:last-child') ||
+                    el.querySelector('.top');
+      if (topSpan) topSpan.appendChild(btn);
+      else el.appendChild(btn);
+    }
+  });
+  if (state.pron) applyPron();
+  if (state.wbw) applyWbw();
+  if (state.tj) applyTj();
+}
+
+/* ---------- 6. উচ্চারণ (সহায়ক): local, no network ---------- */
+function applyPron() {
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si, ai = +el.dataset.f27ai;
+    if (isNaN(si) || isNaN(ai)) return;
+    var panel = ensurePanel(el, 'f27-pron', '.arabic');
+    if (panel.dataset.f27Done === si + ':' + ai) return;
+    panel.dataset.f27Done = si + ':' + ai;
+    panel.innerHTML = '<span class="f27-pron-lbl">উচ্চারণ (সহায়ক):</span> ' +
+      escHtml(pronounce(arabicOf(el, si, ai)));
+  });
+}
+function removePron() {
+  readerBody.querySelectorAll('.f27-pron').forEach(function (n) { n.remove(); });
+}
+
+/* ---------- 4. শব্দে শব্দে বাংলা অর্থ: Quran.com v4 ---------- */
+var wbwGen = 0;
+function fetchWbw(si) {
+  var key = 'di_f27_gb_wbw_' + (si + 1);
+  var cached = cacheGet(key, 7 * DAY);
+  if (cached) return Promise.resolve(cached);
+  var url = 'https://api.quran.com/api/v4/verses/by_chapter/' + (si + 1) +
+    '?words=true&language=bn&word_fields=text_uthmani&per_page=' + AYAH_COUNTS[si];
+  return fetchJSON(url).then(function (j) {
+    var byAyah = {};
+    (j.verses || []).forEach(function (verse) {
+      var ai = parseInt(String(verse.verse_key || '').split(':')[1], 10) - 1;
+      if (isNaN(ai)) return;
+      byAyah[ai] = (verse.words || [])
+        .filter(function (w) { return w.char_type_name === 'word'; })
+        .map(function (w) {
+          return [w.text_uthmani || w.text || '',
+                  (w.translation && w.translation.text) || ''];
+        });
+    });
+    cacheSet(key, byAyah);
+    return byAyah;
+  });
+}
+function wbwHTML(words) {
+  return '<div class="f27-wbw-chips" dir="rtl">' + words.map(function (w) {
+    return '<span class="f27-wbw-chip"><span class="f27-wbw-ar" dir="rtl">' +
+      escHtml(w[0]) + '</span><span class="f27-wbw-bn">' +
+      escHtml(w[1]) + '</span></span>';
+  }).join('') + '</div>';
+}
+function applyWbw() {
+  var gen = ++wbwGen;
+  var bySurah = {};
+  ayahEls().forEach(function (el) {
+    var si = +el.dataset.f27si;
+    if (isNaN(si)) return;
+    (bySurah[si] = bySurah[si] || []).push(el);
+    var panel = ensurePanel(el, 'f27-wbw', '.bangla');
+    if (!panel.dataset.f27Done) {
+      panel.innerHTML = '<p class="f27-gb-loading"><span class="f27-gb-spin"></span>শব্দার্থ লোড হচ্ছে…</p>';
+    }
+  });
+  var toasted = false;
+  Object.keys(bySurah).forEach(function (siKey) {

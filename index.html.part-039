@@ -1,170 +1,3 @@
-acker:{ fajr:!!tracker.fajr, dhuhr:!!tracker.dhuhr, asr:!!tracker.asr,
-                     maghrib:!!tracker.maghrib, isha:!!tracker.isha },
-           amal:{ roza:!!amal.roza, tahajjud:!!amal.tahajjud, sadaka:!!amal.sadaka, quranMin:quranMin } };
-}
-function afxAmalStats(history, todayStr){
-  history = history || {};
-  var dates = Object.keys(history).sort();
-  function windowStats(days){
-    var from = afxAddDays(todayStr, -(days - 1));
-    var rec = 0, done = 0, prayer = 0, quranMin = 0, roza = 0, tahajjud = 0, sadaka = 0, full = 0;
-    dates.forEach(function(dt){
-      if (dt < from || dt > todayStr) return;
-      var e = history[dt]; rec++;
-      done += e.done || 0; prayer += e.prayer || 0; quranMin += e.quranMin || 0;
-      if (e.roza) roza++; if (e.tahajjud) tahajjud++; if (e.sadaka) sadaka++;
-      if ((e.done || 0) >= 9) full++;
-    });
-    return { days:days, recorded:rec, done:done, prayer:prayer, quranMin:quranMin,
-             roza:roza, tahajjud:tahajjud, sadaka:sadaka, full:full,
-             avgDone: rec ? Math.round(done / rec * 10) / 10 : 0 };
-  }
-  /* streak = টানা দিন যেদিন পাঁচ ওয়াক্তই হয়েছে। আজ এখনো পূর্ণ না হলে
-     streak ভাঙে না — গতকাল থেকে গোনা হয়। ইতিহাসে না থাকা দিনে থামে। */
-  var cursor = todayStr;
-  if (!(history[cursor] && history[cursor].prayer >= 5)) cursor = afxAddDays(todayStr, -1);
-  var streak = 0;
-  while (history[cursor] && history[cursor].prayer >= 5){ streak++; cursor = afxAddDays(cursor, -1); }
-  var cursor2 = todayStr;
-  if (!(history[cursor2] && (history[cursor2].done || 0) > 0)) cursor2 = afxAddDays(todayStr, -1);
-  var activeStreak = 0;
-  while (history[cursor2] && (history[cursor2].done || 0) > 0){ activeStreak++; cursor2 = afxAddDays(cursor2, -1); }
-  return { firstDate: dates.length ? dates[0] : null, recordedTotal: dates.length,
-           streak:streak, activeStreak:activeStreak,
-           week:windowStats(7), month:windowStats(30),
-           today: history[todayStr] || null };
-}
-function afxHeadingStats(headings){
-  if (!headings || headings.length < 2) return { sd:null, mean:null, n:(headings || []).length };
-  var sx = 0, sy = 0;
-  headings.forEach(function(h){ var r = h * Math.PI / 180; sx += Math.sin(r); sy += Math.cos(r); });
-  var n = headings.length, R = Math.sqrt(sx * sx + sy * sy) / n;
-  var mean = ((Math.atan2(sx, sy) * 180 / Math.PI) + 360) % 360;
-  if (R >= 0.999999) return { sd:0, mean:mean, n:n };
-  if (R <= 0) return { sd:180, mean:mean, n:n };
-  return { sd:Math.sqrt(-2 * Math.log(R)) * 180 / Math.PI, mean:mean, n:n };
-}
-function afxQiblaLevel(o){
-  o = o || {};
-  if (!o.hasData) return 'grey';
-  if (o.jumps >= 2) return 'red';
-  if (typeof o.accuracy === 'number' && o.accuracy >= 0){
-    if (o.accuracy <= 10) return 'green';
-    if (o.accuracy <= 25) return 'yellow';
-    return 'red';
-  }
-  if (o.absolute === false) return 'yellow';
-  if (typeof o.sd === 'number'){
-    if (o.sd <= 3) return 'green';
-    if (o.sd <= 8) return 'yellow';
-    return 'red';
-  }
-  return 'yellow';
-}
-function afxFormatBytes(bytes){
-  if (!bytes || bytes <= 0) return '০ বাইট';
-  var units = ['বাইট','কিলোবাইট','মেগাবাইট','গিগাবাইট'], i = 0, v = bytes;
-  while (v >= 1024 && i < units.length - 1){ v /= 1024; i++; }
-  var s = i === 0 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toString();
-  return s + ' ' + units[i];
-}
-function afxMosqueMirror(entry){
-  if (!entry) return null;
-  return { name:entry.name || '', area:entry.area || '',
-           leadMinutes:entry.leadMinutes || 5,
-           times:Object.assign({}, entry.times || {}) };
-}
-function afxOrderKeys(keys, savedOrder){
-  if (!savedOrder || !savedOrder.length) return keys.slice();
-  var pos = {}; savedOrder.forEach(function(k, i){ pos[k] = i; });
-  return keys.slice().sort(function(a, b){
-    var pa = (a in pos) ? pos[a] : 10000 + keys.indexOf(a);
-    var pb = (b in pos) ? pos[b] : 10000 + keys.indexOf(b);
-    return pa - pb;
-  });
-}
-var AFX_PURE = { norm:afxNorm, snippet:afxSnippet, searchQuran:afxSearchQuran,
-  searchAll:afxSearchAll, dateStr:afxDateStr, addDays:afxAddDays,
-  amalSnapshot:afxAmalSnapshot, amalStats:afxAmalStats,
-  headingStats:afxHeadingStats, qiblaLevel:afxQiblaLevel,
-  formatBytes:afxFormatBytes, mosqueMirror:afxMosqueMirror, orderKeys:afxOrderKeys };
-if (typeof module !== 'undefined' && module.exports) module.exports = AFX_PURE;
-if (typeof window !== 'undefined') window.__MP_AUDIT__ = AFX_PURE;
-if (typeof document === 'undefined') return;
-
-/* ================= browser helpers ================= */
-function $(id){ return document.getElementById(id); }
-function bn(n){ return (typeof window.bn === 'function') ? window.bn(n) : String(n); }
-function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-function toast(msg){ if (typeof window.toast === 'function') window.toast(msg); }
-function lsGet(key, fallback){
-  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; }
-  catch (e){ return fallback; }
-}
-function lsSet(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch (e){} }
-function el(tag, cls, html){
-  var d = document.createElement(tag);
-  if (cls) d.className = cls;
-  if (html != null) d.innerHTML = html;
-  return d;
-}
-function goAyah(si, ai){
-  if (typeof showView === 'function') showView('quran');
-  if (typeof openReader !== 'function') return;
-  openReader('surah', si);
-  var tries = 0;
-  var iv = setInterval(function(){
-    tries++;
-    var g = (typeof globalAyah === 'function' && typeof QURAN !== 'undefined' && QURAN) ? globalAyah(si, ai) : null;
-    var node = g ? $('ayah-' + g) : null;
-    if (node){
-      clearInterval(iv);
-      node.scrollIntoView({ block:'center' });
-      node.style.outline = '3px solid var(--ink)';
-      node.style.borderRadius = '14px';
-      setTimeout(function(){ node.style.outline = ''; }, 3500);
-    } else if (tries > 40) clearInterval(iv);
-  }, 150);
-}
-function safeInit(name, fn){
-  try { fn(); } catch (e){ if (window.console) console.warn('[audit-features] ' + name, e); }
-}
-
-/* ================= ১. কুরআন রিডার ================= */
-var Q_LAST_KEY = 'di_quran_last_v2', Q_MARK_KEY = 'di_quran_marks_v1';
-function qLast(){ return lsGet(Q_LAST_KEY, null); }
-function qSaveLast(mode, idx, si, ai){
-  if (typeof si !== 'number' || typeof ai !== 'number' || si < 0 || ai < 0) return;
-  lsSet(Q_LAST_KEY, { mode:mode || 'surah', idx:(typeof idx === 'number' ? idx : si), si:si, ai:ai, ts:Date.now() });
-  renderResumeBtn();
-}
-function qMarks(){ return lsGet(Q_MARK_KEY, {}); }
-var resumeBtn = null;
-function renderResumeBtn(){
-  if (!resumeBtn) return;
-  var last = qLast();
-  if (!last){ resumeBtn.style.display = 'none'; return; }
-  var sura = (typeof SURA_BN !== 'undefined' && SURA_BN[last.si]) || ('সূরা ' + bn(last.si + 1));
-  resumeBtn.style.display = '';
-  resumeBtn.innerHTML = '<b>যেখানে ছেড়েছিলেন সেখান থেকে পড়ুন</b><span>সূরা ' +
-    esc(sura) + ' — আয়াত ' + bn(last.ai + 1) + ' থেকে চালিয়ে যান</span>';
-}
-safeInit('quran', function(){
-  var wrap = $('quranListWrap');
-  if (!wrap) return;
-  /* বড় resume বাটন — তালিকার একদম উপরে */
-  resumeBtn = el('button', 'afx-resume');
-  resumeBtn.type = 'button';
-  var head = wrap.querySelector('h2.sec');
-  if (head && head.nextSibling) wrap.insertBefore(resumeBtn, head.nextSibling);
-  else wrap.insertBefore(resumeBtn, wrap.firstChild);
-  resumeBtn.addEventListener('click', function(){
-    var last = qLast(); if (!last) return;
-    if (last.mode === 'juz' && typeof openReader === 'function'){
-      if (typeof showView === 'function') showView('quran');
-      openReader('juz', last.idx);
-      setTimeout(function(){
-        var g = (typeof globalAyah === 'function') ? globalAyah(last.si, last.ai) : null;
         var node = g ? $('ayah-' + g) : null;
         if (node) node.scrollIntoView({ block:'center' });
       }, 700);
@@ -1397,4 +1230,137 @@ safeInit('qibla-accuracy', function(){
 
 
 <script>
-/* ==
+/* ===== 1.0.3 features group A ===== */
+/* ============================================================
+   Muslim Path — Group A (Quran features), single IIFE.
+   Paste into a <script> block at the END of <body> (after every
+   existing script), with groupA.css.txt in a <style> block.
+   Features: 2 খতম প্ল্যানার · 3 হিফজ মোড · 14 পড়ার স্ট্রিক ও
+   দৈনিক লক্ষ্য · 21 বিষয়ভিত্তিক আয়াত সংগ্রহ · 25 অটোস্ক্রল রিডার.
+   Mounts (create-if-absent, shared with other groups):
+     #f27QuranCards  — after .qchips inside #quranListWrap
+     #f27ReaderTools — after .reader-head inside #readerWrap
+   Storage keys (prefix di_f27_): di_f27_khatm_v1,
+     di_f27_readlog_v1, di_f27_topics_v1, di_f27_reader_v1.
+   No home tile needed; everything lives in the Quran section.
+   ============================================================ */
+(function () {
+'use strict';
+var ROOT = (typeof window !== 'undefined') ? window : globalThis;
+if (ROOT.__f27GroupA) return;
+ROOT.__f27GroupA = true;
+
+/* ================= pure logic (node-testable) ================= */
+/* Ayah count per surah (standard Madani count, sums to 6236).
+   Used for global-ayah math before/without QURAN data; when QURAN
+   is loaded its own cnt values agree with these. */
+var COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+var TOTAL_AYAHS = 6236, TOTAL_PAGES = 604, TOTAL_JUZ = 30;
+var CUM = [], _acc = 0, _ci;
+for (_ci = 0; _ci < COUNTS.length; _ci++) { CUM.push(_acc); _acc += COUNTS[_ci]; }
+/* First ayah of each juz as [surahIdx0, ayahIdx0] (standard). */
+var JUZ_STARTS = [[0,0],[1,141],[1,252],[2,92],[3,23],[3,147],[4,81],[5,110],[6,87],[7,40],[8,92],[10,5],[11,52],[14,0],[16,0],[17,74],[20,0],[22,0],[24,20],[26,55],[28,45],[32,30],[35,27],[38,31],[40,46],[45,0],[50,30],[57,0],[66,0],[77,0]];
+var JUZ_G = JUZ_STARTS.map(function (p) { return CUM[p[0]] + p[1] + 1; });
+
+function gOf(si, ai) { return CUM[si] + ai + 1; }              /* 1-based global */
+function refOfG(g) {                                            /* -> {si, ai} 0-based */
+  g = Math.max(1, Math.min(TOTAL_AYAHS, g | 0));
+  var si = 0;
+  while (si < 113 && CUM[si + 1] < g) si++;
+  return { si: si, ai: g - CUM[si] - 1 };
+}
+function juzOfG(g) {
+  var j = 0;
+  while (j < 29 && JUZ_G[j + 1] <= g) j++;
+  return j + 1;
+}
+function pageOfG(g) { /* approximate Madani-mushaf page (604 pp.) */
+  return Math.min(TOTAL_PAGES, Math.floor((g - 1) / TOTAL_AYAHS * TOTAL_PAGES) + 1);
+}
+/* Today's khatm portion: remaining ayahs spread over the days
+   left (today included). Missed days shrink daysLeft, so the
+   portion grows by itself — that is the redistribution. */
+function portionFor(remainingAyahs, daysLeft) {
+  if (remainingAyahs <= 0) return 0;
+  return Math.min(remainingAyahs, Math.ceil(remainingAyahs / Math.max(1, daysLeft)));
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function dateStrOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function addDaysStr(s, n) {
+  var p = s.split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function diffDaysStr(a, b) { /* b - a, in whole days */
+  var pa = a.split('-'), pb = b.split('-');
+  return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
+}
+/* Streak = consecutive days meeting the goal. Today counts when
+   met; if today is not met yet the streak runs through yesterday
+   (the day is not over, so it is not broken). days: {date: sec}. */
+function streakOf(days, goalMin, today) {
+  var need = goalMin * 60, n = 0, cur = today;
+  if ((days[cur] || 0) < need) cur = addDaysStr(cur, -1);
+  while ((days[cur] || 0) >= need) { n++; cur = addDaysStr(cur, -1); }
+  return n;
+}
+/* Curated topic ayahs — well-known refs only, [surah, ayah] 1-based. */
+var TOPICS = [
+  { id: 'sabr', name: 'ধৈর্য', refs: [[2,153],[2,155],[3,200],[8,46],[39,10]] },
+  { id: 'rizq', name: 'রিজিক', refs: [[11,6],[17,30],[29,60],[51,58],[65,3]] },
+  { id: 'khoma', name: 'ক্ষমা', refs: [[3,134],[7,199],[24,22],[39,53],[42,40]] },
+  { id: 'shukr', name: 'কৃতজ্ঞতা', refs: [[2,152],[14,7],[16,18],[31,12],[55,13]] },
+  { id: 'tawba', name: 'তাওবা', refs: [[2,222],[11,3],[25,70],[39,53],[66,8]] },
+  { id: 'dua', name: 'দোয়া', refs: [[2,186],[7,55],[14,40],[21,87],[40,60]] },
+  { id: 'jannah', name: 'জান্নাত', refs: [[2,25],[3,133],[47,15],[55,46],[76,12]] },
+  { id: 'jahannam', name: 'জাহান্নাম', refs: [[2,24],[4,56],[39,16],[66,6],[78,21]] },
+  { id: 'parents', name: 'পিতামাতা', refs: [[17,23],[17,24],[29,8],[31,14],[46,15]] },
+  { id: 'truth', name: 'সত্যবাদিতা', refs: [[3,17],[5,119],[9,119],[33,70],[49,15]] }
+];
+
+ROOT.__f27GroupAPure = {
+  COUNTS: COUNTS, TOTAL_AYAHS: TOTAL_AYAHS, JUZ_G: JUZ_G, TOPICS: TOPICS,
+  gOf: gOf, refOfG: refOfG, juzOfG: juzOfG, pageOfG: pageOfG,
+  portionFor: portionFor, addDaysStr: addDaysStr, diffDaysStr: diffDaysStr,
+  streakOf: streakOf
+};
+if (typeof document === 'undefined') return; /* node test path */
+
+/* ================= helpers ================= */
+function $(id) { return document.getElementById(id); }
+function B(n) { return (typeof bn === 'function') ? bn(n) : String(n); }
+function E(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function T(msg) { if (typeof toast === 'function') toast(msg); }
+function lsGet(key, fallback) {
+  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return (v == null) ? fallback : v; }
+  catch (e) { return fallback; }
+}
+function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function todayStr() { return dateStrOf(new Date()); }
+var BN_MONTHS_G = ['জানুয়ারি','ফেব্রুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function fmtDateBn(s) {
+  var p = String(s || '').split('-');
+  if (p.length !== 3) return E(s);
+  return B(+p[2]) + ' ' + BN_MONTHS_G[+p[1]] + ' ' + B(+p[0]);
+}
+function surahName(si) {
+  return (typeof SURA_BN !== 'undefined' && SURA_BN[si]) ? SURA_BN[si] : ('সূরা ' + B(si + 1));
+}
+function refLabel(si, ai) { return 'সূরা ' + surahName(si) + ', আয়াত ' + B(ai + 1); }
+function icon(paths) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+}
+var IC = {
+  book: icon('<path d="M6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/>'),
+  flame: icon('<path d="M12 3c1 3-2.5 4.6-2.5 7a2.6 2.6 0 0 0 5.2 0c0-1-.5-1.8-1-2.6 2 1.2 3.3 3.2 3.3 5.6a5 5 0 0 1-10 0C7 8.4 10.6 6.4 12 3z"/>'),
+  target: icon('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
+  pin: icon('<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>'),
+  eye: icon('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+  eyeOff: icon('<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.7M6 8.5A16.6 16.6 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/>'),
+  repeat: icon('<path d="M17 3.5 20.5 7 17 10.5"/><path d="M20.5 7H8a4 4 0 0 0-4 4v1"/><path d="M7 20.5 3.5 17 7 13.5"/><path d="M3.5 17H16a4 4 0 0 0 4-4v-1"/>'),
+  scroll: icon('<path d="M12 4v13"/><path d="M6.5 12.5 12 18l5.5-5.5"/><path d="M5 21h14"/>'),

@@ -1,62 +1,3 @@
-then(function(r){
-    if (!r.ok) throw new Error('http ' + r.status);
-    return cache.put(url, r);
-  }).catch(function(e){
-    if (e && e.name === 'AbortError') throw e;
-    /* Some CDNs send no CORS header: store an opaque copy instead. */
-    var o2 = { mode:'no-cors' }; if (ctrl) o2.signal = ctrl.signal;
-    return fetch(url, o2).then(function(r){ return cache.put(url, r); });
-  });
-}
-function tilAllStart(onlyFailed){
-  if (tilAll.running) return;
-  if (!('caches' in window)){ toast('এই ডিভাইসে ডাউনলোড সুবিধা নেই'); return; }
-  var rec = TIL_RECITER;
-  tilRefreshCache(function(){
-    var queue = [];
-    if (onlyFailed && tilAll.failed.length && tilAll.reciter === rec) queue = tilAll.failed.slice();
-    else for (var n = 1; n <= 114; n++) if (!tilCached[tilUrl(n, rec)]) queue.push(n);
-    if (!queue.length){ toast('সব সূরাই ডাউনলোড হয়ে গেছে'); tilAllUI(); return; }
-    var totalMB = TIL_TOTAL_MB[rec] || 1500;
-    var msg = tilReciterName(rec) + '-এর ' + bn(queue.length) + 'টি সূরা ডাউনলোড হবে (' + tilSizeTxt(totalMB * queue.length / 114) + ')।\n\n' +
-      'ওয়াই-ফাই ব্যবহার করা ভালো, আর ফোনে যথেষ্ট জায়গা আছে কিনা দেখে নিন। ডাউনলোড চলাকালে অ্যাপ খোলা রাখুন।\n\nশুরু করবেন?';
-    if (!confirm(msg)) return;
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
-    tilAll = { running:true, cancel:false, reciter:rec, queue:queue.slice(), done:0, total:queue.length, failed:[], ctrls:[], cur:[] };
-    tilAllSave(); tilAllUI();
-    caches.open(AUDIO_CACHE).then(function(cache){
-      var lastBuild = 0;
-      function worker(){
-        if (tilAll.cancel || !tilAll.queue.length) return Promise.resolve();
-        var n = tilAll.queue.shift(), url = tilUrl(n, rec);
-        tilAll.cur.push(n); tilDownloading[url] = true; tilAllUI();
-        var ctrl = ('AbortController' in window) ? new AbortController() : null;
-        if (ctrl) tilAll.ctrls.push(ctrl);
-        return cache.match(url).then(function(m){
-          if (m) return null;
-          return tilFetchStore(cache, url, ctrl);
-        }).then(function(){
-          tilCached[url] = true; tilAll.done++;
-        }).catch(function(e){
-          if (!(e && e.name === 'AbortError') && !tilAll.cancel) tilAll.failed.push(n);
-          else if (!tilAll.cancel) tilAll.failed.push(n);
-        }).then(function(){
-          delete tilDownloading[url];
-          tilAll.cur = tilAll.cur.filter(function(x){ return x !== n; });
-          if (ctrl) tilAll.ctrls = tilAll.ctrls.filter(function(x){ return x !== ctrl; });
-          tilAllSave(); tilAllUI();
-          var now = Date.now();
-          if (now - lastBuild > 2500){ lastBuild = now; if (currentView === 'tilawat') buildTilawat(); }
-          return worker();
-        });
-      }
-      /* Two at a time: fast enough, gentle on phone and network. */
-      return Promise.all([worker(), worker()]);
-    }).then(function(){
-      var wasCancel = tilAll.cancel, failed = tilAll.failed.length, doneNow = tilDoneCount(rec);
-      tilAll.running = false; tilAll.cancel = false; tilAll.cur = []; tilAll.ctrls = [];
-      tilAllSave(); tilAllUI(); buildTilawat();
-      if (wasCancel) toast('ডাউনলোড থামানো হয়েছে — ' + bn(doneNow) + '/১১৪ হয়েছে, পরে আবার শুরু করা যাবে');
       else if (failed) toast(bn(doneNow) + '/১১৪ হয়েছে, ' + bn(failed) + 'টি হয়নি — নিচে আবার চেষ্টা করুন');
       else toast('✓ সব ১১৪ সূরা ডাউনলোড হয়েছে — এখন নেট ছাড়াই শোনা যাবে');
     }).catch(function(){
@@ -231,4 +172,12 @@ var KITAB_EXTRA = [
  { t:'মিযানুস সরফ', a:'সরফের প্রাথমিক কিতাব', d:'আরবি সরফ (শব্দরূপ) শেখার প্রাথমিক কিতাব — প্রশ্নোত্তরে সাজানো।', pdf:'https://archive.org/download/proshnottore-mizanus-sorof-eleyas-salman/proshnottore-mizanus-sorof-eleyas-salman%20.pdf' },
  { t:'তালিমুল ইসলাম', a:'মুফতি কিফায়াতুল্লাহ (রহ.)', d:'ঈমান, ইবাদত ও আখলাকের প্রাথমিক শিক্ষার প্রসিদ্ধ বই — প্রশ্নোত্তর আকারে।', pdf:'https://archive.org/download/madrasah_201610/talimul%20islam.pdf' },
  { t:'ফাজায়েলে সাদাকাত খণ্ড ১', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part1.pdf' },
- { t:'ফাজায়েলে সাদাকাত খণ্ড ২', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজ
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ২', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part2.pdf' },
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ৩', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part3.pdf' },
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ৪', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part4.pdf' },
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ৫', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part5.pdf' },
+ { t:'ফাজায়েলে সাদাকাত খণ্ড ৬', a:'মাওলানা মুহাম্মদ জাকারিয়া কান্ধলভি (রহ.)', d:'দান-সদকা ও যাকাতের ফজিলত-বিষয়ক হাদিসের সংকলন।', pdf:'https://archive.org/download/FazailSadaqatBangla/fazail%20sadaqat%20bangla%20part6.pdf' },
+ { t:'মুনতাখাব হাদিস', a:'মাওলানা মুহাম্মদ ইউসুফ কান্ধলভি (রহ.)', d:'ঈমান, নামাজ, ইলম, যিকির, ইকরাম ও দাওয়াত — ছয় গুণের ওপর বাছাইকৃত হাদিসের সংকলন।', pdf:'https://archive.org/download/azharmea-www.eelm.weebly.com-skype-id-azharmea/Muntakhab%20Hadith.pdf' },
+ { t:'নুরুল আনওয়ার (কিতাবুল্লাহ)', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — কিতাবুল্লাহ অংশ (বাংলা সংস্করণের ১ম খণ্ড)।', pdf:'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Alim%20Bnagla%20(Part-1).pdf' },
+ { t:'নুরুল আনওয়ার (কিতাবুস সুন্নাহ)', a:'মোল্লা জীবন (রহ.)', d:'উসুলে ফিকহের গভীর অধ্যয়নের প্রসিদ্ধ কিতাব — কিতাবুস সুন্নাহ অংশ (বাংলা সংস্করণের ২য় খণ্ড)।', pdf:'https://archive.org/download/NurulAnwarBnagla/Nurul%20Anwar%20Fazil%20Bnagla%20(Part-2).pdf' },
+ { t:'সহিহ হাদিসে কুদসি', a:'হাদিসে কুদসির সংকলন', d:'হাদিসে কুদসির বাংলা সংকলন — যেসব হাদিসে আল্লাহ নিজে বাণী দিয়েছেন।', pdf:'https://archive.org/download/0968-pdf-islam-translation-bengali-language-sahih-hadise-qudsi/0968%20pdf%20%20islam%20translation%20bengali%20language%20%20%20%20%20sahih_hadise_qudsi.pdf' },

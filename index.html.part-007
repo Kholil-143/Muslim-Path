@@ -1,28 +1,3 @@
-ar wd = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'][now.getDay()];
-  var chip = $('topDateChip');
-  if (chip) chip.textContent = EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getDate());
-  var hb = $('hijriBig'), hs = $('hijriSub');
-  if (hb) hb.innerHTML = hijriDateHTML(now);
-  if (hs) hs.textContent = 'বাংলা: ' + bn(bd.day) + ' ' + bd.month + ' ' + bn(bd.year) + ' • ' + wd + ' • ' + bnSeason(bd.month) + ' • ইংরেজি: ' + bn(now.getDate()) + ' ' + EN_MONTHS_BN[now.getMonth()] + ' ' + bn(now.getFullYear());
-  updateCountdown(now);
-  if (typeof updateWaqtCard === 'function') updateWaqtCard();
-}
-
-/* ================= Navigation ================= */
-var currentView = 'home';
-/* v4 in-app back navigation: a view-history stack + history.pushState, so the
-   Android back button steps back one screen at a time (option -> previous
-   view -> home) and only leaves the app from Home. Capacitor's backButton
-   event is hooked too when the native bridge is present. */
-var navStack = ['home'];
-var navFromBack = false;
-function navPush(v){
-  if (navFromBack) return;
-  if (navStack[navStack.length - 1] !== v) navStack.push(v);
-  try { history.pushState({ diView: v }, ''); } catch (e) {}
-}
-/* v2.19: per-view scroll memory. Leaving a view saves its scroll position;
-   returning to it via Back restores that position (e.g. Home returns to the
    spot where the user tapped a section) instead of jumping to the top. */
 var viewScrollPos = {};
 function applyView(v){
@@ -1022,4 +997,29 @@ function buildLocSelect(sel){
     if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ toast('সঠিক অক্ষাংশ ও দ্রাঘিমাংশ লিখুন'); return; }
     var nm = $('customName').value.trim() || 'কাস্টম লোকেশন';
     setCustomLoc(nm, lat, lng);
-    toast(nm + ' — এ
+    toast(nm + ' — এই জায়গার সময় দেখানো হচ্ছে');
+  });
+  var now = nowFrame();
+  $('prayerDate').value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  $('prayerDate').addEventListener('change', renderPrayer);
+  $('todayBtn').addEventListener('click', function(){
+    var n = nowFrame();
+    $('prayerDate').value = n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+    renderPrayer();
+  });
+  syncLocSelects();
+  renderPrayer();
+  /* v4.5: location state was restored before this init ran — push it to
+     the widgets once at start so they match the app from the outset. */
+  pushWidgetLocation();
+  /* v4.4: GPS mode was on at last use — refresh the position quietly in
+     the background; the saved coords keep showing if the refresh fails. */
+  if (locMode === 'gps' && gpsLoc) setTimeout(function(){ requestGps(true); }, 1500);
+})();
+setInterval(updateClock, 1000);
+updateClock();
+setInterval(function(){ renderPrayer(); }, 60000);
+</script>
+<script>
+/* ================= Quran ================= */
+var SURA_BN = ['আল-ফাতিহা','আল-বাকারা','আলে-ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হুদ','ইউসুফ','আর-রাদ','ইবরাহিম','আল-হিজর','আন-নাহল','আল-ইসরা','আল-কাহফ','মারইয়াম','ত্ব-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কলম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত-তাকভীর','আল-ইনফিতার','আল-মুতাফফিফিন','আল-ইনশিকাক','আল-বুরুজ','আত-তারিক','আল-আলা','আল-গাশিয়া','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আশ-শারহ','আত-তীন','আল-আলাক','আল-কদর','আল-বাইয়্যিনা','আয-যালযালা','আল-আদিয়াত','আল-কারিয়া','আত-তাকাসুর','আল-আসর','আল-হুমাযা','আল-ফীল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরুন','আন-নাসর','আল-মাসাদ','আল-ইখলাস','আল-ফালাক','আন-নাস'];

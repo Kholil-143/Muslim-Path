@@ -1,4 +1,14 @@
-filter(function (i) { return i !== kidsWordTarget; })).slice(0, 2);
+        }
+      });
+    });
+  }
+  function wordGame() {
+    var qEl = el('gdWordQ'), opts = el('gdWordOpts'), msg = el('gdWordMsg');
+    if (!qEl || !opts) return;
+    kidsWordTarget = Math.floor(Math.random() * KIDS_WORDS.length);
+    qEl.textContent = 'কোন শব্দের অর্থ "' + KIDS_WORDS[kidsWordTarget][1] + '"?';
+    msg.textContent = '';
+    var picks = shuffle(KIDS_WORDS.map(function (wd, i) { return i; }).filter(function (i) { return i !== kidsWordTarget; })).slice(0, 2);
     picks.push(kidsWordTarget);
     opts.innerHTML = shuffle(picks).map(function (i) {
       return '<button type="button" class="gd-kidopt" style="text-align:center" data-gd-wopt="' + i + '"><span class="ar">' + E(KIDS_WORDS[i][0]) + '</span></button>';
@@ -1008,5 +1018,3 @@ function mountZakatExtras() {
       '<p class="ge-big">পরের যাকাতের তারিখ: ' +
       BN(found.date.getDate()) + ' ' + BN_MONTHS_G[found.date.getMonth()] + ' ' +
       BN(found.date.getFullYear()) + '</p>' +
-      '<p style="margin:0">(' + hijriLabel(found.date) + ') — <b>' + when + '</b></p>' +
-      '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য সম্পদের ২.৫% যাকাত দ
