@@ -15,6 +15,11 @@
           dark "পরবর্তী" chip (set by the provider each update).
      Colours are fixed (black-and-gold in both phone modes). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="7dp">
+<LinearLayout 
     android:id="@+id/widget_root_w4"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -42,7 +47,6 @@
             android:orientation="vertical">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
@@ -52,7 +56,6 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
@@ -70,7 +73,6 @@
             android:orientation="vertical">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_hijri_w4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -81,7 +83,6 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_dates_w4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -93,11 +94,18 @@
         </LinearLayout>
     </LinearLayout>
 
-    <TextView
+    <!-- Hairline divider: an empty LinearLayout, NOT a plain <View>.
+         android.view.View is not in the RemoteViews-supported class
+         list; in v5.1 this divider was a plain <View> and the
+         launcher rejected the WHOLE layout at preview/bind time
+         ("Couldn't add widget") — the widget could not be added at
+         all. Identical 1dp translucent hairline, safe element. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="5dp"
-        android:background="#26FFFFFF" />
+        android:background="#26FFFFFF"
+        android:orientation="horizontal" />
 
     <!-- Middle: ring | hero | crescent + sun pills -->
     <LinearLayout
@@ -120,7 +128,6 @@
             android:orientation="vertical">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
@@ -130,7 +137,6 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_next_name_w4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -140,7 +146,6 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_next_time_w4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -150,7 +155,6 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_district_w4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -178,7 +182,6 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:fontFamily="sans-serif"
                     android:id="@+id/tv_sunrise_w4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -193,7 +196,6 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:fontFamily="sans-serif"
                     android:id="@+id/tv_sunset_w4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -232,7 +234,6 @@
             android:paddingBottom="3dp">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_fajr_lbl_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -243,7 +244,6 @@
                 android:textSize="9sp" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_fajr_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -254,10 +254,9 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_fajr_chip_w4"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="1dp"
                 android:background="@drawable/widget_w4_chip"
@@ -268,7 +267,7 @@
                 android:textColor="#E8BE54"
                 android:textSize="7.5sp"
                 android:textStyle="bold"
-                android:visibility="invisible" />
+                android:visibility="gone" />
         </LinearLayout>
 
         <LinearLayout
@@ -285,7 +284,6 @@
             android:paddingBottom="3dp">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_dhuhr_lbl_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -296,7 +294,6 @@
                 android:textSize="9sp" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_dhuhr_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -307,10 +304,9 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_dhuhr_chip_w4"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="1dp"
                 android:background="@drawable/widget_w4_chip"
@@ -321,7 +317,7 @@
                 android:textColor="#E8BE54"
                 android:textSize="7.5sp"
                 android:textStyle="bold"
-                android:visibility="invisible" />
+                android:visibility="gone" />
         </LinearLayout>
 
         <LinearLayout
@@ -338,7 +334,6 @@
             android:paddingBottom="3dp">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_asr_lbl_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -349,7 +344,6 @@
                 android:textSize="9sp" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_asr_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -360,10 +354,9 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_asr_chip_w4"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="1dp"
                 android:background="@drawable/widget_w4_chip"
@@ -374,7 +367,7 @@
                 android:textColor="#E8BE54"
                 android:textSize="7.5sp"
                 android:textStyle="bold"
-                android:visibility="invisible" />
+                android:visibility="gone" />
         </LinearLayout>
 
         <LinearLayout
@@ -391,7 +384,6 @@
             android:paddingBottom="3dp">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_maghrib_lbl_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -402,7 +394,6 @@
                 android:textSize="9sp" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_maghrib_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -413,10 +404,9 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_maghrib_chip_w4"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="1dp"
                 android:background="@drawable/widget_w4_chip"
@@ -427,7 +417,7 @@
                 android:textColor="#E8BE54"
                 android:textSize="7.5sp"
                 android:textStyle="bold"
-                android:visibility="invisible" />
+                android:visibility="gone" />
         </LinearLayout>
 
         <LinearLayout
@@ -444,7 +434,6 @@
             android:paddingBottom="3dp">
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_isha_lbl_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -455,7 +444,6 @@
                 android:textSize="9sp" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_isha_w4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -466,10 +454,9 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:fontFamily="sans-serif"
                 android:id="@+id/tv_isha_chip_w4"
                 android:layout_width="wrap_content"
-                android:layout_height="13dp"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="1dp"
                 android:background="@drawable/widget_w4_chip"
@@ -480,7 +467,8 @@
                 android:textColor="#E8BE54"
                 android:textSize="7.5sp"
                 android:textStyle="bold"
-                android:visibility="invisible" />
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
+</LinearLayout>
 </LinearLayout>
