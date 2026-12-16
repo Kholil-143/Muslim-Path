@@ -24,7 +24,7 @@
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:singleLine="true" android:text="পরবর্তী: আসর ৩:৪২ PM" android:textColor="#F2F2F5" android:textSize="10sp" android:textStyle="bold" />
     </LinearLayout>
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="4" android:layout_marginTop="3dp" android:orientation="horizontal">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3.8" android:layout_marginTop="3dp" android:orientation="horizontal">
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_card" android:gravity="center" android:orientation="vertical" android:paddingTop="3dp" android:paddingBottom="4dp">
             <TextView android:layout_width="match_parent" android:layout_height="3dp" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="●" android:textColor="#D9D9DE" android:textSize="5sp" android:visibility="invisible" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:gravity="center" android:singleLine="true" android:text="ফজর" android:textColor="#D8D8DE" android:textSize="9sp" />
@@ -57,11 +57,11 @@
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:layout_marginTop="3dp" android:orientation="horizontal">
-        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:paddingTop="3dp" android:paddingBottom="3dp" android:singleLine="true" android:text="সূর্যোদয় ৬:২৪ AM" android:textColor="#EDEDF0" android:textSize="9sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:paddingTop="3dp" android:paddingBottom="3dp" android:singleLine="true" android:text="সূর্যাস্ত ৫:১৬ PM" android:textColor="#EDEDF0" android:textSize="9sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.5" android:layout_marginTop="3dp" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:includeFontPadding="true" android:paddingTop="2dp" android:paddingBottom="6dp" android:singleLine="true" android:text="সূর্যোদয় ৬:২৪ AM" android:textColor="#EDEDF0" android:textSize="9sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@drawable/widget_w1_sun_chip" android:fontFamily="sans-serif" android:gravity="center" android:includeFontPadding="true" android:paddingTop="2dp" android:paddingBottom="6dp" android:singleLine="true" android:text="সূর্যাস্ত ৫:১৬ PM" android:textColor="#EDEDF0" android:textSize="9sp" android:textStyle="bold" />
     </LinearLayout>
 
-    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:fontFamily="sans-serif" android:gravity="center" android:text="মাথাপাড়া, ভাঙ্গা, ফরিদপুর" android:textColor="#CFCFD6" android:textSize="9sp" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.25" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:fontFamily="sans-serif" android:gravity="center" android:text="মাথাপাড়া, ভাঙ্গা, ফরিদপুর" android:textColor="#CFCFD6" android:textSize="9sp" />
 </LinearLayout>

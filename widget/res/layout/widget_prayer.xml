@@ -128,7 +128,7 @@
          the bottom border so it can never merge with it. -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="4"
+        android:layout_height="0dp" android:layout_weight="3.8"
         android:layout_marginTop="3dp"
         android:orientation="horizontal">
 
@@ -455,7 +455,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="1.2"
+        android:layout_height="0dp" android:layout_weight="1.5"
         android:layout_marginTop="3dp"
         android:orientation="horizontal">
 
@@ -469,8 +469,9 @@
             android:layout_weight="1"
             android:background="@drawable/widget_w1_sun_chip"
             android:gravity="center"
-            android:paddingTop="3dp"
-            android:paddingBottom="4dp"
+            android:includeFontPadding="true"
+            android:paddingTop="2dp"
+            android:paddingBottom="6dp"
             android:singleLine="true"
             android:textColor="#EDEDF0"
             android:textSize="9sp"
@@ -486,8 +487,9 @@
             android:layout_weight="1"
             android:background="@drawable/widget_w1_sun_chip"
             android:gravity="center"
-            android:paddingTop="3dp"
-            android:paddingBottom="4dp"
+            android:includeFontPadding="true"
+            android:paddingTop="2dp"
+            android:paddingBottom="6dp"
             android:singleLine="true"
             android:textColor="#EDEDF0"
             android:textSize="9sp"
@@ -557,13 +559,13 @@
          bottom (Khalilur's phone test on v3.2 found it hugging the
          left edge). gravity="center" centres the text inside this
          full-width TextView; nothing else about the line changes. -->
-    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.35" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.25" />
     <TextView
         android:fontFamily="sans-serif"
         android:id="@+id/tv_district"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
+        android:layout_marginTop="5dp"
         android:gravity="center"
         android:textColor="#CFCFD6"
         android:textSize="9sp" />
