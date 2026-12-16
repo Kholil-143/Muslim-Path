@@ -51,7 +51,7 @@ jobs:
           done > www/index.html
           # Expected sha256 of the 1.1.3 index; fail loudly if the
           # joined file differs (wrong/stale parts uploaded).
-          echo "d3e0a1b265e2af4d25e959604635d17ead7c769895f4a0b99685dc450e6a4656  www/index.html" | sha256sum -c -
+          echo "978efc3251975971ee2c124a3b376cd024f7059040c260538bded9649ca0803f  www/index.html" | sha256sum -c -
           cp -r assets www/assets
           # Only strip split/base64 transport files. Real web assets
           # (quran-data.json, fonts/*.woff2, logo PNGs) must stay.
