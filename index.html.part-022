@@ -1,24 +1,3 @@
- { t:'আজকের তালিম: পরামর্শ (শূরা)', b:'আল্লাহ মুমিনদের গুণ বর্ণনা করেছেন: "তাদের কাজকর্ম পরস্পরের পরামর্শের ভিত্তিতে (সম্পন্ন হয়)।" গুরুত্বপূর্ণ সিদ্ধান্তে অভিজ্ঞ ও দ্বীনদার মানুষের পরামর্শ নেওয়া সুন্নাতি পদ্ধতি — এতে ভুল কমে, বরকত বাড়ে। আজ কোনো সিদ্ধান্ত নেওয়ার আগে একজন বিশ্বস্ত মানুষের পরামর্শ নিন।', s:'সূরা আশ-শূরা: ৩৮' },
- { t:'আজকের তালিম: হক্কুল ইবাদ (মানুষের হক)', b:'রাসূলুল্লাহ ﷺ প্রকৃত দেউলিয়া (মুফলিস) বলেছেন তাকে, যে নামাজ-রোজা-জাকাত নিয়ে কিয়ামতে আসবে, কিন্তু কাউকে গালি দিয়েছে, কারো সম্পদ খেয়েছে, কারো হক নষ্ট করেছে — ফলে তার নেক আমল থেকে হকদারদের শোধ দেওয়া হবে। মৃত্যুর আগেই মানুষের হক শোধ করুন। আজ কারো কাছে আপনার কোনো দেনা বা ভুল থাকলে তা মিটিয়ে ফেলুন বা ক্ষমা চেয়ে নিন।', s:'সহিহ মুসলিম: ২৫৮১' },
- { t:'আজকের তালিম: নিয়মিত ছোট আমল', b:'রাসূলুল্লাহ ﷺ বলেছেন: "আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয় — যদিও তা কম হয়।" একদিন অনেক করে ছেড়ে দেওয়ার চেয়ে প্রতিদিন অল্প করে চালিয়ে যাওয়া উত্তম। আজ থেকে এমন একটি ছোট আমল বেছে নিন, যা প্রতিদিন করবেন — যেমন প্রতিদিন দুই রাকাত নফল বা দশটি আয়াত তিলাওয়াত।', s:'সহিহ মুসলিম: ৭৮৩; সহিহ বুখারি: ৬৪৬৪' },
- { t:'আজকের তালিম: কর্জে হাসানা (ঋণ দিয়ে সাহায্য)', b:'আল্লাহ বলেন: "কে আছে, যে আল্লাহকে উত্তম ঋণ দেবে? তাহলে তিনি তা তার জন্য বহুগুণ বাড়িয়ে দেবেন।" অভাবীকে সুদমুক্ত ঋণ দেওয়া মহান সদকা, আর ঋণগ্রস্তকে সময় দেওয়া বা মাফ করে দেওয়া আরও বড় সওয়াবের। আজ কারো অভাবের কথা জানলে সাধ্যমতো সাহায্যের হাত বাড়ান।', s:'সূরা আল-বাকারা: ২৪৫; সূরা আল-বাকারা: ২৮০' }
-];
-(function renderTaleem(){
-  var today = TALEEM[dayIndex() % TALEEM.length];
-  $('taleemToday').innerHTML = '<article class="hcard" style="border-color:var(--gold)"><span class="cat">আজকের তালিম</span><h3>' + today.t.replace('আজকের তালিম: ', '') + '</h3><p>' + today.b + '</p><p class="src">সূত্র: ' + today.s + '</p></article>';
-  $('taleemList').innerHTML = TALEEM.map(function(l){
-    return '<article class="hcard"><h3>' + l.t.replace('আজকের তালিম: ', '') + '</h3><p>' + l.b + '</p><p class="src">সূত্র: ' + l.s + '</p></article>';
-  }).join('');
-})();
-
-/* ---------- Sunnah ---------- */
-var SUNNAH = [
- { t:'মিসওয়াক করা', d:'প্রতি নামাজের ওযুর সময় ও ঘুম থেকে উঠে মিসওয়াক করা সুন্নাত। রাসূলুল্লাহ ﷺ বলেছেন, উম্মতের ওপর কষ্টকর না হলে তিনি প্রতি নামাজের সময় মিসওয়াকের নির্দেশ দিতেন।', s:'সহিহ বুখারি: ৮৮৭; সহিহ মুসলিম: ২৫২', h:'لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي لَأَمَرْتُهُمْ بِالسِّوَاكِ عِنْدَ كُلِّ صَلَاةٍ', hm:'আমার উম্মতের জন্য কষ্টকর না হলে আমি অবশ্যই তাদের প্রত্যেক নামাজের সময় মিসওয়াক করার নির্দেশ দিতাম।' },
- { t:'ডান দিক থেকে শুরু করা', d:'জুতা পরা, চুল আঁচড়ানো, পবিত্রতা অর্জন ও সব ভালো কাজ ডান দিক থেকে শুরু করা সুন্নাত; আর বাম হাতে খাওয়া-পান করা নিষেধ।', s:'সহিহ বুখারি: ১৬৮; সহিহ মুসলিম: ২০২০', h:'كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يُعْجِبُهُ التَّيَمُّنُ فِي تَنَعُّلِهِ وَتَرَجُّلِهِ وَطُهُورِهِ وَفِي شَأْنِهِ كُلِّهِ', hm:'নবী ﷺ জুতা পরায়, চুল আঁচড়ানোয়, পবিত্রতা অর্জনে এবং তাঁর সকল কাজে ডান দিক থেকে শুরু করা পছন্দ করতেন।' },
- { t:'খাবারের সুন্নাত', d:'খাবার আগে বিসমিল্লাহ বলা, ডান হাতে ও নিজের সামনে থেকে খাওয়া, আঙুল ও প্লেট চেটে খাওয়া এবং শেষে আলহামদুলিল্লাহ বলা। পেট ভরে না খেয়ে এক-তৃতীয়াংশ খাবার, এক-তৃতীয়াংশ পানি ও এক-তৃতীয়াংশ শ্বাসের জন্য রাখার উপদেশ রয়েছে।', s:'সহিহ মুসলিম: ২০২২; সুনানে তিরমিযি: ২৩৮০', h:'يَا غُلَامُ سَمِّ اللَّهَ وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ', hm:'হে বালক! আল্লাহর নাম নাও (বিসমিল্লাহ বলো), তোমার ডান হাতে খাও এবং তোমার সামনে থেকে খাও।' },
- { t:'সালাম দেওয়া', d:'পরিচিত-অপরিচিত সবার সঙ্গে সালাম বিনিময় করা ও সালামের জবাব দেওয়া। সালাম ছড়িয়ে দেওয়া জান্নাতে প্রবেশের মাধ্যম।', s:'সহিহ মুসলিম: ৫৪', h:'لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا أَوَلَا أَدُلُّكُمْ عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ أَفْشُوا السَّلَامَ بَيْنَكُمْ', hm:'তোমরা জান্নাতে প্রবেশ করতে পারবে না, যতক্ষণ না ঈমান আনো; আর ঈমানদার হতে পারবে না, যতক্ষণ না পরস্পরকে ভালোবাসো। আমি কি তোমাদের এমন একটি কাজের সন্ধান দেবো না, যা করলে তোমরা পরস্পরকে ভালোবাসবে? তোমরা নিজেদের মধ্যে সালাম ছড়িয়ে দাও।' },
- { t:'ঘুমের সুন্নাত', d:'ওযু করে ঘুমানো, ডান কাতে শোয়া, আয়াতুল কুরসি ও তিন কুল পড়ে ফুঁ দেওয়া এবং ঘুমের দোয়া পড়া।', s:'সহিহ বুখারি: ২৪৭, ৫০১০', h:'كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا أَخَذَ مَضْجَعَهُ قَالَ اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا', hm:'নবী ﷺ যখন শয্যায় শুতেন তখন বলতেন: "তোমার নামে, হে আল্লাহ! আমি মৃত্যুবরণ করি (ঘুমাই) এবং জীবিত হই (জেগে উঠি)।"' },
- { t:'জুম\'আর দিনের সুন্নাত', d:'গোসল করা, পরিষ্কার পোশাক ও সুগন্ধি ব্যবহার, তাড়াতাড়ি মসজিদে যাওয়া, সূরা আল-কাহফ পড়া এবং বেশি বেশি দরুদ পাঠ করা।', s:'সহিহ বুখারি: ৮৭৭; সুনানে আবু দাউদ: ১০৪৭', h:'لَا يَغْتَسِلُ رَجُلٌ يَوْمَ الْجُمُعَةِ وَيَتَطَهَّرُ مَا اسْتَطَاعَ مِنْ طُهْرٍ وَيَدَّهِنُ مِنْ دُهْنِهِ أَوْ يَمَسُّ مِنْ طِيبِ بَيْتِهِ ثُمَّ يَخْرُجُ فَلَا يُفَرِّقُ بَيْنَ اثْنَيْنِ ثُمَّ يُصَلِّي مَا كُتِبَ لَهُ ثُمَّ يُنْصِتُ إِذَا تَكَلَّمَ الْإِمَامُ إِلَّا غُفِرَ لَهُ مَا بَيْنَهُ وَبَيْنَ الْجُمُعَةِ الْأُخْرَى', hm:'যে ব্যক্তি জুম\'আর দিন গোসল করে, যথাসাধ্য পবিত্রতা অর্জন করে, তেল লাগায় বা ঘরের সুগন্ধি ব্যবহার করে, তারপর (মসজিদে) বেরিয়ে যায়, দুজনের মাঝখানে ফাঁক করে বসে না, তার জন্য নির্ধারিত নামাজ আদায় করে এবং ইমাম কথা বললে চুপ থাকে — তার এই জুম\'আ থেকে পরের জুম\'আ পর্যন্ত (সগিরা গুনাহ) মাফ করে দেওয়া হয়।' },
  { t:'দরুদ পাঠ', d:'রাসূলুল্লাহ ﷺ-এর ওপর একবার দরুদ পড়লে আল্লাহ তার ওপর দশবার রহমত বর্ষণ করেন। জুম\'আর দিন ও রাতে দরুদ বেশি পড়ার বিশেষ তাগিদ রয়েছে।', s:'সহিহ মুসলিম: ৪০৮', h:'مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا', hm:'যে ব্যক্তি আমার ওপর একবার দরুদ পাঠ করে, আল্লাহ তার ওপর দশবার রহমত বর্ষণ করেন।' },
  { t:'রোগী দেখতে যাওয়া', d:'অসুস্থ মুসলিম ভাইকে দেখতে যাওয়া ও তার জন্য দোয়া করা সুন্নাত এবং জান্নাতের ফল আহরণের মতো সওয়াবের কাজ।', s:'সহিহ মুসলিম: ২৫৬৮', h:'إِنَّ الْمُسْلِمَ إِذَا عَادَ أَخَاهُ الْمُسْلِمَ لَمْ يَزَلْ فِي خُرْفَةِ الْجَنَّةِ حَتَّى يَرْجِعَ', hm:'কোনো মুসলিম যখন তার (অসুস্থ) মুসলিম ভাইকে দেখতে যায়, সে ফিরে না আসা পর্যন্ত জান্নাতের ফল আহরণে রত থাকে।' },
  { t:'হাঁচির জবাব', d:'হাঁচি দিয়ে "আলহামদুলিল্লাহ" বলা, শ্রোতা "ইয়ারহামুকাল্লাহ" বলবে, হাঁচিদাতা বলবে "ইয়াহদিকুমুল্লাহু ওয়া ইউসলিহু বালাকুম"।', s:'সহিহ বুখারি: ৬২২৪', h:'إِذَا عَطَسَ أَحَدُكُمْ فَلْيَقُلِ الْحَمْدُ لِلَّهِ وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ يَرْحَمُكَ اللَّهُ فَإِذَا قَالَ لَهُ يَرْحَمُكَ اللَّهُ فَلْيَقُلْ يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ', hm:'তোমাদের কেউ হাঁচি দিলে সে যেন বলে "আলহামদুলিল্লাহ"; তার ভাই বা সঙ্গী যেন বলে "ইয়ারহামুকাল্লাহ"। সে তা বললে (হাঁচিদাতা) যেন বলে "ইয়াহদিকুমুল্লাহু ওয়া ইউসলিহু বালাকুম" (আল্লাহ তোমাদের হেদায়েত দিন ও অবস্থা সংশোধন করুন)।' },
@@ -142,3 +121,173 @@ function renderAmal(){
   var now = nowFrame(); var c = curLoc();
   var t = prayerTimes(now, c.lat, c.lng, c.tz);
   var list = [['fajr','ফজর'],['dhuhr','যোহর'],['asr','আসর'],['maghrib','মাগরিব'],['isha','এশা']];
+  var done = 0, html = '<p style="margin-top:0"><b>' + new Intl.DateTimeFormat('bn-BD', { weekday:'long', day:'numeric', month:'long' }).format(now) + '</b> — পাঁচ ওয়াক্ত নামাজ</p>';
+  list.forEach(function(p){
+    if (tracker[p[0]]) done++;
+    html += '<div class="tk-row"><span class="nm">' + waqtLbl(p[0], p[1], now) + '</span><span class="tm">' + fmtTime(t[p[0]]) + '</span><button class="tk' + (tracker[p[0]] ? ' done' : '') + '" data-tk="' + p[0] + '">' + (tracker[p[0]] ? '✓ পড়েছি' : 'পড়া হয়নি') + '</button></div>';
+  });
+  var extras = [['roza','আজকের রোজা / নফল রোজা'],['tahajjud','তাহাজ্জুদ'],['sadaka','সদকা / দান']];
+  html += '<p style="margin:16px 0 6px"><b>অন্যান্য আমল</b></p>';
+  extras.forEach(function(x){
+    if (amal[x[0]]) done++;
+    html += '<div class="tk-row"><span class="nm">' + x[1] + '</span><button class="tk' + (amal[x[0]] ? ' done' : '') + '" data-amal="' + x[0] + '">' + (amal[x[0]] ? '✓ হয়েছে' : 'হয়নি') + '</button></div>';
+  });
+  if (amal.quranMin >= 10) done++;
+  html += '<div class="tk-row"><span class="nm">কুরআন তিলাওয়াত (মিনিট)</span><span><input type="number" id="amalMin" min="0" value="' + amal.quranMin + '" style="width:80px" /> <button class="tk" id="amalMinSave">রাখুন</button></span></div>';
+  html += '<div class="tk-row"><span class="nm">আজকের যিকির (তাসবিহ থেকে)</span><span class="tm">' + bn(tasbih.total) + ' বার</span></div>';
+  var pct = Math.round(done / 9 * 100);
+  html += '<div style="margin-top:16px"><div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-2)"><span>আজকের আমলের অগ্রগতি</span><b>' + bn(pct) + '%</b></div><div style="height:12px; border-radius:8px; background:var(--line); overflow:hidden; margin-top:6px"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg, var(--green-700), var(--gold)); border-radius:8px"></div></div><p class="sub" style="margin:8px 0 0">মোট ৯টি আমলের মধ্যে ' + bn(done) + 'টি সম্পন্ন। আল্লাহ আপনার আমল কবুল করুন।</p></div>';
+  box.innerHTML = html;
+  syncAmalDone();
+}
+$('amalBody').addEventListener('click', function(e){
+  var tk = e.target.closest('[data-tk]');
+  if (tk){ var k = tk.getAttribute('data-tk'); tracker[k] = !tracker[k]; renderAmal(); renderTracker(); return; }
+  var am = e.target.closest('[data-amal]');
+  if (am){ var k2 = am.getAttribute('data-amal'); amal[k2] = !amal[k2]; renderAmal(); return; }
+  if (e.target.closest('#amalMinSave')){ amal.quranMin = Math.max(0, parseInt($('amalMin').value, 10) || 0); renderAmal(); toast('তিলাওয়াতের সময় রাখা হয়েছে'); }
+});
+document.addEventListener('click', function(e){ if (e.target.closest('[data-goto="amal"]')) setTimeout(renderAmal, 40); });
+renderAmal();
+
+/* ---------- Roza view ---------- */
+$('rozaViewList').innerHTML = ROZA.map(function(r){
+  return '<article class="hcard"><h3>' + r.t + '</h3><p>' + r.d + '</p><p class="src">সূত্র: ' + r.s + '</p></article>';
+}).join('');
+$('rozaDuas').innerHTML = DUAS.filter(function(d){ return d.t.indexOf('সাহরি') === 0 || d.t.indexOf('ইফতার') === 0; }).map(duaCard).join('');
+function tickRoza(){
+  var sEl = $('rozaSehri'); if (!sEl) return;
+  var now = nowFrame(); var c = curLoc();
+  var t = prayerTimes(now, c.lat, c.lng, c.tz);
+  sEl.textContent = fmtTime(t.fajr - 10/60);
+  $('rozaIftar').textContent = fmtTime(t.maghrib);
+  var hp = (typeof hijriParts === 'function') ? hijriParts(now) : null;
+  $('rozaNote').innerHTML = 'লোকেশন: ' + c.name + (hp ? ' • আজ হিজরি ' + hijriDateHTML(now) : '');
+}
+setInterval(tickRoza, 1000); tickRoza();
+
+/* ---------- Dua bookmarks + profile open ---------- */
+document.addEventListener('click', function(e){
+  var db = e.target.closest('[data-bmd]');
+  if (db){
+    toggleBookmark({ key: 'dua:' + db.getAttribute('data-bmd'), type: 'dua', idx: 0, label: db.getAttribute('data-bmd'), sub: 'দোয়া' });
+    renderDuas($('duaSearch').value.trim());
+    return;
+  }
+  var ob = e.target.closest('[data-open-bmk]');
+  if (ob){
+    var b = BOOKMARKS[+ob.getAttribute('data-open-bmk')];
+    if (b && b.type === 'dua'){ showView('dua'); $('duaSearch').value = b.label; renderDuas(b.label); }
+  }
+});
+
+/* ---------- Last read ---------- */
+var LASTREAD = null;
+function setLastRead(mode, idx, si, ai){ LASTREAD = { mode: mode, idx: idx, si: si, ai: ai }; renderLastRead(); }
+function renderLastRead(){
+  var box = $('lastReadBox'); if (!box) return;
+  if (!LASTREAD){ box.innerHTML = ''; return; }
+  var label = LASTREAD.mode === 'surah' ? ('সূরা ' + SURA_BN[LASTREAD.idx]) : ('পারা ' + bn(LASTREAD.idx + 1) + ' — ' + JUZ_NAMES[LASTREAD.idx]);
+  box.innerHTML = '<div class="card" style="margin-bottom:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap"><div style="flex:1; min-width:210px"><b>শেষ পড়া</b><br><span style="color:var(--ink-2)">' + label + ' — আয়াত ' + bn(LASTREAD.ai + 1) + ' পর্যন্ত পড়েছেন (এই সেশনে)</span></div><button class="btn gold" id="resumeBtn">পড়া চালিয়ে যান</button></div>';
+  $('resumeBtn').addEventListener('click', function(){
+    var lr = LASTREAD; showView('quran'); openReader(lr.mode, lr.idx);
+    setTimeout(function(){
+      var el = $('ayah-' + globalAyah(lr.si, lr.ai));
+      if (el){ el.scrollIntoView({ block: 'center' }); el.style.outline = '2px solid var(--gold)'; setTimeout(function(){ el.style.outline = ''; }, 2600); }
+    }, 800);
+  });
+}
+$('readerBody').addEventListener('click', function(e){
+  var b = e.target.closest('[data-lr]'); if (!b) return;
+  var p = b.getAttribute('data-lr').split(':');
+  setLastRead(readerState.mode, readerState.idx, +p[0], +p[1]);
+  toast('থামার চিহ্ন রাখা হয়েছে — প্রোফাইলে পাবেন');
+});
+
+/* ---------- Hijri calendar ---------- */
+(function renderHijriCal(){
+  var box = $('hijriCal'); if (!box) return;
+  var now = dhakaNow(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var h0 = hijriOf(today); if (!h0) return;
+  var first = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (h0.day - 1));
+  for (var adj = -2; adj <= 2; adj++){
+    var cand = new Date(first.getFullYear(), first.getMonth(), first.getDate() + adj);
+    var hc = hijriOf(cand);
+    if (hc && hc.day === 1 && hc.month === h0.month){ first = cand; break; }
+  }
+  $('hijriCalTitle').textContent = HIJRI_MONTHS_BD[h0.month - 1] + ' ' + bn(h0.year) + ' হিজরি';
+  var wd = ['রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি'];
+  var cells = wd.map(function(w){ return '<div style="text-align:center; font-weight:700; font-size:12px; color:var(--gold); padding:4px 0">' + w + '</div>'; }).join('');
+  for (var e = 0; e < first.getDay(); e++) cells += '<div></div>';
+  for (var k = 0; k < 31; k++){
+    var d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + k);
+    var hh = hijriOf(d); if (!hh || hh.month !== h0.month) break;
+    var isToday = d.getTime() === today.getTime();
+    var special = SPECIAL_DAYS.some(function(sd){ return sd.m === hh.month && sd.d === hh.day; });
+    cells += '<div' + (isToday ? ' class="hj-today"' : '') + ' style="text-align:center; padding:6px 2px; border-radius:9px;' + (special && !isToday ? 'border:1.5px solid var(--gold);' : '') + '"><div style="font-size:16px; line-height:1.15">' + bn(hh.day) + '</div><div style="font-size:10.5px; opacity:.75">' + bn(d.getDate()) + '</div></div>';
+  }
+  box.innerHTML = '<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px">' + cells + '</div><p class="sub" style="margin:8px 0 0; text-align:center">সোনালি ঘের দেওয়া ঘর = বিশেষ দিবস • ছোট সংখ্যা = ইংরেজি তারিখ</p>';
+})();
+
+/* ---------- Fitra ---------- */
+$('fCalc').addEventListener('click', function(){
+  var per = parseFloat($('fPer').value) || 0, cnt = parseInt($('fCount').value, 10) || 0;
+  var box = $('fResult'); box.classList.remove('hidden');
+  if (per <= 0 || cnt <= 0){ box.innerHTML = 'সঠিক পরিমাণ ও সদস্য সংখ্যা লিখুন।'; return; }
+  box.innerHTML = 'মোট ফিতরা: <b>৳ ' + bn(String(per * cnt)) + '</b> — ' + bn(cnt) + ' জন সদস্যের জন্য (জনপ্রতি ৳ ' + bn(String(per)) + ' করে)। ঈদের নামাজের আগেই গরিব-মিসকিনের কাছে পৌঁছে দিন।';
+});
+
+/* ---------- My mosque ---------- */
+var MYMOSQUE = null;
+var MM_KEY = 'di_my_mosque';
+function fmtClockVal(v){
+  if (!v) return '—';
+  var p = v.split(':'); var h = +p[0]; var h12 = h % 12; if (h12 === 0) h12 = 12;
+  return periodWord(h) + ' ' + bn(h12) + ':' + bn(p[1]);
+}
+/* 1.0.0: custom announcement lead time (minutes before jamaat).
+   Saved in MYMOSQUE.leadMinutes and sent to the native rules as
+   leadMinutes on save; old saved data without the field means 5. */
+function mmLeadMinutes(){
+  var v = MYMOSQUE ? parseInt(MYMOSQUE.leadMinutes, 10) : NaN;
+  if (isNaN(v)) v = 5;
+  return Math.max(1, Math.min(30, v));
+}
+function mmLeadInputVal(){
+  var el = $('mmLead');
+  var v = el ? parseInt(el.value, 10) : NaN;
+  if (isNaN(v)) v = mmLeadMinutes();
+  return Math.max(1, Math.min(30, v));
+}
+function renderMmLead(){
+  var v = mmLeadMinutes();
+  var el = $('mmLead'); if (el) el.value = v;
+  var sh = $('mmLeadShow'); if (sh) sh.textContent = bn(v) + ' মিনিট আগে';
+  var vals = document.querySelectorAll('.mmLeadVal');
+  for (var i = 0; i < vals.length; i++) vals[i].textContent = bn(v);
+}
+function renderMyMosque(){
+  var box = $('mmDisplay'); if (!box) return;
+  if (!MYMOSQUE){ box.innerHTML = ''; return; }
+  var rows = '';
+  for (var k in MYMOSQUE.times){ if (!MYMOSQUE.times[k]) continue; rows += '<div class="tk-row"><span class="nm">' + k + ' জামাত</span><span class="tm">' + fmtClockVal(MYMOSQUE.times[k]) + '</span></div>'; }
+  rows += '<div class="tk-row"><span class="nm">ঘোষণার আগাম সময়</span><span class="tm">জামাতের ' + bn(mmLeadMinutes()) + ' মিনিট আগে</span></div>';
+  box.innerHTML = '<div class="card"><h3 style="margin-top:0">' + esc(MYMOSQUE.name) + '</h3>' + (MYMOSQUE.area ? '<p class="sub" style="margin-top:0">' + esc(MYMOSQUE.area) + '</p>' : '') + rows + '</div>';
+}
+/* v4.0: master switch for the jamaat reminder (the button at the
+   top of this section). DEFAULT OFF for everyone: the localStorage
+   key is absent until the user turns the switch on, and the native
+   side defaults off as well, so after this update nobody gets the
+   reminder card/announcement until they opt in here. Toggling
+   reaches the native scheduler immediately — no form save needed —
+   and the form save below also carries the current switch state. */
+var JR_KEY = 'di_jamaat_reminder_on';
+function jamaatReminderOn(){
+  try { return localStorage.getItem(JR_KEY) === '1'; } catch (e) { return false; }
+}
+function renderMmReminderBtn(){
+  var b = $('mmReminderBtn'); if (!b) return;
+  var on = jamaatReminderOn();
+  b.className = 'tk' + (on ? ' done' : '');
+  b.textContent = on ? '✓ রিমাইন্ডার অন' : 'রিমাইন্ডার অফ';
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');

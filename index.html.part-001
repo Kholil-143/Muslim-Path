@@ -1,5 +1,3 @@
-:root[data-theme="light"] .loc-pill select, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .loc-pill select{ color:#000000; }
-:root[data-theme="light"] nav.tabs, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) nav.tabs{ background:#ffffff; border-bottom:1px solid #000000; box-shadow:none; }
 :root[data-theme="light"] nav.tabs button, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) nav.tabs button{ color:#000000; }
 :root[data-theme="light"] nav.tabs button#themeBtn, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) nav.tabs button#themeBtn{ color:#000000; border-color:#000000; }
 :root[data-theme="light"] .bottomnav, :root:not([data-theme="dark"]):not([data-theme="purple"]):not([data-theme="maroon"]):not([data-theme="emerald"]):not([data-theme="coffee"]) .bottomnav{ background:#ffffff; border-top:1px solid #000000; }
@@ -655,3 +653,14 @@
   :root[data-theme="purple"] .pstrip{ background:#1E1930; box-shadow:0 10px 24px rgba(10,4,24,.5); }
   :root[data-theme="purple"] .pstrip .pn{ color:#A794C9; }
   :root[data-theme="purple"] .pstrip .pt{ color:#F4F0FC; }
+  :root[data-theme="purple"] .pstrip .pcell.next{ background:linear-gradient(160deg, #3D1470, #5B2A86); box-shadow:0 6px 14px rgba(84,32,132,.35); }
+  :root[data-theme="maroon"] .pstrip{ background:#FFFDF6; box-shadow:0 10px 24px rgba(87,24,42,.14); }
+  :root[data-theme="maroon"] .pstrip .pn{ color:#9A7A56; }
+  :root[data-theme="maroon"] .pstrip .pt{ color:#401019; }
+  :root[data-theme="maroon"] .pstrip .pcell.next{ background:linear-gradient(160deg, #5E1220, #8C2434); box-shadow:0 6px 14px rgba(140,36,52,.35); }
+  :root[data-theme="maroon"] .pstrip .pcell .now{ color:#9C7218; }
+  .hero-prayer .hp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 4px 0; padding-right:0; }
+  .hero-prayer .hp-city{ color:var(--ink-2); font-size:12.5px; font-weight:600; }
+  .hero-prayer .refresh-btn{ position:static; width:34px; height:34px; min-height:34px; border:1px solid var(--line); background:var(--surface); color:var(--ink); flex:0 0 auto; }
+  .hero-prayer .refresh-btn:hover{ background:var(--surface-2); }
+  .hero-prayer .hp-loc{ border-top:1px solid var(--line); margin-top:10px; padding-top:10px; }

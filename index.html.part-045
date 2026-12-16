@@ -1,3 +1,155 @@
+      return;
+    }
+    if (e.target.closest('#fmNearBtn')) search();
+  });
+}
+
+/* ============================================================
+   20. সদকা খাতা + যাকাত বছর-তারিখ + ফিতরা সহায়ক
+   Appended as new cards at the END of #sub-zakat, below the
+   existing calculators and Q&A (nothing existing is touched).
+   The fitra helper only works out the per-person amount from
+   item + kg + price and can fill the existing fPer/fCount
+   fields — the existing fCalc stays the calculator of record.
+   ============================================================ */
+var KEY_SADAQAH = 'di_f27_sadaqah_v1';   /* [{id,d:'YYYY-MM-DD',a:amount,n:note}] */
+var KEY_ZAKYEAR = 'di_f27_zakyear_v1';   /* {start:'YYYY-MM-DD'} */
+var KEY_FITRA = 'di_f27_fitra_v1';       /* {item,price,count} */
+function hijriLabel(d) {
+  var h = (typeof hijriOf === 'function') ? hijriOf(d) : null;
+  if (!h) return '';
+  var months = (typeof HIJRI_MONTHS_BD !== 'undefined' && HIJRI_MONTHS_BD)
+    ? HIJRI_MONTHS_BD
+    : ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি',
+       'রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
+  return BN(h.day) + ' ' + months[h.month - 1] + ' ' + BN(h.year) + ' হিজরি';
+}
+function mountZakatExtras() {
+  var sub = byId('sub-zakat');
+  if (!sub || byId('geSadaqah')) return;
+
+  /* ---- সদকা খাতা ---- */
+  var led = document.createElement('div');
+  led.className = 'card ge-card';
+  led.id = 'geSadaqah';
+  led.innerHTML =
+    '<div class="ge-head">' + IC.hand + '<h3>সদকা খাতা</h3></div>' +
+    '<p class="ge-sub">নিজের দেওয়া সদকার হিসাব এখানে লিখে রাখুন — শুধু এই ফোনেই থাকে, কোথাও পাঠানো হয় না। ' +
+    'গোপনে দান করা উত্তম; খাতাটা শুধু নিজের নিয়মিত দানের অভ্যাস ধরে রাখার জন্য।</p>' +
+    '<div class="zform">' +
+    '<label>তারিখ<input type="date" id="geSadDate" /></label>' +
+    '<label>পরিমাণ (৳)<input type="number" min="0" id="geSadAmt" placeholder="যেমন: ১০০" /></label>' +
+    '<label>নোট (ঐচ্ছিক)<input type="text" id="geSadNote" placeholder="যেমন: মসজিদে দান" /></label>' +
+    '</div>' +
+    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geSadAdd">খাতায় যোগ করুন</button></p>' +
+    '<div class="ge-stats" id="geSadStats"></div>' +
+    '<div id="geSadList"></div>';
+  sub.appendChild(led);
+
+  function sadLoad() {
+    var v = lsGet(KEY_SADAQAH, []);
+    return Array.isArray(v) ? v.filter(function (x) { return x && x.d && +x.a > 0; }) : [];
+  }
+  function sadRender() {
+    var rows = sadLoad().slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+    var now = new Date(), ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+    var mTot = 0, yTot = 0, allTot = 0;
+    rows.forEach(function (r) {
+      allTot += +r.a;
+      if (r.d.indexOf(ym) === 0) mTot += +r.a;
+      if (r.d.indexOf(String(now.getFullYear())) === 0) yTot += +r.a;
+    });
+    byId('geSadStats').innerHTML =
+      '<div class="ge-stat"><b>' + fmtTaka(mTot) + '</b><span>এই মাসে</span></div>' +
+      '<div class="ge-stat"><b>' + fmtTaka(yTot) + '</b><span>এই বছরে</span></div>' +
+      '<div class="ge-stat"><b>' + fmtTaka(allTot) + '</b><span>সব মিলিয়ে (' + BN(rows.length) + ' বার)</span></div>';
+    byId('geSadList').innerHTML = rows.length ? rows.slice(0, 30).map(function (r) {
+      return '<div class="ge-led"><div class="ge-grow"><span class="ge-amt">' + fmtTaka(r.a) + '</span>' +
+        '<div class="ge-m">' + fmtDateBn(r.d) + (r.n ? ' · ' + ESC(r.n) : '') + '</div></div>' +
+        '<button type="button" class="btn ghost" data-ge-sad-del="' + ESC(r.id) + '" aria-label="মুছে ফেলুন">' +
+        IC.trash + ' মুছুন</button></div>';
+    }).join('') + (rows.length > 30
+      ? '<p class="ge-note">সর্বশেষ ৩০টি দেখানো হচ্ছে; মোট হিসাবে সবগুলোই ধরা আছে।</p>' : '')
+      : '<p class="ge-note">এখনো কোনো সদকা লেখা হয়নি। প্রথম দানটি লিখে শুরু করুন — অল্প হলেও নিয়মিত দান আল্লাহর কাছে প্রিয়।</p>';
+  }
+  byId('geSadDate').value = todayStr();
+  byId('geSadAdd').addEventListener('click', function () {
+    var d = byId('geSadDate').value || todayStr();
+    var a = parseFloat(byId('geSadAmt').value) || 0;
+    var n = byId('geSadNote').value.trim().slice(0, 80);
+    if (a <= 0) { say('সদকার পরিমাণ লিখুন'); return; }
+    var rows = sadLoad();
+    rows.push({ id: Date.now() + '-' + Math.floor(Math.random() * 1e6), d: d, a: a, n: n });
+    lsSet(KEY_SADAQAH, rows);
+    byId('geSadAmt').value = ''; byId('geSadNote').value = '';
+    sadRender();
+    say('সদকা খাতায় যোগ হয়েছে — আল্লাহ কবুল করুন');
+  });
+  led.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ge-sad-del]');
+    if (!b) return;
+    var id = b.getAttribute('data-ge-sad-del');
+    lsSet(KEY_SADAQAH, sadLoad().filter(function (r) { return String(r.id) !== id; }));
+    sadRender();
+    say('খাতা থেকে মুছে ফেলা হয়েছে');
+  });
+  sadRender();
+
+  /* ---- যাকাত বছর-তারিখ ---- */
+  var zy = document.createElement('div');
+  zy.className = 'card ge-card';
+  zy.id = 'geZakYear';
+  zy.innerHTML =
+    '<div class="ge-head">' + IC.cal + '<h3>যাকাতের বছর-তারিখ</h3></div>' +
+    '<p class="ge-sub">যেদিন আপনার সম্পদ প্রথম নিসাব পরিমাণ হয়েছে, সেই তারিখটি বসান। ' +
+    'প্রতি হিজরি বছর সেই একই তারিখে যাকাতের হিসাব করতে হয় — এখানে পরের তারিখ ও বাকি দিন দেখা যাবে।</p>' +
+    '<div class="zform"><label>নিসাব পূর্ণ হওয়ার তারিখ<input type="date" id="geZyDate" /></label></div>' +
+    '<p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap">' +
+    '<button type="button" class="btn gold" id="geZySave">তারিখ রাখুন</button>' +
+    '<button type="button" class="btn ghost" id="geZyClear">মুছে ফেলুন</button></p>' +
+    '<div id="geZyOut"></div>';
+  sub.appendChild(zy);
+
+  function zyRender() {
+    var out = byId('geZyOut');
+    var saved = lsGet(KEY_ZAKYEAR, null);
+    if (!saved || !saved.start) {
+      out.innerHTML = '<p class="ge-note">এখনো তারিখ রাখা হয়নি। তারিখ রাখলে যাকাতের দিন ভুলে যাওয়ার ভয় থাকবে না, ইনশাআল্লাহ।</p>';
+      return;
+    }
+    byId('geZyDate').value = saved.start;
+    var p = saved.start.split('-');
+    var start = new Date(+p[0], +p[1] - 1, +p[2]);
+    var hStart = (typeof hijriOf === 'function') ? hijriOf(start) : null;
+    if (!hStart) {
+      out.innerHTML = '<p class="ge-note">হিজরি তারিখ হিসাব করা যায়নি — তারিখটি আবার বসান।</p>';
+      return;
+    }
+    /* next Hijri anniversary (same month+day) on/after today,
+       strictly after the start date itself */
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var found = null;
+    for (var i = 0; i < 420; i++) {
+      var dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      if (dt <= start) continue;
+      var h = hijriOf(dt);
+      var hit = h && h.month === hStart.month && h.year > hStart.year &&
+        (h.day === hStart.day || (hStart.day === 30 && h.day === 29 &&
+          (function () { var tm = hijriOf(new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1));
+            return tm && tm.month !== h.month; })()));
+      if (hit) { found = { date: dt, away: i, h: h }; break; }
+    }
+    var head = '<p style="margin:12px 0 0">নিসাব পূর্ণ হয়েছিল: <b>' + fmtDateBn(saved.start) + '</b>' +
+      ' (' + hijriLabel(start) + ')</p>';
+    if (!found) { out.innerHTML = head; return; }
+    var when = found.away === 0 ? 'আজই যাকাতের তারিখ — আজই হিসাব করে যাকাত আদায় করুন।'
+      : found.away === 1 ? 'আগামীকাল যাকাতের তারিখ।'
+      : 'আর ' + BN(found.away) + ' দিন বাকি।';
+    out.innerHTML = head +
+      '<p class="ge-big">পরের যাকাতের তারিখ: ' +
+      BN(found.date.getDate()) + ' ' + BN_MONTHS_G[found.date.getMonth()] + ' ' +
+      BN(found.date.getFullYear()) + '</p>' +
       '<p style="margin:0">(' + hijriLabel(found.date) + ') — <b>' + when + '</b></p>' +
       '<p class="ge-note">মনে রাখুন: ঐ দিনে মোট যাকাতযোগ্য সম্পদের ২.৫% যাকাত দিতে হবে — ' +
       'উপরের যাকাত হিসাবের ঘরগুলো দিয়ে হিসাব করুন। আগাম যাকাত দেওয়াও জায়েজ। ' +
@@ -230,6 +382,7 @@ function init() {
   try { mountRuqyah(); } catch (e) {}
   try { mountDuaAudio(); } catch (e) {}
   try { mountPlaces(); } catch (e) {}
+  try { mountMosqueFinder(); } catch (e) {}
   try { mountZakatExtras(); } catch (e) {}
   try { mountArQibla(); } catch (e) {}
 }
@@ -388,31 +541,11 @@ try {
 } catch(e){}
 
 try {
-  var QUOTES = [
-    ['নিশ্চয় কষ্টের সঙ্গে স্বস্তি রয়েছে।','সূরা আশ-শারহ: ৬'],
-    ['আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্ত হয়।','সূরা আর-রা’দ: ২৮'],
-    ['ধৈর্য ধরো, নিশ্চয় আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।','সূরা আল-বাকারা: ১৫৩'],
-    ['তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।','সূরা আল-বাকারা: ১৫২'],
-    ['আল্লাহর ওপর ভরসা করো; কর্মবিধায়ক হিসেবে আল্লাহই যথেষ্ট।','সূরা আল-আহজাব: ৩'],
-    ['সব কাজের ফল নিয়তের ওপর নির্ভরশীল।','সহিহ বুখারি: ১'],
-    ['পবিত্রতা ঈমানের অর্ধেক।','সহিহ মুসলিম: ২২৩'],
-    ['সর্বোত্তম মানুষ সে, যে মানুষের উপকার করে।','আল-মু’জামুল আওসাত'],
-    ['দোয়াই ইবাদত।','সুনানে তিরমিযি: ২৯৬৯'],
-    ['যে আল্লাহর জন্য বিনয়ী হয়, আল্লাহ তাকে উঁচু করেন।','সহিহ মুসলিম: ২৫৮৮']
-  ];
-  var THEMES = [
-    ['গাঢ় সবুজ','#052E22','#0E6B4F','#F5D67B'],
-    ['রাজকীয় বেগুনি','#220A42','#542084','#F5D67B'],
-    ['গভীর নীল','#081C3A','#14508C','#F5D67B'],
-    ['মেরুন','#2B0714','#6E1430','#F8E3C9'],
-    ['টিল','#04262B','#0B5563','#BFEFFF'],
-    ['সাদা-কালো','#111111','#333333','#FFFFFF']
-  ];
   var WP_GALLERY = [];
-  for (var _wi = 1; _wi <= 40; _wi++){
+  for (var _wi = 1; _wi <= 60; _wi++){
     WP_GALLERY.push('assets/wallpapers/wp' + (_wi < 10 ? '0' : '') + _wi + '.webp');
   }
-  var wpGallery = '<div class="card"><h3 style="margin-top:0">তৈরি ওয়ালপেপার (৪০টি)</h3>' +
+  var wpGallery = '<div class="card"><h3 style="margin-top:0">তৈরি ওয়ালপেপার (৬০টি)</h3>' +
     '<p class="sub">পছন্দের ছবিতে চাপ দিন — বড় করে দেখা যাবে, তারপর ডাউনলোড বা শেয়ার করুন। ডাউনলোড করে গ্যালারি থেকে ওয়ালপেপার সেট করুন।</p>' +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:100%;box-sizing:border-box">' +
     WP_GALLERY.map(function(src, i){
@@ -425,111 +558,9 @@ try {
     '<button class="btn gold" id="gfWpGalDl" type="button">ডাউনলোড করুন</button>' +
     '<button class="btn" id="gfWpGalShare" type="button">শেয়ার করুন</button>' +
     '<button class="btn" id="gfWpGalClose" type="button">বন্ধ করুন</button></p></div>';
-  var wpBody = wpGallery + '<div class="card"><h3 style="margin-top:0">ওয়ালপেপার বানান</h3>' +
-    '<p class="sub">আয়াত/হাদিসের বাণী দিয়ে ফোনের ওয়ালপেপার ছবি তৈরি করুন — ডাউনলোড করে ওয়ালপেপার হিসেবে সেট করুন।</p>' +
-    '<div class="zform"><label>বাণী<select id="gfWpQuote">' +
-    QUOTES.map(function(q,i){ return '<option value="' + i + '">' + esc(q[0]) + '</option>'; }).join('') +
-    '</select></label><label>রঙের ধরন<select id="gfWpTheme">' +
-    THEMES.map(function(t,i){ return '<option value="' + i + '">' + t[0] + '</option>'; }).join('') +
-    '</select></label></div>' +
-    '<p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap; max-width:100%"><button class="btn gold" id="gfWpMake" type="button" style="flex:1 1 140px; min-width:0; max-width:100%">ছবি তৈরি করুন</button>' +
-    '<button class="btn" id="gfWpDl" type="button" disabled style="flex:1 1 140px; min-width:0; max-width:100%">ডাউনলোড করুন</button></p>' +
-    '<div id="gfWpPreview" style="margin-top:14px; text-align:center; max-width:100%; overflow:hidden"></div></div>';
-  makeSub('sub-wallpaper', 'ইসলামিক ওয়ালপেপার', 'আয়াত ও হাদিসের বাণীসহ সুন্দর ওয়ালপেপার ছবি — নিজে বানিয়ে ডাউনলোড করুন।', wpBody);
-  var wpCanvas = null, wpBlob = null;
-  function wrap(ctx, text, maxW){
-    var words = text.split(/\s+/), lines = [], cur = '';
-    words.forEach(function(w){
-      var t = cur ? cur + ' ' + w : w;
-      if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t;
-    });
-    if (cur) lines.push(cur);
-    return lines;
-  }
-  function gfWpRender(announce){
-    try {
-      var q = QUOTES[+($('gfWpQuote') || {}).value || 0];
-      var th = THEMES[+($('gfWpTheme') || {}).value || 0];
-      var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
-      var x = c.getContext('2d');
-      var g = x.createLinearGradient(0, 0, 0, 1920);
-      g.addColorStop(0, th[1]); g.addColorStop(1, th[2]);
-      x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
-      x.strokeStyle = th[3]; x.globalAlpha = 0.16; x.lineWidth = 2;
-      /* 1.0.6 ROOT-CAUSE FIX: this loop used to start at i=-8, so the
-         first arc radius was 120-720 = -600. Canvas arc() THROWS on a
-         negative radius, the catch below swallowed it, and no preview
-         ever appeared / download stayed disabled (1.0.5 bug). */
-      for (var r = 120; r <= 1560; r += 90){
-        x.beginPath(); x.arc(540, 960, r, 0, Math.PI * 2); x.stroke();
-      }
-      x.globalAlpha = 0.9; x.lineWidth = 4;
-      x.strokeRect(48, 48, 984, 1824);
-      x.globalAlpha = 1; x.textAlign = 'center';
-      x.fillStyle = th[3];
-      x.font = '700 150px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-      /* crescent drawn with arcs — no emoji/glyph-font dependence */
-      x.beginPath(); x.arc(540, 360, 92, 0, Math.PI * 2); x.fill();
-      x.fillStyle = th[1];
-      x.beginPath(); x.arc(578, 338, 80, 0, Math.PI * 2); x.fill();
-      x.fillStyle = th[3];
-      x.fillStyle = '#ffffff';
-      x.font = '700 74px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-      var lines = wrap(x, q[0], 840);
-      var y = 960 - (lines.length - 1) * 52;
-      lines.forEach(function(l){ x.fillText(l, 540, y); y += 104; });
-      x.fillStyle = th[3];
-      x.font = '600 44px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-      x.fillText('— ' + q[1], 540, y + 50);
-      x.font = '600 40px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-      x.fillText('Muslim Path — মুসলিম পথ', 540, 1780);
-      wpCanvas = c; wpBlob = null;
-      var prev = $('gfWpPreview');
-      function showWp(url){
-        if (prev) prev.innerHTML = '<img alt="ওয়ালপেপার প্রিভিউ" style="display:block; margin:0 auto; width:min(300px,100%); max-width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; border-radius:16px; border:1px solid var(--line); box-sizing:border-box" src="' + url + '" />';
-        var dl = $('gfWpDl'); if (dl) dl.disabled = false;
-        if (announce) toast('ওয়ালপেপার তৈরি হয়েছে');
-      }
-      /* Preview synchronously from a dataURL (always works in the
-         WebView); toBlob only prepares the share/download file. */
-      showWp(c.toDataURL('image/jpeg', 0.92));
-      if (c.toBlob){
-        try { c.toBlob(function(blob){ if (blob) wpBlob = blob; }, 'image/jpeg', 0.92); } catch(e2){}
-      }
-    } catch(err){ toast('ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন'); }
-  }
-  function gfWpDownload(){
-    if (!wpCanvas){ gfWpRender(false); }
-    if (!wpCanvas){ toast('ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন'); return; }
-    function anchorDl(url){
-      var a = document.createElement('a');
-      a.href = url; a.download = 'muslim-path-wallpaper.jpg';
-      document.body.appendChild(a); a.click(); a.remove();
-      toast('ডাউনলোড শুরু হয়েছে — গ্যালারি থেকে ওয়ালপেপার সেট করুন');
-    }
-    try {
-      if (wpBlob && navigator.share && window.File){
-        var file = null;
-        try { file = new File([wpBlob], 'muslim-path-wallpaper.jpg', { type: 'image/jpeg' }); } catch(e){}
-        var canShareFiles = false;
-        try { canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch(e4){}
-        if (canShareFiles){
-          navigator.share({ files: [file], title: 'ইসলামিক ওয়ালপেপার' }).catch(function(err){
-            if (err && err.name === 'AbortError') return;
-            anchorDl(URL.createObjectURL(wpBlob));
-          });
-          return;
-        }
-      }
-      if (wpBlob && window.URL && URL.createObjectURL) anchorDl(URL.createObjectURL(wpBlob));
-      else anchorDl(wpCanvas.toDataURL('image/jpeg', 0.92));
-    } catch(err){ toast('ছবি সংরক্ষণ করা যায়নি — প্রিভিউ ছবিতে চেপে ধরে সেভ করুন'); }
-  }
-  var _wpMake = $('gfWpMake'), _wpDl = $('gfWpDl');
-  /* Success toast only after a real render (inside gfWpRender). */
-  if (_wpMake) _wpMake.addEventListener('click', function(){ gfWpRender(true); });
-  if (_wpDl) _wpDl.addEventListener('click', gfWpDownload);
-  /* --- 1.0.9 wallpaper gallery --- */
+  var wpBody = wpGallery;
+  makeSub('sub-wallpaper', 'ইসলামিক ওয়ালপেপার', 'আয়াত ও হাদিসের বাণীসহ ৬০টি তৈরি সুন্দর ওয়ালপেপার ছবি — ডাউনলোড বা শেয়ার করুন।', wpBody);
+  /* --- wallpaper gallery (60 ready wallpapers) --- */
   var _wpGalIdx = 0;
   function gfWpGalOpen(i){
     _wpGalIdx = i;
@@ -591,17 +622,6 @@ try {
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape') gfWpGalCloseFn();
   });
-  document.addEventListener('change', function(e){
-    if (e.target && (e.target.id === 'gfWpQuote' || e.target.id === 'gfWpTheme')) gfWpRender(false);
-  });
-  /* Re-render when the page is opened, so the preview is always
-     there on arrival (fonts loaded by then, too). */
-  document.addEventListener('click', function(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-sub="wallpaper"]') : null;
-    if (t) setTimeout(function(){ gfWpRender(false); }, 0);
-  });
-  gfWpRender(false);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ gfWpRender(false); });
 } catch(e){}
 
 /* ---------- home grid finalisation ---------- */
@@ -676,7 +696,7 @@ try {
   var more = $('moreGrid');
   if (more){
     [['janaza','জানাজা ও দাফন গাইড','গোসল, কাফন, জানাজা ও দাফন',IC.janaza],
-     ['wallpaper','ইসলামিক ওয়ালপেপার','বাণীসহ ওয়ালপেপার ছবি বানান',IC.wallpaper],
+     ['wallpaper','ইসলামিক ওয়ালপেপার','৬০টি তৈরি ওয়ালপেপার ছবি',IC.wallpaper],
      ['halalearn','হালাল উপার্জন গাইড','হালাল রিজিকের নীতি ও সতর্কতা',IC.halalearn],
      ['flashcard','কুরআনি শব্দ','২০০ শব্দ ফ্ল্যাশকার্ডে শিখুন',IC.flashcard],
      ['kids','শিশুদের বিভাগ','দোয়া, গল্প, হরফ খেলা ও কুইজ',IC.kids]].forEach(function(t){

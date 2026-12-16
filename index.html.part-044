@@ -1,21 +1,3 @@
-        }
-      });
-    });
-  }
-  function wordGame() {
-    var qEl = el('gdWordQ'), opts = el('gdWordOpts'), msg = el('gdWordMsg');
-    if (!qEl || !opts) return;
-    kidsWordTarget = Math.floor(Math.random() * KIDS_WORDS.length);
-    qEl.textContent = 'কোন শব্দের অর্থ "' + KIDS_WORDS[kidsWordTarget][1] + '"?';
-    msg.textContent = '';
-    var picks = shuffle(KIDS_WORDS.map(function (wd, i) { return i; }).filter(function (i) { return i !== kidsWordTarget; })).slice(0, 2);
-    picks.push(kidsWordTarget);
-    opts.innerHTML = shuffle(picks).map(function (i) {
-      return '<button type="button" class="gd-kidopt" style="text-align:center" data-gd-wopt="' + i + '"><span class="ar">' + E(KIDS_WORDS[i][0]) + '</span></button>';
-    }).join('');
-    opts.querySelectorAll('[data-gd-wopt]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (+b.getAttribute('data-gd-wopt') === kidsWordTarget) {
           msg.textContent = 'মাশাআল্লাহ! ঠিক হয়েছে।';
           setTimeout(wordGame, 1100);
         } else {
@@ -756,12 +738,11 @@ function mountPlaces() {
   card.className = 'card ge-card';
   card.id = 'gePlaces';
   card.innerHTML =
-    '<div class="ge-head">' + IC.food + '<h3>হালাল খাবার ও নামাজের জায়গা</h3></div>' +
-    '<p class="ge-sub">আপনার অবস্থানের আশেপাশে (১২ কিমির মধ্যে) রেস্টুরেন্ট ও নামাজ পড়ার জায়গা খুঁজুন — রেস্টুরেন্ট হালাল কিনা খাওয়ার আগে জিজ্ঞেস করে নিশ্চিত হোন। ' +
+    '<div class="ge-head">' + IC.food + '<h3>হালাল খাবার খোঁজা</h3></div>' +
+    '<p class="ge-sub">আপনার অবস্থানের আশেপাশে (১২ কিমির মধ্যে) হালাল রেস্টুরেন্ট খুঁজুন — রেস্টুরেন্ট হালাল কিনা খাওয়ার আগে জিজ্ঞেস করে নিশ্চিত হোন। ' +
     'তথ্য আসে OpenStreetMap থেকে। সফরে বা অপরিচিত জায়গায় কাজে লাগবে, ইনশাআল্লাহ।</p>' +
     '<div class="ge-row">' +
     '<button type="button" class="btn gold" data-ge-place="halal">' + IC.food + ' হালাল রেস্টুরেন্ট</button>' +
-    '<button type="button" class="btn" data-ge-place="prayer">' + IC.pin + ' নামাজের জায়গা</button>' +
     '</div><div id="gePlaceOut"></div>';
   view.appendChild(card);
   var out = card.querySelector('#gePlaceOut');
@@ -872,149 +853,180 @@ function mountPlaces() {
   });
 }
 
+
 /* ============================================================
-   20. সদকা খাতা + যাকাত বছর-তারিখ + ফিতরা সহায়ক
-   Appended as new cards at the END of #sub-zakat, below the
-   existing calculators and Q&A (nothing existing is touched).
-   The fitra helper only works out the per-person amount from
-   item + kg + price and can fill the existing fPer/fCount
-   fields — the existing fCalc stays the calculator of record.
+   12b. মসজিদ খুঁজি — GPS কাছের মসজিদের তালিকা (2026-12-16)
+   সমস্যা ছিল: GPS বোতাম শুধু Google Maps search খুলত, Google
+   prominence অনুযায়ী সাজায় বলে পাশের ছোট/নামহীন মসজিদ বাদ
+   পড়ত; অ্যাপের ভিতরে কোনো তালিকাই ছিল না। এখন: তাজা GPS
+   (না পেলে অ্যাপের বর্তমান অবস্থান — নিজের গ্রাম আগে), Overpass
+   একাধিক সার্ভার fallback + Nominatim মিশিয়ে, ব্যাপক tag
+   (place_of_worship+religion, building=mosque, নামে মসজিদ/
+   mosque/masjid), node/way/relation সব, নামহীনও, ব্যাসার্ধ
+   ৩→৬→১২ কিমি বাড়িয়ে, দূরত্ব অনুযায়ী সাজানো। কোনো জায়গা
+   hardcode নয়। Google Maps বোতাম আগের মতোই উপরে আছে।
    ============================================================ */
-var KEY_SADAQAH = 'di_f27_sadaqah_v1';   /* [{id,d:'YYYY-MM-DD',a:amount,n:note}] */
-var KEY_ZAKYEAR = 'di_f27_zakyear_v1';   /* {start:'YYYY-MM-DD'} */
-var KEY_FITRA = 'di_f27_fitra_v1';       /* {item,price,count} */
-function hijriLabel(d) {
-  var h = (typeof hijriOf === 'function') ? hijriOf(d) : null;
-  if (!h) return '';
-  var months = (typeof HIJRI_MONTHS_BD !== 'undefined' && HIJRI_MONTHS_BD)
-    ? HIJRI_MONTHS_BD
-    : ['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি',
-       'রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'];
-  return BN(h.day) + ' ' + months[h.month - 1] + ' ' + BN(h.year) + ' হিজরি';
-}
-function mountZakatExtras() {
-  var sub = byId('sub-zakat');
-  if (!sub || byId('geSadaqah')) return;
-
-  /* ---- সদকা খাতা ---- */
-  var led = document.createElement('div');
-  led.className = 'card ge-card';
-  led.id = 'geSadaqah';
-  led.innerHTML =
-    '<div class="ge-head">' + IC.hand + '<h3>সদকা খাতা</h3></div>' +
-    '<p class="ge-sub">নিজের দেওয়া সদকার হিসাব এখানে লিখে রাখুন — শুধু এই ফোনেই থাকে, কোথাও পাঠানো হয় না। ' +
-    'গোপনে দান করা উত্তম; খাতাটা শুধু নিজের নিয়মিত দানের অভ্যাস ধরে রাখার জন্য।</p>' +
-    '<div class="zform">' +
-    '<label>তারিখ<input type="date" id="geSadDate" /></label>' +
-    '<label>পরিমাণ (৳)<input type="number" min="0" id="geSadAmt" placeholder="যেমন: ১০০" /></label>' +
-    '<label>নোট (ঐচ্ছিক)<input type="text" id="geSadNote" placeholder="যেমন: মসজিদে দান" /></label>' +
-    '</div>' +
-    '<p style="margin:14px 0 0"><button type="button" class="btn gold" id="geSadAdd">খাতায় যোগ করুন</button></p>' +
-    '<div class="ge-stats" id="geSadStats"></div>' +
-    '<div id="geSadList"></div>';
-  sub.appendChild(led);
-
-  function sadLoad() {
-    var v = lsGet(KEY_SADAQAH, []);
-    return Array.isArray(v) ? v.filter(function (x) { return x && x.d && +x.a > 0; }) : [];
+function mountMosqueFinder() {
+  var host = byId('view-findmosque');
+  if (!host || byId('fmNearCard')) return;
+  var card = document.createElement('div');
+  card.className = 'card ge-card'; card.id = 'fmNearCard';
+  card.innerHTML =
+    '<h3 style="margin-top:0">কাছের মসজিদের তালিকা</h3>' +
+    '<p class="ge-sub">GPS দিয়ে আপনার সবচেয়ে কাছের মসজিদগুলো দূরত্ব অনুযায়ী সাজিয়ে দেখাবে — ' +
+    'নামহীন মসজিদও বাদ যাবে না। নামে চাপ দিলে মানচিত্রে খুলবে।</p>' +
+    '<p style="margin:12px 0 0"><button type="button" class="btn gold" id="fmNearBtn">GPS দিয়ে কাছের মসজিদ দেখুন</button></p>' +
+    '<div id="fmNearOut"></div>';
+  var famous = byId('famousMosques'), anchor = null;
+  if (famous) { var n = famous.previousElementSibling; if (n && n.tagName === 'H3') anchor = n; }
+  if (anchor) host.insertBefore(card, anchor); else host.appendChild(card);
+  var out = card.querySelector('#fmNearOut'), busy = false;
+  var ENDPOINTS = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter',
+    'https://overpass.private.coffee/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+  ];
+  function query(lat, lng, r) {
+    var a = '(around:' + r + ',' + lat + ',' + lng + ')';
+    return '[out:json][timeout:25];(' +
+      'nwr["amenity"="place_of_worship"]["religion"~"^(muslim|islam)$"]' + a + ';' +
+      'nwr["building"="mosque"]' + a + ';' +
+      'nwr["amenity"="mosque"]' + a + ';' +
+      'nwr["place_of_worship"="mosque"]' + a + ';' +
+      'nwr["amenity"~"^(place_of_worship|prayer_room)$"]["name"~"মসজিদ|জামে|mosque|masjid|masjeed",i]' + a + ';' +
+      'nwr["building"]["name"~"মসজিদ|mosque|masjid",i]' + a + ';' +
+      'nwr["amenity"="prayer_room"]["religion"~"^(muslim|islam)$"]' + a + ';' +
+      ');out center tags 150;';
   }
-  function sadRender() {
-    var rows = sadLoad().slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
-    var now = new Date(), ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1);
-    var mTot = 0, yTot = 0, allTot = 0;
-    rows.forEach(function (r) {
-      allTot += +r.a;
-      if (r.d.indexOf(ym) === 0) mTot += +r.a;
-      if (r.d.indexOf(String(now.getFullYear())) === 0) yTot += +r.a;
+  function fetchTimeout(url, opts, ms) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function (r) {
+      if (t) clearTimeout(t);
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }, function (e) { if (t) clearTimeout(t); throw e; });
+  }
+  function overpass(lat, lng, r, idx) {
+    if (idx >= ENDPOINTS.length) return Promise.reject(new Error('overpass all failed'));
+    return fetchTimeout(ENDPOINTS[idx], {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'data=' + encodeURIComponent(query(lat, lng, r))
+    }, 30000).then(function (d) { return (d && d.elements) || []; },
+      function () { return overpass(lat, lng, r, idx + 1); });
+  }
+  function nominatim(loc) {
+    var dLat = 0.11, dLng = 0.11 / Math.max(0.2, Math.cos(loc.lat * Math.PI / 180));
+    var box = [loc.lng - dLng, loc.lat + dLat, loc.lng + dLng, loc.lat - dLat].join(',');
+    var terms = ['mosque', 'মসজিদ'];
+    return Promise.all(terms.map(function (t) {
+      return fetchTimeout('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&bounded=1&viewbox=' +
+        box + '&q=' + encodeURIComponent(t), {}, 20000).catch(function () { return []; });
+    })).then(function (lists) {
+      var els = [];
+      lists.forEach(function (list) {
+        (list || []).forEach(function (it) {
+          var la = parseFloat(it.lat), ln = parseFloat(it.lon);
+          if (!isFinite(la) || !isFinite(ln)) return;
+          els.push({ type: it.osm_type || 'node', id: it.osm_id, lat: la, lon: ln,
+            tags: { name: it.name || '',
+              'addr:city': (it.display_name || '').split(',').slice(1, 3).join(',') } });
+        });
+      });
+      return els;
     });
-    byId('geSadStats').innerHTML =
-      '<div class="ge-stat"><b>' + fmtTaka(mTot) + '</b><span>এই মাসে</span></div>' +
-      '<div class="ge-stat"><b>' + fmtTaka(yTot) + '</b><span>এই বছরে</span></div>' +
-      '<div class="ge-stat"><b>' + fmtTaka(allTot) + '</b><span>সব মিলিয়ে (' + BN(rows.length) + ' বার)</span></div>';
-    byId('geSadList').innerHTML = rows.length ? rows.slice(0, 30).map(function (r) {
-      return '<div class="ge-led"><div class="ge-grow"><span class="ge-amt">' + fmtTaka(r.a) + '</span>' +
-        '<div class="ge-m">' + fmtDateBn(r.d) + (r.n ? ' · ' + ESC(r.n) : '') + '</div></div>' +
-        '<button type="button" class="btn ghost" data-ge-sad-del="' + ESC(r.id) + '" aria-label="মুছে ফেলুন">' +
-        IC.trash + ' মুছুন</button></div>';
-    }).join('') + (rows.length > 30
-      ? '<p class="ge-note">সর্বশেষ ৩০টি দেখানো হচ্ছে; মোট হিসাবে সবগুলোই ধরা আছে।</p>' : '')
-      : '<p class="ge-note">এখনো কোনো সদকা লেখা হয়নি। প্রথম দানটি লিখে শুরু করুন — অল্প হলেও নিয়মিত দান আল্লাহর কাছে প্রিয়।</p>';
   }
-  byId('geSadDate').value = todayStr();
-  byId('geSadAdd').addEventListener('click', function () {
-    var d = byId('geSadDate').value || todayStr();
-    var a = parseFloat(byId('geSadAmt').value) || 0;
-    var n = byId('geSadNote').value.trim().slice(0, 80);
-    if (a <= 0) { say('সদকার পরিমাণ লিখুন'); return; }
-    var rows = sadLoad();
-    rows.push({ id: Date.now() + '-' + Math.floor(Math.random() * 1e6), d: d, a: a, n: n });
-    lsSet(KEY_SADAQAH, rows);
-    byId('geSadAmt').value = ''; byId('geSadNote').value = '';
-    sadRender();
-    say('সদকা খাতায় যোগ হয়েছে — আল্লাহ কবুল করুন');
-  });
-  led.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-ge-sad-del]');
-    if (!b) return;
-    var id = b.getAttribute('data-ge-sad-del');
-    lsSet(KEY_SADAQAH, sadLoad().filter(function (r) { return String(r.id) !== id; }));
-    sadRender();
-    say('খাতা থেকে মুছে ফেলা হয়েছে');
-  });
-  sadRender();
-
-  /* ---- যাকাত বছর-তারিখ ---- */
-  var zy = document.createElement('div');
-  zy.className = 'card ge-card';
-  zy.id = 'geZakYear';
-  zy.innerHTML =
-    '<div class="ge-head">' + IC.cal + '<h3>যাকাতের বছর-তারিখ</h3></div>' +
-    '<p class="ge-sub">যেদিন আপনার সম্পদ প্রথম নিসাব পরিমাণ হয়েছে, সেই তারিখটি বসান। ' +
-    'প্রতি হিজরি বছর সেই একই তারিখে যাকাতের হিসাব করতে হয় — এখানে পরের তারিখ ও বাকি দিন দেখা যাবে।</p>' +
-    '<div class="zform"><label>নিসাব পূর্ণ হওয়ার তারিখ<input type="date" id="geZyDate" /></label></div>' +
-    '<p style="margin:14px 0 0; display:flex; gap:10px; flex-wrap:wrap">' +
-    '<button type="button" class="btn gold" id="geZySave">তারিখ রাখুন</button>' +
-    '<button type="button" class="btn ghost" id="geZyClear">মুছে ফেলুন</button></p>' +
-    '<div id="geZyOut"></div>';
-  sub.appendChild(zy);
-
-  function zyRender() {
-    var out = byId('geZyOut');
-    var saved = lsGet(KEY_ZAKYEAR, null);
-    if (!saved || !saved.start) {
-      out.innerHTML = '<p class="ge-note">এখনো তারিখ রাখা হয়নি। তারিখ রাখলে যাকাতের দিন ভুলে যাওয়ার ভয় থাকবে না, ইনশাআল্লাহ।</p>';
+  function collect(loc, radii, i, acc) {
+    if (i >= radii.length) return Promise.resolve(acc);
+    return overpass(loc.lat, loc.lng, radii[i], 0).then(function (els) {
+      acc = acc.concat(els);
+      if (acc.length >= 8 || i === radii.length - 1) { acc.radius = radii[i]; return acc; }
+      return collect(loc, radii, i + 1, acc);
+    }, function () {
+      if (i === radii.length - 1) { acc.radius = radii[i]; return acc; }
+      return collect(loc, radii, i + 1, acc);
+    });
+  }
+  function render(loc, els, radius) {
+    var items = [], seen = {};
+    els.forEach(function (el) {
+      var la = (typeof el.lat === 'number') ? el.lat : (el.center && el.center.lat);
+      var ln = (typeof el.lon === 'number') ? el.lon : (el.center && el.center.lon);
+      if (typeof la !== 'number' || typeof ln !== 'number') return;
+      var tags = el.tags || {};
+      var name = tags['name:bn'] || tags.name || tags['name:en'] || '';
+      var km = havKm(loc.lat, loc.lng, la, ln);
+      if (km > 12.5) return;
+      var dup = items.some(function (it) {
+        return havKm(it.lat, it.lng, la, ln) < 0.07 &&
+          (!it.name || !name || it.name === name);
+      });
+      if (dup) return;
+      items.push({ name: name, lat: la, lng: ln, km: km,
+        addr: tags['addr:street'] || tags['addr:city'] || tags['addr:place'] || '',
+        dir: DIR_BN[Math.round(bearingDeg(loc.lat, loc.lng, la, ln) / 45) % 8] });
+    });
+    items.sort(function (a, b) { return a.km - b.km; });
+    items = items.slice(0, 30);
+    if (!items.length) {
+      out.innerHTML = '<div class="ge-empty">আশেপাশে ১২ কিমির মধ্যে মানচিত্রে (OpenStreetMap) ' +
+        'কোনো মসজিদ পাওয়া যায়নি। বাংলাদেশের সব মসজিদ এখনো মানচিত্রে ওঠেনি — ' +
+        'উপরের বোতামে গুগল ম্যাপসে খুঁজে দেখুন।</div>';
       return;
     }
-    byId('geZyDate').value = saved.start;
-    var p = saved.start.split('-');
-    var start = new Date(+p[0], +p[1] - 1, +p[2]);
-    var hStart = (typeof hijriOf === 'function') ? hijriOf(start) : null;
-    if (!hStart) {
-      out.innerHTML = '<p class="ge-note">হিজরি তারিখ হিসাব করা যায়নি — তারিখটি আবার বসান।</p>';
-      return;
+    out.innerHTML = '<p class="ge-note">' + ESC(loc.name) + ' থেকে সবচেয়ে কাছের ' +
+      BN(items.length) + 'টি মসজিদ (' + BN(Math.round(radius / 1000)) +
+      ' কিমির মধ্যে খোঁজা) — নামে চাপ দিলে মানচিত্রে খুলবে:</p>' +
+      items.map(function (it) {
+        var url = 'https://www.google.com/maps/search/?api=1&query=' +
+          encodeURIComponent((it.name ? it.name + ' ' : '') + it.lat + ',' + it.lng);
+        return '<button type="button" class="ge-place" data-fm-maps="' + ESC(url) + '">' +
+          '<span class="ge-grow"><span class="ge-t">' + ESC(it.name || 'নামহীন মসজিদ') + '</span>' +
+          (it.addr ? '<span class="ge-m" style="display:block">' + ESC(it.addr) + '</span>' : '') +
+          '</span><span class="ge-d">' + fmtDist(it.km) + '<small>' + it.dir + '</small></span></button>';
+      }).join('');
+  }
+  function search() {
+    if (busy) return; busy = true;
+    out.innerHTML = '<p class="ge-note">GPS অবস্থান নেওয়া হচ্ছে…</p>';
+    function go(loc) {
+      out.innerHTML = '<p class="ge-note">' + ESC(loc.name) + ' থেকে কাছের মসজিদ খোঁজা হচ্ছে…' +
+        (loc.gps ? '' : ' (GPS পাওয়া যায়নি — অ্যাপের বর্তমান অবস্থান ধরা হয়েছে)') + '</p>';
+      Promise.all([collect(loc, [3000, 6000, 12000], 0, []), nominatim(loc)])
+        .then(function (res) {
+          busy = false;
+          render(loc, res[0].concat(res[1]), res[0].radius || 12000);
+        }).catch(function () {
+          busy = false;
+          out.innerHTML = '<div class="ge-empty">খোঁজা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, ' +
+            'অথবা উপরের বোতামে গুগল ম্যাপসে খুঁজুন।</div>';
+        });
     }
-    /* next Hijri anniversary (same month+day) on/after today,
-       strictly after the start date itself */
-    var now = new Date();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var found = null;
-    for (var i = 0; i < 420; i++) {
-      var dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-      if (dt <= start) continue;
-      var h = hijriOf(dt);
-      var hit = h && h.month === hStart.month && h.year > hStart.year &&
-        (h.day === hStart.day || (hStart.day === 30 && h.day === 29 &&
-          (function () { var tm = hijriOf(new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1));
-            return tm && tm.month !== h.month; })()));
-      if (hit) { found = { date: dt, away: i, h: h }; break; }
+    function fallback() {
+      var c = (typeof curLoc === 'function') ? curLoc() : null;
+      if (c && typeof c.lat === 'number') go({ lat: c.lat, lng: c.lng, name: c.name || 'বর্তমান অবস্থান', gps: false });
+      else { busy = false; out.innerHTML = '<div class="ge-empty">অবস্থান পাওয়া যায়নি। ফোনের GPS চালু করে আবার চেষ্টা করুন।</div>'; }
     }
-    var head = '<p style="margin:12px 0 0">নিসাব পূর্ণ হয়েছিল: <b>' + fmtDateBn(saved.start) + '</b>' +
-      ' (' + hijriLabel(start) + ')</p>';
-    if (!found) { out.innerHTML = head; return; }
-    var when = found.away === 0 ? 'আজই যাকাতের তারিখ — আজই হিসাব করে যাকাত আদায় করুন।'
-      : found.away === 1 ? 'আগামীকাল যাকাতের তারিখ।'
-      : 'আর ' + BN(found.away) + ' দিন বাকি।';
-    out.innerHTML = head +
-      '<p class="ge-big">পরের যাকাতের তারিখ: ' +
-      BN(found.date.getDate()) + ' ' + BN_MONTHS_G[found.date.getMonth()] + ' ' +
-      BN(found.date.getFullYear()) + '</p>' +
+    if (!navigator.geolocation) { fallback(); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var nm = (typeof gpsLoc !== 'undefined' && gpsLoc && gpsLoc.name &&
+        havKm(pos.coords.latitude, pos.coords.longitude, gpsLoc.lat, gpsLoc.lng) < 2)
+        ? gpsLoc.name : 'আপনার বর্তমান অবস্থান';
+      go({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: nm, gps: true });
+    }, function (err) {
+      if (err && (err.code === 2 || err.code === 3)) {
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          go({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: 'আপনার বর্তমান অবস্থান', gps: true });
+        }, fallback, { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
+      } else fallback();
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  }
+  card.addEventListener('click', function (e) {
+    var mb = e.target.closest('[data-fm-maps]');
+    if (mb) {
+      var url = mb.getAttribute('data-fm-maps');
+      if (typeof openExternalUrl === 'function') openExternalUrl(url);
+      else { try { ROOT.open(url, '_system'); } catch (err) {} }
