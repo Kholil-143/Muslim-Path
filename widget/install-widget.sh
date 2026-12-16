@@ -392,8 +392,8 @@ for f in "$ROOT"/assets/kitab-cover-*.jpg.b64; do
   cover_n=$((cover_n + 1))
 done
 echo "  $cover_n Kitab covers decoded."
-if [ "$cover_n" -ne 169 ]; then
-  echo "ERROR: expected 169 Kitab covers, decoded $cover_n" >&2
+if [ "$cover_n" -ne 348 ]; then
+  echo "ERROR: expected 348 Kitab covers, decoded $cover_n" >&2
   exit 1
 fi
 
