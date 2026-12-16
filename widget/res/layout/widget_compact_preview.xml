@@ -366,4 +366,4 @@
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
-</LinearLayout>
+<TextView android:id="@+id/tv_fajr_mark_x" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" /><TextView android:id="@+id/tv_dhuhr_mark_x" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" /><TextView android:id="@+id/tv_asr_mark_x" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" /><TextView android:id="@+id/tv_maghrib_mark_x" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" /><TextView android:id="@+id/tv_isha_mark_x" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" /></LinearLayout>
